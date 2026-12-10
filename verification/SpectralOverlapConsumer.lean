@@ -9,9 +9,10 @@ open scoped Matrix
 /-- The left law of two density matrices in spectral coordinates has unit total mass. -/
 example {I : Type*} [Fintype I] [DecidableEq I] (U : Matrix I I ℂ)
     (hU : U ∈ Matrix.unitaryGroup I ℂ) (a b : I → ℝ)
-    (ha : ∑ i, a i = 1) (hb : ∑ j, b j = 1) :
+    (ha : ∑ i, a i = 1) (hb : ∑ j, b j = 1)
+    (ha_nonneg : ∀ i, 0 ≤ a i) (hb_nonneg : ∀ j, 0 ≤ b j) :
     (∑ i, ∑ j, a i * Complex.normSq (U i j)) = 1 :=
-  (overlap_laws_normalized U hU a b ha hb).1
+  (overlap_laws_are_probabilities U hU a b ha hb ha_nonneg hb_nonneg).1
 
 /-- In a test that always predicts the first hypothesis, the overlap bound reduces
 to the probability of the second hypothesis, here multiplied by the second trace. -/
