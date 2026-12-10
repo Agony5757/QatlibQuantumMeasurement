@@ -124,16 +124,23 @@
       "locator": "Corollary 2",
       "statement": "For a unitary Gaussian evolution, the covariance observation map is claimed to fail to be invertible in the discrete and continuous models.",
       "status": "open",
-      "gap": "The proof in the paper invokes a collision between products of different reciprocal pairs. The one-mode scope requires a separate check.",
+      "gap": "The discrete noninvertibility statement is false when the number of modes is one. The proof of the stated eigenvalue collision uses multiple reciprocal pairs. Multi-mode and continuous exceptional cases are not established by this counterexample.",
       "lean": []
     },
     {
       "id": "c010",
       "locator": "Corollary 3",
       "statement": "A fixed single-mode measurement cannot identify an entire multimode state if the real evolution has a block decomposition separating the measured mode from other modes.",
-      "status": "open",
-      "gap": "Nonidentifiability for block-decoupled evolutions remains open.",
-      "lean": []
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneExceptions",
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.block_decoupled_not_identifying",
+          "statement": "theorem block_decoupled_not_identifying {N : Type*} [Fintype N] [DecidableEq N] (T : Matrix N N ℝ) (b : N → ℝ) (S : Set N)\n    (hT : ∀ i ∈ S, ∀ j ∉ S, T i j = 0) (hb : ∀ j ∉ S, b j = 0)\n    (hS : ∃ j, j ∉ S) : ¬ Function.Injective (fun x : N → ℝ => homodyne T b x)",
+          "note": "If the fixed homodyne direction is supported on an observed block and that block receives no coupling from its complement, a nonzero displacement confined to one unobserved coordinate has the same entire displacement record as zero."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -186,10 +193,20 @@
         "statement": "theorem ae_eval_ne_zero_fin (n : ℕ) (p : MvPolynomial (Fin n) ℝ) (hp : p ≠ 0) :\n    ∀ᵐ x : Fin n → ℝ, MvPolynomial.eval x p ≠ 0",
         "note": "A nonzero polynomial in finitely many real coordinates is nonzero almost everywhere. The proof uses its finite one-variable root sets along almost all sections and product measures."
       }
+    },
+    {
+      "id": "s006",
+      "note": "A single-mode real symplectic squeeze with eigenvalues 2 and 1/2 and the unit direction (3/5, 4/5) gives an injective covariance map from the three discrete time readings at t=0,1,2.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneExceptions",
+        "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.one_mode_symplectic_identifies_covariance",
+        "statement": "theorem one_mode_symplectic_identifies_covariance :\n    oneModeSqueezeᵀ * oneModeSymplectic * oneModeSqueeze = oneModeSymplectic ∧\n    oneModeDirection ⬝ᵥ oneModeDirection = 1 ∧\n    ∀ A B : Matrix (Fin 2) (Fin 2) ℝ, A.IsSymm → B.IsSymm →\n      (∀ i < 3, homodyneCov oneModeSqueeze oneModeDirection A i =\n        homodyneCov oneModeSqueeze oneModeDirection B i) → A = B",
+        "note": "A single-mode real symplectic squeeze with eigenvalues 2 and 1/2 and the unit direction (3/5, 4/5) gives an injective covariance map from the three discrete time readings at t=0,1,2."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48616525433 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Local Lean checked both exceptional regimes, including a unit homodyne direction and the exact symplectic identity. The ordinary downstream consumer passed for single-mode and two-mode blocks."
   }
 }

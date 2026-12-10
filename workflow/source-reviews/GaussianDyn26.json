@@ -125,22 +125,54 @@
       "locator": "Corollary 2",
       "statement": "For a unitary Gaussian evolution, the covariance observation map is claimed to fail to be invertible in the discrete and continuous models.",
       "status": "open",
-      "gap": "The proof in the paper invokes a collision between products of different reciprocal pairs. The one-mode scope requires a separate check.",
+      "gap": "The discrete noninvertibility statement is false when the number of modes is one. The proof of the stated eigenvalue collision uses multiple reciprocal pairs. Multi-mode and continuous exceptional cases are not established by this counterexample.",
       "lean": []
     },
     {
       "id": "c010",
       "locator": "Corollary 3",
       "statement": "A fixed single-mode measurement cannot identify an entire multimode state if the real evolution has a block decomposition separating the measured mode from other modes.",
-      "status": "open",
-      "gap": "Nonidentifiability for block-decoupled evolutions remains open.",
-      "lean": []
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneExceptions",
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.block_decoupled_not_identifying",
+          "statement": "theorem block_decoupled_not_identifying {N : Type*} [Fintype N] [DecidableEq N] (T : Matrix N N ℝ) (b : N → ℝ) (S : Set N)\n    (hT : ∀ i ∈ S, ∀ j ∉ S, T i j = 0) (hb : ∀ j ∉ S, b j = 0)\n    (hS : ∃ j, j ∉ S) : ¬ Function.Injective (fun x : N → ℝ => homodyne T b x)",
+          "note": "If the fixed homodyne direction is supported on an observed block and that block receives no coupling from its complement, a nonzero displacement confined to one unobserved coordinate has the same entire displacement record as zero."
+        }
+      ]
     }
   ],
   "status": "selected_scope_checked_locally",
   "evidence": {
-    "lean_commit": "427e6ab10951163ab0de0ffd224ca2bbbd140f7a",
-    "consumer_path": "verification/GaussianGenericityConsumer.lean"
+    "lean_commit": "03e0d0935511de6c22dd1b89d958903d54a6d09b",
+    "consumer_path": "verification/GaussianExceptionsConsumer.lean"
   },
-  "errata": []
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c009"
+      ],
+      "classification": "counterexample",
+      "summary": "The unitary covariance noninvertibility claim, as stated, has a discrete one-mode counterexample.",
+      "source": {
+        "locator": "Sec. 5, Corollary 2 and Eq. (25)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2602.18044v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "A single-mode real symplectic squeeze with eigenvalues 2 and 1/2 and the unit direction (3/5, 4/5) gives an injective covariance map from the three discrete time readings at t=0,1,2. Its unordered spectral products are 4, 1 and 1/4."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.one_mode_symplectic_identifies_covariance",
+          "file": "QatlibQuantumMeasurement/Papers/GaussianDyn26/HomodyneExceptions.lean"
+        }
+      ]
+    }
+  ]
 }
