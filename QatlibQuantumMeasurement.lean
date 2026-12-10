@@ -32,5 +32,8 @@ public import QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorPower
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
 public import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
+public import QatlibQuantumMeasurement.Papers.SeqTomog20.PhysicalPair
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects
+public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNecessity
+public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNormalize
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
