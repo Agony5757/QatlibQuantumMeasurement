@@ -69,11 +69,18 @@
     },
     {
       "id": "c005",
-      "locator": "Theorem 3 and Corollaries 2–3",
-      "statement": "The fixed-observable first-moment and covariance maps are generically injective at the stated discrete window lengths, with the exceptional unitary and block-decomposed cases described in the paper.",
-      "status": "open",
-      "lean": [],
-      "gap": "The real spectral cases and an explicit witness for each fixed nonzero homodyne direction are proved. The exceptional algebraic sets and the almost-everywhere conclusion remain open."
+      "locator": "Theorem 3, Eqs. (20)–(21)",
+      "statement": "For a fixed nonzero homodyne direction, the displacement and symmetric covariance are determined by their consecutive windows of lengths 2m and m(2m+1), respectively, for all real transfer matrices except a Lebesgue-null set.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneGenericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.ae_identifying_windows",
+          "statement": "theorem ae_identifying_windows {N : Type*} [Fintype N] [DecidableEq N] (b : N → ℝ) (hb : b ≠ 0) :\n    ∀ᵐ z : N × N → ℝ, ∀ t : ℕ,\n      let T : Matrix N N ℝ := Matrix.of fun i j => z (i,j)\n      (∀ x y : N → ℝ, (∀ i < Fintype.card N, homodyne T b x (t+i) = homodyne T b y (t+i)) → x = y) ∧\n      (∀ A B : Matrix N N ℝ, A.IsSymm → B.IsSymm →\n        (∀ i < (Fintype.card N + 1).choose 2, homodyneCov T b A (t+i) = homodyneCov T b B (t+i)) →\n            A = B)",
+          "note": "For a fixed nonzero homodyne direction, outside a null set of real transfer matrices, the input displacement and the symmetric covariance are each identifiable from the paper’s respective consecutive windows. The same set works at all discrete starting times."
+        }
+      ],
+      "gap": ""
     },
     {
       "id": "c006",
@@ -112,12 +119,28 @@
           "note": "The proof changes basis on both the symmetric covariance and the real quadratic homodyne readout. Unordered pairs contribute with their true multiplicities."
         }
       ]
+    },
+    {
+      "id": "c009",
+      "locator": "Corollary 2",
+      "statement": "For a unitary Gaussian evolution, the covariance observation map is claimed to fail to be invertible in the discrete and continuous models.",
+      "status": "open",
+      "gap": "The proof in the paper invokes a collision between products of different reciprocal pairs. The one-mode scope requires a separate check.",
+      "lean": []
+    },
+    {
+      "id": "c010",
+      "locator": "Corollary 3",
+      "statement": "A fixed single-mode measurement cannot identify an entire multimode state if the real evolution has a block decomposition separating the measured mode from other modes.",
+      "status": "open",
+      "gap": "Nonidentifiability for block-decoupled evolutions remains open.",
+      "lean": []
     }
   ],
   "status": "selected_scope_checked_locally",
   "evidence": {
-    "lean_commit": "6a780b118401a84e84f7362a4734d6bd08bb2e8b",
-    "consumer_path": "verification/GaussianIdentifiabilityConsumer.lean"
+    "lean_commit": "427e6ab10951163ab0de0ffd224ca2bbbd140f7a",
+    "consumer_path": "verification/GaussianGenericityConsumer.lean"
   },
   "errata": []
 }

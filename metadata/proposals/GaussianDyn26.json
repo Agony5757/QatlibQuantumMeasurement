@@ -68,11 +68,18 @@
     },
     {
       "id": "c005",
-      "locator": "Theorem 3 and Corollaries 2–3",
-      "statement": "The fixed-observable first-moment and covariance maps are generically injective at the stated discrete window lengths, with the exceptional unitary and block-decomposed cases described in the paper.",
-      "status": "open",
-      "lean": [],
-      "gap": "The real spectral cases and an explicit witness for each fixed nonzero homodyne direction are proved. The exceptional algebraic sets and the almost-everywhere conclusion remain open."
+      "locator": "Theorem 3, Eqs. (20)–(21)",
+      "statement": "For a fixed nonzero homodyne direction, the displacement and symmetric covariance are determined by their consecutive windows of lengths 2m and m(2m+1), respectively, for all real transfer matrices except a Lebesgue-null set.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneGenericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.ae_identifying_windows",
+          "statement": "theorem ae_identifying_windows {N : Type*} [Fintype N] [DecidableEq N] (b : N → ℝ) (hb : b ≠ 0) :\n    ∀ᵐ z : N × N → ℝ, ∀ t : ℕ,\n      let T : Matrix N N ℝ := Matrix.of fun i j => z (i,j)\n      (∀ x y : N → ℝ, (∀ i < Fintype.card N, homodyne T b x (t+i) = homodyne T b y (t+i)) → x = y) ∧\n      (∀ A B : Matrix N N ℝ, A.IsSymm → B.IsSymm →\n        (∀ i < (Fintype.card N + 1).choose 2, homodyneCov T b A (t+i) = homodyneCov T b B (t+i)) →\n            A = B)",
+          "note": "For a fixed nonzero homodyne direction, outside a null set of real transfer matrices, the input displacement and the symmetric covariance are each identifiable from the paper’s respective consecutive windows. The same set works at all discrete starting times."
+        }
+      ],
+      "gap": ""
     },
     {
       "id": "c006",
@@ -111,6 +118,22 @@
           "note": "The proof changes basis on both the symmetric covariance and the real quadratic homodyne readout. Unordered pairs contribute with their true multiplicities."
         }
       ]
+    },
+    {
+      "id": "c009",
+      "locator": "Corollary 2",
+      "statement": "For a unitary Gaussian evolution, the covariance observation map is claimed to fail to be invertible in the discrete and continuous models.",
+      "status": "open",
+      "gap": "The proof in the paper invokes a collision between products of different reciprocal pairs. The one-mode scope requires a separate check.",
+      "lean": []
+    },
+    {
+      "id": "c010",
+      "locator": "Corollary 3",
+      "statement": "A fixed single-mode measurement cannot identify an entire multimode state if the real evolution has a block decomposition separating the measured mode from other modes.",
+      "status": "open",
+      "gap": "Nonidentifiability for block-decoupled evolutions remains open.",
+      "lean": []
     }
   ],
   "supplemental_results": [
@@ -143,10 +166,30 @@
         "statement": "theorem exists_identifying_evolution {N : Type*} [Fintype N] [DecidableEq N] (b : N → ℝ) (hb : b ≠ 0) :\n    ∃ T : Matrix N N ℝ,\n      (∀ (t : ℕ) (x y : N → ℝ),\n        (∀ i < Fintype.card N, homodyne T b x (t+i) = homodyne T b y (t+i)) → x = y) ∧\n      (∀ (t : ℕ) (A B : Matrix N N ℝ), A.IsSymm → B.IsSymm →\n        (∀ i < (Fintype.card N + 1).choose 2, homodyneCov T b A (t+i) = homodyneCov T b B (t+i)) →\n          A = B)",
         "note": "For every fixed nonzero homodyne direction there is an explicit choice of a real transfer model whose two observation windows are injective at any start time. A rank-one basis change exposes all modes, and products of the prime nodes are distinct."
       }
+    },
+    {
+      "id": "s004",
+      "note": "Both exact observation determinants specialize from multivariate polynomials in the transfer entries. The common witness proves their product is not the zero polynomial.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneGenericity",
+        "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.exists_identifiability_certificate",
+        "statement": "theorem exists_identifiability_certificate {N : Type*} [Fintype N] [DecidableEq N] (b : N → ℝ) (hb : b ≠ 0) (t : ℕ) :\n    ∃ p : MvPolynomial (N × N) ℝ, p ≠ 0 ∧ ∀ z : N × N → ℝ,\n      MvPolynomial.eval z p ≠ 0 →\n      let T : Matrix N N ℝ := Matrix.of fun i j => z (i,j)\n      (∀ x y : N → ℝ, (∀ i < Fintype.card N, homodyne T b x (t+i) = homodyne T b y (t+i)) → x = y) ∧\n      (∀ A B : Matrix N N ℝ, A.IsSymm → B.IsSymm →\n        (∀ i < (Fintype.card N + 1).choose 2, homodyneCov T b A (t+i) = homodyneCov T b B (t+i)) →\n          A = B)",
+        "note": "Both exact observation determinants specialize from multivariate polynomials in the transfer entries. The common witness proves their product is not the zero polynomial."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "A nonzero polynomial in finitely many real coordinates is nonzero almost everywhere. The proof uses its finite one-variable root sets along almost all sections and product measures.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.PolynomialNullity",
+        "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.ae_eval_ne_zero",
+        "statement": "theorem ae_eval_ne_zero_fin (n : ℕ) (p : MvPolynomial (Fin n) ℝ) (hp : p ≠ 0) :\n    ∀ᵐ x : Fin n → ℝ, MvPolynomial.eval x p ≠ 0",
+        "note": "A nonzero polynomial in finitely many real coordinates is nonzero almost everywhere. The proof uses its finite one-variable root sets along almost all sections and product measures."
+      }
     }
   ],
   "validation": {
     "status": "not_run",
-    "evidence": "Local Lean checked the exact physical readouts, explicit mode witness, and one-mode consumer. Integrated CI independently checks indices, imports and axioms."
+    "evidence": "Both actual determinant observation maps, Lebesgue nullity, and the one-mode public consumer passed local Lean. Hosted CI verifies declarations, closure and metadata."
   }
 }
