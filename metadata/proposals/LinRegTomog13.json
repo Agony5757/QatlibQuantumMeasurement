@@ -7,8 +7,8 @@
   "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
   "state": "partial",
   "validation": {
-    "status": "not_run",
-    "evidence": "Personal CI verification is pending for this source."
+    "status": "unchecked",
+    "evidence": "The new statements passed individual Lean probes. Full snapshot validation is pending."
   },
   "claims": [
     {
@@ -65,6 +65,16 @@
         "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.regression_from_born_trace",
         "statement": "theorem regression_from_born_trace {D K : Type*} [Fintype D] [DecidableEq D] [Fintype K]\n    (ρ P : Matrix D D ℂ) (Ω : K → Matrix D D ℂ) (θ : K → ℝ) (f : ℝ)\n    (hρ : ρ = ((↑(1 / (Fintype.card D : ℝ)) : ℂ) • (1 : Matrix D D ℂ)) +\n      ∑ k, (θ k : ℂ) • Ω k)\n    (hP : P.trace = 1) :\n    f - 1 / (Fintype.card D : ℝ) =\n      (∑ k, (P * Ω k).trace.re * θ k) + (f - (P * ρ).trace.re)",
         "note": "Composes the trace expansion with the centering step of Eq. (4)."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "For an invertible Gram matrix, the product of the least-squares solution operator and its transpose equals the inverse Gram matrix. This identity supports the MSE analysis under the paper’s noise assumptions.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.Gram",
+        "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.least_squares_covariance_shape",
+        "statement": "theorem least_squares_covariance_shape\n    {M K : Type*} [Fintype M] [Fintype K] [DecidableEq K]\n    (X : Matrix M K ℝ) (h : IsUnit (X.transpose * X).det) :\n    let B : Matrix K M ℝ := (X.transpose * X)⁻¹ * X.transpose\n    B * B.transpose = (X.transpose * X)⁻¹",
+        "note": "For an invertible Gram matrix, the product of the least-squares solution operator and its transpose equals the inverse Gram matrix. This identity supports the MSE analysis under the paper’s noise assumptions."
       }
     }
   ]
