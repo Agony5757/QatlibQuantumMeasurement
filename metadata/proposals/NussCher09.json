@@ -28,7 +28,7 @@
       "statement": "For any sequence of projection tests on tensor copies of two finite-dimensional density operators, the limit inferior of the logarithmic error probability divided by the number of copies is at least the infimum over s in [0,1] of the logarithm of the trace of ρ₀^(1−s)ρ₁^s.",
       "status": "open",
       "lean": [],
-      "gap": "Equation (11) gives probability laws and Eq. (12) gives the finite projection-test bound for arbitrary density matrices. The corresponding moment equals the trace of actual operator powers and factors on all tensor powers. The probability-law tensor identification and classical Chernoff risk limit remain open."
+      "gap": "The spectral laws and their product identification are proved, with the finite projection error bound on actual tensor copies and the operator-power moment factorization. The classical differing-support limit and its use in Theorem 2.2 remain open."
     },
     {
       "id": "c003",
@@ -44,6 +44,35 @@
         }
       ],
       "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "Sec. 3, paragraph after Eq. (13)",
+      "statement": "For tensor copies of the two density operators the associated Eq. (11) probability laws are the independent product laws of the one-copy distributions, using paired tensor-product eigenbasis indices.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.tensor_left_law",
+          "statement": "theorem tensor_left_law {I : Type*} (a : I → ℝ) (U : Matrix I I ℂ) (n : ℕ) (i j : CopyIndex I n) :\n    copyWeight a n i * Complex.normSq (tensorCopies U n i j) =\n      copyWeight (fun pair => a pair.1 * Complex.normSq (U pair.1 pair.2)) n (copyPair n i j)",
+          "note": "The Eq. (11) law induced by the first hypothesis on n copies is the n-copy product of its one-copy spectral law."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.tensor_right_law",
+          "statement": "theorem tensor_right_law {I : Type*} (b : I → ℝ) (U : Matrix I I ℂ) (n : ℕ) (i j : CopyIndex I n) :\n    copyWeight b n j * Complex.normSq (tensorCopies U n i j) =\n      copyWeight (fun pair => b pair.2 * Complex.normSq (U pair.1 pair.2)) n (copyPair n i j)",
+          "note": "The Eq. (11) law induced by the second hypothesis on n copies is the n-copy product of its one-copy spectral law."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c005",
+      "locator": "Theorem 2.1, Eq. (8)",
+      "statement": "The normalized logarithmic equal-prior optimal error for independent copies of two probability measures converges to the logarithm of their Chernoff moment infimum, including when the two supports differ.",
+      "status": "open",
+      "lean": [],
+      "gap": "The general measurable-space limit is open. The quantum application needs the finite-space case with differing supports and the convention for zero error."
     }
   ],
   "supplemental_results": [
@@ -166,10 +195,60 @@
         "statement": "theorem trace_tensorCopies_rpow {I : Type*} [Fintype I] [DecidableEq I] (A B : Matrix I I ℂ) (hA : A.PosSemidef) (hB : B.PosSemidef)\n    (s : ℝ) (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) (n : ℕ) :\n    Matrix.trace ((tensorCopies A n) ^ (1 - s) * (tensorCopies B n) ^ s) =\n      (Matrix.trace (A ^ (1 - s) * B ^ s)) ^ n",
         "note": "The trace of the product of the two real powers on n copies equals the n-th power of the one-copy trace moment."
       }
+    },
+    {
+      "id": "s013",
+      "note": "The paired product-index equivalence agrees with the coordinatewise pairing recursion.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.copyPairEquiv_apply",
+        "statement": "theorem copyPairEquiv_apply {I J : Type*} (n : ℕ) (i : CopyIndex I n) (j : CopyIndex J n) :\n    copyPairEquiv (I := I) (J := J) n (i, j) = copyPair n i j",
+        "note": "The paired product-index equivalence agrees with the coordinatewise pairing recursion."
+      }
+    },
+    {
+      "id": "s014",
+      "note": "The total mass of a finite product law is the corresponding power of the one-copy total mass.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.sum_copyWeight",
+        "statement": "theorem sum_copyWeight {I : Type*} [Fintype I] (a : I → ℝ) (n : ℕ) :\n    (∑ i, copyWeight a n i) = (∑ i, a i) ^ n",
+        "note": "The total mass of a finite product law is the corresponding power of the one-copy total mass."
+      }
+    },
+    {
+      "id": "s015",
+      "note": "The squared change-of-basis overlap on tensor copies factors into the product of the one-copy squared overlaps.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies_overlap",
+        "statement": "theorem tensorCopies_overlap {I : Type*} (U : Matrix I I ℂ) (n : ℕ) (i j : CopyIndex I n) :\n    Complex.normSq (tensorCopies U n i j) =\n      copyWeight (fun pair => Complex.normSq (U pair.1 pair.2)) n (copyPair n i j)",
+        "note": "The squared change-of-basis overlap on tensor copies factors into the product of the one-copy squared overlaps."
+      }
+    },
+    {
+      "id": "s016",
+      "note": "The sum of the smaller of the two tensorized spectral weights is the corresponding sum over classical product outcomes.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.sum_min_tensor_laws",
+        "statement": "theorem sum_min_tensor_laws {I : Type*} [Fintype I] (a b : I → ℝ) (U : Matrix I I ℂ) (n : ℕ) :\n    (∑ i, ∑ j, min\n      (copyWeight a n i * Complex.normSq (tensorCopies U n i j))\n      (copyWeight b n j * Complex.normSq (tensorCopies U n i j))) =\n    ∑ ij : CopyIndex (I × I) n,\n      min (copyWeight (fun k => a k.1 * Complex.normSq (U k.1 k.2)) n ij)\n        (copyWeight (fun k => b k.2 * Complex.normSq (U k.1 k.2)) n ij)",
+        "note": "The sum of the smaller of the two tensorized spectral weights is the corresponding sum over classical product outcomes."
+      }
+    },
+    {
+      "id": "s017",
+      "note": "The equal-prior error for any projection on actual tensor-copy hypotheses lower bounds one quarter of the total pointwise minimum of the two corresponding independent product laws.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.projection_error_ge_product_overlap",
+        "statement": "theorem projection_error_ge_product_overlap {I : Type*} [Fintype I] [DecidableEq I] (ρ σ : Matrix I I ℂ)\n    (hρ : ρ.PosSemidef) (hσ : σ.PosSemidef) (n : ℕ)\n    (P : Matrix (CopyIndex I n) (CopyIndex I n) ℂ) (hP : Pᴴ = P) (hPP : P * P = P) :\n    let U : Matrix I I ℂ := star (hρ.isHermitian.eigenvectorUnitary : Matrix I I ℂ) *\n      (hσ.isHermitian.eigenvectorUnitary : Matrix I I ℂ)\n    (1 / 4 : ℝ) * (∑ k : CopyIndex (I × I) n,\n      min (copyWeight (fun ij => hρ.isHermitian.eigenvalues ij.1 * Complex.normSq (U ij.1 ij.2)) n k)\n        (copyWeight (fun ij => hσ.isHermitian.eigenvalues ij.2 * Complex.normSq (U ij.1 ij.2)) n k)) ≤\n      (1 / 2 : ℝ) * ((Matrix.trace (tensorCopies ρ n * P)).re +\n        (Matrix.trace (tensorCopies σ n * (1 - P))).re)",
+        "note": "The equal-prior error for any projection on actual tensor-copy hypotheses lower bounds one quarter of the total pointwise minimum of the two corresponding independent product laws."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions run 48580020168 checked the recorded Lean modules, ordinary consumers, axiom closure and the v4 metadata inventory. Open claims are listed above."
+    "status": "not_run",
+    "evidence": "The candidate source modules and ordinary consumers passed local Lean checks. The combined axiom and v4 inventory check is scheduled."
   }
 }

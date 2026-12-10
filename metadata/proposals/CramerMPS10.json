@@ -9,11 +9,33 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Certification of estimated state, Eq. (4)",
-      "statement": "For a proposed pure state that uniquely minimizes a local projector Hamiltonian with a positive spectral gap, Eq. (4) lower bounds its fidelity with the laboratory state using the estimated local expectation values and trace-norm error budgets.",
-      "status": "open",
-      "lean": [],
-      "gap": "The finite spectral energy argument in Eq. (3) is proved from the energy and occupation lists. Local estimation errors and their propagation to Eq. (4) remain open. The three earlier versions consolidated by the article are being checked for duplicate intake."
+      "locator": "Certification of estimated state, Eqs. (2) and (4)",
+      "statement": "For a candidate pure state that uniquely minimizes a local projector Hamiltonian with a positive spectral gap, the laboratory-state fidelity is at least one minus the actual local energy sum divided by the gap. It is therefore at least one minus the sum of estimated local energies and their trace-norm error budgets divided by the gap.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.LocalWitness",
+          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.fidelity_ge_of_local_estimates",
+          "statement": "theorem fidelity_ge_of_local_estimates {I B : Type*} [Fintype I] [DecidableEq I] [Fintype B]\n    (d e : B → ℕ) (split : ∀ i, Fin (d i) × Fin (e i) ≃ I)\n    (L σ : ∀ i, Matrix (Fin (d i)) (Fin (d i)) ℂ) (ε : B → ℝ)\n    (ρ H : Matrix I I ℂ) (hρ : ρ.PosSemidef) (htrace : ρ.trace = 1)\n    (hH : H.IsHermitian) (hHsum : H = ∑ i, liftObservable (split i) (L i))\n    (hL : ∀ i, IsStarProjection (L i))\n    (hε : ∀ i, (PartialTrace (ρ.submatrix (split i) (split i)) - σ i).traceNorm ≤ ε i)\n    (g : I) (Δ : ℝ) (hΔ : 0 < Δ) (hground : hH.eigenvalues g = 0)\n    (hgap : ∀ i, i ≠ g → Δ ≤ hH.eigenvalues i) :\n    let f := ((Unitary.conjStarAlgAut ℂ _ (star hH.eigenvectorUnitary)) ρ g g).re\n    let actual := ∑ i, ((L i * PartialTrace (ρ.submatrix (split i) (split i))).trace).re\n    let estimated := ∑ i, (((L i * σ i).trace).re + ε i)\n    1 - actual / Δ ≤ f ∧ 1 - estimated / Δ ≤ 1 - actual / Δ",
+          "note": "Both inequalities in Eq. (4) are stated for an arbitrary density operator and a known gapped local projector Hamiltonian. The actual reductions enter through a genuine partial trace and the local errors are trace-norm discrepancies."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Certification of estimated state, Eq. (3)",
+      "statement": "The energy expectation in the laboratory state is at least the spectral gap times the occupation outside the unique zero-energy ground state.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.FidelityWitness",
+          "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.energy_ge_gap_mul_infidelity",
+          "statement": "theorem energy_ge_gap_mul_infidelity {I : Type*} [Fintype I] [DecidableEq I]\n    (H ρ : Matrix I I ℂ) (hH : H.IsHermitian) (hρ : ρ.PosSemidef)\n    (hρtrace : ρ.trace = 1) (g : I) (Δ : ℝ)\n    (hground : hH.eigenvalues g = 0) (hgap : ∀ i, i ≠ g → Δ ≤ hH.eigenvalues i) :\n    Δ * (1 - ((Unitary.conjStarAlgAut ℂ _ (star hH.eigenvectorUnitary)) ρ g g).re) ≤\n      (Matrix.trace (H * ρ)).re",
+          "note": "The energy expectation of the actual Hamiltonian bounds the product of the spectral gap and one minus the laboratory state’s occupation of the ground state."
+        }
+      ],
+      "gap": ""
     }
   ],
   "supplemental_results": [
@@ -26,10 +48,20 @@
         "statement": "theorem spectral_energy_lower_bound {I : Type*} [Fintype I] [DecidableEq I]\n    {g : I} {Δ : ℝ} {E w : I → ℝ}\n    (hEg : E g = 0) (hE : ∀ i, i ≠ g → Δ ≤ E i)\n    (hw : ∀ i, 0 ≤ w i) (hsum : ∑ i, w i = 1) :\n    Δ * (1 - w g) ≤ ∑ i, E i * w i",
         "note": "In the energy basis, expected energy is at least the gap times the total occupation outside the ground state."
       }
+    },
+    {
+      "id": "s002",
+      "note": "The expectation of an observable lifted by tensoring with identity equals its expectation against the partial trace on its block, including arbitrary basis reindexing for that block.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.LocalWitness",
+        "fqn": "QatlibQuantumMeasurement.Papers.CramerMPS10.trace_liftObservable",
+        "statement": "theorem trace_liftObservable {I : Type*} [Fintype I] {d e : ℕ}\n    (split : Fin d × Fin e ≃ I) (L : Matrix (Fin d) (Fin d) ℂ) (ρ : Matrix I I ℂ) :\n    (liftObservable split L * ρ).trace =\n      (L * PartialTrace (ρ.submatrix split split)).trace",
+        "note": "The expectation of an observable lifted by tensoring with identity equals its expectation against the partial trace on its block, including arbitrary basis reindexing for that block."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions run 48575854582 verified the partial implementation, imports, independent axiom audit, ordinary consumers and v4 declaration inventory. The core gaps remain in the claim list."
+    "status": "not_run",
+    "evidence": "The candidate source modules and ordinary consumers passed local Lean checks. The combined axiom and v4 inventory check is scheduled."
   }
 }
