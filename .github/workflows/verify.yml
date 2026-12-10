@@ -44,6 +44,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: python3 -B scripts/check.py lint
+      - name: Prepare Metadata Python environment
+        run: |
+          df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE"
+          python3 -m venv "$RUNNER_TEMP/qatlib-metadata-venv"
+          "$RUNNER_TEMP/qatlib-metadata-venv/bin/python" -m pip -q install --no-cache-dir 'jsonschema>=4.18,<5'
       - uses: leanprover/lean-action@v1.7.1
         with:
           auto-config: false
@@ -71,12 +76,12 @@ jobs:
         env:
           PYTHONPATH: .lake/reference-metadata/python
         run: |
-          python3 -m venv .lake/metadata-env
-          .lake/metadata-env/bin/python -m pip -q install 'jsonschema>=4.18,<5'
-          .lake/metadata-env/bin/python -B -m unittest discover -s scripts -p test_upstream_metadata.py
+          df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE"
+          metadata_python="$RUNNER_TEMP/qatlib-metadata-venv/bin/python"
+          "$metadata_python" -B -m unittest discover -s scripts -p test_upstream_metadata.py
           options=()
           if test -f metadata/manifest.json; then options+=(--indexes); fi
-          .lake/metadata-env/bin/python -B scripts/metadata.py --reference .lake/reference-metadata "${options[@]}"
+          "$metadata_python" -B scripts/metadata.py --reference .lake/reference-metadata "${options[@]}"
       - name: Save the checked Metadata snapshot
         if: ${{ hashFiles('metadata/manifest.json') != '' }}
         uses: actions/upload-artifact@v4
