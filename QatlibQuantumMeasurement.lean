@@ -13,6 +13,7 @@ public import QatlibQuantumMeasurement.Papers.CramerMPS10.LocalWitness
 public import QatlibQuantumMeasurement.Papers.CryptoDisting99.Helstrom
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.TensorTrace
+public import QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Gram
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.LeastSquares
@@ -32,6 +33,8 @@ public import QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorPower
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
 public import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
+public import QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood
+public import QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.InstrumentObstruction
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.PhysicalPair
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.QubitRankOne
