@@ -1,5 +1,10 @@
 # Paper metadata
 
-`proposals/` contains structured work in progress. For each paper, keep the source version, exact statement, Lean binding, supporting results and coverage gaps. Paper-level coverage is reviewed against a fixed Lean revision.
+`papers/` and `units/` hold reviewed records. The manifest pins the exact source
+versions and the Lean revision assessed for coverage. Work in progress stays in
+`proposals/` until source, hypothesis and proof checks support a binding.
 
-The baseline identifies the published Qatlib Metadata version used to resolve existing results. Paper, unit and theorem indexes will be generated from the accepted records when the first batch is ready.
+CI compiles the library, exports the public declarations using the pinned Metadata
+tools, builds the Paper, Unit and Theorem indexes, and validates the resulting
+snapshot. The verified workflow publishes the generated snapshot as an artifact in
+this private repository.

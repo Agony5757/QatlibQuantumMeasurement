@@ -113,6 +113,7 @@ def main():
         findings = validate_tree(Path.cwd(), registry=compiled)
         if findings:
             raise SystemExit("\n".join(f"{f.code}: {f.message}" for f in findings))
+        print("METADATA_V4_OK")
 
 
 if __name__ == "__main__":
