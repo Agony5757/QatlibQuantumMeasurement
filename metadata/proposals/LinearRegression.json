@@ -1,0 +1,71 @@
+{
+  "paper_id": "1304.6827v2",
+  "source": {
+    "url": "https://arxiv.org/abs/1304.6827v2",
+    "sha256": "519c81a7d4492a1c86ccb71dc14b8ed799ba69dfe62815b71902377943c23877"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "validation": {
+    "status": "not_run",
+    "evidence": "Personal CI verification is pending for this source."
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Eq. (3)",
+      "statement": "For a trace-one measurement projector P_m with coordinates X_mk = Re Tr(P_m Ω_k), and state ρ = I/d + ∑ₖ θₖ Ωₖ in an orthonormal Hermitian basis, the exact Born probability is p_m = 1/d + ∑ₖ X_mk θₖ.",
+      "status": "open",
+      "lean": [],
+      "gap": "The trace expansion is implemented for supplied coordinates and is awaiting the personal CI result. The identification of all coordinates by the Hilbert–Schmidt basis is still external."
+    },
+    {
+      "id": "c002",
+      "locator": "Eq. (4)",
+      "statement": "With offsets Y_m = f_m − 1/d and e_m = f_m − p_m, the empirical data obey Y = X θ + e.",
+      "status": "open",
+      "lean": [],
+      "gap": "The componentwise implication is implemented and awaiting the personal CI result. The paper’s estimator construction and risk bound are outside this lemma."
+    },
+    {
+      "id": "c003",
+      "locator": "Linear regression estimation · MSE upper bound",
+      "statement": "For the linear-regression estimator and full-rank choice of measurement design X, the worst-case MSE admits an analytic upper bound determined by X and the number of copies, after the paper’s projection step.",
+      "status": "open",
+      "lean": [],
+      "gap": "The estimator, probability model and MSE bound still require formal proof."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Trace expansion for a unit-trace measurement projector given the Hermitian coordinates of the state.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.LinearRegression.Coordinates",
+        "fqn": "QatlibQuantumMeasurement.Papers.LinearRegression.born_coordinates",
+        "statement": "theorem born_coordinates {D K : Type*} [Fintype D] [DecidableEq D] [Fintype K]\n    (ρ P : Matrix D D ℂ) (Ω : K → Matrix D D ℂ) (θ : K → ℝ)\n    (hρ : ρ = ((↑(1 / (Fintype.card D : ℝ)) : ℂ) • (1 : Matrix D D ℂ)) +\n      ∑ k, (θ k : ℂ) • Ω k)\n    (hP : P.trace = 1) :\n    (P * ρ).trace.re =\n      1 / (Fintype.card D : ℝ) + ∑ k, (P * Ω k).trace.re * θ k",
+        "note": "Trace expansion for a unit-trace measurement projector given the Hermitian coordinates of the state."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "The centered empirical frequency factors into the coordinate pairing plus the empirical-minus-Born error.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.LinearRegression.Coordinates",
+        "fqn": "QatlibQuantumMeasurement.Papers.LinearRegression.regression_coordinates",
+        "statement": "theorem regression_coordinates {K : Type*} [Fintype K] (d : ℝ) (x θ : K → ℝ)\n    (p f : ℝ) (h : p = 1 / d + ∑ k, x k * θ k) :\n    f - 1 / d = (∑ k, x k * θ k) + (f - p)",
+        "note": "The centered empirical frequency factors into the coordinate pairing plus the empirical-minus-Born error."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Composes the trace expansion with the centering step of Eq. (4).",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.LinearRegression.Coordinates",
+        "fqn": "QatlibQuantumMeasurement.Papers.LinearRegression.regression_from_born_trace",
+        "statement": "theorem regression_from_born_trace {D K : Type*} [Fintype D] [DecidableEq D] [Fintype K]\n    (ρ P : Matrix D D ℂ) (Ω : K → Matrix D D ℂ) (θ : K → ℝ) (f : ℝ)\n    (hρ : ρ = ((↑(1 / (Fintype.card D : ℝ)) : ℂ) • (1 : Matrix D D ℂ)) +\n      ∑ k, (θ k : ℂ) • Ω k)\n    (hP : P.trace = 1) :\n    f - 1 / (Fintype.card D : ℝ) =\n      (∑ k, (P * Ω k).trace.re * θ k) + (f - (P * ρ).trace.re)",
+        "note": "Composes the trace expansion with the centering step of Eq. (4)."
+      }
+    }
+  ]
+}
