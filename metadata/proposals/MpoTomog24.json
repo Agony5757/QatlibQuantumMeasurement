@@ -63,7 +63,7 @@
       "locator": "Theorem 1, Eq. (19)",
       "statement": "A global constrained least-squares estimator with a 2-design measurement recovers the true MPO in Frobenius norm at the paper’s high-probability rate, with its stated Born probability parameters and sample threshold.",
       "status": "open",
-      "gap": "The fixed-score multinomial concentration is proved. Its uniform version for the normalized MPO covering set, and the sample threshold with both Born probability parameters, are open.",
+      "gap": "The high-probability constrained recovery theorem is proved conditionally on admissible factored representations and a finite factorwise cover. Left-canonicalization, the paper’s net cardinality and final sample-threshold scaling remain open.",
       "lean": []
     },
     {
@@ -115,6 +115,93 @@
           "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CountConcentration",
           "statement": "theorem sample_exp_moment (p : I → ℝ) (u : I → ℝ) (n : ℕ) :\n    (∑ x : Fin n → I, (∏ j, p (x j)) * Real.exp (∑ j, u (x j))) =\n      (∑ i, p i * Real.exp (u i)) ^ n",
           "note": "Equation (146): the moment under the actual product of categorical trials."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c009",
+      "locator": "Appendix C, Eqs. (45)–(47)",
+      "statement": "For a factorwise net of radius 1/(2n) inside the bounded factor set, the supremum of the linear score on admissible MPO contractions is at most twice its maximum over the net.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_net_factor_two",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.NetReduction",
+          "statement": "theorem mpo_net_factor_two {n d : ℕ} {r : Fin (n + 1) → ℕ} {W : Type*}\n    (f : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ →ₗ[ℝ] ℝ)\n    (P : ∀ i : Fin n,\n      (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ) → Prop)\n    (net : W → MpoFactors n d r) (X : MpoFactors n d r)\n    {ξ upper : ℝ} (hξ : 0 < ξ) (hhalf : (n : ℝ) * ξ = 1 / 2)\n    (hX : ∀ i, P i (X i)) (hnet : ∀ w i, P i (net w i))\n    (hcover : ∀ T : MpoFactors n d r, (∀ i, P i (T i)) →\n      ∃ w, ∀ i, P i (ξ⁻¹ • (T i - net w i)))\n    (hbounded : BddAbove (f '' (mpoMatrix '' {T : MpoFactors n d r | ∀ i, P i (T i)})))\n    (hnetUpper : ∀ w, f (mpoMatrix (net w)) ≤ upper) :\n    f (mpoMatrix X) ≤ 2 * upper",
+          "note": "At radius ξ with nξ = 1/2, a finite net of admissible factor tuples controls the linear score on every admissible contracted matrix."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c010",
+      "locator": "Appendix C, Eq. (48)",
+      "statement": "Taking the Hermitian part of a matrix preserves the real measurement score of each Hermitian effect.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.born_hermitianPart",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+          "statement": "theorem born_hermitianPart (A X : Matrix I I ℂ) (hA : A.IsHermitian) :\n    born A (hermitianPart X) = born A X",
+          "note": "Taking the Hermitian part preserves the real Born score of a Hermitian effect."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c011",
+      "locator": "Appendix C, Eq. (49) and following paragraph",
+      "statement": "With constant effect traces and zero-sum residuals, subtracting the trace component from the Hermitian part preserves the empirical score. The centered matrix is traceless and its Frobenius norm is at most that of the original matrix.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore_centered",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+          "statement": "theorem bornScore_centered (A : J → Matrix I I ℂ) (η : J → ℝ) (X : Matrix I I ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hη : ∑ k, η k = 0)\n    (c : ℝ) (hc : ∀ k, (A k).trace.re = c) :\n    bornScore A η (centeredHermitian X) = bornScore A η X",
+          "note": "Uniform effect traces and zero-sum frequency errors remove the identity component from every categorical empirical score."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.centeredHermitian_trace",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+          "statement": "theorem centeredHermitian_trace [Nonempty I] (X : Matrix I I ℂ) :\n    (centeredHermitian X).trace = 0",
+          "note": "For positive dimension, removing the real scalar identity component leaves a traceless matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.centeredHermitian_norm_le",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+          "statement": "theorem centeredHermitian_norm_le [Nonempty I] (X : Matrix I I ℂ) :\n    ‖centeredHermitian X‖ ≤ ‖X‖",
+          "note": "The Hermitian and traceless reductions do not increase Frobenius norm."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c012",
+      "locator": "Appendix C, Eqs. (50)–(54)",
+      "statement": "On a fixed matrix of Frobenius norm at most one, the normalized centered direction gives the pointwise upper-tail estimate under the paper’s lower and upper Born frequency bounds and the stated small-threshold condition.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.raw_matrix_score_tail",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail",
+          "statement": "theorem raw_matrix_score_tail [Nonempty I] [Nonempty J] (A : J → Matrix I I ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)\n    (c : ℝ) (hc : ∀ k, (A k).trace.re = c) (p : J → ℝ)\n    (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1)\n    (X : Matrix I I ℂ) (hX : ‖X‖ ≤ 1) {M : ℕ} (hM : 0 < M)\n    {pMin pMax B τ : ℝ} (hpMin : 0 < pMin) (hB : 0 ≤ B) (hτ : 0 < τ)\n    (hlo : ∀ k, pMin ≤ p k) (hhi : ∀ k, p k ≤ pMax)\n    (hpoint : ∀ k, born (A k) (unitCentered X) ≤ B)\n    (hsmall : τ * B ≤ 2 * Real.log 2 * (pMin * designScale I J)) :\n    (∑ x : Fin M → J,\n      if τ < bornScore A (empiricalResidual p x) X then ∏ j, p (x j) else 0) ≤\n        Real.exp (-(M : ℝ) * τ^2 / (4 * (pMax * designScale I J)))",
+          "note": "For a matrix in the unit Frobenius ball, the normalized centered direction gives the explicit pointwise tail of Appendix C, Eqs. (50)–(54)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c013",
+      "locator": "Appendix C, Eq. (55) before estimating the net cardinality",
+      "statement": "The finite net controls the empirical score for data-dependent directions, with the failure probability at most the net cardinality times the pointwise exponential tail.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_uniform_score_tail",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail",
+          "statement": "theorem mpo_uniform_score_tail {n d : ℕ} {r : Fin (n + 1) → ℕ}\n    {W : Type*} [Fintype W] [Nonempty J] (hd : 0 < d)\n    (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)\n    (c : ℝ) (hc : ∀ k, (A k).trace.re = c) (p : J → ℝ)\n    (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1)\n    {M : ℕ} (hM : 0 < M)\n    (P : ∀ i : Fin n,\n      (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ) → Prop)\n    (net : W → MpoFactors n d r) (select : (Fin M → J) → MpoFactors n d r)\n    {ξ : ℝ} (hξ : 0 < ξ) (hhalf : (n : ℝ) * ξ = 1 / 2)\n    (hselect : ∀ x i, P i (select x i)) (hnet : ∀ w i, P i (net w i))\n    (hcover : ∀ T : MpoFactors n d r, (∀ i, P i (T i)) →\n      ∃ w, ∀ i, P i (ξ⁻¹ • (T i - net w i)))\n    (hunit : ∀ T : MpoFactors n d r, (∀ i, P i (T i)) → ‖mpoMatrix T‖ ≤ 1)\n    {pMin pMax B τ : ℝ} (hpMin : 0 < pMin) (hB : 0 ≤ B) (hτ : 0 < τ)\n    (hlo : ∀ k, pMin ≤ p k) (hhi : ∀ k, p k ≤ pMax)\n    (hpoint : ∀ w k, born (A k) (unitCentered (mpoMatrix (net w))) ≤ B)\n    (hsmall : τ * B ≤ 2 * Real.log 2 * (pMin * designScale (Fin n → Fin d) J)) :\n    (∑ x : Fin M → J, if 2 * τ < bornScore A (empiricalResidual p x) (mpoMatrix (select x))\n      then ∏ j, p (x j) else 0) ≤\n      (Fintype.card W : ℝ) * Real.exp (-(M : ℝ) * τ^2 / (4 * (pMax * designScale (Fin n → Fin d) J)))",
+          "note": "On the product categorical space, the net tail also bounds directions chosen using the very same data. The admissible factor set only needs to contract into the Frobenius unit ball and admit the stated factorwise net."
         }
       ],
       "gap": ""
@@ -180,10 +267,130 @@
         "statement": "theorem weighted_counts_eq_scores [DecidableEq I] (a : I → ℝ) {n : ℕ} (x : Fin n → I) :\n    (∑ i, a i * (∑ j, if x j = i then (1 : ℝ) else 0)) = ∑ j, a (x j)",
         "note": "The observed category counts reproduce the sum of the per-trial scores."
       }
+    },
+    {
+      "id": "s007",
+      "note": "Bounds on each true frequency and each score give the explicit pointwise tail used in Appendix C. Here Q is the squared norm of the score vector.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.bounded_score_tail",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FiniteScoreControl",
+        "statement": "theorem bounded_score_tail (p a : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hp₁ : ∑ i, p i = 1)\n    {n : ℕ} (hn : 0 < n) {pMin pMax B Q τ : ℝ} (hMin : 0 < pMin) (hB : 0 ≤ B)\n    (hQ : 0 < Q) (hτ : 0 < τ)\n    (hlo : ∀ i, pMin ≤ p i) (hhi : ∀ i, p i ≤ pMax)\n    (ha : ∀ i, a i ≤ B) (henergy : ∑ i, (a i)^2 = Q)\n    (hsmall : τ * B ≤ 2 * Real.log 2 * (pMin * Q)) :\n    (∑ x : Fin n → I, if τ < weightedResidual p a x then ∏ j, p (x j) else 0) ≤\n      Real.exp (-(n : ℝ) * τ^2 / (4 * (pMax * Q)))",
+        "note": "Bounds on each true frequency and each score give the explicit pointwise tail used in Appendix C. Here Q is the squared norm of the score vector."
+      }
+    },
+    {
+      "id": "s008",
+      "note": "The mass of a finite union is bounded by the sum of its indicator masses.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.finite_sample_union",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FiniteScoreControl",
+        "statement": "theorem finite_sample_union [Fintype W] (p : I → ℝ) (hp : ∀ i, 0 ≤ p i) {n : ℕ}\n    (E : W → (Fin n → I) → Prop) [DecidableRel E] :\n    (∑ x, if ∃ w, E w x then ∏ j, p (x j) else 0)\n      ≤ ∑ w, ∑ x, if E w x then ∏ j, p (x j) else 0",
+        "note": "The mass of a finite union is bounded by the sum of its indicator masses."
+      }
+    },
+    {
+      "id": "s009",
+      "note": "The fixed-score tail simultaneously controls every score in a finite net.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.finite_score_tail",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FiniteScoreControl",
+        "statement": "theorem finite_score_tail [Fintype W] (p : I → ℝ) (a : W → I → ℝ)\n    (hp : ∀ i, 0 ≤ p i) (hp₁ : ∑ i, p i = 1)\n    {n : ℕ} (hn : 0 < n) {pMin pMax B Q τ : ℝ} (hMin : 0 < pMin) (hB : 0 ≤ B)\n    (hQ : 0 < Q) (hτ : 0 < τ)\n    (hlo : ∀ i, pMin ≤ p i) (hhi : ∀ i, p i ≤ pMax)\n    (ha : ∀ w i, a w i ≤ B) (henergy : ∀ w, ∑ i, (a w i)^2 = Q)\n    (hsmall : τ * B ≤ 2 * Real.log 2 * (pMin * Q)) :\n    (∑ x : Fin n → I,\n      if ∃ w, τ < weightedResidual p (a w) x then ∏ j, p (x j) else 0) ≤\n        (Fintype.card W : ℝ) * Real.exp (-(n : ℝ) * τ^2 / (4 * (pMax * Q)))",
+        "note": "The fixed-score tail simultaneously controls every score in a finite net."
+      }
+    },
+    {
+      "id": "s010",
+      "note": "Evaluation of the linear empirical score in its scalar sum form.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore_apply",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+        "statement": "theorem bornScore_apply (A : J → Matrix I I ℂ) (η : J → ℝ) (X : Matrix I I ℂ) :\n    bornScore A η X = ∑ k, η k * born (A k) X",
+        "note": "Evaluation of the linear empirical score in its scalar sum form."
+      }
+    },
+    {
+      "id": "s011",
+      "note": "Frequency errors add to zero when the true categorical probabilities do.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.empiricalResidual_sum_zero",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+        "statement": "theorem empiricalResidual_sum_zero [DecidableEq J] (p : J → ℝ) (hp₁ : ∑ i, p i = 1)\n    {n : ℕ} (hn : 0 < n) (x : Fin n → J) : (∑ i, empiricalResidual p x i) = 0",
+        "note": "Frequency errors add to zero when the true categorical probabilities do."
+      }
+    },
+    {
+      "id": "s012",
+      "note": "Hermitian projection produces a Hermitian matrix.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.isHermitian_part",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+        "statement": "theorem isHermitian_part (X : Matrix I I ℂ) : (hermitianPart X).IsHermitian",
+        "note": "Hermitian projection produces a Hermitian matrix."
+      }
+    },
+    {
+      "id": "s013",
+      "note": "The coordinate expression in the design identity is the square of Mathlib's Frobenius norm.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.frobeniusSq_eq_norm_sq",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+        "statement": "theorem frobeniusSq_eq_norm_sq (X : Matrix I I ℂ) : frobeniusSq X = ‖X‖ ^ 2",
+        "note": "The coordinate expression in the design identity is the square of Mathlib's Frobenius norm."
+      }
+    },
+    {
+      "id": "s014",
+      "note": "The centered Hermitian projection has real-diagonal self-adjoint output.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.centeredHermitian_isHermitian",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+        "statement": "theorem centeredHermitian_isHermitian (X : Matrix I I ℂ) : (centeredHermitian X).IsHermitian",
+        "note": "The centered Hermitian projection has real-diagonal self-adjoint output."
+      }
+    },
+    {
+      "id": "s015",
+      "note": "At a nonzero centered projection the direction has unit Frobenius norm.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.unitCentered_norm",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+        "statement": "theorem unitCentered_norm (X : Matrix I I ℂ) (hX : centeredHermitian X ≠ 0) :\n    ‖unitCentered X‖ = 1",
+        "note": "At a nonzero centered projection the direction has unit Frobenius norm."
+      }
+    },
+    {
+      "id": "s016",
+      "note": "For a centered empirical score on any matrix, the normalized direction recovers its score up to the actual Frobenius scale.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore_eq_scaled_unit",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+        "statement": "theorem bornScore_eq_scaled_unit (A : J → Matrix I I ℂ) (η : J → ℝ) (X : Matrix I I ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hη : ∑ k, η k = 0)\n    (c : ℝ) (hc : ∀ k, (A k).trace.re = c) :\n    bornScore A η X = ‖centeredHermitian X‖ * bornScore A η (unitCentered X)",
+        "note": "For a centered empirical score on any matrix, the normalized direction recovers its score up to the actual Frobenius scale."
+      }
+    },
+    {
+      "id": "s017",
+      "note": "A factored net for normalized differences yields a high-probability Frobenius recovery bound for the empirical constrained MPO estimator.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_recovery_tail_of_net",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RecoveryFromNet",
+        "statement": "theorem mpo_recovery_tail_of_net {J W : Type*} [Fintype J] [Nonempty J] [DecidableEq J]\n    [Fintype W] {n d : ℕ} (hd : 0 < d) (r s : Fin (n + 1) → ℕ)\n    (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)\n    (c : ℝ) (hc : ∀ k, (A k).trace.re = c)\n    (truth : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (htruth : truth ∈ mpoFeasible n d r)\n    (p : J → ℝ) (hprob : p = fun k => born (A k) truth)\n    (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1) {M : ℕ} (hM : 0 < M)\n    (estimate : (Fin M → J) → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (hadm : ∀ x, estimate x ∈ mpoFeasible n d r)\n    (hfit : ∀ x, IsMinOn (fitLoss A (fun k => empiricalResidual p x k + p k))\n      (mpoFeasible n d r) (estimate x))\n    (P : ∀ i : Fin n,\n      (Fin d → Fin d → Matrix (Fin (s i.castSucc)) (Fin (s i.succ)) ℂ) → Prop)\n    (select : (Fin M → J) → MpoFactors n d s) (net : W → MpoFactors n d s)\n    (hrep : ∀ x, estimate x - truth = ‖estimate x - truth‖ • mpoMatrix (select x))\n    {ξ : ℝ} (hξ : 0 < ξ) (hhalf : (n : ℝ) * ξ = 1 / 2)\n    (hselect : ∀ x i, P i (select x i)) (hnet : ∀ w i, P i (net w i))\n    (hcover : ∀ T : MpoFactors n d s, (∀ i, P i (T i)) →\n      ∃ w, ∀ i, P i (ξ⁻¹ • (T i - net w i)))\n    (hunit : ∀ T : MpoFactors n d s, (∀ i, P i (T i)) → ‖mpoMatrix T‖ ≤ 1)\n    {pMin pMax B τ : ℝ} (hpMin : 0 < pMin) (hB : 0 ≤ B) (hτ : 0 < τ)\n    (hlo : ∀ k, pMin ≤ p k) (hhi : ∀ k, p k ≤ pMax)\n    (hpoint : ∀ w k, born (A k) (unitCentered (mpoMatrix (net w))) ≤ B)\n    (hsmall : τ * B ≤ 2 * Real.log 2 * (pMin * designScale (Fin n → Fin d) J)) :\n    (∑ x : Fin M → J, if 4 * τ / designScale (Fin n → Fin d) J < ‖estimate x - truth‖\n      then ∏ j, p (x j) else 0) ≤\n        (Fintype.card W : ℝ) *\n          Real.exp (-(M : ℝ) * τ^2 / (4 * (pMax * designScale (Fin n → Fin d) J)))",
+        "note": "A factored net for normalized differences yields a high-probability Frobenius recovery bound for the empirical constrained MPO estimator."
+      }
+    },
+    {
+      "id": "s018",
+      "note": "A design on a positive-dimensional space with a nonempty outcome set has a positive coefficient.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.designScale_pos",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail",
+        "statement": "theorem designScale_pos [Nonempty I] [Nonempty J] : 0 < designScale I J",
+        "note": "A design on a positive-dimensional space with a nonempty outcome set has a positive coefficient."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48643675644 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Local Lean, the ordinary two-dimensional projection consumer, and independent axiom audit passed. Hosted joint candidate verification is pending."
   }
 }
