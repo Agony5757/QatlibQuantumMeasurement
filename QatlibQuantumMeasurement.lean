@@ -29,7 +29,12 @@ public import QatlibQuantumMeasurement.Papers.LinRegTomog13.LeastSquares
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PureStateLoss
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.ConstrainedMPO
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.CountConcentration
+public import QatlibQuantumMeasurement.Papers.MpoTomog24.FiniteScoreControl
+public import QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.MeasurementIsometry
+public import QatlibQuantumMeasurement.Papers.MpoTomog24.NetReduction
+public import QatlibQuantumMeasurement.Papers.MpoTomog24.RecoveryFromNet
+public import QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail
 public import QatlibQuantumMeasurement.Papers.NussCher09.ChernoffMoment
 public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalLimit
 public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk
