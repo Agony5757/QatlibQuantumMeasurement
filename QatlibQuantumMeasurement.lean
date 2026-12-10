@@ -34,6 +34,7 @@ public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
 public import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.InstrumentObstruction
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.PhysicalPair
+public import QatlibQuantumMeasurement.Papers.SeqTomog20.QubitRankOne
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNecessity
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNormalize
