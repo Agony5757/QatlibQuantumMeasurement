@@ -28,7 +28,7 @@
       "statement": "For any sequence of projection tests on tensor copies of two finite-dimensional density operators, the limit inferior of the logarithmic error probability divided by the number of copies is at least the infimum over s in [0,1] of the logarithm of the trace of ρ₀^(1−s)ρ₁^s.",
       "status": "open",
       "lean": [],
-      "gap": "The classical overlap laws and Eq. (12) for arbitrary finite positive semidefinite matrices are verified. The finite moment identity is verified in spectral coordinates. Its connection to operator powers and the tensor-power risk limit are open."
+      "gap": "Equation (11) gives probability laws and Eq. (12) gives the finite projection-test bound for arbitrary density matrices. The corresponding moment equals the trace of actual operator powers and factors on all tensor powers. The probability-law tensor identification and classical Chernoff risk limit remain open."
     },
     {
       "id": "c003",
@@ -126,10 +126,50 @@
         "statement": "theorem chernoff_moment_eq_trace {I : Type*} [Fintype I] [DecidableEq I] (a b : I → ℝ) (U : Matrix I I ℂ)\n    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j) (s : ℝ) (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) :\n    ((∑ i, ∑ j, (a i * Complex.normSq (U i j)) ^ (1 - s) *\n      (b j * Complex.normSq (U i j)) ^ s : ℝ) : ℂ) =\n    Matrix.trace (Matrix.diagonal (fun i => ((a i ^ (1 - s) : ℝ) : ℂ)) *\n      (U * Matrix.diagonal (fun j => ((b j ^ s : ℝ) : ℂ)) * Uᴴ))",
         "note": "The classical overlap moment equals the trace moment in spectral coordinates for 0 ≤ s ≤ 1, with zero to the zero power set to one."
       }
+    },
+    {
+      "id": "s009",
+      "note": "For positive semidefinite matrices the overlap moment equals the trace of their actual functional-calculus real powers on the entire closed interval of parameters.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.OperatorMoment",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.chernoff_moment_eq_operator_trace",
+        "statement": "theorem chernoff_moment_eq_operator_trace {I : Type*} [Fintype I] [DecidableEq I] (ρ σ : Matrix I I ℂ)\n    (hρ : ρ.PosSemidef) (hσ : σ.PosSemidef)\n    (s : ℝ) (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) :\n    let U : Matrix I I ℂ := star (hρ.isHermitian.eigenvectorUnitary : Matrix I I ℂ) *\n      (hσ.isHermitian.eigenvectorUnitary : Matrix I I ℂ)\n    ((∑ i, ∑ j, (hρ.isHermitian.eigenvalues i * Complex.normSq (U i j)) ^ (1 - s) *\n      (hσ.isHermitian.eigenvalues j * Complex.normSq (U i j)) ^ s : ℝ) : ℂ) =\n        Matrix.trace (ρ ^ (1 - s) * σ ^ s)",
+        "note": "For positive semidefinite matrices the overlap moment equals the trace of their actual functional-calculus real powers on the entire closed interval of parameters."
+      }
+    },
+    {
+      "id": "s010",
+      "note": "A nonnegative real matrix power commutes with the Kronecker product of positive semidefinite matrices, including singular factors and exponent zero.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorPower",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.kronecker_rpow",
+        "statement": "theorem kronecker_rpow {I J : Type*} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (A : Matrix I I ℂ) (B : Matrix J J ℂ)\n    (hA : A.PosSemidef) (hB : B.PosSemidef) (t : ℝ) (ht : 0 ≤ t) :\n    (A ⊗ₖ B) ^ t = (A ^ t) ⊗ₖ (B ^ t)",
+        "note": "A nonnegative real matrix power commutes with the Kronecker product of positive semidefinite matrices, including singular factors and exponent zero."
+      }
+    },
+    {
+      "id": "s011",
+      "note": "An arbitrary number of Kronecker copies of a positive semidefinite matrix remains positive semidefinite.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorPower",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies_posSemidef",
+        "statement": "theorem tensorCopies_posSemidef {I : Type*} [Fintype I] (A : Matrix I I ℂ) (hA : A.PosSemidef) (n : ℕ) :\n    (tensorCopies A n).PosSemidef",
+        "note": "An arbitrary number of Kronecker copies of a positive semidefinite matrix remains positive semidefinite."
+      }
+    },
+    {
+      "id": "s012",
+      "note": "The trace of the product of the two real powers on n copies equals the n-th power of the one-copy trace moment.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorPower",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.trace_tensorCopies_rpow",
+        "statement": "theorem trace_tensorCopies_rpow {I : Type*} [Fintype I] [DecidableEq I] (A B : Matrix I I ℂ) (hA : A.PosSemidef) (hB : B.PosSemidef)\n    (s : ℝ) (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) (n : ℕ) :\n    Matrix.trace ((tensorCopies A n) ^ (1 - s) * (tensorCopies B n) ^ s) =\n      (Matrix.trace (A ^ (1 - s) * B ^ s)) ^ n",
+        "note": "The trace of the product of the two real powers on n copies equals the n-th power of the one-copy trace moment."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions run 48575854582 verified the partial implementation, imports, independent axiom audit, ordinary consumers and v4 declaration inventory. The core gaps remain in the claim list."
+    "status": "not_run",
+    "evidence": "The ordinary tensor-moment consumer and source proofs are scheduled for the combined private CI."
   }
 }
