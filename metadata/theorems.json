@@ -1118,6 +1118,36 @@
     "statement": "theorem chernoffMass_on_support : ∀ {I : Type u} [inst : Fintype I] (p q : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    (∀ (i : I), 0 ≤ q i) →\n      ∀ {s : ℝ},\n        0 < s →\n          s < 1 →\n            let J := QatlibQuantumMeasurement.Papers.NussCher09.CommonSupport p q;\n            have x := Fintype.ofFinite J;\n            QatlibQuantumMeasurement.Papers.NussCher09.chernoffMass (fun i => p ↑i) (fun i => q ↑i) s =\n              QatlibQuantumMeasurement.Papers.NussCher09.chernoffMass p q s",
     "statement_sha256": "01ad7a66eee81697cf9fd0cc97a118819eaf19282994f54347dcf969c3e7e101"
   },
+  "QatlibQuantumMeasurement.Papers.NussCher09.chernoff_limit_of_finite_bounds": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/MeasurableApproximation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation",
+    "note": "Nonnegative risks squeezed between a Chernoff moment's power and\nfinite-alphabet overlaps with limiting optimal moment have the same log rate.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s041"
+      }
+    ],
+    "statement": "theorem chernoff_limit_of_finite_bounds : ∀ {I : ℕ → Type u_1} [inst : (k : ℕ) → Fintype (I k)] (p q : (k : ℕ) → I k → ℝ),\n  (∀ (k : ℕ) (i : I k), 0 ≤ p k i) →\n    (∀ (k : ℕ) (i : I k), 0 ≤ q k i) →\n      ∀ (r : ℕ → ℝ),\n        (∀ (n : ℕ), 0 ≤ r n) →\n          ∀ (m : ℝ),\n            0 ≤ m →\n              Filter.Tendsto\n                  (fun k => sInf (QatlibQuantumMeasurement.Papers.NussCher09.chernoffMass (p k) (q k) '' Set.Icc 0 1))\n                  Filter.atTop (nhds m) →\n                (∀ (k n : ℕ), QatlibQuantumMeasurement.Papers.NussCher09.productOverlap (p k) (q k) n ≤ r n) →\n                  (∀ (n : ℕ), r n ≤ m ^ n) →\n                    Filter.Tendsto (fun n => QatlibQuantumMeasurement.Papers.NussCher09.logRiskRate (r n) n)\n                      Filter.atTop (nhds (ENNReal.ofReal m).log)",
+    "statement_sha256": "ba15753aa453203cb05b7bd93c4fa39933809d4ac45b20525bef7787e5ad9801"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.chernoff_minima_tendsto": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/MeasurableApproximation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation",
+    "note": "The minimum of a monotone continuous approximation converges to the\nminimum of its pointwise continuous limit on the compact Chernoff interval.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s040"
+      }
+    ],
+    "statement": "theorem chernoff_minima_tendsto : ∀ (F : ℕ → ℝ → ℝ) (f : ℝ → ℝ),\n  (∀ (k : ℕ), ContinuousOn (F k) (Set.Icc 0 1)) →\n    (∀ t ∈ Set.Icc 0 1, Monotone fun x => F x t) →\n      ContinuousOn f (Set.Icc 0 1) →\n        (∀ t ∈ Set.Icc 0 1, Filter.Tendsto (fun x => F x t) Filter.atTop (nhds (f t))) →\n          Filter.Tendsto (fun k => sInf (F k '' Set.Icc 0 1)) Filter.atTop (nhds (sInf (f '' Set.Icc 0 1)))",
+    "statement_sha256": "b5896f9d06cbdfb9d215b667d7efd9f67d1d1e183c33c9a3ce9502bf2c0cb386"
+  },
   "QatlibQuantumMeasurement.Papers.NussCher09.chernoff_moment_eq_operator_trace": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/OperatorMoment.lean",
     "module": "QatlibQuantumMeasurement.Papers.NussCher09.OperatorMoment",
@@ -1359,6 +1389,36 @@
     ],
     "statement": "theorem logRiskRate_mono : ∀ {a b : ℝ},\n  a ≤ b →\n    ∀ (n : ℕ),\n      QatlibQuantumMeasurement.Papers.NussCher09.logRiskRate a n ≤\n        QatlibQuantumMeasurement.Papers.NussCher09.logRiskRate b n",
     "statement_sha256": "77a84ea26c756658d8c592095d8d336d9bcd6e32a1df76d74687bdda7890ea23"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.measured_overlap_le_inf": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/MeasurableApproximation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation",
+    "note": "The power bound also holds for the infimum of the one-copy moments,\nwhether or not the minimum is attained at a common-support endpoint.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s043"
+      }
+    ],
+    "statement": "theorem measured_overlap_le_inf : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.SigmaFinite μ] (p q : X → ℝ),\n  (∀ (x : X), 0 ≤ p x) →\n    (∀ (x : X), 0 ≤ q x) →\n      MeasureTheory.Integrable p μ →\n        MeasureTheory.Integrable q μ →\n          ∀ (n : ℕ),\n            QatlibQuantumMeasurement.Papers.NussCher09.measuredOverlap μ p q n ≤\n              sInf (QatlibQuantumMeasurement.Papers.NussCher09.measuredMoment μ p q '' Set.Icc 0 1) ^ n",
+    "statement_sha256": "a4d3dd71d690e050a92762460ffcc0a8fe5877a4e2c7a2b5b98d752a3547ef10"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.measured_overlap_le_moment": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/MeasurableApproximation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation",
+    "note": "For integrable densities on any sigma-finite base measure, full product\noverlap is at most the one-copy Chernoff moment to the power of the copy count.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s042"
+      }
+    ],
+    "statement": "theorem measured_overlap_le_moment : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.SigmaFinite μ] (p q : X → ℝ),\n  (∀ (x : X), 0 ≤ p x) →\n    (∀ (x : X), 0 ≤ q x) →\n      MeasureTheory.Integrable p μ →\n        MeasureTheory.Integrable q μ →\n          ∀ {s : ℝ},\n            s ∈ Set.Icc 0 1 →\n              ∀ (n : ℕ),\n                QatlibQuantumMeasurement.Papers.NussCher09.measuredOverlap μ p q n ≤\n                  QatlibQuantumMeasurement.Papers.NussCher09.measuredMoment μ p q s ^ n",
+    "statement_sha256": "25780ff7b9f56f3cfb48f646604db3db17f0e6fae72144a7c08ec29b76adc17b"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.min_mul_normSq_add_le": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/ErrorComparison.lean",
