@@ -3,18 +3,17 @@ module
 public import Mathlib.Analysis.Matrix.PosDef
 public import QatlibQuantumMeasurement.Papers.NussCher09.SpectralProjections
 
+public import QatlibQuantumMeasurement.Concepts.UnitaryOverlap
+
 @[expose] public section
 
 open scoped Matrix ComplexOrder
 
 namespace QatlibQuantumMeasurement.Papers.NussCher09
 
-variable {I : Type*} [Fintype I] [DecidableEq I]
+open QatlibQuantumMeasurement.Concepts.OverlapLaws
 
-private theorem trace_unitary_change
-    (U : Matrix.unitaryGroup I ℂ) (T : Matrix I I ℂ) :
-    Matrix.trace (Unitary.conjStarAlgAut ℂ _ U T) = Matrix.trace T := by
-  rw [Unitary.conjStarAlgAut_apply, Matrix.trace_mul_cycle, Unitary.coe_star_mul_self, one_mul]
+variable {I : Type*} [Fintype I] [DecidableEq I]
 
 /-- The finite quantum-to-classical error comparison of Eq. (12) for arbitrary
 positive semidefinite matrices. Each eigenvalue is weighted by the squared
@@ -45,8 +44,8 @@ theorem error_ge_spectral_overlap (ρ σ P : Matrix I I ℂ)
   have h := projection_error_ge_classical_overlap
     hρ.isHermitian.eigenvalues hσ.isHermitian.eigenvalues
     hρ.eigenvalues_nonneg hσ.eigenvalues_nonneg (e P) V V.prop hP' hPP'
-  rw [← hρ', ← hσ', ← map_mul, trace_unitary_change, ← map_one e, ← map_sub,
-    ← map_mul, trace_unitary_change] at h
+  rw [← hρ', ← hσ', ← map_mul, trace_conj_unitary, ← map_one e, ← map_sub,
+    ← map_mul, trace_conj_unitary] at h
   exact h
 
 end QatlibQuantumMeasurement.Papers.NussCher09

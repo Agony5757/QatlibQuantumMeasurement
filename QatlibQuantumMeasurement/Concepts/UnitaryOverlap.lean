@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Basic.Complex.BigOperators
+public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.UnitaryGroup
 
 @[expose] public section
@@ -8,6 +9,12 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 open scoped Matrix
 
 namespace QatlibQuantumMeasurement.Concepts.OverlapLaws
+
+/-- Changing coordinates by a unitary basis matrix preserves trace. -/
+theorem trace_conj_unitary {I : Type*} [Fintype I] [DecidableEq I]
+    (V : Matrix.unitaryGroup I ℂ) (A : Matrix I I ℂ) :
+    Matrix.trace (Unitary.conjStarAlgAut ℂ _ V A) = Matrix.trace A := by
+  rw [Unitary.conjStarAlgAut_apply, Matrix.trace_mul_cycle, Unitary.coe_star_mul_self, one_mul]
 
 /-- The squared complex entries in a row of a unitary matrix sum to one. -/
 theorem sum_normSq_row {I : Type*} [Fintype I] [DecidableEq I]

@@ -18,8 +18,10 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PureStateLoss
 public import QatlibQuantumMeasurement.Papers.NussCher09.ChernoffMoment
 public import QatlibQuantumMeasurement.Papers.NussCher09.ErrorComparison
 public import QatlibQuantumMeasurement.Papers.NussCher09.GeneralProjection
+public import QatlibQuantumMeasurement.Papers.NussCher09.OperatorMoment
 public import QatlibQuantumMeasurement.Papers.NussCher09.SpectralNormalization
 public import QatlibQuantumMeasurement.Papers.NussCher09.SpectralProjections
+public import QatlibQuantumMeasurement.Papers.NussCher09.TensorPower
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
 public import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
