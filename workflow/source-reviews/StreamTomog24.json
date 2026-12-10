@@ -1,0 +1,193 @@
+{
+  "paper_id": "2410.16220v2",
+  "source": {
+    "url": "https://arxiv.org/abs/2410.16220v2",
+    "kind": "paper",
+    "version": "v2",
+    "sha256": "ff17d00dc60329ffab4d2968acd34f8396646e71d8f36495747dda6fdfe88e5b"
+  },
+  "status": "first_partial_snapshot_checked_locally",
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Appendix A, Lemma 21, p. 17",
+      "statement": "The number of distributions of n boxes into r ordered groups allowing empty groups is at most (n+1)^(r−1), for r≥1.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StreamTomog24.weakComposition_succ_card_le",
+          "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels",
+          "statement": "theorem weakComposition_succ_card_le (n r : ℕ) :\n    Fintype.card (WeakComposition n (r+1)) ≤ (n+1)^r",
+          "note": "The final part is determined by the total and all preceding parts. This is the box-grouping count in Appendix A, Lemma 21."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Lemma 1, Eq. (37), p. 7",
+      "statement": "The set of Young diagrams of n boxes with at most r rows has at most (n+1)^r elements.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StreamTomog24.youngLabel_card_le",
+          "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels",
+          "statement": "theorem youngLabel_card_le (n r : ℕ) : Nat.card (YoungLabel n r) ≤ (n+1)^r",
+          "note": "The number of Young labels of n boxes with at most r nonzero rows is at most (n+1)^r (Eq. (37))."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "Appendix A, proof of Lemma 1, p. 17",
+      "statement": "For a Young diagram of n boxes and at most r rows, the set of semistandard tableaux with entries in an alphabet of size d has cardinality at most (n+1)^(dr).",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StreamTomog24.semistandardTableau_card_le",
+          "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels",
+          "statement": "theorem semistandardTableau_card_le {n r : ℕ} (shape : YoungLabel n r) (d : ℕ) :\n    Nat.card (BoundedTableau shape.val d) ≤ (n+1)^(d*r)",
+          "note": "The number of semistandard tableaux of a rank-r Young label on d letters is at most (n+1)^(d*r). Each row is determined by its letter counts."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "Lemma 1, Eq. (38), p. 7",
+      "statement": "The dimension of the U(d) irreducible representation associated with a Young diagram of n boxes and at most r rows is at most (n+1)^(dr).",
+      "status": "open",
+      "lean": [],
+      "gap": "The concrete U(d) representation and its tableau basis equivalence are still missing."
+    },
+    {
+      "id": "c005",
+      "locator": "Lemma 10, Eq. (72), p. 9",
+      "statement": "For the source's allowed discretizing set S, the operators N_(S,η)(U) form the finite Schur-block measurement after the failure outcome is added.",
+      "status": "open",
+      "lean": [],
+      "gap": "The finite POVM constructor is available for any positive effect family satisfying the upper operator bound. Its instantiation for the concrete S requires the Schur-block effects and the supplied discretization witness."
+    },
+    {
+      "id": "c006",
+      "locator": "Lemma 10, Eq. (73), p. 9",
+      "statement": "Given positive unscaled effects whose sum lies between (1−η)I and (1+η)I, the failure effect of their normalized completion is at most [2η/(1+η)]I.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StreamTomog24.discreteSchurPOVM_failure_effect_le",
+          "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.DiscretePOVM",
+          "statement": "theorem discreteSchurPOVM_failure_effect_le (E : O → HermitianMat H ℂ) (η : ℝ) (hη : 0 ≤ η)\n    (hPos : ∀ o, 0 ≤ E o) (hUpper : (∑ o, E o) ≤ (1+η) • (1 : HermitianMat H ℂ))\n    (hLower : (1-η) • (1 : HermitianMat H ℂ) ≤ ∑ o, E o) :\n    (discreteSchurPOVM E η hη hPos hUpper).mats none ≤\n      (2*η/(1+η)) • (1 : HermitianMat H ℂ)",
+          "note": "The lower bound on the unnormalized effect sum bounds the failure effect by 2η/(1+η) times the identity, as in Eq. (73)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c007",
+      "locator": "Lemma 13, Eqs. (87)–(88), p. 11",
+      "statement": "For a given positive Schur block of positive mass, multiplying its normalized conditional Born probability by the mass of that block gives the unnormalized joint Born probability.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StreamTomog24.schur_block_born_probability",
+          "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.SchurProbabilities",
+          "statement": "theorem schur_block_born_probability {I H : Type*} [Fintype I] [Fintype H]\n    [DecidableEq I] (q N : Matrix H H ℂ) (hq : q.PosSemidef) :\n    born ((1 : Matrix I I ℂ) ⊗ₖ N) ((1 : Matrix I I ℂ) ⊗ₖ q) =\n      ((Fintype.card I : ℝ) * q.trace.re) *\n        (if q.trace.re = 0 then 0 else born N (q.trace.re⁻¹ • q))",
+          "note": "In a Schur block, the conditional Born probability multiplied by the block weight agrees with the corresponding joint effect. A zero-weight block makes no contribution."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c008",
+      "locator": "Lemma 17, Eq. (113), p. 13",
+      "statement": "Given the two-sided operator sandwich for the effects, every density-state input has failure probability at most 2η/(1+η).",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StreamTomog24.discreteSchurPOVM_failure_probability_le",
+          "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.DiscretePOVM",
+          "statement": "theorem discreteSchurPOVM_failure_probability_le [DecidableEq O]\n    (E : O → HermitianMat H ℂ) (η : ℝ) (hη : 0 ≤ η)\n    (hPos : ∀ o, 0 ≤ E o) (hUpper : (∑ o, E o) ≤ (1+η) • (1 : HermitianMat H ℂ))\n    (hLower : (1-η) • (1 : HermitianMat H ℂ) ≤ ∑ o, E o) (ρ : MState H) :\n    ((discreteSchurPOVM E η hη hPos hUpper).measure ρ) none ≤ 2*η/(1+η)",
+          "note": "The probability of the failure outcome of the discrete Schur POVM is at most 2η/(1+η) for every input density state."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c009",
+      "locator": "Lemma 17, Eq. (112), p. 13",
+      "statement": "The protocol's conditional mean squared trace-norm error on successful outcomes is bounded by 8r(d+ηn)/[(1−η)n].",
+      "status": "open",
+      "lean": [],
+      "gap": "The continuous Schur moment identity and its comparison with the discrete measurement for the actual protocol remain open."
+    },
+    {
+      "id": "c010",
+      "locator": "Corollary 18, proof and Eq. (130), p. 14",
+      "statement": "For a trace-norm target ε in (0,1], taking n≥900dr/ε² and η=ε²/(1200r) gives one-trial success probability at least 15/16 once the source's statistical moment and failure-outcome bounds hold.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StreamTomog24.finite_trace_accuracy_of_second_moment",
+          "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.TraceAccuracy",
+          "statement": "theorem finite_trace_accuracy_of_second_moment {Ω : Type*} [Fintype Ω]\n    (p : Option Ω → ℝ) (hNonneg : ∀ w, 0 ≤ p w) (hMass : ∑ w, p w = 1) (cost : Ω → ℝ)\n    {d r n ε : ℝ} (hr : 1 ≤ r) (hn : 0 < n) (hε : 0 < ε) (hε₁ : ε ≤ 1)\n    (hsample : 900*d*r/ε^2 ≤ n)\n    (hFail : let η",
+          "note": "The second-moment estimate and a separate failure flag imply at least 15/16 success for the source's explicit trace-accuracy parameter choice."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c011",
+      "locator": "Corollary 18, Eq. (127), p. 13",
+      "statement": "As printed, the probability of trace-norm error at most ε is at most 1−ξ for the stated setting of the protocol.",
+      "status": "open",
+      "lean": [],
+      "gap": "The direction of the displayed inequality conflicts with Eq. (131) in the proof. See erratum e001."
+    },
+    {
+      "id": "c012",
+      "locator": "Theorem 15, Eq. (100), p. 12",
+      "statement": "At constant failure probability the streaming algorithm achieves infidelity δ with O((dr/δ) ln(d/δ)) copies and O(dr ln(d/δ)) qubits of working memory.",
+      "status": "open",
+      "lean": [],
+      "gap": "The concrete rank-aware streaming instrument, discretization, infidelity bound, and quantum workspace analysis are open."
+    },
+    {
+      "id": "c013",
+      "locator": "Theorem 19, Eq. (132), p. 14",
+      "statement": "At constant failure probability the streaming algorithm achieves trace-norm accuracy ε with O(dr/ε²) copies and O(dr ln(d/ε)) qubits of working memory.",
+      "status": "open",
+      "lean": [],
+      "gap": "The finite arithmetic and count estimates are proved; the concrete protocol, its moment bound and realized workspace remain open."
+    },
+    {
+      "id": "c014",
+      "locator": "Appendix C, Lemma 26, pp. 18–19",
+      "statement": "For a fixed failure projector, if the exact unitary has failure probability at most ξ and the approximate unitary is at operator distance at most ξ, the approximate failure probability is at most 3ξ.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StreamTomog24.approximate_failure_probability_le",
+          "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.ImplementationError",
+          "statement": "theorem approximate_failure_probability_le (U V ρ E : Matrix I I ℂ) {ξ : ℝ}\n    (hU : U ∈ Matrix.unitaryGroup I ℂ) (hV : V ∈ Matrix.unitaryGroup I ℂ)\n    (hρ : ρ.PosSemidef) (htr : ρ.trace = 1) (hEH : E.IsHermitian) (hE : E*E = E)\n    (hApprox : ‖V-U‖ ≤ ξ)\n    (hExact : born E (U*ρ*Uᴴ) ≤ ξ) :\n    born E (V*ρ*Vᴴ) ≤ 3*ξ",
+          "note": "A failure projector with exact probability at most ξ has approximate probability at most 3ξ when the implementing unitary is ξ-close in operator norm."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c015",
+      "locator": "Appendix C, Lemmas 26–27, pp. 18–19",
+      "statement": "For ξ<1/12 the perturbed run can be amplified by a constant number of repetitions, and the finite measurement used by the protocol can be implemented by the stated unitary synthesis.",
+      "status": "open",
+      "lean": [],
+      "gap": "The unitary perturbation inequality is available. The source's repetition estimator and implementation cost still require formalization."
+    }
+  ],
+  "evidence": {
+    "lean_commit": "3746590c186fc78c0e5a031373218f5b25065ec5",
+    "consumer_path": "verification/StreamingTomogConsumer.lean",
+    "scope": "This partial implementation proves the finite label and tableau counts, completes a positive finite effect family with a failure outcome, proves the algebraic Schur-block Born formula, derives a constant-error tail from the specified moment and failure bounds, and proves robustness of a projective failure event to an approximate unitary. The concrete Schur-Weyl basis and streaming transformation, the discretization witness, and the protocol's statistical bounds and end-to-end resource bounds remain open."
+  }
+}
