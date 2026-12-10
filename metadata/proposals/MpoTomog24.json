@@ -77,9 +77,16 @@
       "id": "c005",
       "locator": "Theorem 2, Eqs. (20)–(22)",
       "statement": "With design order satisfying the stated moment threshold, sufficiently many samples of the design POVM yield a high-probability Frobenius guarantee with no dependence on the smallest and largest Born probability parameters.",
-      "status": "open",
-      "gap": "The spherical tensor-moment identity now yields the signed high moments, variance bounds and a fixed-direction tail. The remaining steps transfer the tail through the factored net and convert the estimator bound into Eq. (22).",
-      "lean": []
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_general_design_sample_rate",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.GeneralDesignRecovery",
+          "statement": "theorem mpo_general_design_sample_rate {J : Type*} [Fintype J] [Nonempty J] [DecidableEq J]\n    {n d R t M : ℕ} (hn : 2 ≤ n+1) (hd : 0 < d)\n    (hDim : 2 ≤ Fintype.card (Fin (n+1) → Fin d)) (ht : 6 ≤ t) (hM : 0 < M)\n    (r : Fin (n+2) → ℕ) (hR : ∀ i, r i ≤ R)\n    (P : J → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hP : ∀ k, (P k).PosSemidef) (hPtr : ∀ k, (P k).trace = 1)\n    (hDesign : UniformTensorMoments t P)\n    (truth : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hTruth : truth ∈ mpoFeasible (n+1) d r) (hPSD : truth.PosSemidef)\n    (estimate : (Fin M → J) → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hAdm : ∀ x, estimate x ∈ mpoFeasible (n+1) d r)\n    (hFit : ∀ x, IsMinOn (fitLoss (sphericalEffect P)\n      (fun k => empiricalResidual (fun j => born (sphericalEffect P j) truth) x k +\n        born (sphericalEffect P k) truth))\n      (mpoFeasible (n+1) d r) (estimate x))\n    {β : ℝ} (hβ : 0 ≤ β)\n    (hCount : (2160 : ℝ)^2 * (768 * sphericalRecoveryScale (n+1) d R) ≤ M)\n    (hOrder : let δ",
+          "note": "Theorem 2 for at least two sites and a nontrivial measurement dimension. An explicit sample threshold and the design order give the stated Frobenius scaling and exponential failure probability."
+        }
+      ]
     },
     {
       "id": "c006",
@@ -1216,10 +1223,80 @@
         "statement": "theorem spherical_born_sample_tail {m t M : ℕ} (ht : m+6 ≤ t) (hd : 2 ≤ Fintype.card I)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).PosSemidef) (hDesign : UniformTensorMoments t P)\n    (X R : Matrix I I ℂ) (hX : X.IsHermitian) (hXtr : X.trace = 0) (hXnorm : ‖X‖ = 1)\n    (hR : R.PosSemidef) (hRtr : R.trace = 1) {δ β : ℝ} (hδ : 0 < δ) (hδmax : δ ≤ 1/2160)\n    (hβ : 0 ≤ β) (hOrder : 2*((3*δ/2)*β) ≤ (m : ℝ)*Real.log (1/(4*(3*δ/2))))\n    (hBound : ∀ k, |(Fintype.card I : ℝ) * born (P k) X| ≤ β) :\n    let p",
         "note": "With the spherical moment identity, a fixed normalized traceless direction has an explicit categorical upper tail. The hypotheses depend on the coherence and design order, even when some Born weights vanish."
       }
+    },
+    {
+      "id": "s079",
+      "note": "The linear matrix score agrees with its weighted residual form.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore_residual_eq",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail",
+        "statement": "theorem bornScore_residual_eq (A : J → Matrix I I ℂ) (p : J → ℝ)\n    {M : ℕ} (x : Fin M → J) (Y : Matrix I I ℂ) :\n    bornScore A (empiricalResidual p x) Y = weightedResidual p (fun k => born (A k) Y) x",
+        "note": "The linear matrix score agrees with its weighted residual form."
+      }
+    },
+    {
+      "id": "s080",
+      "note": "A uniform pointwise tail on the factor net bounds directions chosen using the very same data. The admissible factor set only needs to contract into the Frobenius unit ball and admit the stated factorwise net.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_uniform_score_tail_of_pointwise",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail",
+        "statement": "theorem mpo_uniform_score_tail_of_pointwise {n d : ℕ} {r : Fin (n + 1) → ℕ}\n    {W : Type*} [Fintype W]\n    (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (p : J → ℝ) (hp : ∀ k, 0 ≤ p k) {M : ℕ}\n    (P : ∀ i : Fin n,\n      (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ) → Prop)\n    (net : W → MpoFactors n d r) (select : (Fin M → J) → MpoFactors n d r)\n    {ξ : ℝ} (hξ : 0 < ξ) (hhalf : (n : ℝ) * ξ = 1 / 2)\n    (hselect : ∀ x i, P i (select x i)) (hnet : ∀ w i, P i (net w i))\n    (hcover : ∀ T : MpoFactors n d r, (∀ i, P i (T i)) →\n      ∃ w, ∀ i, P i (ξ⁻¹ • (T i - net w i)))\n    (hunit : ∀ T : MpoFactors n d r, (∀ i, P i (T i)) → ‖mpoMatrix T‖ ≤ 1)\n    {τ U : ℝ} (hpoint : ∀ w,\n      (∑ x : Fin M → J, if τ < bornScore A (empiricalResidual p x) (mpoMatrix (net w))\n        then ∏ j, p (x j) else 0) ≤ U) :\n    (∑ x : Fin M → J, if 2 * τ < bornScore A (empiricalResidual p x) (mpoMatrix (select x))\n      then ∏ j, p (x j) else 0) ≤ (Fintype.card W : ℝ) * U",
+        "note": "A uniform pointwise tail on the factor net bounds directions chosen using the very same data. The admissible factor set only needs to contract into the Frobenius unit ball and admit the stated factorwise net."
+      }
+    },
+    {
+      "id": "s081",
+      "note": "A tail bound on the chosen normalized differences yields the corresponding Frobenius recovery bound for the empirical constrained MPO estimator.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_recovery_tail_from_score",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RecoveryFromNet",
+        "statement": "theorem mpo_recovery_tail_from_score {J : Type*} [Fintype J] [Nonempty J] [DecidableEq J]\n    {n d : ℕ} (hd : 0 < d) (r s : Fin (n + 1) → ℕ)\n    (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)\n    (truth : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (htruth : truth ∈ mpoFeasible n d r)\n    (p : J → ℝ) (hprob : p = fun k => born (A k) truth)\n    (hp : ∀ k, 0 ≤ p k) {M : ℕ}\n    (estimate : (Fin M → J) → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (hadm : ∀ x, estimate x ∈ mpoFeasible n d r)\n    (hfit : ∀ x, IsMinOn (fitLoss A (fun k => empiricalResidual p x k + p k))\n      (mpoFeasible n d r) (estimate x))\n    (select : (Fin M → J) → MpoFactors n d s)\n    (hrep : ∀ x, estimate x - truth = ‖estimate x - truth‖ • mpoMatrix (select x))\n    {τ U : ℝ} (hτ : 0 < τ)\n    (hscore :\n      (∑ x : Fin M → J, if 2 * τ < bornScore A (empiricalResidual p x) (mpoMatrix (select x))\n        then ∏ j, p (x j) else 0) ≤ U) :\n    (∑ x : Fin M → J, if 4 * τ / designScale (Fin n → Fin d) J < ‖estimate x - truth‖\n      then ∏ j, p (x j) else 0) ≤ U",
+        "note": "A tail bound on the chosen normalized differences yields the corresponding Frobenius recovery bound for the empirical constrained MPO estimator."
+      }
+    },
+    {
+      "id": "s082",
+      "note": "For chains of length at least two, the logarithmic net size is comparable with the paper's n d² R² log n factor.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.entropy_between",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RecoveryScaling",
+        "statement": "theorem entropy_between {n d R : ℕ} (hn : 2 ≤ n) :\n    8 * (n : ℝ) * (d : ℝ)^2 * (R : ℝ)^2 * Real.log n ≤ mpoEntropy n d (2*R) ∧\n      mpoEntropy n d (2*R) ≤ 32 * (n : ℝ) * (d : ℝ)^2 * (R : ℝ)^2 * Real.log n",
+        "note": "For chains of length at least two, the logarithmic net size is comparable with the paper's n d² R² log n factor."
+      }
+    },
+    {
+      "id": "s083",
+      "note": "The spherical effects all have the same trace when the projectors have unit trace.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.sphericalEffect_trace_re",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.GeneralDesignRecovery",
+        "statement": "theorem sphericalEffect_trace_re {I J : Type*} [Fintype I] [Fintype J]\n    (P : J → Matrix I I ℂ) (htr : ∀ k, (P k).trace = 1) (k : J) :\n    (sphericalEffect P k).trace.re = (Fintype.card I : ℝ) / (Fintype.card J : ℝ)",
+        "note": "The spherical effects all have the same trace when the projectors have unit trace."
+      }
+    },
+    {
+      "id": "s084",
+      "note": "A fixed matrix in the Frobenius unit ball obeys the spherical-design score tail whenever its normalized Hermitian traceless direction obeys the coherence cap.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.raw_matrix_spherical_tail",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.GeneralDesignRecovery",
+        "statement": "theorem raw_matrix_spherical_tail {I J : Type*}\n    [Fintype I] [Nonempty I] [DecidableEq I] [Fintype J] [Nonempty J] [DecidableEq J]\n    {m t M : ℕ} (ht : m+6 ≤ t) (hd : 2 ≤ Fintype.card I) (hM : 0 < M)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).PosSemidef)\n    (hPtr : ∀ k, (P k).trace = 1) (hDesign : UniformTensorMoments t P)\n    (X R : Matrix I I ℂ) (hX : ‖X‖ ≤ 1) (hR : R.PosSemidef) (hRtr : R.trace = 1)\n    {δ β : ℝ} (hδ : 0 < δ) (hδmax : δ ≤ 1/2160) (hβ : 0 ≤ β)\n    (hOrder : 2*((3*δ/2)*β) ≤ (m : ℝ)*Real.log (1/(4*(3*δ/2))))\n    (hBound : ∀ k, |(Fintype.card I : ℝ) * born (P k) (unitCentered X)| ≤ β) :\n    let A",
+        "note": "A fixed matrix in the Frobenius unit ball obeys the spherical-design score tail whenever its normalized Hermitian traceless direction obeys the coherence cap."
+      }
+    },
+    {
+      "id": "s085",
+      "note": "The general-design categorical score tail applies to the actual constrained MPO estimate, using its normalized differences on the factor net.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_spherical_recovery_at_threshold",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.GeneralDesignRecovery",
+        "statement": "theorem mpo_spherical_recovery_at_threshold {J : Type*} [Fintype J] [Nonempty J] [DecidableEq J]\n    {n d R m t M : ℕ} (hd : 0 < d) (hDim : 2 ≤ Fintype.card (Fin (n+1) → Fin d))\n    (ht : m+6 ≤ t) (hM : 0 < M) (r : Fin (n+2) → ℕ) (hR : ∀ i, r i ≤ R)\n    (P : J → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hP : ∀ k, (P k).PosSemidef) (hPtr : ∀ k, (P k).trace = 1)\n    (hDesign : UniformTensorMoments t P)\n    (truth : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hTruth : truth ∈ mpoFeasible (n+1) d r) (hPSD : truth.PosSemidef)\n    (estimate : (Fin M → J) → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hAdm : ∀ x, estimate x ∈ mpoFeasible (n+1) d r)\n    (hFit : ∀ x, IsMinOn (fitLoss (sphericalEffect P)\n      (fun k => empiricalResidual (fun j => born (sphericalEffect P j) truth) x k +\n        born (sphericalEffect P k) truth))\n      (mpoFeasible (n+1) d r) (estimate x))\n    {δ β : ℝ} (hδ : 0 < δ) (hδmax : δ ≤ 1/2160) (hβ : 0 ≤ β)\n    (hOrder : 2*((3*δ/2)*β) ≤ (m : ℝ) * Real.log (1/(4*(3*δ/2))))\n    (hCoherence : ∀ Y : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ,\n      Y.IsHermitian → Y.trace = 0 → ‖Y‖ = 1 → HasMpoBondProfile (fun i => 4*r i+1) Y →\n      ∀ k, |(Fintype.card (Fin (n+1) → Fin d) : ℝ) * born (P k) Y| ≤ β) :\n    (∑ x : Fin M → J, if 6*δ < ‖estimate x - truth‖\n      then ∏ j, born (sphericalEffect P (x j)) truth else 0) ≤\n      Real.exp (mpoEntropy (n+1) d (2*R) - (M : ℝ) * δ^2/12)",
+        "note": "The general-design categorical score tail applies to the actual constrained MPO estimate, using its normalized differences on the factor net."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48662888285 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, lint, a two-qubit ordinary consumer and an independent axiom audit passed. Hosted joint validation is pending."
   }
 }

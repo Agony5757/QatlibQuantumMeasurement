@@ -4,7 +4,7 @@
     "url": "https://arxiv.org/abs/2410.02583v5",
     "sha256": "1be64e2e86d3ccb3880b3e65feddf9d5b3dd6dd9202bee316ae4dff061eb4460"
   },
-  "status": "spherical_design_moments_and_pointwise_tail_checked_locally",
+  "status": "general_design_full_recovery_checked_locally",
   "core_targets": [
     {
       "id": "c001",
@@ -76,9 +76,16 @@
       "id": "c005",
       "locator": "Theorem 2, Eqs. (20)–(22)",
       "statement": "With design order satisfying the stated moment threshold, sufficiently many samples of the design POVM yield a high-probability Frobenius guarantee with no dependence on the smallest and largest Born probability parameters.",
-      "status": "open",
-      "gap": "The spherical tensor-moment identity now yields the signed high moments, variance bounds and a fixed-direction tail. The remaining steps transfer the tail through the factored net and convert the estimator bound into Eq. (22).",
-      "lean": []
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_general_design_sample_rate",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.GeneralDesignRecovery",
+          "statement": "theorem mpo_general_design_sample_rate {J : Type*} [Fintype J] [Nonempty J] [DecidableEq J]\n    {n d R t M : ℕ} (hn : 2 ≤ n+1) (hd : 0 < d)\n    (hDim : 2 ≤ Fintype.card (Fin (n+1) → Fin d)) (ht : 6 ≤ t) (hM : 0 < M)\n    (r : Fin (n+2) → ℕ) (hR : ∀ i, r i ≤ R)\n    (P : J → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hP : ∀ k, (P k).PosSemidef) (hPtr : ∀ k, (P k).trace = 1)\n    (hDesign : UniformTensorMoments t P)\n    (truth : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hTruth : truth ∈ mpoFeasible (n+1) d r) (hPSD : truth.PosSemidef)\n    (estimate : (Fin M → J) → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hAdm : ∀ x, estimate x ∈ mpoFeasible (n+1) d r)\n    (hFit : ∀ x, IsMinOn (fitLoss (sphericalEffect P)\n      (fun k => empiricalResidual (fun j => born (sphericalEffect P j) truth) x k +\n        born (sphericalEffect P k) truth))\n      (mpoFeasible (n+1) d r) (estimate x))\n    {β : ℝ} (hβ : 0 ≤ β)\n    (hCount : (2160 : ℝ)^2 * (768 * sphericalRecoveryScale (n+1) d R) ≤ M)\n    (hOrder : let δ",
+          "note": "Theorem 2 for at least two sites and a nontrivial measurement dimension. An explicit sample threshold and the design order give the stated Frobenius scaling and exponential failure probability."
+        }
+      ]
     },
     {
       "id": "c006",
@@ -436,8 +443,8 @@
     }
   ],
   "evidence": {
-    "lean_commit": "28573504fc2d1d93c89c2679072dd5dc01c69f17",
-    "consumer_path": "verification/MpoSphericalConsumer.lean",
-    "scope": "Theorem 1 remains proved in the previously recorded scope. For Theorem 2, the finite spherical tensor identity now gives the signed high moments and the unit score variance bounds under the true Born law. The normalized measurement yields the ordinary two-copy isometry, and a fixed direction satisfies the order-dependent categorical tail. Applying that tail uniformly to the factored net and converting it to the estimator's explicit error guarantee remain open. Trace-norm and optimization results remain open."
+    "lean_commit": "eedb06a6860287c62d3663c019d5ffca6e7bdaaa",
+    "consumer_path": "verification/MpoGeneralDesignConsumer.lean",
+    "scope": "Theorems 1 and 2 are proved for chains of at least two sites, with the general-design bound stated in measurement dimension at least two. Theorem 1 uses positive minimum Born probability; the general-design guarantee also covers zero category weights. The normalized spherical tensor identity provides both the second-moment isometry and the higher moments used for the order-dependent tail. The empirical estimator uses the actual fixed bond profile and the source's pointwise coherence cap. Trace-norm and optimization guarantees remain open."
   }
 }
