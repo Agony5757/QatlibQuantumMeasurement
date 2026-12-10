@@ -1,0 +1,126 @@
+{
+  "paper_id": "1206.4145v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1206.4145v1",
+    "sha256": "030f9116fe8ebb447a6d0c7251b482634ac246bdf9315dc4eba81bba3e6ca105"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Eq. (6)",
+      "statement": "If the sum of the conclusive effects is positive definite, conjugating them by the inverse square root of that sum gives a two-outcome POVM.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction",
+          "fqn": "QatlibQuantumMeasurement.Papers.FrioFixed12.whiten_of_posDef",
+          "statement": "theorem whiten_of_posDef {d : ℕ} (E F : Operator d) (hE : E.PosSemidef) (hF : F.PosSemidef)\n    (hEF : (E + F).PosDef) :\n    ∃ K : (Operator d)ˣ, (K : Operator d) = CFC.sqrt (E + F) ∧\n      (transformedEffect K E).PosSemidef ∧ (transformedEffect K F).PosSemidef ∧\n      transformedEffect K E + transformedEffect K F = 1",
+          "note": "The positive square root of the conclusive part is invertible and its inverse transforms the conclusive effects into a normalized binary POVM."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Eq. (7), with Eq. (3)",
+      "statement": "Conditioning the original ensemble on a conclusive outcome gives square-root-filtered density operators and priors reweighted by the filter survival masses, with total mass equal to one minus the inconclusive probability.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction",
+          "fqn": "QatlibQuantumMeasurement.Papers.FrioFixed12.conclusiveMass_pos",
+          "statement": "theorem conclusiveMass_pos {d : ℕ} (K : (Operator d)ˣ) (X : Operator d) (hX : IsDensityOperator X) :\n    0 < conclusiveMass K X",
+          "note": "A normalized density state has strictly positive passing mass for an invertible conclusive filter."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction",
+          "fqn": "QatlibQuantumMeasurement.Papers.FrioFixed12.conditionalState_density",
+          "statement": "theorem conditionalState_density {d : ℕ} (K : (Operator d)ˣ) (X : Operator d) (hX : IsDensityOperator X) :\n    IsDensityOperator (conditionalState K X)",
+          "note": "Dividing the filtered state by its passing mass produces a positive trace-one state."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction",
+          "fqn": "QatlibQuantumMeasurement.Papers.FrioFixed12.conclusiveWeight_eq_one_sub",
+          "statement": "theorem conclusiveWeight_eq_one_sub {d : ℕ} (K : (Operator d)ˣ) (X Y R : Operator d)\n    (hX : IsDensityOperator X) (hY : IsDensityOperator Y)\n    (hK : (K : Operator d)ᴴ * (K : Operator d) + R = 1) (p : ℝ) :\n    p * conclusiveMass K X + (1 - p) * conclusiveMass K Y =\n      1 - (p * (X * R).trace.re + (1 - p) * (Y * R).trace.re)",
+          "note": "The sum of the two prior-weighted passing masses equals one minus the actual ensemble failure probability."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "Eq. (8) and the fixed-filter minimum-error reduction",
+      "statement": "For a fixed invertible conclusive filter the original attainable error values agree with those of the conditional binary problem multiplied by the total passing probability.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction",
+          "fqn": "QatlibQuantumMeasurement.Papers.FrioFixed12.conditionalBorn_scale",
+          "statement": "theorem conditionalBorn_scale {d : ℕ} (K : (Operator d)ˣ) (X E : Operator d) (hX : IsDensityOperator X)\n    (prior total : ℝ) (hTotal : 0 < total) :\n    total * ((prior * conclusiveMass K X / total) *\n      (conditionalState K X * transformedEffect K E).trace.re) =\n      prior * (X * E).trace.re",
+          "note": "Each conditional Born contribution with its reweighted prior recovers the original weight after multiplication by the passing mass."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction",
+          "fqn": "QatlibQuantumMeasurement.Papers.FrioFixed12.fixed_filter_error_values",
+          "statement": "theorem fixed_filter_error_values {d : ℕ} (K : (Operator d)ˣ) (X Y : Operator d)\n    (hX : IsDensityOperator X) (hY : IsDensityOperator Y) (p : ℝ)\n    (hp : 0 ≤ p) (hp1 : p ≤ 1) :\n    let total := p * conclusiveMass K X + (1-p) * conclusiveMass K Y\n    {r : ℝ | ∃ E F : Operator d, E.PosSemidef ∧ F.PosSemidef ∧\n      E + F = (K : Operator d)ᴴ * (K : Operator d) ∧\n      p * (X * F).trace.re + (1-p) * (Y * E).trace.re = r} =\n    {r : ℝ | ∃ E F : Operator d, E.PosSemidef ∧ F.PosSemidef ∧ E + F = 1 ∧\n      total * ((p * conclusiveMass K X / total) * (conditionalState K X * F).trace.re +\n        ((1-p) * conclusiveMass K Y / total) * (conditionalState K Y * E).trace.re) = r}",
+          "note": "At fixed invertible filter the feasible original error values are exactly the scaled conditional binary error values, in both directions."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "Eq. (4) and Eq. (5)",
+      "statement": "The optimal error as a function of the inconclusive rate is convex and has the critical-rate linear high-inconclusive segment described in the paper.",
+      "status": "open",
+      "lean": [],
+      "gap": "Beyond the fixed-scope Lean fragment checked for this snapshot."
+    },
+    {
+      "id": "c005",
+      "locator": "Two-pure-state solution and the discussion after Eq. (12)",
+      "statement": "In the pure-state example the optimal error follows the stated prior and inconclusive-rate regimes, including the singular conclusive projector case.",
+      "status": "open",
+      "lean": [],
+      "gap": "Beyond the fixed-scope Lean fragment checked for this snapshot."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "The Born trace is invariant when the invertible filter and its inverse are moved to opposite sides of the state-effect pairing.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction",
+        "fqn": "QatlibQuantumMeasurement.Papers.FrioFixed12.trace_filtered_effect",
+        "statement": "theorem trace_filtered_effect {d : ℕ} (K : (Operator d)ˣ) (X E : Operator d) :\n    (filteredState K X * transformedEffect K E).trace = (X * E).trace",
+        "note": "The Born trace is invariant when the invertible filter and its inverse are moved to opposite sides of the state-effect pairing."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "A transformed normalized binary POVM pulls back to positive conclusive effects that sum to the fixed passing operator.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction",
+        "fqn": "QatlibQuantumMeasurement.Papers.FrioFixed12.pullback_binary",
+        "statement": "theorem pullback_binary {d : ℕ} (K : (Operator d)ˣ) (E F : Operator d)\n    (hE : E.PosSemidef) (hF : F.PosSemidef) (hEF : E + F = 1) :\n    (pullbackEffect K E).PosSemidef ∧ (pullbackEffect K F).PosSemidef ∧\n      pullbackEffect K E + pullbackEffect K F = (K : Operator d)ᴴ * (K : Operator d)",
+        "note": "A transformed normalized binary POVM pulls back to positive conclusive effects that sum to the fixed passing operator."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Whitening after pullback recovers the conditional effect exactly.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction",
+        "fqn": "QatlibQuantumMeasurement.Papers.FrioFixed12.whiten_pullback",
+        "statement": "theorem whiten_pullback {d : ℕ} (K : (Operator d)ˣ) (E : Operator d) :\n    transformedEffect K (pullbackEffect K E) = E",
+        "note": "Whitening after pullback recovers the conditional effect exactly."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local Lean and the named ordinary consumer passed. Joint verification will check the compiled source inventory and closed axiom set."
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "paper_id": "2001.10559v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2001.10559v1",
+    "sha256": "d087836a3852e703c18f2ef62322b730767cefa2d16251fb4e9eec8a363d450f"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section IV, Eq. (16) and n-round probabilities",
+      "statement": "Under the two complementary support equations, the record of repeated uses of the binary Lüders instrument on the same state has the corresponding product of outcome weights.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood",
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.binary_luders_record_law",
+          "statement": "theorem binary_luders_record_law {d : ℕ} (I : Instrument (Fin 2) d d) (E X : Operator d)\n    (hE : E.PosSemidef) (hEc : (1 - E).PosSemidef) (hX : IsDensityOperator X)\n    (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hs : E * X = (p : ℂ) • X)\n    (h0 : ∀ A, I.branch 0 A = CFC.sqrt E * A * CFC.sqrt E)\n    (h1 : ∀ A, I.branch 1 A = CFC.sqrt (1 - E) * A * CFC.sqrt (1 - E))\n    (n : ℕ) (word : Fin n → Fin 2) :\n    (repeatBranch I n word X).trace.re =\n      ∏ i, if word i = 0 then p else 1 - p",
+          "note": "The probability of an actual binary Lüders record on a normalized input equals the product of the complementary scalar masses from its support equation."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.luders_min_record_error",
+          "statement": "theorem luders_min_record_error {d : ℕ}\n    (I : Instrument (Fin 2) d d) (E X Y : Operator d)\n    (hE : E.PosSemidef) (hEc : (1 - E).PosSemidef)\n    (hX : IsDensityOperator X) (hY : IsDensityOperator Y) (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1)\n    (hsX : E * X = (p : ℂ) • X) (hsY : E * Y = ((1 - p : ℝ) : ℂ) • Y)\n    (h0 : ∀ A, I.branch 0 A = CFC.sqrt E * A * CFC.sqrt E)\n    (h1 : ∀ A, I.branch 1 A = CFC.sqrt (1 - E) * A * CFC.sqrt (1 - E)) (n : ℕ) :\n    IsLeast {r | ∃ t : (Fin n → Fin 2) → ℝ, (∀ word, t word ∈ Set.Icc (0 : ℝ) 1) ∧\n      recordRisk I X Y n t = r}\n      (productOverlap (binaryMass p) (binaryMass (1 - p)) n / 2)",
+          "note": "An ordinary decision on the actual record has the same range of errors as a classical decision on the complementary product outcome indices."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Section IV, Theorem 1 at n=1 and n=3",
+      "statement": "For equal priors, with a binary Lüders instrument satisfying the complementary support conditions at weight p in [1/2,1], optimum success is p after either one or two uses and 3p²−2p³ after three uses.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.rule_of_three",
+          "statement": "theorem rule_of_three {d : ℕ} (I : Instrument (Fin 2) d d) (E X Y : Operator d)\n    (hE : E.PosSemidef) (hEc : (1 - E).PosSemidef) (hX : IsDensityOperator X)\n    (hY : IsDensityOperator Y) (p : ℝ) (hp : 1/2 ≤ p) (hp1 : p ≤ 1)\n    (hsX : E * X = (p : ℂ) • X) (hsY : E * Y = ((1 - p : ℝ) : ℂ) • Y)\n    (h0 : ∀ A, I.branch 0 A = CFC.sqrt E * A * CFC.sqrt E)\n    (h1 : ∀ A, I.branch 1 A = CFC.sqrt (1 - E) * A * CFC.sqrt (1 - E)) :\n    IsGreatest (recordSuccessSet I X Y 1) p ∧ IsGreatest (recordSuccessSet I X Y 2) p ∧\n      IsGreatest (recordSuccessSet I X Y 3) (3*p^2 - 2*p^3)",
+          "note": "The best attainable success of the actual repeated Lüders instrument has the claimed values at each of the first three depths."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "Section IV, Theorem 1 and Eq. (22)",
+      "statement": "For every odd depth the next even depth has the same optimal success, with the common value given by the stated polynomial.",
+      "status": "open",
+      "lean": [],
+      "gap": "Beyond the fixed-scope Lean fragment checked for this snapshot."
+    },
+    {
+      "id": "c004",
+      "locator": "Section V",
+      "statement": "For the commutative multi-valued family meeting the specified distinguishability assumptions, a third measurement improves success while a second does not.",
+      "status": "open",
+      "lean": [],
+      "gap": "Beyond the fixed-scope Lean fragment checked for this snapshot."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "When a positive effect acts on a Hermitian input by a nonnegative scalar, compression by its positive square root acts by the same scalar.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood",
+        "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.luders_smul_of_effect_smul",
+        "statement": "theorem luders_smul_of_effect_smul {d : ℕ} (E X : Operator d) (hE : E.PosSemidef)\n    (hX : X.IsHermitian) (p : ℝ) (hp : 0 ≤ p) (h : E * X = (p : ℂ) • X) :\n    CFC.sqrt E * X * CFC.sqrt E = (p : ℂ) • X",
+        "note": "When a positive effect acts on a Hermitian input by a nonnegative scalar, compression by its positive square root acts by the same scalar."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Each outcome scales the input on an invariant one-dimensional span, so repeated branches multiply the scaling coefficients.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood",
+        "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.repeatBranch_scalar",
+        "statement": "theorem repeatBranch_scalar {d : ℕ} {O : Type*} [Fintype O] (I : Instrument O d d)\n    (X : Operator d) (p : O → ℝ) (h : ∀ j, I.branch j X = (p j : ℂ) • X)\n    (n : ℕ) (word : Fin n → O) :\n    repeatBranch I n word X = ((∏ i, p (word i) : ℝ) : ℂ) • X",
+        "note": "Each outcome scales the input on an invariant one-dimensional span, so repeated branches multiply the scaling coefficients."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Evaluation of the equal-prior Bayes success for the complementary binary product laws at one, two and three observations.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.binary_success_one_two_three",
+        "statement": "theorem binary_success_one_two_three (p : ℝ) (hp : 1 / 2 ≤ p) (hp1 : p ≤ 1) :\n    binarySuccess p 1 = p ∧ binarySuccess p 2 = p ∧\n      binarySuccess p 3 = 3 * p ^ 2 - 2 * p ^ 3",
+        "note": "Evaluation of the equal-prior Bayes success for the complementary binary product laws at one, two and three observations."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "The third observation strictly improves success in the complementary-law model when the weight is strictly between one half and one.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.RuleOfThree20.third_success_strict",
+        "statement": "theorem third_success_strict (p : ℝ) (hp : 1 / 2 < p) (hp1 : p < 1) :\n    binarySuccess p 2 < binarySuccess p 3",
+        "note": "The third observation strictly improves success in the complementary-law model when the weight is strictly between one half and one."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local Lean and the named ordinary consumer passed. Joint verification will check the compiled source inventory and closed axiom set."
+  }
+}
