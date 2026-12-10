@@ -1,6 +1,7 @@
 """Adapt the pinned Metadata schemas to the measurement library's namespace."""
 
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -93,6 +94,47 @@ def verify_proposals(compiled):
     print("METADATA_PROPOSALS_OK")
 
 
+def verify_retained_reviews(compiled):
+    from qatlib_metadata.common import registry_map
+
+    manifest = read("metadata/manifest.json")
+    bases = set(manifest.get("coverage_review_bases", []))
+    if not bases:
+        return
+    receipt_path = Path("metadata/transition.json")
+    if sha256(receipt_path.read_bytes()).hexdigest() != manifest["transition_sha256"]:
+        raise SystemExit("Metadata transition receipt digest differs from the manifest")
+    receipt = read(receipt_path)
+    expected_code = next(lib["commit"] for lib in manifest["libraries"] if lib["namespace"] == NAMESPACE)
+    if receipt["candidate_library_commit"] != expected_code:
+        raise SystemExit("Transition receipt is for a different Lean snapshot")
+
+    def previous(path):
+        return subprocess.check_output(["git", "show", f"{receipt['base_metadata_commit']}:{path}"])
+
+    previous_theorems = json.loads(previous("metadata/theorems.json"))
+    declarations, _ = registry_map(compiled)
+    reused = {}
+    for path in sorted(Path("metadata/papers").glob("*.json")):
+        paper = read(path)
+        review = paper["coverage_review"]["library_commit"]
+        if review not in bases:
+            continue
+        data = path.read_bytes()
+        if data != previous(path):
+            raise SystemExit(f"{path}: changed record cannot keep its historical review")
+        for binding in paper["theorem_bindings"]:
+            fqn = binding["fqn"]
+            old = previous_theorems[fqn]
+            new = declarations.get(fqn)
+            if new is None or new["statement"] != old["statement"] or new["file"] != old["file"]:
+                raise SystemExit(f"{path}: changed Lean binding requires review: {fqn}")
+        reused[paper["id"]] = sha256(data).hexdigest()
+    if reused != receipt["retained_papers"]:
+        raise SystemExit("Transition receipt does not match the retained Paper records")
+    print(f"METADATA_RETAINED_REVIEWS_OK papers={len(reused)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", required=True, type=Path)
@@ -109,6 +151,7 @@ def main():
         from qatlib_metadata.indexes import write_indexes
         from qatlib_metadata.schema import validate_tree
 
+        verify_retained_reviews(compiled)
         write_indexes(Path.cwd(), compiled)
         findings = validate_tree(Path.cwd(), registry=compiled)
         if findings:
