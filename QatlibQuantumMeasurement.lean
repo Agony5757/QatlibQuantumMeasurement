@@ -34,9 +34,11 @@ public import QatlibQuantumMeasurement.Papers.MpoTomog24.FiniteScoreControl
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.MeasurementIsometry
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.NetReduction
+public import QatlibQuantumMeasurement.Papers.MpoTomog24.OpenChainNorm
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.RecoveryFromNet
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.RecoveryWithCoverBound
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.SiteContraction
+public import QatlibQuantumMeasurement.Papers.MpoTomog24.StatisticalRate
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.VolumeCover
 public import QatlibQuantumMeasurement.Papers.NussCher09.ChernoffMoment
