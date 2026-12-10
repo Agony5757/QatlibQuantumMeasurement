@@ -8,6 +8,8 @@ public import QatlibQuantumMeasurement.Papers.ConfRegion23.BernsteinRadius
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.Estimator
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.ProjectedResidual
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.EnergyCertificate
+public import QatlibQuantumMeasurement.Papers.CramerMPS10.FidelityWitness
+public import QatlibQuantumMeasurement.Papers.CramerMPS10.LocalWitness
 public import QatlibQuantumMeasurement.Papers.CryptoDisting99.Helstrom
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.TensorTrace
@@ -21,6 +23,7 @@ public import QatlibQuantumMeasurement.Papers.NussCher09.GeneralProjection
 public import QatlibQuantumMeasurement.Papers.NussCher09.OperatorMoment
 public import QatlibQuantumMeasurement.Papers.NussCher09.SpectralNormalization
 public import QatlibQuantumMeasurement.Papers.NussCher09.SpectralProjections
+public import QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorPower
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
 public import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
