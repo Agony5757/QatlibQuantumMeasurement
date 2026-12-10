@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["paper_id", "source", "qatlib_commit", "state", "claims", "supplemental_results", "validation"],
+  "properties": {
+    "paper_id": {"type": "string", "minLength": 1},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["url", "sha256"],
+      "properties": {
+        "url": {"type": "string", "format": "uri"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "qatlib_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "state": {"enum": ["complete_for_scope", "partial", "blocked"]},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "locator", "statement", "status", "lean", "gap"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^c[0-9]{3,5}$"},
+          "locator": {"type": "string", "minLength": 1},
+          "statement": {"type": "string", "minLength": 1},
+          "status": {"enum": ["proved", "reused", "open"]},
+          "lean": {"type": "array", "items": {"$ref": "#/$defs/binding"}},
+          "gap": {"type": "string"}
+        },
+        "if": {"properties": {"status": {"const": "open"}}},
+        "then": {"properties": {"gap": {"minLength": 1}, "lean": {"maxItems": 0}}},
+        "else": {"properties": {"lean": {"minItems": 1}}}
+      }
+    },
+    "supplemental_results": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "note", "lean"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^s[0-9]{3,5}$"},
+          "note": {"type": "string", "minLength": 1},
+          "lean": {"$ref": "#/$defs/binding"}
+        }
+      }
+    },
+    "validation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "evidence"],
+      "properties": {
+        "status": {"enum": ["passed", "failed", "not_run"]},
+        "evidence": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"state": {"const": "complete_for_scope"}}},
+      "then": {
+        "properties": {
+          "validation": {"properties": {"status": {"const": "passed"}}},
+          "claims": {"minItems": 1, "items": {"properties": {"status": {"enum": ["proved", "reused"]}}}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "binding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["module", "fqn", "statement", "note"],
+      "properties": {
+        "module": {"type": "string", "minLength": 1},
+        "fqn": {"type": "string", "minLength": 1},
+        "statement": {"type": "string", "minLength": 1, "description": "Complete Lean declaration signature, without its proof body. Use Lean syntax."},
+        "note": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

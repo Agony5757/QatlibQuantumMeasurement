@@ -1,0 +1,42 @@
+name: Verify
+on:
+  push:
+    branches: [main, 'work/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    name: Lean build, lint and axiom audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      LEAN_NUM_THREADS: "1"
+      LAKE_JOBS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/check.py lint
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: lake exe get_cache
+      - run: lake build
+      - run: python3 -B scripts/check.py audit
+      - name: Check ordinary consumers
+        run: |
+          if test -d verification; then
+            find verification -name '*.lean' -print0 | xargs -0 -r -n 1 lake --no-build lean
+          fi
