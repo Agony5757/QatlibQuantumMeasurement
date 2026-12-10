@@ -1,0 +1,277 @@
+{
+  "paper_id": "1808.01072v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1808.01072v1",
+    "sha256": "3bfa23a611b6386fc7a40af594a25a6e8352ef1e909f530c844df7e072043bd0"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Theorem 1",
+      "statement": "The stated pure-output and cross-likelihood conditions imply inadmissibility under Bregman losses.",
+      "status": "open",
+      "lean": [],
+      "gap": "The Bregman statement and its distinct-pure-output condition have not been settled by this formalization."
+    },
+    {
+      "id": "c002",
+      "locator": "Lemma 1 and root-infidelity definition",
+      "statement": "A prior supported on pure states gives a pure Bayes estimate for root-infidelity loss.",
+      "status": "open",
+      "lean": [],
+      "gap": "The uniform six-Pauli posterior has a unique Bayes estimate and it is mixed. See e001."
+    },
+    {
+      "id": "c003",
+      "locator": "Theorem 2 and root-infidelity definition",
+      "statement": "An estimator is inadmissible for root-infidelity loss if it has a pure and a mixed output on two datasets that rule out identical sets of states.",
+      "status": "open",
+      "lean": [],
+      "gap": "A two-outcome qubit experiment has strictly positive likelihoods at both outcomes for all states and an admissible estimator with one mixed and one pure output. See e002."
+    },
+    {
+      "id": "c004",
+      "locator": "Lemma 2",
+      "statement": "A posterior having a mixed state in its support cannot have a pure Bayes estimate for root-infidelity loss.",
+      "status": "open",
+      "lean": [],
+      "gap": "The counterexamples here use pure posterior support throughout and do not settle this lemma."
+    },
+    {
+      "id": "c005",
+      "locator": "Fig. 1 and Examples",
+      "statement": "Under the concrete qubit experiment and Hilbert–Schmidt risk, the stated hedged estimator improves the constrained linear inversion estimate.",
+      "status": "open",
+      "lean": [],
+      "gap": "The risk comparison for the example and the claims specifically about MLE and Hilbert–Schmidt or relative-entropy loss remain open."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "A state-vector outer product is positive semidefinite.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.projector_psd",
+        "statement": "theorem projector_psd (v : Fin 2 → ℂ) : (projector v).PosSemidef",
+        "note": "A state-vector outer product is positive semidefinite."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "A unit state-vector outer product is idempotent.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.projector_idem",
+        "statement": "theorem projector_idem (v : Fin 2 → ℂ) (hv : star v ⬝ᵥ v = 1) :\n    projector v * projector v = projector v",
+        "note": "A unit state-vector outer product is idempotent."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "With a pure first argument, the matrix root fidelity is the square root of the corresponding Born probability.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.matrix_root_pure",
+        "statement": "theorem matrix_root_pure (v : Fin 2 → ℂ) (hv : star v ⬝ᵥ v = 1)\n    (ρ : Matrix (Fin 2) (Fin 2) ℂ) (hρ : ρ.PosSemidef) :\n    matrixRootFidelity (projector v) ρ = Real.sqrt (star v ⬝ᵥ ρ.mulVec v).re",
+        "note": "With a pure first argument, the matrix root fidelity is the square root of the corresponding Born probability."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Each of the six Pauli eigenvectors has unit norm.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.pauli_state_unit",
+        "statement": "theorem pauli_state_unit (j : Fin 6) : star (pauliState j) ⬝ᵥ pauliState j = 1",
+        "note": "Each of the six Pauli eigenvectors has unit norm."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "The six Pauli probabilities of a Bloch matrix are its signed coordinate probabilities.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.pauli_probabilities",
+        "statement": "theorem pauli_probabilities (x y z : ℝ) :\n    (fun j => (star (pauliState j) ⬝ᵥ (bloch x y z).mulVec (pauliState j)).re) =\n      ![(1 + z) / 2, (1 - z) / 2, (1 + x) / 2, (1 - x) / 2, (1 + y) / 2, (1 - y) / 2]",
+        "note": "The six Pauli probabilities of a Bloch matrix are its signed coordinate probabilities."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "The exact matrix-root-fidelity objective equals the computed Bloch reward.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.matrix_pauli_reward_eq",
+        "statement": "theorem matrix_pauli_reward_eq (x y z : ℝ) (h : (bloch x y z).PosSemidef) :\n    matrixPauliReward (bloch x y z) = pauliReward x y z",
+        "note": "The exact matrix-root-fidelity objective equals the computed Bloch reward."
+      }
+    },
+    {
+      "id": "s007",
+      "note": "Every Bloch matrix has unit trace.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.bloch_trace",
+        "statement": "theorem bloch_trace (x y z : ℝ) : (bloch x y z).trace = 1",
+        "note": "Every Bloch matrix has unit trace."
+      }
+    },
+    {
+      "id": "s008",
+      "note": "The Bloch square differs from the Bloch matrix by a scalar identity.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.bloch_square",
+        "statement": "theorem bloch_square (x y z : ℝ) :\n    bloch x y z * bloch x y z + ((1 - (x^2 + y^2 + z^2)) / 4) •\n      (1 : Matrix (Fin 2) (Fin 2) ℂ) = bloch x y z",
+        "note": "The Bloch square differs from the Bloch matrix by a scalar identity."
+      }
+    },
+    {
+      "id": "s009",
+      "note": "The finite-dimensional density constraint for a trace-one Bloch matrix.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.bloch_psd_iff",
+        "statement": "theorem bloch_psd_iff (x y z : ℝ) :\n    (bloch x y z).PosSemidef ↔ x^2 + y^2 + z^2 ≤ 1",
+        "note": "The finite-dimensional density constraint for a trace-one Bloch matrix."
+      }
+    },
+    {
+      "id": "s010",
+      "note": "Every Hermitian trace-one qubit matrix has these Bloch coordinates.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.as_bloch",
+        "statement": "theorem as_bloch (A : Matrix (Fin 2) (Fin 2) ℂ) (hH : A.IsHermitian)\n    (ht : A.trace = 1) :\n    A = bloch (2 * (A 0 1).re) (-2 * (A 0 1).im) ((A 0 0).re - (A 1 1).re)",
+        "note": "Every Hermitian trace-one qubit matrix has these Bloch coordinates."
+      }
+    },
+    {
+      "id": "s011",
+      "note": "The maximally mixed qubit is the unique maximizer of the paper's matrix root-fidelity objective for a posterior supported on six pure states.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.matrix_pauli_unique_mixed",
+        "statement": "theorem matrix_pauli_unique_mixed (ρ : Matrix (Fin 2) (Fin 2) ℂ)\n    (hρ : ρ.PosSemidef) (ht : ρ.trace = 1) :\n    matrixPauliReward ρ ≤ matrixPauliReward (bloch 0 0 0) ∧\n      (matrixPauliReward ρ = matrixPauliReward (bloch 0 0 0) ↔ ρ = bloch 0 0 0)",
+        "note": "The maximally mixed qubit is the unique maximizer of the paper's matrix root-fidelity objective for a posterior supported on six pure states."
+      }
+    },
+    {
+      "id": "s012",
+      "note": "The paper's root infidelity of the unique Bayes estimate is strictly smaller than that of any normalized rank-one estimate on this posterior.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.matrix_pauli_pure_loss_strict",
+        "statement": "theorem matrix_pauli_pure_loss_strict (v : Fin 2 → ℂ) (hv : star v ⬝ᵥ v = 1) :\n    1 - matrixPauliReward (bloch 0 0 0) < 1 - matrixPauliReward (projector v)",
+        "note": "The paper's root infidelity of the unique Bayes estimate is strictly smaller than that of any normalized rank-one estimate on this posterior."
+      }
+    },
+    {
+      "id": "s013",
+      "note": "The two effects define a POVM.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliAdmissibility",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.effect_povm",
+        "statement": "theorem effect_povm : (∀ b, (effect b).PosSemidef) ∧ effect true + effect false = 1",
+        "note": "The two effects define a POVM."
+      }
+    },
+    {
+      "id": "s014",
+      "note": "Both datasets have positive likelihood at every qubit density operator.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliAdmissibility",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.likelihood_pos",
+        "statement": "theorem likelihood_pos (b : Bool) (ρ : Density) : 0 < likelihood b ρ",
+        "note": "Both datasets have positive likelihood at every qubit density operator."
+      }
+    },
+    {
+      "id": "s015",
+      "note": "No estimator can have no greater risk at every state and strictly smaller risk at one state. Thus the displayed estimator is admissible on all qubit states.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliAdmissibility",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.mixed_pure_admissible",
+        "statement": "theorem mixed_pure_admissible :\n    ¬ ∃ δ : Bool → Density, (∀ ρ, risk δ ρ ≤ risk mixedPureEstimator ρ) ∧\n      ∃ ρ, risk δ ρ < risk mixedPureEstimator ρ",
+        "note": "No estimator can have no greater risk at every state and strictly smaller risk at one state. Thus the displayed estimator is admissible on all qubit states."
+      }
+    },
+    {
+      "id": "s016",
+      "note": "Counterexample to Theorem 2 as printed. The two datasets rule out exactly the same states, the true output is pure, and the false output is mixed, yet the estimator is admissible for the source's matrix root-infidelity loss.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliAdmissibility",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.printed_theorem_two_counterexample",
+        "statement": "theorem printed_theorem_two_counterexample :\n    (∀ ρ : Density, likelihood true ρ = 0 ↔ likelihood false ρ = 0) ∧\n      (mixedPureEstimator true).val * (mixedPureEstimator true).val = (mixedPureEstimator true).val ∧\n      (mixedPureEstimator false).val * (mixedPureEstimator false).val ≠ (mixedPureEstimator false).val ∧\n      ¬ ∃ δ : Bool → Density, (∀ ρ, risk δ ρ ≤ risk mixedPureEstimator ρ) ∧\n        ∃ ρ, risk δ ρ < risk mixedPureEstimator ρ",
+        "note": "Counterexample to Theorem 2 as printed. The two datasets rule out exactly the same states, the true output is pure, and the false output is mixed, yet the estimator is admissible for the source's matrix root-infidelity loss."
+      }
+    },
+    {
+      "id": "s017",
+      "note": "The physical Born readout of the six projectors gives the Bloch reward.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliPosterior",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.pauli_born_reward_eq",
+        "statement": "theorem pauli_born_reward_eq (x y z : ℝ) : pauliBornReward x y z = pauliReward x y z",
+        "note": "The physical Born readout of the six projectors gives the Bloch reward."
+      }
+    },
+    {
+      "id": "s018",
+      "note": "The maximally mixed estimate uniquely maximizes mean root fidelity to the six pure Pauli eigenstates over the complete Bloch ball.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliPosterior",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.pauli_reward_max",
+        "statement": "theorem pauli_reward_max (x y z : ℝ) (h : x^2 + y^2 + z^2 ≤ 1) :\n    pauliReward x y z ≤ pauliReward 0 0 0 ∧\n    (pauliReward x y z = pauliReward 0 0 0 ↔ x = 0 ∧ y = 0 ∧ z = 0)",
+        "note": "The maximally mixed estimate uniquely maximizes mean root fidelity to the six pure Pauli eigenstates over the complete Bloch ball."
+      }
+    },
+    {
+      "id": "s019",
+      "note": "Every pure qubit estimate has greater mean root-infidelity loss than the maximally mixed estimate for the uniform six-Pauli pure-state posterior.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliPosterior",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.pauli_pure_loss_strict",
+        "statement": "theorem pauli_pure_loss_strict (x y z : ℝ) (h : x^2 + y^2 + z^2 = 1) :\n    1 - pauliReward 0 0 0 < 1 - pauliReward x y z",
+        "note": "Every pure qubit estimate has greater mean root-infidelity loss than the maximally mixed estimate for the uniform six-Pauli pure-state posterior."
+      }
+    },
+    {
+      "id": "s020",
+      "note": "On the six pure Pauli observations, the center has strictly lower mean square-root probability loss than every pure Bloch estimate.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliPosterior",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.pauli_born_pure_loss_strict",
+        "statement": "theorem pauli_born_pure_loss_strict (x y z : ℝ) (h : x^2 + y^2 + z^2 = 1) :\n    1 - pauliBornReward 0 0 0 < 1 - pauliBornReward x y z",
+        "note": "On the six pure Pauli observations, the center has strictly lower mean square-root probability loss than every pure Bloch estimate."
+      }
+    },
+    {
+      "id": "s021",
+      "note": "The diagonal qubit is pure.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.TiltedPosterior",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.diagonalCoord_sq",
+        "statement": "theorem diagonalCoord_sq : diagonalCoord ^ 2 = 1 / 3",
+        "note": "The diagonal qubit is pure."
+      }
+    },
+    {
+      "id": "s022",
+      "note": "For uniformly tilted Pauli weights, the body-diagonal pure state uniquely maximizes mean root fidelity over the entire Bloch ball.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.TiltedPosterior",
+        "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.tilted_unique_pure",
+        "statement": "theorem tilted_unique_pure (x y z : ℝ) (h : x^2 + y^2 + z^2 ≤ 1) :\n    tiltedReward x y z ≤ tiltedReward diagonalCoord diagonalCoord diagonalCoord ∧\n      (tiltedReward x y z = tiltedReward diagonalCoord diagonalCoord diagonalCoord ↔\n        x = diagonalCoord ∧ y = diagonalCoord ∧ z = diagonalCoord)",
+        "note": "For uniformly tilted Pauli weights, the body-diagonal pure state uniquely maximizes mean root fidelity over the entire Bloch ball."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local Lean, the ordinary matrix-risk consumer, and per-declaration axiom audit passed. The hosted candidate will check the integrated inventory."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "track": "C01",
+  "arxiv_id": "1808.01072v1",
+  "title": "Maximum likelihood quantum state tomography is inadmissible",
+  "source": {
+    "url": "https://arxiv.org/abs/1808.01072v1",
+    "version": "v1",
+    "sha256": "3bfa23a611b6386fc7a40af594a25a6e8352ef1e909f530c844df7e072043bd0",
+    "kind": "paper"
+  },
+  "status": "source_counterexamples_checked_locally",
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Theorem 1",
+      "statement": "The stated pure-output and cross-likelihood conditions imply inadmissibility under Bregman losses.",
+      "status": "open",
+      "lean": [],
+      "gap": "The Bregman statement and its distinct-pure-output condition have not been settled by this formalization."
+    },
+    {
+      "id": "c002",
+      "locator": "Lemma 1 and root-infidelity definition",
+      "statement": "A prior supported on pure states gives a pure Bayes estimate for root-infidelity loss.",
+      "status": "open",
+      "lean": [],
+      "gap": "The uniform six-Pauli posterior has a unique Bayes estimate and it is mixed. See e001."
+    },
+    {
+      "id": "c003",
+      "locator": "Theorem 2 and root-infidelity definition",
+      "statement": "An estimator is inadmissible for root-infidelity loss if it has a pure and a mixed output on two datasets that rule out identical sets of states.",
+      "status": "open",
+      "lean": [],
+      "gap": "A two-outcome qubit experiment has strictly positive likelihoods at both outcomes for all states and an admissible estimator with one mixed and one pure output. See e002."
+    },
+    {
+      "id": "c004",
+      "locator": "Lemma 2",
+      "statement": "A posterior having a mixed state in its support cannot have a pure Bayes estimate for root-infidelity loss.",
+      "status": "open",
+      "lean": [],
+      "gap": "The counterexamples here use pure posterior support throughout and do not settle this lemma."
+    },
+    {
+      "id": "c005",
+      "locator": "Fig. 1 and Examples",
+      "statement": "Under the concrete qubit experiment and Hilbert–Schmidt risk, the stated hedged estimator improves the constrained linear inversion estimate.",
+      "status": "open",
+      "lean": [],
+      "gap": "The risk comparison for the example and the claims specifically about MLE and Hilbert–Schmidt or relative-entropy loss remain open."
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "A pure-state posterior need not have a pure Bayes estimate for the loss defined in the fixed version.",
+      "source": {
+        "locator": "Lemma 1 with the unsquared root-infidelity definition",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1808.01072v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For the six equiprobable Pauli eigenstates, the maximally mixed state uniquely maximizes the mean of the exact matrix root fidelity over all positive trace-one qubit operators."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.matrix_pauli_unique_mixed",
+          "file": "QatlibQuantumMeasurement/Papers/FerrieMLE18/MatrixFidelity.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.matrix_pauli_pure_loss_strict",
+          "file": "QatlibQuantumMeasurement/Papers/FerrieMLE18/MatrixFidelity.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "The identical-zero-set condition and one pure and one mixed report do not suffice for inadmissibility as written.",
+      "source": {
+        "locator": "Theorem 2 with the unsquared root-infidelity definition",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1808.01072v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "A two-effect POVM has both likelihoods positive over the whole qubit state space. A finite prior makes the estimator uniquely Bayes, with the pure body-diagonal state at one outcome and the maximally mixed state at the other. Pointwise domination with a strict improvement would contradict this uniqueness."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.effect_povm",
+          "file": "QatlibQuantumMeasurement/Papers/FerrieMLE18/PauliAdmissibility.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.likelihood_pos",
+          "file": "QatlibQuantumMeasurement/Papers/FerrieMLE18/PauliAdmissibility.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.mixed_pure_admissible",
+          "file": "QatlibQuantumMeasurement/Papers/FerrieMLE18/PauliAdmissibility.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FerrieMLE18.printed_theorem_two_counterexample",
+          "file": "QatlibQuantumMeasurement/Papers/FerrieMLE18/PauliAdmissibility.lean"
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "lean_commit": "d8df5fdc84c21dac4b383e1027072418c80f791f",
+    "consumer_path": "verification/PauliPosteriorConsumer.lean"
+  }
+}
