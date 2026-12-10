@@ -16,7 +16,7 @@ The two lemmas implement the trace expansion and centered observations in
 [Qi et al.](https://arxiv.org/abs/1304.6827v2), equations (1)–(4).
 -/
 
-namespace QatlibQuantumMeasurement.Papers.LinearRegression
+namespace QatlibQuantumMeasurement.Papers.LinRegTomog13
 
 /-- Given the density operator's coordinates and a unit-trace measurement projector,
 the real part of its Born trace is the identity offset plus the coordinate inner product. -/
@@ -55,4 +55,4 @@ theorem regression_from_born_trace {D K : Type*} [Fintype D] [DecidableEq D] [Fi
   exact regression_coordinates (Fintype.card D) (fun k => (P * Ω k).trace.re) θ
     (P * ρ).trace.re f (born_coordinates ρ P Ω θ hρ hP)
 
-end QatlibQuantumMeasurement.Papers.LinearRegression
+end QatlibQuantumMeasurement.Papers.LinRegTomog13

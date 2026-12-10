@@ -12,7 +12,7 @@ The identities are the linear-algebraic step in Section III of
 [de Gois and Kleinmann](https://arxiv.org/abs/2308.01851v3).
 -/
 
-namespace QatlibQuantumMeasurement.Papers.ConfidenceRegions
+namespace QatlibQuantumMeasurement.Papers.ConfRegion23
 
 /-- A left inverse sends the empirical residual to the reconstruction error.
 The measurement map may have more outcomes than state coordinates. -/
@@ -23,4 +23,4 @@ theorem leftInverse_residual {V W : Type*} [AddCommGroup V] [Module ℝ V]
     L (M ρ - f) = ρ - L f := by
   rw [LinearMap.map_sub, hML ρ]
 
-end QatlibQuantumMeasurement.Papers.ConfidenceRegions
+end QatlibQuantumMeasurement.Papers.ConfRegion23

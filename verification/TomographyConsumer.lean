@@ -1,7 +1,7 @@
 module
 
-import QatlibQuantumMeasurement.Papers.ConfidenceRegions.Estimator
-import QatlibQuantumMeasurement.Papers.LinearRegression.Coordinates
+import QatlibQuantumMeasurement.Papers.ConfRegion23.Estimator
+import QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates
 
-#check QatlibQuantumMeasurement.Papers.ConfidenceRegions.leftInverse_residual
-#check QatlibQuantumMeasurement.Papers.LinearRegression.regression_from_born_trace
+#check QatlibQuantumMeasurement.Papers.ConfRegion23.leftInverse_residual
+#check QatlibQuantumMeasurement.Papers.LinRegTomog13.regression_from_born_trace

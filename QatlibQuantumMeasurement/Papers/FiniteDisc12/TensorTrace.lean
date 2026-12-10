@@ -7,7 +7,7 @@ public section
 
 open scoped Kronecker
 
-namespace QatlibQuantumMeasurement.Papers.FiniteDiscrimination.TensorTrace
+namespace QatlibQuantumMeasurement.Papers.FiniteDisc12.TensorTrace
 
 /-- The trace of a Kronecker-product overlap factors into the product of the traces of its component overlaps. -/
 theorem trace_overlap_kronecker {D E : Type*} [Fintype D] [Fintype E]
@@ -25,6 +25,6 @@ theorem weighted_overlap_kronecker {D E : Type*} [Fintype D] [Fintype E]
   rw [trace_overlap_kronecker]
   ac_rfl
 
-end QatlibQuantumMeasurement.Papers.FiniteDiscrimination.TensorTrace
+end QatlibQuantumMeasurement.Papers.FiniteDisc12.TensorTrace
 
 end

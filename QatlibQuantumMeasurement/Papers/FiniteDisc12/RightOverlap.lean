@@ -15,7 +15,7 @@ laws for abstract weights and kernels. It does not construct operator spectral
 decompositions or prove the finite-size error bounds in Section 4.
 -/
 
-namespace QatlibQuantumMeasurement.Papers.FiniteDiscrimination.RightOverlap
+namespace QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap
 
 open QatlibQuantumMeasurement.Concepts.OverlapLaws
 open QatlibQuantumMeasurement.Concepts.ProductOverlapLaws
@@ -59,4 +59,4 @@ theorem prodRightMass_total {I J : Type*} [Fintype I] [Fintype J]
     _ = 1 := by
             rw [hb, mul_one]
 
-end QatlibQuantumMeasurement.Papers.FiniteDiscrimination.RightOverlap
+end QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap
