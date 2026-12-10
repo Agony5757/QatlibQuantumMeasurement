@@ -1,0 +1,95 @@
+{
+  "paper_id": "1112.4492v2",
+  "source": {
+    "url": "https://arxiv.org/abs/1112.4492v2",
+    "sha256": "d8262163f35d3c97ae52d3bb73766e23f1b409544fa37456fd76d73814a08986"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sec. 2.2, Eqs. (7)–(9); Sec. 3.1, Eqs. (16)–(20)",
+      "statement": "For the five laboratory settings with the trusted right-circular projector, exact normalized outcome probabilities are given by the rotated Bloch-coordinate observation equations.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings_eq",
+          "statement": "theorem readings_eq (a x y z : ℝ) :\n    readings a x y z =\n      ![z, z * Real.cos a + y * Real.sin a, z * Real.cos a - x * Real.sin a,\n        z * Real.cos (2 * a) - y * Real.sin (2 * a),\n        z * Real.cos (2 * a) + x * Real.sin (2 * a)]",
+          "note": "The normalized Born readings of identity, the two single rotations and two reversed double rotations equal the displayed Bloch components."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. 2.2, after Eq. (9); Sec. 3.1, Eqs. (16)–(20)",
+      "statement": "The exact normalized data from the five settings determine the rotation magnitude and state up to angle reversal and Pauli Z conjugation, provided the two single-angle readings differ and the angles are in the principal interval.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.phase_ambiguity",
+          "statement": "theorem phase_ambiguity (a x y z : ℝ) :\n    readings (-a) (-x) (-y) z = readings a x y z",
+          "note": "Flipping the unknown angle and both transverse Bloch coordinates preserves the full five-setting record."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.recover",
+          "statement": "theorem recover (a b x y z X Y Z : ℝ) (ha : |a| ≤ Real.pi) (hb : |b| ≤ Real.pi)\n    (hgap : readings a x y z 2 ≠ readings a x y z 1) :\n    readings b X Y Z = readings a x y z ↔\n      (b = a ∧ X = x ∧ Y = y ∧ Z = z) ∨\n      (b = -a ∧ X = -x ∧ Y = -y ∧ Z = z)",
+          "note": "Every principal-angle state giving the same exact record is one of the two phase-related solutions when the two single-angle readings differ."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.phase_flip",
+          "statement": "theorem phase_flip (x y z : ℝ) :\n    let Z : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n    Z * bloch x y z * Z.conjTranspose = bloch (-x) (-y) z",
+          "note": "The state with both transverse Bloch coordinates negated is exactly the original density matrix conjugated by Pauli Z."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "Abstract; Sec. 2.2, multi-qubit extension; Sec. 3.4",
+      "statement": "Extend self-calibration to multiqubit measurements, recovering the state up to local Pauli Z rotations and the magnitudes of the uncalibrated angles where the measurements identify the remaining parameters.",
+      "status": "open",
+      "lean": [],
+      "gap": "The theorem only covers one qubit with the five fixed settings. Composite settings and their identifiability conditions are open."
+    },
+    {
+      "id": "c004",
+      "locator": "Sec. 2.3, Eqs. (10)–(15)",
+      "statement": "Fit the state and unknown rotations to the Gaussian count model while imposing positivity, Hermiticity and unit trace through the normalized Gram parametrization.",
+      "status": "open",
+      "lean": [],
+      "gap": "The exact probability proof does not cover the statistical model, likelihood objective or density matrix parametrization."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "When the two single-angle readings differ, the ratio of the reversed double-angle difference to twice the single-angle difference gives the cosine.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery",
+        "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.cos_eq_readings",
+        "statement": "theorem cos_eq_readings (a x y z : ℝ)\n    (hgap : readings a x y z 2 ≠ readings a x y z 1) :\n    Real.cos a =\n      (readings a x y z 3 - readings a x y z 4) /\n        (2 * (readings a x y z 2 - readings a x y z 1))",
+        "note": "When the two single-angle readings differ, the ratio of the reversed double-angle difference to twice the single-angle difference gives the cosine."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "The maximally mixed input gives the same normalized readings at every candidate rotation angle.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery",
+        "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.mixed_readings",
+        "statement": "theorem mixed_readings (a : ℝ) : readings a 0 0 0 = 0",
+        "note": "The maximally mixed input gives the same normalized readings at every candidate rotation angle."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local Lean, ordinary external consumers, and an independent per-declaration axiom check passed. Hosted validation will check all public theorem bindings and retained reviews."
+  }
+}
