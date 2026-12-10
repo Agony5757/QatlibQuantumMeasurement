@@ -13,11 +13,11 @@ set_option autoImplicit false
 namespace QatlibQuantumMeasurement.Papers.FerrieMLE18
 
 /-- The sum of the two square-root Born probabilities for one Pauli axis. -/
-noncomputable def axisReward (t : ℝ) : ℝ :=
+@[expose] noncomputable def axisReward (t : ℝ) : ℝ :=
   Real.sqrt ((1 + t) / 2) + Real.sqrt ((1 - t) / 2)
 
 /-- Average root fidelity to the six Pauli eigenstates for a Bloch-vector estimate. -/
-noncomputable def pauliReward (x y z : ℝ) : ℝ :=
+@[expose] noncomputable def pauliReward (x y z : ℝ) : ℝ :=
   (axisReward x + axisReward y + axisReward z) / 6
 
 /-- The average of the square roots of the actual six outcome probabilities,
