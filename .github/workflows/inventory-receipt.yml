@@ -1,0 +1,25 @@
+name: Verify saved Metadata inventory
+on:
+  push:
+    branches: [main, 'work/**']
+    paths:
+      - 'metadata/papers.json'
+      - 'metadata/units.json'
+      - 'metadata/theorems.json'
+      - 'workflow/events.jsonl'
+      - 'scripts/check_inventory_receipt.py'
+      - '.github/workflows/inventory-receipt.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  receipt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/check_inventory_receipt.py
