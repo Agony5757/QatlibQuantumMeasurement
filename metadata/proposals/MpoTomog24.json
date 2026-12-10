@@ -1,0 +1,94 @@
+{
+  "paper_id": "2410.02583v5",
+  "source": {
+    "url": "https://arxiv.org/abs/2410.02583v5",
+    "sha256": "1be64e2e86d3ccb3880b3e65feddf9d5b3dd6dd9202bee316ae4dff061eb4460"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Lemma 2, Eq. (6)",
+      "statement": "Under the uniform 2-design moment identity for the effects, squared Born data for a Hermitian matrix equal the squared Frobenius norm plus squared trace, multiplied by the dimension divided by the number of effects times the dimension plus one.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.born_sq_sum",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MeasurementIsometry",
+          "statement": "theorem born_sq_sum (A : J → Matrix I I ℂ) (hA : ∀ k, (A k).IsHermitian)\n    (hD : UniformSecondMoment A) (X : Matrix I I ℂ) (hX : X.IsHermitian) :\n    (∑ k, (born (A k) X)^2) =\n      (Fintype.card I : ℝ) / ((Fintype.card J : ℝ) * ((Fintype.card I : ℝ) + 1)) *\n        (frobeniusSq X + X.trace.re ^ 2)",
+          "note": "Equation (6): the Born data of a Hermitian matrix have an exact scaled Frobenius-and-trace squared norm."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Eq. (7)",
+      "statement": "For two trace-one Hermitian matrices under the same design measurement, squared Euclidean distance between their Born data is the design coefficient times their squared Frobenius distance.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.born_difference_sq",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MeasurementIsometry",
+          "statement": "theorem born_difference_sq (A : J → Matrix I I ℂ) (hA : ∀ k, (A k).IsHermitian)\n    (hD : UniformSecondMoment A) (X Y : Matrix I I ℂ) (hX : X.IsHermitian) (hY : Y.IsHermitian)\n    (htX : X.trace = 1) (htY : Y.trace = 1) :\n    (∑ k, (born (A k) X - born (A k) Y)^2) =\n      (Fintype.card I : ℝ) / ((Fintype.card J : ℝ) * ((Fintype.card I : ℝ) + 1)) *\n        frobeniusSq (X - Y)",
+          "note": "Equation (7): differences of trace-one Hermitian matrices have exact measurement distance proportional to their squared Frobenius distance."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Sec. III, Eqs. (9)–(13)",
+      "statement": "A global constrained least-squares fit has measurement difference squared at most twice the empirical residual paired with that difference. For feasible matrix product operators under the design measurement this gives the corresponding Frobenius inequality with coefficient d^n/(K(d^n+1)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.least_squares_basic",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MeasurementIsometry",
+          "statement": "theorem least_squares_basic (A : J → Matrix I I ℂ) (y : J → ℝ)\n    (feasible : Set (Matrix I I ℂ)) (truth estimate : Matrix I I ℂ) (ht : truth ∈ feasible)\n    (hfit : IsMinOn (fitLoss A y) feasible estimate) :\n    (∑ k, (born (A k) estimate - born (A k) truth)^2) ≤\n      2 * ∑ k, (y k - born (A k) truth) * (born (A k) estimate - born (A k) truth)",
+          "note": "Equation (12): the basic inequality from feasibility of the true MPO and global optimality of the constrained fit."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_least_squares_direction",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.ConstrainedMPO",
+          "statement": "theorem mpo_least_squares_direction {J : Type*} [Fintype J] {n d : ℕ}\n    (r : Fin (n + 1) → ℕ) (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ) (y : J → ℝ)\n    (hA : ∀ k, (A k).IsHermitian) (hD : UniformSecondMoment A)\n    (truth estimate : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (ht : truth ∈ mpoFeasible n d r) (he : estimate ∈ mpoFeasible n d r)\n    (hfit : IsMinOn (fitLoss A y) (mpoFeasible n d r) estimate) :\n    (d : ℝ)^n / ((Fintype.card J : ℝ) * ((d : ℝ)^n + 1)) * frobeniusSq (estimate-truth) ≤\n      2 * ∑ k, (y k - born (A k) truth) * born (A k) (estimate-truth)",
+          "note": "The global constrained MPO optimum satisfies the Frobenius inequality with the exact dimension coefficient and the empirical residual."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Theorem 1, Eq. (19)",
+      "statement": "A global constrained least-squares estimator with a 2-design measurement recovers the true MPO in Frobenius norm at the paper’s high-probability rate, with its stated Born probability parameters and sample threshold.",
+      "status": "open",
+      "gap": "The uniform multinomial concentration, normalized MPO covering bounds, and sample threshold with both Born probability parameters are open.",
+      "lean": []
+    },
+    {
+      "id": "c005",
+      "locator": "Theorem 2, Eqs. (20)–(22)",
+      "statement": "With design order satisfying the stated moment threshold, sufficiently many samples of the design POVM yield a high-probability Frobenius guarantee with no dependence on the smallest and largest Born probability parameters.",
+      "status": "open",
+      "gap": "The higher design moment argument, empirical process and full high-probability recovery bound are open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "The exact deterministic Frobenius inequality obtained by combining the 2-design isometry with the constrained least-squares basic inequality.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.least_squares_design_direction",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MeasurementIsometry",
+        "statement": "theorem least_squares_design_direction (A : J → Matrix I I ℂ) (y : J → ℝ)\n    (hA : ∀ k, (A k).IsHermitian) (hD : UniformSecondMoment A)\n    (feasible : Set (Matrix I I ℂ)) (truth estimate : Matrix I I ℂ)\n    (ht : truth ∈ feasible) (hfit : IsMinOn (fitLoss A y) feasible estimate)\n    (hTruth : truth.IsHermitian) (hEst : estimate.IsHermitian)\n    (hTruthTr : truth.trace = 1) (hEstTr : estimate.trace = 1) :\n    (Fintype.card I : ℝ) / ((Fintype.card J : ℝ) * ((Fintype.card I : ℝ) + 1)) *\n      frobeniusSq (estimate - truth) ≤\n      2 * ∑ k, (y k - born (A k) truth) * born (A k) (estimate - truth)",
+        "note": "The exact deterministic Frobenius inequality obtained by combining the 2-design isometry with the constrained least-squares basic inequality."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Pinned local Lean, lint, six Pauli effects and one-site MPO ordinary consumers, and the independent local axiom audit passed. Joint candidate verification is pending."
+  }
+}
