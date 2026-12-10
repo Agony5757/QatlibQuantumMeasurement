@@ -57,6 +57,7 @@ public import QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalVariance
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.StatisticalRate
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.TensorMoments
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.ThirdMomentTrace
+public import QatlibQuantumMeasurement.Papers.MpoTomog24.TraceDistanceException
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.TracePowerBounds
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.TwoDesignRecovery
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail
