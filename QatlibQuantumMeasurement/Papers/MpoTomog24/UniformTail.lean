@@ -32,7 +32,8 @@ theorem designScale_pos [Nonempty I] [Nonempty J] : 0 < designScale I J := by
   positivity
 
 omit [DecidableEq I] in
-private theorem bornScore_residual_eq (A : J → Matrix I I ℂ) (p : J → ℝ)
+/-- The linear matrix score agrees with its weighted residual form. -/
+theorem bornScore_residual_eq (A : J → Matrix I I ℂ) (p : J → ℝ)
     {M : ℕ} (x : Fin M → J) (Y : Matrix I I ℂ) :
     bornScore A (empiricalResidual p x) Y = weightedResidual p (fun k => born (A k) Y) x := by
   rw [bornScore_apply, weightedResidual]
@@ -86,16 +87,13 @@ theorem raw_matrix_score_tail [Nonempty I] [Nonempty J] (A : J → Matrix I I �
   · exact le_rfl
 
 omit [DecidableEq I] in
-/-- On the product categorical space, the net tail also bounds directions
+/-- A uniform pointwise tail on the factor net bounds directions
 chosen using the very same data. The admissible factor set only needs to
 contract into the Frobenius unit ball and admit the stated factorwise net. -/
-theorem mpo_uniform_score_tail {n d : ℕ} {r : Fin (n + 1) → ℕ}
-    {W : Type*} [Fintype W] [Nonempty J] (hd : 0 < d)
+theorem mpo_uniform_score_tail_of_pointwise {n d : ℕ} {r : Fin (n + 1) → ℕ}
+    {W : Type*} [Fintype W]
     (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)
-    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)
-    (c : ℝ) (hc : ∀ k, (A k).trace.re = c) (p : J → ℝ)
-    (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1)
-    {M : ℕ} (hM : 0 < M)
+    (p : J → ℝ) (hp : ∀ k, 0 ≤ p k) {M : ℕ}
     (P : ∀ i : Fin n,
       (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ) → Prop)
     (net : W → MpoFactors n d r) (select : (Fin M → J) → MpoFactors n d r)
@@ -104,14 +102,11 @@ theorem mpo_uniform_score_tail {n d : ℕ} {r : Fin (n + 1) → ℕ}
     (hcover : ∀ T : MpoFactors n d r, (∀ i, P i (T i)) →
       ∃ w, ∀ i, P i (ξ⁻¹ • (T i - net w i)))
     (hunit : ∀ T : MpoFactors n d r, (∀ i, P i (T i)) → ‖mpoMatrix T‖ ≤ 1)
-    {pMin pMax B τ : ℝ} (hpMin : 0 < pMin) (hB : 0 ≤ B) (hτ : 0 < τ)
-    (hlo : ∀ k, pMin ≤ p k) (hhi : ∀ k, p k ≤ pMax)
-    (hpoint : ∀ w k, born (A k) (unitCentered (mpoMatrix (net w))) ≤ B)
-    (hsmall : τ * B ≤ 2 * Real.log 2 * (pMin * designScale (Fin n → Fin d) J)) :
+    {τ U : ℝ} (hpoint : ∀ w,
+      (∑ x : Fin M → J, if τ < bornScore A (empiricalResidual p x) (mpoMatrix (net w))
+        then ∏ j, p (x j) else 0) ≤ U) :
     (∑ x : Fin M → J, if 2 * τ < bornScore A (empiricalResidual p x) (mpoMatrix (select x))
-      then ∏ j, p (x j) else 0) ≤
-      (Fintype.card W : ℝ) * Real.exp (-(M : ℝ) * τ^2 / (4 * (pMax * designScale (Fin n → Fin d) J))) := by
-  let : Nonempty (Fin n → Fin d) := ⟨fun _ => ⟨0, hd⟩⟩
+      then ∏ j, p (x j) else 0) ≤ (Fintype.card W : ℝ) * U := by
   let event (w : W) (x : Fin M → J) := τ < bornScore A (empiricalResidual p x) (mpoMatrix (net w))
   have hbounded (x : Fin M → J) :
       BddAbove (bornScore A (empiricalResidual p x) '' (mpoMatrix '' {T : MpoFactors n d r |
@@ -141,10 +136,39 @@ theorem mpo_uniform_score_tail {n d : ℕ} {r : Fin (n + 1) → ℕ}
       · exact le_rfl
     _ ≤ ∑ w, ∑ x : Fin M → J, if event w x then ∏ j, p (x j) else 0 :=
       finite_sample_union p hp event
-    _ ≤ ∑ _w : W, Real.exp (-(M : ℝ) * τ^2 / (4 * (pMax * designScale (Fin n → Fin d) J))) :=
-      Finset.sum_le_sum fun w _ =>
-        raw_matrix_score_tail A hA hDesign c hc p hp hp₁ (mpoMatrix (net w)) (hunit _ (hnet w))
-          hM hpMin hB hτ hlo hhi (hpoint w) hsmall
+    _ ≤ ∑ _w : W, U := Finset.sum_le_sum fun w _ => hpoint w
     _ = _ := by simp
+
+omit [DecidableEq I] in
+/-- On the product categorical space, the net tail also bounds directions
+chosen using the very same data. The admissible factor set only needs to
+contract into the Frobenius unit ball and admit the stated factorwise net. -/
+theorem mpo_uniform_score_tail {n d : ℕ} {r : Fin (n + 1) → ℕ}
+    {W : Type*} [Fintype W] [Nonempty J] (hd : 0 < d)
+    (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)
+    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)
+    (c : ℝ) (hc : ∀ k, (A k).trace.re = c) (p : J → ℝ)
+    (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1)
+    {M : ℕ} (hM : 0 < M)
+    (P : ∀ i : Fin n,
+      (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ) → Prop)
+    (net : W → MpoFactors n d r) (select : (Fin M → J) → MpoFactors n d r)
+    {ξ : ℝ} (hξ : 0 < ξ) (hhalf : (n : ℝ) * ξ = 1 / 2)
+    (hselect : ∀ x i, P i (select x i)) (hnet : ∀ w i, P i (net w i))
+    (hcover : ∀ T : MpoFactors n d r, (∀ i, P i (T i)) →
+      ∃ w, ∀ i, P i (ξ⁻¹ • (T i - net w i)))
+    (hunit : ∀ T : MpoFactors n d r, (∀ i, P i (T i)) → ‖mpoMatrix T‖ ≤ 1)
+    {pMin pMax B τ : ℝ} (hpMin : 0 < pMin) (hB : 0 ≤ B) (hτ : 0 < τ)
+    (hlo : ∀ k, pMin ≤ p k) (hhi : ∀ k, p k ≤ pMax)
+    (hpoint : ∀ w k, born (A k) (unitCentered (mpoMatrix (net w))) ≤ B)
+    (hsmall : τ * B ≤ 2 * Real.log 2 * (pMin * designScale (Fin n → Fin d) J)) :
+    (∑ x : Fin M → J, if 2 * τ < bornScore A (empiricalResidual p x) (mpoMatrix (select x))
+      then ∏ j, p (x j) else 0) ≤
+      (Fintype.card W : ℝ) * Real.exp (-(M : ℝ) * τ^2 / (4 * (pMax * designScale (Fin n → Fin d) J))) := by
+  let : Nonempty (Fin n → Fin d) := ⟨fun _ => ⟨0, hd⟩⟩
+  exact mpo_uniform_score_tail_of_pointwise A p hp P net select
+    hξ hhalf hselect hnet hcover hunit (fun w =>
+      raw_matrix_score_tail A hA hDesign c hc p hp hp₁ (mpoMatrix (net w))
+        (hunit _ (hnet w)) hM hpMin hB hτ hlo hhi (hpoint w) hsmall)
 
 end QatlibQuantumMeasurement.Papers.MpoTomog24

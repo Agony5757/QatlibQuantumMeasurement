@@ -38,6 +38,7 @@ public import QatlibQuantumMeasurement.Papers.MpoTomog24.FactorCover
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.FactorOperations
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.FactorSum
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.FiniteScoreControl
+public import QatlibQuantumMeasurement.Papers.MpoTomog24.GeneralDesignRecovery
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.MeasurementIsometry
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.MomentBounds

@@ -53,7 +53,9 @@ private theorem scaled_recovery_parameters {D K γmin γmax β M L : ℝ}
         rw [h16]
         ring
 
-private theorem entropy_between {n d R : ℕ} (hn : 2 ≤ n) :
+/-- For chains of length at least two, the logarithmic net size is
+comparable with the paper's n d² R² log n factor. -/
+theorem entropy_between {n d R : ℕ} (hn : 2 ≤ n) :
     8 * (n : ℝ) * (d : ℝ)^2 * (R : ℝ)^2 * Real.log n ≤ mpoEntropy n d (2*R) ∧
       mpoEntropy n d (2*R) ≤ 32 * (n : ℝ) * (d : ℝ)^2 * (R : ℝ)^2 * Real.log n := by
   have hn₀ : (2 : ℝ) ≤ n := by exact_mod_cast hn
