@@ -12,6 +12,7 @@ public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Gram
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.LeastSquares
 public import QatlibQuantumMeasurement.Papers.NussCher09.ErrorComparison
+public import QatlibQuantumMeasurement.Papers.NussCher09.GeneralProjection
 public import QatlibQuantumMeasurement.Papers.NussCher09.SpectralNormalization
 public import QatlibQuantumMeasurement.Papers.NussCher09.SpectralProjections
 public import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
