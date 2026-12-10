@@ -63,7 +63,7 @@
       "locator": "Theorem 1, Eq. (19)",
       "statement": "A global constrained least-squares estimator with a 2-design measurement recovers the true MPO in Frobenius norm at the paper’s high-probability rate, with its stated Born probability parameters and sample threshold.",
       "status": "open",
-      "gap": "The uniform multinomial concentration, normalized MPO covering bounds, and sample threshold with both Born probability parameters are open.",
+      "gap": "The fixed-score multinomial concentration is proved. Its uniform version for the normalized MPO covering set, and the sample threshold with both Born probability parameters, are open.",
       "lean": []
     },
     {
@@ -73,6 +73,51 @@
       "status": "open",
       "gap": "The higher design moment argument, empirical process and full high-probability recovery bound are open.",
       "lean": []
+    },
+    {
+      "id": "c006",
+      "locator": "Lemma 3, Eqs. (14)–(15); Appendix H, Lemma 10 with Q = 1",
+      "statement": "For a single multinomial count vector from M independent categorical trials, consider the weighted deviation of empirical from true outcome frequencies, with arbitrary real scores. If their weighted squared score sum S is positive and the positive-part exponential moment at a positive threshold satisfies the stated bound (14), then the upper-tail probability is at most exp(−Mτ²/(4S)).",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.multinomial_count_tail",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CountConcentration",
+          "statement": "theorem multinomial_count_tail [DecidableEq I] (p a : I → ℝ) (hp : ∀ i, 0 ≤ p i)\n    (hp₁ : ∑ i, p i = 1) (n : ℕ) (hn : 0 < n)\n    (S : ℝ) (hS : S = ∑ i, p i * (a i)^2) (hpos : 0 < ∑ i, p i * (a i)^2)\n    {τ : ℝ} (hτ : 0 < τ)\n    (hweight : (∑ i, p i * (a i)^2 * Real.exp (τ / (2 * S) * max (a i) 0)) ≤ 2 * S) :\n    (∑ x : Fin n → I, if τ < ∑ i, a i * ((∑ j, if x j = i then (1 : ℝ) else 0) / n - p i)\n       then ∏ j, p (x j) else 0) ≤ Real.exp (-(n : ℝ) * τ^2 / (4 * S))",
+          "note": "Appendix H, Eqs. (143)–(144) for one multinomial count vector constructed from independent categorical trials."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c007",
+      "locator": "Appendix H, Eq. (145)",
+      "statement": "For any real input, the exponential is bounded above by one plus the input plus half its square times the exponential of its positive part.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exp_le_linear_plus_quadratic",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CountConcentration",
+          "statement": "theorem exp_le_linear_plus_quadratic (x : ℝ) :\n    Real.exp x ≤ 1 + x + x ^ 2 * Real.exp (max x 0) / 2",
+          "note": "Equation (145), for Taylor's remainder at both positive and negative inputs."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c008",
+      "locator": "Appendix H, Eq. (146)",
+      "statement": "For identically distributed independent categorical draws, the exponential moment of the sum of their scores is the single-draw exponential moment raised to the number of draws.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.sample_exp_moment",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CountConcentration",
+          "statement": "theorem sample_exp_moment (p : I → ℝ) (u : I → ℝ) (n : ℕ) :\n    (∑ x : Fin n → I, (∏ j, p (x j)) * Real.exp (∑ j, u (x j))) =\n      (∑ i, p i * Real.exp (u i)) ^ n",
+          "note": "Equation (146): the moment under the actual product of categorical trials."
+        }
+      ],
+      "gap": ""
     }
   ],
   "supplemental_results": [
@@ -85,10 +130,60 @@
         "statement": "theorem least_squares_design_direction (A : J → Matrix I I ℂ) (y : J → ℝ)\n    (hA : ∀ k, (A k).IsHermitian) (hD : UniformSecondMoment A)\n    (feasible : Set (Matrix I I ℂ)) (truth estimate : Matrix I I ℂ)\n    (ht : truth ∈ feasible) (hfit : IsMinOn (fitLoss A y) feasible estimate)\n    (hTruth : truth.IsHermitian) (hEst : estimate.IsHermitian)\n    (hTruthTr : truth.trace = 1) (hEstTr : estimate.trace = 1) :\n    (Fintype.card I : ℝ) / ((Fintype.card J : ℝ) * ((Fintype.card I : ℝ) + 1)) *\n      frobeniusSq (estimate - truth) ≤\n      2 * ∑ k, (y k - born (A k) truth) * born (A k) (estimate - truth)",
         "note": "The exact deterministic Frobenius inequality obtained by combining the 2-design isometry with the constrained least-squares basic inequality."
       }
+    },
+    {
+      "id": "s002",
+      "note": "A one-trial moment bound retaining the positive part of each score.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.categorical_exp_moment_le",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CountConcentration",
+        "statement": "theorem categorical_exp_moment_le (p : I → ℝ) (u : I → ℝ)\n    (hp : ∀ i, 0 ≤ p i) (hp₁ : ∑ i, p i = 1) :\n    (∑ i, p i * Real.exp (u i)) ≤\n      Real.exp ((∑ i, p i * u i) + (∑ i, p i * (u i)^2 * Real.exp (max (u i) 0)) / 2)",
+        "note": "A one-trial moment bound retaining the positive part of each score."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "The exponential Markov bound on a finite categorical product law.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.sample_tail_le_exp_moment",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CountConcentration",
+        "statement": "theorem sample_tail_le_exp_moment (p u : I → ℝ) (hp : ∀ i, 0 ≤ p i)\n    (n : ℕ) (h : ℝ) :\n    (∑ x : Fin n → I, if h < ∑ j, u (x j) then ∏ j, p (x j) else 0) ≤\n      Real.exp (-h) * (∑ i, p i * Real.exp (u i)) ^ n",
+        "note": "The exponential Markov bound on a finite categorical product law."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "A nonnegative exponential parameter scales the weighted positive-part moment.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.categorical_scaled_exp_le",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CountConcentration",
+        "statement": "theorem categorical_scaled_exp_le (p a : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hp₁ : ∑ i, p i = 1)\n    (t : ℝ) (ht : 0 ≤ t) :\n    (∑ i, p i * Real.exp (t * a i)) ≤\n      Real.exp (t * (∑ i, p i * a i) +\n        t^2 * (∑ i, p i * (a i)^2 * Real.exp (t * max (a i) 0)) / 2)",
+        "note": "A nonnegative exponential parameter scales the weighted positive-part moment."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "The single-batch bound of Appendix H, with the tail written on total scores. The categories are counts from the same trial sequence, with independence across trials.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.categorical_sample_tail",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CountConcentration",
+        "statement": "theorem categorical_sample_tail (p a : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hp₁ : ∑ i, p i = 1)\n    (n : ℕ) (S : ℝ) (hS : S = ∑ i, p i * (a i)^2) (hpos : 0 < ∑ i, p i * (a i)^2)\n    {τ : ℝ} (hτ : 0 < τ)\n    (hweight : (∑ i, p i * (a i)^2 * Real.exp (τ / (2 * S) * max (a i) 0)) ≤ 2 * S) :\n    (∑ x : Fin n → I,\n      if (n : ℝ) * (τ + ∑ i, p i * a i) < ∑ j, a (x j) then ∏ j, p (x j) else 0) ≤\n      Real.exp (-(n : ℝ) * τ^2 / (4 * S))",
+        "note": "The single-batch bound of Appendix H, with the tail written on total scores. The categories are counts from the same trial sequence, with independence across trials."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "The observed category counts reproduce the sum of the per-trial scores.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.weighted_counts_eq_scores",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CountConcentration",
+        "statement": "theorem weighted_counts_eq_scores [DecidableEq I] (a : I → ℝ) {n : ℕ} (x : Fin n → I) :\n    (∑ i, a i * (∑ j, if x j = i then (1 : ℝ) else 0)) = ∑ j, a (x j)",
+        "note": "The observed category counts reproduce the sum of the per-trial scores."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48641657731 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "The fixed-lock local Lean module, balanced binary ordinary consumer and independent axiom audit passed. Joint candidate verification is pending."
   }
 }
