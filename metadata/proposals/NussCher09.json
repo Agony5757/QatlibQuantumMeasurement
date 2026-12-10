@@ -28,7 +28,7 @@
       "statement": "For any sequence of projection tests on tensor copies of two finite-dimensional density operators, the limit inferior of the logarithmic error probability divided by the number of copies is at least the infimum over s in [0,1] of the logarithm of the trace of ρ₀^(1−s)ρ₁^s.",
       "status": "open",
       "lean": [],
-      "gap": "The spectral laws and their product identification are proved, with the finite projection error bound on actual tensor copies and the operator-power moment factorization. The classical differing-support limit and its use in Theorem 2.2 remain open."
+      "gap": "The finite classical bounds include disjoint supports and an explicit tilted lower estimate on a positive alphabet. The common-support reduction, optimal tilt signs and logarithmic limit remain open. The general measurable-space Theorem 2.1 also remains open."
     },
     {
       "id": "c003",
@@ -72,7 +72,7 @@
       "statement": "The normalized logarithmic equal-prior optimal error for independent copies of two probability measures converges to the logarithm of their Chernoff moment infimum, including when the two supports differ.",
       "status": "open",
       "lean": [],
-      "gap": "The general measurable-space limit is open. The quantum application needs the finite-space case with differing supports and the convention for zero error."
+      "gap": "The finite classical bounds include disjoint supports and an explicit tilted lower estimate on a positive alphabet. The common-support reduction, optimal tilt signs and logarithmic limit remain open. The general measurable-space Theorem 2.1 also remains open."
     }
   ],
   "supplemental_results": [
@@ -245,10 +245,80 @@
         "statement": "theorem projection_error_ge_product_overlap {I : Type*} [Fintype I] [DecidableEq I] (ρ σ : Matrix I I ℂ)\n    (hρ : ρ.PosSemidef) (hσ : σ.PosSemidef) (n : ℕ)\n    (P : Matrix (CopyIndex I n) (CopyIndex I n) ℂ) (hP : Pᴴ = P) (hPP : P * P = P) :\n    let U : Matrix I I ℂ := star (hρ.isHermitian.eigenvectorUnitary : Matrix I I ℂ) *\n      (hσ.isHermitian.eigenvectorUnitary : Matrix I I ℂ)\n    (1 / 4 : ℝ) * (∑ k : CopyIndex (I × I) n,\n      min (copyWeight (fun ij => hρ.isHermitian.eigenvalues ij.1 * Complex.normSq (U ij.1 ij.2)) n k)\n        (copyWeight (fun ij => hσ.isHermitian.eigenvalues ij.2 * Complex.normSq (U ij.1 ij.2)) n k)) ≤\n      (1 / 2 : ℝ) * ((Matrix.trace (tensorCopies ρ n * P)).re +\n        (Matrix.trace (tensorCopies σ n * (1 - P))).re)",
         "note": "The equal-prior error for any projection on actual tensor-copy hypotheses lower bounds one quarter of the total pointwise minimum of the two corresponding independent product laws."
       }
+    },
+    {
+      "id": "s018",
+      "note": "The total overlap of finite product laws is at most the copy-count power of the one-copy Chernoff moment.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.productOverlap_le_chernoff",
+        "statement": "theorem productOverlap_le_chernoff {I : Type*} [Fintype I] (p q : I → ℝ)\n    (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i) {s : ℝ}\n    (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) (n : ℕ) :\n    productOverlap p q n ≤ (∑ i, p i ^ (1 - s) * q i ^ s) ^ n",
+        "note": "The total overlap of finite product laws is at most the copy-count power of the one-copy Chernoff moment."
+      }
+    },
+    {
+      "id": "s019",
+      "note": "Disjoint one-copy supports give zero product overlap after any positive number of observations.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.productOverlap_eq_zero_of_disjoint",
+        "statement": "theorem productOverlap_eq_zero_of_disjoint {I : Type*} [Fintype I] (p q : I → ℝ)\n    (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i) (h : ∀ i, p i = 0 ∨ q i = 0)\n    (n : ℕ) : productOverlap p q (n + 1) = 0",
+        "note": "Disjoint one-copy supports give zero product overlap after any positive number of observations."
+      }
+    },
+    {
+      "id": "s020",
+      "note": "The expected sum of independent centered finite scores remains zero.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.sum_copyScore",
+        "statement": "theorem sum_copyScore {I : Type*} [Fintype I] (r u : I → ℝ) (hmass : ∑ i, r i = 1)\n    (hcenter : ∑ i, r i * u i = 0) (n : ℕ) :\n    (∑ x, copyWeight r n x * copyScore u n x) = 0",
+        "note": "The expected sum of independent centered finite scores remains zero."
+      }
+    },
+    {
+      "id": "s021",
+      "note": "The second moment of the centered score sum is the copy count times the one-copy second moment.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.sum_copyScore_sq",
+        "statement": "theorem sum_copyScore_sq {I : Type*} [Fintype I] (r u : I → ℝ) (hmass : ∑ i, r i = 1)\n    (hcenter : ∑ i, r i * u i = 0) (n : ℕ) :\n    (∑ x, copyWeight r n x * copyScore u n x ^ 2) =\n      (n : ℝ) * ∑ i, r i * u i ^ 2",
+        "note": "The second moment of the centered score sum is the copy count times the one-copy second moment."
+      }
+    },
+    {
+      "id": "s022",
+      "note": "The finite product tail bound follows from the product score second moment and the threshold squared.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.copyScore_tail",
+        "statement": "theorem copyScore_tail {I : Type*} [Fintype I] (r u : I → ℝ) (hr : ∀ i, 0 ≤ r i)\n    (hmass : ∑ i, r i = 1) (hcenter : ∑ i, r i * u i = 0) (n : ℕ)\n    {a : ℝ} (ha : 0 < a) :\n    (∑ x : CopyIndex.{u,u} I n,\n      if a ≤ |copyScore u n x| then copyWeight r n x else 0) ≤\n      (n : ℝ) * (∑ i, r i * u i ^ 2) / a ^ 2",
+        "note": "The finite product tail bound follows from the product score second moment and the threshold squared."
+      }
+    },
+    {
+      "id": "s023",
+      "note": "A controlled log-likelihood band yields a finite lower bound given by its tilted mass and an exponential factor.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.exp_mul_band_le_productOverlap",
+        "statement": "theorem exp_mul_band_le_productOverlap {I : Type*} [Fintype I] (p q : I → ℝ)\n    (hp : ∀ i, 0 < p i) (hq : ∀ i, 0 < q i) (s δ : ℝ) (n : ℕ) :\n    let u := fun i => Real.log (q i) - Real.log (p i)\n    let tilted := fun i => p i ^ (1 - s) * q i ^ s\n    Real.exp (-δ) * (∑ x : CopyIndex.{u,u} I n,\n      if s * copyScore u n x ≤ δ ∧ -(1 - s) * copyScore u n x ≤ δ then\n        copyWeight tilted n x else 0) ≤ productOverlap p q n",
+        "note": "A controlled log-likelihood band yields a finite lower bound given by its tilted mass and an exponential factor."
+      }
+    },
+    {
+      "id": "s024",
+      "note": "With a normalized tilt and the two mean sign conditions, an explicit variance correction bounds the overlap from below.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.productOverlap_ge_tilted",
+        "statement": "theorem productOverlap_ge_tilted {I : Type*} [Fintype I] (p q r : I → ℝ)\n    (hp : ∀ i, 0 < p i) (hq : ∀ i, 0 < q i) (hr : ∀ i, 0 ≤ r i)\n    (hmass : ∑ i, r i = 1) {s M a : ℝ} (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1)\n    (hM : 0 ≤ M) (ha : 0 < a) (hTilt : ∀ i, M * r i = p i ^ (1 - s) * q i ^ s)\n    (n : ℕ) :\n    let u := fun i => Real.log (q i) - Real.log (p i)\n    let m := ∑ i, r i * u i\n    let v := ∑ i, r i * (u i - m) ^ 2\n    s * m ≤ 0 → -(1 - s) * m ≤ 0 →\n      Real.exp (-a) * M ^ n * (1 - (n : ℝ) * v / a ^ 2) ≤ productOverlap p q n",
+        "note": "With a normalized tilt and the two mean sign conditions, an explicit variance correction bounds the overlap from below."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions run 48584579227 checked the recorded Lean modules, ordinary consumers, axiom closure and v4 metadata inventory. Open claims are recorded in the paper coverage or proposal."
+    "status": "not_run",
+    "evidence": "Local Lean, lint and ordinary consumers passed. The combined axiom and inventory check is scheduled."
   }
 }

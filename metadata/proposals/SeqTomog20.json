@@ -1,0 +1,121 @@
+{
+  "paper_id": "2004.00966v2",
+  "source": {
+    "url": "https://arxiv.org/abs/2004.00966v2",
+    "sha256": "9cfa9fe138eb7377bb718643bd8f820e5e33c5651b26ffe22bb5db1140ae433c"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Theorem 1 and Eq. (7), sufficiency",
+      "statement": "If the length-N effects span the operator space, the joint probabilities determine the unknown input density operator.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.eq_of_spanning_record_probs",
+          "statement": "theorem eq_of_spanning_record_probs {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ)\n    (hspan : Submodule.span ℂ (Set.range (recordEffect I n)) = ⊤)\n    (A B : Operator d) (hA : A.PosSemidef) (hB : B.PosSemidef)\n    (h : ∀ word : Fin n → O, (repeatBranch I n word A).trace.re = (repeatBranch I n word B).trace.re) :\n    A = B",
+          "note": "A spanning family of effects from the actual repeated instrument identifies any positive semidefinite input from its real record probabilities."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Theorem 1 and Eq. (7), necessity",
+      "statement": "If the joint probabilities uniquely determine the input density operator, the length-N effects span the operator space.",
+      "status": "open",
+      "lean": [],
+      "gap": "Derive two distinct trace-one positive semidefinite states from a nonzero invisible perturbation."
+    },
+    {
+      "id": "c003",
+      "locator": "Proposition 3, dimension count in its proof",
+      "statement": "If the length-N effects span the operator space, there must be at least d² distinct record indices.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.dimension_le_record_count",
+          "statement": "theorem dimension_le_record_count {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ)\n    (hspan : Submodule.span ℂ (Set.range (recordEffect I n)) = ⊤) :\n    d ^ 2 ≤ Fintype.card O ^ n",
+          "note": "A joint effect family spanning the operator space has at least d² record indices."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "Eq. (6) and the proof of Theorem 1",
+      "statement": "A record probability equals the trace pairing of its effective measurement operator with the input density operator.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.trace_recordEffect",
+          "statement": "theorem trace_recordEffect {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ) (word : Fin n → O) (A : Operator d) :\n    (recordEffect I n word * A).trace = (repeatBranch I n word A).trace",
+          "note": "The trace of the unnormalized output branch equals the trace pairing with the effective measurement operator."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c005",
+      "locator": "Eq. (7), construction of its effects",
+      "statement": "Applying the branch duals to the identity in reverse execution order gives the effective measurement operator.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.recordEffect_succ",
+          "statement": "theorem recordEffect_succ {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ) (word : Fin (n + 1) → O) :\n    recordEffect I (n + 1) word = traceDual (I.branch (word 0)) (recordEffect I n (Fin.tail word))",
+          "note": "The effect of a record extends backwards by applying the trace dual of its first branch to the effect of the rest of the record."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c006",
+      "locator": "Proposition 1",
+      "statement": "Repeated projective measurements do not provide informationally complete statistics on a nontrivial system.",
+      "status": "open",
+      "lean": [],
+      "gap": "Derive the reduction of the record effects for projective instruments."
+    },
+    {
+      "id": "c007",
+      "locator": "Proposition 2",
+      "statement": "Repeating a dichotomic Lüders instrument does not provide informationally complete statistics on a nontrivial system.",
+      "status": "open",
+      "lean": [],
+      "gap": "Analyze the commuting effects of the repeated dichotomic instrument."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "The finite matrix trace dual transports an output observable to the input while preserving the trace pairing.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
+        "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.trace_dual_mul",
+        "statement": "theorem trace_dual_mul {d : ℕ} (Φ : Operator d →ₗ[ℂ] Operator d) (M A : Operator d) :\n    (traceDual Φ M * A).trace = (M * Φ A).trace",
+        "note": "The finite matrix trace dual transports an output observable to the input while preserving the trace pairing."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "The composition of actual completely positive branches preserves positive semidefiniteness for each record.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
+        "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch_posSemidef",
+        "statement": "theorem repeatBranch_posSemidef {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ) (word : Fin n → O)\n    {A : Operator d} (hA : A.PosSemidef) : (repeatBranch I n word A).PosSemidef",
+        "note": "The composition of actual completely positive branches preserves positive semidefiniteness for each record."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local Lean, lint and ordinary consumers passed. The combined axiom and inventory check is scheduled."
+  }
+}
