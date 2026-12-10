@@ -8,6 +8,8 @@ on:
       - 'lakefile.toml'
       - 'lake-manifest.json'
       - 'scripts/check.py'
+      - 'scripts/metadata.py'
+      - 'metadata/proposals/**'
       - '.github/workflows/verify.yml'
   workflow_dispatch:
 
@@ -47,3 +49,17 @@ jobs:
           if test -d verification; then
             find verification -name '*.lean' -print0 | xargs -0 -r -n 1 lake --no-build lean
           fi
+      - name: Read the pinned public Metadata tools
+        uses: actions/checkout@v7
+        with:
+          repository: quantum-atlas-ai/qatlib-metadata
+          ref: 0072e04454e57e14cbed7e3cdf62c8eeb9e83b5f
+          path: .lake/reference-metadata
+          persist-credentials: false
+      - name: Match proposal bindings against the compiled theorem inventory
+        env:
+          PYTHONPATH: .lake/reference-metadata/python
+        run: |
+          python3 -m venv .lake/metadata-env
+          .lake/metadata-env/bin/python -m pip -q install 'jsonschema>=4.18,<5'
+          .lake/metadata-env/bin/python -B scripts/metadata.py --reference .lake/reference-metadata
