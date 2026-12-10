@@ -28,7 +28,7 @@
       "statement": "For any sequence of projection tests on tensor copies of two finite-dimensional density operators, the limit inferior of the logarithmic error probability divided by the number of copies is at least the infimum over s in [0,1] of the logarithm of the trace of ρ₀^(1−s)ρ₁^s.",
       "status": "open",
       "lean": [],
-      "gap": "The tensorized spectral bridge, endpoint support treatment and asymptotic bound remain open."
+      "gap": "The classical overlap laws and Eq. (12) for arbitrary finite positive semidefinite matrices are verified. The finite moment identity is verified in spectral coordinates. Its connection to operator powers and the tensor-power risk limit are open."
     },
     {
       "id": "c003",
@@ -106,10 +106,30 @@
         "statement": "theorem projection_error_ge_classical_overlap {I : Type*} [Fintype I] [DecidableEq I]\n    (a b : I → ℝ) (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)\n    (P U : Matrix I I ℂ) (hU : U ∈ Matrix.unitaryGroup I ℂ)\n    (hP : Pᴴ = P) (hPP : P * P = P) :\n    (1 / 4 : ℝ) * (∑ i, ∑ j, min (a i * Complex.normSq (U i j))\n      (b j * Complex.normSq (U i j))) ≤\n    (1 / 2 : ℝ) * ((Matrix.trace (Matrix.diagonal (fun i => (a i : ℂ)) * P)).re +\n      (Matrix.trace (U * Matrix.diagonal (fun j => (b j : ℂ)) * Uᴴ * (1 - P))).re)",
         "note": "In spectral coordinates, the equal-prior projection error is bounded below by one quarter of the pointwise classical overlap, as in Eq. (12)."
       }
+    },
+    {
+      "id": "s007",
+      "note": "In fixed spectral coordinates the trace of the product equals the finite sum of spectral weights times squared eigenbasis overlaps.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.trace_spectral_overlap",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ChernoffMoment",
+        "statement": "theorem trace_spectral_overlap {I : Type*} [Fintype I] [DecidableEq I] (a b : I → ℝ) (U : Matrix I I ℂ) :\n    Matrix.trace (Matrix.diagonal (fun i => (a i : ℂ)) *\n      (U * Matrix.diagonal (fun j => (b j : ℂ)) * Uᴴ)) =\n      ((∑ i, ∑ j, a i * b j * Complex.normSq (U i j) : ℝ) : ℂ)",
+        "note": "In fixed spectral coordinates the trace of the product equals the finite sum of spectral weights times squared eigenbasis overlaps."
+      }
+    },
+    {
+      "id": "s008",
+      "note": "The classical overlap moment equals the trace moment in spectral coordinates for 0 ≤ s ≤ 1, with zero to the zero power set to one.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.chernoff_moment_eq_trace",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ChernoffMoment",
+        "statement": "theorem chernoff_moment_eq_trace {I : Type*} [Fintype I] [DecidableEq I] (a b : I → ℝ) (U : Matrix I I ℂ)\n    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j) (s : ℝ) (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) :\n    ((∑ i, ∑ j, (a i * Complex.normSq (U i j)) ^ (1 - s) *\n      (b j * Complex.normSq (U i j)) ^ s : ℝ) : ℂ) =\n    Matrix.trace (Matrix.diagonal (fun i => ((a i ^ (1 - s) : ℝ) : ℂ)) *\n      (U * Matrix.diagonal (fun j => ((b j ^ s : ℝ) : ℂ)) * Uᴴ))",
+        "note": "The classical overlap moment equals the trace moment in spectral coordinates for 0 ≤ s ≤ 1, with zero to the zero power set to one."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions run 48573468133 verified the arbitrary-state finite rejection-error bound, independent axiom audit, ordinary consumer, and complete v4 metadata digests. Theorem 2.2 remains open."
+    "status": "not_run",
+    "evidence": "The new finite trace-moment identities passed individual Lean validation. The shared snapshot CI is pending."
   }
 }
