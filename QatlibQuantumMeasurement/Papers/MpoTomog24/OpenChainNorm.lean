@@ -22,7 +22,8 @@ namespace QatlibQuantumMeasurement.Papers.MpoTomog24
           mpoOpenMatrix n d (fun i => r i.succ) (fun i => T i.succ)
             ((fun i => p.1 i.succ), j) v
 
-private def suffixColumns {n d l r : ℕ}
+/-- Move the left bond to the row index and group suffix outcomes into columns. -/
+@[expose] def mpoSuffixColumns {n d l r : ℕ}
     (S : Matrix ((Fin n → Fin d × Fin d) × Fin l) (Fin r) ℂ) :
     Matrix (Fin l) ((Fin n → Fin d × Fin d) × Fin r) ℂ :=
   fun u p => S (p.1, u) p.2
@@ -41,9 +42,10 @@ private theorem frobeniusUnfold_entry_equiv {U V W Z : Type*}
       Fintype.sum_equiv e _ _ fun p => congrArg (fun x : ℂ => ‖x‖ ^ (2 : ℝ)) (he p)
     _ = _ := Fintype.sum_prod_type _
 
-private theorem frobeniusUnfold_suffixColumns {n d l r : ℕ}
+/-- Reshaping a suffix into columns preserves its Frobenius norm. -/
+theorem frobeniusUnfold_mpoSuffixColumns {n d l r : ℕ}
     (S : Matrix ((Fin n → Fin d × Fin d) × Fin l) (Fin r) ℂ) :
-    frobeniusUnfold (suffixColumns S) = frobeniusUnfold S :=
+    frobeniusUnfold (mpoSuffixColumns S) = frobeniusUnfold S :=
   frobeniusUnfold_entry_equiv _ _
     { toFun := fun p => ((p.2.1, p.1), p.2.2)
       invFun := fun p => (p.1.2, (p.1.1, p.2))
@@ -51,11 +53,13 @@ private theorem frobeniusUnfold_suffixColumns {n d l r : ℕ}
       right_inv := fun _ => rfl }
     (fun _ => rfl)
 
-private theorem frobeniusUnfold_open_succ {n d : ℕ} {r : Fin (n+2) → ℕ}
+/-- The open contraction has the Frobenius norm of the first unfolding
+multiplying the reshaped remaining chain. -/
+theorem frobeniusUnfold_open_succ {n d : ℕ} {r : Fin (n+2) → ℕ}
     (T : MpoFactors (n+1) d r) :
     frobeniusUnfold (mpoOpenMatrix (n+1) d r T) =
       frobeniusUnfold (unfoldSite (T 0) *
-        suffixColumns (mpoOpenMatrix n d (fun i => r i.succ) (fun i => T i.succ))) := by
+        mpoSuffixColumns (mpoOpenMatrix n d (fun i => r i.succ) (fun i => T i.succ))) := by
   let e : (((Fin (n+1) → Fin d × Fin d) × Fin (r 0)) × Fin (r (Fin.last (n+1)))) ≃
       (((Fin d × Fin d) × Fin (r 0)) × ((Fin n → Fin d × Fin d) × Fin (r (Fin.last (n+1))))) :=
     { toFun := fun p => ((p.1.1 0, p.1.2), ((fun i => p.1.1 i.succ), p.2))
@@ -72,7 +76,8 @@ private theorem frobeniusUnfold_open_succ {n d : ℕ} {r : Fin (n+2) → ℕ}
       right_inv := fun p => by simp }
   exact frobeniusUnfold_entry_equiv _ _ e (fun _ => rfl)
 
-private theorem frobeniusUnfold_open_one {d : ℕ} {r : Fin 2 → ℕ}
+/-- A one-site contraction has the Frobenius norm of its only unfolding. -/
+theorem frobeniusUnfold_open_one {d : ℕ} {r : Fin 2 → ℕ}
     (T : MpoFactors 1 d r) :
     frobeniusUnfold (mpoOpenMatrix 1 d r T) = frobeniusUnfold (unfoldSite (T 0)) := by
   let e : (((Fin 1 → Fin d × Fin d) × Fin (r 0)) × Fin (r (Fin.last 1))) ≃
@@ -114,7 +119,7 @@ theorem frobeniusUnfold_open_chain_le {n d : ℕ} (hn : 0 < n) (r : Fin (n+1) �
           have htail := ih (by positivity) s S hS
           rw [frobeniusUnfold_open_succ]
           refine (frobeniusUnfold_mul_le _ _).trans ?_
-          rw [frobeniusUnfold_suffixColumns]
+          rw [frobeniusUnfold_mpoSuffixColumns]
           change spectralUnfold (unfoldSite (T 0)) * frobeniusUnfold (mpoOpenMatrix (n+1) d s S) ≤ 1
           calc
             _ ≤ spectralUnfold (unfoldSite (T 0)) * 1 := by
@@ -168,6 +173,38 @@ private theorem mpoOpenMatrix_path_sum {n d : ℕ} (r : Fin (n+1) → ℕ)
         simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
       · simp [F, hk]
 
+/-- Summing an open contraction over the two boundary indices recovers the
+unrestricted contraction in the existing MPO definition. -/
+theorem mpoMatrix_eq_sum_open {n d : ℕ} {r : Fin (n+1) → ℕ} (T : MpoFactors n d r)
+    (a b : Fin n → Fin d) :
+    mpoMatrix T a b = ∑ u : Fin (r 0), ∑ v : Fin (r (Fin.last n)),
+      mpoOpenMatrix n d r T ((fun i => (a i,b i)),u) v := by
+  simp only [mpoOpenMatrix_path_sum]
+  let F (u : Fin (r 0)) (v : Fin (r (Fin.last n))) (k : ∀ j, Fin (r j)) :=
+    if k 0 = u ∧ k (Fin.last n) = v then ∏ i, T i (a i) (b i) (k i.castSucc) (k i.succ) else 0
+  change mpoMatrix T a b = ∑ u, ∑ v, ∑ k, F u v k
+  calc
+    _ = ∑ k, ∑ u, ∑ v, F u v k := by
+      refine Finset.sum_congr rfl fun k _ => ?_
+      simp [F, ite_and, Finset.sum_ite_irrel]
+    _ = ∑ u, ∑ k, ∑ v, F u v k := Finset.sum_comm
+    _ = _ := Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+
+private theorem fin_eq_of_card_one {m : ℕ} (hm : m = 1) (u v : Fin m) : u = v := by
+  apply Fin.ext
+  have hu : (u : ℕ) < 1 := u.isLt.trans_le (le_of_eq hm)
+  have hv : (v : ℕ) < 1 := v.isLt.trans_le (le_of_eq hm)
+  omega
+
+private theorem mpoOpenMatrix_closed_entry {n d : ℕ} {r : Fin (n+1) → ℕ}
+    (T : MpoFactors n d r) (hleft : r 0 = 1) (hright : r (Fin.last n) = 1)
+    (a : Fin n → Fin d × Fin d) (u : Fin (r 0)) (v : Fin (r (Fin.last n))) :
+    mpoOpenMatrix n d r T (a,u) v = mpoMatrix T (fun i => (a i).1) (fun i => (a i).2) := by
+  rw [mpoOpenMatrix_path_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [ite_eq_left ⟨fin_eq_of_card_one hleft _ _, fin_eq_of_card_one hright _ _⟩]
+
 /-- When the two boundary bonds have dimension one, the closed MPO is the
 open matrix with its unique bond indices suppressed. -/
 theorem frobeniusUnfold_open_eq_mpo {n d : ℕ} {r : Fin (n+1) → ℕ}
@@ -175,31 +212,30 @@ theorem frobeniusUnfold_open_eq_mpo {n d : ℕ} {r : Fin (n+1) → ℕ}
     frobeniusUnfold (mpoOpenMatrix n d r T) = frobeniusUnfold (mpoMatrix T) := by
   let u : Fin (r 0) := ⟨0, by simp [hleft]⟩
   let v : Fin (r (Fin.last n)) := ⟨0, by simp [hright]⟩
-  have hu (w : Fin (r 0)) : w = u := by
-    apply Fin.ext
-    change (w : ℕ) = 0
-    have h : (w : ℕ) < 1 := w.isLt.trans_le (le_of_eq hleft)
-    omega
-  have hv (w : Fin (r (Fin.last n))) : w = v := by
-    apply Fin.ext
-    change (w : ℕ) = 0
-    have h : (w : ℕ) < 1 := w.isLt.trans_le (le_of_eq hright)
-    omega
   let e : (((Fin n → Fin d × Fin d) × Fin (r 0)) × Fin (r (Fin.last n))) ≃
       ((Fin n → Fin d) × (Fin n → Fin d)) :=
     { toFun := fun p => ((fun i => (p.1.1 i).1), (fun i => (p.1.1 i).2))
       invFun := fun p => (((fun i => (p.1 i, p.2 i)), u), v)
       left_inv := fun p => by
         rcases p with ⟨⟨a,i⟩,j⟩
-        simp [hu i, hv j]
+        simp [fin_eq_of_card_one hleft u i, fin_eq_of_card_one hright v j]
       right_inv := fun _ => rfl }
   apply frobeniusUnfold_entry_equiv _ _ e
   rintro ⟨⟨a,i⟩,j⟩
-  change mpoOpenMatrix n d r T (a,i) j = mpoMatrix T (fun k => (a k).1) (fun k => (a k).2)
-  rw [mpoOpenMatrix_path_sum]
-  apply Finset.sum_congr rfl
-  intro k _
-  rw [ite_eq_left ⟨(hu _).trans (hu i).symm, (hv _).trans (hv j).symm⟩]
+  exact mpoOpenMatrix_closed_entry T hleft hright a i j
+
+/-- With dimension-one endpoints, equality of open contractions implies
+equality of the closed MPO matrices. -/
+theorem mpoMatrix_eq_of_open_eq {n d : ℕ} {r : Fin (n+1) → ℕ}
+    (U T : MpoFactors n d r) (hleft : r 0 = 1) (hright : r (Fin.last n) = 1)
+    (hopen : mpoOpenMatrix n d r U = mpoOpenMatrix n d r T) :
+    mpoMatrix U = mpoMatrix T := by
+  let u : Fin (r 0) := ⟨0, by simp [hleft]⟩
+  let v : Fin (r (Fin.last n)) := ⟨0, by simp [hright]⟩
+  ext a b
+  let ab (i : Fin n) := (a i, b i)
+  exact (mpoOpenMatrix_closed_entry U hleft hright ab u v).symm.trans
+    ((congrArg (fun M => M (ab,u) v) hopen).trans (mpoOpenMatrix_closed_entry T hleft hright ab u v))
 
 /-- The complete chain is Frobenius contractive under the paper's site bounds. -/
 theorem mpoMatrix_norm_le_one {n d : ℕ} (hn : 0 < n) {r : Fin (n+1) → ℕ}
