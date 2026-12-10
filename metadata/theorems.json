@@ -1133,6 +1133,21 @@
     "statement": "theorem chernoff_limit_of_finite_bounds : ∀ {I : ℕ → Type u_1} [inst : (k : ℕ) → Fintype (I k)] (p q : (k : ℕ) → I k → ℝ),\n  (∀ (k : ℕ) (i : I k), 0 ≤ p k i) →\n    (∀ (k : ℕ) (i : I k), 0 ≤ q k i) →\n      ∀ (r : ℕ → ℝ),\n        (∀ (n : ℕ), 0 ≤ r n) →\n          ∀ (m : ℝ),\n            0 ≤ m →\n              Filter.Tendsto\n                  (fun k => sInf (QatlibQuantumMeasurement.Papers.NussCher09.chernoffMass (p k) (q k) '' Set.Icc 0 1))\n                  Filter.atTop (nhds m) →\n                (∀ (k n : ℕ), QatlibQuantumMeasurement.Papers.NussCher09.productOverlap (p k) (q k) n ≤ r n) →\n                  (∀ (n : ℕ), r n ≤ m ^ n) →\n                    Filter.Tendsto (fun n => QatlibQuantumMeasurement.Papers.NussCher09.logRiskRate (r n) n)\n                      Filter.atTop (nhds (ENNReal.ofReal m).log)",
     "statement_sha256": "ba15753aa453203cb05b7bd93c4fa39933809d4ac45b20525bef7787e5ad9801"
   },
+  "QatlibQuantumMeasurement.Papers.NussCher09.chernoff_limit_of_scaled_finite_bounds": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/MeasurableApproximation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation",
+    "note": "Nonnegative risks squeezed between a Chernoff moment's power and scaled\nfinite-alphabet overlaps with limiting optimal moment have the same log rate.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s046"
+      }
+    ],
+    "statement": "theorem chernoff_limit_of_scaled_finite_bounds : ∀ {I : ℕ → Type u_1} [inst : (k : ℕ) → Fintype (I k)] (p q : (k : ℕ) → I k → ℝ),\n  (∀ (k : ℕ) (i : I k), 0 ≤ p k i) →\n    (∀ (k : ℕ) (i : I k), 0 ≤ q k i) →\n      ∀ (r : ℕ → ℝ),\n        (∀ (n : ℕ), 0 ≤ r n) →\n          ∀ (m : ℝ),\n            0 ≤ m →\n              ∀ (w : ℝ),\n                0 < w →\n                  Filter.Tendsto\n                      (fun k =>\n                        sInf (QatlibQuantumMeasurement.Papers.NussCher09.chernoffMass (p k) (q k) '' Set.Icc 0 1))\n                      Filter.atTop (nhds m) →\n                    (∀ (k n : ℕ), w * QatlibQuantumMeasurement.Papers.NussCher09.productOverlap (p k) (q k) n ≤ r n) →\n                      (∀ (n : ℕ), r n ≤ m ^ n) →\n                        Filter.Tendsto (fun n => QatlibQuantumMeasurement.Papers.NussCher09.logRiskRate (r n) n)\n                          Filter.atTop (nhds (ENNReal.ofReal m).log)",
+    "statement_sha256": "0914598d2fa86e955e49667f7ee248ebe550240707bdffa8971018ae559a64f6"
+  },
   "QatlibQuantumMeasurement.Papers.NussCher09.chernoff_minima_tendsto": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/MeasurableApproximation.lean",
     "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation",
@@ -1178,6 +1193,22 @@
     "statement": "theorem chernoff_moment_eq_trace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a b : I → ℝ) (U : Matrix I I ℂ),\n  (∀ (i : I), 0 ≤ a i) →\n    (∀ (j : I), 0 ≤ b j) →\n      ∀ (s : ℝ),\n        0 ≤ s →\n          s ≤ 1 →\n            ↑(∑ i, ∑ j, (a i * Complex.normSq (U i j)) ^ (1 - s) * (b j * Complex.normSq (U i j)) ^ s) =\n              ((Matrix.diagonal fun i => ↑(a i ^ (1 - s))) *\n                  ((U * Matrix.diagonal fun j => ↑(b j ^ s)) * U.conjTranspose)).trace",
     "statement_sha256": "e0ba336bd2ea8873a7b0c842c9e75d39beb42deec6003f69f5b97a04a467b19c"
   },
+  "QatlibQuantumMeasurement.Papers.NussCher09.classical_chernoff_measurable": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/MeasuredBayes.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasuredBayes",
+    "note": "For probability measures on any measurable space, the optimal equal-prior\nerror of repeated independent observations has the classical Chernoff rate.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "NussCher09"
+      }
+    ],
+    "statement": "theorem classical_chernoff_measurable : ∀ {X : Type u_1} [inst : MeasurableSpace X] (P Q : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure P]\n  [MeasureTheory.IsProbabilityMeasure Q],\n  have μ := P + Q;\n  have p := fun x => (P.rnDeriv μ x).toReal;\n  have q := fun x => (Q.rnDeriv μ x).toReal;\n  Filter.Tendsto\n    (fun n =>\n      QatlibQuantumMeasurement.Papers.NussCher09.logRiskRate\n        (QatlibQuantumMeasurement.Papers.NussCher09.measuredBayesError (MeasureTheory.Measure.pi fun x => P)\n          (MeasureTheory.Measure.pi fun x => Q))\n        n)\n    Filter.atTop\n    (nhds\n      (sInf\n        ((fun s => (ENNReal.ofReal (QatlibQuantumMeasurement.Papers.NussCher09.measuredMoment μ p q s)).log) ''\n          Set.Icc 0 1)))",
+    "statement_sha256": "b0d25fa4800c523d25dd3607b6a307dc84fe1d352ce6f71b0377bcce77c0acec"
+  },
   "QatlibQuantumMeasurement.Papers.NussCher09.classical_risk_isLeast": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/ClassicalRisk.lean",
     "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
@@ -1192,6 +1223,21 @@
     ],
     "statement": "theorem classical_risk_isLeast : ∀ {I : Type u} [inst : Fintype I] (p q : I → ℝ) (n : ℕ),\n  IsLeast\n    {r |\n      ∃ t,\n        (∀ (x : QatlibQuantumMeasurement.Papers.NussCher09.CopyIndex I n), t x ∈ Set.Icc 0 1) ∧\n          QatlibQuantumMeasurement.Papers.NussCher09.classicalTestRisk p q n t = r}\n    (QatlibQuantumMeasurement.Papers.NussCher09.productOverlap p q n / 2)",
     "statement_sha256": "3d198ac44d454562f5bab267f7f515f0abbb4fb2ef8e29da3340da5feecc0b6e"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.continuousOn_supportedMoment": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/SupportIntegral.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+    "note": "Restricting to common support removes the jumps at the two Chernoff endpoints.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s055"
+      }
+    ],
+    "statement": "theorem continuousOn_supportedMoment : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {p q : X → ℝ},\n  Measurable p →\n    Measurable q →\n      MeasureTheory.Integrable p μ →\n        MeasureTheory.Integrable q μ →\n          (∀ (x : X), 0 ≤ p x) →\n            (∀ (x : X), 0 ≤ q x) →\n              ContinuousOn (QatlibQuantumMeasurement.Papers.NussCher09.supportedMoment μ p q) (Set.Icc 0 1)",
+    "statement_sha256": "598481315f7b4fa344ecadf9e2915c6af71cddb59f4f017d850e427fd7a2afa1"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.continuous_supportMoment": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/CommonSupport.lean",
@@ -1345,6 +1391,21 @@
     "statement": "theorem finite_chernoff_limit : ∀ {I : Type u} [inst : Fintype I] (p q : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    (∀ (i : I), 0 ≤ q i) →\n      (∃ i, 0 < p i ∧ 0 < q i) →\n        ∀ {s : ℝ},\n          s ∈ Set.Icc 0 1 →\n            IsMinOn (QatlibQuantumMeasurement.Papers.NussCher09.supportMoment p q) (Set.Icc 0 1) s →\n              Filter.Tendsto\n                (fun n => Real.log (QatlibQuantumMeasurement.Papers.NussCher09.productOverlap p q n / 2) / ↑n)\n                Filter.atTop (nhds (Real.log (QatlibQuantumMeasurement.Papers.NussCher09.supportMoment p q s)))",
     "statement_sha256": "4da9e9404483ba5ecd407664dd15db80da8a87e66f3db0ab0c61fe3c05f8d998"
   },
+  "QatlibQuantumMeasurement.Papers.NussCher09.finite_overlap_le_measured": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/FinitePartition.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.FinitePartition",
+    "note": "Finite step laws dominated by the two densities give a lower bound on\ntheir measured product overlap, at every copy count.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s045"
+      }
+    ],
+    "statement": "theorem finite_overlap_le_measured : ∀ {X : Type u_1} {I : Type u} [inst : Fintype I] [inst_1 : MeasurableSpace X] [inst_2 : MeasurableSpace I]\n  [MeasurableSingletonClass I] (μ : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure μ] (label : X → I),\n  Measurable label →\n    ∀ (a b : I → ℝ),\n      (∀ (i : I), 0 ≤ a i) →\n        (∀ (i : I), 0 ≤ b i) →\n          ∀ (p q : X → ℝ),\n            MeasureTheory.Integrable p μ →\n              MeasureTheory.Integrable q μ →\n                (∀ (x : X), a (label x) ≤ p x) →\n                  (∀ (x : X), b (label x) ≤ q x) →\n                    ∀ (n : ℕ),\n                      QatlibQuantumMeasurement.Papers.NussCher09.productOverlap\n                          (QatlibQuantumMeasurement.Papers.NussCher09.cellWeight μ label a)\n                          (QatlibQuantumMeasurement.Papers.NussCher09.cellWeight μ label b) n ≤\n                        QatlibQuantumMeasurement.Papers.NussCher09.measuredOverlap μ p q n",
+    "statement_sha256": "47d3c57cdfb357a43d7069ac6413005f18618d941340f71e6085ce67bcf6ecc7"
+  },
   "QatlibQuantumMeasurement.Papers.NussCher09.hasDerivAt_chernoffMass": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/OptimalTilt.lean",
     "module": "QatlibQuantumMeasurement.Papers.NussCher09.OptimalTilt",
@@ -1359,6 +1420,21 @@
     ],
     "statement": "theorem hasDerivAt_chernoffMass : ∀ {I : Type u_1} [inst : Fintype I] (p q : I → ℝ),\n  (∀ (i : I), 0 < p i) →\n    (∀ (i : I), 0 < q i) →\n      ∀ (s : ℝ),\n        HasDerivAt (QatlibQuantumMeasurement.Papers.NussCher09.chernoffMass p q)\n          (∑ i, p i ^ (1 - s) * q i ^ s * (Real.log (q i) - Real.log (p i))) s",
     "statement_sha256": "226507cd7991527f09644ded0328f462811eca794edddba36e3c37dbc825a405"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.integrable_supportedKernel": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/SupportIntegral.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+    "note": "Integrability on the whole interval is controlled by the sum of the densities.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s054"
+      }
+    ],
+    "statement": "theorem integrable_supportedKernel : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {p q : X → ℝ},\n  Measurable p →\n    Measurable q →\n      MeasureTheory.Integrable p μ →\n        MeasureTheory.Integrable q μ →\n          (∀ (x : X), 0 ≤ p x) →\n            (∀ (x : X), 0 ≤ q x) →\n              ∀ {s : ℝ},\n                s ∈ Set.Icc 0 1 →\n                  MeasureTheory.Integrable\n                    (fun x => QatlibQuantumMeasurement.Papers.NussCher09.supportedKernel (p x) (q x) s) μ",
+    "statement_sha256": "0ad0c5e09783b6e6a59339ad3c5f8492bbb79915bca26fc3cc74dd9a574369ec"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.kronecker_rpow": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/TensorPower.lean",
@@ -1390,6 +1466,51 @@
     "statement": "theorem logRiskRate_mono : ∀ {a b : ℝ},\n  a ≤ b →\n    ∀ (n : ℕ),\n      QatlibQuantumMeasurement.Papers.NussCher09.logRiskRate a n ≤\n        QatlibQuantumMeasurement.Papers.NussCher09.logRiskRate b n",
     "statement_sha256": "77a84ea26c756658d8c592095d8d336d9bcd6e32a1df76d74687bdda7890ea23"
   },
+  "QatlibQuantumMeasurement.Papers.NussCher09.measurable_supportedKernel": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/SupportIntegral.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+    "note": "The support-restricted integrand is measurable for measurable densities.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s053"
+      }
+    ],
+    "statement": "theorem measurable_supportedKernel : ∀ {X : Type u_1} [inst : MeasurableSpace X] {p q : X → ℝ},\n  Measurable p →\n    Measurable q →\n      ∀ {s : ℝ},\n        s ∈ Set.Icc 0 1 → Measurable fun x => QatlibQuantumMeasurement.Papers.NussCher09.supportedKernel (p x) (q x) s",
+    "statement_sha256": "271a038ee953cde79abc4adaa3babff84e9486bc10c845634a005b3a180fe67b"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.measured_bayes_eq_min": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/MeasuredBayes.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasuredBayes",
+    "note": "The maximum-likelihood decision attains half the integral of the smaller density.\nAllowing measurable randomized tests does not reduce that risk.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s047"
+      }
+    ],
+    "statement": "theorem measured_bayes_eq_min : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) (p q : X → ℝ),\n  Measurable p →\n    Measurable q →\n      (∀ (x : X), 0 ≤ p x) →\n        (∀ (x : X), 0 ≤ q x) →\n          MeasureTheory.Integrable p μ →\n            MeasureTheory.Integrable q μ →\n              QatlibQuantumMeasurement.Papers.NussCher09.measuredBayesError (μ.withDensity (ENNReal.ofReal ∘ p))\n                  (μ.withDensity (ENNReal.ofReal ∘ q)) =\n                (∫ (x : X), min (p x) (q x) ∂μ) / 2",
+    "statement_sha256": "9851b30eb0394324abbaabca5f4b8a202519b1e8fde6f89dd8d7781ce55dcd50"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.measured_chernoff_limit": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/SimpleApproximation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.SimpleApproximation",
+    "note": "The measurable Chernoff limit for product densities on a finite dominating\nmeasure. The factor can in particular be one half, giving equal-prior error.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s049"
+      }
+    ],
+    "statement": "theorem measured_chernoff_limit : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure μ]\n  (p q : X → ℝ),\n  Measurable p →\n    Measurable q →\n      (∀ (x : X), 0 ≤ p x) →\n        (∀ (x : X), 0 ≤ q x) →\n          MeasureTheory.Integrable p μ →\n            MeasureTheory.Integrable q μ →\n              ∀ (factor : ℝ),\n                0 < factor →\n                  factor ≤ 1 →\n                    Filter.Tendsto\n                      (fun n =>\n                        QatlibQuantumMeasurement.Papers.NussCher09.logRiskRate\n                          (factor * QatlibQuantumMeasurement.Papers.NussCher09.measuredOverlap μ p q n) n)\n                      Filter.atTop\n                      (nhds\n                        (ENNReal.ofReal\n                            (sInf\n                              (QatlibQuantumMeasurement.Papers.NussCher09.measuredMoment μ p q '' Set.Icc 0 1))).log)",
+    "statement_sha256": "15ea617c0b07e6bccf643cd7fc6c1e4ede4a3234affb2d31dc684c08949b5f21"
+  },
   "QatlibQuantumMeasurement.Papers.NussCher09.measured_overlap_le_inf": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/MeasurableApproximation.lean",
     "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation",
@@ -1419,6 +1540,21 @@
     ],
     "statement": "theorem measured_overlap_le_moment : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.SigmaFinite μ] (p q : X → ℝ),\n  (∀ (x : X), 0 ≤ p x) →\n    (∀ (x : X), 0 ≤ q x) →\n      MeasureTheory.Integrable p μ →\n        MeasureTheory.Integrable q μ →\n          ∀ {s : ℝ},\n            s ∈ Set.Icc 0 1 →\n              ∀ (n : ℕ),\n                QatlibQuantumMeasurement.Papers.NussCher09.measuredOverlap μ p q n ≤\n                  QatlibQuantumMeasurement.Papers.NussCher09.measuredMoment μ p q s ^ n",
     "statement_sha256": "25780ff7b9f56f3cfb48f646604db3db17f0e6fae72144a7c08ec29b76adc17b"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.measured_overlap_step": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/FinitePartition.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.FinitePartition",
+    "note": "Discretizing two lower step densities on a common finite partition computes\ntheir exact measured product overlap.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s044"
+      }
+    ],
+    "statement": "theorem measured_overlap_step : ∀ {X : Type u_1} {I : Type u} [inst : Fintype I] [inst_1 : MeasurableSpace X] [inst_2 : MeasurableSpace I]\n  [MeasurableSingletonClass I] (μ : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure μ] (label : X → I),\n  Measurable label →\n    ∀ (a b : I → ℝ) (n : ℕ),\n      QatlibQuantumMeasurement.Papers.NussCher09.measuredOverlap μ (a ∘ label) (b ∘ label) n =\n        QatlibQuantumMeasurement.Papers.NussCher09.productOverlap\n          (QatlibQuantumMeasurement.Papers.NussCher09.cellWeight μ label a)\n          (QatlibQuantumMeasurement.Papers.NussCher09.cellWeight μ label b) n",
+    "statement_sha256": "74f7decbe5b0001061a0bcd34e24727e0708909f13f35acd175fd4dcc9623a00"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.min_mul_normSq_add_le": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/ErrorComparison.lean",
@@ -1705,6 +1841,81 @@
     ],
     "statement": "theorem supportMoment_pos : ∀ {I : Type u} [inst : Fintype I] (p q : I → ℝ),\n  (∃ i, 0 < p i ∧ 0 < q i) → ∀ (s : ℝ), 0 < QatlibQuantumMeasurement.Papers.NussCher09.supportMoment p q s",
     "statement_sha256": "75a985f6a86ccc5fbb10deefc76332730b18d95e05beaec1ad054bc767edceed"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.supportMoment_step": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/SimpleApproximation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.SimpleApproximation",
+    "note": "Integrating on a finite partition gives precisely the finite common-support\nmoment of the two cell-mass laws, including cells of measure zero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s048"
+      }
+    ],
+    "statement": "theorem supportMoment_step : ∀ {X : Type u_1} {I : Type u_2} [inst : Fintype I] [inst_1 : MeasurableSpace X] [inst_2 : MeasurableSpace I]\n  [MeasurableSingletonClass I] (μ : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure μ] (label : X → I),\n  Measurable label →\n    ∀ (a b : I → ℝ),\n      (∀ (i : I), 0 ≤ a i) →\n        (∀ (i : I), 0 ≤ b i) →\n          ∀ (s : ℝ),\n            QatlibQuantumMeasurement.Papers.NussCher09.supportMoment\n                (QatlibQuantumMeasurement.Papers.NussCher09.cellWeight μ label a)\n                (QatlibQuantumMeasurement.Papers.NussCher09.cellWeight μ label b) s =\n              QatlibQuantumMeasurement.Papers.NussCher09.supportedMoment μ (a ∘ label) (b ∘ label) s",
+    "statement_sha256": "2f38f5204eb2b0f7f26cc6dfae6d480ced45d67eb3136bcd37787467b8be838a"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.supportedKernel_le_add": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/SupportIntegral.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+    "note": "Weighted AM–GM bounds the supported kernel by the sum of the densities.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s051"
+      }
+    ],
+    "statement": "theorem supportedKernel_le_add : ∀ {a b s : ℝ},\n  0 ≤ a → 0 ≤ b → s ∈ Set.Icc 0 1 → QatlibQuantumMeasurement.Papers.NussCher09.supportedKernel a b s ≤ a + b",
+    "statement_sha256": "bbeb9aad24ac83e6ae661bdc67317af566e742d05440ecd6b80e6a173e8adb44"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.supportedKernel_mono": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/SupportIntegral.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+    "note": "On the Chernoff interval, the supported kernel is monotone in both nonnegative densities.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s052"
+      }
+    ],
+    "statement": "theorem supportedKernel_mono : ∀ {a b A B s : ℝ},\n  0 ≤ a →\n    0 ≤ b →\n      a ≤ A →\n        b ≤ B →\n          s ∈ Set.Icc 0 1 →\n            QatlibQuantumMeasurement.Papers.NussCher09.supportedKernel a b s ≤\n              QatlibQuantumMeasurement.Papers.NussCher09.supportedKernel A B s",
+    "statement_sha256": "f49775f7f63d6e8b40b9b3f7c363ccef1ea6b2f215ee4e310d62061086cb55f3"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.supportedKernel_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/SupportIntegral.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+    "note": "The supported kernel is nonnegative, even off the common support.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s050"
+      }
+    ],
+    "statement": "theorem supportedKernel_nonneg : ∀ (a b s : ℝ), 0 ≤ QatlibQuantumMeasurement.Papers.NussCher09.supportedKernel a b s",
+    "statement_sha256": "bfb68503de10b6fa19cd07fb32f46c09b5ada2a52aa3da0763f31518c6231d81"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.supported_moment_eq_inf": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/SupportIntegral.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+    "note": "The minimum on common support equals the infimum of the original Chernoff moment,\neven when the original moment jumps at an endpoint.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s056"
+      }
+    ],
+    "statement": "theorem supported_moment_eq_inf : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {p q : X → ℝ},\n  Measurable p →\n    Measurable q →\n      MeasureTheory.Integrable p μ →\n        MeasureTheory.Integrable q μ →\n          (∀ (x : X), 0 ≤ p x) →\n            (∀ (x : X), 0 ≤ q x) →\n              ∀ {s : ℝ},\n                s ∈ Set.Icc 0 1 →\n                  IsMinOn (QatlibQuantumMeasurement.Papers.NussCher09.supportedMoment μ p q) (Set.Icc 0 1) s →\n                    QatlibQuantumMeasurement.Papers.NussCher09.supportedMoment μ p q s =\n                      sInf (QatlibQuantumMeasurement.Papers.NussCher09.measuredMoment μ p q '' Set.Icc 0 1)",
+    "statement_sha256": "55a64ad020c142a4224f23ec8c776ca1755221dcbdfc523fdbcaa44c029ee44d"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.symmetric_chernoff_lower": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/QuantumLimit.lean",
