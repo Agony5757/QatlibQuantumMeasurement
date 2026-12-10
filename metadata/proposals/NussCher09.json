@@ -11,9 +11,16 @@
       "id": "c001",
       "locator": "Section 3, Eqs. (10)–(12)",
       "statement": "For a projection test of two finite-dimensional density operators, the equal-prior error is at least one quarter of the sum of the pointwise minima of their associated classical probabilities. The probabilities are their eigenvalues weighted by the squared overlap of the two eigenbases.",
-      "status": "open",
-      "lean": [],
-      "gap": "The trace inequality is verified after using the first eigenbasis as coordinates. A named bridge from arbitrary positive semidefinite matrices to these coordinates remains open."
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.GeneralProjection",
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.error_ge_spectral_overlap",
+          "statement": "theorem error_ge_spectral_overlap {I : Type*} [Fintype I] [DecidableEq I] (ρ σ P : Matrix I I ℂ)\n    (hρ : ρ.PosSemidef) (hσ : σ.PosSemidef) (hP : Pᴴ = P) (hPP : P * P = P) :\n    let U : Matrix I I ℂ := star (hρ.isHermitian.eigenvectorUnitary : Matrix I I ℂ) *\n      (hσ.isHermitian.eigenvectorUnitary : Matrix I I ℂ)\n    (1 / 4 : ℝ) * (∑ i, ∑ j,\n      min (hρ.isHermitian.eigenvalues i * Complex.normSq (U i j))\n          (hσ.isHermitian.eigenvalues j * Complex.normSq (U i j))) ≤\n    (1 / 2 : ℝ) * ((Matrix.trace (ρ * P)).re + (Matrix.trace (σ * (1 - P))).re)",
+          "note": "The equal-prior projection-test error of arbitrary positive semidefinite matrices is bounded below by one quarter of the classical overlap. The theorem obtains the two orthonormal eigenbases from the matrices; the trace-one density case follows directly."
+        }
+      ],
+      "gap": ""
     },
     {
       "id": "c002",
@@ -102,7 +109,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions run 48571676605 checked the recorded Lean obligations, ordinary consumers and the v4 metadata inventory. Open claims are listed above."
+    "status": "not_run",
+    "evidence": "The source theorem and an ordinary arbitrary-state consumer passed individual Lean checks. The combined metadata snapshot has yet to run."
   }
 }
