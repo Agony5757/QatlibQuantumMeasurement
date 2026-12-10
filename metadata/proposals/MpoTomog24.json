@@ -78,7 +78,7 @@
       "locator": "Theorem 2, Eqs. (20)–(22)",
       "statement": "With design order satisfying the stated moment threshold, sufficiently many samples of the design POVM yield a high-probability Frobenius guarantee with no dependence on the smallest and largest Born probability parameters.",
       "status": "open",
-      "gap": "The finite high-moment tail step is proved conditional on the even-moment estimates and variance floor. Derive these from a spherical t-design via its higher tensor moments and carry the uniform bound through the MPO estimator.",
+      "gap": "The spherical tensor-moment identity now yields the signed high moments, variance bounds and a fixed-direction tail. The remaining steps transfer the tail through the factored net and convert the estimator bound into Eq. (22).",
       "lean": []
     },
     {
@@ -356,6 +356,81 @@
           "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.DesignMomentTail",
           "statement": "theorem large_score_remainder_le_quarter {θ B : ℝ} (hθ : 0 < θ) (hθmax : θ ≤ 1/1440)\n    (m : ℕ) (hOrder : 2*B ≤ (m : ℝ) * Real.log (1/(4*θ))) :\n    3 * ((m+6).factorial : ℝ) / (((m+3 : ℝ) / (4 * Real.exp 1 * θ)) ^ (m+2)) *\n      Real.exp B ≤ 1/4",
           "note": "With the source's order condition, the large-score probability bound times the largest exponential weight is at most one quarter (Eq. (90))."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c023",
+      "locator": "Appendix D, Eq. (68), expanded as Eqs. (70)–(71)",
+      "statement": "The moments of the dimension-normalized Born score under the true Born law equal the sum of mixed permutation traces multiplied by dimension to the copy count divided by its ascending factorial.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.normalized_born_weighted_moment",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalScoreMoments",
+          "statement": "theorem normalized_born_weighted_moment [Nonempty J] {t m : ℕ} (ht : m+1 ≤ t)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).IsHermitian)\n    (hDesign : UniformTensorMoments t P)\n    (X R : Matrix I I ℂ) (hX : X.IsHermitian) (hR : R.IsHermitian) :\n    (∑ k, ((Fintype.card I : ℝ) / (Fintype.card J : ℝ) * born (P k) R) *\n        ((Fintype.card I : ℝ) * born (P k) X)^m) =\n      ((Fintype.card I : ℝ)^(m+1) / ((Fintype.card I).ascFactorial (m+1) : ℝ)) *\n        (∑ σ : Equiv.Perm (Fin (m+1)), permutationTrace σ (Fin.cons R (fun _ => X))).re",
+          "note": "The spherical moments of the normalized Born scores with true Born weights have the permutation-sum form used in Appendix D."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c024",
+      "locator": "Appendix D, Lemma 5, Eqs. (65) and (72)",
+      "statement": "For a traceless Hermitian direction the magnitude of its signed normalized score moment of positive order m is at most (m+1)! times the Frobenius norm to the power m when the design includes the moment of order m+1.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.spherical_born_signed_moment_bound",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalScoreMoments",
+          "statement": "theorem spherical_born_signed_moment_bound [Nonempty I] [Nonempty J] {t m : ℕ}\n    (hm : 0 < m) (ht : m+1 ≤ t)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).IsHermitian) (hDesign : UniformTensorMoments t P)\n    (X R : Matrix I I ℂ) (hX : X.IsHermitian) (hXtr : X.trace = 0) (hR : R.PosSemidef)\n    (hRtr : R.trace = 1) :\n    |∑ k, ((Fintype.card I : ℝ) / (Fintype.card J : ℝ) * born (P k) R) *\n        ((Fintype.card I : ℝ) * born (P k) X)^m| ≤ ((m+1).factorial : ℝ) * ‖X‖^m",
+          "note": "An arbitrary traceless Hermitian direction has signed moment bounded by the factorial times the corresponding power of its Frobenius norm."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c025",
+      "locator": "Appendix D, Eq. (74)",
+      "statement": "The score's second moment under the true Born law is D²/((D+1)(D+2)), with D the dimension, times the sum of the squared Frobenius norm and twice the trace of the squared direction times the truth state.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.spherical_born_second_moment",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalVariance",
+          "statement": "theorem spherical_born_second_moment [Nonempty I] {t : ℕ} (ht : 3 ≤ t)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).IsHermitian) (hDesign : UniformTensorMoments t P)\n    (X R : Matrix I I ℂ) (hX : X.IsHermitian) (hXtr : X.trace = 0)\n    (hR : R.IsHermitian) (hRtr : R.trace = 1) :\n    (∑ k, ((Fintype.card I : ℝ) / (Fintype.card J : ℝ) * born (P k) R) *\n        ((Fintype.card I : ℝ) * born (P k) X)^2) =\n      ((Fintype.card I : ℝ)^2 / (((Fintype.card I : ℝ)+1)*((Fintype.card I : ℝ)+2))) *\n        (‖X‖^2 + 2 * (X^2 * R).trace.re)",
+          "note": "The second moment of the score under the true Born law has the variance correction given by the third tensor moment, Eq. (74)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c026",
+      "locator": "Appendix D, Lemma 5, Eq. (67)",
+      "statement": "In dimension at least two, the score's second moment under the true Born law lies between one third and three for a Frobenius-unit, trace-zero Hermitian direction measured with a design of order at least three.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.spherical_born_second_moment_bounds",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalVariance",
+          "statement": "theorem spherical_born_second_moment_bounds [Nonempty I] {t : ℕ} (ht : 3 ≤ t)\n    (hd : 2 ≤ Fintype.card I)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).IsHermitian) (hDesign : UniformTensorMoments t P)\n    (X R : Matrix I I ℂ) (hX : X.IsHermitian) (hXtr : X.trace = 0) (hXnorm : ‖X‖ = 1)\n    (hR : R.PosSemidef) (hRtr : R.trace = 1) :\n    let S",
+          "note": "For dimension at least two, the normalized score's second moment lies between one third and three when its traceless direction has unit norm."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c027",
+      "locator": "Appendix D, proof of Lemma 5, Eqs. (70)–(72)",
+      "statement": "Each mixed permutation trace with one positive trace-one truth factor and any number of copies of one traceless direction of Frobenius norm at most one has magnitude at most one.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.unit_direction_permutation_trace",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalScoreMoments",
+          "statement": "theorem unit_direction_permutation_trace {m : ℕ} (σ : Equiv.Perm (Fin (m+1)))\n    (X R : Matrix I I ℂ) (hX : X.IsHermitian) (hXtr : X.trace = 0) (hXnorm : ‖X‖ ≤ 1)\n    (hR : R.PosSemidef) (hRtr : R.trace = 1) :\n    ‖permutationTrace σ (Fin.cons R (fun _ => X))‖ ≤ 1",
+          "note": "Each permutation term in the mixed spherical moment has magnitude at most one for a unit traceless direction and a trace-one truth state."
         }
       ],
       "gap": ""
@@ -921,10 +996,230 @@
         "statement": "theorem sample_tail_from_even_moments {J : Type*} [Fintype J] {θ β S : ℝ}\n    (p u : J → ℝ) (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1)\n    (hθ : 0 < θ) (hθmax : θ ≤ 1/1440) (m M : ℕ)\n    (hOrder : 2*(θ*β) ≤ (m : ℝ) * Real.log (1/(4*θ)))\n    (hβ : ∀ k, |u k| ≤ β)\n    (hEven : ∀ i, 2 ≤ i → i+1 ≤ m+6 → Even i →\n      ∑ k, p k * u k^i ≤ ((i+1).factorial : ℝ))\n    (hS : S = ∑ k, p k * u k^2) (hVar : (1:ℝ)/3 ≤ S) :\n    (∑ x : Fin M → J,\n      if (M : ℝ) * (2*S*θ + ∑ k, p k * u k) < ∑ j, u (x j)\n      then ∏ j, p (x j) else 0) ≤ Real.exp (-(M : ℝ) * S * θ^2)",
         "note": "The general-design tail bound follows for finite categorical scores satisfying the even-moment estimates, with no lower bound on the category masses."
       }
+    },
+    {
+      "id": "s057",
+      "note": "The trace of a product of Hermitian matrices is its real Born score.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.born_complex_eq_trace",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MeasurementIsometry",
+        "statement": "theorem born_complex_eq_trace (A X : Matrix I I ℂ) (hA : A.IsHermitian) (hX : X.IsHermitian) :\n    ((born A X : ℝ) : ℂ) = (A * X).trace",
+        "note": "The trace of a product of Hermitian matrices is its real Born score."
+      }
+    },
+    {
+      "id": "s058",
+      "note": "The real trace of a Hermitian square is its squared Frobenius norm.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.trace_square_re_eq_frobeniusSq",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MeasurementIsometry",
+        "statement": "theorem trace_square_re_eq_frobeniusSq (X : Matrix I I ℂ) (hX : X.IsHermitian) :\n    ((X * X).trace).re = frobeniusSq X",
+        "note": "The real trace of a Hermitian square is its squared Frobenius norm."
+      }
+    },
+    {
+      "id": "s059",
+      "note": "Multiplication of tensor products multiplies the corresponding factors.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.copyTensor_mul",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.TensorMoments",
+        "statement": "theorem copyTensor_mul {n : ℕ} (A B : Fin n → Matrix I I ℂ) :\n    copyTensor A * copyTensor B = copyTensor (fun i => A i * B i)",
+        "note": "Multiplication of tensor products multiplies the corresponding factors."
+      }
+    },
+    {
+      "id": "s060",
+      "note": "The trace of a tensor product multiplies the individual traces.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.trace_copyTensor",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.TensorMoments",
+        "statement": "theorem trace_copyTensor {n : ℕ} (A : Fin n → Matrix I I ℂ) :\n    (copyTensor A).trace = ∏ i, (A i).trace",
+        "note": "The trace of a tensor product multiplies the individual traces."
+      }
+    },
+    {
+      "id": "s061",
+      "note": "A permutation matrix in the tensor trace connects the indicated indices.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.trace_copyTensor_permutation",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.TensorMoments",
+        "statement": "theorem trace_copyTensor_permutation {n : ℕ} (σ : Equiv.Perm (Fin n))\n    (A : Fin n → Matrix I I ℂ) :\n    (copyTensor A * copyPermutation σ).trace = permutationTrace σ A",
+        "note": "A permutation matrix in the tensor trace connects the indicated indices."
+      }
+    },
+    {
+      "id": "s062",
+      "note": "Mixed products of Born scores are the sum of the corresponding permutation contractions of a spherical tensor moment.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mixed_born_tensor_moment",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.TensorMoments",
+        "statement": "theorem mixed_born_tensor_moment {n t : ℕ} (h₁ : 1 ≤ n) (ht : n ≤ t)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).IsHermitian)\n    (hDesign : UniformTensorMoments t P)\n    (A : Fin n → Matrix I I ℂ) (hA : ∀ i, (A i).IsHermitian) :\n    ((∑ k, ∏ i, born (P k) (A i) : ℝ) : ℂ) =\n      ((Fintype.card J : ℂ) / ((Fintype.card I).ascFactorial n : ℂ)) *\n        ∑ σ : Equiv.Perm (Fin n), permutationTrace σ A",
+        "note": "Mixed products of Born scores are the sum of the corresponding permutation contractions of a spherical tensor moment."
+      }
+    },
+    {
+      "id": "s063",
+      "note": "A fixed first copy contributes an independent ordinary trace.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.permutationTrace_fixed_zero",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.PermutationTrace",
+        "statement": "theorem permutationTrace_fixed_zero {n : ℕ} (σ : Equiv.Perm (Fin n))\n    (A : Fin (n+1) → Matrix I I ℂ) :\n    permutationTrace (Equiv.Perm.decomposeFin.symm (0, σ)) A =\n      (A 0).trace * permutationTrace σ (fun j => A j.succ)",
+        "note": "A fixed first copy contributes an independent ordinary trace."
+      }
+    },
+    {
+      "id": "s064",
+      "note": "A nonfixed first copy can be removed by multiplying its incident matrices.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.permutationTrace_splice_zero",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.PermutationTrace",
+        "statement": "theorem permutationTrace_splice_zero {n : ℕ} (σ : Equiv.Perm (Fin n)) (q : Fin n)\n    (A : Fin (n+1) → Matrix I I ℂ) :\n    permutationTrace (Equiv.Perm.decomposeFin.symm (q.succ, σ)) A =\n      permutationTrace σ\n        (Function.update (fun j => A j.succ) (σ.symm q) (A (σ.symm q).succ * A 0))",
+        "note": "A nonfixed first copy can be removed by multiplying its incident matrices."
+      }
+    },
+    {
+      "id": "s065",
+      "note": "If ordinary factors are closed under multiplication and may be combined on either side of a single marked factor, a trace bound for both classes bounds the entire permutation contraction.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.norm_permutationTrace_le_one",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.PermutationTrace",
+        "statement": "theorem norm_permutationTrace_le_one {n : ℕ} (σ : Equiv.Perm (Fin n))\n    (A : Fin n → Matrix I I ℂ) (mark : Fin n → Bool)\n    (S : Bool → Set (Matrix I I ℂ)) (hA : ∀ i, A i ∈ S (mark i))\n    (hOne : ∀ i j, mark i = true → mark j = true → i = j)\n    (hTrace : ∀ b, ∀ X ∈ S b, ‖X.trace‖ ≤ 1)\n    (hMul : ∀ a b, (a = true → b ≠ true) → ∀ X ∈ S a, ∀ Y ∈ S b, X * Y ∈ S (a || b)) :\n    ‖permutationTrace σ A‖ ≤ 1",
+        "note": "If ordinary factors are closed under multiplication and may be combined on either side of a single marked factor, a trace bound for both classes bounds the entire permutation contraction."
+      }
+    },
+    {
+      "id": "s066",
+      "note": "In a normalized traceless direction, every nonempty cycle containing only that direction contributes a trace of magnitude at most one.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.norm_trace_power_le_one",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.TracePowerBounds",
+        "statement": "theorem norm_trace_power_le_one (X : Matrix I I ℂ) (hX : X.IsHermitian)\n    (htr : X.trace = 0) (hnorm : ‖X‖ ≤ 1) {m : ℕ} (hm : 0 < m) :\n    ‖(X^m).trace‖ ≤ 1",
+        "note": "In a normalized traceless direction, every nonempty cycle containing only that direction contributes a trace of magnitude at most one."
+      }
+    },
+    {
+      "id": "s067",
+      "note": "A cycle containing a positive trace-one truth matrix also has trace magnitude at most one when its other factors are the unit direction.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.norm_trace_power_mul_state_le_one",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.TracePowerBounds",
+        "statement": "theorem norm_trace_power_mul_state_le_one (X R : Matrix I I ℂ)\n    (hX : X.IsHermitian) (hnorm : ‖X‖ ≤ 1) (hR : R.PosSemidef) (htr : R.trace = 1)\n    (m : ℕ) : ‖(X^m * R).trace‖ ≤ 1",
+        "note": "A cycle containing a positive trace-one truth matrix also has trace magnitude at most one when its other factors are the unit direction."
+      }
+    },
+    {
+      "id": "s068",
+      "note": "The variance correction from a positive truth matrix is nonnegative.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.trace_square_mul_state_nonneg",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.TracePowerBounds",
+        "statement": "theorem trace_square_mul_state_nonneg (X R : Matrix I I ℂ)\n    (hX : X.IsHermitian) (hR : R.PosSemidef) : 0 ≤ (X^2 * R).trace.re",
+        "note": "The variance correction from a positive truth matrix is nonnegative."
+      }
+    },
+    {
+      "id": "s069",
+      "note": "The Born score of two positive semidefinite matrices is nonnegative.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.born_nonneg_of_posSemidef",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.TracePowerBounds",
+        "statement": "theorem born_nonneg_of_posSemidef (A R : Matrix I I ℂ)\n    (hA : A.PosSemidef) (hR : R.PosSemidef) : 0 ≤ born A R",
+        "note": "The Born score of two positive semidefinite matrices is nonnegative."
+      }
+    },
+    {
+      "id": "s070",
+      "note": "For the source's trace-zero unit direction, the mixed moments of the normalized scores are bounded in magnitude by (m+1)!, Eq. (65).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.spherical_born_moment_le_factorial",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalScoreMoments",
+        "statement": "theorem spherical_born_moment_le_factorial [Nonempty I] [Nonempty J] {t m : ℕ} (ht : m+1 ≤ t)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).IsHermitian) (hDesign : UniformTensorMoments t P)\n    (X R : Matrix I I ℂ) (hX : X.IsHermitian) (hXtr : X.trace = 0) (hXnorm : ‖X‖ ≤ 1)\n    (hR : R.PosSemidef) (hRtr : R.trace = 1) :\n    |∑ k, ((Fintype.card I : ℝ) / (Fintype.card J : ℝ) * born (P k) R) *\n        ((Fintype.card I : ℝ) * born (P k) X)^m| ≤ ((m+1).factorial : ℝ)",
+        "note": "For the source's trace-zero unit direction, the mixed moments of the normalized scores are bounded in magnitude by (m+1)!, Eq. (65)."
+      }
+    },
+    {
+      "id": "s071",
+      "note": "A sum over two copies consists of the identity and the transposition.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.perm_sum_two",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.ThirdMomentTrace",
+        "statement": "theorem perm_sum_two (f : Equiv.Perm (Fin 2) → ℂ) :\n    ∑ σ, f σ = f 1 + f (Equiv.swap 0 1)",
+        "note": "A sum over two copies consists of the identity and the transposition."
+      }
+    },
+    {
+      "id": "s072",
+      "note": "Summing the two possible copy connections gives separate traces and the trace of the product.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.two_copy_permutation_sum",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.ThirdMomentTrace",
+        "statement": "theorem two_copy_permutation_sum (A : Fin 2 → Matrix I I ℂ) :\n    (∑ σ : Equiv.Perm (Fin 2), permutationTrace σ A) =\n      (A 0).trace * (A 1).trace + (A 1 * A 0).trace",
+        "note": "Summing the two possible copy connections gives separate traces and the trace of the product."
+      }
+    },
+    {
+      "id": "s073",
+      "note": "The nonvanishing three-copy traces for a traceless direction give the variance identity of Appendix D.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.third_mixed_permutation_sum",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.ThirdMomentTrace",
+        "statement": "theorem third_mixed_permutation_sum (X R : Matrix I I ℂ) (htr : X.trace = 0)\n    (hRtr : R.trace = 1) :\n    (∑ σ : Equiv.Perm (Fin 3), permutationTrace σ (Fin.cons R (fun _ => X))) =\n      (X^2).trace + 2 * (X^2 * R).trace",
+        "note": "The nonvanishing three-copy traces for a traceless direction give the variance identity of Appendix D."
+      }
+    },
+    {
+      "id": "s074",
+      "note": "The scaling from a spherical projector to an effect scales its Born score.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.born_sphericalEffect",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalEffects",
+        "statement": "theorem born_sphericalEffect (P : J → Matrix I I ℂ) (k : J) (X : Matrix I I ℂ) :\n    born (sphericalEffect P k) X = (Fintype.card I : ℝ) / (Fintype.card J : ℝ) * born (P k) X",
+        "note": "The scaling from a spherical projector to an effect scales its Born score."
+      }
+    },
+    {
+      "id": "s075",
+      "note": "The first spherical tensor moment normalizes the effects to the identity.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.sum_sphericalEffect",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalEffects",
+        "statement": "theorem sum_sphericalEffect {t : ℕ} (ht : 1 ≤ t)\n    (P : J → Matrix I I ℂ) (hDesign : UniformTensorMoments t P) :\n    ∑ k, sphericalEffect P k = (1 : Matrix I I ℂ)",
+        "note": "The first spherical tensor moment normalizes the effects to the identity."
+      }
+    },
+    {
+      "id": "s076",
+      "note": "The second tensor moment of the normalized spherical measurement becomes the identity-plus-swap relation in the pair-indexed representation.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.sphericalEffect_uniformSecondMoment",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalEffects",
+        "statement": "theorem sphericalEffect_uniformSecondMoment {t : ℕ} (ht : 2 ≤ t)\n    (P : J → Matrix I I ℂ) (hDesign : UniformTensorMoments t P) :\n    UniformSecondMoment (sphericalEffect P)",
+        "note": "The second tensor moment of the normalized spherical measurement becomes the identity-plus-swap relation in the pair-indexed representation."
+      }
+    },
+    {
+      "id": "s077",
+      "note": "Born weights of a trace-one positive state under the normalized spherical measurement form a probability mass function.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.spherical_born_law",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalSampleTail",
+        "statement": "theorem spherical_born_law {t : ℕ} (ht : 1 ≤ t)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).PosSemidef) (hDesign : UniformTensorMoments t P)\n    (R : Matrix I I ℂ) (hR : R.PosSemidef) (hRtr : R.trace = 1) :\n    let p",
+        "note": "Born weights of a trace-one positive state under the normalized spherical measurement form a probability mass function."
+      }
+    },
+    {
+      "id": "s078",
+      "note": "With the spherical moment identity, a fixed normalized traceless direction has an explicit categorical upper tail. The hypotheses depend on the coherence and design order, even when some Born weights vanish.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.spherical_born_sample_tail",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalSampleTail",
+        "statement": "theorem spherical_born_sample_tail {m t M : ℕ} (ht : m+6 ≤ t) (hd : 2 ≤ Fintype.card I)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).PosSemidef) (hDesign : UniformTensorMoments t P)\n    (X R : Matrix I I ℂ) (hX : X.IsHermitian) (hXtr : X.trace = 0) (hXnorm : ‖X‖ = 1)\n    (hR : R.PosSemidef) (hRtr : R.trace = 1) {δ β : ℝ} (hδ : 0 < δ) (hδmax : δ ≤ 1/2160)\n    (hβ : 0 ≤ β) (hOrder : 2*((3*δ/2)*β) ≤ (m : ℝ)*Real.log (1/(4*(3*δ/2))))\n    (hBound : ∀ k, |(Fintype.card I : ℝ) * born (P k) X| ≤ β) :\n    let p",
+        "note": "With the spherical moment identity, a fixed normalized traceless direction has an explicit categorical upper tail. The hypotheses depend on the coherence and design order, even when some Born weights vanish."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48659501863 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, lint, a two-copy ordinary consumer and an independent axiom audit passed. Hosted joint validation is pending."
   }
 }

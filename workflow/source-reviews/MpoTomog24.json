@@ -4,7 +4,7 @@
     "url": "https://arxiv.org/abs/2410.02583v5",
     "sha256": "1be64e2e86d3ccb3880b3e65feddf9d5b3dd6dd9202bee316ae4dff061eb4460"
   },
-  "status": "conditional_general_design_tail_checked_locally",
+  "status": "spherical_design_moments_and_pointwise_tail_checked_locally",
   "core_targets": [
     {
       "id": "c001",
@@ -77,7 +77,7 @@
       "locator": "Theorem 2, Eqs. (20)–(22)",
       "statement": "With design order satisfying the stated moment threshold, sufficiently many samples of the design POVM yield a high-probability Frobenius guarantee with no dependence on the smallest and largest Born probability parameters.",
       "status": "open",
-      "gap": "The finite high-moment tail step is proved conditional on the even-moment estimates and variance floor. Derive these from a spherical t-design via its higher tensor moments and carry the uniform bound through the MPO estimator.",
+      "gap": "The spherical tensor-moment identity now yields the signed high moments, variance bounds and a fixed-direction tail. The remaining steps transfer the tail through the factored net and convert the estimator bound into Eq. (22).",
       "lean": []
     },
     {
@@ -358,11 +358,86 @@
         }
       ],
       "gap": ""
+    },
+    {
+      "id": "c023",
+      "locator": "Appendix D, Eq. (68), expanded as Eqs. (70)–(71)",
+      "statement": "The moments of the dimension-normalized Born score under the true Born law equal the sum of mixed permutation traces multiplied by dimension to the copy count divided by its ascending factorial.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.normalized_born_weighted_moment",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalScoreMoments",
+          "statement": "theorem normalized_born_weighted_moment [Nonempty J] {t m : ℕ} (ht : m+1 ≤ t)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).IsHermitian)\n    (hDesign : UniformTensorMoments t P)\n    (X R : Matrix I I ℂ) (hX : X.IsHermitian) (hR : R.IsHermitian) :\n    (∑ k, ((Fintype.card I : ℝ) / (Fintype.card J : ℝ) * born (P k) R) *\n        ((Fintype.card I : ℝ) * born (P k) X)^m) =\n      ((Fintype.card I : ℝ)^(m+1) / ((Fintype.card I).ascFactorial (m+1) : ℝ)) *\n        (∑ σ : Equiv.Perm (Fin (m+1)), permutationTrace σ (Fin.cons R (fun _ => X))).re",
+          "note": "The spherical moments of the normalized Born scores with true Born weights have the permutation-sum form used in Appendix D."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c024",
+      "locator": "Appendix D, Lemma 5, Eqs. (65) and (72)",
+      "statement": "For a traceless Hermitian direction the magnitude of its signed normalized score moment of positive order m is at most (m+1)! times the Frobenius norm to the power m when the design includes the moment of order m+1.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.spherical_born_signed_moment_bound",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalScoreMoments",
+          "statement": "theorem spherical_born_signed_moment_bound [Nonempty I] [Nonempty J] {t m : ℕ}\n    (hm : 0 < m) (ht : m+1 ≤ t)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).IsHermitian) (hDesign : UniformTensorMoments t P)\n    (X R : Matrix I I ℂ) (hX : X.IsHermitian) (hXtr : X.trace = 0) (hR : R.PosSemidef)\n    (hRtr : R.trace = 1) :\n    |∑ k, ((Fintype.card I : ℝ) / (Fintype.card J : ℝ) * born (P k) R) *\n        ((Fintype.card I : ℝ) * born (P k) X)^m| ≤ ((m+1).factorial : ℝ) * ‖X‖^m",
+          "note": "An arbitrary traceless Hermitian direction has signed moment bounded by the factorial times the corresponding power of its Frobenius norm."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c025",
+      "locator": "Appendix D, Eq. (74)",
+      "statement": "The score's second moment under the true Born law is D²/((D+1)(D+2)), with D the dimension, times the sum of the squared Frobenius norm and twice the trace of the squared direction times the truth state.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.spherical_born_second_moment",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalVariance",
+          "statement": "theorem spherical_born_second_moment [Nonempty I] {t : ℕ} (ht : 3 ≤ t)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).IsHermitian) (hDesign : UniformTensorMoments t P)\n    (X R : Matrix I I ℂ) (hX : X.IsHermitian) (hXtr : X.trace = 0)\n    (hR : R.IsHermitian) (hRtr : R.trace = 1) :\n    (∑ k, ((Fintype.card I : ℝ) / (Fintype.card J : ℝ) * born (P k) R) *\n        ((Fintype.card I : ℝ) * born (P k) X)^2) =\n      ((Fintype.card I : ℝ)^2 / (((Fintype.card I : ℝ)+1)*((Fintype.card I : ℝ)+2))) *\n        (‖X‖^2 + 2 * (X^2 * R).trace.re)",
+          "note": "The second moment of the score under the true Born law has the variance correction given by the third tensor moment, Eq. (74)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c026",
+      "locator": "Appendix D, Lemma 5, Eq. (67)",
+      "statement": "In dimension at least two, the score's second moment under the true Born law lies between one third and three for a Frobenius-unit, trace-zero Hermitian direction measured with a design of order at least three.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.spherical_born_second_moment_bounds",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalVariance",
+          "statement": "theorem spherical_born_second_moment_bounds [Nonempty I] {t : ℕ} (ht : 3 ≤ t)\n    (hd : 2 ≤ Fintype.card I)\n    (P : J → Matrix I I ℂ) (hP : ∀ k, (P k).IsHermitian) (hDesign : UniformTensorMoments t P)\n    (X R : Matrix I I ℂ) (hX : X.IsHermitian) (hXtr : X.trace = 0) (hXnorm : ‖X‖ = 1)\n    (hR : R.PosSemidef) (hRtr : R.trace = 1) :\n    let S",
+          "note": "For dimension at least two, the normalized score's second moment lies between one third and three when its traceless direction has unit norm."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c027",
+      "locator": "Appendix D, proof of Lemma 5, Eqs. (70)–(72)",
+      "statement": "Each mixed permutation trace with one positive trace-one truth factor and any number of copies of one traceless direction of Frobenius norm at most one has magnitude at most one.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.unit_direction_permutation_trace",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SphericalScoreMoments",
+          "statement": "theorem unit_direction_permutation_trace {m : ℕ} (σ : Equiv.Perm (Fin (m+1)))\n    (X R : Matrix I I ℂ) (hX : X.IsHermitian) (hXtr : X.trace = 0) (hXnorm : ‖X‖ ≤ 1)\n    (hR : R.PosSemidef) (hRtr : R.trace = 1) :\n    ‖permutationTrace σ (Fin.cons R (fun _ => X))‖ ≤ 1",
+          "note": "Each permutation term in the mixed spherical moment has magnitude at most one for a unit traceless direction and a trace-one truth state."
+        }
+      ],
+      "gap": ""
     }
   ],
   "evidence": {
-    "lean_commit": "0e3a0e13f30b6dba880157151cfc7d585ec1f7c8",
-    "consumer_path": "QatlibQuantumMeasurement/Papers/MpoTomog24/DesignMomentTail.lean",
-    "scope": "Theorem 1 remains proved in the previously recorded scope. For Theorem 2, the probability argument now derives the tilted exponential bound and an explicit finite categorical tail from even moments and the lower variance bound, without assuming positive minimum category probability. Deriving the moments from the spherical design and transferring the conditional tail to the MPO estimator remain open. Trace-norm and optimization results remain open."
+    "lean_commit": "28573504fc2d1d93c89c2679072dd5dc01c69f17",
+    "consumer_path": "verification/MpoSphericalConsumer.lean",
+    "scope": "Theorem 1 remains proved in the previously recorded scope. For Theorem 2, the finite spherical tensor identity now gives the signed high moments and the unit score variance bounds under the true Born law. The normalized measurement yields the ordinary two-copy isometry, and a fixed direction satisfies the order-dependent categorical tail. Applying that tail uniformly to the factored net and converting it to the estimator's explicit error guarantee remain open. Trace-norm and optimization results remain open."
   }
 }
