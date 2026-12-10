@@ -71,6 +71,21 @@
     "statement": "theorem prodLeftMass_total : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] (a : I → ℝ) (k : I → J → ℝ),\n  ∑ i, a i = 1 →\n    (∀ (i : I), ∑ j, k i j = 1) →\n      ∑ i,\n          ∑ j,\n            QatlibQuantumMeasurement.Concepts.OverlapLaws.leftMass\n              (QatlibQuantumMeasurement.Concepts.ProductOverlapLaws.prodWeight a)\n              (QatlibQuantumMeasurement.Concepts.ProductOverlapLaws.prodKernel k) i j =\n        1",
     "statement_sha256": "aff8ab5a8c8972c6340d0ba72d5ec7d3534aa6f6e33df729883e62b721eadc6a"
   },
+  "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomial_variance_le": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptiveQubit13/BinomialVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance",
+    "note": "In the adaptive qubit protocol, if the per-trial success probability satisfies\n`p ≤ C / N₀`, then after `n` remaining trials the binomial frequency variance\n`p * (1 - p) / n` is at most `C / (N₀ * n)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AdaptiveQubit13",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem binomial_variance_le : ∀ (C N₀ n p : ℝ), 0 < n → p ≤ C / N₀ → p * (1 - p) / n ≤ C / (N₀ * n)",
+    "statement_sha256": "5599f14b43a57342655e65483c6e945d46a91c2e0fe1c6e6cb983064cb520833"
+  },
   "QatlibQuantumMeasurement.Papers.ConfRegion23.bernstein_radius_exponent": {
     "file": "QatlibQuantumMeasurement/Papers/ConfRegion23/BernsteinRadius.lean",
     "module": "QatlibQuantumMeasurement.Papers.ConfRegion23.BernsteinRadius",
@@ -115,6 +130,21 @@
     ],
     "statement": "theorem projected_reconstruction_error : ∀ {V : Type u_1} {W : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℝ V] [inst_2 : AddCommGroup W]\n  [inst_3 : Module ℝ W] (M : V →ₗ[ℝ] W) (L : W →ₗ[ℝ] V),\n  Function.LeftInverse ⇑L ⇑M → ∀ (ρ : V) (f : W), M (ρ - L f) = (M ∘ₗ L) (M ρ - f)",
     "statement_sha256": "56097cf563a39b1060f9f2b9932d51f2c6646752ee0910d9da1a954dbc8e0f7c"
+  },
+  "QatlibQuantumMeasurement.Papers.CramerMPS10.spectral_energy_lower_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/EnergyCertificate.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.EnergyCertificate",
+    "note": "Finite spectral-energy lower bound, the finite-coordinate form of Eq. (3) in\nCramér et al., arXiv:1101.4366v1: if the ground state `g` has energy zero and every\nother energy is at least `Δ`, then any nonnegative occupation distribution of total\nmass one has mean energy at least `Δ` times its mass away from the ground state.\nThis is only the finite-sum step, not the local-estimation guarantee.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CramerMPS10",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem spectral_energy_lower_bound : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {g : I} {Δ : ℝ} {E w : I → ℝ},\n  E g = 0 → (∀ (i : I), i ≠ g → Δ ≤ E i) → (∀ (i : I), 0 ≤ w i) → ∑ i, w i = 1 → Δ * (1 - w g) ≤ ∑ i, E i * w i",
+    "statement_sha256": "856c2b06a7809069069fa0b31d6bb4987255e0bcb180098e15e6c3f62cc33b6b"
   },
   "QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap.prodRightMass_pointwise": {
     "file": "QatlibQuantumMeasurement/Papers/FiniteDisc12/RightOverlap.lean",
@@ -253,6 +283,51 @@
     "statement": "theorem regression_from_born_trace : ∀ {D : Type u_1} {K : Type u_2} [inst : Fintype D] [inst_1 : DecidableEq D] [inst_2 : Fintype K] (ρ P : Matrix D D ℂ)\n  (Ω : K → Matrix D D ℂ) (θ : K → ℝ) (f : ℝ),\n  ρ = ↑(1 / ↑(Fintype.card D)) • 1 + ∑ k, ↑(θ k) • Ω k →\n    P.trace = 1 → f - 1 / ↑(Fintype.card D) = ∑ k, (P * Ω k).trace.re * θ k + (f - (P * ρ).trace.re)",
     "statement_sha256": "bb7bba1d520ca78e8f474b26dd49fcd2cb5cd8216f3cfbc60faff0a82502f0b5"
   },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.pure_state_sq_hilbert_schmidt_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PureStateLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PureStateLoss",
+    "note": "The exact pure-state squared Hilbert–Schmidt distance identity of\narXiv:2408.07115v1 Eq. (9): for normalized complex vectors `x` and `y`, the sum of\nsquared magnitudes of the entries of `ρ - σ` equals `2 * (1 - |⟨x, y⟩|²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem pure_state_sq_hilbert_schmidt_eq : ∀ {ι : Type u_1} [inst : Fintype ι] (x y : ι → ℂ),\n  ∑ i, Complex.normSq (x i) = 1 →\n    ∑ i, Complex.normSq (y i) = 1 →\n      ∑ i,\n          ∑ j,\n            Complex.normSq\n              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.pureDensity x i j -\n                QatlibQuantumMeasurement.Papers.LocalSICTomo24.pureDensity y i j) =\n        2 * (1 - Complex.normSq (∑ i, (starRingEnd ℂ) (x i) * y i))",
+    "statement_sha256": "df4973e7815e10075d77aa59da84252b6921df50a689ed0cdcfed899a0715c8a"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_normSq_pureDensity_sub": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PureStateLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PureStateLoss",
+    "note": "General (not necessarily normalized) expansion of the squared Hilbert–Schmidt\ndistance between two pure-state density matrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem sum_normSq_pureDensity_sub : ∀ {ι : Type u_1} [inst : Fintype ι] (x y : ι → ℂ),\n  ∑ i,\n      ∑ j,\n        Complex.normSq\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.pureDensity x i j -\n            QatlibQuantumMeasurement.Papers.LocalSICTomo24.pureDensity y i j) =\n    (∑ i, Complex.normSq (x i)) * ∑ j, Complex.normSq (x j) + (∑ i, Complex.normSq (y i)) * ∑ j, Complex.normSq (y j) -\n      2 * Complex.normSq (∑ i, (starRingEnd ℂ) (x i) * y i)",
+    "statement_sha256": "ef4e18db165a85cafd48e2deb0e5053b95745cc38512f89ec1ca08f5ecb48946"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.chernoff_moment_eq_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/ChernoffMoment.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.ChernoffMoment",
+    "note": "The classical moment of the two spectral overlap laws equals the trace moment\nin eigenbasis coordinates, with the zero-power convention from Theorem 2.1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem chernoff_moment_eq_trace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a b : I → ℝ) (U : Matrix I I ℂ),\n  (∀ (i : I), 0 ≤ a i) →\n    (∀ (j : I), 0 ≤ b j) →\n      ∀ (s : ℝ),\n        0 ≤ s →\n          s ≤ 1 →\n            ↑(∑ i, ∑ j, (a i * Complex.normSq (U i j)) ^ (1 - s) * (b j * Complex.normSq (U i j)) ^ s) =\n              ((Matrix.diagonal fun i => ↑(a i ^ (1 - s))) *\n                  ((U * Matrix.diagonal fun j => ↑(b j ^ s)) * U.conjTranspose)).trace",
+    "statement_sha256": "e0ba336bd2ea8873a7b0c842c9e75d39beb42deec6003f69f5b97a04a467b19c"
+  },
   "QatlibQuantumMeasurement.Papers.NussCher09.error_ge_spectral_overlap": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/GeneralProjection.lean",
     "module": "QatlibQuantumMeasurement.Papers.NussCher09.GeneralProjection",
@@ -374,6 +449,36 @@
     ],
     "statement": "theorem trace_rotated_diagonal_projection : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (b : I → ℝ) (P U : Matrix I I ℂ),\n  P.conjTranspose = P →\n    P * P = P →\n      ((U * Matrix.diagonal fun j => ↑(b j)) * U.conjTranspose * P).trace =\n        ↑(∑ j, b j * ∑ i, Complex.normSq ((P * U) i j))",
     "statement_sha256": "34a1f0f675f66f90be019fcf8891cb1711b691ae95b3a9c3102005ba79edb25f"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.trace_spectral_overlap": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/ChernoffMoment.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.ChernoffMoment",
+    "note": "The trace of two real diagonal spectra in different orthonormal coordinates is\nthe sum of their pairwise spectral weights times the squared overlaps.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem trace_spectral_overlap : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a b : I → ℝ) (U : Matrix I I ℂ),\n  ((Matrix.diagonal fun i => ↑(a i)) * ((U * Matrix.diagonal fun j => ↑(b j)) * U.conjTranspose)).trace =\n    ↑(∑ i, ∑ j, a i * b j * Complex.normSq (U i j))",
+    "statement_sha256": "ff83329eb2fba6f6b274a39d574577034d65a180b73c8185cd959c4f23fe381c"
+  },
+  "QatlibQuantumMeasurement.Papers.ProjTomog25.normalizedProjection_isState": {
+    "file": "QatlibQuantumMeasurement/Papers/ProjTomog25/NormalizedProjection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection",
+    "note": "The algebraic specialization used in Theorems 1.1--1.2: a nonzero-trace\northogonal projection normalized by its trace is a positive semidefinite matrix\nof trace one.  This records positivity and normalization only; it does not\nassert the spectral lower bound.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProjTomog25",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem normalizedProjection_isState : ∀ {n : Type u_1} [inst : Fintype n] (P : Matrix n n ℂ),\n  P.conjTranspose = P →\n    P * P = P →\n      ∀ {r : ℝ},\n        0 < r →\n          P.trace = ↑r →\n            (QatlibQuantumMeasurement.Papers.ProjTomog25.normalizedProjection P r).PosSemidef ∧\n              (QatlibQuantumMeasurement.Papers.ProjTomog25.normalizedProjection P r).trace = 1",
+    "statement_sha256": "286591a32f84fb46df01407fffb8cb824a5fcb2149ddc9e358268bc2729560e7"
   },
   "QatlibQuantumMeasurement.Papers.QuantumChernoff.min_le_rpow_mul_rpow": {
     "file": "QatlibQuantumMeasurement/Papers/QuantumChernoff/Scalar.lean",
