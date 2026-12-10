@@ -7,8 +7,8 @@
   "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
   "state": "partial",
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions run 48569700505 verified the recorded partial implementation, ordinary consumers and the compiled public bindings. Open claims are identified above."
+    "status": "not_run",
+    "evidence": "The integration build and downstream consumption checks are pending for the new scope."
   },
   "claims": [
     {
@@ -17,7 +17,7 @@
       "statement": "For a finite-dimensional density operator ρ and a tomographically complete measurement map M, the region C_B = {σ : ‖M(σ−M⁺f)‖₂ ≤ ε σ_B} contains ρ with probability at least 1−δ under the article’s independent multinomial sampling model. For multiple settings the sample allocations enter the noise scale in Appendix B1.",
       "status": "open",
       "lean": [],
-      "gap": "The residual identity is implemented and awaits Lean validation. A finite-sample concentration proof and the correct scale for repeated settings are still open."
+      "gap": "The deterministic data-space reduction and single-setting exponent inversion are verified. The finite-sample concentration step and multi-setting analysis remain open."
     }
   ],
   "supplemental_results": [
@@ -39,6 +39,16 @@
         "fqn": "QatlibQuantumMeasurement.Papers.ConfRegion23.projected_reconstruction_error",
         "statement": "theorem projected_reconstruction_error\n    {V W : Type*} [AddCommGroup V] [Module ℝ V]\n    [AddCommGroup W] [Module ℝ W]\n    (M : V →ₗ[ℝ] W) (L : W →ₗ[ℝ] V) (hleft : Function.LeftInverse L M)\n    (ρ : V) (f : W) :\n    M (ρ - L f) = (M.comp L) (M ρ - f)",
         "note": "For any linear left inverse of the measurement map, projecting the reconstruction residual gives the action of the composite map on the data residual, as used in Eq. (6)."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "The radius in Eq. (5) inverts the scalar exponent in Eq. (3) for the single-setting ratio L/σ = 2.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.ConfRegion23.BernsteinRadius",
+        "fqn": "QatlibQuantumMeasurement.Papers.ConfRegion23.bernstein_radius_exponent",
+        "statement": "theorem bernstein_radius_exponent (u : ℝ) (hu : 0 ≤ u) :\n    let ε := 3 * Real.sqrt u * (Real.sqrt u + Real.sqrt (u + 1))\n    ε ^ 2 / (2 * (1 + 2 * ε / 3)) = 9 * u / 2",
+        "note": "The radius in Eq. (5) inverts the scalar exponent in Eq. (3) for the single-setting ratio L/σ = 2."
       }
     }
   ]

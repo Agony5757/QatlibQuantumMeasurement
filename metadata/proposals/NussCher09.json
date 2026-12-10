@@ -13,7 +13,7 @@
       "statement": "For a projection test of two finite-dimensional density operators, the equal-prior error is at least one quarter of the sum of the pointwise minima of their associated classical probabilities. The probabilities are their eigenvalues weighted by the squared overlap of the two eigenbases.",
       "status": "open",
       "lean": [],
-      "gap": "The supplied-amplitude inequality is proved. The spectral realization and its equality with the projection-test error are open."
+      "gap": "The trace inequality is verified after using the first eigenbasis as coordinates. A named bridge from arbitrary positive semidefinite matrices to these coordinates remains open."
     },
     {
       "id": "c002",
@@ -22,6 +22,21 @@
       "status": "open",
       "lean": [],
       "gap": "The tensorized spectral bridge, endpoint support treatment and asymptotic bound remain open."
+    },
+    {
+      "id": "c003",
+      "locator": "Section 3, Eq. (11) and the probability-measure calculation immediately after it",
+      "statement": "The two arrays obtained by multiplying the squared overlap of the two orthonormal eigenbases by the left or right eigenvalue, respectively, are probability laws on the Cartesian square of the eigenvalue index set.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.SpectralNormalization",
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.overlap_laws_are_probabilities",
+          "statement": "theorem overlap_laws_are_probabilities {I : Type*} [Fintype I] [DecidableEq I]\n    (U : Matrix I I ℂ) (hU : U ∈ Matrix.unitaryGroup I ℂ) (a b : I → ℝ)\n    (ha : ∑ i, a i = 1) (hb : ∑ j, b j = 1)\n    (ha_nonneg : ∀ i, 0 ≤ a i) (hb_nonneg : ∀ j, 0 ≤ b j) :\n    (∑ i, ∑ j, a i * Complex.normSq (U i j)) = 1 ∧\n    (∑ i, ∑ j, b j * Complex.normSq (U i j)) = 1 ∧\n    (∀ i j, 0 ≤ a i * Complex.normSq (U i j)) ∧\n    (∀ i j, 0 ≤ b j * Complex.normSq (U i j))",
+          "note": "The left and right Eq. (11) laws are nonnegative and normalized for nonnegative unit-sum spectra and the unitary matrix relating the two eigenbases."
+        }
+      ],
+      "gap": ""
     }
   ],
   "supplemental_results": [
@@ -54,10 +69,40 @@
         "statement": "theorem quarter_classical_overlap_le\n    {ι : Type*} (s : Finset ι) (a b : ι → ℝ) (x y : ι → ℂ)\n    (ha : ∀ i ∈ s, 0 ≤ a i) (hb : ∀ i ∈ s, 0 ≤ b i) :\n    (1 / 4 : ℝ) * (∑ i ∈ s, min (a i * Complex.normSq (x i + y i))\n        (b i * Complex.normSq (x i + y i))) ≤\n      (1 / 2 : ℝ) * (∑ i ∈ s, (a i * Complex.normSq (x i) + b i * Complex.normSq (y i)))",
         "note": "With the amplitudes supplied, taking minima after multiplying by the common squared overlap gives the finite sum in Eq. (12)."
       }
+    },
+    {
+      "id": "s004",
+      "note": "The first projection trace equals the left-eigenvalue-weighted row norms of the overlap amplitudes.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.SpectralProjections",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.trace_diagonal_projection",
+        "statement": "theorem trace_diagonal_projection {I : Type*} [Fintype I] [DecidableEq I] (a : I → ℝ) (P U : Matrix I I ℂ)\n    (hU : U ∈ Matrix.unitaryGroup I ℂ) (hP : Pᴴ = P) (hPP : P * P = P) :\n    Matrix.trace (Matrix.diagonal (fun i => (a i : ℂ)) * P) =\n      ((∑ i, a i * ∑ j, Complex.normSq ((P * U) i j) : ℝ) : ℂ)",
+        "note": "The first projection trace equals the left-eigenvalue-weighted row norms of the overlap amplitudes."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "The second projection trace equals the right-eigenvalue-weighted column norms after rotating into its eigenbasis.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.SpectralProjections",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.trace_rotated_diagonal_projection",
+        "statement": "theorem trace_rotated_diagonal_projection {I : Type*} [Fintype I] [DecidableEq I] (b : I → ℝ) (P U : Matrix I I ℂ)\n    (hP : Pᴴ = P) (hPP : P * P = P) :\n    Matrix.trace ((U * Matrix.diagonal (fun j => (b j : ℂ)) * Uᴴ) * P) =\n      ((∑ j, b j * ∑ i, Complex.normSq ((P * U) i j) : ℝ) : ℂ)",
+        "note": "The second projection trace equals the right-eigenvalue-weighted column norms after rotating into its eigenbasis."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "In spectral coordinates, the equal-prior projection error is bounded below by one quarter of the pointwise classical overlap, as in Eq. (12).",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.SpectralProjections",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.projection_error_ge_classical_overlap",
+        "statement": "theorem projection_error_ge_classical_overlap {I : Type*} [Fintype I] [DecidableEq I]\n    (a b : I → ℝ) (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)\n    (P U : Matrix I I ℂ) (hU : U ∈ Matrix.unitaryGroup I ℂ)\n    (hP : Pᴴ = P) (hPP : P * P = P) :\n    (1 / 4 : ℝ) * (∑ i, ∑ j, min (a i * Complex.normSq (U i j))\n      (b j * Complex.normSq (U i j))) ≤\n    (1 / 2 : ℝ) * ((Matrix.trace (Matrix.diagonal (fun i => (a i : ℂ)) * P)).re +\n      (Matrix.trace (U * Matrix.diagonal (fun j => (b j : ℂ)) * Uᴴ * (1 - P))).re)",
+        "note": "In spectral coordinates, the equal-prior projection error is bounded below by one quarter of the pointwise classical overlap, as in Eq. (12)."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions run 48569700505 verified the recorded partial implementation, ordinary consumers and the compiled public bindings. Open claims are identified above."
+    "status": "not_run",
+    "evidence": "The integration build and downstream consumption checks are pending for the new scope."
   }
 }
