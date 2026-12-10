@@ -2,6 +2,8 @@ module
 
 import QatlibQuantumMeasurement.Papers.ConfRegion23.Estimator
 import QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates
+import QatlibQuantumMeasurement.Papers.LinRegTomog13.LeastSquares
 
 #check QatlibQuantumMeasurement.Papers.ConfRegion23.leftInverse_residual
 #check QatlibQuantumMeasurement.Papers.LinRegTomog13.regression_from_born_trace
+#check QatlibQuantumMeasurement.Papers.LinRegTomog13.leastSquares_eq_add_error
