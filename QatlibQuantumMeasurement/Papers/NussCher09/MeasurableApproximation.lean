@@ -2,6 +2,8 @@ module
 
 public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalLimit
 public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.MeasureTheory.Integral.Pi
+import Mathlib.Analysis.MeanInequalities
 
 /-! Finite approximation of the Chernoff exponent, including a vanishing
 optimal moment. The density and product-measure bounds are supplied separately. -/
@@ -86,5 +88,89 @@ theorem chernoff_limit_of_finite_bounds {I : ℕ → Type*} [∀ k, Fintype (I k
         congr 1
         field_simp
       exact ((logRiskRate_mono (hupper n) n).trans_eq he).trans_lt hhi
+
+open MeasureTheory
+
+/-- The common mass of two product densities over a common base measure. -/
+noncomputable def measuredOverlap {X : Type*} [MeasurableSpace X]
+    (μ : Measure X) (p q : X → ℝ) (n : ℕ) : ℝ :=
+  ∫ xs : Fin n → X, min (∏ i, p (xs i)) (∏ i, q (xs i)) ∂(Measure.pi fun _ => μ)
+
+/-- The one-copy Chernoff moment over a common base measure. -/
+noncomputable def measuredMoment {X : Type*} [MeasurableSpace X]
+    (μ : Measure X) (p q : X → ℝ) (s : ℝ) : ℝ :=
+  ∫ x, p x ^ (1 - s) * q x ^ s ∂μ
+
+private theorem product_rpow {I : Type*} (a : I → ℝ) (ha : ∀ i, 0 ≤ a i)
+    (s : ℝ) (indices : Finset I) :
+    (∏ i ∈ indices, a i)^s = ∏ i ∈ indices, (a i)^s := by
+  classical
+  induction indices using Finset.induction_on with
+  | empty => simp
+  | insert i indices hi ih =>
+      rw [Finset.prod_insert hi, Finset.prod_insert hi,
+        Real.mul_rpow (ha i) (Finset.prod_nonneg fun j _ => ha j), ih]
+
+/-- For integrable densities on any sigma-finite base measure, full product
+overlap is at most the one-copy Chernoff moment to the power of the copy count. -/
+theorem measured_overlap_le_moment {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    [SigmaFinite μ] (p q : X → ℝ) (hp : ∀ x, 0 ≤ p x) (hq : ∀ x, 0 ≤ q x)
+    (hpi : Integrable p μ) (hqi : Integrable q μ) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (n : ℕ) :
+    measuredOverlap μ p q n ≤ (measuredMoment μ p q s)^n := by
+  let f := fun x => p x ^ (1 - s) * q x ^ s
+  have hpExp : 0 ≤ 1 - s := sub_nonneg.mpr hs.2
+  have hfA : AEMeasurable f μ :=
+    ((Real.continuous_rpow_const hpExp).measurable.comp_aemeasurable hpi.aemeasurable).mul
+      ((Real.continuous_rpow_const hs.1).measurable.comp_aemeasurable hqi.aemeasurable)
+  have hfi : Integrable f μ := by
+    apply (hpi.add hqi).mono' hfA.aestronglyMeasurable
+    refine Eventually.of_forall fun x => ?_
+    change |p x ^ (1 - s) * q x ^ s| ≤ p x + q x
+    rw [abs_of_nonneg (mul_nonneg (Real.rpow_nonneg (hp x) _) (Real.rpow_nonneg (hq x) _))]
+    have h := Real.geom_mean_le_arith_mean2_weighted hpExp hs.1 (hp x) (hq x) (by ring)
+    exact h.trans (by nlinarith [mul_nonneg hs.1 (hp x), mul_nonneg hpExp (hq x)])
+  let μn := Measure.pi (fun _ : Fin n => μ)
+  have hpos : 0 ≤ᵐ[μn] fun xs => min (∏ i : Fin n, p (xs i)) (∏ i : Fin n, q (xs i)) :=
+    Eventually.of_forall fun xs => le_min (Finset.prod_nonneg fun i _ => hp (xs i))
+      (Finset.prod_nonneg fun i _ => hq (xs i))
+  have hi : Integrable (fun xs : Fin n → X => ∏ i, f (xs i)) μn :=
+    Integrable.fintype_prod fun _ => hfi
+  calc
+    measuredOverlap μ p q n ≤ ∫ xs : Fin n → X, ∏ i, f (xs i) ∂μn := by
+      apply integral_mono_of_nonneg hpos hi
+      refine Eventually.of_forall fun xs => ?_
+      have h := QatlibQuantumMeasurement.Papers.QuantumChernoff.min_le_rpow_mul_rpow
+        (Finset.prod_nonneg (s := Finset.univ) fun i _ => hp (xs i))
+        (Finset.prod_nonneg (s := Finset.univ) fun i _ => hq (xs i)) hpExp (by linarith [hs.1])
+      rw [sub_sub_cancel, product_rpow (fun i : Fin n => p (xs i)) (fun i => hp (xs i)) (1 - s) Finset.univ,
+        product_rpow (fun i : Fin n => q (xs i)) (fun i => hq (xs i)) s Finset.univ,
+        ← Finset.prod_mul_distrib] at h
+      exact h
+    _ = (measuredMoment μ p q s)^n := by
+      rw [integral_fintype_prod_eq_pow, Fintype.card_fin]
+      rfl
+
+/-- The power bound also holds for the infimum of the one-copy moments,
+whether or not the minimum is attained at a common-support endpoint. -/
+theorem measured_overlap_le_inf {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    [SigmaFinite μ] (p q : X → ℝ) (hp : ∀ x, 0 ≤ p x) (hq : ∀ x, 0 ≤ q x)
+    (hpi : Integrable p μ) (hqi : Integrable q μ) (n : ℕ) :
+    measuredOverlap μ p q n ≤ (sInf (measuredMoment μ p q '' Icc 0 1))^n := by
+  let m := sInf (measuredMoment μ p q '' Icc 0 1)
+  let upper := {t : ℝ | measuredOverlap μ p q n ≤ t^n}
+  have hc : IsClosed upper := isClosed_le continuous_const (continuous_id.pow n)
+  have hset : (measuredMoment μ p q '' Icc 0 1).Nonempty :=
+    ⟨measuredMoment μ p q 0, ⟨0, by norm_num, rfl⟩⟩
+  have hupper : Ioi m ⊆ upper := by
+    intro t ht
+    have ht' : m < t := ht
+    obtain ⟨s, hs, hst⟩ : ∃ s ∈ Icc (0 : ℝ) 1, measuredMoment μ p q s < t := by
+      by_contra! h
+      exact not_le_of_gt ht' (le_csInf hset (by rintro _ ⟨s, hs, rfl⟩; exact h s hs))
+    have hnn : 0 ≤ measuredMoment μ p q s :=
+      integral_nonneg fun x => mul_nonneg (Real.rpow_nonneg (hp x) _) (Real.rpow_nonneg (hq x) _)
+    exact (measured_overlap_le_moment μ p q hp hq hpi hqi hs n).trans
+      (pow_le_pow_left₀ hnn hst.le n)
+  exact closure_minimal hupper hc (by simp [closure_Ioi] : m ∈ closure (Ioi m))
 
 end QatlibQuantumMeasurement.Papers.NussCher09
