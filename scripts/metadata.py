@@ -3,8 +3,11 @@
 import argparse
 from hashlib import sha256
 import json
+from functools import lru_cache
 from pathlib import Path
 import subprocess
+
+from check import IMPORT
 
 from jsonschema import Draft202012Validator
 
@@ -118,12 +121,28 @@ def verify_retained_reviews(compiled):
     if receipt["candidate_library_commit"] != expected_code:
         raise SystemExit("Transition receipt is for a different Lean snapshot")
 
+    @lru_cache(maxsize=None)
     def previous(path):
         return subprocess.check_output(["git", "show", f"{receipt['base_metadata_commit']}:{path}"])
 
+    @lru_cache(maxsize=None)
+    def identical_source_closure(path):
+        # The printed type can change when an unrelated FQN adds a shorter
+        # name in the export environment. Compilation of the source module,
+        # however, only sees its own import closure and fixed build settings.
+        local = Path(path)
+        if not local.is_file() or local.read_bytes() != previous(path):
+            return False
+        return all(identical_source_closure(dep.replace(".", "/") + ".lean")
+                   for dep in IMPORT.findall(local.read_text())
+                   if dep.startswith(NAMESPACE + "."))
+
+    fixed_build_inputs = all(Path(path).read_bytes() == previous(path)
+                             for path in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"))
     previous_theorems = json.loads(previous("metadata/theorems.json"))
     declarations, _ = registry_map(compiled)
     reused = {}
+    printed_changes = set()
     for path in sorted(Path("metadata/papers").glob("*.json")):
         paper = read(path)
         review = paper["coverage_review"]["library_commit"]
@@ -136,12 +155,16 @@ def verify_retained_reviews(compiled):
             fqn = binding["fqn"]
             old = previous_theorems[fqn]
             new = declarations.get(fqn)
-            if new is None or new["statement"] != old["statement"] or new["file"] != old["file"]:
+            if new is None or new["file"] != old["file"] or new["module"] != old["module"]:
                 raise SystemExit(f"{path}: changed Lean binding requires review: {fqn}")
+            if new["statement"] != old["statement"]:
+                if not fixed_build_inputs or not identical_source_closure(new["file"]):
+                    raise SystemExit(f"{path}: changed Lean binding requires review: {fqn}")
+                printed_changes.add(fqn)
         reused[paper["id"]] = sha256(data).hexdigest()
     if reused != receipt["retained_papers"]:
         raise SystemExit("Transition receipt does not match the retained Paper records")
-    print(f"METADATA_RETAINED_REVIEWS_OK papers={len(reused)}")
+    print(f"METADATA_RETAINED_REVIEWS_OK papers={len(reused)} unchanged_source_reprints={len(printed_changes)}")
 
 
 def main():
