@@ -33,6 +33,7 @@ public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk
 public import QatlibQuantumMeasurement.Papers.NussCher09.CommonSupport
 public import QatlibQuantumMeasurement.Papers.NussCher09.ErrorComparison
 public import QatlibQuantumMeasurement.Papers.NussCher09.GeneralProjection
+public import QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation
 public import QatlibQuantumMeasurement.Papers.NussCher09.OperatorMoment
 public import QatlibQuantumMeasurement.Papers.NussCher09.OptimalTilt
 public import QatlibQuantumMeasurement.Papers.NussCher09.QuantumLimit
