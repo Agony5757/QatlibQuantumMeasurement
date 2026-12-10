@@ -1,0 +1,89 @@
+{
+  "paper_id": "2602.18044v1",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "source": {
+    "url": "https://arxiv.org/abs/2602.18044v1",
+    "sha256": "5432de95e0697f1de1c66b8fd89a13869da32a830d993c59dd58c918b21257ed"
+  },
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Theorem 1(ii), Eq. (13), forward part",
+      "statement": "For a known discrete Gaussian evolution, 2m consecutive noise-adjusted first-moment readings of the fixed homodyne observable determine all later readings.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence",
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.homodyne_forward",
+          "statement": "theorem homodyne_forward {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (T : Matrix N N ℝ) (b x y : N → ℝ) (t : ℕ)\n    (hdata : ∀ i < Fintype.card N, homodyne T b x (t + i) = homodyne T b y (t + i)) :\n    ∀ k, homodyne T b x (t + k) = homodyne T b y (t + k)",
+          "note": "The fixed homodyne direction applied to the evolving first-moment vector is determined at every later step by a consecutive window of length equal to the first-moment space dimension."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Theorem 1(i), Eq. (12), forward part",
+      "statement": "For the same model, m(2m+1) consecutive noise-adjusted covariance readings of the fixed homodyne observable determine all later readings.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence",
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.homodyne_cov_forward",
+          "statement": "theorem homodyne_cov_forward {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (T A B : Matrix N N ℝ) (hA : A.IsSymm) (hB : B.IsSymm) (b : N → ℝ)\n    (t : ℕ) (hdata : ∀ i < (Fintype.card N + 1).choose 2,\n      homodyneCov T b A (t + i) = homodyneCov T b B (t + i)) :\n    ∀ k, homodyneCov T b A (t + k) = homodyneCov T b B (t + k)",
+          "note": "The covariance readout is represented on unordered coordinate pairs. A window of dimension choose(2m+1, 2) = m(2m+1) determines the actual future quadratic homodyne readouts."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "Theorem 1, Eqs. (10)–(13), backward part",
+      "statement": "The observed windows also determine the earlier readings back to the stated zero-eigenvalue cutoffs.",
+      "status": "open",
+      "lean": [],
+      "gap": "Backward determination up to the nilpotent cutoff remains open."
+    },
+    {
+      "id": "c004",
+      "locator": "Theorem 2 and Corollary 1",
+      "statement": "For generic Gaussian dynamical semigroups, time series at the stated number of distinct sampling times determine the entire continuous first-moment and covariance signals.",
+      "status": "open",
+      "lean": [],
+      "gap": "The continuous generator and the exceptional null set remain open."
+    },
+    {
+      "id": "c005",
+      "locator": "Theorem 3 and Corollaries 2–3",
+      "statement": "The fixed-observable first-moment and covariance maps are generically injective at the stated discrete window lengths, with the exceptional unitary and block-decomposed cases described in the paper.",
+      "status": "open",
+      "lean": [],
+      "gap": "Recovering the input Gaussian state, including the exceptional families, remains open."
+    },
+    {
+      "id": "c006",
+      "locator": "Theorem 4",
+      "statement": "The pure-state constraint lowers the generic fixed-homodyne reconstruction requirement to m(m+1) consecutive time steps.",
+      "status": "open",
+      "lean": [],
+      "gap": "The pure-state parameter reduction and reconstruction remain open."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "For a fixed transfer matrix, its characteristic polynomial gives a finite linear combination expressing any later scalar readout from a window of readouts beginning at the chosen time.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence",
+        "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.linear_signal_extension",
+        "statement": "theorem linear_signal_extension {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (T : Matrix N N ℝ) (signal : Matrix N N ℝ →ₗ[ℝ] ℝ)\n    (t k : ℕ) :\n    signal (T ^ (t + k)) = ∑ i ∈ Finset.range (Fintype.card N),\n      (X ^ k %ₘ T.charpoly).coeff i * signal (T ^ (t + i))",
+        "note": "For a fixed transfer matrix, its characteristic polynomial gives a finite linear combination expressing any later scalar readout from a window of readouts beginning at the chosen time."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "The exact Lean module and ordinary consumer passed locally. Hosted joint CI checks the compiled claim bindings and project axiom closure."
+  }
+}
