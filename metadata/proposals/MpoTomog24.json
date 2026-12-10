@@ -78,7 +78,7 @@
       "locator": "Theorem 2, Eqs. (20)–(22)",
       "statement": "With design order satisfying the stated moment threshold, sufficiently many samples of the design POVM yield a high-probability Frobenius guarantee with no dependence on the smallest and largest Born probability parameters.",
       "status": "open",
-      "gap": "The higher design moment argument, empirical process and full high-probability recovery bound are open.",
+      "gap": "The finite high-moment tail step is proved conditional on the even-moment estimates and variance floor. Derive these from a spherical t-design via its higher tensor moments and carry the uniform bound through the MPO estimator.",
       "lean": []
     },
     {
@@ -296,6 +296,66 @@
           "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RankClosure",
           "statement": "theorem unitCentered_has_mpoBondProfile {n d : ℕ} {r : Fin (n+2) → ℕ}\n    (T : MpoFactors (n+1) d r) :\n    HasMpoBondProfile (fun i => 2*r i+1) (unitCentered (mpoMatrix T))",
           "note": "Hermitian symmetrization doubles each interior bond cap and trace removal adds one. Normalization keeps this cap, including at zero."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c019",
+      "locator": "Appendix D, Eq. (79)",
+      "statement": "For a unit direction with the stated even-moment estimates and second moment at least one third, the positive-part moment of order m under the square-tilted outcome law is at most three times (m+4)!.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.tilted_positive_moment_le_factorial",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MomentBounds",
+          "statement": "theorem tilted_positive_moment_le_factorial {J : Type*} [Fintype J]\n    {t m : ℕ} (p u : J → ℝ) (hp : ∀ k, 0 ≤ p k)\n    (ht : m+4 ≤ t)\n    (hEven : ∀ j, 2 ≤ j → j+1 ≤ t → Even j →\n      ∑ k, p k * u k ^ j ≤ ((j+1).factorial : ℝ))\n    (hVar : (1:ℝ)/3 ≤ ∑ k, p k * u k ^ 2) :\n    ∑ k, (p k * u k ^ 2 / (∑ l, p l * u l ^ 2)) * (max (u k) 0)^m ≤\n      3 * ((m+4).factorial : ℝ)",
+          "note": "Weighting the categorical law by the square of the score gives the positive-part moment estimate used in Eq. (79)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c020",
+      "locator": "Appendix D, Eq. (80)",
+      "statement": "For a nonnegative exponential parameter at most 1/1440, the finite sum of the positive Taylor coefficients bounded by three times (m+4)!/m! contributes at most one half.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.short_moment_series_le_half",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.DesignMomentTail",
+          "statement": "theorem short_moment_series_le_half {θ : ℝ} (hθ : 0 ≤ θ) (hθmax : θ ≤ 1/1440)\n    (N : ℕ) :\n    (∑ m ∈ Finset.range N, 3 * ((m+5).factorial : ℝ) / ((m+1).factorial : ℝ) * θ^(m+1)) ≤\n      1/2",
+          "note": "The Taylor coefficients controlled by the available moments contribute at most one half for the source's parameter range (Eq. (80))."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c021",
+      "locator": "Appendix D, Eqs. (81) and (85)–(87)",
+      "statement": "For a nonnegative exponential argument below the low-score cutoff, its upper Taylor remainder after the first n terms is at most twice 4 to the power minus n.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.small_score_exp_remainder",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.DesignMomentTail",
+          "statement": "theorem small_score_exp_remainder {x : ℝ} {n : ℕ} (hx : 0 ≤ x)\n    (hsmall : x ≤ (n : ℝ) / (4 * Real.exp 1)) :\n    Real.exp x - (∑ m ∈ Finset.range n, x^m / (m.factorial : ℝ)) ≤\n      2 * (1/4 : ℝ)^n",
+          "note": "The exponential remainder below the threshold in Eq. (81) is controlled by the geometric bound in Eqs. (85)–(87)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c022",
+      "locator": "Appendix D, Eqs. (88)–(90)",
+      "statement": "The factorial Markov upper bound for the large-score event multiplied by the exponential score cap is at most one quarter under the stated design-order condition.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.large_score_remainder_le_quarter",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.DesignMomentTail",
+          "statement": "theorem large_score_remainder_le_quarter {θ B : ℝ} (hθ : 0 < θ) (hθmax : θ ≤ 1/1440)\n    (m : ℕ) (hOrder : 2*B ≤ (m : ℝ) * Real.log (1/(4*θ))) :\n    3 * ((m+6).factorial : ℝ) / (((m+3 : ℝ) / (4 * Real.exp 1 * θ)) ^ (m+2)) *\n      Real.exp B ≤ 1/4",
+          "note": "With the source's order condition, the large-score probability bound times the largest exponential weight is at most one quarter (Eq. (90))."
         }
       ],
       "gap": ""
@@ -831,10 +891,40 @@
         "statement": "theorem mpo_two_design_recovery {J : Type*} [Fintype J] [Nonempty J] [DecidableEq J]\n    {n d R : ℕ} (hd : 0 < d) (hR₀ : 0 < R) (r : Fin (n+2) → ℕ)\n    (hR : ∀ i, r i ≤ R)\n    (A : J → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)\n    (c : ℝ) (hc : ∀ k, (A k).trace.re = c)\n    (truth : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (htruth : truth ∈ mpoFeasible (n+1) d r)\n    (p : J → ℝ) (hprob : p = fun k => born (A k) truth)\n    (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1) {M : ℕ} (hM : 0 < M)\n    (estimate : (Fin M → J) → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hadm : ∀ x, estimate x ∈ mpoFeasible (n+1) d r)\n    (hfit : ∀ x, IsMinOn (fitLoss A (fun k => empiricalResidual p x k + p k))\n      (mpoFeasible (n+1) d r) (estimate x))\n    {pMin pMax B : ℝ} (hpMin : 0 < pMin) (hB : 0 ≤ B)\n    (hlo : ∀ k, pMin ≤ p k) (hhi : ∀ k, p k ≤ pMax)\n    (hcoherence : ∀ Y : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ,\n      Y.IsHermitian → Y.trace = 0 → ‖Y‖ = 1 → HasMpoBondProfile (fun i => 4*r i+1) Y →\n      ∀ k, |born (A k) Y| ≤ B)\n    (hcount : 2 * pMax * mpoEntropy (n+1) d (2*R) * B^2 ≤\n      (M : ℝ) * (Real.log 2)^2 * pMin^2 * designScale (Fin (n+1) → Fin d) J) :\n    (∑ x : Fin M → J, if\n      4 * Real.sqrt (8 * pMax * mpoEntropy (n+1) d (2*R) /\n        ((M : ℝ) * designScale (Fin (n+1) → Fin d) J)) < ‖estimate x - truth‖\n      then ∏ j, p (x j) else 0) ≤ Real.exp (-mpoEntropy (n+1) d (2*R))",
         "note": "The two-design recovery bound uses only the actual low-bond constraint. The pointwise 2rᵢ and 4rᵢ+1 caps for normalized differences and centered coherence are constructed from the factors of the truth and the estimate."
       }
+    },
+    {
+      "id": "s054",
+      "note": "For a normalized score, absolute moment bounds follow from the even moments. The odd case uses the mean of the adjacent even powers.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.absolute_moment_le_factorial",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MomentBounds",
+        "statement": "theorem absolute_moment_le_factorial {J : Type*} [Fintype J]\n    {t j : ℕ} (p u : J → ℝ) (hp : ∀ k, 0 ≤ p k)\n    (hEven : ∀ m, 2 ≤ m → m+1 ≤ t → Even m →\n      ∑ k, p k * u k ^ m ≤ ((m+1).factorial : ℝ))\n    (hj : 2 ≤ j) (ht : j+2 ≤ t) :\n    ∑ k, p k * |u k| ^ j ≤ ((j+2).factorial : ℝ)",
+        "note": "For a normalized score, absolute moment bounds follow from the even moments. The odd case uses the mean of the adjacent even powers."
+      }
+    },
+    {
+      "id": "s055",
+      "note": "The first available moments and the uniform bound on the positive score suffice to control the exponential expectation at the design-order cutoff.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exp_of_bounded_score_le_two",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.DesignMomentTail",
+        "statement": "theorem exp_of_bounded_score_le_two {J : Type*} [Fintype J] {θ β : ℝ}\n    (hθ : 0 < θ) (hθmax : θ ≤ 1/1440) (m : ℕ)\n    (hOrder : 2*(θ*β) ≤ (m : ℝ) * Real.log (1/(4*θ))) (q v : J → ℝ)\n    (hq : ∀ k, 0 ≤ q k) (hq₁ : ∑ k, q k = 1) (hv : ∀ k, 0 ≤ v k)\n    (hβ : ∀ k, v k ≤ β)\n    (hmom : ∀ i, 1 ≤ i → i ≤ m+2 →\n      ∑ k, q k * v k^i ≤ 3 * ((i+4).factorial : ℝ)) :\n    ∑ k, q k * Real.exp (θ*v k) ≤ 2",
+        "note": "The first available moments and the uniform bound on the positive score suffice to control the exponential expectation at the design-order cutoff."
+      }
+    },
+    {
+      "id": "s056",
+      "note": "The general-design tail bound follows for finite categorical scores satisfying the even-moment estimates, with no lower bound on the category masses.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.sample_tail_from_even_moments",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.DesignMomentTail",
+        "statement": "theorem sample_tail_from_even_moments {J : Type*} [Fintype J] {θ β S : ℝ}\n    (p u : J → ℝ) (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1)\n    (hθ : 0 < θ) (hθmax : θ ≤ 1/1440) (m M : ℕ)\n    (hOrder : 2*(θ*β) ≤ (m : ℝ) * Real.log (1/(4*θ)))\n    (hβ : ∀ k, |u k| ≤ β)\n    (hEven : ∀ i, 2 ≤ i → i+1 ≤ m+6 → Even i →\n      ∑ k, p k * u k^i ≤ ((i+1).factorial : ℝ))\n    (hS : S = ∑ k, p k * u k^2) (hVar : (1:ℝ)/3 ≤ S) :\n    (∑ x : Fin M → J,\n      if (M : ℝ) * (2*S*θ + ∑ k, p k * u k) < ∑ j, u (x j)\n      then ∏ j, p (x j) else 0) ≤ Real.exp (-(M : ℝ) * S * θ^2)",
+        "note": "The general-design tail bound follows for finite categorical scores satisfying the even-moment estimates, with no lower bound on the category masses."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48657147456 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, lint and an independent axiom audit passed. Hosted joint validation is pending."
   }
 }

@@ -4,7 +4,7 @@
     "url": "https://arxiv.org/abs/2410.02583v5",
     "sha256": "1be64e2e86d3ccb3880b3e65feddf9d5b3dd6dd9202bee316ae4dff061eb4460"
   },
-  "status": "two_design_recovery_checked_locally",
+  "status": "conditional_general_design_tail_checked_locally",
   "core_targets": [
     {
       "id": "c001",
@@ -77,7 +77,7 @@
       "locator": "Theorem 2, Eqs. (20)–(22)",
       "statement": "With design order satisfying the stated moment threshold, sufficiently many samples of the design POVM yield a high-probability Frobenius guarantee with no dependence on the smallest and largest Born probability parameters.",
       "status": "open",
-      "gap": "The higher design moment argument, empirical process and full high-probability recovery bound are open.",
+      "gap": "The finite high-moment tail step is proved conditional on the even-moment estimates and variance floor. Derive these from a spherical t-design via its higher tensor moments and carry the uniform bound through the MPO estimator.",
       "lean": []
     },
     {
@@ -298,11 +298,71 @@
         }
       ],
       "gap": ""
+    },
+    {
+      "id": "c019",
+      "locator": "Appendix D, Eq. (79)",
+      "statement": "For a unit direction with the stated even-moment estimates and second moment at least one third, the positive-part moment of order m under the square-tilted outcome law is at most three times (m+4)!.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.tilted_positive_moment_le_factorial",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MomentBounds",
+          "statement": "theorem tilted_positive_moment_le_factorial {J : Type*} [Fintype J]\n    {t m : ℕ} (p u : J → ℝ) (hp : ∀ k, 0 ≤ p k)\n    (ht : m+4 ≤ t)\n    (hEven : ∀ j, 2 ≤ j → j+1 ≤ t → Even j →\n      ∑ k, p k * u k ^ j ≤ ((j+1).factorial : ℝ))\n    (hVar : (1:ℝ)/3 ≤ ∑ k, p k * u k ^ 2) :\n    ∑ k, (p k * u k ^ 2 / (∑ l, p l * u l ^ 2)) * (max (u k) 0)^m ≤\n      3 * ((m+4).factorial : ℝ)",
+          "note": "Weighting the categorical law by the square of the score gives the positive-part moment estimate used in Eq. (79)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c020",
+      "locator": "Appendix D, Eq. (80)",
+      "statement": "For a nonnegative exponential parameter at most 1/1440, the finite sum of the positive Taylor coefficients bounded by three times (m+4)!/m! contributes at most one half.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.short_moment_series_le_half",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.DesignMomentTail",
+          "statement": "theorem short_moment_series_le_half {θ : ℝ} (hθ : 0 ≤ θ) (hθmax : θ ≤ 1/1440)\n    (N : ℕ) :\n    (∑ m ∈ Finset.range N, 3 * ((m+5).factorial : ℝ) / ((m+1).factorial : ℝ) * θ^(m+1)) ≤\n      1/2",
+          "note": "The Taylor coefficients controlled by the available moments contribute at most one half for the source's parameter range (Eq. (80))."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c021",
+      "locator": "Appendix D, Eqs. (81) and (85)–(87)",
+      "statement": "For a nonnegative exponential argument below the low-score cutoff, its upper Taylor remainder after the first n terms is at most twice 4 to the power minus n.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.small_score_exp_remainder",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.DesignMomentTail",
+          "statement": "theorem small_score_exp_remainder {x : ℝ} {n : ℕ} (hx : 0 ≤ x)\n    (hsmall : x ≤ (n : ℝ) / (4 * Real.exp 1)) :\n    Real.exp x - (∑ m ∈ Finset.range n, x^m / (m.factorial : ℝ)) ≤\n      2 * (1/4 : ℝ)^n",
+          "note": "The exponential remainder below the threshold in Eq. (81) is controlled by the geometric bound in Eqs. (85)–(87)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c022",
+      "locator": "Appendix D, Eqs. (88)–(90)",
+      "statement": "The factorial Markov upper bound for the large-score event multiplied by the exponential score cap is at most one quarter under the stated design-order condition.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.large_score_remainder_le_quarter",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.DesignMomentTail",
+          "statement": "theorem large_score_remainder_le_quarter {θ B : ℝ} (hθ : 0 < θ) (hθmax : θ ≤ 1/1440)\n    (m : ℕ) (hOrder : 2*B ≤ (m : ℝ) * Real.log (1/(4*θ))) :\n    3 * ((m+6).factorial : ℝ) / (((m+3 : ℝ) / (4 * Real.exp 1 * θ)) ^ (m+2)) *\n      Real.exp B ≤ 1/4",
+          "note": "With the source's order condition, the large-score probability bound times the largest exponential weight is at most one quarter (Eq. (90))."
+        }
+      ],
+      "gap": ""
     }
   ],
   "evidence": {
-    "lean_commit": "07fc87d46e04d44c7c41915d65b6a189d038add4",
-    "consumer_path": "verification/MpoCanonicalConsumer.lean",
-    "scope": "Theorem 1 and Eq. (19) are proved for chains of at least two sites and positive minimum Born probability. The finite measurement is represented by its two-copy moment identity, equal effect traces and categorical Born law. The global fit uses the source feasible set, and the coherence assumption uses the source's separate cap 4r_i+1 at each interior bond. Theorem 2 for general t-designs, the trace-norm estimate, and optimization guarantees remain open."
+    "lean_commit": "0e3a0e13f30b6dba880157151cfc7d585ec1f7c8",
+    "consumer_path": "QatlibQuantumMeasurement/Papers/MpoTomog24/DesignMomentTail.lean",
+    "scope": "Theorem 1 remains proved in the previously recorded scope. For Theorem 2, the probability argument now derives the tilted exponential bound and an explicit finite categorical tail from even moments and the lower variance bound, without assuming positive minimum category probability. Deriving the moments from the spherical design and transferring the conditional tail to the MPO estimator remain open. Trace-norm and optimization results remain open."
   }
 }
