@@ -79,7 +79,7 @@
       "statement": "The normalized logarithmic equal-prior optimal error for independent copies of two probability measures converges to the logarithm of their Chernoff moment infimum, including when the two supports differ.",
       "status": "open",
       "lean": [],
-      "gap": "The finite-alphabet instance, including unequal and disjoint supports, is proved in c006. The general measurable-space form of Theorem 2.1 remains open."
+      "gap": "Theorem 2.1 is proved for finite alphabets including disjoint support. The extensions now prove the integral overlap upper bound on a sigma-finite common base and the finite-approximation reduction including zero optimal moment. Building jointly dominated finite partitions and proving the lower approximation bound and its limiting optimal moment for actual product densities remain open."
     },
     {
       "id": "c006",
@@ -487,10 +487,50 @@
         "statement": "theorem logRiskRate_mono {a b : ℝ} (h : a ≤ b) (n : ℕ) : logRiskRate a n ≤ logRiskRate b n",
         "note": "The extended-real normalized log risk is monotone in the underlying risk."
       }
+    },
+    {
+      "id": "s040",
+      "note": "The minimum of a monotone continuous approximation converges to the minimum of its pointwise continuous limit on the compact Chernoff interval.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.chernoff_minima_tendsto",
+        "statement": "theorem chernoff_minima_tendsto (F : ℕ → ℝ → ℝ) (f : ℝ → ℝ)\n    (hF : ∀ k, ContinuousOn (F k) (Icc 0 1))\n    (hmono : ∀ t ∈ Icc (0 : ℝ) 1, Monotone (F · t))\n    (hf : ContinuousOn f (Icc 0 1))\n    (h : ∀ t ∈ Icc (0 : ℝ) 1, Tendsto (F · t) atTop (𝓝 (f t))) :\n    Tendsto (fun k => sInf (F k '' Icc 0 1)) atTop (𝓝 (sInf (f '' Icc 0 1)))",
+        "note": "The minimum of a monotone continuous approximation converges to the minimum of its pointwise continuous limit on the compact Chernoff interval."
+      }
+    },
+    {
+      "id": "s041",
+      "note": "Nonnegative risks squeezed between a Chernoff moment's power and finite-alphabet overlaps with limiting optimal moment have the same log rate.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.chernoff_limit_of_finite_bounds",
+        "statement": "theorem chernoff_limit_of_finite_bounds {I : ℕ → Type*} [∀ k, Fintype (I k)]\n    (p q : ∀ k, I k → ℝ) (hp : ∀ k i, 0 ≤ p k i) (hq : ∀ k i, 0 ≤ q k i)\n    (r : ℕ → ℝ) (hr : ∀ n, 0 ≤ r n) (m : ℝ) (hm : 0 ≤ m)\n    (happrox : Tendsto (fun k => sInf (chernoffMass (p k) (q k) '' Icc 0 1))\n      atTop (𝓝 m))\n    (hlower : ∀ k n, productOverlap (p k) (q k) n ≤ r n)\n    (hupper : ∀ n, r n ≤ m ^ n) :\n    Tendsto (fun n => logRiskRate (r n) n) atTop (𝓝 (ENNReal.log (ENNReal.ofReal m)))",
+        "note": "Nonnegative risks squeezed between a Chernoff moment's power and finite-alphabet overlaps with limiting optimal moment have the same log rate."
+      }
+    },
+    {
+      "id": "s042",
+      "note": "For integrable densities on any sigma-finite base measure, full product overlap is at most the one-copy Chernoff moment to the power of the copy count.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.measured_overlap_le_moment",
+        "statement": "theorem measured_overlap_le_moment {X : Type*} [MeasurableSpace X] (μ : Measure X)\n    [SigmaFinite μ] (p q : X → ℝ) (hp : ∀ x, 0 ≤ p x) (hq : ∀ x, 0 ≤ q x)\n    (hpi : Integrable p μ) (hqi : Integrable q μ) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (n : ℕ) :\n    measuredOverlap μ p q n ≤ (measuredMoment μ p q s)^n",
+        "note": "For integrable densities on any sigma-finite base measure, full product overlap is at most the one-copy Chernoff moment to the power of the copy count."
+      }
+    },
+    {
+      "id": "s043",
+      "note": "The power bound also holds for the infimum of the one-copy moments, whether or not the minimum is attained at a common-support endpoint.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.measured_overlap_le_inf",
+        "statement": "theorem measured_overlap_le_inf {X : Type*} [MeasurableSpace X] (μ : Measure X)\n    [SigmaFinite μ] (p q : X → ℝ) (hp : ∀ x, 0 ≤ p x) (hq : ∀ x, 0 ≤ q x)\n    (hpi : Integrable p μ) (hqi : Integrable q μ) (n : ℕ) :\n    measuredOverlap μ p q n ≤ (sInf (measuredMoment μ p q '' Icc 0 1))^n",
+        "note": "The power bound also holds for the infimum of the one-copy moments, whether or not the minimum is attained at a common-support endpoint."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48594417907 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned Lean checked the new approximation module, a consumer of the finite limit and the measured probability-space bound, and the independent axiom audit. Integrated hosted verification pending."
   }
 }

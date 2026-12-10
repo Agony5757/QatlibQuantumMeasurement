@@ -1,0 +1,106 @@
+{
+  "track": "C05",
+  "arxiv_id": "quant-ph/0607216v2",
+  "source": {
+    "kind": "paper",
+    "version": "v2",
+    "url": "https://arxiv.org/abs/quant-ph/0607216v2",
+    "sha256": "a29150613c74b784ac7ab18de689d8e5e88ae3fe6ef237822b62eefb23cee804"
+  },
+  "status": "measurable_approximation_bounds_checked_locally",
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 3, Eqs. (10)–(12)",
+      "statement": "For a projection test of two finite-dimensional density operators, the equal-prior error is at least one quarter of the sum of the pointwise minima of their associated classical probabilities. The probabilities are their eigenvalues weighted by the squared overlap of the two eigenbases.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.GeneralProjection",
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.error_ge_spectral_overlap",
+          "statement": "theorem error_ge_spectral_overlap {I : Type*} [Fintype I] [DecidableEq I] (ρ σ P : Matrix I I ℂ)\n    (hρ : ρ.PosSemidef) (hσ : σ.PosSemidef) (hP : Pᴴ = P) (hPP : P * P = P) :\n    let U : Matrix I I ℂ := star (hρ.isHermitian.eigenvectorUnitary : Matrix I I ℂ) *\n      (hσ.isHermitian.eigenvectorUnitary : Matrix I I ℂ)\n    (1 / 4 : ℝ) * (∑ i, ∑ j,\n      min (hρ.isHermitian.eigenvalues i * Complex.normSq (U i j))\n          (hσ.isHermitian.eigenvalues j * Complex.normSq (U i j))) ≤\n    (1 / 2 : ℝ) * ((Matrix.trace (ρ * P)).re + (Matrix.trace (σ * (1 - P))).re)",
+          "note": "The equal-prior projection-test error of arbitrary positive semidefinite matrices is bounded below by one quarter of the classical overlap. The theorem obtains the two orthonormal eigenbases from the matrices; the trace-one density case follows directly."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Theorem 2.2 and Eq. (9)",
+      "statement": "For any sequence of projection tests on tensor copies of two finite-dimensional density operators, the limit inferior of the logarithmic error probability divided by the number of copies is at least the infimum over s in [0,1] of the logarithm of the trace of ρ₀^(1−s)ρ₁^s.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.QuantumLimit",
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.symmetric_chernoff_lower",
+          "statement": "theorem symmetric_chernoff_lower {I : Type*} [Fintype I] [DecidableEq I]\n    (ρ σ : {A : Matrix I I ℂ // A.PosSemidef ∧ A.trace = 1})\n    (P : (n : ℕ) → Matrix (CopyIndex I n) (CopyIndex I n) ℂ)\n    (hP : ∀ n, (P n)ᴴ = P n) (hPP : ∀ n, P n * P n = P n) :\n    ENNReal.log (ENNReal.ofReal (sInf\n      ((fun s : ℝ => (Matrix.trace ((ρ : Matrix I I ℂ) ^ (1 - s) *\n        (σ : Matrix I I ℂ) ^ s)).re) '' Icc 0 1))) ≤\n      liminf (fun n => logRiskRate (projectionRisk ρ σ n (P n)) n) atTop",
+          "note": "The normalized log equal-prior projection error for any sequence of tensor-copy tests is asymptotically at least the logarithm of the actual operator-power moment infimum. The extended-real rate includes zero error."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "Section 3, Eq. (11) and the probability-measure calculation immediately after it",
+      "statement": "The two arrays obtained by multiplying the squared overlap of the two orthonormal eigenbases by the left or right eigenvalue, respectively, are probability laws on the Cartesian square of the eigenvalue index set.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.SpectralNormalization",
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.overlap_laws_are_probabilities",
+          "statement": "theorem overlap_laws_are_probabilities {I : Type*} [Fintype I] [DecidableEq I]\n    (U : Matrix I I ℂ) (hU : U ∈ Matrix.unitaryGroup I ℂ) (a b : I → ℝ)\n    (ha : ∑ i, a i = 1) (hb : ∑ j, b j = 1)\n    (ha_nonneg : ∀ i, 0 ≤ a i) (hb_nonneg : ∀ j, 0 ≤ b j) :\n    (∑ i, ∑ j, a i * Complex.normSq (U i j)) = 1 ∧\n    (∑ i, ∑ j, b j * Complex.normSq (U i j)) = 1 ∧\n    (∀ i j, 0 ≤ a i * Complex.normSq (U i j)) ∧\n    (∀ i j, 0 ≤ b j * Complex.normSq (U i j))",
+          "note": "The left and right Eq. (11) laws are nonnegative and normalized for nonnegative unit-sum spectra and the unitary matrix relating the two eigenbases."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "Sec. 3, paragraph after Eq. (13)",
+      "statement": "For tensor copies of the two density operators the associated Eq. (11) probability laws are the independent product laws of the one-copy distributions, using paired tensor-product eigenbasis indices.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.tensor_left_law",
+          "statement": "theorem tensor_left_law {I : Type*} (a : I → ℝ) (U : Matrix I I ℂ) (n : ℕ) (i j : CopyIndex I n) :\n    copyWeight a n i * Complex.normSq (tensorCopies U n i j) =\n      copyWeight (fun pair => a pair.1 * Complex.normSq (U pair.1 pair.2)) n (copyPair n i j)",
+          "note": "The Eq. (11) law induced by the first hypothesis on n copies is the n-copy product of its one-copy spectral law."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.tensor_right_law",
+          "statement": "theorem tensor_right_law {I : Type*} (b : I → ℝ) (U : Matrix I I ℂ) (n : ℕ) (i j : CopyIndex I n) :\n    copyWeight b n j * Complex.normSq (tensorCopies U n i j) =\n      copyWeight (fun pair => b pair.2 * Complex.normSq (U pair.1 pair.2)) n (copyPair n i j)",
+          "note": "The Eq. (11) law induced by the second hypothesis on n copies is the n-copy product of its one-copy spectral law."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c005",
+      "locator": "Theorem 2.1, Eq. (8)",
+      "statement": "The normalized logarithmic equal-prior optimal error for independent copies of two probability measures converges to the logarithm of their Chernoff moment infimum, including when the two supports differ.",
+      "status": "open",
+      "lean": [],
+      "gap": "Theorem 2.1 is proved for finite alphabets including disjoint support. The extensions now prove the integral overlap upper bound on a sigma-finite common base and the finite-approximation reduction including zero optimal moment. Building jointly dominated finite partitions and proving the lower approximation bound and its limiting optimal moment for actual product densities remain open."
+    },
+    {
+      "id": "c006",
+      "locator": "Theorem 2.1, Eq. (8), finite-alphabet instance",
+      "statement": "On a finite alphabet, the log equal-prior Bayes risk divided by the number of independent observations converges to the log Chernoff moment infimum. This includes probability distributions with unequal or disjoint supports.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalLimit",
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.finite_chernoff_extended",
+          "statement": "theorem finite_chernoff_extended {I : Type*} [Fintype I] (p q : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)\n    {k : ℝ} (hk : 0 < k) :\n    Tendsto (fun n : ℕ => logRiskRate (k * productOverlap p q n) n) atTop\n      (𝓝 (ENNReal.log (ENNReal.ofReal (sInf (chernoffMass p q '' Icc 0 1)))))",
+          "note": "The finite product-risk exponent converges to the logarithm of the Chernoff moment infimum, including unequal and disjoint supports. The factor 1/2 yields the exact classical Bayes risk by the half-overlap formula."
+        }
+      ],
+      "gap": ""
+    }
+  ],
+  "evidence": {
+    "lean_commit": "7d2bc38646eb4c8cb2ebd428ae60e4e51b3e7e4a",
+    "consumer_path": "verification/ChernoffApproximationConsumer.lean"
+  }
+}
