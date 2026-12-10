@@ -18,6 +18,12 @@
           "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.eq_of_spanning_record_probs",
           "statement": "theorem eq_of_spanning_record_probs {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ)\n    (hspan : Submodule.span ℂ (Set.range (recordEffect I n)) = ⊤)\n    (A B : Operator d) (hA : A.PosSemidef) (hB : B.PosSemidef)\n    (h : ∀ word : Fin n → O, (repeatBranch I n word A).trace.re = (repeatBranch I n word B).trace.re) :\n    A = B",
           "note": "A spanning family of effects from the actual repeated instrument identifies any positive semidefinite input from its real record probabilities."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNecessity",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.informationally_complete_iff_span",
+          "statement": "theorem informationally_complete_iff_span {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ) :\n    (∀ A B : Operator d, IsDensityOperator A → IsDensityOperator B →\n      (∀ word : Fin n → O,\n        (repeatBranch I n word A).trace.re = (repeatBranch I n word B).trace.re) → A = B) ↔\n      Submodule.span ℂ (Set.range (recordEffect I n)) = ⊤",
+          "note": "Theorem 1 as a biconditional for all density operators and the actual repeated-instrument effects."
         }
       ],
       "gap": ""
@@ -26,21 +32,40 @@
       "id": "c002",
       "locator": "Theorem 1 and Eq. (7), necessity",
       "statement": "If the joint probabilities uniquely determine the input density operator, the length-N effects span the operator space.",
-      "status": "open",
-      "lean": [],
-      "gap": "Derive two distinct trace-one positive semidefinite states from a nonzero invisible perturbation."
-    },
-    {
-      "id": "c003",
-      "locator": "Proposition 3, dimension count in its proof",
-      "statement": "If the length-N effects span the operator space, there must be at least d² distinct record indices.",
       "status": "proved",
       "lean": [
         {
-          "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
-          "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.dimension_le_record_count",
-          "statement": "theorem dimension_le_record_count {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ)\n    (hspan : Submodule.span ℂ (Set.range (recordEffect I n)) = ⊤) :\n    d ^ 2 ≤ Fintype.card O ^ n",
-          "note": "A joint effect family spanning the operator space has at least d² record indices."
+          "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNecessity",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.spanning_of_injective_record_probs",
+          "statement": "theorem spanning_of_injective_record_probs {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ)\n    (hinj : ∀ A B : Operator d, IsDensityOperator A → IsDensityOperator B →\n      (∀ word : Fin n → O,\n        (repeatBranch I n word A).trace.re = (repeatBranch I n word B).trace.re) → A = B) :\n    Submodule.span ℂ (Set.range (recordEffect I n)) = ⊤",
+          "note": "When the repeated-record probabilities separate every pair of density operators, the effects span the whole operator space."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNecessity",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.informationally_complete_iff_span",
+          "statement": "theorem informationally_complete_iff_span {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ) :\n    (∀ A B : Operator d, IsDensityOperator A → IsDensityOperator B →\n      (∀ word : Fin n → O,\n        (repeatBranch I n word A).trace.re = (repeatBranch I n word B).trace.re) → A = B) ↔\n      Submodule.span ℂ (Set.range (recordEffect I n)) = ⊤",
+          "note": "Theorem 1 as a biconditional for all density operators and the actual repeated-instrument effects."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "Proposition 3",
+      "statement": "If N sequential applications of an m-outcome instrument on a d-level system provide informationally complete statistics, then N is at least 2 log base m of d.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNecessity",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.pow_card_ge_of_injective_record_probs",
+          "statement": "theorem pow_card_ge_of_injective_record_probs {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ)\n    (hinj : ∀ A B : Operator d, IsDensityOperator A → IsDensityOperator B →\n      (∀ word : Fin n → O,\n        (repeatBranch I n word A).trace.re = (repeatBranch I n word B).trace.re) → A = B) :\n    d ^ 2 ≤ Fintype.card O ^ n",
+          "note": "An informationally complete instrument with m outcomes has at least d² possible length-N records, so d² ≤ m^N."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNecessity",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.log_le_uses_of_injective_record_probs",
+          "statement": "theorem log_le_uses_of_injective_record_probs {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ)\n    (hd : 0 < d) (hm : 1 < Fintype.card O)\n    (hinj : ∀ A B : Operator d, IsDensityOperator A → IsDensityOperator B →\n      (∀ word : Fin n → O,\n        (repeatBranch I n word A).trace.re = (repeatBranch I n word B).trace.re) → A = B) :\n    2 * Real.logb (Fintype.card O : ℝ) (d : ℝ) ≤ (n : ℝ)",
+          "note": "Proposition 3: if the repeated outcomes identify the state then N is at least twice log base m of d, for a positive dimension and m > 1."
         }
       ],
       "gap": ""
@@ -112,10 +137,70 @@
         "statement": "theorem repeatBranch_posSemidef {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ) (word : Fin n → O)\n    {A : Operator d} (hA : A.PosSemidef) : (repeatBranch I n word A).PosSemidef",
         "note": "The composition of actual completely positive branches preserves positive semidefiniteness for each record."
       }
+    },
+    {
+      "id": "s003",
+      "note": "A joint effect family spanning the operator space has at least d² record indices.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
+        "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.dimension_le_record_count",
+        "statement": "theorem dimension_le_record_count {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ)\n    (hspan : Submodule.span ℂ (Set.range (recordEffect I n)) = ⊤) :\n    d ^ 2 ≤ Fintype.card O ^ n",
+        "note": "A joint effect family spanning the operator space has at least d² record indices."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "The concrete trace-pairing map used by the instrument implementation agrees with the Physlib dual.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNormalize",
+        "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.traceDual_eq_dual",
+        "statement": "theorem traceDual_eq_dual {d : ℕ} (Φ : Operator d →ₗ[ℂ] Operator d) (A : Operator d) :\n    traceDual Φ A = MatrixMap.dual Φ A",
+        "note": "The concrete trace-pairing map used by the instrument implementation agrees with the Physlib dual."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "Each repeated-record effect is positive semidefinite.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNormalize",
+        "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.recordEffect_posSemidef",
+        "statement": "theorem recordEffect_posSemidef {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ) (word : Fin n → O) :\n    (recordEffect I n word).PosSemidef",
+        "note": "Each repeated-record effect is positive semidefinite."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "The sum of the traces over all valid records equals the original trace.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNormalize",
+        "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.sum_repeatBranch_trace",
+        "statement": "theorem sum_repeatBranch_trace {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ) (A : Operator d) :\n    (∑ w : Fin n → O, (repeatBranch I n w A).trace) = A.trace",
+        "note": "The sum of the traces over all valid records equals the original trace."
+      }
+    },
+    {
+      "id": "s007",
+      "note": "The full family of record effects sums to the identity.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNormalize",
+        "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.sum_recordEffect",
+        "statement": "theorem sum_recordEffect {O : Type*} [Fintype O] {d : ℕ} (I : Instrument O d d) (n : ℕ) :\n    (∑ w : Fin n → O, recordEffect I n w) = 1",
+        "note": "The full family of record effects sums to the identity."
+      }
+    },
+    {
+      "id": "s008",
+      "note": "Every nonzero traceless Hermitian matrix is a positive scalar multiple of the difference of two density operators.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.PhysicalPair",
+        "fqn": "QatlibQuantumMeasurement.Papers.SeqTomog20.trace_zero_density_difference",
+        "statement": "theorem trace_zero_density_difference {d : ℕ} (A : Operator d) (hA : A.IsHermitian)\n    (ht : A.trace = 0) (hn : A ≠ 0) :\n    ∃ (x y : Operator d) (t : ℝ), IsDensityOperator x ∧ IsDensityOperator y ∧\n      0 < t ∧ A = ((t : ℝ) : ℂ) • (x - y)",
+        "note": "Every nonzero traceless Hermitian matrix is a positive scalar multiple of the difference of two density operators."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48592460649 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Local Lean and an ordinary consumer checked the characterization and the counting consequence. Joint verification will rerun the axiom closure and compiled Metadata checks."
   }
 }
