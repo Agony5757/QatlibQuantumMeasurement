@@ -63,7 +63,7 @@
       "locator": "Theorem 1, Eq. (19)",
       "statement": "A global constrained least-squares estimator with a 2-design measurement recovers the true MPO in Frobenius norm at the paper’s high-probability rate, with its stated Born probability parameters and sample threshold.",
       "status": "open",
-      "gap": "The high-probability constrained recovery theorem is proved conditionally on admissible factored representations and a finite factorwise cover. Left-canonicalization, the paper’s net cardinality and final sample-threshold scaling remain open.",
+      "gap": "The radius-1/(2n) factor net and its dimension bound are proved and used by the constrained fit. Normalized differences still require left-canonical factorizations, whole-chain norm contraction, and the numerical sample threshold.",
       "lean": []
     },
     {
@@ -202,6 +202,33 @@
           "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail",
           "statement": "theorem mpo_uniform_score_tail {n d : ℕ} {r : Fin (n + 1) → ℕ}\n    {W : Type*} [Fintype W] [Nonempty J] (hd : 0 < d)\n    (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)\n    (c : ℝ) (hc : ∀ k, (A k).trace.re = c) (p : J → ℝ)\n    (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1)\n    {M : ℕ} (hM : 0 < M)\n    (P : ∀ i : Fin n,\n      (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ) → Prop)\n    (net : W → MpoFactors n d r) (select : (Fin M → J) → MpoFactors n d r)\n    {ξ : ℝ} (hξ : 0 < ξ) (hhalf : (n : ℝ) * ξ = 1 / 2)\n    (hselect : ∀ x i, P i (select x i)) (hnet : ∀ w i, P i (net w i))\n    (hcover : ∀ T : MpoFactors n d r, (∀ i, P i (T i)) →\n      ∃ w, ∀ i, P i (ξ⁻¹ • (T i - net w i)))\n    (hunit : ∀ T : MpoFactors n d r, (∀ i, P i (T i)) → ‖mpoMatrix T‖ ≤ 1)\n    {pMin pMax B τ : ℝ} (hpMin : 0 < pMin) (hB : 0 ≤ B) (hτ : 0 < τ)\n    (hlo : ∀ k, pMin ≤ p k) (hhi : ∀ k, p k ≤ pMax)\n    (hpoint : ∀ w k, born (A k) (unitCentered (mpoMatrix (net w))) ≤ B)\n    (hsmall : τ * B ≤ 2 * Real.log 2 * (pMin * designScale (Fin n → Fin d) J)) :\n    (∑ x : Fin M → J, if 2 * τ < bornScore A (empiricalResidual p x) (mpoMatrix (select x))\n      then ∏ j, p (x j) else 0) ≤\n      (Fintype.card W : ℝ) * Real.exp (-(M : ℝ) * τ^2 / (4 * (pMax * designScale (Fin n → Fin d) J)))",
           "note": "On the product categorical space, the net tail also bounds directions chosen using the very same data. The admissible factor set only needs to contract into the Frobenius unit ball and admit the stated factorwise net."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c014",
+      "locator": "Appendix C, Eqs. (42)–(44)",
+      "statement": "The interior spectral unit balls and terminal Frobenius unit ball of the left unfoldings admit internal radius-1/(2n) nets. The size of their product is bounded by raising a term linear in chain length to the sum of the real dimensions of the factor matrices.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_site_cover",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorCover",
+          "statement": "theorem exists_mpo_site_cover {n d : ℕ} (r : Fin (n + 1) → ℕ) (i : Fin n) (ε : ℝ≥0)\n    (hε : 0 < ε) :\n    ∃ C : Finset (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ),\n      (∀ T ∈ C, mpoFactorNorm i T ≤ 1) ∧\n      (∀ T, mpoFactorNorm i T ≤ 1 → ∃ Y ∈ C, mpoFactorNorm i (T-Y) ≤ (ε : ℝ)) ∧\n      (C.card : ℝ) ≤ (1 + 2 / (ε : ℝ)) ^ (2 * d^2 * r i.castSucc * r i.succ)",
+          "note": "Each true site unit ball has an internal covering set with the complex factor's real dimension as the exponent."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_factor_cover",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorCover",
+          "statement": "theorem exists_mpo_factor_cover {n d : ℕ} (r : Fin (n + 1) → ℕ) (ε : ℝ≥0) (hε : 0 < ε) :\n    ∃ C : (i : Fin n) → Finset (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ),\n      (∀ i T, T ∈ C i → mpoFactorNorm i T ≤ 1) ∧\n      (∀ T : MpoFactors n d r, (∀ i, mpoFactorNorm i (T i) ≤ 1) →\n        ∃ w : ∀ i, ↥(C i), ∀ i, mpoFactorNorm i ((ε : ℝ)⁻¹ • (T i - (w i).1)) ≤ 1) ∧\n      (∏ i, ((C i).card : ℝ)) ≤\n        (1 + 2 / (ε : ℝ)) ^ (∑ i : Fin n, 2 * d^2 * r i.castSucc * r i.succ)",
+          "note": "Assemble the site nets into a single product cover at the dimension exponent in Appendix C, Eq. (44)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_half_cover",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorCover",
+          "statement": "theorem exists_mpo_half_cover {n d R : ℕ} (hn : 0 < n) (r : Fin (n + 1) → ℕ)\n    (hR : ∀ j, r j ≤ R) :\n    ∃ (ε : ℝ≥0)\n      (C : (i : Fin n) → Finset (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ)),\n      0 < ε ∧ (n : ℝ) * (ε : ℝ) = 1/2 ∧\n      (∀ i T, T ∈ C i → mpoFactorNorm i T ≤ 1) ∧\n      (∀ T : MpoFactors n d r, (∀ i, mpoFactorNorm i (T i) ≤ 1) →\n        ∃ w : ∀ i, ↥(C i), ∀ i, mpoFactorNorm i ((ε : ℝ)⁻¹ • (T i - (w i).1)) ≤ 1) ∧\n      (∏ i, ((C i).card : ℝ)) ≤ (1 + 4 * (n : ℝ)) ^ (2 * n * d^2 * R^2)",
+          "note": "At the source's radius 1/(2n), a bond cap R gives at most (1+4n)^(2nd²R²) product-net points."
         }
       ],
       "gap": ""
@@ -387,10 +414,60 @@
         "statement": "theorem designScale_pos [Nonempty I] [Nonempty J] : 0 < designScale I J",
         "note": "A design on a positive-dimensional space with a nonempty outcome set has a positive coefficient."
       }
+    },
+    {
+      "id": "s019",
+      "note": "Site norms are homogeneous for the real scaling used in the net reduction.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpoFactorNorm_smul",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorCover",
+        "statement": "theorem mpoFactorNorm_smul {n d : ℕ} {r : Fin (n + 1) → ℕ} (i : Fin n) (c : ℝ)\n    (T : Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ) :\n    mpoFactorNorm i (c • T) = |c| * mpoFactorNorm i T",
+        "note": "Site norms are homogeneous for the real scaling used in the net reduction."
+      }
+    },
+    {
+      "id": "s020",
+      "note": "The estimator tail with the explicit bond and chain-length entropy factor. The normalized difference must admit factors in the indicated interior spectral and terminal Frobenius balls.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_recovery_tail_with_cover_bound",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RecoveryWithCoverBound",
+        "statement": "theorem mpo_recovery_tail_with_cover_bound {J : Type*} [Fintype J] [Nonempty J] [DecidableEq J]\n    {n d R : ℕ} (hn : 0 < n) (hd : 0 < d) (r s : Fin (n + 1) → ℕ)\n    (hR : ∀ i, s i ≤ R)\n    (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)\n    (c : ℝ) (hc : ∀ k, (A k).trace.re = c)\n    (truth : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (htruth : truth ∈ mpoFeasible n d r)\n    (p : J → ℝ) (hprob : p = fun k => born (A k) truth)\n    (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1) {M : ℕ} (hM : 0 < M)\n    (estimate : (Fin M → J) → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (hadm : ∀ x, estimate x ∈ mpoFeasible n d r)\n    (hfit : ∀ x, IsMinOn (fitLoss A (fun k => empiricalResidual p x k + p k))\n      (mpoFeasible n d r) (estimate x))\n    (select : (Fin M → J) → MpoFactors n d s)\n    (hrep : ∀ x, estimate x - truth = ‖estimate x - truth‖ • mpoMatrix (select x))\n    (hselect : ∀ x i, mpoFactorNorm i (select x i) ≤ 1)\n    (hunit : ∀ T : MpoFactors n d s, (∀ i, mpoFactorNorm i (T i) ≤ 1) → ‖mpoMatrix T‖ ≤ 1)\n    {pMin pMax B τ : ℝ} (hpMin : 0 < pMin) (hB : 0 ≤ B) (hτ : 0 < τ)\n    (hlo : ∀ k, pMin ≤ p k) (hhi : ∀ k, p k ≤ pMax)\n    (hpoint : ∀ T : MpoFactors n d s, (∀ i, mpoFactorNorm i (T i) ≤ 1) →\n      ∀ k, born (A k) (unitCentered (mpoMatrix T)) ≤ B)\n    (hsmall : τ * B ≤ 2 * Real.log 2 * (pMin * designScale (Fin n → Fin d) J)) :\n    (∑ x : Fin M → J, if 4 * τ / designScale (Fin n → Fin d) J < ‖estimate x - truth‖\n      then ∏ j, p (x j) else 0) ≤\n        (1 + 4 * (n : ℝ)) ^ (2 * n * d^2 * R^2) *\n          Real.exp (-(M : ℝ) * τ^2 / (4 * (pMax * designScale (Fin n → Fin d) J)))",
+        "note": "The estimator tail with the explicit bond and chain-length entropy factor. The normalized difference must admit factors in the indicated interior spectral and terminal Frobenius balls."
+      }
+    },
+    {
+      "id": "s021",
+      "note": "Squared Frobenius norm is the sum of the squared Euclidean column norms.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.frobeniusUnfold_sq_columns",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SiteContraction",
+        "statement": "theorem frobeniusUnfold_sq_columns {l r : Type*} [Fintype l] [Fintype r] (A : Matrix l r ℂ) :\n    frobeniusUnfold A ^ 2 =\n      ∑ j, ‖WithLp.toLp 2 (fun i => A i j)‖ ^ 2",
+        "note": "Squared Frobenius norm is the sum of the squared Euclidean column norms."
+      }
+    },
+    {
+      "id": "s022",
+      "note": "The spectral norm of a left unfolding controls the Frobenius norm after contracting one bond with any matrix of suffix columns.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.frobeniusUnfold_mul_le",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.SiteContraction",
+        "statement": "theorem frobeniusUnfold_mul_le {l m r : Type*} [Fintype l] [Fintype m] [Fintype r]\n    [DecidableEq m] (A : Matrix l m ℂ) (B : Matrix m r ℂ) :\n    frobeniusUnfold (A * B) ≤ spectralUnfold A * frobeniusUnfold B",
+        "note": "The spectral norm of a left unfolding controls the Frobenius norm after contracting one bond with any matrix of suffix columns."
+      }
+    },
+    {
+      "id": "s023",
+      "note": "An internal radius-ε net of a finite-dimensional real normed unit ball, with the dimension exponent from the volumetric packing argument.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_norm_ball_cover",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.VolumeCover",
+        "statement": "theorem exists_norm_ball_cover (ε : ℝ≥0) (hε : 0 < ε) :\n    ∃ C : Finset E, (↑C : Set E) ⊆ closedBall 0 1 ∧\n      IsCover ε (closedBall (0 : E) 1) (↑C : Set E) ∧\n      (C.card : ℝ) ≤ (1 + 2 / (ε : ℝ)) ^ Module.finrank ℝ E",
+        "note": "An internal radius-ε net of a finite-dimensional real normed unit ball, with the dimension exponent from the volumetric packing argument."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48646750831 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned Lean, the ordinary two-site qubit net consumer, lint and independent axiom audit passed. Hosted joint validation is pending."
   }
 }

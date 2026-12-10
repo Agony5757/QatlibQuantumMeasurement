@@ -4,7 +4,7 @@
     "url": "https://arxiv.org/abs/2410.02583v5",
     "sha256": "1be64e2e86d3ccb3880b3e65feddf9d5b3dd6dd9202bee316ae4dff061eb4460"
   },
-  "status": "recovery_conditional_on_factor_net_checked_locally",
+  "status": "volumetric_mpo_cover_checked_locally",
   "core_targets": [
     {
       "id": "c001",
@@ -62,7 +62,7 @@
       "locator": "Theorem 1, Eq. (19)",
       "statement": "A global constrained least-squares estimator with a 2-design measurement recovers the true MPO in Frobenius norm at the paper’s high-probability rate, with its stated Born probability parameters and sample threshold.",
       "status": "open",
-      "gap": "The high-probability constrained recovery theorem is proved conditionally on admissible factored representations and a finite factorwise cover. Left-canonicalization, the paper’s net cardinality and final sample-threshold scaling remain open.",
+      "gap": "The radius-1/(2n) factor net and its dimension bound are proved and used by the constrained fit. Normalized differences still require left-canonical factorizations, whole-chain norm contraction, and the numerical sample threshold.",
       "lean": []
     },
     {
@@ -204,10 +204,37 @@
         }
       ],
       "gap": ""
+    },
+    {
+      "id": "c014",
+      "locator": "Appendix C, Eqs. (42)–(44)",
+      "statement": "The interior spectral unit balls and terminal Frobenius unit ball of the left unfoldings admit internal radius-1/(2n) nets. The size of their product is bounded by raising a term linear in chain length to the sum of the real dimensions of the factor matrices.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_site_cover",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorCover",
+          "statement": "theorem exists_mpo_site_cover {n d : ℕ} (r : Fin (n + 1) → ℕ) (i : Fin n) (ε : ℝ≥0)\n    (hε : 0 < ε) :\n    ∃ C : Finset (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ),\n      (∀ T ∈ C, mpoFactorNorm i T ≤ 1) ∧\n      (∀ T, mpoFactorNorm i T ≤ 1 → ∃ Y ∈ C, mpoFactorNorm i (T-Y) ≤ (ε : ℝ)) ∧\n      (C.card : ℝ) ≤ (1 + 2 / (ε : ℝ)) ^ (2 * d^2 * r i.castSucc * r i.succ)",
+          "note": "Each true site unit ball has an internal covering set with the complex factor's real dimension as the exponent."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_factor_cover",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorCover",
+          "statement": "theorem exists_mpo_factor_cover {n d : ℕ} (r : Fin (n + 1) → ℕ) (ε : ℝ≥0) (hε : 0 < ε) :\n    ∃ C : (i : Fin n) → Finset (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ),\n      (∀ i T, T ∈ C i → mpoFactorNorm i T ≤ 1) ∧\n      (∀ T : MpoFactors n d r, (∀ i, mpoFactorNorm i (T i) ≤ 1) →\n        ∃ w : ∀ i, ↥(C i), ∀ i, mpoFactorNorm i ((ε : ℝ)⁻¹ • (T i - (w i).1)) ≤ 1) ∧\n      (∏ i, ((C i).card : ℝ)) ≤\n        (1 + 2 / (ε : ℝ)) ^ (∑ i : Fin n, 2 * d^2 * r i.castSucc * r i.succ)",
+          "note": "Assemble the site nets into a single product cover at the dimension exponent in Appendix C, Eq. (44)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_half_cover",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorCover",
+          "statement": "theorem exists_mpo_half_cover {n d R : ℕ} (hn : 0 < n) (r : Fin (n + 1) → ℕ)\n    (hR : ∀ j, r j ≤ R) :\n    ∃ (ε : ℝ≥0)\n      (C : (i : Fin n) → Finset (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ)),\n      0 < ε ∧ (n : ℝ) * (ε : ℝ) = 1/2 ∧\n      (∀ i T, T ∈ C i → mpoFactorNorm i T ≤ 1) ∧\n      (∀ T : MpoFactors n d r, (∀ i, mpoFactorNorm i (T i) ≤ 1) →\n        ∃ w : ∀ i, ↥(C i), ∀ i, mpoFactorNorm i ((ε : ℝ)⁻¹ • (T i - (w i).1)) ≤ 1) ∧\n      (∏ i, ((C i).card : ℝ)) ≤ (1 + 4 * (n : ℝ)) ^ (2 * n * d^2 * R^2)",
+          "note": "At the source's radius 1/(2n), a bond cap R gives at most (1+4n)^(2nd²R²) product-net points."
+        }
+      ],
+      "gap": ""
     }
   ],
   "evidence": {
-    "lean_commit": "bef6446dcfcd070edb947f3d846039b921f05f7e",
-    "consumer_path": "verification/MpoUniformConsumer.lean"
+    "lean_commit": "4d79a55b995d458cd2258b985eed0514cfd2806b",
+    "consumer_path": "verification/MpoCoverConsumer.lean"
   }
 }
