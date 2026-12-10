@@ -25,9 +25,9 @@ open Lean in
     for decl in data.constNames do
       declarations := declarations + 1
       let axioms ← collectAxioms decl
-      for axiom in axioms do
-        unless allowed.contains axiom do
-          throwError "unexpected axiom '{axiom}' in '{decl}'"
+      for axiomName in axioms do
+        unless allowed.contains axiomName do
+          throwError m!"unexpected axiom '{axiomName}' in '{decl}'"
   if declarations == 0 then
     throwError "no project declarations audited"
   IO.println s!"AXIOM_AUDIT_OK modules={modules} declarations={declarations}"
@@ -69,11 +69,23 @@ def audit(modules):
         subprocess.run(["lake", "-q", "--no-build", "lean", str(probe)], check=True)
 
 
+def fetch_cache(modules):
+    paths = [Path(*module.split(".")).with_suffix(".lean") for module in modules]
+    paths.extend(Path("verification").glob("*.lean"))
+    imports = {dep for path in paths for dep in IMPORT.findall(path.read_text())}
+    if any(dep.startswith(("Qatlib.", "Physlib.")) for dep in imports):
+        subprocess.run(["lake", "exe", "get_cache"], check=True)
+        return
+    mathlib = sorted(dep for dep in imports if dep.startswith("Mathlib."))
+    if mathlib:
+        subprocess.run(["lake", "exe", "cache", "get", *mathlib], check=True)
+
+
 def main():
     args = argparse.ArgumentParser(description=__doc__)
-    args.add_argument("check", choices=("lint", "audit"))
-    check = args.parse_args().check
-    (lint if check == "lint" else audit)(inventory())
+    checks = {"lint": lint, "audit": audit, "cache": fetch_cache}
+    args.add_argument("check", choices=checks)
+    checks[args.parse_args().check](inventory())
 
 
 if __name__ == "__main__":
