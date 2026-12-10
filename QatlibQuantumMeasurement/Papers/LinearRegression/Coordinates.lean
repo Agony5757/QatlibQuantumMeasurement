@@ -27,7 +27,7 @@ theorem born_coordinates {D K : Type*} [Fintype D] [DecidableEq D] [Fintype K]
     (hP : P.trace = 1) :
     (P * ρ).trace.re =
       1 / (Fintype.card D : ℝ) + ∑ k, (P * Ω k).trace.re * θ k := by
-  simp only [hρ, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_one, Matrix.mul_sum,
+  simp only [hρ, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_sum,
     Matrix.trace_add, Matrix.trace_smul, Matrix.trace_sum, smul_eq_mul, hP, mul_one,
     Complex.add_re, Complex.re_sum, Complex.ofReal_re]
   congr 1
