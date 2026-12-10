@@ -32,13 +32,17 @@ public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalLimit
 public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk
 public import QatlibQuantumMeasurement.Papers.NussCher09.CommonSupport
 public import QatlibQuantumMeasurement.Papers.NussCher09.ErrorComparison
+public import QatlibQuantumMeasurement.Papers.NussCher09.FinitePartition
 public import QatlibQuantumMeasurement.Papers.NussCher09.GeneralProjection
 public import QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation
+public import QatlibQuantumMeasurement.Papers.NussCher09.MeasuredBayes
 public import QatlibQuantumMeasurement.Papers.NussCher09.OperatorMoment
 public import QatlibQuantumMeasurement.Papers.NussCher09.OptimalTilt
 public import QatlibQuantumMeasurement.Papers.NussCher09.QuantumLimit
+public import QatlibQuantumMeasurement.Papers.NussCher09.SimpleApproximation
 public import QatlibQuantumMeasurement.Papers.NussCher09.SpectralNormalization
 public import QatlibQuantumMeasurement.Papers.NussCher09.SpectralProjections
+public import QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorPower
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
