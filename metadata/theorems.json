@@ -1103,6 +1103,52 @@
     "statement": "theorem sum_normSq_pureDensity_sub : ∀ {ι : Type u_1} [inst : Fintype ι] (x y : ι → ℂ),\n  ∑ i,\n      ∑ j,\n        Complex.normSq\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.pureDensity x i j -\n            QatlibQuantumMeasurement.Papers.LocalSICTomo24.pureDensity y i j) =\n    (∑ i, Complex.normSq (x i)) * ∑ j, Complex.normSq (x j) + (∑ i, Complex.normSq (y i)) * ∑ j, Complex.normSq (y j) -\n      2 * Complex.normSq (∑ i, (starRingEnd ℂ) (x i) * y i)",
     "statement_sha256": "ef4e18db165a85cafd48e2deb0e5053b95745cc38512f89ec1ca08f5ecb48946"
   },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore_apply": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MatrixScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+    "note": "Evaluation of the linear empirical score in its scalar sum form.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MpoTomog24",
+        "supplemental": "s010"
+      }
+    ],
+    "statement": "theorem bornScore_apply : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] (A : J → Matrix I I ℂ) (η : J → ℝ)\n  (X : Matrix I I ℂ),\n  (QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore A η) X =\n    ∑ k, η k * QatlibQuantumMeasurement.Papers.MpoTomog24.born (A k) X",
+    "statement_sha256": "5beb5cca64f0b602dd4d5b12fdfd2182191c8f64e29fca728c97010a92a52310"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore_centered": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MatrixScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+    "note": "Uniform effect traces and zero-sum frequency errors remove the identity\ncomponent from every categorical empirical score.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "MpoTomog24"
+      }
+    ],
+    "statement": "theorem bornScore_centered : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] (A : J → Matrix I I ℂ)\n  (η : J → ℝ) (X : Matrix I I ℂ),\n  (∀ (k : J), (A k).IsHermitian) →\n    ∑ k, η k = 0 →\n      ∀ (c : ℝ),\n        (∀ (k : J), (A k).trace.re = c) →\n          (QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore A η)\n              (QatlibQuantumMeasurement.Papers.MpoTomog24.centeredHermitian X) =\n            (QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore A η) X",
+    "statement_sha256": "28774cbd1bee3363c64a7f5f77e860de8e6bec79ad5b104cadda132a92d98eab"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore_eq_scaled_unit": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MatrixScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+    "note": "For a centered empirical score on any matrix, the normalized direction\nrecovers its score up to the actual Frobenius scale.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MpoTomog24",
+        "supplemental": "s016"
+      }
+    ],
+    "statement": "theorem bornScore_eq_scaled_unit : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] (A : J → Matrix I I ℂ)\n  (η : J → ℝ) (X : Matrix I I ℂ),\n  (∀ (k : J), (A k).IsHermitian) →\n    ∑ k, η k = 0 →\n      ∀ (c : ℝ),\n        (∀ (k : J), (A k).trace.re = c) →\n          (QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore A η) X =\n            ‖QatlibQuantumMeasurement.Papers.MpoTomog24.centeredHermitian X‖ *\n              (QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore A η)\n                (QatlibQuantumMeasurement.Papers.MpoTomog24.unitCentered X)",
+    "statement_sha256": "b4ce75b69aadbbd4fa5069ab5494bfdb13180cac2bae3050a1c095c4fb18ae21"
+  },
   "QatlibQuantumMeasurement.Papers.MpoTomog24.born_difference_sq": {
     "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MeasurementIsometry.lean",
     "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MeasurementIsometry",
@@ -1119,6 +1165,22 @@
     "statement": "theorem born_difference_sq : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] (A : J → Matrix I I ℂ),\n  (∀ (k : J), (A k).IsHermitian) →\n    QatlibQuantumMeasurement.Papers.MpoTomog24.UniformSecondMoment A →\n      ∀ (X Y : Matrix I I ℂ),\n        X.IsHermitian →\n          Y.IsHermitian →\n            X.trace = 1 →\n              Y.trace = 1 →\n                ∑ k,\n                    (QatlibQuantumMeasurement.Papers.MpoTomog24.born (A k) X -\n                        QatlibQuantumMeasurement.Papers.MpoTomog24.born (A k) Y) ^\n                      2 =\n                  ↑(Fintype.card I) / (↑(Fintype.card J) * (↑(Fintype.card I) + 1)) *\n                    QatlibQuantumMeasurement.Papers.MpoTomog24.frobeniusSq (X - Y)",
     "statement_sha256": "e34159f15bd5c4658cd095684845a5c970dca54975b5e9ef45141a5da35f3527"
   },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.born_hermitianPart": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MatrixScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+    "note": "Taking the Hermitian part preserves the real Born score of a Hermitian effect.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "MpoTomog24"
+      }
+    ],
+    "statement": "theorem born_hermitianPart : ∀ {I : Type u_1} [inst : Fintype I] (A X : Matrix I I ℂ),\n  A.IsHermitian →\n    QatlibQuantumMeasurement.Papers.MpoTomog24.born A (QatlibQuantumMeasurement.Papers.MpoTomog24.hermitianPart X) =\n      QatlibQuantumMeasurement.Papers.MpoTomog24.born A X",
+    "statement_sha256": "d5f936400b73545c61788769eed5f44c806c6a7875382602b1b4aed9a7b18567"
+  },
   "QatlibQuantumMeasurement.Papers.MpoTomog24.born_sq_sum": {
     "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MeasurementIsometry.lean",
     "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MeasurementIsometry",
@@ -1134,6 +1196,21 @@
     ],
     "statement": "theorem born_sq_sum : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I] (A : J → Matrix I I ℂ),\n  (∀ (k : J), (A k).IsHermitian) →\n    QatlibQuantumMeasurement.Papers.MpoTomog24.UniformSecondMoment A →\n      ∀ (X : Matrix I I ℂ),\n        X.IsHermitian →\n          ∑ k, QatlibQuantumMeasurement.Papers.MpoTomog24.born (A k) X ^ 2 =\n            ↑(Fintype.card I) / (↑(Fintype.card J) * (↑(Fintype.card I) + 1)) *\n              (QatlibQuantumMeasurement.Papers.MpoTomog24.frobeniusSq X + X.trace.re ^ 2)",
     "statement_sha256": "652d74b4256bede96833aa7585ec2bba7cd4093957be1db8af9b80a7efd2e429"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.bounded_score_tail": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/FiniteScoreControl.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FiniteScoreControl",
+    "note": "Bounds on each true frequency and each score give the explicit pointwise\ntail used in Appendix C. Here Q is the squared norm of the score vector.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MpoTomog24",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem bounded_score_tail : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p a : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      ∀ {n : ℕ},\n        0 < n →\n          ∀ {pMin pMax B Q τ : ℝ},\n            0 < pMin →\n              0 ≤ B →\n                0 < Q →\n                  0 < τ →\n                    (∀ (i : I), pMin ≤ p i) →\n                      (∀ (i : I), p i ≤ pMax) →\n                        (∀ (i : I), a i ≤ B) →\n                          ∑ i, a i ^ 2 = Q →\n                            τ * B ≤ 2 * Real.log 2 * (pMin * Q) →\n                              (∑ x,\n                                  if τ < QatlibQuantumMeasurement.Papers.MpoTomog24.weightedResidual p a x then\n                                    ∏ j, p (x j)\n                                  else 0) ≤\n                                Real.exp (-↑n * τ ^ 2 / (4 * (pMax * Q)))",
+    "statement_sha256": "54a2f4358b694ad1004649c2217ce99341166219c937e646930ff509623d90b6"
   },
   "QatlibQuantumMeasurement.Papers.MpoTomog24.categorical_exp_moment_le": {
     "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/CountConcentration.lean",
@@ -1180,6 +1257,83 @@
     "statement": "theorem categorical_scaled_exp_le : ∀ {I : Type u_1} [inst : Fintype I] (p a : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      ∀ (t : ℝ),\n        0 ≤ t →\n          ∑ i, p i * Real.exp (t * a i) ≤\n            Real.exp (t * ∑ i, p i * a i + (t ^ 2 * ∑ i, p i * a i ^ 2 * Real.exp (t * max (a i) 0)) / 2)",
     "statement_sha256": "78f33553f6a81868ff7864737de5beba48d9e2b7ca848138059c8010cb3b5b61"
   },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.centeredHermitian_isHermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MatrixScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+    "note": "The centered Hermitian projection has real-diagonal self-adjoint output.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MpoTomog24",
+        "supplemental": "s014"
+      }
+    ],
+    "statement": "theorem centeredHermitian_isHermitian : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (X : Matrix I I ℂ),\n  (QatlibQuantumMeasurement.Papers.MpoTomog24.centeredHermitian X).IsHermitian",
+    "statement_sha256": "23ee2b9f628830390c1ea7423611745586edc177ec814d0ebc14680bb3586791"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.centeredHermitian_norm_le": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MatrixScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+    "note": "The Hermitian and traceless reductions do not increase Frobenius norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "MpoTomog24"
+      }
+    ],
+    "statement": "theorem centeredHermitian_norm_le : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [Nonempty I] (X : Matrix I I ℂ),\n  ‖QatlibQuantumMeasurement.Papers.MpoTomog24.centeredHermitian X‖ ≤ ‖X‖",
+    "statement_sha256": "2e56dc87f8481f05ec6d183366fc19a6c1085a5baeec86447e7c5dda5bd9ac4e"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.centeredHermitian_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MatrixScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+    "note": "For positive dimension, removing the real scalar identity component\nleaves a traceless matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "MpoTomog24"
+      }
+    ],
+    "statement": "theorem centeredHermitian_trace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [Nonempty I] (X : Matrix I I ℂ),\n  (QatlibQuantumMeasurement.Papers.MpoTomog24.centeredHermitian X).trace = 0",
+    "statement_sha256": "ca92381907c73a4596e4c1e5c963ae9d9642f27f5db30aca2028af5e7b9f1861"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.designScale_pos": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/UniformTail.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail",
+    "note": "A design on a positive-dimensional space with a nonempty outcome set has\na positive coefficient.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MpoTomog24",
+        "supplemental": "s018"
+      }
+    ],
+    "statement": "theorem designScale_pos : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [Nonempty I] [Nonempty J],\n  0 < QatlibQuantumMeasurement.Papers.MpoTomog24.designScale I J",
+    "statement_sha256": "2cc20e4df93acfed339b9813c484147b971b10fdc4baeef4461f44130ad277ba"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.empiricalResidual_sum_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MatrixScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+    "note": "Frequency errors add to zero when the true categorical probabilities do.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MpoTomog24",
+        "supplemental": "s011"
+      }
+    ],
+    "statement": "theorem empiricalResidual_sum_zero : ∀ {J : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J] (p : J → ℝ),\n  ∑ i, p i = 1 →\n    ∀ {n : ℕ}, 0 < n → ∀ (x : Fin n → J), ∑ i, QatlibQuantumMeasurement.Papers.MpoTomog24.empiricalResidual p x i = 0",
+    "statement_sha256": "c384874cf40b5ebd9724f88bdd26242ab1c43a0ff11aeff17d97f8a549a1234d"
+  },
   "QatlibQuantumMeasurement.Papers.MpoTomog24.exp_le_linear_plus_quadratic": {
     "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/CountConcentration.lean",
     "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CountConcentration",
@@ -1195,6 +1349,66 @@
     ],
     "statement": "theorem exp_le_linear_plus_quadratic : ∀ (x : ℝ), Real.exp x ≤ 1 + x + x ^ 2 * Real.exp (max x 0) / 2",
     "statement_sha256": "41a77339406ae117881c7caa8ed158ebb25cab528c421e2dfc7b071fec8eb1f7"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.finite_sample_union": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/FiniteScoreControl.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FiniteScoreControl",
+    "note": "The mass of a finite union is bounded by the sum of its indicator masses.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MpoTomog24",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem finite_sample_union : ∀ {I : Type u_1} {W : Type u_2} [inst : Fintype I] [inst_1 : Fintype W] (p : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∀ {n : ℕ} (E : W → (Fin n → I) → Prop) [inst_2 : DecidableRel E],\n      (∑ x, if ∃ w, E w x then ∏ j, p (x j) else 0) ≤ ∑ w, ∑ x, if E w x then ∏ j, p (x j) else 0",
+    "statement_sha256": "5e205e08a3d3a24dc96fdd65b5f43bdc943c42a01265808c05765fbb62a0d478"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.finite_score_tail": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/FiniteScoreControl.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FiniteScoreControl",
+    "note": "The fixed-score tail simultaneously controls every score in a finite net.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MpoTomog24",
+        "supplemental": "s009"
+      }
+    ],
+    "statement": "theorem finite_score_tail : ∀ {I : Type u_1} {W : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype W] (p : I → ℝ)\n  (a : W → I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      ∀ {n : ℕ},\n        0 < n →\n          ∀ {pMin pMax B Q τ : ℝ},\n            0 < pMin →\n              0 ≤ B →\n                0 < Q →\n                  0 < τ →\n                    (∀ (i : I), pMin ≤ p i) →\n                      (∀ (i : I), p i ≤ pMax) →\n                        (∀ (w : W) (i : I), a w i ≤ B) →\n                          (∀ (w : W), ∑ i, a w i ^ 2 = Q) →\n                            τ * B ≤ 2 * Real.log 2 * (pMin * Q) →\n                              (∑ x,\n                                  if ∃ w, τ < QatlibQuantumMeasurement.Papers.MpoTomog24.weightedResidual p (a w) x then\n                                    ∏ j, p (x j)\n                                  else 0) ≤\n                                ↑(Fintype.card W) * Real.exp (-↑n * τ ^ 2 / (4 * (pMax * Q)))",
+    "statement_sha256": "44ea53d63eccda12532e9954b2a553c1282db40df0806d7cb992f2a619f88e2d"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.frobeniusSq_eq_norm_sq": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MatrixScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+    "note": "The coordinate expression in the design identity is the square of\nMathlib's Frobenius norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MpoTomog24",
+        "supplemental": "s013"
+      }
+    ],
+    "statement": "theorem frobeniusSq_eq_norm_sq : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (X : Matrix I I ℂ),\n  QatlibQuantumMeasurement.Papers.MpoTomog24.frobeniusSq X = ‖X‖ ^ 2",
+    "statement_sha256": "6124f045e1dc403fadeb1043f18dc54f4dfae7321ee6591a912f1a86ce45ceb2"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.isHermitian_part": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MatrixScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+    "note": "Hermitian projection produces a Hermitian matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MpoTomog24",
+        "supplemental": "s012"
+      }
+    ],
+    "statement": "theorem isHermitian_part : ∀ {I : Type u_1} (X : Matrix I I ℂ), (QatlibQuantumMeasurement.Papers.MpoTomog24.hermitianPart X).IsHermitian",
+    "statement_sha256": "31e0672f0e47253b083d73f02a1ac31691e8c30177eb104e661e979a2b7529d3"
   },
   "QatlibQuantumMeasurement.Papers.MpoTomog24.least_squares_basic": {
     "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MeasurementIsometry.lean",
@@ -1243,6 +1457,53 @@
     "statement": "theorem mpo_least_squares_direction : ∀ {J : Type u_1} [inst : Fintype J] {n d : ℕ} (r : Fin (n + 1) → ℕ) (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n  (y : J → ℝ),\n  (∀ (k : J), (A k).IsHermitian) →\n    QatlibQuantumMeasurement.Papers.MpoTomog24.UniformSecondMoment A →\n      ∀ (truth estimate : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ),\n        truth ∈ QatlibQuantumMeasurement.Papers.MpoTomog24.mpoFeasible n d r →\n          estimate ∈ QatlibQuantumMeasurement.Papers.MpoTomog24.mpoFeasible n d r →\n            IsMinOn (QatlibQuantumMeasurement.Papers.MpoTomog24.fitLoss A y)\n                (QatlibQuantumMeasurement.Papers.MpoTomog24.mpoFeasible n d r) estimate →\n              ↑d ^ n / (↑(Fintype.card J) * (↑d ^ n + 1)) *\n                  QatlibQuantumMeasurement.Papers.MpoTomog24.frobeniusSq (estimate - truth) ≤\n                2 *\n                  ∑ k,\n                    (y k - QatlibQuantumMeasurement.Papers.MpoTomog24.born (A k) truth) *\n                      QatlibQuantumMeasurement.Papers.MpoTomog24.born (A k) (estimate - truth)",
     "statement_sha256": "7780ddad5bd770e770969e759b0ba0c870e4d9d80263524acd6e7d65402e2959"
   },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_net_factor_two": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/NetReduction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.NetReduction",
+    "note": "At radius ξ with nξ = 1/2, a finite net of admissible factor tuples\ncontrols the linear score on every admissible contracted matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "MpoTomog24"
+      }
+    ],
+    "statement": "theorem mpo_net_factor_two : ∀ {n d : ℕ} {r : Fin (n + 1) → ℕ} {W : Type u_1} (f : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ →ₗ[ℝ] ℝ)\n  (P : (i : Fin n) → (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ) → Prop)\n  (net : W → QatlibQuantumMeasurement.Papers.MpoTomog24.MpoFactors n d r)\n  (X : QatlibQuantumMeasurement.Papers.MpoTomog24.MpoFactors n d r) {ξ upper : ℝ},\n  0 < ξ →\n    ↑n * ξ = 1 / 2 →\n      (∀ (i : Fin n), P i (X i)) →\n        (∀ (w : W) (i : Fin n), P i (net w i)) →\n          (∀ (T : QatlibQuantumMeasurement.Papers.MpoTomog24.MpoFactors n d r),\n              (∀ (i : Fin n), P i (T i)) → ∃ w, ∀ (i : Fin n), P i (ξ⁻¹ • (T i - net w i))) →\n            BddAbove (⇑f '' QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix '' {T | ∀ (i : Fin n), P i (T i)}) →\n              (∀ (w : W), f (QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix (net w)) ≤ upper) →\n                f (QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix X) ≤ 2 * upper",
+    "statement_sha256": "deca9cdcd80d8406e1d3360cd56752f7c42751b4eb8c44d7ee3116dcb90774e0"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_recovery_tail_of_net": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/RecoveryFromNet.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RecoveryFromNet",
+    "note": "A factored net for normalized differences yields a high-probability\nFrobenius recovery bound for the empirical constrained MPO estimator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MpoTomog24",
+        "supplemental": "s017"
+      }
+    ],
+    "statement": "theorem mpo_recovery_tail_of_net : ∀ {J : Type u_1} {W : Type u_2} [inst : Fintype J] [Nonempty J] [inst_2 : DecidableEq J] [inst_3 : Fintype W] {n d : ℕ},\n  0 < d →\n    ∀ (r s : Fin (n + 1) → ℕ) (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ),\n      (∀ (k : J), (A k).IsHermitian) →\n        QatlibQuantumMeasurement.Papers.MpoTomog24.UniformSecondMoment A →\n          ∀ (c : ℝ),\n            (∀ (k : J), (A k).trace.re = c) →\n              ∀ truth ∈ QatlibQuantumMeasurement.Papers.MpoTomog24.mpoFeasible n d r,\n                ∀ (p : J → ℝ),\n                  (p = fun k => QatlibQuantumMeasurement.Papers.MpoTomog24.born (A k) truth) →\n                    (∀ (k : J), 0 ≤ p k) →\n                      ∑ k, p k = 1 →\n                        ∀ {M : ℕ},\n                          0 < M →\n                            ∀ (estimate : (Fin M → J) → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ),\n                              (∀ (x : Fin M → J),\n                                  estimate x ∈ QatlibQuantumMeasurement.Papers.MpoTomog24.mpoFeasible n d r) →\n                                (∀ (x : Fin M → J),\n                                    IsMinOn\n                                      (QatlibQuantumMeasurement.Papers.MpoTomog24.fitLoss A fun k =>\n                                        QatlibQuantumMeasurement.Papers.MpoTomog24.empiricalResidual p x k + p k)\n                                      (QatlibQuantumMeasurement.Papers.MpoTomog24.mpoFeasible n d r) (estimate x)) →\n                                  ∀\n                                    (P :\n                                      (i : Fin n) →\n                                        (Fin d → Fin d → Matrix (Fin (s i.castSucc)) (Fin (s i.succ)) ℂ) → Prop)\n                                    (select : (Fin M → J) → QatlibQuantumMeasurement.Papers.MpoTomog24.MpoFactors n d s)\n                                    (net : W → QatlibQuantumMeasurement.Papers.MpoTomog24.MpoFactors n d s),\n                                    (∀ (x : Fin M → J),\n                                        estimate x - truth =\n                                          ‖estimate x - truth‖ •\n                                            QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix (select x)) →\n                                      ∀ {ξ : ℝ},\n                                        0 < ξ →\n                                          ↑n * ξ = 1 / 2 →\n                                            (∀ (x : Fin M → J) (i : Fin n), P i (select x i)) →\n                                              (∀ (w : W) (i : Fin n), P i (net w i)) →\n                                                (∀ (T : QatlibQuantumMeasurement.Papers.MpoTomog24.MpoFactors n d s),\n                                                    (∀ (i : Fin n), P i (T i)) →\n                                                      ∃ w, ∀ (i : Fin n), P i (ξ⁻¹ • (T i - net w i))) →\n                                                  (∀ (T : QatlibQuantumMeasurement.Papers.MpoTomog24.MpoFactors n d s),\n                                                      (∀ (i : Fin n), P i (T i)) →\n                                                        ‖QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix T‖ ≤ 1) →\n                                                    ∀ {pMin pMax B τ : ℝ},\n                                                      0 < pMin →\n                                                        0 ≤ B →\n                                                          0 < τ →\n                                                            (∀ (k : J), pMin ≤ p k) →\n                                                              (∀ (k : J), p k ≤ pMax) →\n                                                                (∀ (w : W) (k : J),\n                                                                    QatlibQuantumMeasurement.Papers.MpoTomog24.born\n                                                                        (A k)\n                                                                        (QatlibQuantumMeasurement.Papers.MpoTomog24.unitCentered\n                                                                          (QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix\n                                                                            (net w))) ≤\n                                                                      B) →\n                                                                  τ * B ≤\n                                                                      2 * Real.log 2 *\n                                                                        (pMin *\n                                                                          QatlibQuantumMeasurement.Papers.MpoTomog24.designScale\n                                                                            (Fin n → Fin d) J) →\n                                                                    (∑ x,\n                                                                        if\n                                                                            4 * τ /\n                                                                                QatlibQuantumMeasurement.Papers.MpoTomog24.designScale\n                                                                                  (Fin n → Fin d) J <\n                                                                              ‖estimate x - truth‖ then\n                                                                          ∏ j, p (x j)\n                                                                        else 0) ≤\n                                                                      ↑(Fintype.card W) *\n                                                                        Real.exp\n                                                                          (-↑M * τ ^ 2 /\n                                                                            (4 *\n                                                                              (pMax *\n                                                                                QatlibQuantumMeasurement.Papers.MpoTomog24.designScale\n                                                                                  (Fin n → Fin d) J)))",
+    "statement_sha256": "39ec3b00aa110f4837b9ad55c595e2d672293581ec0796ecbc7032cc27e17f3e"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_uniform_score_tail": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/UniformTail.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail",
+    "note": "On the product categorical space, the net tail also bounds directions\nchosen using the very same data. The admissible factor set only needs to\ncontract into the Frobenius unit ball and admit the stated factorwise net.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "MpoTomog24"
+      }
+    ],
+    "statement": "theorem mpo_uniform_score_tail : ∀ {J : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J] {n d : ℕ} {r : Fin (n + 1) → ℕ} {W : Type u_3}\n  [inst_2 : Fintype W] [Nonempty J],\n  0 < d →\n    ∀ (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ),\n      (∀ (k : J), (A k).IsHermitian) →\n        QatlibQuantumMeasurement.Papers.MpoTomog24.UniformSecondMoment A →\n          ∀ (c : ℝ),\n            (∀ (k : J), (A k).trace.re = c) →\n              ∀ (p : J → ℝ),\n                (∀ (k : J), 0 ≤ p k) →\n                  ∑ k, p k = 1 →\n                    ∀ {M : ℕ},\n                      0 < M →\n                        ∀ (P : (i : Fin n) → (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ) → Prop)\n                          (net : W → QatlibQuantumMeasurement.Papers.MpoTomog24.MpoFactors n d r)\n                          (select : (Fin M → J) → QatlibQuantumMeasurement.Papers.MpoTomog24.MpoFactors n d r) {ξ : ℝ},\n                          0 < ξ →\n                            ↑n * ξ = 1 / 2 →\n                              (∀ (x : Fin M → J) (i : Fin n), P i (select x i)) →\n                                (∀ (w : W) (i : Fin n), P i (net w i)) →\n                                  (∀ (T : QatlibQuantumMeasurement.Papers.MpoTomog24.MpoFactors n d r),\n                                      (∀ (i : Fin n), P i (T i)) → ∃ w, ∀ (i : Fin n), P i (ξ⁻¹ • (T i - net w i))) →\n                                    (∀ (T : QatlibQuantumMeasurement.Papers.MpoTomog24.MpoFactors n d r),\n                                        (∀ (i : Fin n), P i (T i)) →\n                                          ‖QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix T‖ ≤ 1) →\n                                      ∀ {pMin pMax B τ : ℝ},\n                                        0 < pMin →\n                                          0 ≤ B →\n                                            0 < τ →\n                                              (∀ (k : J), pMin ≤ p k) →\n                                                (∀ (k : J), p k ≤ pMax) →\n                                                  (∀ (w : W) (k : J),\n                                                      QatlibQuantumMeasurement.Papers.MpoTomog24.born (A k)\n                                                          (QatlibQuantumMeasurement.Papers.MpoTomog24.unitCentered\n                                                            (QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix\n                                                              (net w))) ≤\n                                                        B) →\n                                                    τ * B ≤\n                                                        2 * Real.log 2 *\n                                                          (pMin *\n                                                            QatlibQuantumMeasurement.Papers.MpoTomog24.designScale\n                                                              (Fin n → Fin d) J) →\n                                                      (∑ x,\n                                                          if\n                                                              2 * τ <\n                                                                (QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore A\n                                                                    (QatlibQuantumMeasurement.Papers.MpoTomog24.empiricalResidual\n                                                                      p x))\n                                                                  (QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix\n                                                                    (select x)) then\n                                                            ∏ j, p (x j)\n                                                          else 0) ≤\n                                                        ↑(Fintype.card W) *\n                                                          Real.exp\n                                                            (-↑M * τ ^ 2 /\n                                                              (4 *\n                                                                (pMax *\n                                                                  QatlibQuantumMeasurement.Papers.MpoTomog24.designScale\n                                                                    (Fin n → Fin d) J)))",
+    "statement_sha256": "76c82895b5cbb57c4d3382a5ac6957618587a767dc00d627c6b9a5f41cc3aa7c"
+  },
   "QatlibQuantumMeasurement.Papers.MpoTomog24.multinomial_count_tail": {
     "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/CountConcentration.lean",
     "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CountConcentration",
@@ -1258,6 +1519,22 @@
     ],
     "statement": "theorem multinomial_count_tail : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p a : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      ∀ (n : ℕ),\n        0 < n →\n          ∀ (S : ℝ),\n            S = ∑ i, p i * a i ^ 2 →\n              0 < ∑ i, p i * a i ^ 2 →\n                ∀ {τ : ℝ},\n                  0 < τ →\n                    ∑ i, p i * a i ^ 2 * Real.exp (τ / (2 * S) * max (a i) 0) ≤ 2 * S →\n                      (∑ x, if τ < ∑ i, a i * ((∑ j, if x j = i then 1 else 0) / ↑n - p i) then ∏ j, p (x j) else 0) ≤\n                        Real.exp (-↑n * τ ^ 2 / (4 * S))",
     "statement_sha256": "cb558615444600ab7b8b6275f1646e745d97422ad0ff5b16e795314c077d250c"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.raw_matrix_score_tail": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/UniformTail.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail",
+    "note": "For a matrix in the unit Frobenius ball, the normalized centered direction\ngives the explicit pointwise tail of Appendix C, Eqs. (50)–(54).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "MpoTomog24"
+      }
+    ],
+    "statement": "theorem raw_matrix_score_tail : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq J] [Nonempty I] [Nonempty J] (A : J → Matrix I I ℂ),\n  (∀ (k : J), (A k).IsHermitian) →\n    QatlibQuantumMeasurement.Papers.MpoTomog24.UniformSecondMoment A →\n      ∀ (c : ℝ),\n        (∀ (k : J), (A k).trace.re = c) →\n          ∀ (p : J → ℝ),\n            (∀ (k : J), 0 ≤ p k) →\n              ∑ k, p k = 1 →\n                ∀ (X : Matrix I I ℂ),\n                  ‖X‖ ≤ 1 →\n                    ∀ {M : ℕ},\n                      0 < M →\n                        ∀ {pMin pMax B τ : ℝ},\n                          0 < pMin →\n                            0 ≤ B →\n                              0 < τ →\n                                (∀ (k : J), pMin ≤ p k) →\n                                  (∀ (k : J), p k ≤ pMax) →\n                                    (∀ (k : J),\n                                        QatlibQuantumMeasurement.Papers.MpoTomog24.born (A k)\n                                            (QatlibQuantumMeasurement.Papers.MpoTomog24.unitCentered X) ≤\n                                          B) →\n                                      τ * B ≤\n                                          2 * Real.log 2 *\n                                            (pMin * QatlibQuantumMeasurement.Papers.MpoTomog24.designScale I J) →\n                                        (∑ x,\n                                            if\n                                                τ <\n                                                  (QatlibQuantumMeasurement.Papers.MpoTomog24.bornScore A\n                                                      (QatlibQuantumMeasurement.Papers.MpoTomog24.empiricalResidual p\n                                                        x))\n                                                    X then\n                                              ∏ j, p (x j)\n                                            else 0) ≤\n                                          Real.exp\n                                            (-↑M * τ ^ 2 /\n                                              (4 * (pMax * QatlibQuantumMeasurement.Papers.MpoTomog24.designScale I J)))",
+    "statement_sha256": "133b30796ecd46e4385686b29f713e3224a6fc2d121f29e5de47cc428f50b57d"
   },
   "QatlibQuantumMeasurement.Papers.MpoTomog24.sample_exp_moment": {
     "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/CountConcentration.lean",
@@ -1289,6 +1566,21 @@
     ],
     "statement": "theorem sample_tail_le_exp_moment : ∀ {I : Type u_1} [inst : Fintype I] (p u : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∀ (n : ℕ) (h : ℝ),\n      (∑ x, if h < ∑ j, u (x j) then ∏ j, p (x j) else 0) ≤ Real.exp (-h) * (∑ i, p i * Real.exp (u i)) ^ n",
     "statement_sha256": "0a6f77e283132297c1222e216aecac955b0d1b8b4f21bc44ffa631001a84f69a"
+  },
+  "QatlibQuantumMeasurement.Papers.MpoTomog24.unitCentered_norm": {
+    "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/MatrixScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore",
+    "note": "At a nonzero centered projection the direction has unit Frobenius norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MpoTomog24",
+        "supplemental": "s015"
+      }
+    ],
+    "statement": "theorem unitCentered_norm : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (X : Matrix I I ℂ),\n  QatlibQuantumMeasurement.Papers.MpoTomog24.centeredHermitian X ≠ 0 →\n    ‖QatlibQuantumMeasurement.Papers.MpoTomog24.unitCentered X‖ = 1",
+    "statement_sha256": "f3759ba1bfe8d6cfa4d3a894a7038150d65b36e9edf0676f99680feac916bfb4"
   },
   "QatlibQuantumMeasurement.Papers.MpoTomog24.weighted_counts_eq_scores": {
     "file": "QatlibQuantumMeasurement/Papers/MpoTomog24/CountConcentration.lean",
