@@ -185,6 +185,38 @@
     "statement": "theorem projected_reconstruction_error : ∀ {V : Type u_1} {W : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℝ V] [inst_2 : AddCommGroup W]\n  [inst_3 : Module ℝ W] (M : V →ₗ[ℝ] W) (L : W →ₗ[ℝ] V),\n  Function.LeftInverse ⇑L ⇑M → ∀ (ρ : V) (f : W), M (ρ - L f) = (M ∘ₗ L) (M ρ - f)",
     "statement_sha256": "56097cf563a39b1060f9f2b9932d51f2c6646752ee0910d9da1a954dbc8e0f7c"
   },
+  "QatlibQuantumMeasurement.Papers.CramerMPS10.energy_ge_gap_mul_infidelity": {
+    "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/FidelityWitness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.FidelityWitness",
+    "note": "In the energy eigenbasis of a Hamiltonian with a unique zero-energy ground state,\nits expectation in a density matrix bounds the ground-state infidelity times the\nspectral gap, as in Eq. (3) of arXiv:1101.4366v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CramerMPS10"
+      }
+    ],
+    "statement": "theorem energy_ge_gap_mul_infidelity : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (H ρ : Matrix I I ℂ) (hH : H.IsHermitian),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      ∀ (g : I) (Δ : ℝ),\n        hH.eigenvalues g = 0 →\n          (∀ (i : I), i ≠ g → Δ ≤ hH.eigenvalues i) →\n            Δ * (1 - (((Unitary.conjStarAlgAut ℂ (Matrix I I ℂ)) (star hH.eigenvectorUnitary)) ρ g g).re) ≤\n              (H * ρ).trace.re",
+    "statement_sha256": "2926b966a12b45618e3568351cb552a528057fa15f754e886718ae3b75cd5ef6"
+  },
+  "QatlibQuantumMeasurement.Papers.CramerMPS10.fidelity_ge_of_local_estimates": {
+    "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/LocalWitness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.LocalWitness",
+    "note": "Both lower bounds of Cramer's Eq. (4). Each block input is an estimate of the\nactual reduced density matrix within its trace-norm error. The Hamiltonian is\nconstructed from local projectors and its zero-energy state is identified by the\nspecified eigenbasis index.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CramerMPS10"
+      }
+    ],
+    "statement": "theorem fidelity_ge_of_local_estimates : ∀ {I : Type u_1} {B : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype B] (d e : B → ℕ)\n  (split : (i : B) → Fin (d i) × Fin (e i) ≃ I) (L σ : (i : B) → Matrix (Fin (d i)) (Fin (d i)) ℂ) (ε : B → ℝ)\n  (ρ H : Matrix I I ℂ),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      ∀ (hH : H.IsHermitian),\n        H = ∑ i, QatlibQuantumMeasurement.Papers.CramerMPS10.liftObservable (split i) (L i) →\n          (∀ (i : B), IsStarProjection (L i)) →\n            (∀ (i : B),\n                Matrix.traceNorm\n                    (Qatlib.Foundations.PureStateMath.PartialTrace (ρ.submatrix ⇑(split i) ⇑(split i)) - σ i) ≤\n                  ε i) →\n              ∀ (g : I) (Δ : ℝ),\n                0 < Δ →\n                  hH.eigenvalues g = 0 →\n                    (∀ (i : I), i ≠ g → Δ ≤ hH.eigenvalues i) →\n                      have f := (((Unitary.conjStarAlgAut ℂ (Matrix I I ℂ)) (star hH.eigenvectorUnitary)) ρ g g).re;\n                      have actual :=\n                        ∑ i,\n                          (L i *\n                                Qatlib.Foundations.PureStateMath.PartialTrace\n                                  (ρ.submatrix ⇑(split i) ⇑(split i))).trace.re;\n                      have estimated := ∑ i, ((L i * σ i).trace.re + ε i);\n                      1 - actual / Δ ≤ f ∧ 1 - estimated / Δ ≤ 1 - actual / Δ",
+    "statement_sha256": "0af13906775d4a49837d66fc61e3375a13d87d1f32ecd70359c52c736906e52d"
+  },
   "QatlibQuantumMeasurement.Papers.CramerMPS10.spectral_energy_lower_bound": {
     "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/EnergyCertificate.lean",
     "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.EnergyCertificate",
@@ -199,6 +231,21 @@
     ],
     "statement": "theorem spectral_energy_lower_bound : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {g : I} {Δ : ℝ} {E w : I → ℝ},\n  E g = 0 → (∀ (i : I), i ≠ g → Δ ≤ E i) → (∀ (i : I), 0 ≤ w i) → ∑ i, w i = 1 → Δ * (1 - w g) ≤ ∑ i, E i * w i",
     "statement_sha256": "856c2b06a7809069069fa0b31d6bb4987255e0bcb180098e15e6c3f62cc33b6b"
+  },
+  "QatlibQuantumMeasurement.Papers.CramerMPS10.trace_liftObservable": {
+    "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/LocalWitness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.LocalWitness",
+    "note": "The expectation of a lifted observable equals its expectation in the block reduction.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CramerMPS10",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem trace_liftObservable : ∀ {I : Type u_1} [inst : Fintype I] {d e : ℕ} (split : Fin d × Fin e ≃ I) (L : Matrix (Fin d) (Fin d) ℂ)\n  (ρ : Matrix I I ℂ),\n  (QatlibQuantumMeasurement.Papers.CramerMPS10.liftObservable split L * ρ).trace =\n    (L * Qatlib.Foundations.PureStateMath.PartialTrace (ρ.submatrix ⇑split ⇑split)).trace",
+    "statement_sha256": "0f2eb13f44933ee477fe84ab45bf985eb3895bb3f8b0aa0d0ab085fabf1e75dc"
   },
   "QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap.prodRightMass_pointwise": {
     "file": "QatlibQuantumMeasurement/Papers/FiniteDisc12/RightOverlap.lean",
@@ -397,6 +444,21 @@
     "statement": "theorem chernoff_moment_eq_trace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a b : I → ℝ) (U : Matrix I I ℂ),\n  (∀ (i : I), 0 ≤ a i) →\n    (∀ (j : I), 0 ≤ b j) →\n      ∀ (s : ℝ),\n        0 ≤ s →\n          s ≤ 1 →\n            ↑(∑ i, ∑ j, (a i * Complex.normSq (U i j)) ^ (1 - s) * (b j * Complex.normSq (U i j)) ^ s) =\n              ((Matrix.diagonal fun i => ↑(a i ^ (1 - s))) *\n                  ((U * Matrix.diagonal fun j => ↑(b j ^ s)) * U.conjTranspose)).trace",
     "statement_sha256": "e0ba336bd2ea8873a7b0c842c9e75d39beb42deec6003f69f5b97a04a467b19c"
   },
+  "QatlibQuantumMeasurement.Papers.NussCher09.copyPairEquiv_apply": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/TensorOverlap.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+    "note": "The product-outcome bijection agrees with the coordinatewise pairing map.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s013"
+      }
+    ],
+    "statement": "theorem copyPairEquiv_apply : ∀ {I : Type u_1} {J : Type u_2} (n : ℕ) (i : QatlibQuantumMeasurement.Papers.NussCher09.CopyIndex I n)\n  (j : QatlibQuantumMeasurement.Papers.NussCher09.CopyIndex J n),\n  (QatlibQuantumMeasurement.Papers.NussCher09.copyPairEquiv n) (i, j) =\n    QatlibQuantumMeasurement.Papers.NussCher09.copyPair n i j",
+    "statement_sha256": "f10813d9c8d887ed5eedbc9d96c74ece60ddcbb11ea6c116b8d2354861b4ae69"
+  },
   "QatlibQuantumMeasurement.Papers.NussCher09.error_ge_spectral_overlap": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/GeneralProjection.lean",
     "module": "QatlibQuantumMeasurement.Papers.NussCher09.GeneralProjection",
@@ -474,6 +536,21 @@
     "statement": "theorem projection_error_ge_classical_overlap : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a b : I → ℝ),\n  (∀ (i : I), 0 ≤ a i) →\n    (∀ (j : I), 0 ≤ b j) →\n      ∀ (P U : Matrix I I ℂ),\n        U ∈ 𝐔[I] →\n          P.conjTranspose = P →\n            P * P = P →\n              1 / 4 * ∑ i, ∑ j, min (a i * Complex.normSq (U i j)) (b j * Complex.normSq (U i j)) ≤\n                1 / 2 *\n                  (((Matrix.diagonal fun i => ↑(a i)) * P).trace.re +\n                    ((U * Matrix.diagonal fun j => ↑(b j)) * U.conjTranspose * (1 - P)).trace.re)",
     "statement_sha256": "9e950bc88a1d61a92f1c1fe731519115a4faabcea27f29e9d35bd6074a162cee"
   },
+  "QatlibQuantumMeasurement.Papers.NussCher09.projection_error_ge_product_overlap": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/TensorOverlap.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+    "note": "The finite-copy projection error bounds one quarter of the overlap of the\nclassical product laws. The one-copy eigenbases determine both laws, and the\nquantum error is evaluated on the actual tensor powers of the input matrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s017"
+      }
+    ],
+    "statement": "theorem projection_error_ge_product_overlap : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (ρ σ : Matrix I I ℂ) (hρ : ρ.PosSemidef)\n  (hσ : σ.PosSemidef) (n : ℕ)\n  (P :\n    Matrix (QatlibQuantumMeasurement.Papers.NussCher09.CopyIndex I n)\n      (QatlibQuantumMeasurement.Papers.NussCher09.CopyIndex I n) ℂ),\n  P.conjTranspose = P →\n    P * P = P →\n      have U := star ↑⋯.eigenvectorUnitary * ↑⋯.eigenvectorUnitary;\n      1 / 4 *\n          ∑ k,\n            min\n              (QatlibQuantumMeasurement.Papers.NussCher09.copyWeight\n                (fun ij => ⋯.eigenvalues ij.1 * Complex.normSq (U ij.1 ij.2)) n k)\n              (QatlibQuantumMeasurement.Papers.NussCher09.copyWeight\n                (fun ij => ⋯.eigenvalues ij.2 * Complex.normSq (U ij.1 ij.2)) n k) ≤\n        1 / 2 *\n          ((QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies ρ n * P).trace.re +\n            (QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies σ n * (1 - P)).trace.re)",
+    "statement_sha256": "55c24880d50f7ebc0504fe1ee0ecaa4627fbc6bf1a1514e6289024f40a7b2d3c"
+  },
   "QatlibQuantumMeasurement.Papers.NussCher09.quarter_classical_overlap_le": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/ErrorComparison.lean",
     "module": "QatlibQuantumMeasurement.Papers.NussCher09.ErrorComparison",
@@ -504,6 +581,51 @@
     "statement": "theorem quarter_min_overlap_le : ∀ {ι : Type u_1} (s : Finset ι) (a b : ι → ℝ) (x y : ι → ℂ),\n  (∀ i ∈ s, 0 ≤ a i) →\n    (∀ i ∈ s, 0 ≤ b i) →\n      1 / 4 * ∑ i ∈ s, min (a i) (b i) * Complex.normSq (x i + y i) ≤\n        1 / 2 * ∑ i ∈ s, (a i * Complex.normSq (x i) + b i * Complex.normSq (y i))",
     "statement_sha256": "7bbd353206a7600b6ff82f9e8be921556b12ff2c6fff7d5494b0e7974691f68f"
   },
+  "QatlibQuantumMeasurement.Papers.NussCher09.sum_copyWeight": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/TensorOverlap.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+    "note": "Total mass of the product law equals the corresponding power of the one-copy mass.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s014"
+      }
+    ],
+    "statement": "theorem sum_copyWeight : ∀ {I : Type u_1} [inst : Fintype I] (a : I → ℝ) (n : ℕ),\n  ∑ i, QatlibQuantumMeasurement.Papers.NussCher09.copyWeight a n i = (∑ i, a i) ^ n",
+    "statement_sha256": "38a78f02b69419bac88c274f3d104e2f62a0ed417e1b61dc475215d3f9b0a4af"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.sum_min_tensor_laws": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/TensorOverlap.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+    "note": "The total overlap of the tensorized spectral laws is the total overlap\nof the classical product laws on paired observations.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s016"
+      }
+    ],
+    "statement": "theorem sum_min_tensor_laws : ∀ {I : Type u_1} [inst : Fintype I] (a b : I → ℝ) (U : Matrix I I ℂ) (n : ℕ),\n  ∑ i,\n      ∑ j,\n        min\n          (QatlibQuantumMeasurement.Papers.NussCher09.copyWeight a n i *\n            Complex.normSq (QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies U n i j))\n          (QatlibQuantumMeasurement.Papers.NussCher09.copyWeight b n j *\n            Complex.normSq (QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies U n i j)) =\n    ∑ ij,\n      min (QatlibQuantumMeasurement.Papers.NussCher09.copyWeight (fun k => a k.1 * Complex.normSq (U k.1 k.2)) n ij)\n        (QatlibQuantumMeasurement.Papers.NussCher09.copyWeight (fun k => b k.2 * Complex.normSq (U k.1 k.2)) n ij)",
+    "statement_sha256": "06af3b02dbe9dfff132173bc6880b630de0fad656f903b6e3f561766372cb31e"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies_overlap": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/TensorOverlap.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+    "note": "Squared eigenbasis overlaps factor pointwise when the coordinates are tensorized.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s015"
+      }
+    ],
+    "statement": "theorem tensorCopies_overlap : ∀ {I : Type u_1} (U : Matrix I I ℂ) (n : ℕ) (i j : QatlibQuantumMeasurement.Papers.NussCher09.CopyIndex I n),\n  Complex.normSq (QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies U n i j) =\n    QatlibQuantumMeasurement.Papers.NussCher09.copyWeight (fun pair => Complex.normSq (U pair.1 pair.2)) n\n      (QatlibQuantumMeasurement.Papers.NussCher09.copyPair n i j)",
+    "statement_sha256": "10f1abe790ddf915b1f47ed3addc92537b66836cc23ab925c913525bb287cdc5"
+  },
   "QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies_posSemidef": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/TensorPower.lean",
     "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorPower",
@@ -518,6 +640,38 @@
     ],
     "statement": "theorem tensorCopies_posSemidef : ∀ {I : Type u_1} [Fintype I] (A : Matrix I I ℂ),\n  A.PosSemidef → ∀ (n : ℕ), (QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies A n).PosSemidef",
     "statement_sha256": "94356d754ca08acb983da27ef49805c06d962b38a88db2a694fb64cc9ac9c186"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.tensor_left_law": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/TensorOverlap.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+    "note": "The likelihood assigned by the first spectral law to a product outcome equals\nthe product of the corresponding one-copy likelihoods, as used after Eq. (13).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NussCher09"
+      }
+    ],
+    "statement": "theorem tensor_left_law : ∀ {I : Type u_1} (a : I → ℝ) (U : Matrix I I ℂ) (n : ℕ)\n  (i j : QatlibQuantumMeasurement.Papers.NussCher09.CopyIndex I n),\n  QatlibQuantumMeasurement.Papers.NussCher09.copyWeight a n i *\n      Complex.normSq (QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies U n i j) =\n    QatlibQuantumMeasurement.Papers.NussCher09.copyWeight (fun pair => a pair.1 * Complex.normSq (U pair.1 pair.2)) n\n      (QatlibQuantumMeasurement.Papers.NussCher09.copyPair n i j)",
+    "statement_sha256": "d6f95a87636e4b00999282431f8d8c16af78ffc64fe9e38e585d17f457f6c02c"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.tensor_right_law": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/TensorOverlap.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+    "note": "The second spectral likelihood is also a product of one-copy likelihoods.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NussCher09"
+      }
+    ],
+    "statement": "theorem tensor_right_law : ∀ {I : Type u_1} (b : I → ℝ) (U : Matrix I I ℂ) (n : ℕ)\n  (i j : QatlibQuantumMeasurement.Papers.NussCher09.CopyIndex I n),\n  QatlibQuantumMeasurement.Papers.NussCher09.copyWeight b n j *\n      Complex.normSq (QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies U n i j) =\n    QatlibQuantumMeasurement.Papers.NussCher09.copyWeight (fun pair => b pair.2 * Complex.normSq (U pair.1 pair.2)) n\n      (QatlibQuantumMeasurement.Papers.NussCher09.copyPair n i j)",
+    "statement_sha256": "587a93760a1415ec963675c6e37a198b0fbb5eb127cd9c5f5f213597aa6d7725"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.trace_diagonal_projection": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/SpectralProjections.lean",
