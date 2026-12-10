@@ -53,7 +53,7 @@ def schemas(reference):
         write(target / path.name, candidate)
 
 
-def registry(out):
+def registry(out, reference):
     from qatlib_metadata.cli import registry_file
     from qatlib_metadata.declarations import build_declaration_registry
 
@@ -65,7 +65,16 @@ def registry(out):
     out.parent.mkdir(parents=True, exist_ok=True)
     build_declaration_registry(root, build, modules, namespace=NAMESPACE, commit=rev,
                                out=out, extra_lean_paths=extra)
-    return registry_file(out)
+    compiled = registry_file(out)
+    pin_file = Path("metadata/upstream.json")
+    if pin_file.is_file():
+        from upstream_metadata import export_upstream
+
+        upstream = export_upstream(reference, read("workflow/baseline.json"),
+            read("lake-manifest.json"), read("metadata/manifest.json"), read(pin_file), extra)
+        for key in ("declarations", "modules"):
+            compiled[key].extend(upstream[key])
+    return compiled
 
 
 def verify_proposals(compiled):
@@ -145,7 +154,7 @@ def main():
     schemas(args.reference)
     if args.schemas_only:
         return
-    compiled = registry(Path(".lake/metadata/declarations.jsonl"))
+    compiled = registry(Path(".lake/metadata/declarations.jsonl"), args.reference)
     verify_proposals(compiled)
     if args.indexes:
         from qatlib_metadata.indexes import write_indexes
