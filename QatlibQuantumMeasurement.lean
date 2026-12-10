@@ -40,6 +40,7 @@ public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
 public import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk
+public import QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.InstrumentObstruction
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.PhysicalPair
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.QubitRankOne
