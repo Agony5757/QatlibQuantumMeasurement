@@ -459,6 +459,21 @@
     "statement": "theorem copyPairEquiv_apply : ∀ {I : Type u_1} {J : Type u_2} (n : ℕ) (i : QatlibQuantumMeasurement.Papers.NussCher09.CopyIndex I n)\n  (j : QatlibQuantumMeasurement.Papers.NussCher09.CopyIndex J n),\n  (QatlibQuantumMeasurement.Papers.NussCher09.copyPairEquiv n) (i, j) =\n    QatlibQuantumMeasurement.Papers.NussCher09.copyPair n i j",
     "statement_sha256": "f10813d9c8d887ed5eedbc9d96c74ece60ddcbb11ea6c116b8d2354861b4ae69"
   },
+  "QatlibQuantumMeasurement.Papers.NussCher09.copyScore_tail": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/ClassicalRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+    "note": "A finite product law puts at most `n * E[u²] / a²` mass on the event that\nthe sum of independent centered scores has magnitude at least `a`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s022"
+      }
+    ],
+    "statement": "theorem copyScore_tail : ∀ {I : Type u} [inst : Fintype I] (r u : I → ℝ),\n  (∀ (i : I), 0 ≤ r i) →\n    ∑ i, r i = 1 →\n      ∑ i, r i * u i = 0 →\n        ∀ (n : ℕ) {a : ℝ},\n          0 < a →\n            (∑ x,\n                if a ≤ |QatlibQuantumMeasurement.Papers.NussCher09.copyScore u n x| then\n                  QatlibQuantumMeasurement.Papers.NussCher09.copyWeight r n x\n                else 0) ≤\n              (↑n * ∑ i, r i * u i ^ 2) / a ^ 2",
+    "statement_sha256": "a7751f9d6e4c9da9e4699b00d58aa7e5c3c414091c0eddcfcaeab76acddb2ebf"
+  },
   "QatlibQuantumMeasurement.Papers.NussCher09.error_ge_spectral_overlap": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/GeneralProjection.lean",
     "module": "QatlibQuantumMeasurement.Papers.NussCher09.GeneralProjection",
@@ -474,6 +489,21 @@
     ],
     "statement": "theorem error_ge_spectral_overlap : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (ρ σ P : Matrix I I ℂ) (hρ : ρ.PosSemidef)\n  (hσ : σ.PosSemidef),\n  P.conjTranspose = P →\n    P * P = P →\n      have U := star ↑⋯.eigenvectorUnitary * ↑⋯.eigenvectorUnitary;\n      1 / 4 * ∑ i, ∑ j, min (⋯.eigenvalues i * Complex.normSq (U i j)) (⋯.eigenvalues j * Complex.normSq (U i j)) ≤\n        1 / 2 * ((ρ * P).trace.re + (σ * (1 - P)).trace.re)",
     "statement_sha256": "72b76685ccc017c1eb7136ec9dfe3380180ee41fb02e2d800aa4827c68d44006"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.exp_mul_band_le_productOverlap": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/ClassicalRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+    "note": "The total product overlap bounds the tilted mass of any controlled\nlog-likelihood band. The two inequalities also apply at the tilt endpoints.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s023"
+      }
+    ],
+    "statement": "theorem exp_mul_band_le_productOverlap : ∀ {I : Type u} [inst : Fintype I] (p q : I → ℝ),\n  (∀ (i : I), 0 < p i) →\n    (∀ (i : I), 0 < q i) →\n      ∀ (s δ : ℝ) (n : ℕ),\n        have u := fun i => Real.log (q i) - Real.log (p i);\n        have tilted := fun i => p i ^ (1 - s) * q i ^ s;\n        (Real.exp (-δ) *\n            ∑ x,\n              if\n                  s * QatlibQuantumMeasurement.Papers.NussCher09.copyScore u n x ≤ δ ∧\n                    -(1 - s) * QatlibQuantumMeasurement.Papers.NussCher09.copyScore u n x ≤ δ then\n                QatlibQuantumMeasurement.Papers.NussCher09.copyWeight tilted n x\n              else 0) ≤\n          QatlibQuantumMeasurement.Papers.NussCher09.productOverlap p q n",
+    "statement_sha256": "aa543d285cf9572556d7761e1d5b272dffe3b34ab8f86e332eba7fba6c08ad4f"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.kronecker_rpow": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/TensorPower.lean",
@@ -520,6 +550,51 @@
     ],
     "statement": "theorem overlap_laws_are_probabilities : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I],\n  ∀ U ∈ 𝐔[I],\n    ∀ (a b : I → ℝ),\n      ∑ i, a i = 1 →\n        ∑ j, b j = 1 →\n          (∀ (i : I), 0 ≤ a i) →\n            (∀ (j : I), 0 ≤ b j) →\n              ∑ i, ∑ j, a i * Complex.normSq (U i j) = 1 ∧\n                ∑ i, ∑ j, b j * Complex.normSq (U i j) = 1 ∧\n                  (∀ (i j : I), 0 ≤ a i * Complex.normSq (U i j)) ∧ ∀ (i j : I), 0 ≤ b j * Complex.normSq (U i j)",
     "statement_sha256": "2a91a04e61c6a310e9c0c50e48710dbc68ed89842200e16e0cc9e97e03e3c32a"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.productOverlap_eq_zero_of_disjoint": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/ClassicalRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+    "note": "Disjoint one-copy supports already give zero classical risk on any positive number of copies.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s019"
+      }
+    ],
+    "statement": "theorem productOverlap_eq_zero_of_disjoint : ∀ {I : Type u} [inst : Fintype I] (p q : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    (∀ (i : I), 0 ≤ q i) →\n      (∀ (i : I), p i = 0 ∨ q i = 0) →\n        ∀ (n : ℕ), QatlibQuantumMeasurement.Papers.NussCher09.productOverlap p q (n + 1) = 0",
+    "statement_sha256": "d009a0e9fb45cbc6349d9d8b66f53f8a3bd9c7038bfb6116073c0dc75474e2a8"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.productOverlap_ge_tilted": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/ClassicalRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+    "note": "A tilted law of mass one gives a finite product-risk lower bound when the\nlog-likelihood mean has the minimizer's two sign conditions. A strictly\npositive alphabet suffices here because the argument is applied after\nrestricting to the common support.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s024"
+      }
+    ],
+    "statement": "theorem productOverlap_ge_tilted : ∀ {I : Type u} [inst : Fintype I] (p q r : I → ℝ),\n  (∀ (i : I), 0 < p i) →\n    (∀ (i : I), 0 < q i) →\n      (∀ (i : I), 0 ≤ r i) →\n        ∑ i, r i = 1 →\n          ∀ {s M a : ℝ},\n            0 ≤ s →\n              s ≤ 1 →\n                0 ≤ M →\n                  0 < a →\n                    (∀ (i : I), M * r i = p i ^ (1 - s) * q i ^ s) →\n                      ∀ (n : ℕ),\n                        have u := fun i => Real.log (q i) - Real.log (p i);\n                        have m := ∑ i, r i * u i;\n                        have v := ∑ i, r i * (u i - m) ^ 2;\n                        s * m ≤ 0 →\n                          -(1 - s) * m ≤ 0 →\n                            Real.exp (-a) * M ^ n * (1 - ↑n * v / a ^ 2) ≤\n                              QatlibQuantumMeasurement.Papers.NussCher09.productOverlap p q n",
+    "statement_sha256": "8fd91491cdc21f60cf361e7666a57bab2839c475136363942a42079b61ca8337"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.productOverlap_le_chernoff": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/ClassicalRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+    "note": "For nonnegative finite input laws the product overlap is bounded by the\none-copy Chernoff moment to the power of the sample count.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s018"
+      }
+    ],
+    "statement": "theorem productOverlap_le_chernoff : ∀ {I : Type u} [inst : Fintype I] (p q : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    (∀ (i : I), 0 ≤ q i) →\n      ∀ {s : ℝ},\n        0 ≤ s →\n          s ≤ 1 →\n            ∀ (n : ℕ),\n              QatlibQuantumMeasurement.Papers.NussCher09.productOverlap p q n ≤ (∑ i, p i ^ (1 - s) * q i ^ s) ^ n",
+    "statement_sha256": "c342096b1dd98b63b8efd4459b8effc20cb5c23f5ca337e61f209f0c355cfaa5"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.projection_error_ge_classical_overlap": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/SpectralProjections.lean",
@@ -580,6 +655,36 @@
     ],
     "statement": "theorem quarter_min_overlap_le : ∀ {ι : Type u_1} (s : Finset ι) (a b : ι → ℝ) (x y : ι → ℂ),\n  (∀ i ∈ s, 0 ≤ a i) →\n    (∀ i ∈ s, 0 ≤ b i) →\n      1 / 4 * ∑ i ∈ s, min (a i) (b i) * Complex.normSq (x i + y i) ≤\n        1 / 2 * ∑ i ∈ s, (a i * Complex.normSq (x i) + b i * Complex.normSq (y i))",
     "statement_sha256": "7bbd353206a7600b6ff82f9e8be921556b12ff2c6fff7d5494b0e7974691f68f"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.sum_copyScore": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/ClassicalRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+    "note": "For laws with common unit support, a centered score retains zero mean under independent copies.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s020"
+      }
+    ],
+    "statement": "theorem sum_copyScore : ∀ {I : Type u} [inst : Fintype I] (r u : I → ℝ),\n  ∑ i, r i = 1 →\n    ∑ i, r i * u i = 0 →\n      ∀ (n : ℕ),\n        ∑ x,\n            QatlibQuantumMeasurement.Papers.NussCher09.copyWeight r n x *\n              QatlibQuantumMeasurement.Papers.NussCher09.copyScore u n x =\n          0",
+    "statement_sha256": "292e59367d7fcec4a727daaac2339641c62dab69120228ba5c8ae32b5bc3d02a"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.sum_copyScore_sq": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/ClassicalRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+    "note": "The second moment of the sum of independent centered finite scores is the copy count times the one-copy second moment.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s021"
+      }
+    ],
+    "statement": "theorem sum_copyScore_sq : ∀ {I : Type u} [inst : Fintype I] (r u : I → ℝ),\n  ∑ i, r i = 1 →\n    ∑ i, r i * u i = 0 →\n      ∀ (n : ℕ),\n        ∑ x,\n            QatlibQuantumMeasurement.Papers.NussCher09.copyWeight r n x *\n              QatlibQuantumMeasurement.Papers.NussCher09.copyScore u n x ^ 2 =\n          ↑n * ∑ i, r i * u i ^ 2",
+    "statement_sha256": "75a014a721870677a9c26fa61ff1e8d813afc29e36806af9faf6b68b460811d7"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.sum_copyWeight": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/TensorOverlap.lean",
@@ -762,6 +867,100 @@
     ],
     "statement": "theorem min_le_rpow_mul_rpow : ∀ {a b s : ℝ}, 0 ≤ a → 0 ≤ b → 0 ≤ s → s ≤ 1 → min a b ≤ a ^ s * b ^ (1 - s)",
     "statement_sha256": "9c239daa8cefc54292d3974fb0a020b1a228af3516c167f5a33ec3b46d75371a"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqTomog20.dimension_le_record_count": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqTomog20/SequentialEffects.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
+    "note": "Proposition 3 in its integer form. Informational completeness of the joint effects requires\nat least `d²` outcome records when the same instrument is used `n` times.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SeqTomog20"
+      }
+    ],
+    "statement": "theorem dimension_le_record_count : ∀ {O : Type u_1} [inst : Fintype O] {d : ℕ} (I : Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument O d d) (n : ℕ),\n  Submodule.span ℂ (Set.range (QatlibQuantumMeasurement.Papers.SeqTomog20.recordEffect I n)) = ⊤ →\n    d ^ 2 ≤ Fintype.card O ^ n",
+    "statement_sha256": "23766600a9660e93712cb704b743be485ee0470154fdba8119d4fea50263b695"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqTomog20.eq_of_spanning_record_probs": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqTomog20/SequentialEffects.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
+    "note": "The spanning condition of Theorem 1 is sufficient for identifying a density\noperator from repeated measurements of the same instrument.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SeqTomog20"
+      }
+    ],
+    "statement": "theorem eq_of_spanning_record_probs : ∀ {O : Type u_1} [inst : Fintype O] {d : ℕ} (I : Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument O d d) (n : ℕ),\n  Submodule.span ℂ (Set.range (QatlibQuantumMeasurement.Papers.SeqTomog20.recordEffect I n)) = ⊤ →\n    ∀ (A B : Qatlib.Foundations.PureStateMath.Operator d),\n      Matrix.PosSemidef A →\n        Matrix.PosSemidef B →\n          (∀ (word : Fin n → O),\n              (Matrix.trace ((QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch I n word) A)).re =\n                (Matrix.trace ((QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch I n word) B)).re) →\n            A = B",
+    "statement_sha256": "71cb0c4d4e1d3de0b2f367ce99aec965461e14374b6371863bc94d183ec1faa5"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqTomog20.recordEffect_succ": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqTomog20/SequentialEffects.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
+    "note": "The effective measurement operator is obtained by applying the branch trace duals backwards,\nas in Eq. (7).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "SeqTomog20"
+      }
+    ],
+    "statement": "theorem recordEffect_succ : ∀ {O : Type u_1} [inst : Fintype O] {d : ℕ} (I : Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument O d d) (n : ℕ)\n  (word : Fin (n + 1) → O),\n  QatlibQuantumMeasurement.Papers.SeqTomog20.recordEffect I (n + 1) word =\n    QatlibQuantumMeasurement.Papers.SeqTomog20.traceDual (I.branch (word 0))\n      (QatlibQuantumMeasurement.Papers.SeqTomog20.recordEffect I n (Fin.tail word))",
+    "statement_sha256": "52207f5fe25d4235b07750a41c69f54840e280338de71d665ad9271c37a73e4e"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch_posSemidef": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqTomog20/SequentialEffects.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
+    "note": "Repeated branches preserve the positivity of the input.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SeqTomog20",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem repeatBranch_posSemidef : ∀ {O : Type u_1} [inst : Fintype O] {d : ℕ} (I : Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument O d d) (n : ℕ)\n  (word : Fin n → O) {A : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.PosSemidef A → Matrix.PosSemidef ((QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch I n word) A)",
+    "statement_sha256": "1afdb251440250e080cdbdfbf7bcad6d114cc6148c3e68cd922f8157e52bb69b"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqTomog20.trace_dual_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqTomog20/SequentialEffects.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
+    "note": "The trace dual is characterized by its pairing against every input operator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SeqTomog20",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem trace_dual_mul : ∀ {d : ℕ} (Φ : Qatlib.Foundations.PureStateMath.Operator d →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator d)\n  (M A : Qatlib.Foundations.PureStateMath.Operator d),\n  (QatlibQuantumMeasurement.Papers.SeqTomog20.traceDual Φ M * A).trace = (M * Φ A).trace",
+    "statement_sha256": "107f16ba524bcde935e03482e8501d956d8656f05d2f1c05b2559f6d211ca540"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqTomog20.trace_recordEffect": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqTomog20/SequentialEffects.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects",
+    "note": "A record's joint probability is obtained by tracing its effect against the input state, as in Eq. (6).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "SeqTomog20"
+      }
+    ],
+    "statement": "theorem trace_recordEffect : ∀ {O : Type u_1} [inst : Fintype O] {d : ℕ} (I : Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument O d d) (n : ℕ)\n  (word : Fin n → O) (A : Qatlib.Foundations.PureStateMath.Operator d),\n  (QatlibQuantumMeasurement.Papers.SeqTomog20.recordEffect I n word * A).trace =\n    Matrix.trace ((QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch I n word) A)",
+    "statement_sha256": "97937c90022b336ebeed9bbaa20142402f226ab0ccaab7cca80bc91a7a30d3de"
   },
   "QatlibQuantumMeasurement.Papers.TightICPOVM.reconstruct_from_frame_action": {
     "file": "QatlibQuantumMeasurement/Papers/TightICPOVM/Reconstruction.lean",
