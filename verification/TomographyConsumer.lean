@@ -2,6 +2,8 @@ module
 
 import QatlibQuantumMeasurement.Papers.ConfidenceRegions.Estimator
 import QatlibQuantumMeasurement.Papers.LinearRegression.Coordinates
+import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
 
 #check QatlibQuantumMeasurement.Papers.ConfidenceRegions.leftInverse_residual
 #check QatlibQuantumMeasurement.Papers.LinearRegression.regression_from_born_trace
+#check QatlibQuantumMeasurement.Papers.TightICPOVM.reconstruct_from_frame_action
