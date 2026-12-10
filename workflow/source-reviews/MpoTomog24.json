@@ -4,7 +4,7 @@
     "url": "https://arxiv.org/abs/2410.02583v5",
     "sha256": "1be64e2e86d3ccb3880b3e65feddf9d5b3dd6dd9202bee316ae4dff061eb4460"
   },
-  "status": "whole_chain_contraction_and_statistical_rate_checked_locally",
+  "status": "two_design_recovery_checked_locally",
   "core_targets": [
     {
       "id": "c001",
@@ -61,9 +61,16 @@
       "id": "c004",
       "locator": "Theorem 1, Eq. (19)",
       "statement": "A global constrained least-squares estimator with a 2-design measurement recovers the true MPO in Frobenius norm at the paper’s high-probability rate, with its stated Born probability parameters and sample threshold.",
-      "status": "open",
-      "gap": "The proof constructs the site cover, proves the full contraction estimate and derives the conditional statistical rate. Canonicalizing the actual normalized difference and closing the source coherence assumption in terms of the claimed bond caps remain open.",
-      "lean": []
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_two_design_sample_rate",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RecoveryScaling",
+          "statement": "theorem mpo_two_design_sample_rate {J : Type*} [Fintype J] [Nonempty J] [DecidableEq J]\n    {n d R : ℕ} (hn : 2 ≤ n+1) (hd : 0 < d) (hR₀ : 0 < R) (r : Fin (n+2) → ℕ)\n    (hR : ∀ i, r i ≤ R)\n    (A : J → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)\n    (c : ℝ) (hc : ∀ k, (A k).trace.re = c)\n    (truth : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (htruth : truth ∈ mpoFeasible (n+1) d r)\n    (p : J → ℝ) (hprob : p = fun k => born (A k) truth)\n    (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1) {M : ℕ} (hM : 0 < M)\n    (estimate : (Fin M → J) → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hadm : ∀ x, estimate x ∈ mpoFeasible (n+1) d r)\n    (hfit : ∀ x, IsMinOn (fitLoss A (fun k => empiricalResidual p x k + p k))\n      (mpoFeasible (n+1) d r) (estimate x))\n    {γmin γmax β : ℝ} (hγmin : 0 < γmin) (hβ : 0 ≤ β)\n    (hlo : ∀ k, γmin ≤ (Fintype.card J : ℝ) * p k)\n    (hhi : ∀ k, (Fintype.card J : ℝ) * p k ≤ γmax)\n    (hcoherence : ∀ Y : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ,\n      Y.IsHermitian → Y.trace = 0 → ‖Y‖ = 1 → HasMpoBondProfile (fun i => 4*r i+1) Y →\n      ∀ k, (Fintype.card J : ℝ) * |born (A k) Y| ≤ β)\n    (hcount : 128 * γmax * (n+1 : ℝ) * (d : ℝ)^2 * (R : ℝ)^2 *\n      Real.log (n+1 : ℝ) * β^2 ≤ (M : ℝ) * (Real.log 2)^2 * γmin^2) :\n    (∑ x : Fin M → J, if\n      16 * Real.sqrt (32 * γmax * (n+1 : ℝ) * (d : ℝ)^2 * (R : ℝ)^2 * Real.log (n+1 : ℝ) / M) <\n        ‖estimate x - truth‖ then ∏ j, p (x j) else 0) ≤\n      Real.exp (-(8 * (n+1 : ℝ) * (d : ℝ)^2 * (R : ℝ)^2 * Real.log (n+1 : ℝ)))",
+          "note": "Theorem 1, with explicit constants in the normalized Born-frequency parameters, for n+1 ≥ 2 sites. The factor representations used by the concentration argument are derived from the feasible set."
+        }
+      ]
     },
     {
       "id": "c005",
@@ -246,10 +253,56 @@
         }
       ],
       "gap": ""
+    },
+    {
+      "id": "c016",
+      "locator": "Appendix C, Eq. (42) and the paragraph that follows",
+      "statement": "An MPO of Frobenius norm at most one can be represented with the same bond dimensions, each interior left unfolding having spectral norm at most one and the last left unfolding having Frobenius norm at most one.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_unit_factors",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CanonicalChain",
+          "statement": "theorem exists_mpo_unit_factors {n d : ℕ} (hn : 0 < n) {r : Fin (n+1) → ℕ}\n    (T : MpoFactors n d r) (hleft : r 0 = 1) (hright : r (Fin.last n) = 1)\n    (hT : frobeniusUnfold (mpoMatrix T) ≤ 1) :\n    ∃ S : MpoFactors n d r, mpoMatrix S = mpoMatrix T ∧ ∀ i, mpoFactorNorm i (S i) ≤ 1",
+          "note": "For an MPO of Frobenius norm at most one, the same bonds admit a representation whose actual site norms are at most one."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c017",
+      "locator": "Sec. III, paragraph following Eq. (18), and Appendix C, Eq. (40)",
+      "statement": "The difference of two MPOs on the same bond profile has a representation with each interior bond dimension at most twice the corresponding original dimension.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_canonical_difference",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RankClosure",
+          "statement": "theorem exists_mpo_canonical_difference {n d : ℕ} {r s : Fin (n+2) → ℕ}\n    (T : MpoFactors (n+1) d r) (U : MpoFactors (n+1) d s) :\n    ∃ S : MpoFactors (n+1) d (sumUnitProfile r s),\n      mpoMatrix T - mpoMatrix U = ‖mpoMatrix T - mpoMatrix U‖ • mpoMatrix S ∧\n      ∀ i, mpoFactorNorm i (S i) ≤ 1",
+          "note": "The normalized difference is represented on the sum profile and its factors can be made admissible without further increasing any bond."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c018",
+      "locator": "Sec. III, paragraph following Eq. (18), and Appendix C, Eqs. (48)–(49)",
+      "statement": "Taking the Hermitian part and removing its trace increases each interior MPO bond dimension to at most twice that dimension plus one. Rescaling the result preserves this bound.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.unitCentered_has_mpoBondProfile",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RankClosure",
+          "statement": "theorem unitCentered_has_mpoBondProfile {n d : ℕ} {r : Fin (n+2) → ℕ}\n    (T : MpoFactors (n+1) d r) :\n    HasMpoBondProfile (fun i => 2*r i+1) (unitCentered (mpoMatrix T))",
+          "note": "Hermitian symmetrization doubles each interior bond cap and trace removal adds one. Normalization keeps this cap, including at zero."
+        }
+      ],
+      "gap": ""
     }
   ],
   "evidence": {
-    "lean_commit": "605a3ee7d1d12823f4576d8cf7ba2d13a0bfe16c",
-    "consumer_path": "verification/MpoOpenChainConsumer.lean"
+    "lean_commit": "07fc87d46e04d44c7c41915d65b6a189d038add4",
+    "consumer_path": "verification/MpoCanonicalConsumer.lean",
+    "scope": "Theorem 1 and Eq. (19) are proved for chains of at least two sites and positive minimum Born probability. The finite measurement is represented by its two-copy moment identity, equal effect traces and categorical Born law. The global fit uses the source feasible set, and the coherence assumption uses the source's separate cap 4r_i+1 at each interior bond. Theorem 2 for general t-designs, the trace-norm estimate, and optimization guarantees remain open."
   }
 }

@@ -62,9 +62,16 @@
       "id": "c004",
       "locator": "Theorem 1, Eq. (19)",
       "statement": "A global constrained least-squares estimator with a 2-design measurement recovers the true MPO in Frobenius norm at the paper’s high-probability rate, with its stated Born probability parameters and sample threshold.",
-      "status": "open",
-      "gap": "The proof constructs the site cover, proves the full contraction estimate and derives the conditional statistical rate. Canonicalizing the actual normalized difference and closing the source coherence assumption in terms of the claimed bond caps remain open.",
-      "lean": []
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_two_design_sample_rate",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RecoveryScaling",
+          "statement": "theorem mpo_two_design_sample_rate {J : Type*} [Fintype J] [Nonempty J] [DecidableEq J]\n    {n d R : ℕ} (hn : 2 ≤ n+1) (hd : 0 < d) (hR₀ : 0 < R) (r : Fin (n+2) → ℕ)\n    (hR : ∀ i, r i ≤ R)\n    (A : J → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)\n    (c : ℝ) (hc : ∀ k, (A k).trace.re = c)\n    (truth : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (htruth : truth ∈ mpoFeasible (n+1) d r)\n    (p : J → ℝ) (hprob : p = fun k => born (A k) truth)\n    (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1) {M : ℕ} (hM : 0 < M)\n    (estimate : (Fin M → J) → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hadm : ∀ x, estimate x ∈ mpoFeasible (n+1) d r)\n    (hfit : ∀ x, IsMinOn (fitLoss A (fun k => empiricalResidual p x k + p k))\n      (mpoFeasible (n+1) d r) (estimate x))\n    {γmin γmax β : ℝ} (hγmin : 0 < γmin) (hβ : 0 ≤ β)\n    (hlo : ∀ k, γmin ≤ (Fintype.card J : ℝ) * p k)\n    (hhi : ∀ k, (Fintype.card J : ℝ) * p k ≤ γmax)\n    (hcoherence : ∀ Y : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ,\n      Y.IsHermitian → Y.trace = 0 → ‖Y‖ = 1 → HasMpoBondProfile (fun i => 4*r i+1) Y →\n      ∀ k, (Fintype.card J : ℝ) * |born (A k) Y| ≤ β)\n    (hcount : 128 * γmax * (n+1 : ℝ) * (d : ℝ)^2 * (R : ℝ)^2 *\n      Real.log (n+1 : ℝ) * β^2 ≤ (M : ℝ) * (Real.log 2)^2 * γmin^2) :\n    (∑ x : Fin M → J, if\n      16 * Real.sqrt (32 * γmax * (n+1 : ℝ) * (d : ℝ)^2 * (R : ℝ)^2 * Real.log (n+1 : ℝ) / M) <\n        ‖estimate x - truth‖ then ∏ j, p (x j) else 0) ≤\n      Real.exp (-(8 * (n+1 : ℝ) * (d : ℝ)^2 * (R : ℝ)^2 * Real.log (n+1 : ℝ)))",
+          "note": "Theorem 1, with explicit constants in the normalized Born-frequency parameters, for n+1 ≥ 2 sites. The factor representations used by the concentration argument are derived from the feasible set."
+        }
+      ]
     },
     {
       "id": "c005",
@@ -244,6 +251,51 @@
           "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.OpenChainNorm",
           "statement": "theorem mpoMatrix_norm_le_one {n d : ℕ} (hn : 0 < n) {r : Fin (n+1) → ℕ}\n    (T : MpoFactors n d r) (hleft : r 0 = 1) (hright : r (Fin.last n) = 1)\n    (hunit : ∀ i, mpoFactorNorm i (T i) ≤ 1) : frobeniusUnfold (mpoMatrix T) ≤ 1",
           "note": "The complete chain is Frobenius contractive under the paper's site bounds."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c016",
+      "locator": "Appendix C, Eq. (42) and the paragraph that follows",
+      "statement": "An MPO of Frobenius norm at most one can be represented with the same bond dimensions, each interior left unfolding having spectral norm at most one and the last left unfolding having Frobenius norm at most one.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_unit_factors",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CanonicalChain",
+          "statement": "theorem exists_mpo_unit_factors {n d : ℕ} (hn : 0 < n) {r : Fin (n+1) → ℕ}\n    (T : MpoFactors n d r) (hleft : r 0 = 1) (hright : r (Fin.last n) = 1)\n    (hT : frobeniusUnfold (mpoMatrix T) ≤ 1) :\n    ∃ S : MpoFactors n d r, mpoMatrix S = mpoMatrix T ∧ ∀ i, mpoFactorNorm i (S i) ≤ 1",
+          "note": "For an MPO of Frobenius norm at most one, the same bonds admit a representation whose actual site norms are at most one."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c017",
+      "locator": "Sec. III, paragraph following Eq. (18), and Appendix C, Eq. (40)",
+      "statement": "The difference of two MPOs on the same bond profile has a representation with each interior bond dimension at most twice the corresponding original dimension.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_canonical_difference",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RankClosure",
+          "statement": "theorem exists_mpo_canonical_difference {n d : ℕ} {r s : Fin (n+2) → ℕ}\n    (T : MpoFactors (n+1) d r) (U : MpoFactors (n+1) d s) :\n    ∃ S : MpoFactors (n+1) d (sumUnitProfile r s),\n      mpoMatrix T - mpoMatrix U = ‖mpoMatrix T - mpoMatrix U‖ • mpoMatrix S ∧\n      ∀ i, mpoFactorNorm i (S i) ≤ 1",
+          "note": "The normalized difference is represented on the sum profile and its factors can be made admissible without further increasing any bond."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c018",
+      "locator": "Sec. III, paragraph following Eq. (18), and Appendix C, Eqs. (48)–(49)",
+      "statement": "Taking the Hermitian part and removing its trace increases each interior MPO bond dimension to at most twice that dimension plus one. Rescaling the result preserves this bound.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.unitCentered_has_mpoBondProfile",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RankClosure",
+          "statement": "theorem unitCentered_has_mpoBondProfile {n d : ℕ} {r : Fin (n+2) → ℕ}\n    (T : MpoFactors (n+1) d r) :\n    HasMpoBondProfile (fun i => 2*r i+1) (unitCentered (mpoMatrix T))",
+          "note": "Hermitian symmetrization doubles each interior bond cap and trace removal adds one. Normalization keeps this cap, including at zero."
         }
       ],
       "gap": ""
@@ -519,10 +571,270 @@
         "statement": "theorem mpo_recovery_rate_with_factor_bounds {J : Type*} [Fintype J] [Nonempty J] [DecidableEq J]\n    {n d R : ℕ} (hn : 0 < n) (hd : 0 < d) (hR₀ : 0 < R) (r s : Fin (n + 1) → ℕ)\n    (hR : ∀ i, s i ≤ R)\n    (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)\n    (c : ℝ) (hc : ∀ k, (A k).trace.re = c)\n    (truth : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (htruth : truth ∈ mpoFeasible n d r)\n    (p : J → ℝ) (hprob : p = fun k => born (A k) truth)\n    (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1) {M : ℕ} (hM : 0 < M)\n    (estimate : (Fin M → J) → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (hadm : ∀ x, estimate x ∈ mpoFeasible n d r)\n    (hfit : ∀ x, IsMinOn (fitLoss A (fun k => empiricalResidual p x k + p k))\n      (mpoFeasible n d r) (estimate x))\n    (select : (Fin M → J) → MpoFactors n d s)\n    (hrep : ∀ x, estimate x - truth = ‖estimate x - truth‖ • mpoMatrix (select x))\n    (hselect : ∀ x i, mpoFactorNorm i (select x i) ≤ 1)\n    (hsleft : s 0 = 1) (hsright : s (Fin.last n) = 1)\n    {pMin pMax B : ℝ} (hpMin : 0 < pMin) (hB : 0 ≤ B)\n    (hlo : ∀ k, pMin ≤ p k) (hhi : ∀ k, p k ≤ pMax)\n    (hpoint : ∀ T : MpoFactors n d s, (∀ i, mpoFactorNorm i (T i) ≤ 1) →\n      ∀ k, born (A k) (unitCentered (mpoMatrix T)) ≤ B)\n    (hcount : 2 * pMax * mpoEntropy n d R * B^2 ≤\n      (M : ℝ) * (Real.log 2)^2 * pMin^2 * designScale (Fin n → Fin d) J) :\n    (∑ x : Fin M → J, if\n      4 * Real.sqrt (8 * pMax * mpoEntropy n d R / ((M : ℝ) * designScale (Fin n → Fin d) J)) <\n        ‖estimate x - truth‖ then ∏ j, p (x j) else 0) ≤ Real.exp (-mpoEntropy n d R)",
         "note": "The entropy-adjusted sample threshold yields the Frobenius radius and exponential failure bound for the actual constrained least-squares estimator, assuming that normalized differences have admissible factors."
       }
+    },
+    {
+      "id": "s028",
+      "note": "Reshaping a suffix into columns preserves its Frobenius norm.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.frobeniusUnfold_mpoSuffixColumns",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.OpenChainNorm",
+        "statement": "theorem frobeniusUnfold_mpoSuffixColumns {n d l r : ℕ}\n    (S : Matrix ((Fin n → Fin d × Fin d) × Fin l) (Fin r) ℂ) :\n    frobeniusUnfold (mpoSuffixColumns S) = frobeniusUnfold S",
+        "note": "Reshaping a suffix into columns preserves its Frobenius norm."
+      }
+    },
+    {
+      "id": "s029",
+      "note": "The open contraction has the Frobenius norm of the first unfolding multiplying the reshaped remaining chain.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.frobeniusUnfold_open_succ",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.OpenChainNorm",
+        "statement": "theorem frobeniusUnfold_open_succ {n d : ℕ} {r : Fin (n+2) → ℕ}\n    (T : MpoFactors (n+1) d r) :\n    frobeniusUnfold (mpoOpenMatrix (n+1) d r T) =\n      frobeniusUnfold (unfoldSite (T 0) *\n        mpoSuffixColumns (mpoOpenMatrix n d (fun i => r i.succ) (fun i => T i.succ)))",
+        "note": "The open contraction has the Frobenius norm of the first unfolding multiplying the reshaped remaining chain."
+      }
+    },
+    {
+      "id": "s030",
+      "note": "A one-site contraction has the Frobenius norm of its only unfolding.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.frobeniusUnfold_open_one",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.OpenChainNorm",
+        "statement": "theorem frobeniusUnfold_open_one {d : ℕ} {r : Fin 2 → ℕ}\n    (T : MpoFactors 1 d r) :\n    frobeniusUnfold (mpoOpenMatrix 1 d r T) = frobeniusUnfold (unfoldSite (T 0))",
+        "note": "A one-site contraction has the Frobenius norm of its only unfolding."
+      }
+    },
+    {
+      "id": "s031",
+      "note": "Summing an open contraction over the two boundary indices recovers the unrestricted contraction in the existing MPO definition.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix_eq_sum_open",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.OpenChainNorm",
+        "statement": "theorem mpoMatrix_eq_sum_open {n d : ℕ} {r : Fin (n+1) → ℕ} (T : MpoFactors n d r)\n    (a b : Fin n → Fin d) :\n    mpoMatrix T a b = ∑ u : Fin (r 0), ∑ v : Fin (r (Fin.last n)),\n      mpoOpenMatrix n d r T ((fun i => (a i,b i)),u) v",
+        "note": "Summing an open contraction over the two boundary indices recovers the unrestricted contraction in the existing MPO definition."
+      }
+    },
+    {
+      "id": "s032",
+      "note": "With dimension-one endpoints, equality of open contractions implies equality of the closed MPO matrices.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix_eq_of_open_eq",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.OpenChainNorm",
+        "statement": "theorem mpoMatrix_eq_of_open_eq {n d : ℕ} {r : Fin (n+1) → ℕ}\n    (U T : MpoFactors n d r) (hleft : r 0 = 1) (hright : r (Fin.last n) = 1)\n    (hopen : mpoOpenMatrix n d r U = mpoOpenMatrix n d r T) :\n    mpoMatrix U = mpoMatrix T",
+        "note": "With dimension-one endpoints, equality of open contractions implies equality of the closed MPO matrices."
+      }
+    },
+    {
+      "id": "s033",
+      "note": "An arbitrary rectangular unfolding admits a contractive left factor and a square transfer on the same right-bond space. The transfer preserves the Frobenius norm of the original action on every suffix matrix.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_canonical_site_factor",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CanonicalSite",
+        "statement": "theorem exists_canonical_site_factor {l m : Type*} [Fintype l] [Fintype m] [DecidableEq m]\n    (A : Matrix l m ℂ) :\n    ∃ (Q : Matrix l m ℂ) (C : Matrix m m ℂ), Q * C = A ∧ spectralUnfold Q ≤ 1 ∧\n      ∀ {n : Type*} [Fintype n] (B : Matrix m n ℂ),\n        frobeniusUnfold (C * B) = frobeniusUnfold (A * B)",
+        "note": "An arbitrary rectangular unfolding admits a contractive left factor and a square transfer on the same right-bond space. The transfer preserves the Frobenius norm of the original action on every suffix matrix."
+      }
+    },
+    {
+      "id": "s034",
+      "note": "Every open MPO has a left-canonical representation on the same bond profile, with the terminal Frobenius norm equal to the full contraction norm.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpoOpen_left_canonical",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.CanonicalChain",
+        "statement": "theorem exists_mpoOpen_left_canonical {n d : ℕ} (hn : 0 < n) (r : Fin (n+1) → ℕ)\n    (T : MpoFactors n d r) :\n    ∃ S : MpoFactors n d r, mpoOpenMatrix n d r S = mpoOpenMatrix n d r T ∧\n      (∀ i : Fin n, (i : ℕ) + 1 < n → spectralUnfold (unfoldSite (S i)) ≤ 1) ∧\n      (∀ i : Fin n, (i : ℕ) + 1 = n →\n        frobeniusUnfold (unfoldSite (S i)) = frobeniusUnfold (mpoOpenMatrix n d r T))",
+        "note": "Every open MPO has a left-canonical representation on the same bond profile, with the terminal Frobenius norm equal to the full contraction norm."
+      }
+    },
+    {
+      "id": "s035",
+      "note": "Multiplying the first site's factors scales the contracted matrix without changing the bond profile.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_scale",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorOperations",
+        "statement": "theorem exists_mpo_scale {n d : ℕ} {r : Fin (n+2) → ℕ}\n    (c : ℂ) (T : MpoFactors (n+1) d r) :\n    ∃ S : MpoFactors (n+1) d r, mpoMatrix S = c • mpoMatrix T",
+        "note": "Multiplying the first site's factors scales the contracted matrix without changing the bond profile."
+      }
+    },
+    {
+      "id": "s036",
+      "note": "Adjoining the contracted matrix swaps each site's physical indices and conjugates each factor entry, without changing any bond dimension.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_adjoint",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorOperations",
+        "statement": "theorem exists_mpo_adjoint {n d : ℕ} {r : Fin (n+1) → ℕ}\n    (T : MpoFactors n d r) :\n    ∃ S : MpoFactors n d r, mpoMatrix S = (mpoMatrix T).conjTranspose",
+        "note": "Adjoining the contracted matrix swaps each site's physical indices and conjugates each factor entry, without changing any bond dimension."
+      }
+    },
+    {
+      "id": "s037",
+      "note": "The identity has an MPO representation with every bond of dimension one.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_identity",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorOperations",
+        "statement": "theorem exists_mpo_identity (n d : ℕ) :\n    ∃ S : MpoFactors n d (fun _ => 1), mpoMatrix S = (1 : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)",
+        "note": "The identity has an MPO representation with every bond of dimension one."
+      }
+    },
+    {
+      "id": "s038",
+      "note": "The open contraction of block-diagonal site factors has the original open contractions as its diagonal blocks and zero cross blocks.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpoOpen_blockFactors",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.BlockFactors",
+        "statement": "theorem mpoOpen_blockFactors {n d : ℕ} {r s : Fin (n+1) → ℕ}\n    (T : MpoFactors n d r) (U : MpoFactors n d s) (a : Fin n → Fin d × Fin d) :\n    (∀ u : Fin (r 0), ∀ v : Fin (r (Fin.last n)),\n      mpoOpenMatrix n d (fun i => r i + s i) (mpoBlockFactors T U)\n        (a,u.castAdd (s 0)) (v.castAdd (s (Fin.last n))) = mpoOpenMatrix n d r T (a,u) v) ∧\n    (∀ u : Fin (r 0), ∀ v : Fin (s (Fin.last n)),\n      mpoOpenMatrix n d (fun i => r i + s i) (mpoBlockFactors T U)\n        (a,u.castAdd (s 0)) (v.natAdd (r (Fin.last n))) = 0) ∧\n    (∀ u : Fin (s 0), ∀ v : Fin (r (Fin.last n)),\n      mpoOpenMatrix n d (fun i => r i + s i) (mpoBlockFactors T U)\n        (a,u.natAdd (r 0)) (v.castAdd (s (Fin.last n))) = 0) ∧\n    (∀ u : Fin (s 0), ∀ v : Fin (s (Fin.last n)),\n      mpoOpenMatrix n d (fun i => r i + s i) (mpoBlockFactors T U)\n        (a,u.natAdd (r 0)) (v.natAdd (r (Fin.last n))) = mpoOpenMatrix n d s U (a,u) v)",
+        "note": "The open contraction of block-diagonal site factors has the original open contractions as its diagonal blocks and zero cross blocks."
+      }
+    },
+    {
+      "id": "s039",
+      "note": "A left boundary can be collapsed to dimension one without changing the contracted matrix or any other bond.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_left_unit",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.BoundaryFactors",
+        "statement": "theorem exists_mpo_left_unit {n d : ℕ} {r : Fin (n+2) → ℕ}\n    (T : MpoFactors (n+1) d r) :\n    ∃ S : MpoFactors (n+1) d (leftUnitProfile r), mpoMatrix S = mpoMatrix T",
+        "note": "A left boundary can be collapsed to dimension one without changing the contracted matrix or any other bond."
+      }
+    },
+    {
+      "id": "s040",
+      "note": "The right endpoint of the collapsed profile has dimension one.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.rightUnitProfile_last",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.BoundaryFactors",
+        "statement": "theorem rightUnitProfile_last (n : ℕ) (r : Fin (n+1) → ℕ) :\n    rightUnitProfile n r (Fin.last n) = 1",
+        "note": "The right endpoint of the collapsed profile has dimension one."
+      }
+    },
+    {
+      "id": "s041",
+      "note": "Right boundary collapse preserves every other bond dimension.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.rightUnitProfile_of_ne_last",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.BoundaryFactors",
+        "statement": "theorem rightUnitProfile_of_ne_last {n : ℕ} (r : Fin (n+1) → ℕ) (i : Fin (n+1))\n    (hi : i ≠ Fin.last n) : rightUnitProfile n r i = r i",
+        "note": "Right boundary collapse preserves every other bond dimension."
+      }
+    },
+    {
+      "id": "s042",
+      "note": "The right boundary sum can be absorbed into the last site exactly.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_right_unit",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.BoundaryFactors",
+        "statement": "theorem exists_mpo_right_unit {n d : ℕ} {r : Fin (n+2) → ℕ}\n    (T : MpoFactors (n+1) d r) :\n    ∃ S : MpoFactors (n+1) d (rightUnitProfile (n+1) r), mpoMatrix S = mpoMatrix T",
+        "note": "The right boundary sum can be absorbed into the last site exactly."
+      }
+    },
+    {
+      "id": "s043",
+      "note": "Adding the site blocks adds the unrestricted contracted matrices.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix_blockFactors",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorSum",
+        "statement": "theorem mpoMatrix_blockFactors {n d : ℕ} {r s : Fin (n+1) → ℕ}\n    (T : MpoFactors n d r) (U : MpoFactors n d s) :\n    mpoMatrix (mpoBlockFactors T U) = mpoMatrix T + mpoMatrix U",
+        "note": "Adding the site blocks adds the unrestricted contracted matrices."
+      }
+    },
+    {
+      "id": "s044",
+      "note": "The sum profile has a unit left boundary.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.sumUnitProfile_zero",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorSum",
+        "statement": "theorem sumUnitProfile_zero {n : ℕ} (r s : Fin (n+2) → ℕ) : sumUnitProfile r s 0 = 1",
+        "note": "The sum profile has a unit left boundary."
+      }
+    },
+    {
+      "id": "s045",
+      "note": "The sum profile has a unit right boundary.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.sumUnitProfile_last",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorSum",
+        "statement": "theorem sumUnitProfile_last {n : ℕ} (r s : Fin (n+2) → ℕ) :\n    sumUnitProfile r s (Fin.last (n+1)) = 1",
+        "note": "The sum profile has a unit right boundary."
+      }
+    },
+    {
+      "id": "s046",
+      "note": "Away from the boundaries the dimensions add exactly.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.sumUnitProfile_internal",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorSum",
+        "statement": "theorem sumUnitProfile_internal {n : ℕ} (r s : Fin (n+2) → ℕ) (i : Fin (n+2))\n    (hzero : i ≠ 0) (hlast : i ≠ Fin.last (n+1)) : sumUnitProfile r s i = r i + s i",
+        "note": "Away from the boundaries the dimensions add exactly."
+      }
+    },
+    {
+      "id": "s047",
+      "note": "Pointwise profile caps give an additive cap for the sum.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.sumUnitProfile_le",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorSum",
+        "statement": "theorem sumUnitProfile_le {n R S : ℕ} (r s : Fin (n+2) → ℕ) (h : 0 < R + S)\n    (hr : ∀ i, r i ≤ R) (hs : ∀ i, s i ≤ S) (i : Fin (n+2)) :\n    sumUnitProfile r s i ≤ R + S",
+        "note": "Pointwise profile caps give an additive cap for the sum."
+      }
+    },
+    {
+      "id": "s048",
+      "note": "There are actual MPO factors for the matrix sum on the explicit sum profile.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_sum",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorSum",
+        "statement": "theorem exists_mpo_sum {n d : ℕ} {r s : Fin (n+2) → ℕ}\n    (T : MpoFactors (n+1) d r) (U : MpoFactors (n+1) d s) :\n    ∃ S : MpoFactors (n+1) d (sumUnitProfile r s), mpoMatrix S = mpoMatrix T + mpoMatrix U",
+        "note": "There are actual MPO factors for the matrix sum on the explicit sum profile."
+      }
+    },
+    {
+      "id": "s049",
+      "note": "A representation within one cap also lies within a larger pointwise cap.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.HasMpoBondProfile.mono",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RankClosure",
+        "statement": "theorem HasMpoBondProfile.mono {n d : ℕ} {cap cap' : Fin (n+1) → ℕ}\n    {X : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ}\n    (h : HasMpoBondProfile cap X) (hcap : ∀ i, cap i ≤ cap' i) :\n    HasMpoBondProfile cap' X",
+        "note": "A representation within one cap also lies within a larger pointwise cap."
+      }
+    },
+    {
+      "id": "s050",
+      "note": "Real scaling preserves the bond profile.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_real_scale",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RankClosure",
+        "statement": "theorem exists_mpo_real_scale {n d : ℕ} {r : Fin (n+2) → ℕ}\n    (c : ℝ) (T : MpoFactors (n+1) d r) :\n    ∃ S : MpoFactors (n+1) d r, mpoMatrix S = c • mpoMatrix T",
+        "note": "Real scaling preserves the bond profile."
+      }
+    },
+    {
+      "id": "s051",
+      "note": "Matrix differences have exactly the same constructive profile cap as sums.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.exists_mpo_sub",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RankClosure",
+        "statement": "theorem exists_mpo_sub {n d : ℕ} {r s : Fin (n+2) → ℕ}\n    (T : MpoFactors (n+1) d r) (U : MpoFactors (n+1) d s) :\n    ∃ S : MpoFactors (n+1) d (sumUnitProfile r s), mpoMatrix S = mpoMatrix T - mpoMatrix U",
+        "note": "Matrix differences have exactly the same constructive profile cap as sums."
+      }
+    },
+    {
+      "id": "s052",
+      "note": "A uniform bond cap R becomes at most 2R+1 under centering.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.unitCentered_has_mpoBondCap",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.RankClosure",
+        "statement": "theorem unitCentered_has_mpoBondCap {n d R : ℕ} {r : Fin (n+2) → ℕ}\n    (T : MpoFactors (n+1) d r) (hr : ∀ i, r i ≤ R) :\n    HasMpoBondCap (2*R+1) (unitCentered (mpoMatrix T))",
+        "note": "A uniform bond cap R becomes at most 2R+1 under centering."
+      }
+    },
+    {
+      "id": "s053",
+      "note": "The two-design recovery bound uses only the actual low-bond constraint. The pointwise 2rᵢ and 4rᵢ+1 caps for normalized differences and centered coherence are constructed from the factors of the truth and the estimate.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_two_design_recovery",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.TwoDesignRecovery",
+        "statement": "theorem mpo_two_design_recovery {J : Type*} [Fintype J] [Nonempty J] [DecidableEq J]\n    {n d R : ℕ} (hd : 0 < d) (hR₀ : 0 < R) (r : Fin (n+2) → ℕ)\n    (hR : ∀ i, r i ≤ R)\n    (A : J → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)\n    (c : ℝ) (hc : ∀ k, (A k).trace.re = c)\n    (truth : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (htruth : truth ∈ mpoFeasible (n+1) d r)\n    (p : J → ℝ) (hprob : p = fun k => born (A k) truth)\n    (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1) {M : ℕ} (hM : 0 < M)\n    (estimate : (Fin M → J) → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hadm : ∀ x, estimate x ∈ mpoFeasible (n+1) d r)\n    (hfit : ∀ x, IsMinOn (fitLoss A (fun k => empiricalResidual p x k + p k))\n      (mpoFeasible (n+1) d r) (estimate x))\n    {pMin pMax B : ℝ} (hpMin : 0 < pMin) (hB : 0 ≤ B)\n    (hlo : ∀ k, pMin ≤ p k) (hhi : ∀ k, p k ≤ pMax)\n    (hcoherence : ∀ Y : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ,\n      Y.IsHermitian → Y.trace = 0 → ‖Y‖ = 1 → HasMpoBondProfile (fun i => 4*r i+1) Y →\n      ∀ k, |born (A k) Y| ≤ B)\n    (hcount : 2 * pMax * mpoEntropy (n+1) d (2*R) * B^2 ≤\n      (M : ℝ) * (Real.log 2)^2 * pMin^2 * designScale (Fin (n+1) → Fin d) J) :\n    (∑ x : Fin M → J, if\n      4 * Real.sqrt (8 * pMax * mpoEntropy (n+1) d (2*R) /\n        ((M : ℝ) * designScale (Fin (n+1) → Fin d) J)) < ‖estimate x - truth‖\n      then ∏ j, p (x j) else 0) ≤ Real.exp (-mpoEntropy (n+1) d (2*R))",
+        "note": "The two-design recovery bound uses only the actual low-bond constraint. The pointwise 2rᵢ and 4rᵢ+1 caps for normalized differences and centered coherence are constructed from the factors of the truth and the estimate."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48651498896 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, lint, a two-site ordinary consumer and a separate axiom audit passed. Hosted joint validation is pending."
   }
 }
