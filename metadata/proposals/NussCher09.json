@@ -26,9 +26,16 @@
       "id": "c002",
       "locator": "Theorem 2.2 and Eq. (9)",
       "statement": "For any sequence of projection tests on tensor copies of two finite-dimensional density operators, the limit inferior of the logarithmic error probability divided by the number of copies is at least the infimum over s in [0,1] of the logarithm of the trace of ρ₀^(1−s)ρ₁^s.",
-      "status": "open",
-      "lean": [],
-      "gap": "The finite classical bounds include disjoint supports and an explicit tilted lower estimate on a positive alphabet. The common-support reduction, optimal tilt signs and logarithmic limit remain open. The general measurable-space Theorem 2.1 also remains open."
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.QuantumLimit",
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.symmetric_chernoff_lower",
+          "statement": "theorem symmetric_chernoff_lower {I : Type*} [Fintype I] [DecidableEq I]\n    (ρ σ : {A : Matrix I I ℂ // A.PosSemidef ∧ A.trace = 1})\n    (P : (n : ℕ) → Matrix (CopyIndex I n) (CopyIndex I n) ℂ)\n    (hP : ∀ n, (P n)ᴴ = P n) (hPP : ∀ n, P n * P n = P n) :\n    ENNReal.log (ENNReal.ofReal (sInf\n      ((fun s : ℝ => (Matrix.trace ((ρ : Matrix I I ℂ) ^ (1 - s) *\n        (σ : Matrix I I ℂ) ^ s)).re) '' Icc 0 1))) ≤\n      liminf (fun n => logRiskRate (projectionRisk ρ σ n (P n)) n) atTop",
+          "note": "The normalized log equal-prior projection error for any sequence of tensor-copy tests is asymptotically at least the logarithm of the actual operator-power moment infimum. The extended-real rate includes zero error."
+        }
+      ],
+      "gap": ""
     },
     {
       "id": "c003",
@@ -72,7 +79,22 @@
       "statement": "The normalized logarithmic equal-prior optimal error for independent copies of two probability measures converges to the logarithm of their Chernoff moment infimum, including when the two supports differ.",
       "status": "open",
       "lean": [],
-      "gap": "The finite classical bounds include disjoint supports and an explicit tilted lower estimate on a positive alphabet. The common-support reduction, optimal tilt signs and logarithmic limit remain open. The general measurable-space Theorem 2.1 also remains open."
+      "gap": "The finite-alphabet instance, including unequal and disjoint supports, is proved in c006. The general measurable-space form of Theorem 2.1 remains open."
+    },
+    {
+      "id": "c006",
+      "locator": "Theorem 2.1, Eq. (8), finite-alphabet instance",
+      "statement": "On a finite alphabet, the log equal-prior Bayes risk divided by the number of independent observations converges to the log Chernoff moment infimum. This includes probability distributions with unequal or disjoint supports.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalLimit",
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.finite_chernoff_extended",
+          "statement": "theorem finite_chernoff_extended {I : Type*} [Fintype I] (p q : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)\n    {k : ℝ} (hk : 0 < k) :\n    Tendsto (fun n : ℕ => logRiskRate (k * productOverlap p q n) n) atTop\n      (𝓝 (ENNReal.log (ENNReal.ofReal (sInf (chernoffMass p q '' Icc 0 1)))))",
+          "note": "The finite product-risk exponent converges to the logarithm of the Chernoff moment infimum, including unequal and disjoint supports. The factor 1/2 yields the exact classical Bayes risk by the half-overlap formula."
+        }
+      ],
+      "gap": ""
     }
   ],
   "supplemental_results": [
@@ -315,10 +337,160 @@
         "statement": "theorem productOverlap_ge_tilted {I : Type*} [Fintype I] (p q r : I → ℝ)\n    (hp : ∀ i, 0 < p i) (hq : ∀ i, 0 < q i) (hr : ∀ i, 0 ≤ r i)\n    (hmass : ∑ i, r i = 1) {s M a : ℝ} (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1)\n    (hM : 0 ≤ M) (ha : 0 < a) (hTilt : ∀ i, M * r i = p i ^ (1 - s) * q i ^ s)\n    (n : ℕ) :\n    let u := fun i => Real.log (q i) - Real.log (p i)\n    let m := ∑ i, r i * u i\n    let v := ∑ i, r i * (u i - m) ^ 2\n    s * m ≤ 0 → -(1 - s) * m ≤ 0 →\n      Real.exp (-a) * M ^ n * (1 - (n : ℝ) * v / a ^ 2) ≤ productOverlap p q n",
         "note": "With a normalized tilt and the two mean sign conditions, an explicit variance correction bounds the overlap from below."
       }
+    },
+    {
+      "id": "s025",
+      "note": "A finite product of nonnegative masses is nonnegative.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.copyWeight_nonneg",
+        "statement": "theorem copyWeight_nonneg {I : Type*} {a : I → ℝ} (ha : ∀ i, 0 ≤ a i) (n : ℕ)\n    (i : CopyIndex I n) : 0 ≤ copyWeight a n i",
+        "note": "A finite product of nonnegative masses is nonnegative."
+      }
+    },
+    {
+      "id": "s026",
+      "note": "The half-overlap risk is attained by a likelihood-comparison test and lower-bounds the risk of every randomized classical test.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.classical_risk_isLeast",
+        "statement": "theorem classical_risk_isLeast {I : Type*} [Fintype I] (p q : I → ℝ) (n : ℕ) :\n    IsLeast {r | ∃ t : CopyIndex.{u,u} I n → ℝ, (∀ x, t x ∈ Set.Icc (0 : ℝ) 1) ∧\n      classicalTestRisk p q n t = r} (productOverlap p q n / 2)",
+        "note": "The half-overlap risk is attained by a likelihood-comparison test and lower-bounds the risk of every randomized classical test."
+      }
+    },
+    {
+      "id": "s027",
+      "note": "The derivative of the common positive-support moment is the unnormalized tilted log-likelihood mean.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.OptimalTilt",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.hasDerivAt_chernoffMass",
+        "statement": "theorem hasDerivAt_chernoffMass {I : Type*} [Fintype I] (p q : I → ℝ) (hp : ∀ i, 0 < p i) (hq : ∀ i, 0 < q i)\n    (s : ℝ) : HasDerivAt (chernoffMass p q)\n      (∑ i, (p i ^ (1 - s) * q i ^ s) * (Real.log (q i) - Real.log (p i))) s",
+        "note": "The derivative of the common positive-support moment is the unnormalized tilted log-likelihood mean."
+      }
+    },
+    {
+      "id": "s028",
+      "note": "At a minimizing tilt, the two scaled log-likelihood means have the required nonpositive signs, including endpoint minima.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.OptimalTilt",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.optimal_tilt_signs",
+        "statement": "theorem optimal_tilt_signs {I : Type*} [Fintype I] (p q : I → ℝ) (hp : ∀ i, 0 < p i) (hq : ∀ i, 0 < q i)\n    {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (hmin : IsMinOn (chernoffMass p q) (Icc 0 1) s)\n    (hM : 0 < chernoffMass p q s) :\n    let m := (∑ i, (p i ^ (1 - s) * q i ^ s) * (Real.log (q i) - Real.log (p i))) /\n      chernoffMass p q s\n    s * m ≤ 0 ∧ -(1 - s) * m ≤ 0",
+        "note": "At a minimizing tilt, the two scaled log-likelihood means have the required nonpositive signs, including endpoint minima."
+      }
+    },
+    {
+      "id": "s029",
+      "note": "Restricting both measures along an embedding to a smaller outcome alphabet cannot increase their product overlap.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.CommonSupport",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.productOverlap_mono_embed",
+        "statement": "theorem productOverlap_mono_embed {I J : Type*} [Fintype I] [Fintype J] (p q : I → ℝ)\n    (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i) (f : J ↪ I) (n : ℕ) :\n    productOverlap (p ∘ f) (q ∘ f) n ≤ productOverlap p q n",
+        "note": "Restricting both measures along an embedding to a smaller outcome alphabet cannot increase their product overlap."
+      }
+    },
+    {
+      "id": "s030",
+      "note": "Inside the tilt interval the full Chernoff moment is exactly the moment restricted to outcomes with positive probability under both laws.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.CommonSupport",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.chernoffMass_on_support",
+        "statement": "theorem chernoffMass_on_support {I : Type*} [Fintype I] (p q : I → ℝ) (hp : ∀ i, 0 ≤ p i)\n    (hq : ∀ i, 0 ≤ q i) {s : ℝ} (hs₀ : 0 < s) (hs₁ : s < 1) :\n    let J := CommonSupport p q\n    let _ : Fintype J := Fintype.ofFinite J\n    chernoffMass (fun i : J => p i) (fun i : J => q i) s = chernoffMass p q s",
+        "note": "Inside the tilt interval the full Chernoff moment is exactly the moment restricted to outcomes with positive probability under both laws."
+      }
+    },
+    {
+      "id": "s031",
+      "note": "The restricted Chernoff moment is continuous across the closed tilt interval.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.CommonSupport",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.continuous_supportMoment",
+        "statement": "theorem continuous_supportMoment {I : Type*} [Fintype I] (p q : I → ℝ) : Continuous (supportMoment p q)",
+        "note": "The restricted Chernoff moment is continuous across the closed tilt interval."
+      }
+    },
+    {
+      "id": "s032",
+      "note": "The restricted moment to the copy-count power gives a uniform upper bound, including at limiting tilt endpoints.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.CommonSupport",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.productOverlap_le_supportMoment",
+        "statement": "theorem productOverlap_le_supportMoment {I : Type*} [Fintype I] (p q : I → ℝ) (hp : ∀ i, 0 ≤ p i)\n    (hq : ∀ i, 0 ≤ q i) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (n : ℕ) :\n    productOverlap p q n ≤ supportMoment p q s ^ n",
+        "note": "The restricted moment to the copy-count power gives a uniform upper bound, including at limiting tilt endpoints."
+      }
+    },
+    {
+      "id": "s033",
+      "note": "The minimum of the continuous common-support moment is attained on the closed parameter interval.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.CommonSupport",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.exists_supportMoment_min",
+        "statement": "theorem exists_supportMoment_min {I : Type*} [Fintype I] (p q : I → ℝ) :\n    ∃ s ∈ Icc (0 : ℝ) 1, IsMinOn (supportMoment p q) (Icc 0 1) s :=\n  isCompact_Icc.exists_isMinOn ⟨0, le_rfl, zero_le_one⟩ (continuous_supportMoment p q).continuousOn\n\nvariable [Fintype I]\n\n/-- If the laws have a common positive outcome, the moment restricted to the\ncommon support stays positive on the closed tilt interval. -/\ntheorem supportMoment_pos (p q : I → ℝ) (h : ∃ i, 0 < p i ∧ 0 < q i) (s : ℝ) :\n    0 < supportMoment p q s",
+        "note": "The minimum of the continuous common-support moment is attained on the closed parameter interval."
+      }
+    },
+    {
+      "id": "s034",
+      "note": "A nonempty common positive support gives a strictly positive restricted moment.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.CommonSupport",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.supportMoment_pos",
+        "statement": "theorem supportMoment_pos {I : Type*} [Fintype I] (p q : I → ℝ) (h : ∃ i, 0 < p i ∧ 0 < q i) (s : ℝ) :\n    0 < supportMoment p q s",
+        "note": "A nonempty common positive support gives a strictly positive restricted moment."
+      }
+    },
+    {
+      "id": "s035",
+      "note": "At an optimal tilt, nonempty common support gives a finite lower bound with an explicit one-copy variance correction.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.CommonSupport",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.exists_productOverlap_lower",
+        "statement": "theorem exists_productOverlap_lower {I : Type*} [Fintype I] (p q : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)\n    (hcommon : ∃ i, 0 < p i ∧ 0 < q i) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1)\n    (hmin : IsMinOn (supportMoment p q) (Icc 0 1) s) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) {a : ℝ}, 0 < a →\n      Real.exp (-a) * supportMoment p q s ^ n * (1 - (n : ℝ) * C / a ^ 2) ≤ productOverlap p q n",
+        "note": "At an optimal tilt, nonempty common support gives a finite lower bound with an explicit one-copy variance correction."
+      }
+    },
+    {
+      "id": "s036",
+      "note": "On nonempty common support the normalized finite classical Bayes log risk converges to the log restricted optimum.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalLimit",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.finite_chernoff_limit",
+        "statement": "theorem finite_chernoff_limit {I : Type*} [Fintype I] (p q : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)\n    (hcommon : ∃ i, 0 < p i ∧ 0 < q i) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1)\n    (hmin : IsMinOn (supportMoment p q) (Icc 0 1) s) :\n    Tendsto (fun n : ℕ => Real.log (productOverlap p q n / 2) / (n : ℝ)) atTop\n      (𝓝 (Real.log (supportMoment p q s)))",
+        "note": "On nonempty common support the normalized finite classical Bayes log risk converges to the log restricted optimum."
+      }
+    },
+    {
+      "id": "s037",
+      "note": "The common-support moment never exceeds the full moment, even at an endpoint where the full moment can jump.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalLimit",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.supportMoment_le_chernoffMass",
+        "statement": "theorem supportMoment_le_chernoffMass {I : Type*} [Fintype I] (p q : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)\n    (s : ℝ) : supportMoment p q s ≤ chernoffMass p q s",
+        "note": "The common-support moment never exceeds the full moment, even at an endpoint where the full moment can jump."
+      }
+    },
+    {
+      "id": "s038",
+      "note": "The restricted minimum equals the full moment infimum since the moments agree on interior tilts and the restricted moment is continuous.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalLimit",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.supportMoment_eq_inf",
+        "statement": "theorem supportMoment_eq_inf {I : Type*} [Fintype I] (p q : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)\n    {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (hm : IsMinOn (supportMoment p q) (Icc 0 1) s) :\n    supportMoment p q s = sInf (chernoffMass p q '' Icc 0 1)",
+        "note": "The restricted minimum equals the full moment infimum since the moments agree on interior tilts and the restricted moment is continuous."
+      }
+    },
+    {
+      "id": "s039",
+      "note": "The extended-real normalized log risk is monotone in the underlying risk.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.ClassicalLimit",
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.logRiskRate_mono",
+        "statement": "theorem logRiskRate_mono {a b : ℝ} (h : a ≤ b) (n : ℕ) : logRiskRate a n ≤ logRiskRate b n",
+        "note": "The extended-real normalized log risk is monotone in the underlying risk."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48592460649 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "The source modules and ordinary consumer passed local Lean checking. The joint CI includes the closed axiom and compiled v4 inventory checks."
   }
 }
