@@ -41,9 +41,22 @@
       "id": "c003",
       "locator": "Theorem 1, Eqs. (10)–(13), backward part",
       "statement": "The observed windows also determine the earlier readings back to the stated zero-eigenvalue cutoffs.",
-      "status": "open",
-      "lean": [],
-      "gap": "Backward determination up to the nilpotent cutoff remains open."
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence",
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.homodyne_to_cutoff",
+          "statement": "theorem homodyne_to_cutoff {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (T : Matrix N N ℝ) (b x y : N → ℝ) (t : ℕ)\n    (hdata : ∀ i < Fintype.card N, homodyne T b x (t + i) = homodyne T b y (t + i)) :\n    ∀ k, min (zeroCutoff T) t ≤ k → homodyne T b x k = homodyne T b y k",
+          "note": "The measured first-moment sequence is recovered from its finite window both forwards and backwards to the zero-root cutoff of the actual transfer matrix."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence",
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.homodyne_cov_to_cutoff",
+          "statement": "theorem homodyne_cov_to_cutoff {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (T A B : Matrix N N ℝ) (hA : A.IsSymm) (hB : B.IsSymm)\n    (b : N → ℝ) (t : ℕ) (hdata : ∀ i < (Fintype.card N + 1).choose 2,\n      homodyneCov T b A (t + i) = homodyneCov T b B (t + i)) :\n    ∀ k, min (zeroCutoff (covarianceTransfer T)) t ≤ k →\n      homodyneCov T b A k = homodyneCov T b B k",
+          "note": "The observed covariance sequence is recovered down to the zero-root cutoff of the actual symmetric-square evolution. The quadratic readout and independent covariance entries are formalized explicitly."
+        }
+      ],
+      "gap": ""
     },
     {
       "id": "c004",
@@ -80,10 +93,20 @@
         "statement": "theorem linear_signal_extension {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (T : Matrix N N ℝ) (signal : Matrix N N ℝ →ₗ[ℝ] ℝ)\n    (t k : ℕ) :\n    signal (T ^ (t + k)) = ∑ i ∈ Finset.range (Fintype.card N),\n      (X ^ k %ₘ T.charpoly).coeff i * signal (T ^ (t + i))",
         "note": "For a fixed transfer matrix, its characteristic polynomial gives a finite linear combination expressing any later scalar readout from a window of readouts beginning at the chosen time."
       }
+    },
+    {
+      "id": "s002",
+      "note": "A general finite-dimensional scalar readout propagates backwards to the nilpotent cutoff. The proof factors the exact minimal polynomial by its trailing power and uses the remaining nonzero constant coefficient.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence",
+        "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.linear_signal_to_cutoff",
+        "statement": "theorem linear_signal_to_cutoff {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N] (T : Matrix N N ℝ) (f g : Matrix N N ℝ →ₗ[ℝ] ℝ) (t : ℕ)\n    (hdata : ∀ i < Fintype.card N, f (T ^ (t + i)) = g (T ^ (t + i))) :\n    ∀ k, min (zeroCutoff T) t ≤ k → f (T ^ k) = g (T ^ k)",
+        "note": "A general finite-dimensional scalar readout propagates backwards to the nilpotent cutoff. The proof factors the exact minimal polynomial by its trailing power and uses the remaining nonzero constant coefficient."
+      }
     }
   ],
   "validation": {
     "status": "not_run",
-    "evidence": "The exact Lean module and ordinary consumer passed locally. Hosted joint CI checks the compiled claim bindings and project axiom closure."
+    "evidence": "Both complete ranges in Theorem 1 and the ordinary one-mode consumer passed local Lean. The fingerprinted CI verifies declarations, proofs and imports."
   }
 }
