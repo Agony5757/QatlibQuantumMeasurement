@@ -91,8 +91,10 @@ public import QatlibQuantumMeasurement.Papers.SeqTomog20.QubitRankOne
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNecessity
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNormalize
+public import QatlibQuantumMeasurement.Papers.StreamTomog24.Amplification
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.DiscretePOVM
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.ImplementationError
+public import QatlibQuantumMeasurement.Papers.StreamTomog24.RankMoment
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.SchurProbabilities
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.TraceAccuracy
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels
