@@ -33,12 +33,14 @@ public import QatlibQuantumMeasurement.Papers.MpoTomog24.CanonicalChain
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.CanonicalSite
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.ConstrainedMPO
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.CountConcentration
+public import QatlibQuantumMeasurement.Papers.MpoTomog24.DesignMomentTail
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.FactorCover
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.FactorOperations
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.FactorSum
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.FiniteScoreControl
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.MatrixScore
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.MeasurementIsometry
+public import QatlibQuantumMeasurement.Papers.MpoTomog24.MomentBounds
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.NetReduction
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.OpenChainNorm
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.RankClosure
