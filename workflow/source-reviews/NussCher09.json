@@ -7,7 +7,7 @@
     "url": "https://arxiv.org/abs/quant-ph/0607216v2",
     "sha256": "a29150613c74b784ac7ab18de689d8e5e88ae3fe6ef237822b62eefb23cee804"
   },
-  "status": "measurable_approximation_bounds_checked_locally",
+  "status": "general_measurable_limit_checked_locally",
   "core_targets": [
     {
       "id": "c001",
@@ -78,10 +78,17 @@
     {
       "id": "c005",
       "locator": "Theorem 2.1, Eq. (8)",
-      "statement": "The normalized logarithmic equal-prior optimal error for independent copies of two probability measures converges to the logarithm of their Chernoff moment infimum, including when the two supports differ.",
-      "status": "open",
-      "lean": [],
-      "gap": "Theorem 2.1 is proved for finite alphabets including disjoint support. The extensions now prove the integral overlap upper bound on a sigma-finite common base and the finite-approximation reduction including zero optimal moment. Building jointly dominated finite partitions and proving the lower approximation bound and its limiting optimal moment for actual product densities remain open."
+      "statement": "For independent observations of any two probability measures on a measurable space, the normalized logarithm of the optimal equal-prior error over measurable randomized tests converges to the infimum of the logarithmic Chernoff moment of their Radon–Nikodym densities over the sum measure. The conclusion includes unequal and disjoint supports.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.classical_chernoff_measurable",
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasuredBayes",
+          "statement": "theorem classical_chernoff_measurable {X : Type*} [MeasurableSpace X]\n    (P Q : Measure X) [IsProbabilityMeasure P] [IsProbabilityMeasure Q] :\n    let μ := P + Q\n    let p := fun x => (P.rnDeriv μ x).toReal\n    let q := fun x => (Q.rnDeriv μ x).toReal\n    Tendsto (fun n => logRiskRate\n      (measuredBayesError (Measure.pi fun _ : Fin n => P) (Measure.pi fun _ => Q)) n) atTop\n      (𝓝 (sInf ((fun s => ENNReal.log (ENNReal.ofReal (measuredMoment μ p q s))) '' Icc 0 1)))",
+          "note": "For probability measures on any measurable space, the optimal equal-prior error of repeated independent observations has the classical Chernoff rate."
+        }
+      ],
+      "gap": ""
     },
     {
       "id": "c006",
@@ -100,7 +107,7 @@
     }
   ],
   "evidence": {
-    "lean_commit": "7d2bc38646eb4c8cb2ebd428ae60e4e51b3e7e4a",
-    "consumer_path": "verification/ChernoffApproximationConsumer.lean"
+    "lean_commit": "2a5024f9ab74719ad093a564bbfd343ef4efbb75",
+    "consumer_path": "verification/MeasuredChernoffConsumer.lean"
   }
 }

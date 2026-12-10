@@ -76,10 +76,17 @@
     {
       "id": "c005",
       "locator": "Theorem 2.1, Eq. (8)",
-      "statement": "The normalized logarithmic equal-prior optimal error for independent copies of two probability measures converges to the logarithm of their Chernoff moment infimum, including when the two supports differ.",
-      "status": "open",
-      "lean": [],
-      "gap": "Theorem 2.1 is proved for finite alphabets including disjoint support. The extensions now prove the integral overlap upper bound on a sigma-finite common base and the finite-approximation reduction including zero optimal moment. Building jointly dominated finite partitions and proving the lower approximation bound and its limiting optimal moment for actual product densities remain open."
+      "statement": "For independent observations of any two probability measures on a measurable space, the normalized logarithm of the optimal equal-prior error over measurable randomized tests converges to the infimum of the logarithmic Chernoff moment of their Radon–Nikodym densities over the sum measure. The conclusion includes unequal and disjoint supports.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.classical_chernoff_measurable",
+          "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasuredBayes",
+          "statement": "theorem classical_chernoff_measurable {X : Type*} [MeasurableSpace X]\n    (P Q : Measure X) [IsProbabilityMeasure P] [IsProbabilityMeasure Q] :\n    let μ := P + Q\n    let p := fun x => (P.rnDeriv μ x).toReal\n    let q := fun x => (Q.rnDeriv μ x).toReal\n    Tendsto (fun n => logRiskRate\n      (measuredBayesError (Measure.pi fun _ : Fin n => P) (Measure.pi fun _ => Q)) n) atTop\n      (𝓝 (sInf ((fun s => ENNReal.log (ENNReal.ofReal (measuredMoment μ p q s))) '' Icc 0 1)))",
+          "note": "For probability measures on any measurable space, the optimal equal-prior error of repeated independent observations has the classical Chernoff rate."
+        }
+      ],
+      "gap": ""
     },
     {
       "id": "c006",
@@ -527,10 +534,140 @@
         "statement": "theorem measured_overlap_le_inf {X : Type*} [MeasurableSpace X] (μ : Measure X)\n    [SigmaFinite μ] (p q : X → ℝ) (hp : ∀ x, 0 ≤ p x) (hq : ∀ x, 0 ≤ q x)\n    (hpi : Integrable p μ) (hqi : Integrable q μ) (n : ℕ) :\n    measuredOverlap μ p q n ≤ (sInf (measuredMoment μ p q '' Icc 0 1))^n",
         "note": "The power bound also holds for the infimum of the one-copy moments, whether or not the minimum is attained at a common-support endpoint."
       }
+    },
+    {
+      "id": "s044",
+      "note": "Discretizing two lower step densities on a common finite partition computes their exact measured product overlap.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.measured_overlap_step",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.FinitePartition",
+        "statement": "theorem measured_overlap_step {X : Type*} {I : Type u} [Fintype I]\n    [MeasurableSpace X] [MeasurableSpace I] [MeasurableSingletonClass I]\n    (μ : Measure X) [IsFiniteMeasure μ] (label : X → I) (hl : Measurable label)\n    (a b : I → ℝ) (n : ℕ) :\n    measuredOverlap μ (a ∘ label) (b ∘ label) n =\n      productOverlap (cellWeight μ label a) (cellWeight μ label b) n",
+        "note": "Discretizing two lower step densities on a common finite partition computes their exact measured product overlap."
+      }
+    },
+    {
+      "id": "s045",
+      "note": "Finite step laws dominated by the two densities give a lower bound on their measured product overlap, at every copy count.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.finite_overlap_le_measured",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.FinitePartition",
+        "statement": "theorem finite_overlap_le_measured {X : Type*} {I : Type u} [Fintype I]\n    [MeasurableSpace X] [MeasurableSpace I] [MeasurableSingletonClass I]\n    (μ : Measure X) [IsFiniteMeasure μ] (label : X → I) (hl : Measurable label)\n    (a b : I → ℝ) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i)\n    (p q : X → ℝ) (hpi : Integrable p μ) (hqi : Integrable q μ)\n    (hla : ∀ x, a (label x) ≤ p x) (hlb : ∀ x, b (label x) ≤ q x) (n : ℕ) :\n    productOverlap (cellWeight μ label a) (cellWeight μ label b) n ≤ measuredOverlap μ p q n",
+        "note": "Finite step laws dominated by the two densities give a lower bound on their measured product overlap, at every copy count."
+      }
+    },
+    {
+      "id": "s046",
+      "note": "Nonnegative risks squeezed between a Chernoff moment's power and scaled finite-alphabet overlaps with limiting optimal moment have the same log rate.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.chernoff_limit_of_scaled_finite_bounds",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasurableApproximation",
+        "statement": "theorem chernoff_limit_of_scaled_finite_bounds {I : ℕ → Type*} [∀ k, Fintype (I k)]\n    (p q : ∀ k, I k → ℝ) (hp : ∀ k i, 0 ≤ p k i) (hq : ∀ k i, 0 ≤ q k i)\n    (r : ℕ → ℝ) (hr : ∀ n, 0 ≤ r n) (m : ℝ) (hm : 0 ≤ m)\n    (w : ℝ) (hw : 0 < w)\n    (happrox : Tendsto (fun k => sInf (chernoffMass (p k) (q k) '' Icc 0 1))\n      atTop (𝓝 m))\n    (hlower : ∀ k n, w * productOverlap (p k) (q k) n ≤ r n)\n    (hupper : ∀ n, r n ≤ m ^ n) :\n    Tendsto (fun n => logRiskRate (r n) n) atTop (𝓝 (ENNReal.log (ENNReal.ofReal m)))",
+        "note": "Nonnegative risks squeezed between a Chernoff moment's power and scaled finite-alphabet overlaps with limiting optimal moment have the same log rate."
+      }
+    },
+    {
+      "id": "s047",
+      "note": "The maximum-likelihood decision attains half the integral of the smaller density. Allowing measurable randomized tests does not reduce that risk.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.measured_bayes_eq_min",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.MeasuredBayes",
+        "statement": "theorem measured_bayes_eq_min {X : Type*} [MeasurableSpace X] (μ : Measure X)\n    (p q : X → ℝ) (hp : Measurable p) (hq : Measurable q)\n    (hp₀ : ∀ x, 0 ≤ p x) (hq₀ : ∀ x, 0 ≤ q x)\n    (hpi : Integrable p μ) (hqi : Integrable q μ) :\n    measuredBayesError (μ.withDensity (ENNReal.ofReal ∘ p))\n      (μ.withDensity (ENNReal.ofReal ∘ q)) = (∫ x, min (p x) (q x) ∂μ) / 2",
+        "note": "The maximum-likelihood decision attains half the integral of the smaller density. Allowing measurable randomized tests does not reduce that risk."
+      }
+    },
+    {
+      "id": "s048",
+      "note": "Integrating on a finite partition gives precisely the finite common-support moment of the two cell-mass laws, including cells of measure zero.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.supportMoment_step",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.SimpleApproximation",
+        "statement": "theorem supportMoment_step {X I : Type*} [Fintype I] [MeasurableSpace X]\n    [MeasurableSpace I] [MeasurableSingletonClass I] (μ : Measure X) [IsFiniteMeasure μ]\n    (label : X → I) (hl : Measurable label) (a b : I → ℝ)\n    (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i) (s : ℝ) :\n    supportMoment (cellWeight μ label a) (cellWeight μ label b) s =\n      supportedMoment μ (a ∘ label) (b ∘ label) s",
+        "note": "Integrating on a finite partition gives precisely the finite common-support moment of the two cell-mass laws, including cells of measure zero."
+      }
+    },
+    {
+      "id": "s049",
+      "note": "The measurable Chernoff limit for product densities on a finite dominating measure. The factor can in particular be one half, giving equal-prior error.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.measured_chernoff_limit",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.SimpleApproximation",
+        "statement": "theorem measured_chernoff_limit {X : Type*} [MeasurableSpace X] (μ : Measure X)\n    [IsFiniteMeasure μ] (p q : X → ℝ) (hp : Measurable p) (hq : Measurable q)\n    (hp₀ : ∀ x, 0 ≤ p x) (hq₀ : ∀ x, 0 ≤ q x)\n    (hpi : Integrable p μ) (hqi : Integrable q μ) (factor : ℝ) (hfactor : 0 < factor)\n    (hfactorLe : factor ≤ 1) :\n    Tendsto (fun n => logRiskRate (factor * measuredOverlap μ p q n) n) atTop\n      (𝓝 (ENNReal.log (ENNReal.ofReal (sInf (measuredMoment μ p q '' Icc 0 1)))))",
+        "note": "The measurable Chernoff limit for product densities on a finite dominating measure. The factor can in particular be one half, giving equal-prior error."
+      }
+    },
+    {
+      "id": "s050",
+      "note": "The supported kernel is nonnegative, even off the common support.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.supportedKernel_nonneg",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+        "statement": "theorem supportedKernel_nonneg (a b s : ℝ) : 0 ≤ supportedKernel a b s",
+        "note": "The supported kernel is nonnegative, even off the common support."
+      }
+    },
+    {
+      "id": "s051",
+      "note": "Weighted AM–GM bounds the supported kernel by the sum of the densities.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.supportedKernel_le_add",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+        "statement": "theorem supportedKernel_le_add {a b s : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)\n    (hs : s ∈ Icc (0 : ℝ) 1) : supportedKernel a b s ≤ a + b",
+        "note": "Weighted AM–GM bounds the supported kernel by the sum of the densities."
+      }
+    },
+    {
+      "id": "s052",
+      "note": "On the Chernoff interval, the supported kernel is monotone in both nonnegative densities.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.supportedKernel_mono",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+        "statement": "theorem supportedKernel_mono {a b A B s : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)\n    (hA : a ≤ A) (hB : b ≤ B) (hs : s ∈ Icc (0 : ℝ) 1) :\n    supportedKernel a b s ≤ supportedKernel A B s",
+        "note": "On the Chernoff interval, the supported kernel is monotone in both nonnegative densities."
+      }
+    },
+    {
+      "id": "s053",
+      "note": "The support-restricted integrand is measurable for measurable densities.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.measurable_supportedKernel",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+        "statement": "theorem measurable_supportedKernel {X : Type*} [MeasurableSpace X] {p q : X → ℝ}\n    (hp : Measurable p) (hq : Measurable q) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :\n    Measurable (fun x => supportedKernel (p x) (q x) s)",
+        "note": "The support-restricted integrand is measurable for measurable densities."
+      }
+    },
+    {
+      "id": "s054",
+      "note": "Integrability on the whole interval is controlled by the sum of the densities.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.integrable_supportedKernel",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+        "statement": "theorem integrable_supportedKernel {X : Type*} [MeasurableSpace X] {μ : Measure X} {p q : X → ℝ}\n    (hp : Measurable p) (hq : Measurable q) (hpi : Integrable p μ) (hqi : Integrable q μ)\n    (hp₀ : ∀ x, 0 ≤ p x) (hq₀ : ∀ x, 0 ≤ q x) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :\n    Integrable (fun x => supportedKernel (p x) (q x) s) μ",
+        "note": "Integrability on the whole interval is controlled by the sum of the densities."
+      }
+    },
+    {
+      "id": "s055",
+      "note": "Restricting to common support removes the jumps at the two Chernoff endpoints.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.continuousOn_supportedMoment",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+        "statement": "theorem continuousOn_supportedMoment {X : Type*} [MeasurableSpace X] {μ : Measure X} {p q : X → ℝ}\n    (hp : Measurable p) (hq : Measurable q) (hpi : Integrable p μ) (hqi : Integrable q μ)\n    (hp₀ : ∀ x, 0 ≤ p x) (hq₀ : ∀ x, 0 ≤ q x) :\n    ContinuousOn (supportedMoment μ p q) (Icc 0 1)",
+        "note": "Restricting to common support removes the jumps at the two Chernoff endpoints."
+      }
+    },
+    {
+      "id": "s056",
+      "note": "The minimum on common support equals the infimum of the original Chernoff moment, even when the original moment jumps at an endpoint.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.NussCher09.supported_moment_eq_inf",
+        "module": "QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral",
+        "statement": "theorem supported_moment_eq_inf {X : Type*} [MeasurableSpace X] {μ : Measure X} {p q : X → ℝ}\n    (hp : Measurable p) (hq : Measurable q) (hpi : Integrable p μ) (hqi : Integrable q μ)\n    (hp₀ : ∀ x, 0 ≤ p x) (hq₀ : ∀ x, 0 ≤ q x)\n    {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (hmin : IsMinOn (supportedMoment μ p q) (Icc 0 1) s) :\n    supportedMoment μ p q s = sInf (measuredMoment μ p q '' Icc 0 1)",
+        "note": "The minimum on common support equals the infimum of the original Chernoff moment, even when the original moment jumps at an endpoint."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48634874644 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "The Lean module, ordinary real-line and disjoint-Dirac consumers and independent local axiom audit passed. Integrated validation will verify the candidate inventory and retained reviews."
   }
 }
