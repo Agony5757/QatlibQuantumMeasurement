@@ -4370,6 +4370,209 @@
     "statement": "theorem trace_zero_density_difference : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  Matrix.IsHermitian A →\n    Matrix.trace A = 0 →\n      A ≠ 0 →\n        ∃ x y t,\n          Qatlib.Foundations.PureStateMath.IsDensityOperator x ∧\n            Qatlib.Foundations.PureStateMath.IsDensityOperator y ∧ 0 < t ∧ A = ↑t • (x - y)",
     "statement_sha256": "a7f288521ad2bb4268b2eae78a45c1a1fcd9121e1793213516132f6a4b4dc1e3"
   },
+  "QatlibQuantumMeasurement.Papers.StreamTomog24.approximate_failure_probability_le": {
+    "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/ImplementationError.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.ImplementationError",
+    "note": "A failure projector with exact probability at most ξ has approximate\nprobability at most 3ξ when the implementing unitary is ξ-close in operator norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "StreamTomog24"
+      }
+    ],
+    "statement": "theorem approximate_failure_probability_le : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (U V ρ E : Matrix I I ℂ) {ξ : ℝ},\n  U ∈ 𝐔[I] →\n    V ∈ 𝐔[I] →\n      ρ.PosSemidef →\n        ρ.trace = 1 →\n          E.IsHermitian →\n            E * E = E →\n              ‖V - U‖ ≤ ξ →\n                QatlibQuantumMeasurement.Papers.MpoTomog24.born E (U * ρ * U.conjTranspose) ≤ ξ →\n                  QatlibQuantumMeasurement.Papers.MpoTomog24.born E (V * ρ * V.conjTranspose) ≤ 3 * ξ",
+    "statement_sha256": "49b060b34c3cb380c395c76687ecd5aba1b262de7fbecb9eb56732e7415211fb"
+  },
+  "QatlibQuantumMeasurement.Papers.StreamTomog24.discreteSchurPOVM_failure_effect_le": {
+    "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/DiscretePOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.DiscretePOVM",
+    "note": "The lower bound on the unnormalized effect sum bounds the failure\neffect by 2η/(1+η) times the identity, as in Eq. (73).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "StreamTomog24"
+      }
+    ],
+    "statement": "theorem discreteSchurPOVM_failure_effect_le : ∀ {H : Type u_1} {O : Type u_2} [inst : Fintype H] [inst_1 : DecidableEq H] [inst_2 : Fintype O]\n  (E : O → HermitianMat H ℂ) (η : ℝ) (hη : 0 ≤ η) (hPos : ∀ (o : O), 0 ≤ E o) (hUpper : ∑ o, E o ≤ (1 + η) • 1),\n  (1 - η) • 1 ≤ ∑ o, E o →\n    (QatlibQuantumMeasurement.Papers.StreamTomog24.discreteSchurPOVM E η hη hPos hUpper).mats none ≤\n      (2 * η / (1 + η)) • 1",
+    "statement_sha256": "fa017198b319d7c5d076a9e074621494b9a1d07b11d66edf5f11602e894a1c63"
+  },
+  "QatlibQuantumMeasurement.Papers.StreamTomog24.discreteSchurPOVM_failure_probability_le": {
+    "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/DiscretePOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.DiscretePOVM",
+    "note": "The probability of the failure outcome of the discrete Schur POVM\nis at most 2η/(1+η) for every input density state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "StreamTomog24"
+      }
+    ],
+    "statement": "theorem discreteSchurPOVM_failure_probability_le : ∀ {H : Type u_1} {O : Type u_2} [inst : Fintype H] [inst_1 : DecidableEq H] [inst_2 : Fintype O] [DecidableEq O]\n  (E : O → HermitianMat H ℂ) (η : ℝ) (hη : 0 ≤ η) (hPos : ∀ (o : O), 0 ≤ E o) (hUpper : ∑ o, E o ≤ (1 + η) • 1),\n  (1 - η) • 1 ≤ ∑ o, E o →\n    ∀ (ρ : MState H),\n      ↑(((QatlibQuantumMeasurement.Papers.StreamTomog24.discreteSchurPOVM E η hη hPos hUpper).measure ρ) none) ≤\n        2 * η / (1 + η)",
+    "statement_sha256": "e60c335dbec37bddfbed942968f76b3d8e23585464bfe1967e1c219a14711ce5"
+  },
+  "QatlibQuantumMeasurement.Papers.StreamTomog24.finite_trace_accuracy_of_second_moment": {
+    "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/TraceAccuracy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.TraceAccuracy",
+    "note": "The second-moment estimate and a separate failure flag imply at least\n15/16 success for the source's explicit trace-accuracy parameter choice.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "StreamTomog24"
+      }
+    ],
+    "statement": "theorem finite_trace_accuracy_of_second_moment : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Option Ω → ℝ),\n  (∀ (w : Option Ω), 0 ≤ p w) →\n    ∑ w, p w = 1 →\n      ∀ (cost : Ω → ℝ) {d r n ε : ℝ},\n        1 ≤ r →\n          0 < n →\n            0 < ε →\n              ε ≤ 1 →\n                900 * d * r / ε ^ 2 ≤ n →\n                  (have η := ε ^ 2 / (1200 * r);\n                    p none ≤ 2 * η / (1 + η)) →\n                    (have η := ε ^ 2 / (1200 * r);\n                      ∑ w, p (some w) * cost w ^ 2 ≤ (∑ w, p (some w)) * (8 * r * (d + η * n) / ((1 - η) * n))) →\n                      (p none + ∑ w, if ε < cost w then p (some w) else 0) ≤ 1 / 16",
+    "statement_sha256": "30e0c1e104ffeb4c585886ec3aa276d6326d00f3d9f62db8baba42eb10e25752"
+  },
+  "QatlibQuantumMeasurement.Papers.StreamTomog24.schur_block_born_probability": {
+    "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/SchurProbabilities.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.SchurProbabilities",
+    "note": "In a Schur block, the conditional Born probability multiplied by the\nblock weight agrees with the corresponding joint effect. A zero-weight\nblock makes no contribution.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "StreamTomog24"
+      }
+    ],
+    "statement": "theorem schur_block_born_probability : ∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : Fintype H] [inst_2 : DecidableEq I] (q N : Matrix H H ℂ),\n  q.PosSemidef →\n    QatlibQuantumMeasurement.Papers.MpoTomog24.born (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 N)\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 q) =\n      ↑(Fintype.card I) * q.trace.re *\n        if q.trace.re = 0 then 0 else QatlibQuantumMeasurement.Papers.MpoTomog24.born N (q.trace.re⁻¹ • q)",
+    "statement_sha256": "6a64d54d7e3ed4065510b17f014fde37ae7247019efd36ec3dffc71dc3e08201"
+  },
+  "QatlibQuantumMeasurement.Papers.StreamTomog24.schur_outcome_register_capacity": {
+    "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/YoungLabels.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels",
+    "note": "Given the Schur block's tableau basis, its register together with a\nmeasurement outcome register fits in the sum of their qubit budgets.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StreamTomog24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem schur_outcome_register_capacity : ∀ {n r d q : ℕ} (shape : QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabel n r) {H : Type u_1} {O : Type u_2}\n  [inst : Fintype H] [inst_1 : Fintype O]\n  (basis : H ≃ QatlibQuantumMeasurement.Papers.StreamTomog24.BoundedTableau (↑shape) d),\n  Fintype.card O ≤ 2 ^ q → Fintype.card (H × O) ≤ 2 ^ (Nat.clog 2 (n + 1) * (d * r) + q)",
+    "statement_sha256": "dcd4ba313686b199df85b81f8c44adc14b47c6d5ea6f386c329d3644d347ddd5"
+  },
+  "QatlibQuantumMeasurement.Papers.StreamTomog24.semistandardTableau_card_le": {
+    "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/YoungLabels.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels",
+    "note": "The number of semistandard tableaux of a rank-r Young label on d letters\nis at most (n+1)^(d*r). Each row is determined by its letter counts.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "StreamTomog24"
+      }
+    ],
+    "statement": "theorem semistandardTableau_card_le : ∀ {n r : ℕ} (shape : QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabel n r) (d : ℕ),\n  Nat.card (QatlibQuantumMeasurement.Papers.StreamTomog24.BoundedTableau (↑shape) d) ≤ (n + 1) ^ (d * r)",
+    "statement_sha256": "f2ab7014518b194aca1e14bee97bee14756c603752c3bde051a66122e794dda8"
+  },
+  "QatlibQuantumMeasurement.Papers.StreamTomog24.tableau_register_capacity": {
+    "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/YoungLabels.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels",
+    "note": "The tableau index fits in an explicit qubit register. The bound uses the\nsame row restriction at each prefix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StreamTomog24",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem tableau_register_capacity : ∀ {n r : ℕ} (shape : QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabel n r) (d : ℕ),\n  Nat.card (QatlibQuantumMeasurement.Papers.StreamTomog24.BoundedTableau (↑shape) d) ≤\n    2 ^ (Nat.clog 2 (n + 1) * (d * r))",
+    "statement_sha256": "4247fce3e43306802e61ab59697df75b037c2cbb02a29f70bcedb58873b7f278"
+  },
+  "QatlibQuantumMeasurement.Papers.StreamTomog24.trace_second_moment_bound_at_source_parameters": {
+    "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/TraceAccuracy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.TraceAccuracy",
+    "note": "The sample and discretization choices in the proof after Eq. (130)\nmake the conditional trace-norm second moment at most ε²/24.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StreamTomog24",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem trace_second_moment_bound_at_source_parameters : ∀ {d r n ε : ℝ},\n  1 ≤ r →\n    0 < n →\n      0 < ε →\n        ε ≤ 1 →\n          900 * d * r / ε ^ 2 ≤ n →\n            have η := ε ^ 2 / (1200 * r);\n            8 * r * (d + η * n) / ((1 - η) * n) ≤ ε ^ 2 / 24",
+    "statement_sha256": "cb894596d2c79c7a9dd33cd88a02e667412d258f662bc2044986122b11c62f66"
+  },
+  "QatlibQuantumMeasurement.Papers.StreamTomog24.unitary_born_perturbation": {
+    "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/ImplementationError.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.ImplementationError",
+    "note": "For any effect of operator norm at most one the change in its Born\nprobability is bounded by twice the unitary implementation error.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StreamTomog24",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem unitary_born_perturbation : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (U V ρ E : Matrix I I ℂ),\n  U ∈ 𝐔[I] →\n    V ∈ 𝐔[I] →\n      ρ.PosSemidef →\n        ρ.trace = 1 →\n          ‖E‖ ≤ 1 →\n            |QatlibQuantumMeasurement.Papers.MpoTomog24.born E (V * ρ * V.conjTranspose) -\n                  QatlibQuantumMeasurement.Papers.MpoTomog24.born E (U * ρ * U.conjTranspose)| ≤\n              2 * ‖V - U‖",
+    "statement_sha256": "ddd04861fa29580aa3925ec66d18465b52e94773c49c0a5bb04a526a5569530f"
+  },
+  "QatlibQuantumMeasurement.Papers.StreamTomog24.unitary_output_trace_perturbation": {
+    "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/ImplementationError.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.ImplementationError",
+    "note": "The trace norm of the output perturbation from two unitary\nimplementations is at most twice their Euclidean operator distance.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StreamTomog24",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem unitary_output_trace_perturbation : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (U V ρ : Matrix I I ℂ),\n  U ∈ 𝐔[I] →\n    V ∈ 𝐔[I] → ρ.PosSemidef → ρ.trace = 1 → (V * ρ * V.conjTranspose - U * ρ * U.conjTranspose).traceNorm ≤ 2 * ‖V - U‖",
+    "statement_sha256": "cd9d6ead036e4b8acda24d126ad568fd0e2d324c9092a6d4bd16f39f5ea71598"
+  },
+  "QatlibQuantumMeasurement.Papers.StreamTomog24.weakComposition_succ_card_le": {
+    "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/YoungLabels.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels",
+    "note": "The final part is determined by the total and all preceding parts.\nThis is the box-grouping count in Appendix A, Lemma 21.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "StreamTomog24"
+      }
+    ],
+    "statement": "theorem weakComposition_succ_card_le : ∀ (n r : ℕ), Fintype.card (QatlibQuantumMeasurement.Papers.StreamTomog24.WeakComposition n (r + 1)) ≤ (n + 1) ^ r",
+    "statement_sha256": "87b5f630300bff9ae1cd4599f8b32cd48774b3029a52d97cadf2605fc4bf4f20"
+  },
+  "QatlibQuantumMeasurement.Papers.StreamTomog24.youngLabel_card_le": {
+    "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/YoungLabels.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels",
+    "note": "The number of Young labels of n boxes with at most r nonzero rows\nis at most (n+1)^r (Eq. (37)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StreamTomog24"
+      }
+    ],
+    "statement": "theorem youngLabel_card_le : ∀ (n r : ℕ), Nat.card (QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabel n r) ≤ (n + 1) ^ r",
+    "statement_sha256": "6d1435865e0bcab800f0c86385c00eafa86fa3404c4ad4e9cd0da537c0577218"
+  },
   "QatlibQuantumMeasurement.Papers.TightICPOVM.reconstruct_from_frame_action": {
     "file": "QatlibQuantumMeasurement/Papers/TightICPOVM/Reconstruction.lean",
     "module": "QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction",
