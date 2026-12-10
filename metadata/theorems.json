@@ -1189,6 +1189,22 @@
     "statement": "theorem log_le_uses_of_injective_record_probs : ∀ {O : Type u_1} [inst : Fintype O] {d : ℕ} (I : Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument O d d) (n : ℕ),\n  0 < d →\n    1 < Fintype.card O →\n      (∀ (A B : Qatlib.Foundations.PureStateMath.Operator d),\n          Qatlib.Foundations.PureStateMath.IsDensityOperator A →\n            Qatlib.Foundations.PureStateMath.IsDensityOperator B →\n              (∀ (word : Fin n → O),\n                  (Matrix.trace ((QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch I n word) A)).re =\n                    (Matrix.trace ((QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch I n word) B)).re) →\n                A = B) →\n        2 * Real.logb ↑(Fintype.card O) ↑d ≤ ↑n",
     "statement_sha256": "d635e4240e9b5f5f85ff19f0b11878ba2dcfb3c70100f0c91e6a63713e07a08c"
   },
+  "QatlibQuantumMeasurement.Papers.SeqTomog20.luders_not_informationally_complete": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqTomog20/InstrumentObstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.InstrumentObstruction",
+    "note": "Proposition 2 of Zhuravlev and Filippov. The records of a two-outcome\nLüders instrument fail to determine every density operator in dimension greater\nthan one, regardless of the number of repetitions. The branches are compression\nby the positive square roots of complementary effects.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "SeqTomog20"
+      }
+    ],
+    "statement": "theorem luders_not_informationally_complete : ∀ {d : ℕ} (I : Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument (Fin 2) d d) (n : ℕ),\n  1 < d →\n    ∀ (E : Qatlib.Foundations.PureStateMath.Operator d),\n      Matrix.PosSemidef E →\n        Matrix.PosSemidef (1 - E) →\n          (∀ (A : Qatlib.Foundations.PureStateMath.Operator d), (I.branch 0) A = CFC.sqrt E * A * CFC.sqrt E) →\n            (∀ (A : Qatlib.Foundations.PureStateMath.Operator d),\n                (I.branch 1) A = CFC.sqrt (1 - E) * A * CFC.sqrt (1 - E)) →\n              ¬∀ (A B : Qatlib.Foundations.PureStateMath.Operator d),\n                  Qatlib.Foundations.PureStateMath.IsDensityOperator A →\n                    Qatlib.Foundations.PureStateMath.IsDensityOperator B →\n                      (∀ (word : Fin n → Fin 2),\n                          (Matrix.trace ((QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch I n word) A)).re =\n                            (Matrix.trace ((QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch I n word) B)).re) →\n                        A = B",
+    "statement_sha256": "b751b0b2ec125d855e6558d11b85a01d2a67ba1976e97a49f36f89d916e1929a"
+  },
   "QatlibQuantumMeasurement.Papers.SeqTomog20.pow_card_ge_of_injective_record_probs": {
     "file": "QatlibQuantumMeasurement/Papers/SeqTomog20/SequentialNecessity.lean",
     "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNecessity",
@@ -1250,6 +1266,22 @@
     ],
     "statement": "theorem repeatBranch_posSemidef : ∀ {O : Type u_1} [inst : Fintype O] {d : ℕ} (I : Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument O d d) (n : ℕ)\n  (word : Fin n → O) {A : Qatlib.Foundations.PureStateMath.Operator d},\n  Matrix.PosSemidef A → Matrix.PosSemidef ((QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch I n word) A)",
     "statement_sha256": "1afdb251440250e080cdbdfbf7bcad6d114cc6148c3e68cd922f8157e52bb69b"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqTomog20.sharp_not_informationally_complete": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqTomog20/InstrumentObstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqTomog20.InstrumentObstruction",
+    "note": "Proposition 1 of Zhuravlev and Filippov. For any instrument whose single-use\neffects are orthogonal projections, its repeated records fail to identify every\ndensity operator in dimension greater than one. The branch action after the\nprojective measurement may be any completely positive operation allowed by the\ninstrument.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "SeqTomog20"
+      }
+    ],
+    "statement": "theorem sharp_not_informationally_complete : ∀ {O : Type u_1} [inst : Fintype O] {d : ℕ} (I : Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument O d d) (n : ℕ),\n  1 < d →\n    (∀ (j : O), IsStarProjection (QatlibQuantumMeasurement.Papers.SeqTomog20.traceDual (I.branch j) 1)) →\n      ¬∀ (A B : Qatlib.Foundations.PureStateMath.Operator d),\n          Qatlib.Foundations.PureStateMath.IsDensityOperator A →\n            Qatlib.Foundations.PureStateMath.IsDensityOperator B →\n              (∀ (word : Fin n → O),\n                  (Matrix.trace ((QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch I n word) A)).re =\n                    (Matrix.trace ((QatlibQuantumMeasurement.Papers.SeqTomog20.repeatBranch I n word) B)).re) →\n                A = B",
+    "statement_sha256": "a5657e31f458f67752947dbbbb976d3fb705b9e69599d83f209a1f1c639ee123"
   },
   "QatlibQuantumMeasurement.Papers.SeqTomog20.spanning_of_injective_record_probs": {
     "file": "QatlibQuantumMeasurement/Papers/SeqTomog20/SequentialNecessity.lean",
