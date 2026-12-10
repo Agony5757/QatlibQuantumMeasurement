@@ -68,6 +68,21 @@
     "statement": "theorem leftInverse_residual : ∀ {V : Type u_1} {W : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℝ V] [inst_2 : AddCommGroup W]\n  [inst_3 : Module ℝ W] (M : V →ₗ[ℝ] W) (L : W →ₗ[ℝ] V),\n  Function.LeftInverse ⇑L ⇑M → ∀ (ρ : V) (f : W), L (M ρ - f) = ρ - L f",
     "statement_sha256": "184bbc36ab295bcb260503b9bdd4ee75e31134b6c340a9dc7ff11110f3549869"
   },
+  "QatlibQuantumMeasurement.Papers.ConfRegion23.projected_reconstruction_error": {
+    "file": "QatlibQuantumMeasurement/Papers/ConfRegion23/ProjectedResidual.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ConfRegion23.ProjectedResidual",
+    "note": "Deterministic reduction behind the measurement norm of Eq. (6): composing the\nforward map with the left inverse turns the reconstruction error of `ρ` from the\nmeasurement `f` into the same error measured on `M ρ`. No surjectivity of `M`, nor any\nsquareness, is required.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ConfRegion23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem projected_reconstruction_error : ∀ {V : Type u_1} {W : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℝ V] [inst_2 : AddCommGroup W]\n  [inst_3 : Module ℝ W] (M : V →ₗ[ℝ] W) (L : W →ₗ[ℝ] V),\n  Function.LeftInverse ⇑L ⇑M → ∀ (ρ : V) (f : W), M (ρ - L f) = (M ∘ₗ L) (M ρ - f)",
+    "statement_sha256": "56097cf563a39b1060f9f2b9932d51f2c6646752ee0910d9da1a954dbc8e0f7c"
+  },
   "QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap.prodRightMass_pointwise": {
     "file": "QatlibQuantumMeasurement/Papers/FiniteDisc12/RightOverlap.lean",
     "module": "QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap",
@@ -159,6 +174,21 @@
     "statement": "theorem leastSquares_eq_add_error : ∀ {M : Type u_1} {K : Type u_2} [inst : Fintype M] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (X : Matrix M K ℝ),\n  IsUnit (X.transpose * X).det →\n    ∀ (θ : K → ℝ) (y e : M → ℝ),\n      y = X.mulVec θ + e →\n        QatlibQuantumMeasurement.Papers.LinRegTomog13.leastSquares X y =\n          θ + QatlibQuantumMeasurement.Papers.LinRegTomog13.leastSquares X e",
     "statement_sha256": "53c5165031eb31701a0f36199e02e15acd08060be1ddd3b890d8556363ca320a"
   },
+  "QatlibQuantumMeasurement.Papers.LinRegTomog13.least_squares_covariance_shape": {
+    "file": "QatlibQuantumMeasurement/Papers/LinRegTomog13/Gram.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.Gram",
+    "note": "For an invertible Gram matrix, the product of the least-squares solution operator\nand its transpose is the inverse Gram matrix. This gives the deterministic matrix\nidentity used in the analysis of the estimator covariance in arXiv:1304.6827v2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LinRegTomog13",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem least_squares_covariance_shape : ∀ {M : Type u_1} {K : Type u_2} [inst : Fintype M] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (X : Matrix M K ℝ),\n  IsUnit (X.transpose * X).det →\n    have B := (X.transpose * X)⁻¹ * X.transpose;\n    B * B.transpose = (X.transpose * X)⁻¹",
+    "statement_sha256": "67761ec7f45fdcf2348a8087de071011eeb50d060e29eb9e1b924aa031de761e"
+  },
   "QatlibQuantumMeasurement.Papers.LinRegTomog13.regression_coordinates": {
     "file": "QatlibQuantumMeasurement/Papers/LinRegTomog13/Coordinates.lean",
     "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates",
@@ -189,6 +219,51 @@
     ],
     "statement": "theorem regression_from_born_trace : ∀ {D : Type u_1} {K : Type u_2} [inst : Fintype D] [inst_1 : DecidableEq D] [inst_2 : Fintype K] (ρ P : Matrix D D ℂ)\n  (Ω : K → Matrix D D ℂ) (θ : K → ℝ) (f : ℝ),\n  ρ = ↑(1 / ↑(Fintype.card D)) • 1 + ∑ k, ↑(θ k) • Ω k →\n    P.trace = 1 → f - 1 / ↑(Fintype.card D) = ∑ k, (P * Ω k).trace.re * θ k + (f - (P * ρ).trace.re)",
     "statement_sha256": "bb7bba1d520ca78e8f474b26dd49fcd2cb5cd8216f3cfbc60faff0a82502f0b5"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.min_mul_normSq_add_le": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/ErrorComparison.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.ErrorComparison",
+    "note": "The elementary exact inequality used in the proof of Eq. (10): for nonnegative weights,\nthe minimum weight times the squared norm of the sum is bounded by twice the\nweighted sum of the individual squared norms.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem min_mul_normSq_add_le : ∀ {a b : ℝ},\n  0 ≤ a → 0 ≤ b → ∀ (x y : ℂ), min a b * Complex.normSq (x + y) ≤ 2 * (a * Complex.normSq x + b * Complex.normSq y)",
+    "statement_sha256": "d47395d6e954162c6658f1499becfc1527468018244b9b94656cf53628b1e328"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.quarter_classical_overlap_le": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/ErrorComparison.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.ErrorComparison",
+    "note": "The classical-overlap rewriting of the finite sum in Eq. (12) of\narXiv:quant-ph/0607216v2. The decomposition into the two projection amplitudes\nis given as input.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem quarter_classical_overlap_le : ∀ {ι : Type u_1} (s : Finset ι) (a b : ι → ℝ) (x y : ι → ℂ),\n  (∀ i ∈ s, 0 ≤ a i) →\n    (∀ i ∈ s, 0 ≤ b i) →\n      1 / 4 * ∑ i ∈ s, min (a i * Complex.normSq (x i + y i)) (b i * Complex.normSq (x i + y i)) ≤\n        1 / 2 * ∑ i ∈ s, (a i * Complex.normSq (x i) + b i * Complex.normSq (y i))",
+    "statement_sha256": "0a1104ddbf0616427633265e698179b7cbf72575b11bbe0d966334402880fbc8"
+  },
+  "QatlibQuantumMeasurement.Papers.NussCher09.quarter_min_overlap_le": {
+    "file": "QatlibQuantumMeasurement/Papers/NussCher09/ErrorComparison.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NussCher09.ErrorComparison",
+    "note": "Given the decomposition of the overlaps into two projection amplitudes, the\nweighted sum of their squared norms bounds below the classical overlap sum\nwith coefficient one quarter, as in Eq. (10) of arXiv:quant-ph/0607216v2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NussCher09",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem quarter_min_overlap_le : ∀ {ι : Type u_1} (s : Finset ι) (a b : ι → ℝ) (x y : ι → ℂ),\n  (∀ i ∈ s, 0 ≤ a i) →\n    (∀ i ∈ s, 0 ≤ b i) →\n      1 / 4 * ∑ i ∈ s, min (a i) (b i) * Complex.normSq (x i + y i) ≤\n        1 / 2 * ∑ i ∈ s, (a i * Complex.normSq (x i) + b i * Complex.normSq (y i))",
+    "statement_sha256": "7bbd353206a7600b6ff82f9e8be921556b12ff2c6fff7d5494b0e7974691f68f"
   },
   "QatlibQuantumMeasurement.Papers.QuantumChernoff.min_le_rpow_mul_rpow": {
     "file": "QatlibQuantumMeasurement/Papers/QuantumChernoff/Scalar.lean",
