@@ -441,6 +441,22 @@
         }
       ],
       "gap": ""
+    },
+    {
+      "id": "c028",
+      "locator": "Lemma 4, p. 7",
+      "statement": "For a truth matrix decomposed as a rank-s matrix plus a residual N, the trace norm of the error of any estimate is bounded by twice the square root of s times the sum of the Frobenius error and residual Frobenius norm, plus the residual trace norm.",
+      "status": "open",
+      "lean": [],
+      "gap": "Refuted as written by an eight-dimensional Hermitian trace-one estimate. See the erratum."
+    },
+    {
+      "id": "c029",
+      "locator": "Corollary 1, Eq. (24), p. 8",
+      "statement": "The constrained least-squares estimate of an approximately low-rank MPO under the two stated design regimes satisfies the high-probability trace-norm rate in Eq. (24).",
+      "status": "open",
+      "lean": [],
+      "gap": "The published derivation invokes Lemma 4 outside the domain of its cited theorem. The counterexample to the deterministic comparison does not settle this probabilistic assertion."
     }
   ],
   "supplemental_results": [
@@ -1293,10 +1309,20 @@
         "statement": "theorem mpo_spherical_recovery_at_threshold {J : Type*} [Fintype J] [Nonempty J] [DecidableEq J]\n    {n d R m t M : ℕ} (hd : 0 < d) (hDim : 2 ≤ Fintype.card (Fin (n+1) → Fin d))\n    (ht : m+6 ≤ t) (hM : 0 < M) (r : Fin (n+2) → ℕ) (hR : ∀ i, r i ≤ R)\n    (P : J → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hP : ∀ k, (P k).PosSemidef) (hPtr : ∀ k, (P k).trace = 1)\n    (hDesign : UniformTensorMoments t P)\n    (truth : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hTruth : truth ∈ mpoFeasible (n+1) d r) (hPSD : truth.PosSemidef)\n    (estimate : (Fin M → J) → Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ)\n    (hAdm : ∀ x, estimate x ∈ mpoFeasible (n+1) d r)\n    (hFit : ∀ x, IsMinOn (fitLoss (sphericalEffect P)\n      (fun k => empiricalResidual (fun j => born (sphericalEffect P j) truth) x k +\n        born (sphericalEffect P k) truth))\n      (mpoFeasible (n+1) d r) (estimate x))\n    {δ β : ℝ} (hδ : 0 < δ) (hδmax : δ ≤ 1/2160) (hβ : 0 ≤ β)\n    (hOrder : 2*((3*δ/2)*β) ≤ (m : ℝ) * Real.log (1/(4*(3*δ/2))))\n    (hCoherence : ∀ Y : Matrix (Fin (n+1) → Fin d) (Fin (n+1) → Fin d) ℂ,\n      Y.IsHermitian → Y.trace = 0 → ‖Y‖ = 1 → HasMpoBondProfile (fun i => 4*r i+1) Y →\n      ∀ k, |(Fintype.card (Fin (n+1) → Fin d) : ℝ) * born (P k) Y| ≤ β) :\n    (∑ x : Fin M → J, if 6*δ < ‖estimate x - truth‖\n      then ∏ j, born (sphericalEffect P (x j)) truth else 0) ≤\n      Real.exp (mpoEntropy (n+1) d (2*R) - (M : ℝ) * δ^2/12)",
         "note": "The general-design categorical score tail applies to the actual constrained MPO estimate, using its normalized differences on the factor net."
       }
+    },
+    {
+      "id": "s086",
+      "note": "The printed estimate in Lemma 4 fails even for Hermitian trace-one estimates and an exactly rank-one truth state.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_trace_norm_bound_counterexample",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.TraceDistanceException",
+        "statement": "theorem mpo_trace_norm_bound_counterexample :\n    ∃ Y X : Matrix (Fin 8) (Fin 8) ℂ,\n    Y.PosSemidef ∧ Y.rank = 1 ∧ Y.trace = 1 ∧ X.IsHermitian ∧ X.trace = 1 ∧\n      2 * ‖X-Y‖ < (X-Y).traceNorm",
+        "note": "The printed estimate in Lemma 4 fails even for Hermitian trace-one estimates and an exactly rank-one truth state."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48664980873 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean and lint verified the counterexample. Hosted joint verification is pending."
   }
 }
