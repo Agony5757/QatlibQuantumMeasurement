@@ -1,0 +1,9 @@
+module
+
+import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
+import QatlibQuantumMeasurement.Papers.FiniteDiscrimination.RightOverlap
+import QatlibQuantumMeasurement.Papers.FiniteDiscrimination.TensorTrace
+
+#check QatlibQuantumMeasurement.Papers.QuantumChernoff.min_le_rpow_mul_rpow
+#check QatlibQuantumMeasurement.Papers.FiniteDiscrimination.RightOverlap.prodRightMass_total
+#check QatlibQuantumMeasurement.Papers.FiniteDiscrimination.TensorTrace.weighted_overlap_kronecker

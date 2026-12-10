@@ -1,0 +1,63 @@
+{
+  "paper_id": "1204.0711v4",
+  "source": {
+    "url": "https://arxiv.org/abs/1204.0711v4",
+    "sha256": "11547d74a0fb098bf3151ef49c4b09590f926df8233263643435fdd792df55e2"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Eq. (6), p. 6, and the paragraph immediately following",
+      "statement": "For positive semidefinite A and B with orthogonal spectral projections Pᵢ and Qⱼ and positive retained eigenvalues aᵢ and bⱼ, set X={(i,j):Tr(PᵢQⱼ)>0}, p(i,j)=aᵢTr(PᵢQⱼ) and q(i,j)=bⱼTr(PᵢQⱼ). Using tensor-product spectral decompositions for n copies, the common overlap support is Xⁿ and the induced measures are p^⊗n and q^⊗n.",
+      "status": "open",
+      "lean": [],
+      "gap": "The module proves the abstract finite two-copy rightMass factorization and normalized total mass for supplied weights and kernels. It does not construct the operator spectral decompositions, identify kernel entries with Tr P_i Q_j, prove tensor-product trace factorization, or derive the full operator-theoretic identity q_{A^{⊗2},B^{⊗2}} = q_{A,B}^{⊗2}. Those steps remain the explicit gap to the complete original Claim."
+    },
+    {
+      "id": "c002",
+      "locator": "Lemma 4.2",
+      "statement": "For every real threshold a and copy count n, 2 eₙ(a) is at least the classical mixed error ẽₙ(a) of the associated product measures, with eₙ(a) defined by quantum testing.",
+      "status": "open",
+      "lean": [],
+      "gap": "No Sec. 4 finite-size error bound is stated or proved by this finite two-copy normalization module; the precise bounds and their proofs remain open."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Supporting pointwise right-mass product law for the supplied finite weight and kernel model; it does not by itself establish the spectral construction in the complete original Claim.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FiniteDiscrimination.RightOverlap",
+        "fqn": "QatlibQuantumMeasurement.Papers.FiniteDiscrimination.RightOverlap.prodRightMass_pointwise",
+        "statement": "theorem prodRightMass_pointwise {I J : Type*} (b : J → ℝ) (k : I → J → ℝ)\n    (i₁ i₂ : I) (j₁ j₂ : J) :\n    rightMass (prodWeight b) (prodKernel k) (i₁, i₂) (j₁, j₂) =\n      rightMass b k i₁ j₁ * rightMass b k i₂ j₂",
+        "note": "Uses prodWeight and prodKernel with independent left and right index types and proves the pointwise two-copy factorization."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Supporting finite two-copy normalization theorem under the supplied column-normalized kernel and normalized weight hypotheses; it leaves the full spectral law and Sec. 4 bounds open.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FiniteDiscrimination.RightOverlap",
+        "fqn": "QatlibQuantumMeasurement.Papers.FiniteDiscrimination.RightOverlap.prodRightMass_total",
+        "statement": "theorem prodRightMass_total {I J : Type*} [Fintype I] [Fintype J]\n    (b : J → ℝ) (k : I → J → ℝ)\n    (hb : ∑ j, b j = 1)\n    (hcol : ∀ j, ∑ i, k i j = 1) :\n    ∑ i : I × I, ∑ j : J × J,\n      rightMass (prodWeight b) (prodKernel k) i j = 1",
+        "note": "Constructs product-column normalization with Fintype.sum_prod_type, Finset.sum_mul, and Finset.mul_sum, then explicitly applies C05Probe.Overlap.sum_rightMass."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Trace factorization at n = 2 for supplied spectral projections. The support relation and construction of the spectral decompositions remain open.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.FiniteDiscrimination.TensorTrace",
+        "fqn": "QatlibQuantumMeasurement.Papers.FiniteDiscrimination.TensorTrace.weighted_overlap_kronecker",
+        "statement": "theorem weighted_overlap_kronecker {D E : Type*} [Fintype D] [Fintype E]\n    (P Q : Matrix D D ℂ) (R S : Matrix E E ℂ) (b c : ℂ) :\n    (b * c) * ((P ⊗ₖ R) * (Q ⊗ₖ S)).trace =\n      (b * (P * Q).trace) * (c * (R * S).trace)",
+        "note": "Tensor products turn the trace overlap of given matrix pairs into a product, including prescribed eigenvalue weights."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "The earlier abstract overlap modules passed at ae26bec2803fbb62931c5be588afcf43f045fb2c (https://github.com/Agony5757/QatlibQuantumMeasurement/actions/runs/48563398375). The new tensor trace specialization awaits verification."
+  }
+}
