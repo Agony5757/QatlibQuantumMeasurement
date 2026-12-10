@@ -18,3 +18,19 @@ example (T A B : Matrix (Fin 2) (Fin 2) ℝ) (hA : A.IsSymm) (hB : B.IsSymm)
     homodyneCov T b A (t + k) = homodyneCov T b B (t + k) :=
   homodyne_cov_forward T A B hA hB b t (by
     simpa only [Fintype.card_fin, show (2 + 1 : ℕ).choose 2 = 3 by decide] using hdata) k
+
+-- When the first-moment transfer has no zero component, a later window
+-- already determines the first readout at time zero.
+example (T : Matrix (Fin 2) (Fin 2) ℝ) (b x y : Fin 2 → ℝ) (t : ℕ)
+    (hcut : zeroCutoff T = 0)
+    (hdata : ∀ i < 2, homodyne T b x (t + i) = homodyne T b y (t + i)) :
+    homodyne T b x 0 = homodyne T b y 0 :=
+  homodyne_to_cutoff T b x y t (by simpa using hdata) 0 (by simp [hcut])
+
+example (T A B : Matrix (Fin 2) (Fin 2) ℝ) (hA : A.IsSymm) (hB : B.IsSymm)
+    (b : Fin 2 → ℝ) (t : ℕ) (hcut : zeroCutoff (covarianceTransfer T) = 0)
+    (hdata : ∀ i < 3, homodyneCov T b A (t + i) = homodyneCov T b B (t + i)) :
+    homodyneCov T b A 0 = homodyneCov T b B 0 :=
+  homodyne_cov_to_cutoff T A B hA hB b t
+    (by simpa only [Fintype.card_fin, show (2 + 1 : ℕ).choose 2 = 3 by decide] using hdata)
+    0 (by simp [hcut])
