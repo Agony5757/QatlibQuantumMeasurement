@@ -54,7 +54,8 @@ private theorem trace_swap_mul (X : Matrix I I ℂ) :
   simp [copySwap, hs, mul_comm]
 
 omit [DecidableEq I] in
-private theorem real_trace_product (A X : Matrix I I ℂ) (hA : A.IsHermitian) (hX : X.IsHermitian) :
+/-- The trace of a product of Hermitian matrices is its real Born score. -/
+theorem born_complex_eq_trace (A X : Matrix I I ℂ) (hA : A.IsHermitian) (hX : X.IsHermitian) :
     ((born A X : ℝ) : ℂ) = (A * X).trace := by
   apply Complex.ext
   · rfl
@@ -65,7 +66,8 @@ private theorem real_trace_product (A X : Matrix I I ℂ) (hA : A.IsHermitian) (
   rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul, hA.eq, hX.eq, Matrix.trace_mul_comm]
 
 omit [DecidableEq I] in
-private theorem trace_square (X : Matrix I I ℂ) (hX : X.IsHermitian) :
+/-- The real trace of a Hermitian square is its squared Frobenius norm. -/
+theorem trace_square_re_eq_frobeniusSq (X : Matrix I I ℂ) (hX : X.IsHermitian) :
     ((X * X).trace).re = frobeniusSq X := by
   unfold frobeniusSq
   simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Complex.re_sum]
@@ -113,13 +115,13 @@ theorem born_sq_sum (A : J → Matrix I I ℂ) (hA : ∀ k, (A k).IsHermitian)
     rw [Complex.re_sum]
     apply Finset.sum_congr rfl
     intro k _
-    rw [← real_trace_product (A k) X (hA k) hX, ← Complex.ofReal_pow, Complex.ofReal_re]
+    rw [← born_complex_eq_trace (A k) X (hA k) hX, ← Complex.ofReal_pow, Complex.ofReal_re]
   have him : X.trace.im = 0 := congrArg Complex.im (trace_real X hX).symm
   have hX₁ : (X.trace^2).re = X.trace.re ^ 2 := by
     simp [pow_two, Complex.mul_re, him]
   have hp := congrArg Complex.re hSum
   rw [hL, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
-    Complex.add_re, trace_square X hX, hX₁] at hp
+    Complex.add_re, trace_square_re_eq_frobeniusSq X hX, hX₁] at hp
   exact hp
 
 /-- Equation (7): differences of trace-one Hermitian matrices have exact
