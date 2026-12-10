@@ -63,7 +63,7 @@
       "locator": "Theorem 1, Eq. (19)",
       "statement": "A global constrained least-squares estimator with a 2-design measurement recovers the true MPO in Frobenius norm at the paper’s high-probability rate, with its stated Born probability parameters and sample threshold.",
       "status": "open",
-      "gap": "The radius-1/(2n) factor net and its dimension bound are proved and used by the constrained fit. Normalized differences still require left-canonical factorizations, whole-chain norm contraction, and the numerical sample threshold.",
+      "gap": "The proof constructs the site cover, proves the full contraction estimate and derives the conditional statistical rate. Canonicalizing the actual normalized difference and closing the source coherence assumption in terms of the claimed bond caps remain open.",
       "lean": []
     },
     {
@@ -229,6 +229,21 @@
           "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.FactorCover",
           "statement": "theorem exists_mpo_half_cover {n d R : ℕ} (hn : 0 < n) (r : Fin (n + 1) → ℕ)\n    (hR : ∀ j, r j ≤ R) :\n    ∃ (ε : ℝ≥0)\n      (C : (i : Fin n) → Finset (Fin d → Fin d → Matrix (Fin (r i.castSucc)) (Fin (r i.succ)) ℂ)),\n      0 < ε ∧ (n : ℝ) * (ε : ℝ) = 1/2 ∧\n      (∀ i T, T ∈ C i → mpoFactorNorm i T ≤ 1) ∧\n      (∀ T : MpoFactors n d r, (∀ i, mpoFactorNorm i (T i) ≤ 1) →\n        ∃ w : ∀ i, ↥(C i), ∀ i, mpoFactorNorm i ((ε : ℝ)⁻¹ • (T i - (w i).1)) ≤ 1) ∧\n      (∏ i, ((C i).card : ℝ)) ≤ (1 + 4 * (n : ℝ)) ^ (2 * n * d^2 * R^2)",
           "note": "At the source's radius 1/(2n), a bond cap R gives at most (1+4n)^(2nd²R²) product-net points."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c015",
+      "locator": "Appendix C, Step 1, paragraph following Eq. (46)",
+      "statement": "The Frobenius norm of a contracted MPO is at most one when its interior left unfoldings have spectral norm at most one, its last unfolding has Frobenius norm at most one, and the two boundary bonds have dimension one.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix_norm_le_one",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.OpenChainNorm",
+          "statement": "theorem mpoMatrix_norm_le_one {n d : ℕ} (hn : 0 < n) {r : Fin (n+1) → ℕ}\n    (T : MpoFactors n d r) (hleft : r 0 = 1) (hright : r (Fin.last n) = 1)\n    (hunit : ∀ i, mpoFactorNorm i (T i) ≤ 1) : frobeniusUnfold (mpoMatrix T) ≤ 1",
+          "note": "The complete chain is Frobenius contractive under the paper's site bounds."
         }
       ],
       "gap": ""
@@ -464,10 +479,50 @@
         "statement": "theorem exists_norm_ball_cover (ε : ℝ≥0) (hε : 0 < ε) :\n    ∃ C : Finset E, (↑C : Set E) ⊆ closedBall 0 1 ∧\n      IsCover ε (closedBall (0 : E) 1) (↑C : Set E) ∧\n      (C.card : ℝ) ≤ (1 + 2 / (ε : ℝ)) ^ Module.finrank ℝ E",
         "note": "An internal radius-ε net of a finite-dimensional real normed unit ball, with the dimension exponent from the volumetric packing argument."
       }
+    },
+    {
+      "id": "s024",
+      "note": "Interior spectral unit bounds and the terminal Frobenius bound give unit Frobenius norm for the entire open contraction.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.frobeniusUnfold_open_chain_le",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.OpenChainNorm",
+        "statement": "theorem frobeniusUnfold_open_chain_le {n d : ℕ} (hn : 0 < n) (r : Fin (n+1) → ℕ)\n    (T : MpoFactors n d r) (hunit : ∀ i, mpoFactorNorm i (T i) ≤ 1) :\n    frobeniusUnfold (mpoOpenMatrix n d r T) ≤ 1",
+        "note": "Interior spectral unit bounds and the terminal Frobenius bound give unit Frobenius norm for the entire open contraction."
+      }
+    },
+    {
+      "id": "s025",
+      "note": "When the two boundary bonds have dimension one, the closed MPO is the open matrix with its unique bond indices suppressed.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.frobeniusUnfold_open_eq_mpo",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.OpenChainNorm",
+        "statement": "theorem frobeniusUnfold_open_eq_mpo {n d : ℕ} {r : Fin (n+1) → ℕ}\n    (T : MpoFactors n d r) (hleft : r 0 = 1) (hright : r (Fin.last n) = 1) :\n    frobeniusUnfold (mpoOpenMatrix n d r T) = frobeniusUnfold (mpoMatrix T)",
+        "note": "When the two boundary bonds have dimension one, the closed MPO is the open matrix with its unique bond indices suppressed."
+      }
+    },
+    {
+      "id": "s026",
+      "note": "The entropy union bound can use a threshold giving failure mass exp(-L) when the sample count meets the explicit small-threshold requirement.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.recovery_threshold_from_entropy",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.StatisticalRate",
+        "statement": "theorem recovery_threshold_from_entropy {C pMin pMax B M L : ℝ} (hC : 0 < C)\n    (hpMin : 0 < pMin) (hpMax : 0 < pMax) (hB : 0 ≤ B) (hM : 0 < M) (hL : 0 < L)\n    (hcount : 2 * pMax * L * B^2 ≤ M * (Real.log 2)^2 * pMin^2 * C) :\n    ∃ τ : ℝ, 0 < τ ∧ τ * B ≤ 2 * Real.log 2 * (pMin * C) ∧\n      4 * τ / C = 4 * Real.sqrt (8 * pMax * L / (M * C)) ∧\n      Real.exp L * Real.exp (-M * τ^2 / (4 * (pMax * C))) = Real.exp (-L)",
+        "note": "The entropy union bound can use a threshold giving failure mass exp(-L) when the sample count meets the explicit small-threshold requirement."
+      }
+    },
+    {
+      "id": "s027",
+      "note": "The entropy-adjusted sample threshold yields the Frobenius radius and exponential failure bound for the actual constrained least-squares estimator, assuming that normalized differences have admissible factors.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpo_recovery_rate_with_factor_bounds",
+        "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.StatisticalRate",
+        "statement": "theorem mpo_recovery_rate_with_factor_bounds {J : Type*} [Fintype J] [Nonempty J] [DecidableEq J]\n    {n d R : ℕ} (hn : 0 < n) (hd : 0 < d) (hR₀ : 0 < R) (r s : Fin (n + 1) → ℕ)\n    (hR : ∀ i, s i ≤ R)\n    (A : J → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (hA : ∀ k, (A k).IsHermitian) (hDesign : UniformSecondMoment A)\n    (c : ℝ) (hc : ∀ k, (A k).trace.re = c)\n    (truth : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (htruth : truth ∈ mpoFeasible n d r)\n    (p : J → ℝ) (hprob : p = fun k => born (A k) truth)\n    (hp : ∀ k, 0 ≤ p k) (hp₁ : ∑ k, p k = 1) {M : ℕ} (hM : 0 < M)\n    (estimate : (Fin M → J) → Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ)\n    (hadm : ∀ x, estimate x ∈ mpoFeasible n d r)\n    (hfit : ∀ x, IsMinOn (fitLoss A (fun k => empiricalResidual p x k + p k))\n      (mpoFeasible n d r) (estimate x))\n    (select : (Fin M → J) → MpoFactors n d s)\n    (hrep : ∀ x, estimate x - truth = ‖estimate x - truth‖ • mpoMatrix (select x))\n    (hselect : ∀ x i, mpoFactorNorm i (select x i) ≤ 1)\n    (hsleft : s 0 = 1) (hsright : s (Fin.last n) = 1)\n    {pMin pMax B : ℝ} (hpMin : 0 < pMin) (hB : 0 ≤ B)\n    (hlo : ∀ k, pMin ≤ p k) (hhi : ∀ k, p k ≤ pMax)\n    (hpoint : ∀ T : MpoFactors n d s, (∀ i, mpoFactorNorm i (T i) ≤ 1) →\n      ∀ k, born (A k) (unitCentered (mpoMatrix T)) ≤ B)\n    (hcount : 2 * pMax * mpoEntropy n d R * B^2 ≤\n      (M : ℝ) * (Real.log 2)^2 * pMin^2 * designScale (Fin n → Fin d) J) :\n    (∑ x : Fin M → J, if\n      4 * Real.sqrt (8 * pMax * mpoEntropy n d R / ((M : ℝ) * designScale (Fin n → Fin d) J)) <\n        ‖estimate x - truth‖ then ∏ j, p (x j) else 0) ≤ Real.exp (-mpoEntropy n d R)",
+        "note": "The entropy-adjusted sample threshold yields the Frobenius radius and exponential failure bound for the actual constrained least-squares estimator, assuming that normalized differences have admissible factors."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48649425564 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, lint, a nontrivial two-site ordinary consumer and the independent axiom audit passed. Hosted validation is pending."
   }
 }

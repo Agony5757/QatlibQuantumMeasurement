@@ -4,7 +4,7 @@
     "url": "https://arxiv.org/abs/2410.02583v5",
     "sha256": "1be64e2e86d3ccb3880b3e65feddf9d5b3dd6dd9202bee316ae4dff061eb4460"
   },
-  "status": "volumetric_mpo_cover_checked_locally",
+  "status": "whole_chain_contraction_and_statistical_rate_checked_locally",
   "core_targets": [
     {
       "id": "c001",
@@ -62,7 +62,7 @@
       "locator": "Theorem 1, Eq. (19)",
       "statement": "A global constrained least-squares estimator with a 2-design measurement recovers the true MPO in Frobenius norm at the paper’s high-probability rate, with its stated Born probability parameters and sample threshold.",
       "status": "open",
-      "gap": "The radius-1/(2n) factor net and its dimension bound are proved and used by the constrained fit. Normalized differences still require left-canonical factorizations, whole-chain norm contraction, and the numerical sample threshold.",
+      "gap": "The proof constructs the site cover, proves the full contraction estimate and derives the conditional statistical rate. Canonicalizing the actual normalized difference and closing the source coherence assumption in terms of the claimed bond caps remain open.",
       "lean": []
     },
     {
@@ -231,10 +231,25 @@
         }
       ],
       "gap": ""
+    },
+    {
+      "id": "c015",
+      "locator": "Appendix C, Step 1, paragraph following Eq. (46)",
+      "statement": "The Frobenius norm of a contracted MPO is at most one when its interior left unfoldings have spectral norm at most one, its last unfolding has Frobenius norm at most one, and the two boundary bonds have dimension one.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MpoTomog24.mpoMatrix_norm_le_one",
+          "module": "QatlibQuantumMeasurement.Papers.MpoTomog24.OpenChainNorm",
+          "statement": "theorem mpoMatrix_norm_le_one {n d : ℕ} (hn : 0 < n) {r : Fin (n+1) → ℕ}\n    (T : MpoFactors n d r) (hleft : r 0 = 1) (hright : r (Fin.last n) = 1)\n    (hunit : ∀ i, mpoFactorNorm i (T i) ≤ 1) : frobeniusUnfold (mpoMatrix T) ≤ 1",
+          "note": "The complete chain is Frobenius contractive under the paper's site bounds."
+        }
+      ],
+      "gap": ""
     }
   ],
   "evidence": {
-    "lean_commit": "4d79a55b995d458cd2258b985eed0514cfd2806b",
-    "consumer_path": "verification/MpoCoverConsumer.lean"
+    "lean_commit": "605a3ee7d1d12823f4576d8cf7ba2d13a0bfe16c",
+    "consumer_path": "verification/MpoOpenChainConsumer.lean"
   }
 }
