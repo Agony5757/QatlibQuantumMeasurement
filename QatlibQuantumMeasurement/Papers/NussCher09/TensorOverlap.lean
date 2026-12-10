@@ -184,7 +184,8 @@ private theorem tensorCopies_realDiagonal (a : I → ℝ) (n : ℕ) :
       simp
 
 omit [Fintype I] [DecidableEq I] in
-private theorem copyWeight_nonneg {a : I → ℝ} (ha : ∀ i, 0 ≤ a i) (n : ℕ)
+/-- A product of nonnegative one-copy masses is nonnegative. -/
+theorem copyWeight_nonneg {a : I → ℝ} (ha : ∀ i, 0 ≤ a i) (n : ℕ)
     (i : CopyIndex I n) : 0 ≤ copyWeight a n i := by
   induction n with
   | zero => simp [copyWeight]

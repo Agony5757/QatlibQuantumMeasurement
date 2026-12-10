@@ -17,12 +17,6 @@ variable {I : Type u}
 noncomputable def productOverlap [Fintype I] (p q : I → ℝ) (n : ℕ) : ℝ :=
   ∑ x : CopyIndex.{u,u} I n, min (copyWeight p n x) (copyWeight q n x)
 
-private theorem copyWeight_nonneg' (a : I → ℝ) (ha : ∀ i, 0 ≤ a i) (n : ℕ)
-    (x : CopyIndex.{u,u} I n) : 0 ≤ copyWeight a n x := by
-  induction n with
-  | zero => simp [copyWeight]
-  | succ n ih => exact mul_nonneg (ha x.1) (ih x.2)
-
 private theorem copyWeight_rpow (p q : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)
     (s : ℝ) (n : ℕ) (x : CopyIndex.{u,u} I n) :
     copyWeight (fun i => p i ^ (1 - s) * q i ^ s) n x =
@@ -32,8 +26,8 @@ private theorem copyWeight_rpow (p q : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : 
   | succ n ih =>
       change (p x.1 ^ (1 - s) * q x.1 ^ s) * copyWeight (fun i => p i ^ (1 - s) * q i ^ s) n x.2 =
         (p x.1 * copyWeight p n x.2) ^ (1 - s) * (q x.1 * copyWeight q n x.2) ^ s
-      rw [ih, Real.mul_rpow (hp x.1) (copyWeight_nonneg' p hp n x.2),
-        Real.mul_rpow (hq x.1) (copyWeight_nonneg' q hq n x.2)]
+      rw [ih, Real.mul_rpow (hp x.1) (copyWeight_nonneg hp n x.2),
+        Real.mul_rpow (hq x.1) (copyWeight_nonneg hq n x.2)]
       ac_rfl
 
 /-- For nonnegative finite input laws the product overlap is bounded by the
@@ -47,7 +41,7 @@ theorem productOverlap_le_chernoff [Fintype I] (p q : I → ℝ)
   apply Finset.sum_le_sum
   intro x _
   rw [copyWeight_rpow p q hp hq]
-  have h := min_le_rpow_mul_rpow (copyWeight_nonneg' p hp n x) (copyWeight_nonneg' q hq n x)
+  have h := min_le_rpow_mul_rpow (copyWeight_nonneg hp n x) (copyWeight_nonneg hq n x)
     (sub_nonneg.mpr hs₁) (by linarith : 1 - s ≤ 1)
   rwa [show 1 - (1 - s) = s by ring] at h
 
@@ -60,9 +54,9 @@ theorem productOverlap_eq_zero_of_disjoint [Fintype I] (p q : I → ℝ)
   intro x _
   rcases h x.1 with h | h
   · change min (p x.1 * copyWeight p n x.2) (copyWeight q (n + 1) x) = 0
-    simp [h, min_eq_left (copyWeight_nonneg' q hq (n + 1) x)]
+    simp [h, min_eq_left (copyWeight_nonneg hq (n + 1) x)]
   · change min (copyWeight p (n + 1) x) (q x.1 * copyWeight q n x.2) = 0
-    simp [h, min_eq_right (copyWeight_nonneg' p hp (n + 1) x)]
+    simp [h, min_eq_right (copyWeight_nonneg hp (n + 1) x)]
 
 /-- The sum of the score of each observation in a product sample. -/
 def copyScore (u : I → ℝ) : (n : ℕ) → CopyIndex.{u,u} I n → ℝ
@@ -113,7 +107,7 @@ theorem copyScore_tail [Fintype I] (r u : I → ℝ) (hr : ∀ i, 0 ≤ r i)
   rw [le_div_iff₀ (sq_pos_of_pos ha), ← sum_copyScore_sq r u hmass hcenter n, Finset.sum_mul]
   apply Finset.sum_le_sum
   intro x _
-  have hrx := copyWeight_nonneg' r hr n x
+  have hrx := copyWeight_nonneg hr n x
   split_ifs with hx
   · apply mul_le_mul_of_nonneg_left _ hrx
     have h := mul_self_le_mul_self ha.le hx
@@ -257,7 +251,7 @@ theorem productOverlap_ge_tilted [Fintype I] (p q r : I → ℝ)
     by_cases hx : good x
     · simp [hx, hgood x hx]
     · simp only [hx, ite_false]
-      exact ite_nonneg (copyWeight_nonneg' r hr n x) le_rfl
+      exact ite_nonneg (copyWeight_nonneg hr n x) le_rfl
   calc
     _ ≤ Real.exp (-a) * M ^ n *
         (∑ x : CopyIndex.{u,u} I n, if band x then copyWeight r n x else 0) :=
@@ -276,5 +270,44 @@ theorem productOverlap_ge_tilted [Fintype I] (p q r : I → ℝ)
         · simp
       simp_rw [hrw]
       exact h
+
+variable [Fintype I]
+
+/-- Equal-prior error of a randomized test on the classical product outcomes. -/
+noncomputable def classicalTestRisk (p q : I → ℝ) (n : ℕ)
+    (t : CopyIndex.{u,u} I n → ℝ) : ℝ :=
+  (1 / 2 : ℝ) * ∑ x, (copyWeight p n x * t x + copyWeight q n x * (1 - t x))
+
+/-- The half-overlap formula realizes the least risk over the classical
+randomized tests, including ties and zero-mass outcomes. -/
+theorem classical_risk_isLeast (p q : I → ℝ) (n : ℕ) :
+    IsLeast {r | ∃ t : CopyIndex.{u,u} I n → ℝ, (∀ x, t x ∈ Set.Icc (0 : ℝ) 1) ∧
+      classicalTestRisk p q n t = r} (productOverlap p q n / 2) := by
+  let t := fun x : CopyIndex.{u,u} I n =>
+    if copyWeight p n x ≤ copyWeight q n x then (1 : ℝ) else 0
+  constructor
+  · refine ⟨t, ?_, ?_⟩
+    · intro x
+      dsimp [t]
+      split <;> simp
+    · have ht (x : CopyIndex.{u,u} I n) : copyWeight p n x * t x +
+          copyWeight q n x * (1 - t x) = min (copyWeight p n x) (copyWeight q n x) := by
+        dsimp [t]
+        split_ifs with h
+        · simp [min_eq_left h]
+        · simp [min_eq_right (le_of_not_ge h)]
+      unfold classicalTestRisk productOverlap
+      simp only [ht]
+      ring
+  · rintro _ ⟨test, htest, rfl⟩
+    have point (x : CopyIndex.{u,u} I n) : min (copyWeight p n x) (copyWeight q n x) ≤
+        copyWeight p n x * test x + copyWeight q n x * (1 - test x) := by
+      have h₁ := mul_le_mul_of_nonneg_right (min_le_left (copyWeight p n x) (copyWeight q n x)) (htest x).1
+      have h₂ := mul_le_mul_of_nonneg_right (min_le_right (copyWeight p n x) (copyWeight q n x))
+        (sub_nonneg.mpr (htest x).2)
+      linarith [h₁, h₂]
+    have hs := Finset.sum_le_sum (s := Finset.univ) fun x _ => point x
+    unfold classicalTestRisk productOverlap
+    linarith
 
 end QatlibQuantumMeasurement.Papers.NussCher09
