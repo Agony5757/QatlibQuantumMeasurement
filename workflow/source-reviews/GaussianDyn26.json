@@ -73,7 +73,7 @@
       "statement": "The fixed-observable first-moment and covariance maps are generically injective at the stated discrete window lengths, with the exceptional unitary and block-decomposed cases described in the paper.",
       "status": "open",
       "lean": [],
-      "gap": "Recovering the input Gaussian state, including the exceptional families, remains open."
+      "gap": "The real spectral cases and an explicit witness for each fixed nonzero homodyne direction are proved. The exceptional algebraic sets and the almost-everywhere conclusion remain open."
     },
     {
       "id": "c006",
@@ -82,12 +82,42 @@
       "status": "open",
       "lean": [],
       "gap": "The pure-state parameter reduction and reconstruction remain open."
+    },
+    {
+      "id": "c007",
+      "locator": "Theorem 3 proof, Eqs. (26)–(27), real eigenbasis",
+      "statement": "The displacement observation window of exactly 2m times identifies every displacement when the real eigenvalues are distinct and nonzero and the given homodyne direction has nonzero component on every eigenvector.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneIdentifiability",
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.eigenbasis_first_moment_injective",
+          "statement": "theorem eigenbasis_first_moment_injective {N : Type*} [Fintype N] [DecidableEq N] (P : (Matrix N N ℝ)ˣ) (z b x y : N → ℝ)\n    (hz : Function.Injective z) (hne : ∀ j, z j ≠ 0)\n    (hb : ∀ j, (b ᵥ* (P : Matrix N N ℝ)) j ≠ 0)\n    (t : ℕ) (h : ∀ i < Fintype.card N,\n      homodyne ((P : Matrix N N ℝ) * Matrix.diagonal z * (↑P⁻¹ : Matrix N N ℝ)) b x (t+i) =\n      homodyne ((P : Matrix N N ℝ) * Matrix.diagonal z * (↑P⁻¹ : Matrix N N ℝ)) b y (t+i)) :\n      x = y",
+          "note": "The proof transports the actual homodyne readout to the real diagonal eigenbasis and uses the measured weights and all requested timestamps. It proves the spectral case of injectivity."
+        }
+      ]
+    },
+    {
+      "id": "c008",
+      "locator": "Theorem 3 proof, Eqs. (22)–(25), real eigenbasis",
+      "statement": "The covariance observation window of exactly m(2m+1) times identifies every symmetric covariance when the unordered products of real nonzero eigenvalues are distinct and the given homodyne direction meets every eigenvector.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneIdentifiability",
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussianDyn26.eigenbasis_covariance_injective",
+          "statement": "theorem eigenbasis_covariance_injective {N : Type*} [Fintype N] [DecidableEq N] (P : (Matrix N N ℝ)ˣ) (z b : N → ℝ)\n    (A B : Matrix N N ℝ) (hA : A.IsSymm) (hB : B.IsSymm)\n    (hz : Function.Injective (pairNode z)) (hne : ∀ j, z j ≠ 0)\n    (hb : ∀ j, (b ᵥ* (P : Matrix N N ℝ)) j ≠ 0)\n    (t : ℕ) (h : ∀ i < (Fintype.card N + 1).choose 2,\n      homodyneCov ((P : Matrix N N ℝ) * Matrix.diagonal z * (↑P⁻¹ : Matrix N N ℝ)) b A (t+i) =\n      homodyneCov ((P : Matrix N N ℝ) * Matrix.diagonal z * (↑P⁻¹ : Matrix N N ℝ)) b B (t+i)) :\n      A = B",
+          "note": "The proof changes basis on both the symmetric covariance and the real quadratic homodyne readout. Unordered pairs contribute with their true multiplicities."
+        }
+      ]
     }
   ],
   "status": "selected_scope_checked_locally",
   "evidence": {
-    "lean_commit": "9d74b95c0d080a4e98097e394a6d02ca46cd48ac",
-    "consumer_path": "verification/GaussianHomodyneConsumer.lean"
+    "lean_commit": "6a780b118401a84e84f7362a4734d6bd08bb2e8b",
+    "consumer_path": "verification/GaussianIdentifiabilityConsumer.lean"
   },
   "errata": []
 }
