@@ -6,7 +6,7 @@
     "version": "v2",
     "sha256": "ff17d00dc60329ffab4d2968acd34f8396646e71d8f36495747dda6fdfe88e5b"
   },
-  "status": "first_partial_snapshot_checked_locally",
+  "status": "rank_and_repetition_checked_locally",
   "core_targets": [
     {
       "id": "c001",
@@ -120,7 +120,7 @@
       "statement": "The protocol's conditional mean squared trace-norm error on successful outcomes is bounded by 8r(d+ηn)/[(1−η)n].",
       "status": "open",
       "lean": [],
-      "gap": "The continuous Schur moment identity and its comparison with the discrete measurement for the actual protocol remain open."
+      "gap": "The rank-to-trace comparison and the deduction from Eq. (124) are proved. The source's continuous Schur moment identity and its comparison with the discrete measurement for the actual protocol remain open."
     },
     {
       "id": "c010",
@@ -182,12 +182,42 @@
       "statement": "For ξ<1/12 the perturbed run can be amplified by a constant number of repetitions, and the finite measurement used by the protocol can be implemented by the stated unitary synthesis.",
       "status": "open",
       "lean": [],
-      "gap": "The unitary perturbation inequality is available. The source's repetition estimator and implementation cost still require formalization."
+      "gap": "The unitary perturbation inequality and finite independent repetition estimator are proved. The protocol's concrete unitary synthesis and cost remain open."
+    },
+    {
+      "id": "c016",
+      "locator": "Lemma 17, Eq. (125), p. 13",
+      "statement": "For estimates and the truth each of rank at most r, the expected squared trace-norm error on successful outcomes is at most 2r times the expected squared Hilbert–Schmidt error.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StreamTomog24.trace_second_moment_le_of_rank",
+          "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.RankMoment",
+          "statement": "theorem trace_second_moment_le_of_rank {Ω : Type*} [Fintype Ω]\n    (p : Ω → ℝ) (hp : ∀ o, 0 ≤ p o)\n    (truth : HermitianMat I ℂ) (est : Ω → HermitianMat I ℂ) {r : ℕ}\n    (hTruth : truth.mat.rank ≤ r) (hEst : ∀ o, (est o).mat.rank ≤ r) :\n    (∑ o, p o * (est o - truth).mat.traceNorm^2) ≤\n      (2*r : ℝ) * ∑ o, p o * ‖est o - truth‖^2",
+          "note": "For an ensemble of rank-at-most-r estimates and a rank-at-most-r truth, the weighted squared trace-norm error is at most 2r times the weighted squared Hilbert–Schmidt error, as in Eq. (125)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c017",
+      "locator": "Appendix B, Lemma 23, Eqs. (B7)–(B13), pp. 17–18",
+      "statement": "For an estimator with metric error at most ε except with probability ξ<1/4, choosing the estimate with the most neighbors within radius 2ε among 2c independent runs gives error at most 3ε except with probability at most (4ξ)^c.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StreamTomog24.exists_finite_product_amplification",
+          "module": "QatlibQuantumMeasurement.Papers.StreamTomog24.Amplification",
+          "statement": "theorem exists_finite_product_amplification {Ω X : Type*} [Fintype Ω] [PseudoMetricSpace X]\n    (p : Ω → ℝ) (hp : ∀ o, 0 ≤ p o) (hMass : ∑ o, p o = 1)\n    (est : Ω → X) (truth : X) (ε : ℝ) {ξ : ℝ} (hξ : 0 ≤ ξ)\n    (hBad : (∑ o, if ε < dist (est o) truth then p o else 0) ≤ ξ)\n    (c : ℕ) (hc : 0 < c) :\n    ∃ aggregate : (Fin (2*c) → Ω) → X,\n      (∑ x : Fin (2*c) → Ω, if 3*ε < dist (aggregate x) truth\n        then ∏ i, p (x i) else 0) ≤ (4*ξ)^c",
+          "note": "For a positive number of repetition pairs, a maximal-neighborhood estimator exists and achieves the finite failure bound of Lemma 23."
+        }
+      ],
+      "gap": ""
     }
   ],
   "evidence": {
-    "lean_commit": "3746590c186fc78c0e5a031373218f5b25065ec5",
+    "lean_commit": "5f460e3146fd4dd4fb4fdc629b4852e7054ac246",
     "consumer_path": "verification/StreamingTomogConsumer.lean",
-    "scope": "This partial implementation proves the finite label and tableau counts, completes a positive finite effect family with a failure outcome, proves the algebraic Schur-block Born formula, derives a constant-error tail from the specified moment and failure bounds, and proves robustness of a projective failure event to an approximate unitary. The concrete Schur-Weyl basis and streaming transformation, the discretization witness, and the protocol's statistical bounds and end-to-end resource bounds remain open."
+    "scope": "The finite Schur building blocks and unitary error transfer are retained. The rank-controlled conversion of Eq. (125), the arithmetic from Eq. (124) to the trace-norm bound, and the finite independent-run amplification in Appendix B are proved. The actual continuous-to-discrete moment comparison, Schur streaming transform and both end-to-end complexity bounds remain open."
   }
 }
