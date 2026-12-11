@@ -7,6 +7,7 @@ public import QatlibQuantumMeasurement.Concepts.Purification
 public import QatlibQuantumMeasurement.Concepts.RectTraceNorm
 public import QatlibQuantumMeasurement.Concepts.UnitReport
 public import QatlibQuantumMeasurement.Concepts.UnitaryOverlap
+public import QatlibQuantumMeasurement.Papers.AchariaGuta17.Hellinger
 public import QatlibQuantumMeasurement.Papers.Acharya25.MICTrace
 public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance
 public import QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess
@@ -54,8 +55,13 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornPairing
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.ContrastCR
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramScaling
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramSolve
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramTrace
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDFisher
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDLaw
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDRisk
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDScore
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.MultivarCR
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalBorn
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity
@@ -113,6 +119,7 @@ public import QatlibQuantumMeasurement.Papers.Mu19.TraceRegression
 public import QatlibQuantumMeasurement.Papers.NgEnglert12.MeanRisk
 public import QatlibQuantumMeasurement.Papers.NgTrine12.Radius
 public import QatlibQuantumMeasurement.Papers.Norkin24.QuadraticError
+public import QatlibQuantumMeasurement.Papers.Nunn09.DesignFisher
 public import QatlibQuantumMeasurement.Papers.NussCher09.ChernoffMoment
 public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalLimit
 public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk
@@ -169,8 +176,10 @@ public import QatlibQuantumMeasurement.Papers.Sugiyama13.Projection
 public import QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
 public import QatlibQuantumMeasurement.Papers.Toth10.PauliCounts
+public import QatlibQuantumMeasurement.Papers.VargasFSM24.PairedBorn
 public import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb
 public import QatlibQuantumMeasurement.Papers.WangScholz19.HalfspaceCoverage
 public import QatlibQuantumMeasurement.Papers.Yamagata11.PauliFisher
 public import QatlibQuantumMeasurement.Papers.YoshidaSIC22.COBTrace
+public import QatlibQuantumMeasurement.Papers.Zambrano26.ConditionalMean
 public import QatlibQuantumMeasurement.Papers.Zhu14.CategoricalCov
