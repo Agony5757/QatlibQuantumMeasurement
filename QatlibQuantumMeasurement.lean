@@ -56,6 +56,10 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornPairing
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.ChainSemantics
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.ContrastCR
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalFisher
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalMSE
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalRank
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalTail
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramScaling
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramSolve
@@ -74,6 +78,8 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathDeriv
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalBorn
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalFisher
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalScore
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixTrace
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PureStateLoss
@@ -153,6 +159,7 @@ public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
 public import QatlibQuantumMeasurement.Papers.QinJameson23.CountNoise
 public import QatlibQuantumMeasurement.Papers.Quadeer18.Quadratic
 public import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
+public import QatlibQuantumMeasurement.Papers.Rehacek13.SimplexInverse
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk
 public import QatlibQuantumMeasurement.Papers.Saini25.Tangent
@@ -193,5 +200,7 @@ public import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb
 public import QatlibQuantumMeasurement.Papers.WangScholz19.HalfspaceCoverage
 public import QatlibQuantumMeasurement.Papers.Yamagata11.PauliFisher
 public import QatlibQuantumMeasurement.Papers.YoshidaSIC22.COBTrace
+public import QatlibQuantumMeasurement.Papers.Yu21.SamePurity
+public import QatlibQuantumMeasurement.Papers.YueGeZheng16.QFIMDet
 public import QatlibQuantumMeasurement.Papers.Zambrano26.ConditionalMean
 public import QatlibQuantumMeasurement.Papers.Zhu14.CategoricalCov
