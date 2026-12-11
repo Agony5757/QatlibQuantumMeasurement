@@ -1,0 +1,57 @@
+{
+  "track": "C01",
+  "arxiv_id": "2309.10616v2",
+  "title": "Enhancing quantum state tomography via resource-efficient attention-based neural networks",
+  "source": {
+    "url": "https://arxiv.org/abs/2309.10616v2",
+    "sha256": "9c0213eafbe437b066f223d88e18f80f7cafa8a3c14f3cf633e93a0a809d9a98",
+    "version": "v2",
+    "kind": "paper"
+  },
+  "status": "fixed_source_screened",
+  "disposition": "进下一轮",
+  "topic": "structured",
+  "prior_queue_topic": "structured",
+  "originality": "Numerical/ML experiment, with one elementary but load-bearing lemma in Appendix C. The pipeline is standard QST (linear inversion or MLE) followed by a supervised convolutional-plus-transformer network that maps noisy Cholesky factors to clean ones. No recovery theorem, sample-complexity bound or convergence guarantee is proved; the accuracy, data-efficiency and out-of-distribution claims are finite simulations on d = 9 and d = 16 systems. The only exact mathematics is the Appendix C chain: the Bures distance is bounded by the Frobenius distance between the state factors, and the training MSE equals the squared Frobenius distance on the vectorized factors so that minimizing the loss controls fidelity.",
+  "core_targets": [
+    {
+      "locator": "Appendix C, Eqs. (C3)-(C6), PDF p. 12; used with loss and output map Eqs. (6)-(7), PDF p. 3",
+      "statement": "Let d >= 1, A, B in C^{d x d} with Tr(AA^dagger) = Tr(BB^dagger) = 1, and set rho = AA^dagger, tau = BB^dagger. Then D_B(rho,tau)^2 = 2 - 2 sqrt(F(rho,tau)) <= Tr[(A-B)(A-B)^dagger] = ||A-B||_F^2, hence D_B(rho,tau) <= D_HS(C_rho,C_tau). Proof: sqrt(F(rho,tau)) = ||A^dagger B||_1, because (AA^dagger)^{1/2} B and A^dagger B have the same singular values; ||A^dagger B||_1 >= Re Tr(A^dagger B); and Tr[(A-B)(A-B)^dagger] = Tr(AA^dagger) + Tr(BB^dagger) - 2 Re Tr(A^dagger B) = 2 - 2 Re Tr(A^dagger B).",
+      "scope": "Finite d; A and B are any factors of normalized states, AA^dagger = rho, BB^dagger = tau (they need not be triangular, which covers the non-canonical network output noted in footnote 73). For positive-definite states they are the lower-triangular Cholesky factors; the paper adds a correction of order 10^-5 for rank-deficient states, so pure-state factors are approximate. F is the squared Uhlmann fidelity and sqrt(F) the root fidelity. D_HS(A,B) := ||A-B||_F. The printed Eq. (C5) reads 'D_B <= Tr[...] = D_HS^2' and drops the square on D_B; the exact statement is D_B^2 <= Tr[...], equivalently D_B <= D_HS."
+    },
+    {
+      "locator": "Appendix C, Eqs. (C7)-(C11), PDF pp. 12-13; loss Eq. (6), PDF p. 3",
+      "statement": "For K in C^{d x d} supported on the diagonal and strict lower triangle, the vectorization K_vec = (Re K_{alpha beta})_{alpha >= beta} (+) (Im K_{alpha beta})_{alpha > beta} is an isometry: ||K||_F^2 = sum_{alpha,beta} |K_{alpha beta}|^2 = ||K_vec||^2. With K = C_rho - C_tau this gives D_HS^2(C_rho,C_tau) = ||C_rho_vec - C_tau_vec||^2 = MSE(C_rho_vec,C_tau_vec), so the loss Eq. (6) is exactly the squared Hilbert-Schmidt distance on Cholesky space plus the penalty Tr[C_theta C_theta^dagger].",
+      "scope": "C_rho and C_tau lower triangular with real diagonal; the embedding keeps the d real diagonal entries once and both real and imaginary parts of the d(d-1)/2 strict lower entries, i.e. d^2 real parameters in total. The identity is deterministic linear algebra (Parseval for the real embedding) and carries no statistical content; the regularization term is a separate additive penalty."
+    }
+  ],
+  "evidence": {
+    "batch": "c01-archive-recheck-01",
+    "full_text_pages": 18,
+    "extracted_text_sha256": "e250c64c05f899187702f2453a3b5326ab5412fa2c44767ad0dd77d574e78895",
+    "text_extraction": "pdftotext -layout -nopgbrk per PDF page; internal form feeds normalized to line breaks",
+    "native_artifact_sha256": "3a27f4aa06ef4cafcf33dbfe8fcf78cfd349d1c029054725416a6dcfa9f556df",
+    "normalized_page_text_sha256": [
+      "22d8b33bf0d9b11c3ab30c64bd974f2e4797012a7c84d9e9799d1a968c3ac8d7",
+      "71a22b87481d51c186bf8eb1862853f715368f1f34f67180df587a1e1fd4c2f4",
+      "5c16d283bf144d10be4ec867943e0370f1a57a1bda3eca61bf8ac8d1b9b55e91",
+      "27cc97c538cc8f26ddc6f837eb1a3197643e6165b7d80fba4d0f975a05d99e93",
+      "37713b2aac7110aea75ce7cf9ea8cd0ba3c08321eceb32f1819a9cf0da9fd651",
+      "bc9c37a59a449488cc363f1b72d7690ed48cf28e53337b8bd459700d46d7f95f",
+      "9cf7ede4713373b027513bfc3f67784ecaf9f9287b40e2fcb7e3976f3ba1f823",
+      "1929b1ed4410b1f95f5c2e94a02c64e5f079f86d54b37215615e59060b885b45",
+      "0a51d7ed2ebe7f558605e34aded785d790f14ed9bb70d05d0fcd1cedf7a82cef",
+      "eeb20ae96de43649ba0f8dae351baaf80abb09eb32c52df180f3d4365555ce84",
+      "982c589d16d94d6178b093d801567bc54ea1a34cbda0d6b453b5129f672b58da",
+      "c0c82048553c429ad498b4c764a1d7353d247b24f1271a2184193b7c622c90ea",
+      "7afa850237392b2b8cc3260dec607f3aa0bfaabf8e621b40d975f59e5dd19d27",
+      "239e9bafc46394d5781abc06e873c1b65d642071bdfd9addf32be6ddc94cabdf",
+      "3a8f5c1b2872535a3ddbb40fed5f5a01f7f2b1db99875a043f308d67484f5bb9",
+      "295f36546da67c3db777e8963a3e9bb9164ea37696dccea90faf33b0ae0cc6c3",
+      "765389770f2b669acf1491287e9a1630c523abf086c0d7e8dd20d7a3b8576fc0",
+      "f290ca2069dc3d1a3c6d3d1c3b2b4b34e62e998d608f5adc27877792cf18647d"
+    ],
+    "archive_sha256_matched": true,
+    "review": "independent_archive_locator_and_scope_check"
+  }
+}
