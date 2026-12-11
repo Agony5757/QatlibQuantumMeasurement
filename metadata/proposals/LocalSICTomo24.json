@@ -64,7 +64,7 @@
       "statement": "The local-SIC Fisher matrix uses inverse outcome-probability weighting of products of probability derivatives. For an unbiased estimator, the Jacobian Gram matrix and the Fisher pseudoinverse give the Cramér–Rao lower bound for expected squared Hilbert–Schmidt error, with factor one over the number of copies.",
       "status": "open",
       "lean": [],
-      "gap": "The actual physical Kraus chart now supplies the full ordered derivatives of trace-normalized density entries and SIC Born probabilities, including the trace derivative, to the independent-shot finite-sample trace-risk bound. Local unbiasedness of the concrete MPDO fitting algorithm, empirical Fisher accuracy, and asymptotic efficiency remain open."
+      "gap": "The physical Kraus chart supplies normalized density and probability derivatives and the actual iid trace-risk bound under local unbiasedness. The empirical Fisher evaluated at the true-model score now has an exact mean, MSE proportional to 1/M, and simultaneous finite-entry tail control. Finite-sample local unbiasedness of the concrete fitted state is left open by Sec. V. Plug-in scores, the estimated pseudoinverse, asymptotic efficiency, and scaling in the chain length remain open."
     },
     {
       "id": "c005",
@@ -676,6 +676,75 @@
           "note": "A locally unbiased Hermitian estimate of the normalized physical MPDO from M independent SIC words has the trace-square Fisher lower bound with the explicit Kraus insertion derivatives for both probabilities and entries."
         }
       ]
+    },
+    {
+      "id": "c027",
+      "locator": "Sec. III, Eq. (11) and sample average following Eq. (15)",
+      "statement": "At the true physical chart origin the support score is the derivative of the log Born probability on positive support. Averaging its products over a positive number of iid measured words has expectation equal to the one-shot Fisher entry.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoScore_eq_logDeriv",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalScore",
+          "statement": "theorem mpdoScore_eq_logDeriv : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (C : Fin N → K → Bool → Matrix I I ℂ) (w : Fin N → Fin 4)\n  (j : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n  0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re →\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) w ≠\n        0 →\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoScore C w j =\n        deriv\n          (fun u =>\n            Real.log\n              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n                (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm\n                  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart C (Function.update 0 j u)))\n                w))\n          0",
+          "note": "On positive support the evaluated physical score equals the actual log Born-weight derivative at the chart origin."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher_mean",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalFisher",
+          "statement": "theorem mpdoEmpFisher_mean : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (M : ℕ) (C : Fin N → K → Bool → Matrix I I ℂ),\n  M ≠ 0 →\n    ∀ (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re)\n      (j k : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n      ∫ (x : Fin M → Fin N → Fin 4),\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher C x j\n            k ∂QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz =\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisher C j k",
+          "note": "Averaging the score products evaluated at the true physical chart origin has mean equal to the one-shot Fisher entry."
+        }
+      ]
+    },
+    {
+      "id": "c028",
+      "locator": "Sec. III, empirical Fisher calculation following Eq. (15), finite-shot error",
+      "statement": "For known true-model scores each empirical Fisher entry has mean-square error equal to the single-shot score-product variance divided by the shot count. Every entry is controlled simultaneously by summing the individual Chebyshev bounds.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher_all_tail",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalFisher",
+          "statement": "theorem mpdoEmpFisher_all_tail : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (M : ℕ) (C : Fin N → K → Bool → Matrix I I ℂ),\n  M ≠ 0 →\n    ∀ (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re) (ε : ℝ),\n      0 < ε →\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz).real\n            {x |\n              ∃ j k,\n                ε ≤\n                  |QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher C x j k -\n                      QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisher C j k|} ≤\n          (∑ j, ∑ k, QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisherVar C j k) / (↑M * ε ^ 2)",
+          "note": "A simultaneous error beyond the chosen threshold in any entry of the physical empirical Fisher matrix is bounded by the sum of its entry bounds."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher_mse",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalFisher",
+          "statement": "theorem mpdoEmpFisher_mse : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (M : ℕ) (C : Fin N → K → Bool → Matrix I I ℂ),\n  M ≠ 0 →\n    ∀ (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re)\n      (j k : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n      ∫ (x : Fin M → Fin N → Fin 4),\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher C x j k -\n              QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisher C j k) ^\n            2 ∂QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz =\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisherVar C j k / ↑M",
+          "note": "The actual sampling mean-square error is the single-shot product-score variance divided by the positive number of shots."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher_tail",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalFisher",
+          "statement": "theorem mpdoEmpFisher_tail : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (M : ℕ) (C : Fin N → K → Bool → Matrix I I ℂ),\n  M ≠ 0 →\n    ∀ (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re)\n      (j k : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K) (ε : ℝ),\n      0 < ε →\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz).real\n            {x |\n              ε ≤\n                |QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher C x j k -\n                    QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisher C j k|} ≤\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisherVar C j k / (↑M * ε ^ 2)",
+          "note": "The physical empirical Fisher entry has a finite-shot Chebyshev bound for a prescribed positive absolute error threshold."
+        }
+      ]
+    },
+    {
+      "id": "c029",
+      "locator": "Sec. III, Fisher pseudoinverse in Eq. (12), finite-sample boundary",
+      "statement": "Every realized empirical Fisher matrix has a nonnegative quadratic form, and with one shot its restriction to two coordinates has zero determinant.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher_quadratic_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalFisher",
+          "statement": "theorem empFisher_quadratic_nonneg : ∀ {W : Type u_1} {J : Type u_2} {M : ℕ} [inst : Fintype J] (s : W → J → ℝ) (x : Fin M → W) (v : J → ℝ),\n  0 ≤ ∑ j, ∑ k, v j * QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher s x j k * v k",
+          "note": "Every realized empirical Fisher matrix has a nonnegative quadratic form, by the score Gram identity on its sample rows."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher_one_shot_det",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalRank",
+          "statement": "theorem empFisher_one_shot_det : ∀ {W : Type u_1} (s : W → Fin 2 → ℝ) (w : W),\n  (Matrix.det fun j k => QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher s (fun x => w) j k) = 0",
+          "note": "With one shot, the empirical Fisher matrix on two parameter coordinates is the outer product of one score vector and has zero determinant."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -1218,10 +1287,70 @@
         "statement": "theorem sicNorm_nonneg : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : Fin N → K → Bool → Matrix I I ℂ),\n  0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re →\n    ∀ (w : Fin N → Fin 4),\n      0 ≤\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) w",
         "note": "Under positive total trace, nonnegative probabilities follow from the physical chain and hold locally along the same path."
       }
+    },
+    {
+      "id": "s055",
+      "note": "The score convention assigns zero to a word outside the true support.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoScore_eq_zero",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalScore",
+        "statement": "theorem mpdoScore_eq_zero : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (C : Fin N → K → Bool → Matrix I I ℂ) (w : Fin N → Fin 4)\n  (j : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) w =\n      0 →\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoScore C w j = 0",
+        "note": "The score convention assigns zero to a word outside the true support."
+      }
+    },
+    {
+      "id": "s056",
+      "note": "The M-shot physical law is a probability measure.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw_prob",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalScore",
+        "statement": "theorem mpdoShotLaw_prob : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K] (M : ℕ)\n  (C : Fin N → K → Bool → Matrix I I ℂ) (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re),\n  MeasureTheory.IsProbabilityMeasure (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz)",
+        "note": "The M-shot physical law is a probability measure."
+      }
+    },
+    {
+      "id": "s057",
+      "note": "The physical tuple mass is the product of the normalized word masses.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw_singleton",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalScore",
+        "statement": "theorem mpdoShotLaw_singleton : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K] (M : ℕ)\n  (C : Fin N → K → Bool → Matrix I I ℂ) (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re)\n  (x : Fin M → Fin N → Fin 4),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz).real {x} =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C))\n      x",
+        "note": "The physical tuple mass is the product of the normalized word masses."
+      }
+    },
+    {
+      "id": "s058",
+      "note": "The iid expected sample mean is the one-shot mean.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.empiricalMean_expectation",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalFisher",
+        "statement": "theorem empiricalMean_expectation : ∀ {W : Type u_1} {M : ℕ} [inst : Fintype W] (P : W → ℝ),\n  ∑ w, P w = 1 →\n    M ≠ 0 →\n      ∀ (f : W → ℝ),\n        ∑ x,\n            QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass P x *\n              QatlibQuantumMeasurement.Papers.LocalSICTomo24.empMean f x =\n          ∑ w, P w * f w",
+        "note": "The iid expected sample mean is the one-shot mean."
+      }
+    },
+    {
+      "id": "s059",
+      "note": "The mean squared error of an iid sample mean is the one-shot variance divided by the number of observations. The centered statistic uses the existing diagonal and cross-draw identities for iid Fisher information.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.empiricalMean_mse",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalMSE",
+        "statement": "theorem empiricalMean_mse : ∀ {W : Type u_1} [inst : Fintype W] {M : ℕ} (P : W → ℝ),\n  ∑ w, P w = 1 →\n    M ≠ 0 →\n      ∀ (f : W → ℝ),\n        have μ := ∑ w, P w * f w;\n        ∑ x,\n            QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass P x *\n              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.empMean f x - μ) ^ 2 =\n          (∑ w, P w * (f w - μ) ^ 2) / ↑M",
+        "note": "The mean squared error of an iid sample mean is the one-shot variance divided by the number of observations. The centered statistic uses the existing diagonal and cross-draw identities for iid Fisher information."
+      }
+    },
+    {
+      "id": "s060",
+      "note": "A finite probability law obeys Markov's inequality for every nonnegative real statistic at a positive threshold.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.measureReal_ge_le",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalTail",
+        "statement": "theorem measureReal_ge_le : ∀ {Ω : Type u_1} [Fintype Ω] [inst : MeasurableSpace Ω] [MeasurableSingletonClass Ω] (μ : MeasureTheory.Measure Ω)\n  [MeasureTheory.IsFiniteMeasure μ] (e : Ω → ℝ),\n  (∀ (x : Ω), 0 ≤ e x) → ∀ {δ : ℝ}, 0 < δ → μ.real {x | δ ≤ e x} ≤ (∫ (x : Ω), e x ∂μ) / δ",
+        "note": "A finite probability law obeys Markov's inequality for every nonnegative real statistic at a positive threshold."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48762169150 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, ordinary downstream imports and the independent axiom audit passed. Hosted joint verification is pending."
   }
 }
