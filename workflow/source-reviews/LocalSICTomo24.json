@@ -67,7 +67,7 @@
       "statement": "The local-SIC Fisher matrix uses inverse outcome-probability weighting of products of probability derivatives. For an unbiased estimator, the Jacobian Gram matrix and the Fisher pseudoinverse give the Cramér–Rao lower bound for expected squared Hilbert–Schmidt error, with factor one over the number of copies.",
       "status": "open",
       "lean": [],
-      "gap": "A precise finite one-shot multiparameter Cramér–Rao bound is proved for actual product-SIC word weights, including singular Fisher and locally nonnegative zero-probability paths. The product-over-copies factor, exact tensor derivative integration for the full MPDO estimator, efficient estimation and asymptotic risk remain open."
+      "gap": "The finite multiparameter trace-risk bound for M independent product-SIC words now includes the exact 1/M factor, covers singular Fisher matrices and uses the actual probability law. The concrete MPDO estimator’s local unbiasedness, end-to-end parameter derivatives, Fisher estimation from samples and asymptotic guarantees remain open."
     },
     {
       "id": "c005",
@@ -469,11 +469,119 @@
           "note": "In a Hermitian error matrix, the real trace of its square equals the sum of squared entry moduli."
         }
       ]
+    },
+    {
+      "id": "c019",
+      "locator": "Sec. III, M independent samples in Eqs. (10)–(12), with the product SIC law of Eq. (16)",
+      "statement": "The probability law of independent repeated product SIC measurements is the finite product measure. Every normalized word tuple has real singleton mass equal to the product of the one-word Born weights. The same identity holds for the actual physical MPDO chain sampler.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainIIDLaw_singleton",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDLaw",
+          "statement": "theorem chainIIDLaw_singleton : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ))\n  (hpos :\n    0 <\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re)\n  (M : ℕ) (w : Fin M → Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length → Fin 4),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidLaw M\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainPMF C hpos)).real\n      {w} =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C) w",
+          "note": "The repeated normalized physical MPDO sampler has exactly the independent product law of the one-shot chain."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidLaw_independent",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDLaw",
+          "statement": "theorem iidLaw_independent : ∀ {W : Type u_1} [inst : MeasurableSpace W] (M : ℕ) (p : PMF W),\n  ProbabilityTheory.iIndepFun (fun i w => w i) (QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidLaw M p)",
+          "note": "Under the joint law the M observation coordinates are independent."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidLaw_probability",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDLaw",
+          "statement": "theorem iidLaw_probability : ∀ {W : Type u_1} [inst : MeasurableSpace W] (M : ℕ) (p : PMF W),\n  MeasureTheory.IsProbabilityMeasure (QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidLaw M p)",
+          "note": "The joint iid law is a probability measure, including the empty tuple."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidLaw_singleton",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDLaw",
+          "statement": "theorem iidLaw_singleton : ∀ {W : Type u_1} [inst : MeasurableSpace W] [MeasurableSingletonClass W] (M : ℕ) (p : PMF W) (w : Fin M → W),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidLaw M p).real {w} =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass (fun a => (p a).toReal) w",
+          "note": "The real mass of a complete observation tuple is the product of its single-draw masses."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornIIDLaw_singleton",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDLaw",
+          "statement": "theorem sicBornIIDLaw_singleton : ∀ {N : ℕ} (M : ℕ) (ρ : Matrix (Fin N → Bool) (Fin N → Bool) ℂ) (htr : ρ.trace.re ≠ 0)\n  (hp : ∀ (w : Fin N → Fin 4), 0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight ρ w)\n  (w : Fin M → Fin N → Fin 4),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornIIDLaw M ρ htr hp).real {w} =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight ρ) w",
+          "note": "The observed iid tuple has real mass equal to the product of the one-word Born weights."
+        }
+      ]
+    },
+    {
+      "id": "c020",
+      "locator": "Sec. III, Eq. (11), score and information under independent sampling",
+      "statement": "Under differentiability and local nonnegativity, the product score on positive support is the sum of the one-shot scores, whose expectation vanishes under local normalization. Cross-draw terms vanish, so the M-shot Fisher matrix is M times the one-shot matrix.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.hasDerivAt_prod_eq_prod_mul_sum_supportScore",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDScore",
+          "statement": "theorem hasDerivAt_prod_eq_prod_mul_sum_supportScore : ∀ {W : Type u_1} [inst : Fintype W] [DecidableEq W] (p : W → ℝ → ℝ) (p' : W → ℝ) (θ : ℝ),\n  (∀ (w : W), HasDerivAt (p w) (p' w) θ) →\n    (∀ (w : W), ∀ᶠ (t : ℝ) in nhds θ, 0 ≤ p w t) →\n      HasDerivAt (fun t => ∏ w, p w t)\n        ((∏ w, p w θ) * ∑ w, QatlibQuantumMeasurement.Papers.LocalSICTomo24.supportScore (p w θ) (p' w)) θ",
+          "note": "IID product-path derivative: for a finite outcome space and a family of locally nonnegative differentiable paths, the derivative of `t ↦ ∏ w, p w t` at `θ` is the product times the sum of support scores, with zero-weight outcomes contributing zero."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_prob_mul_supportScore_eq_zero",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDScore",
+          "statement": "theorem sum_prob_mul_supportScore_eq_zero : ∀ {W : Type u_1} [inst : Fintype W] (p : W → ℝ → ℝ) (p' : W → ℝ) (θ : ℝ),\n  (∀ (w : W), HasDerivAt (p w) (p' w) θ) →\n    (∀ (w : W), ∀ᶠ (t : ℝ) in nhds θ, 0 ≤ p w t) →\n      ((fun t => ∑ w, p w t) =ᶠ[nhds θ] fun x => 1) →\n        ∑ w, p w θ * QatlibQuantumMeasurement.Papers.LocalSICTomo24.supportScore (p w θ) (p' w) = 0",
+          "note": "One-draw score mean zero: for a normalized family `∑ w, p w t = 1` eventually at `θ`, the probability-weighted sum of support scores vanishes. Neither global strict positivity nor pointwise positivity at `θ` is assumed."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry_iid",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDFisher",
+          "statement": "theorem fisherEntry_iid : ∀ {M : Type u_1} {ι : Type u_2} [inst : Fintype M] {n : ℕ} (P : M → ℝ),\n  ∑ m, P m = 1 →\n    ∀ (score : M → ι → ℝ),\n      (∀ (α : ι), ∑ m, P m * score m α = 0) →\n        ∀ (α β : ι),\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry\n              (fun x => QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass P x)\n              (fun x α => QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidScore score x α) α β =\n            ↑n * QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry P score α β",
+          "note": "Exact Fisher scaling for identical independent draws. Given a normalized one-shot weight and centered one-shot scores, the Fisher entry of the `n`-fold product experiment is `n` times the one-shot entry. This is the finite algebraic source of the sample-count factor in Eq. (12)."
+        }
+      ]
+    },
+    {
+      "id": "c021",
+      "locator": "Sec. III, Eq. (12), scale of the Fisher pseudoinverse",
+      "statement": "Positive scaling of a Gram operator divides its pseudoinverse action by the same factor, including singular matrices and arbitrary contrast vectors. Hence the associated Fisher contrast bound for M independent draws is its one-shot value divided by M.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramPseudoInv_smul_gram",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramScaling",
+          "statement": "theorem gramPseudoInv_smul_gram : ∀ {E : Type u_1} {F : Type u_2} {G : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F]\n  [inst_5 : FiniteDimensional ℝ F] [inst_6 : NormedAddCommGroup G] [inst_7 : InnerProductSpace ℝ G]\n  [inst_8 : FiniteDimensional ℝ G] {A : E →ₗ[ℝ] F} {B : E →ₗ[ℝ] G} {c : ℝ},\n  0 < c →\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram B = c • QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram A →\n      ∀ (g : E),\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramPseudoInv B g =\n          c⁻¹ • QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramPseudoInv A g",
+          "note": "If `gram B = c • gram A` with `c > 0`, then the Gram pseudoinverse of `B` is `c⁻¹` times the Gram pseudoinverse of `A`, for every right-hand side."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidFisherContrast_eq_div",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDRisk",
+          "statement": "theorem iidFisherContrast_eq_div : ∀ {W : Type u_1} {J : Type u_2} [inst : Fintype W] [DecidableEq W] [inst_2 : Fintype J] [inst_3 : DecidableEq J]\n  (M : ℕ),\n  M ≠ 0 →\n    ∀ (p : W → ℝ),\n      (∀ (w : W), 0 ≤ p w) →\n        ∑ w, p w = 1 →\n          ∀ (score : W → J → ℝ),\n            (∀ (j : J), ∑ w, p w * score w j = 0) →\n              ∀ (g : J → ℝ),\n                QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherContrast\n                    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass p)\n                    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidScore score) g =\n                  QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherContrast p score g / ↑M",
+          "note": "Repeated independent draws multiply the Fisher linear map by M. The corresponding contrast lower bound is divided by M, including when the Fisher map is singular."
+        }
+      ]
+    },
+    {
+      "id": "c022",
+      "locator": "Sec. III, Eqs. (8) and (10)–(13), M-draw finite-sample trace risk",
+      "statement": "For positive M, the trace-square risk of a locally unbiased Hermitian estimate from the actual M-shot product SIC law is at least the sum of the one-shot Fisher pseudoinverse contrasts for its real and imaginary entry derivatives divided by M.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornIID_contrastCR",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDRisk",
+          "statement": "theorem sicBornIID_contrastCR : ∀ {N M : ℕ} {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J],\n  M ≠ 0 →\n    ∀ (ρ : (J → ℝ) → QatlibQuantumMeasurement.Papers.LocalSICTomo24.WordMatrix N) (θ : J → ℝ)\n      (dp : (Fin N → Fin 4) → J → ℝ) (v : (Fin M → Fin N → Fin 4) → ℝ) (f : (J → ℝ) → ℝ) (g : J → ℝ),\n      (Matrix.trace (ρ θ)).re ≠ 0 →\n        (∀ (w : Fin N → Fin 4), 0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w) →\n          (∀ (j : J), ∀ᶠ (t : ℝ) in nhds (θ j), (Matrix.trace (ρ (Function.update θ j t))).re ≠ 0) →\n            (∀ (j : J) (w : Fin N → Fin 4),\n                ∀ᶠ (t : ℝ) in nhds (θ j), 0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicAxisProb ρ θ j w t) →\n              (∀ (j : J) (w : Fin N → Fin 4),\n                  HasDerivAt (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicAxisProb ρ θ j w) (dp w j) (θ j)) →\n                (∀ (j : J), HasDerivAt (fun t => f (Function.update θ j t)) (g j) (θ j)) →\n                  (∀ (j : J),\n                      (fun t =>\n                          ∑ w,\n                            v w *\n                              QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicIIDAxisProb ρ θ j w t) =ᶠ[nhds (θ j)]\n                        fun t => f (Function.update θ j t)) →\n                    QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherContrast\n                          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ))\n                          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicScores ρ θ dp) g /\n                        ↑M ≤\n                      ∑ w,\n                        QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass\n                            (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ)) w *\n                          (v w - f θ) ^ 2",
+          "note": "A locally unbiased contrast of the unknown state based on M independent SIC words satisfies the one-shot Fisher bound divided by M."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornIID_traceCR",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDRisk",
+          "statement": "theorem sicBornIID_traceCR : ∀ {N M : ℕ} {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J],\n  M ≠ 0 →\n    ∀ (ρ : (J → ℝ) → QatlibQuantumMeasurement.Papers.LocalSICTomo24.WordMatrix N) (θ : J → ℝ)\n      (dp : (Fin N → Fin 4) → J → ℝ)\n      (T : (Fin M → Fin N → Fin 4) → QatlibQuantumMeasurement.Papers.LocalSICTomo24.WordMatrix N)\n      (D : (Fin N → Bool) → (Fin N → Bool) → Bool → J → ℝ),\n      Matrix.IsHermitian (ρ θ) →\n        (∀ (w : Fin M → Fin N → Fin 4), Matrix.IsHermitian (T w)) →\n          ∀ (hbase : (Matrix.trace (ρ θ)).re ≠ 0)\n            (hp0 : ∀ (w : Fin N → Fin 4), 0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w),\n            (∀ (j : J), ∀ᶠ (t : ℝ) in nhds (θ j), (Matrix.trace (ρ (Function.update θ j t))).re ≠ 0) →\n              (∀ (j : J) (w : Fin N → Fin 4),\n                  ∀ᶠ (t : ℝ) in nhds (θ j), 0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicAxisProb ρ θ j w t) →\n                (∀ (j : J) (w : Fin N → Fin 4),\n                    HasDerivAt (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicAxisProb ρ θ j w) (dp w j) (θ j)) →\n                  (∀ (a b : Fin N → Bool) (k : Bool) (j : J),\n                      HasDerivAt\n                        (fun t =>\n                          QatlibQuantumMeasurement.Papers.LocalSICTomo24.entryPart k (ρ (Function.update θ j t) a b))\n                        (D a b k j) (θ j)) →\n                    (∀ (a b : Fin N → Bool) (k : Bool) (j : J),\n                        (fun t =>\n                            ∑ w,\n                              QatlibQuantumMeasurement.Papers.LocalSICTomo24.entryPart k (T w a b) *\n                                QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicIIDAxisProb ρ θ j w t) =ᶠ[nhds (θ j)]\n                          fun t =>\n                          QatlibQuantumMeasurement.Papers.LocalSICTomo24.entryPart k (ρ (Function.update θ j t) a b)) →\n                      (∑ a,\n                            ∑ b,\n                              ∑ k,\n                                QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherContrast\n                                  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ))\n                                  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicScores ρ θ dp) (D a b k)) /\n                          ↑M ≤\n                        ∑ w,\n                          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornIIDLaw M (ρ θ) hbase hp0).real {w} *\n                            ((T w - ρ θ) * (T w - ρ θ)).trace.re",
+          "note": "For M actual independent product-SIC shots, the trace-square risk of a locally unbiased Hermitian estimate satisfies the Cramér–Rao sum of one-shot pseudoinverse contrast terms divided by M."
+        }
+      ]
     }
   ],
   "evidence": {
-    "lean_commit": "09af4fa665c3fefbf8c8c5fa59b9d817089ec984",
-    "scope": "For finite one-shot product-SIC data and a locally unbiased Hermitian estimator, the trace-square risk is bounded below by the sum of canonical Fisher-pseudoinverse quadratic forms for the real matrix coordinates. Singular information and locally nonnegative zero-probability paths are covered. The many-shot factor, actual MPDO parameter-fit differentiation as a complete statistical package, efficient estimation and asymptotic comparisons remain open.",
-    "consumer_path": "verification/SICMultivarC01Consumer.lean"
+    "lean_commit": "1499504e4961de83927047e0c31d2d3f747a56c6",
+    "scope": "The M-shot product law is the independent law of repeated actual SIC outcomes. With local normalization, differentiability and local unbiasedness, Fisher scales by M and the trace-square risk lower bound uses the one-shot pseudoinverse contrasts divided by M, including singular information and locally nonnegative paths at zero probability. End-to-end MPDO estimator regularity, full parameter derivative consumption, sample estimation of Fisher, computational efficiency and asymptotic performance remain open.",
+    "consumer_path": "verification/SICIIDC01Consumer.lean"
   }
 }
