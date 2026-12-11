@@ -1,0 +1,17 @@
+import QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess
+import QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockNorm
+import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixTrace
+import QatlibQuantumMeasurement.Papers.MeleCV24.PhotonTail
+import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb
+
+open QatlibQuantumMeasurement
+
+#check Concepts.UnitReport.norm_aligned
+#check Concepts.UnitReport.inner_aligned
+#check Papers.BaganPure04.isGreatest_guessFidelity
+#check Papers.LocalMinimax26.block_isolation
+#check Papers.LocalMinimax26.traceNorm_offdiag_le
+#check Papers.LocalSICTomo24.trace_mul_sum_sicTensor
+#check Papers.MeleCV24.fock_cutoff_le
+#check Papers.VerdeilPure22.sum_outcomeProb_eq_one
+#check Papers.VerdeilPure22.outcomeProb_eq_on_last

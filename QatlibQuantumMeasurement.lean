@@ -2,8 +2,10 @@ module
 
 public import QatlibQuantumMeasurement.Concepts.OverlapLaws
 public import QatlibQuantumMeasurement.Concepts.ProductOverlapLaws
+public import QatlibQuantumMeasurement.Concepts.UnitReport
 public import QatlibQuantumMeasurement.Concepts.UnitaryOverlap
 public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance
+public import QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.BernsteinRadius
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.Estimator
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.ProjectedResidual
@@ -27,8 +29,12 @@ public import QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Gram
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.LeastSquares
+public import QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockNorm
+public import QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockWitness
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixTrace
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PureStateLoss
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative
+public import QatlibQuantumMeasurement.Papers.MeleCV24.PhotonTail
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.BlockFactors
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.BoundaryFactors
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.CanonicalChain
@@ -101,3 +107,4 @@ public import QatlibQuantumMeasurement.Papers.StreamTomog24.SchurProbabilities
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.TraceAccuracy
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
+public import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb
