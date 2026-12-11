@@ -44,6 +44,132 @@
     "statement": "theorem proposition1_error_lower_bound : ∀ {D : ℕ} (ρ σ : Qatlib.Foundations.PureStateMath.Operator D)\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (hσ : Qatlib.Foundations.PureStateMath.IsDensityOperator σ),\n  1 / 2 - Qatlib.Concepts.MixedFidelity.FidelityMetric.traceDistance ρ σ / 2 ≤\n    Qatlib.Papers.CryptoDisting99.Equivalence.quantumErrProb ρ σ hρ hσ",
     "statement_sha256": "40c5fbb083660d2f17c95b6ec552d1796c35937671c08b8d767fcb4e527ff31d"
   },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb_add": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "Linearity of the Born pairing in the state argument: `p_i(A + B) = p_i(A) + p_i(B)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem bornProb_add : ∀ {ι : Type u_1} {d : ℕ} (M : ι → Matrix (Fin d) (Fin d) ℂ) (A B : Matrix (Fin d) (Fin d) ℂ) (i : ι),\n  QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb M (A + B) i =\n    QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb M A i +\n      QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb M B i",
+    "statement_sha256": "3d96b8612491842ae1afe239581777a71bf7335d9c163f1862e27aab76adaabe"
+  },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb_injective": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "Informational completeness: if `(M, N)` is a dual tomographic frame, then two matrices with\nidentical Born pairings are equal.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem bornProb_injective : ∀ {ι : Type u_1} [inst : Fintype ι] {d : ℕ} {M N : ι → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Concepts.DualFrameTomography.IsDualFrame M N →\n    ∀ {ρ σ : Matrix (Fin d) (Fin d) ℂ},\n      QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb M ρ =\n          QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb M σ →\n        ρ = σ",
+    "statement_sha256": "2b9f357ee1d0ad1d15447698f076f05c729c8483ec7b7af3fb94c846f79845d4"
+  },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb_smul": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "Homogeneity of the Born pairing in the state argument: `p_i(c • A) = c * p_i(A)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem bornProb_smul : ∀ {ι : Type u_1} {d : ℕ} (M : ι → Matrix (Fin d) (Fin d) ℂ) (c : ℂ) (A : Matrix (Fin d) (Fin d) ℂ) (i : ι),\n  QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb M (c • A) i =\n    c * QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb M A i",
+    "statement_sha256": "cd9a95c88f36ea7e76d8b94eeee4fdde49bf59aaeca7b3366bac732f8e31dcb5"
+  },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.expectation_eq_sum_bornProb": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "Unbiased linear estimator for any observable `O`: `Tr(O ρ) = ∑_i Tr(M_i ρ) Tr(O N_i)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem expectation_eq_sum_bornProb : ∀ {ι : Type u_1} [inst : Fintype ι] {d : ℕ} {M N : ι → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Concepts.DualFrameTomography.IsDualFrame M N →\n    ∀ (O ρ : Matrix (Fin d) (Fin d) ℂ),\n      (O * ρ).trace = ∑ i, QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb M ρ i * (O * N i).trace",
+    "statement_sha256": "c1f501cff6db955bd1d678903329022319e30d2ae0bb0815488f9bba6e1f4aa0"
+  },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.gram_dual_isDualFrame_of_span": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "If `M` spans `Matrix (Fin d) (Fin d) ℂ` and `overlapMatrix M * Ginv = 1`,\nthen `(M, dualFromInverse Ginv M)` is a dual tomographic frame.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem gram_dual_isDualFrame_of_span : ∀ {ι : Type u_1} [inst : Fintype ι] {d : ℕ} [inst_1 : DecidableEq ι] {M : ι → Matrix (Fin d) (Fin d) ℂ}\n  {Ginv : Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Concepts.DualFrameTomography.overlapMatrix M * Ginv = 1 →\n    (∀ (A : Matrix (Fin d) (Fin d) ℂ), ∃ c, A = ∑ k, c k • M k) →\n      QatlibQuantumMeasurement.Concepts.DualFrameTomography.IsDualFrame M\n        (QatlibQuantumMeasurement.Concepts.DualFrameTomography.dualFromInverse Ginv M)",
+    "statement_sha256": "318bb8e05d62e90c214725efa63f609344078d9417de66c0b8a35235e9e6cba7"
+  },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.gram_dual_reconstruct_on_span": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "Dual-frame reconstruction on the span of `M`: if `overlapMatrix M * Ginv = 1`, then any\nlinear combination `A = ∑_k c_k M_k` is recovered identically by\n`∑_i Tr(M_i A) (∑_j Ginv_{ij} M_j) = A`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem gram_dual_reconstruct_on_span : ∀ {ι : Type u_1} [inst : Fintype ι] {d : ℕ} [inst_1 : DecidableEq ι] {M : ι → Matrix (Fin d) (Fin d) ℂ}\n  {Ginv : Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Concepts.DualFrameTomography.overlapMatrix M * Ginv = 1 →\n    ∀ (c : ι → ℂ),\n      QatlibQuantumMeasurement.Concepts.DualFrameTomography.reconstruct\n          (QatlibQuantumMeasurement.Concepts.DualFrameTomography.dualFromInverse Ginv M)\n          (QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb M (∑ k, c k • M k)) =\n        ∑ k, c k • M k",
+    "statement_sha256": "8615f93b23a5850303baf888c5cc2a7da6177ee66f9544eec24c123cbddac39d"
+  },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron_left_inv": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "Kronecker product of inverses is an inverse of the Kronecker product:\n`(G₁⁻¹ ⊗ G₂⁻¹) (G₁ ⊗ G₂) = I`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem kron_left_inv : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] [inst_2 : DecidableEq ι₁]\n  [inst_3 : DecidableEq ι₂] {G₁ G₁inv : Matrix ι₁ ι₁ ℂ} {G₂ G₂inv : Matrix ι₂ ι₂ ℂ},\n  G₁inv * G₁ = 1 →\n    G₂inv * G₂ = 1 →\n      QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron G₁inv G₂inv *\n          QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron G₁ G₂ =\n        1",
+    "statement_sha256": "2c52a6b7cae576932ec106088c37cf66c89023592d5b073bd7738e95753bc781"
+  },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron_mul_kron": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "Mixed-product property of the Kronecker product:\n`(A ⊗ B) * (C ⊗ D) = (A * C) ⊗ (B * D)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem kron_mul_kron : ∀ {m₁ : Type u_3} {k₁ : Type u_4} {n₁ : Type u_5} {m₂ : Type u_6} {k₂ : Type u_7} {n₂ : Type u_8} [inst : Fintype k₁]\n  [inst_1 : Fintype k₂] (A : Matrix m₁ k₁ ℂ) (B : Matrix m₂ k₂ ℂ) (C : Matrix k₁ n₁ ℂ) (D : Matrix k₂ n₂ ℂ),\n  QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron A B *\n      QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron C D =\n    QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron (A * C) (B * D)",
+    "statement_sha256": "e89690b7689aad19a8ac72f1bc8036954346f68cd7c1e9a73f4305be254e3277"
+  },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron_one_one": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "Kronecker product of identity matrices is the identity matrix: `1 ⊗ 1 = 1`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem kron_one_one : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : DecidableEq ι₁] [inst_1 : DecidableEq ι₂],\n  QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron 1 1 = 1",
+    "statement_sha256": "ba98791f224253fb6858ae1a237e3d4b0efb16b537678b118b86fa04e3bc3deb"
+  },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.overlapMatrix_kron": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "Overlap matrix of a two-system product measurement factorizes as the Kronecker product\nof the single-system overlap matrices.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem overlapMatrix_kron : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} {d₁ d₂ : ℕ} (M₁ : ι₁ → Matrix (Fin d₁) (Fin d₁) ℂ)\n  (M₂ : ι₂ → Matrix (Fin d₂) (Fin d₂) ℂ) (a b : ι₁ × ι₂),\n  (QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron (M₁ a.1) (M₂ a.2) *\n        QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron (M₁ b.1) (M₂ b.2)).trace =\n    QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron\n      (QatlibQuantumMeasurement.Concepts.DualFrameTomography.overlapMatrix M₁)\n      (QatlibQuantumMeasurement.Concepts.DualFrameTomography.overlapMatrix M₂) a b",
+    "statement_sha256": "24935d6e25fe7e1f618a0743f88cacf0d69849f6f5913cad2b11ccbded484062"
+  },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.overlapMatrix_transpose": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "Symmetry of the Hilbert–Schmidt overlap matrix: `(Tr(M_i M_j))ᵀ = (Tr(M_i M_j))`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem overlapMatrix_transpose : ∀ {ι : Type u_1} {d : ℕ} (M : ι → Matrix (Fin d) (Fin d) ℂ),\n  (QatlibQuantumMeasurement.Concepts.DualFrameTomography.overlapMatrix M).transpose =\n    QatlibQuantumMeasurement.Concepts.DualFrameTomography.overlapMatrix M",
+    "statement_sha256": "1fca86befa6d4bdfd6958aa7327cf8e6b35d9193cc85828b166054a1798af039"
+  },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.reconstruct_bornProb": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "Exact state reconstruction for any dual tomographic frame: `∑_i Tr(M_i ρ) N_i = ρ`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem reconstruct_bornProb : ∀ {ι : Type u_1} [inst : Fintype ι] {d : ℕ} {M N : ι → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Concepts.DualFrameTomography.IsDualFrame M N →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ),\n      QatlibQuantumMeasurement.Concepts.DualFrameTomography.reconstruct N\n          (QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb M ρ) =\n        ρ",
+    "statement_sha256": "97efc678bde67e777e9ecf1bbd0dfa88da5b6f8ed50cac1fd6d8732bb8c58a7f"
+  },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.schur_orthogonality_isDualFrame": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "Group-tomographic / Schur-orthogonality dual frame: if a finite operator family `T` satisfies\nthe entrywise Schur orthogonality relation\n`∑_g T(g)_{ij} conj(T(g)_{kl}) = κ δ_{ik} δ_{jl}` with `κ ≠ 0`, then\n`M_g = T(g)†` and `N_g = κ⁻¹ T(g)` form a dual tomographic frame (`A = κ⁻¹ ∑_g Tr(T(g)† A) T(g)`).",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem schur_orthogonality_isDualFrame : ∀ {ι : Type u_1} [inst : Fintype ι] {d : ℕ} (T : ι → Matrix (Fin d) (Fin d) ℂ) (κ : ℂ),\n  κ ≠ 0 →\n    (∀ (i j k l : Fin d), ∑ g, T g i j * star (T g k l) = (κ * if i = k then 1 else 0) * if j = l then 1 else 0) →\n      QatlibQuantumMeasurement.Concepts.DualFrameTomography.IsDualFrame (fun g => (T g).conjTranspose) fun g =>\n        κ⁻¹ • T g",
+    "statement_sha256": "fbc980618b13a1aeb6bacb25d1e3e320b73f40c9c56361781fcdb5e9e0b8f7e9"
+  },
+  "QatlibQuantumMeasurement.Concepts.DualFrameTomography.trace_kron_mul": {
+    "file": "QatlibQuantumMeasurement/Concepts/DualFrameTomography.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.DualFrameTomography",
+    "note": "Trace multiplicativity for Kronecker products:\n`Tr((A ⊗ B)(C ⊗ D)) = Tr(A C) * Tr(B D)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem trace_kron_mul : ∀ {d₁ d₂ : ℕ} (A C : Matrix (Fin d₁) (Fin d₁) ℂ) (B D : Matrix (Fin d₂) (Fin d₂) ℂ),\n  (QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron A B *\n        QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron C D).trace =\n    (A * C).trace * (B * D).trace",
+    "statement_sha256": "1e388114e52d93afd066804a2499e52bb2d85bcd3c833be6c133f58a14b91507"
+  },
   "QatlibQuantumMeasurement.Concepts.FiniteEvent.measureReal_le_sum_of_cover": {
     "file": "QatlibQuantumMeasurement/Concepts/FiniteEvent.lean",
     "module": "QatlibQuantumMeasurement.Concepts.FiniteEvent",
@@ -1131,6 +1257,198 @@
     "statement": "theorem noisyEffect_floor : ∀ {p : ℝ},\n  p ≤ 1 →\n    ∀ (n : ℕ) (ρ E : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),\n      ρ.trace = 1 →\n        0 ≤ (E * ρ).trace.re →\n          p / 2 ^ n * E.trace.re ≤\n            (QatlibQuantumMeasurement.Papers.DetectorNoise26.depolEffect p (2 ^ n) E * ρ).trace.re",
     "statement_sha256": "32024db79b8096d80e94f10a26cc586f701f874783a3e33dfb5277cbd17271a4"
   },
+  "QatlibQuantumMeasurement.Papers.EquidistQST09.charVal_add_left": {
+    "file": "QatlibQuantumMeasurement/Papers/EquidistQST09/FourierBlock.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+    "note": "Multiplicativity of the discrete Fourier character on `ZMod N` for `N > 0`:\n`charVal N (a + b) c = charVal N a c * charVal N b c`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquidistQST09"
+      }
+    ],
+    "statement": "theorem charVal_add_left : ∀ {N : ℕ} [NeZero N] (a b c : ZMod N),\n  QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N (a + b) c =\n    QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N a c *\n      QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N b c",
+    "statement_sha256": "d739c5143145a2c1f63cc99c1aae6114ef55aaf2925a2a49616fa0cff7a0279e"
+  },
+  "QatlibQuantumMeasurement.Papers.EquidistQST09.charVal_halfPeriod_eq_neg_one_pow": {
+    "file": "QatlibQuantumMeasurement/Papers/EquidistQST09/FourierBlock.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+    "note": "Half-period phase in even dimension `N = 2m`: `ω^{m · j} = (-1)^j ∈ ℝ`, which makes the\nsine coefficient in Eq. (14) of `0910.5943v1` (pp. 2–3) vanish identically.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EquidistQST09"
+      }
+    ],
+    "statement": "theorem charVal_halfPeriod_eq_neg_one_pow : ∀ {m : ℕ},\n  0 < m → ∀ (j : ZMod (2 * m)), QatlibQuantumMeasurement.Papers.EquidistQST09.charVal (2 * m) (↑m) j = (-1) ^ j.val",
+    "statement_sha256": "d3a3aed22f32aab4f0bc73e3f3729ee7bfd1c4843cc773dfc1cd440f8c1147e4"
+  },
+  "QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb_add": {
+    "file": "QatlibQuantumMeasurement/Papers/EquidistQST09/FourierBlock.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+    "note": "Eq. (13) linearity in `ρ`: the equidistant-state probability map is additive in the\nmatrix argument `ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquidistQST09"
+      }
+    ],
+    "statement": "theorem equidistProb_add : ∀ {N : ℕ} [inst : NeZero N] (w : ZMod N → ℝ) (ρ Δ : Matrix (ZMod N) (ZMod N) ℂ) (s j : ZMod N),\n  QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w (ρ + Δ) s j =\n    QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w ρ s j +\n      QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w Δ s j",
+    "statement_sha256": "4616249ff4e7c379f04a80d6653b9dcca53ec3face8b291fc291bafc3337bc6b"
+  },
+  "QatlibQuantumMeasurement.Papers.EquidistQST09.even_halfPeriod_unobservable": {
+    "file": "QatlibQuantumMeasurement/Papers/EquidistQST09/FourierBlock.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+    "note": "Even-dimensional obstruction of Sec. III, Eq. (14) of `0910.5943v1` (pp. 2–3):\nfor every even dimension `N = 2m` (`m ≥ 1`), every real `c`, and every equidistant weight\nprofile `w`, the purely imaginary half-period perturbation `Δ = halfPeriodPerturb m c`\ngives identically zero equidistant-state measurement signal `P_j^s(Δ) = 0`, so\n`P_j^s(ρ + Δ) = P_j^s(ρ)` for all `s, j ∈ ZMod (2m)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EquidistQST09"
+      }
+    ],
+    "statement": "theorem even_halfPeriod_unobservable : ∀ {m : ℕ} [inst : NeZero (2 * m)],\n  0 < m →\n    ∀ (w : ZMod (2 * m) → ℝ) (c : ℝ) (s j : ZMod (2 * m)),\n      QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w\n          (QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb m c) s j =\n        0",
+    "statement_sha256": "e4c74a24462e65fa64fa45e7ef5768598d0e3c53222755c7bf289b87839d016b"
+  },
+  "QatlibQuantumMeasurement.Papers.EquidistQST09.even_not_informationally_complete": {
+    "file": "QatlibQuantumMeasurement/Papers/EquidistQST09/FourierBlock.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+    "note": "Informational incompleteness in even dimension `N = 2m` (Sec. III, Eq. (14) of\n`0910.5943v1`, pp. 2–3): for any matrix `ρ` and any `c ≠ 0`, `ρ + halfPeriodPerturb m c ≠ ρ`\nyet all equidistant measurement probabilities coincide:\n`equidistProb w (ρ + Δ) s j = equidistProb w ρ s j`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EquidistQST09"
+      }
+    ],
+    "statement": "theorem even_not_informationally_complete : ∀ {m : ℕ} [inst : NeZero (2 * m)],\n  0 < m →\n    ∀ (w : ZMod (2 * m) → ℝ) (ρ : Matrix (ZMod (2 * m)) (ZMod (2 * m)) ℂ) (c : ℝ),\n      c ≠ 0 →\n        ρ + QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb m c ≠ ρ ∧\n          ∀ (s j : ZMod (2 * m)),\n            QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w\n                (ρ + QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb m c) s j =\n              QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w ρ s j",
+    "statement_sha256": "6d864f43c991a168608c546b6579e686d86c820ce59ed131953cddd9e0748c63"
+  },
+  "QatlibQuantumMeasurement.Papers.EquidistQST09.fourierBlock_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/EquidistQST09/FourierBlock.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+    "note": "Eqs. (15)–(16) of `0910.5943v1` (p. 3): discrete Fourier transformation over `j`\ndecouples the equidistant-state linear system into diagonal-offset blocks\n`P̃_r^s = ∑_q √(λ_{q+r-s} λ_{q-s}) ρ_{q, q+r}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquidistQST09"
+      }
+    ],
+    "statement": "theorem fourierBlock_eq : ∀ {N : ℕ} [inst : NeZero N] (w : ZMod N → ℝ) (ρ : Matrix (ZMod N) (ZMod N) ℂ) (r s : ZMod N),\n  QatlibQuantumMeasurement.Papers.EquidistQST09.fourierBlock w ρ r s = ∑ q, ↑(w (q + r - s) * w (q - s)) * ρ q (q + r)",
+    "statement_sha256": "1bf25e6eb923c6895152cde0129cfe47712f84c80559f1650a7a7df929aecbb8"
+  },
+  "QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb_isHermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/EquidistQST09/FourierBlock.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+    "note": "The half-period perturbation is Hermitian: `Δ† = Δ` (`0910.5943v1`, Eq. (14), pp. 2–3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EquidistQST09"
+      }
+    ],
+    "statement": "theorem halfPeriodPerturb_isHermitian : ∀ {m : ℕ},\n  0 < m →\n    ∀ (c : ℝ),\n      (QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb m c).conjTranspose =\n        QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb m c",
+    "statement_sha256": "d66b180f9710b55e6d79fab4795c4aa9af6945ac6947339b9629193cc7deb077"
+  },
+  "QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/EquidistQST09/FourierBlock.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+    "note": "The half-period perturbation is traceless: `Tr(Δ) = 0` (`0910.5943v1`, Eq. (14), pp. 2–3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EquidistQST09"
+      }
+    ],
+    "statement": "theorem halfPeriodPerturb_trace : ∀ {m : ℕ} [inst : NeZero (2 * m)],\n  0 < m → ∀ (c : ℝ), (QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb m c).trace = 0",
+    "statement_sha256": "9222b529d47382737d9497b72d9865e8882aa6a6b5894aff4e3fe73ea4b4058c"
+  },
+  "QatlibQuantumMeasurement.Papers.EquidistQST09.omega_pow_card": {
+    "file": "QatlibQuantumMeasurement/Papers/EquidistQST09/FourierBlock.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+    "note": "Periodicity `ω^N = 1` for `N > 0` (`0910.5943v1`, Eq. (13), p. 2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquidistQST09"
+      }
+    ],
+    "statement": "theorem omega_pow_card : ∀ {N : ℕ}, 0 < N → QatlibQuantumMeasurement.Papers.EquidistQST09.omega N ^ N = 1",
+    "statement_sha256": "f32188fbb445276e688c13f2fd5736835cd84eafebe41ea3ff230000a98b3459"
+  },
+  "QatlibQuantumMeasurement.Papers.EquidistQST09.omega_pow_mod": {
+    "file": "QatlibQuantumMeasurement/Papers/EquidistQST09/FourierBlock.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+    "note": "Unit-root power reduction modulo `N`: `ω^a = ω^(a % N)` for `N > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquidistQST09"
+      }
+    ],
+    "statement": "theorem omega_pow_mod : ∀ {N : ℕ},\n  0 < N →\n    ∀ (a : ℕ),\n      QatlibQuantumMeasurement.Papers.EquidistQST09.omega N ^ a =\n        QatlibQuantumMeasurement.Papers.EquidistQST09.omega N ^ (a % N)",
+    "statement_sha256": "fb4d58feea8500fd582f8523187c60e987c1816b7d0d2dadb60eb106fde7df7f"
+  },
+  "QatlibQuantumMeasurement.Papers.EquidistQST09.sum_charVal": {
+    "file": "QatlibQuantumMeasurement/Papers/EquidistQST09/FourierBlock.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+    "note": "Character orthogonality on `ZMod N`: `∑_{j : ZMod N} ω^{a · j} = N` if `a = 0` and `0`\notherwise (`0910.5943v1`, Eqs. (9), (12), (15)–(16), pp. 2–3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquidistQST09"
+      }
+    ],
+    "statement": "theorem sum_charVal : ∀ {N : ℕ} [inst : NeZero N] (a : ZMod N),\n  ∑ j, QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N a j = if a = 0 then ↑N else 0",
+    "statement_sha256": "de370458fe7c949e6b2b30ebabac660a9bd8c282d43f4b12dcbe511c89c60b48"
+  },
+  "QatlibQuantumMeasurement.Papers.EquidistQST09.sum_equidistProb_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/EquidistQST09/FourierBlock.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+    "note": "Eqs. (9) and (12) of `0910.5943v1` (p. 2): summing `P_j^s` over all `j` isolates the\ndiagonal terms `∑_p λ_{p-s} ρ_{p,p}`; summing further over `s` yields `N Tr(ρ)` whenever\n`∑_k λ_k = N` (Eq. (5)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EquidistQST09"
+      }
+    ],
+    "statement": "theorem sum_equidistProb_eq : ∀ {N : ℕ} [inst : NeZero N] (w : ZMod N → ℝ),\n  ∑ k, w k ^ 2 = ↑N →\n    ∀ (ρ : Matrix (ZMod N) (ZMod N) ℂ),\n      ∑ s, ∑ j, QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w ρ s j = ↑N * ρ.trace",
+    "statement_sha256": "95d04ed09d803e2f42401bcdf73b1de0c3f98099d25b20e462392ee63e7162e6"
+  },
   "QatlibQuantumMeasurement.Papers.FerrieKueng15.converse_two": {
     "file": "QatlibQuantumMeasurement/Papers/FerrieKueng15/Simplex.lean",
     "module": "QatlibQuantumMeasurement.Papers.FerrieKueng15.Simplex",
@@ -1989,6 +2307,246 @@
     ],
     "statement": "theorem one_mode_symplectic_identifies_covariance : QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeSqueeze.transpose *\n        QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeSymplectic *\n      QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeSqueeze =\n    QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeSymplectic ∧\n  QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeDirection ⬝ᵥ\n        QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeDirection =\n      1 ∧\n    ∀ (A B : Matrix (Fin 2) (Fin 2) ℝ),\n      A.IsSymm →\n        B.IsSymm →\n          (∀ i < 3,\n              QatlibQuantumMeasurement.Papers.GaussianDyn26.homodyneCov\n                  QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeSqueeze\n                  QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeDirection A i =\n                QatlibQuantumMeasurement.Papers.GaussianDyn26.homodyneCov\n                  QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeSqueeze\n                  QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeDirection B i) →\n            A = B",
     "statement_sha256": "2894add78e79b3554b187da7330bb514a568904da2d981f12c7338b27ed3c5b0"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.absSq_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Eq. (38), p. 9: every summand of `tr F⁻¹ I(E_ξ, θ)` is non-negative because\n`|z|² = (re z)² + (im z)² ≥ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem absSq_nonneg : ∀ (z : ℂ), 0 ≤ QatlibQuantumMeasurement.Papers.GillMassar00.absSq z",
+    "statement_sha256": "493abd78ca06525fd13547b60880ed626600754e0b52f75a526ebbb26d14a21f"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.cauchy_schwarz_two": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Footnote 2, p. 8 (Cauchy–Schwarz step): the two-dimensional Cauchy–Schwarz inequality\n`(ac+be)² ≤ (a²+b²)(c²+e²)`, a consequence of Lagrange's identity; this is the inequality\nbehind the monotonicity of the Fisher information under refinement.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem cauchy_schwarz_two : ∀ (a b c e : ℝ), (a * c + b * e) ^ 2 ≤ (a ^ 2 + b ^ 2) * (c ^ 2 + e ^ 2)",
+    "statement_sha256": "249cb4bdde85e349bceb43e86af76cd87b96ed7b2e623550ce8f929694541641"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.eq26_dimension_form": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Theorem I, Eq. (26), pp. 6–7, written in the dimension form `tr F⁻¹ I = d - 1` with\n`d = m + 1`, at `N = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem eq26_dimension_form : ∀ {m n : ℕ} (A : QatlibQuantumMeasurement.Papers.GillMassar00.AmplitudeData m n),\n  QatlibQuantumMeasurement.Papers.GillMassar00.IsComplete A →\n    QatlibQuantumMeasurement.Papers.GillMassar00.HasPositiveProbability A →\n      QatlibQuantumMeasurement.Papers.GillMassar00.fisherTrace A = ↑(m + 1) - 1",
+    "statement_sha256": "e79432cb75918d0a9c87128de4cf92ce98c7efb7c857e68840791e50fcfb9d1d"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.eq26_subnormalized_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Theorem I, Eq. (26), pp. 6–7, for a rank-one family that only satisfies the\nsub-normalization `Σ_ξ |a_{ξk}|² ≤ 1` (the rank-one pieces of a coarsened POVM, footnote 2,\np. 8): `tr F⁻¹ I(E_ξ, θ) ≤ d - 1`, here `d = m + 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem eq26_subnormalized_bound : ∀ {m n : ℕ} (A : QatlibQuantumMeasurement.Papers.GillMassar00.AmplitudeData m n),\n  QatlibQuantumMeasurement.Papers.GillMassar00.IsSubNormalized A →\n    QatlibQuantumMeasurement.Papers.GillMassar00.HasPositiveProbability A →\n      QatlibQuantumMeasurement.Papers.GillMassar00.fisherTrace A ≤ ↑m",
+    "statement_sha256": "f715092025795b6c1585a66290e7833cbc45f7e888a98d24ce0eb7a494169547"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.eq32_subset_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Eq. (32), p. 8, in the diagonal normal form: enlarging the parameter set can only\nincrease `tr F⁻¹ I`, because every added `±` direction contributes a non-negative amount;\nhence for any subset `S` of the `d - 1` off-diagonal directions the partial trace is at\nmost `d - 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem eq32_subset_bound : ∀ {m n : ℕ} (A : QatlibQuantumMeasurement.Papers.GillMassar00.AmplitudeData m n),\n  QatlibQuantumMeasurement.Papers.GillMassar00.IsComplete A →\n    QatlibQuantumMeasurement.Papers.GillMassar00.HasPositiveProbability A →\n      ∀ (S : Finset (Fin m)),\n        ∑ ξ,\n            ∑ j ∈ S,\n              (QatlibQuantumMeasurement.Papers.GillMassar00.fisherPlus A ξ j +\n                QatlibQuantumMeasurement.Papers.GillMassar00.fisherMinus A ξ j) ≤\n          ↑m",
+    "statement_sha256": "fae7b9f46a0bdc2ee428d2638de72c4cf084c51a09ea39dbd14928602bfd45fd"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.eq38_pair": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Eq. (38), p. 9, per outcome: for each `k = j + 2 ≥ 2`, the `±` pair of tangent\ndirections of Eq. (35) contributes exactly `|a_{ξk}|²` to `tr F⁻¹ I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem eq38_pair : ∀ {m n : ℕ} (A : QatlibQuantumMeasurement.Papers.GillMassar00.AmplitudeData m n) (ξ : Fin n) (j : Fin m),\n  QatlibQuantumMeasurement.Papers.GillMassar00.outcomeProbability A ξ ≠ 0 →\n    QatlibQuantumMeasurement.Papers.GillMassar00.fisherPlus A ξ j +\n        QatlibQuantumMeasurement.Papers.GillMassar00.fisherMinus A ξ j =\n      QatlibQuantumMeasurement.Papers.GillMassar00.absSq (A.amp ξ j.succ)",
+    "statement_sha256": "a16eaec790d5a3f929578a02edc2e38801b1a83a6de8c9e7f79e1c9cc05b3e64"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.eq38_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Theorem I, Eq. (26), pp. 6–7, at `N = 1` in the normal form of Section V B: for a\nfinite rank-one POVM `E_ξ = |ψ_ξ⟩⟨ψ_ξ|` (Eq. (37)) satisfying completeness\n`Σ_ξ |a_{ξk}|² = 1` and positivity of all `p(ξ|θ) = |a_{ξ1}|²`, in the full `2(d-1)`\ntangent frame of Eq. (35) with `F = 4·1` (Eq. (36)), the trace functional of Eq. (38) takes\nthe sharp value `tr F⁻¹ I(E_ξ, θ) = d - 1`, here `d = m + 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem eq38_trace : ∀ {m n : ℕ} (A : QatlibQuantumMeasurement.Papers.GillMassar00.AmplitudeData m n),\n  QatlibQuantumMeasurement.Papers.GillMassar00.IsComplete A →\n    QatlibQuantumMeasurement.Papers.GillMassar00.HasPositiveProbability A →\n      QatlibQuantumMeasurement.Papers.GillMassar00.fisherTrace A = ↑m",
+    "statement_sha256": "c744fe392fa7c6560f13824b6e4e1484047ce9833481b1b9af9240b0086457c8"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.fisherTrace_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Eq. (38), p. 9: `tr F⁻¹ I(E_ξ, θ) ≥ 0` at `N = 1`, since it is a finite sum of squares\ndivided by the positive outcome probabilities; this is the non-negativity of both blocks\nused after Eq. (32), p. 8.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem fisherTrace_nonneg : ∀ {m n : ℕ} (A : QatlibQuantumMeasurement.Papers.GillMassar00.AmplitudeData m n),\n  QatlibQuantumMeasurement.Papers.GillMassar00.HasPositiveProbability A →\n    0 ≤ QatlibQuantumMeasurement.Papers.GillMassar00.fisherTrace A",
+    "statement_sha256": "ca7f3eaf19980dcab90b05922135b03a043a8b649502e7c71ec01c6f4bde64dd"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.fisher_contribution": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Eq. (38), p. 9: dividing the `±` contribution of one outcome by\n`p(ξ|θ) = |a_{ξ1}|² ≠ 0` leaves exactly `|a_{ξk}|²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem fisher_contribution : ∀ (u v : ℂ),\n  QatlibQuantumMeasurement.Papers.GillMassar00.absSq u ≠ 0 →\n    1 / 4 *\n          ((2 * QatlibQuantumMeasurement.Papers.GillMassar00.reProd u v) ^ 2 +\n            (2 * QatlibQuantumMeasurement.Papers.GillMassar00.imProd u v) ^ 2) /\n        QatlibQuantumMeasurement.Papers.GillMassar00.absSq u =\n      QatlibQuantumMeasurement.Papers.GillMassar00.absSq v",
+    "statement_sha256": "b6f8d10d2fcef42b18e94c011223341f273609b59dd6da555af554b0857d3db7"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.fisher_numerator": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Eq. (38), p. 9: for amplitudes `u = a_{ξ1}`, `v = a_{ξk}` the two bracket terms add up\nto `|a_{ξ1}|²·|a_{ξk}|²`, i.e. `(Re(conj u * v))² + (Im(conj u * v))² = |u|²|v|²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem fisher_numerator : ∀ (u v : ℂ),\n  QatlibQuantumMeasurement.Papers.GillMassar00.reProd u v ^ 2 +\n      QatlibQuantumMeasurement.Papers.GillMassar00.imProd u v ^ 2 =\n    QatlibQuantumMeasurement.Papers.GillMassar00.absSq u * QatlibQuantumMeasurement.Papers.GillMassar00.absSq v",
+    "statement_sha256": "4761b3089a8dd65caa70e7182cce68d357ae998190b1f8bf1709f1ef2eb2a2a2"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.fisher_numerator_quarter": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Eq. (38) with Eq. (36), p. 9: inserting the inverse s.l.d. weights\n`(F⁻¹)_{k±,k±} = 1/4` gives `(1/4)(X² + Y²) = |a_{ξ1}|²·|a_{ξk}|²`, where\n`X = a*_{ξ1}a_{ξk} + a*_{ξk}a_{ξ1}` and `Y = i a*_{ξ1}a_{ξk} - i a*_{ξk}a_{ξ1}` are the\n`±` matrix elements of the tangent operators (35).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem fisher_numerator_quarter : ∀ (u v : ℂ),\n  1 / 4 *\n      ((2 * QatlibQuantumMeasurement.Papers.GillMassar00.reProd u v) ^ 2 +\n        (2 * QatlibQuantumMeasurement.Papers.GillMassar00.imProd u v) ^ 2) =\n    QatlibQuantumMeasurement.Papers.GillMassar00.absSq u * QatlibQuantumMeasurement.Papers.GillMassar00.absSq v",
+    "statement_sha256": "43ae0e58ddf5ad4048e61e53a1bb4259c72513bbc2dbda0e66cd983d58caaec2"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.lagrange_identity": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Eq. (38), p. 9 (algebraic evaluation): Lagrange's two-square identity\n`(ac+be)² + (ae-bc)² = (a²+b²)(c²+e²)`, which evaluates the braces of Eq. (38).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem lagrange_identity : ∀ (a b c e : ℝ), (a * c + b * e) ^ 2 + (a * e - b * c) ^ 2 = (a ^ 2 + b ^ 2) * (c ^ 2 + e ^ 2)",
+    "statement_sha256": "00ae23065f98934809d8e9fe5bc709a65a11c111fc626559eff3c7d8be4fd7dc"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.outcomeProbability_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Eq. (16), p. 5: the outcome probability `p(ξ|θ) = |a_{ξ1}|²` is non-negative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem outcomeProbability_nonneg : ∀ {m n : ℕ} (A : QatlibQuantumMeasurement.Papers.GillMassar00.AmplitudeData m n) (ξ : Fin n),\n  0 ≤ QatlibQuantumMeasurement.Papers.GillMassar00.outcomeProbability A ξ",
+    "statement_sha256": "93de14786b444f8e994f258575372ab861a769ebf793833b24112827eb6d1b73"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.qubit_eq26": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Theorem I, Eq. (26), p. 6, for a single qubit (`d = 2`, `m = 1`): with the Bloch-sphere\ntangent frame `ρ_{,2+} = σ_x`, `ρ_{,2-} = -σ_y` of Eq. (35) and `F = 4·1` (Eq. (36)), a\nrank-one POVM saturates the bound, `tr F⁻¹ I(E_ξ, θ) = 1 = d - 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem qubit_eq26 : ∀ {n : ℕ} (A : QatlibQuantumMeasurement.Papers.GillMassar00.AmplitudeData 1 n),\n  QatlibQuantumMeasurement.Papers.GillMassar00.IsComplete A →\n    QatlibQuantumMeasurement.Papers.GillMassar00.HasPositiveProbability A →\n      QatlibQuantumMeasurement.Papers.GillMassar00.fisherTrace A = 1",
+    "statement_sha256": "4e0660f32f510bb8306cf861dfc80232bd480ad660bc786e0b6cb278da4db17b"
+  },
+  "QatlibQuantumMeasurement.Papers.GillMassar00.sld_weight_simplification": {
+    "file": "QatlibQuantumMeasurement/Papers/GillMassar00/InfoTraceBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound",
+    "note": "Eq. (36), p. 9: in the tangent frame of Eq. (35) the s.l.d. information matrix is\n`F = 4·1`, so the inverse weight multiplying each squared matrix element in Eq. (38) is\n`1/4`; concretely `(1/4)(2x)² = x²` for every real `x`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GillMassar00"
+      }
+    ],
+    "statement": "theorem sld_weight_simplification : ∀ (x : ℝ), 1 / 4 * (2 * x) ^ 2 = x ^ 2",
+    "statement_sha256": "307b97f22132b80b96e2420bf298ba9f072f6dc9429d005c7fc8432ff6eb606c"
   },
   "QatlibQuantumMeasurement.Papers.HanGuoWang22.histSum_eq_count": {
     "file": "QatlibQuantumMeasurement/Papers/HanGuoWang22/Histogram.lean",
@@ -5016,6 +5574,150 @@
     ],
     "statement": "theorem zero_sample_support : ∀ {W : Type u_1} [Fintype W] {M : ℕ} [inst : MeasurableSpace (Fin M → W)] [MeasurableSingletonClass (Fin M → W)]\n  (p : W → ℝ) (μ : MeasureTheory.Measure (Fin M → W)) [MeasureTheory.IsFiniteMeasure μ],\n  (∀ (x : Fin M → W), μ.real {x} = QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass p x) →\n    μ.real {x | ∃ i, p (x i) = 0} = 0",
     "statement_sha256": "35ff467e842a5a5b1c4f7590a6bba68c7c712ce2238d2ab0b01552926bec95b9"
+  },
+  "QatlibQuantumMeasurement.Papers.LowRankAlg26.eq_of_le_of_finrank_le_range": {
+    "file": "QatlibQuantumMeasurement/Papers/LowRankAlg26/LocalSubspace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace",
+    "note": "Section III-B, p. 3, of arXiv:2602.15202v1, unique identifiability: any subspace `T`\nthat contains `col ρ` and whose dimension is at most that of `col ρ` coincides with\n`col ρ`. Applied to `T = ⋂ l, Q l`, this is the uniqueness of the global column space\nfollowing `col ρ = ⋂_l Q l`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LowRankAlg26"
+      }
+    ],
+    "statement": "theorem eq_of_le_of_finrank_le_range : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] [FiniteDimensional ℂ V] (ρ : V →ₗ[ℂ] V)\n  (T : Submodule ℂ V), ρ.range ≤ T → Module.finrank ℂ ↥T ≤ Module.finrank ℂ ↥ρ.range → T = ρ.range",
+    "statement_sha256": "8515bd7af9e34cf01321116a486d163d3f8213fc539a438f009229f98c6a3b24"
+  },
+  "QatlibQuantumMeasurement.Papers.LowRankAlg26.liftedConstraint_mono": {
+    "file": "QatlibQuantumMeasurement/Papers/LowRankAlg26/LocalSubspace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace",
+    "note": "Section III-B, p. 3, of arXiv:2602.15202v1: the lifted constraint subspace `Q_l` is\nmonotone in the observed local range, so sharper local observations give smaller\nconstraint subspaces.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LowRankAlg26"
+      }
+    ],
+    "statement": "theorem liftedConstraint_mono : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {W : Type u_2} [inst_2 : AddCommGroup W]\n  [inst_3 : Module ℂ W] {S : V →ₗ[ℂ] W} {A A' : W →ₗ[ℂ] W},\n  A.range ≤ A'.range →\n    QatlibQuantumMeasurement.Papers.LowRankAlg26.liftedConstraint S A ≤\n      QatlibQuantumMeasurement.Papers.LowRankAlg26.liftedConstraint S A'",
+    "statement_sha256": "2ec338e0bb12db08f91ee0ce4b0e2f90523ca9a1798c0d686fb069ed854fd43e"
+  },
+  "QatlibQuantumMeasurement.Papers.LowRankAlg26.mem_liftedConstraint": {
+    "file": "QatlibQuantumMeasurement/Papers/LowRankAlg26/LocalSubspace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace",
+    "note": "Membership in the lifted constraint subspace: `v ∈ Q_l` if and only if the projected\nvector `S_lᵀ v` lies in `range ρ_obs^(l)`. This is the defining property of the subspaces\n`Q_l` in Section III-B, p. 3, of arXiv:2602.15202v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LowRankAlg26"
+      }
+    ],
+    "statement": "theorem mem_liftedConstraint : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {W : Type u_2} [inst_2 : AddCommGroup W]\n  [inst_3 : Module ℂ W] {S : V →ₗ[ℂ] W} {A : W →ₗ[ℂ] W} {v : V},\n  v ∈ QatlibQuantumMeasurement.Papers.LowRankAlg26.liftedConstraint S A ↔ S v ∈ A.range",
+    "statement_sha256": "b309458d4b93999e687f2570a378b6b1f76be8774814dbed33dd287ef149cb9e"
+  },
+  "QatlibQuantumMeasurement.Papers.LowRankAlg26.range_eq_iInf_of_finrank_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/LowRankAlg26/LocalSubspace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace",
+    "note": "Section III-B, p. 3, of arXiv:2602.15202v1, minimal-intersection form\n`dim (⋂ l, Q l) = R = dim (col ρ)`: if the intersection of the lifted constraint subspaces\nhas exactly the dimension of `col ρ`, then `col ρ = ⋂ l, Q l`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LowRankAlg26"
+      }
+    ],
+    "statement": "theorem range_eq_iInf_of_finrank_eq : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] [FiniteDimensional ℂ V] {ι : Type u_2} {U : ι → Type u_3}\n  [inst_3 : (l : ι) → AddCommGroup (U l)] [inst_4 : (l : ι) → Module ℂ (U l)] (S : (l : ι) → V →ₗ[ℂ] U l)\n  (A : (l : ι) → U l →ₗ[ℂ] U l) (ρ : V →ₗ[ℂ] V),\n  (∀ (l : ι), QatlibQuantumMeasurement.Papers.LowRankAlg26.IsIsorankWith (A l) (S l ∘ₗ ρ)) →\n    Module.finrank ℂ ↥(⨅ l, QatlibQuantumMeasurement.Papers.LowRankAlg26.liftedConstraint (S l) (A l)) =\n        Module.finrank ℂ ↥ρ.range →\n      ρ.range = ⨅ l, QatlibQuantumMeasurement.Papers.LowRankAlg26.liftedConstraint (S l) (A l)",
+    "statement_sha256": "5f6632817f29dc4733a3b667601ff2ec29c7b1614ce2617324b22d3e51bb127f"
+  },
+  "QatlibQuantumMeasurement.Papers.LowRankAlg26.range_eq_iInf_of_finrank_le": {
+    "file": "QatlibQuantumMeasurement/Papers/LowRankAlg26/LocalSubspace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace",
+    "note": "Section III-B, p. 3, of arXiv:2602.15202v1: if all local blocks are isorank with the\nrestriction and the intersection of the lifted constraint subspaces has dimension at most\nthat of `col ρ`, then `col ρ = ⋂ l, Q l`, i.e. the global column space is recovered\nuniquely from the local submatrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LowRankAlg26"
+      }
+    ],
+    "statement": "theorem range_eq_iInf_of_finrank_le : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] [FiniteDimensional ℂ V] {ι : Type u_2} {U : ι → Type u_3}\n  [inst_3 : (l : ι) → AddCommGroup (U l)] [inst_4 : (l : ι) → Module ℂ (U l)] (S : (l : ι) → V →ₗ[ℂ] U l)\n  (A : (l : ι) → U l →ₗ[ℂ] U l) (ρ : V →ₗ[ℂ] V),\n  (∀ (l : ι), QatlibQuantumMeasurement.Papers.LowRankAlg26.IsIsorankWith (A l) (S l ∘ₗ ρ)) →\n    Module.finrank ℂ ↥(⨅ l, QatlibQuantumMeasurement.Papers.LowRankAlg26.liftedConstraint (S l) (A l)) ≤\n        Module.finrank ℂ ↥ρ.range →\n      ρ.range = ⨅ l, QatlibQuantumMeasurement.Papers.LowRankAlg26.liftedConstraint (S l) (A l)",
+    "statement_sha256": "09a04a1ceb4e5e925a134f3aaf47f588a48ccdfd8ffd064db70e391f8a78a192"
+  },
+  "QatlibQuantumMeasurement.Papers.LowRankAlg26.range_eq_of_finrank_le": {
+    "file": "QatlibQuantumMeasurement/Papers/LowRankAlg26/LocalSubspace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace",
+    "note": "Section III-B, p. 3, of arXiv:2602.15202v1: for a single observed block, the isorank\ncondition together with `dim (range ρ_obs^(l)) ≤ dim (range (S_lᵀ ρ))` forces\n`range (S_lᵀ ρ) = range ρ_obs^(l)`, so the local observation exhausts the restricted\ncolumn space.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LowRankAlg26"
+      }
+    ],
+    "statement": "theorem range_eq_of_finrank_le : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {W : Type u_2} [inst_2 : AddCommGroup W]\n  [inst_3 : Module ℂ W] [FiniteDimensional ℂ W] (S : V →ₗ[ℂ] W) (A : W →ₗ[ℂ] W) (ρ : V →ₗ[ℂ] V),\n  QatlibQuantumMeasurement.Papers.LowRankAlg26.IsIsorankWith A (S ∘ₗ ρ) →\n    Module.finrank ℂ ↥A.range ≤ Module.finrank ℂ ↥(S ∘ₗ ρ).range → (S ∘ₗ ρ).range = A.range",
+    "statement_sha256": "8a3dca6b895c5e7744f9363e0d284fcfa85ae6e64016a194019c6a7ff6e74052"
+  },
+  "QatlibQuantumMeasurement.Papers.LowRankAlg26.range_le_iInf_liftedConstraint": {
+    "file": "QatlibQuantumMeasurement/Papers/LowRankAlg26/LocalSubspace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace",
+    "note": "Section III-B, p. 3, of arXiv:2602.15202v1 (display `col ρ ⊆ ⋂_l Q_l`): if every\nobserved block is isorank with the corresponding restricted operator,\n`range (S_lᵀ ρ) ⊆ range ρ_obs^(l)` for all `l`, then `range ρ ⊆ ⋂ l, Q l`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LowRankAlg26"
+      }
+    ],
+    "statement": "theorem range_le_iInf_liftedConstraint : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {ι : Type u_2} {U : ι → Type u_3}\n  [inst_2 : (l : ι) → AddCommGroup (U l)] [inst_3 : (l : ι) → Module ℂ (U l)] (S : (l : ι) → V →ₗ[ℂ] U l)\n  (A : (l : ι) → U l →ₗ[ℂ] U l) (ρ : V →ₗ[ℂ] V),\n  (∀ (l : ι), QatlibQuantumMeasurement.Papers.LowRankAlg26.IsIsorankWith (A l) (S l ∘ₗ ρ)) →\n    ρ.range ≤ ⨅ l, QatlibQuantumMeasurement.Papers.LowRankAlg26.liftedConstraint (S l) (A l)",
+    "statement_sha256": "a4b4f30f729b79d1002304d6c62ff904eaec5907f097ce0d239ab59ac171ea86"
+  },
+  "QatlibQuantumMeasurement.Papers.LowRankAlg26.range_le_liftedConstraint": {
+    "file": "QatlibQuantumMeasurement/Papers/LowRankAlg26/LocalSubspace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace",
+    "note": "Section III-B, p. 3, of arXiv:2602.15202v1: if the observed principal submatrix\n`ρ_obs^(l)` is isorank with the restriction `S_lᵀ ρ`, i.e.\n`range (S_lᵀ ρ) ⊆ range ρ_obs^(l)`, then the global column space `col ρ = range ρ` is\ncontained in the lifted constraint subspace `Q_l`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LowRankAlg26"
+      }
+    ],
+    "statement": "theorem range_le_liftedConstraint : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {W : Type u_2} [inst_2 : AddCommGroup W]\n  [inst_3 : Module ℂ W] (S : V →ₗ[ℂ] W) (A : W →ₗ[ℂ] W) (ρ : V →ₗ[ℂ] V),\n  QatlibQuantumMeasurement.Papers.LowRankAlg26.IsIsorankWith A (S ∘ₗ ρ) →\n    ρ.range ≤ QatlibQuantumMeasurement.Papers.LowRankAlg26.liftedConstraint S A",
+    "statement_sha256": "225ba7927ef4b9fdac4e87093f17f17fe8efc0bd1ac1be880bdf7e7cbe33e9b0"
+  },
+  "QatlibQuantumMeasurement.Papers.LowRankAlg26.range_le_liftedConstraint_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/LowRankAlg26/LocalSubspace.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace",
+    "note": "Section III-B, p. 3, of arXiv:2602.15202v1: for a single block, the containment\n`col ρ ⊆ Q_l` is equivalent to the isorank condition\n`range (S_lᵀ ρ) ⊆ range ρ_obs^(l)`, so the local constraints are exactly the isorank\nhypotheses.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LowRankAlg26"
+      }
+    ],
+    "statement": "theorem range_le_liftedConstraint_iff : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {W : Type u_2} [inst_2 : AddCommGroup W]\n  [inst_3 : Module ℂ W] (S : V →ₗ[ℂ] W) (A : W →ₗ[ℂ] W) (ρ : V →ₗ[ℂ] V),\n  ρ.range ≤ QatlibQuantumMeasurement.Papers.LowRankAlg26.liftedConstraint S A ↔\n    QatlibQuantumMeasurement.Papers.LowRankAlg26.IsIsorankWith A (S ∘ₗ ρ)",
+    "statement_sha256": "574db7e0159b834bbdfecabc5a9bb2f22d25e2a59a3e5d770bf35cdbb0bdbba9"
   },
   "QatlibQuantumMeasurement.Papers.MeanKing05.DesignData.lam_eq_mul_kappa": {
     "file": "QatlibQuantumMeasurement/Papers/MeanKing05/AffineDesign.lean",
@@ -8271,6 +8973,118 @@
     "statement": "theorem trace_tensorCopies_rpow : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (A B : Matrix I I ℂ),\n  A.PosSemidef →\n    B.PosSemidef →\n      ∀ (s : ℝ),\n        0 ≤ s →\n          s ≤ 1 →\n            ∀ (n : ℕ),\n              (QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies A n ^ (1 - s) *\n                    QatlibQuantumMeasurement.Papers.NussCher09.tensorCopies B n ^ s).trace =\n                (A ^ (1 - s) * B ^ s).trace ^ n",
     "statement_sha256": "72d3faf434d8e49a7e07ccf506a49b973caf5d65e947e1189a10538ce8a0d294"
   },
+  "QatlibQuantumMeasurement.Papers.PainiGrp00.assertion1_eq6": {
+    "file": "QatlibQuantumMeasurement/Papers/PainiGrp00/GroupFrame.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame",
+    "note": "Assertion 1, Eq. (6) of `quant-ph/0002078v1` (p. 2): for `κ ≠ 0`,\n`κ⁻¹ ∑_g T(g) A T(g)† = Tr(A) I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PainiGrp00"
+      }
+    ],
+    "statement": "theorem assertion1_eq6 : ∀ {G : Type u_1} [inst : Fintype G] {d : ℕ} (T : G → Matrix (Fin d) (Fin d) ℂ) (κ : ℂ),\n  κ ≠ 0 →\n    QatlibQuantumMeasurement.Papers.PainiGrp00.SatisfiesSchurOrthogonality T κ →\n      ∀ (A : Matrix (Fin d) (Fin d) ℂ), κ⁻¹ • QatlibQuantumMeasurement.Papers.PainiGrp00.twirl T A = A.trace • 1",
+    "statement_sha256": "31f2fc6e7603ccd989485234fac727195753b515b3119306d25c7ece277dabdd"
+  },
+  "QatlibQuantumMeasurement.Papers.PainiGrp00.assertion1_twirl_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/PainiGrp00/GroupFrame.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame",
+    "note": "Assertion 1, Eq. (6) of `quant-ph/0002078v1` (p. 2), unnormalized form:\nunder Schur orthogonality, `∑_g T(g) A T(g)† = κ Tr(A) I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PainiGrp00"
+      }
+    ],
+    "statement": "theorem assertion1_twirl_eq : ∀ {G : Type u_1} [inst : Fintype G] {d : ℕ} (T : G → Matrix (Fin d) (Fin d) ℂ) (κ : ℂ),\n  QatlibQuantumMeasurement.Papers.PainiGrp00.SatisfiesSchurOrthogonality T κ →\n    ∀ (A : Matrix (Fin d) (Fin d) ℂ), QatlibQuantumMeasurement.Papers.PainiGrp00.twirl T A = (κ * A.trace) • 1",
+    "statement_sha256": "4819137a6e45098d4240c40533937afdcebb61a2c2340af3d26b3ecd144a67f2"
+  },
+  "QatlibQuantumMeasurement.Papers.PainiGrp00.assertion2_eq9": {
+    "file": "QatlibQuantumMeasurement/Papers/PainiGrp00/GroupFrame.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame",
+    "note": "Assertion 2, Eq. (9) of `quant-ph/0002078v1` (p. 2): exact operator reconstruction\n`A = κ⁻¹ ∑_g Tr(T(g)† A) T(g)` for every `d × d` complex matrix `A`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PainiGrp00"
+      }
+    ],
+    "statement": "theorem assertion2_eq9 : ∀ {G : Type u_1} [inst : Fintype G] {d : ℕ} (T : G → Matrix (Fin d) (Fin d) ℂ) (κ : ℂ),\n  κ ≠ 0 →\n    QatlibQuantumMeasurement.Papers.PainiGrp00.SatisfiesSchurOrthogonality T κ →\n      ∀ (A : Matrix (Fin d) (Fin d) ℂ), κ⁻¹ • ∑ g, ((T g).conjTranspose * A).trace • T g = A",
+    "statement_sha256": "e36355bd56c82a238cb65cd051ba933e3bbd68a3b5cc1394020eda61a3a70fe4"
+  },
+  "QatlibQuantumMeasurement.Papers.PainiGrp00.assertion2_expectation": {
+    "file": "QatlibQuantumMeasurement/Papers/PainiGrp00/GroupFrame.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame",
+    "note": "Expectation-value consequence of Assertion 2, Eq. (9) of `quant-ph/0002078v1` (p. 2):\nfor any observable `O` and state `ρ`,\n`Tr(O ρ) = κ⁻¹ ∑_g Tr(T(g)† ρ) Tr(O T(g))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PainiGrp00"
+      }
+    ],
+    "statement": "theorem assertion2_expectation : ∀ {G : Type u_1} [inst : Fintype G] {d : ℕ} (T : G → Matrix (Fin d) (Fin d) ℂ) (κ : ℂ),\n  κ ≠ 0 →\n    QatlibQuantumMeasurement.Papers.PainiGrp00.SatisfiesSchurOrthogonality T κ →\n      ∀ (O ρ : Matrix (Fin d) (Fin d) ℂ), (O * ρ).trace = κ⁻¹ * ∑ g, ((T g).conjTranspose * ρ).trace * (O * T g).trace",
+    "statement_sha256": "e400c7b43be74a4291b2fe41202721ce8e5caf6e995615bc1adc2684f1bf1136"
+  },
+  "QatlibQuantumMeasurement.Papers.PainiGrp00.assertion2_injective": {
+    "file": "QatlibQuantumMeasurement/Papers/PainiGrp00/GroupFrame.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame",
+    "note": "Informational completeness of a Schur-orthogonal tomographic set (Assertion 2, Eq. (9) of\n`quant-ph/0002078v1`, p. 2): if `Tr(T(g)† ρ) = Tr(T(g)† σ)` for all `g`, then `ρ = σ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PainiGrp00"
+      }
+    ],
+    "statement": "theorem assertion2_injective : ∀ {G : Type u_1} [inst : Fintype G] {d : ℕ} (T : G → Matrix (Fin d) (Fin d) ℂ) (κ : ℂ),\n  κ ≠ 0 →\n    QatlibQuantumMeasurement.Papers.PainiGrp00.SatisfiesSchurOrthogonality T κ →\n      ∀ {ρ σ : Matrix (Fin d) (Fin d) ℂ},\n        (∀ (g : G), ((T g).conjTranspose * ρ).trace = ((T g).conjTranspose * σ).trace) → ρ = σ",
+    "statement_sha256": "a203d896d7848c429e90ed32ec3de743a70d6d70af51da95e068927243c92a72"
+  },
+  "QatlibQuantumMeasurement.Papers.PainiGrp00.assertion2_isDualFrame": {
+    "file": "QatlibQuantumMeasurement/Papers/PainiGrp00/GroupFrame.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame",
+    "note": "Assertion 2, Eq. (9) of `quant-ph/0002078v1` (p. 2), dual-frame form:\n`(T(g)†, κ⁻¹ T(g))` is a dual tomographic frame via `Concepts.DualFrameTomography`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PainiGrp00"
+      }
+    ],
+    "statement": "theorem assertion2_isDualFrame : ∀ {G : Type u_1} [inst : Fintype G] {d : ℕ} (T : G → Matrix (Fin d) (Fin d) ℂ) (κ : ℂ),\n  κ ≠ 0 →\n    QatlibQuantumMeasurement.Papers.PainiGrp00.SatisfiesSchurOrthogonality T κ →\n      QatlibQuantumMeasurement.Concepts.DualFrameTomography.IsDualFrame (fun g => (T g).conjTranspose) fun g =>\n        κ⁻¹ • T g",
+    "statement_sha256": "e869b6909f664dabe704b56965bd5f8ef616b634ae90feea068cbed7a0a6509d"
+  },
+  "QatlibQuantumMeasurement.Papers.PainiGrp00.schur_const_eq_card_div_dim": {
+    "file": "QatlibQuantumMeasurement/Papers/PainiGrp00/GroupFrame.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame",
+    "note": "Normalization constant of Assertion 1 (Eq. 6 of `quant-ph/0002078v1`, p. 2):\nwhen every `T(g)` is unitary (`T(g) T(g)† = I`) and `d > 0`, the Schur constant\nequals `κ = |G| / d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PainiGrp00"
+      }
+    ],
+    "statement": "theorem schur_const_eq_card_div_dim : ∀ {G : Type u_1} [inst : Fintype G] {d : ℕ} (T : G → Matrix (Fin d) (Fin d) ℂ) (κ : ℂ),\n  ↑d ≠ 0 →\n    QatlibQuantumMeasurement.Papers.PainiGrp00.SatisfiesSchurOrthogonality T κ →\n      (∀ (g : G), T g * (T g).conjTranspose = 1) → κ = ↑(Fintype.card G) / ↑d",
+    "statement_sha256": "9d376bd6ab8ec85a6a63ab21f17222747016b858985e7c7de48db9e1eabfe51c"
+  },
   "QatlibQuantumMeasurement.Papers.PetzRuppert12.det_averageError": {
     "file": "QatlibQuantumMeasurement/Papers/PetzRuppert12/CovarianceDet.lean",
     "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet",
@@ -8317,6 +9131,102 @@
     ],
     "statement": "theorem normalizedProjection_isState : ∀ {n : Type u_1} [inst : Fintype n] (P : Matrix n n ℂ),\n  P.conjTranspose = P →\n    P * P = P →\n      ∀ {r : ℝ},\n        0 < r →\n          P.trace = ↑r →\n            (QatlibQuantumMeasurement.Papers.ProjTomog25.normalizedProjection P r).PosSemidef ∧\n              (QatlibQuantumMeasurement.Papers.ProjTomog25.normalizedProjection P r).trace = 1",
     "statement_sha256": "286591a32f84fb46df01407fffb8cb824a5fcb2149ddc9e358268bc2729560e7"
+  },
+  "QatlibQuantumMeasurement.Papers.PureMinPOVM25.psiComplete_erase_of_pointwise": {
+    "file": "QatlibQuantumMeasurement/Papers/PureMinPOVM25/VitalBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureMinPOVM25.VitalBound",
+    "note": "The dropping argument in the proof of Theorem 3.1 of `2511.09505v1`: if the\n`j`-th pairing functional `⟨·, E_j⟩` is a real linear combination of the remaining\nfunctionals `⟨·, E_i⟩` (`i ≠ j`), then deleting outcome `j` preserves\nPSI-completeness on `S`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureMinPOVM25"
+      }
+    ],
+    "statement": "theorem psiComplete_erase_of_pointwise : ∀ {ι : Type u_1} {V : Type u_2} [inst : Fintype ι] [DecidableEq ι] [inst_2 : AddCommMonoid V] [inst_3 : Module ℝ V]\n  {φ : ι → V →ₗ[ℝ] ℝ} {S : Set V} {j : ι},\n  QatlibQuantumMeasurement.Papers.PureMinPOVM25.PSIComplete φ S →\n    ∀ (c : ι → ℝ),\n      c j = 0 →\n        (∀ (x : V), (φ j) x = ∑ i, c i * (φ i) x) →\n          QatlibQuantumMeasurement.Papers.PureMinPOVM25.PSIComplete\n            (QatlibQuantumMeasurement.Papers.PureMinPOVM25.erase φ j) S",
+    "statement_sha256": "f2b4dbbc1383918fde44b013eff212e1be51269817ed2a5d85de4d5e0579dc97"
+  },
+  "QatlibQuantumMeasurement.Papers.PureMinPOVM25.vital_card_le_finrank": {
+    "file": "QatlibQuantumMeasurement/Papers/PureMinPOVM25/VitalBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureMinPOVM25.VitalBound",
+    "note": "Theorem 3.1 of `2511.09505v1` (general form): a vital family of real-linear\npairing functionals on a finite-dimensional real vector space `V` has at most\n`Module.finrank ℝ V` outcomes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureMinPOVM25"
+      }
+    ],
+    "statement": "theorem vital_card_le_finrank : ∀ {ι : Type u_1} {V : Type u_2} [inst : Fintype ι] [DecidableEq ι] [inst_2 : AddCommGroup V] [inst_3 : Module ℝ V]\n  [FiniteDimensional ℝ V] (φ : ι → V →ₗ[ℝ] ℝ) (S : Set V),\n  QatlibQuantumMeasurement.Papers.PureMinPOVM25.Vital φ S → Fintype.card ι ≤ Module.finrank ℝ V",
+    "statement_sha256": "0765805fb6da7aa4be3cacf25a717fd1ec3d18db5972b39eda9993770d28c51e"
+  },
+  "QatlibQuantumMeasurement.Papers.PureMinPOVM25.vital_card_le_hermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/PureMinPOVM25/VitalBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureMinPOVM25.VitalBound",
+    "note": "Theorem 3.1 of `2511.09505v1`, complex case: a vital rank-one POVM in `ℂ^n` has\nat most `n^2` outcomes, the real dimension of the space `H_n` of Hermitian `n × n`\nmatrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureMinPOVM25"
+      }
+    ],
+    "statement": "theorem vital_card_le_hermitian : ∀ {V : Type u_2} {n m : ℕ} [inst : AddCommGroup V] [inst_1 : Module ℝ V] [FiniteDimensional ℝ V] (φ : Fin m → V →ₗ[ℝ] ℝ)\n  (S : Set V), Module.finrank ℝ V = n ^ 2 → QatlibQuantumMeasurement.Papers.PureMinPOVM25.Vital φ S → m ≤ n ^ 2",
+    "statement_sha256": "6466f967f5bec65fedd11911996157dc454c591e3b0445b545794687b7fe4e81"
+  },
+  "QatlibQuantumMeasurement.Papers.PureMinPOVM25.vital_card_le_symm": {
+    "file": "QatlibQuantumMeasurement/Papers/PureMinPOVM25/VitalBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureMinPOVM25.VitalBound",
+    "note": "Theorem 3.1 of `2511.09505v1`, real case: a vital rank-one POVM in `ℝ^n` has at\nmost `n(n+1)/2` outcomes, the dimension of the real space `S_n` of symmetric\n`n × n` matrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureMinPOVM25"
+      }
+    ],
+    "statement": "theorem vital_card_le_symm : ∀ {n m : ℕ} [FiniteDimensional ℝ ↥(QatlibQuantumMeasurement.Papers.PureMinPOVM25.symmSubmodule n)]\n  (E : Fin m → ↥(QatlibQuantumMeasurement.Papers.PureMinPOVM25.symmSubmodule n))\n  (S : Set ↥(QatlibQuantumMeasurement.Papers.PureMinPOVM25.symmSubmodule n)),\n  Module.finrank ℝ ↥(QatlibQuantumMeasurement.Papers.PureMinPOVM25.symmSubmodule n) = n * (n + 1) / 2 →\n    QatlibQuantumMeasurement.Papers.PureMinPOVM25.Vital\n        (fun i => QatlibQuantumMeasurement.Papers.PureMinPOVM25.symmFunctional (E i)) S →\n      m ≤ n * (n + 1) / 2",
+    "statement_sha256": "a95b2c646ac139251dfa6cd14cc62f7846b192f013761a259314725a7627f0fb"
+  },
+  "QatlibQuantumMeasurement.Papers.PureMinPOVM25.vital_fin_card_le_finrank": {
+    "file": "QatlibQuantumMeasurement/Papers/PureMinPOVM25/VitalBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureMinPOVM25.VitalBound",
+    "note": "Theorem 3.1 of `2511.09505v1` (upper bound): a vital rank-one POVM with `m`\noutcomes in a real operator space `V` satisfies `m ≤ dim_ℝ V`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureMinPOVM25"
+      }
+    ],
+    "statement": "theorem vital_fin_card_le_finrank : ∀ {V : Type u_2} {m : ℕ} [inst : AddCommGroup V] [inst_1 : Module ℝ V] [FiniteDimensional ℝ V] (φ : Fin m → V →ₗ[ℝ] ℝ)\n  (S : Set V), QatlibQuantumMeasurement.Papers.PureMinPOVM25.Vital φ S → m ≤ Module.finrank ℝ V",
+    "statement_sha256": "d4b40c10769361498fdb98d17029c3fada1f8dfe0b2c5a57cc564f9471d29094"
+  },
+  "QatlibQuantumMeasurement.Papers.PureMinPOVM25.vital_linearIndependent": {
+    "file": "QatlibQuantumMeasurement/Papers/PureMinPOVM25/VitalBound.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureMinPOVM25.VitalBound",
+    "note": "Key step in the proof of Theorem 3.1 of `2511.09505v1` (§3.1): a vital family\nof real-linear pairing functionals is linearly independent.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureMinPOVM25"
+      }
+    ],
+    "statement": "theorem vital_linearIndependent : ∀ {ι : Type u_1} {V : Type u_2} [Fintype ι] [DecidableEq ι] [inst : AddCommGroup V] [inst_1 : Module ℝ V]\n  (φ : ι → V →ₗ[ℝ] ℝ) (S : Set V), QatlibQuantumMeasurement.Papers.PureMinPOVM25.Vital φ S → LinearIndependent ℝ φ",
+    "statement_sha256": "5d86dae6a1902371dce7cad224766b42aa0b613dccf83e444b4dd3846daa94a6"
   },
   "QatlibQuantumMeasurement.Papers.PurifyRate26.expected_purityDefect_le": {
     "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
@@ -8667,6 +9577,166 @@
     ],
     "statement": "theorem min_le_rpow_mul_rpow : ∀ {a b s : ℝ}, 0 ≤ a → 0 ≤ b → 0 ≤ s → s ≤ 1 → min a b ≤ a ^ s * b ^ (1 - s)",
     "statement_sha256": "9c239daa8cefc54292d3974fb0a020b1a228af3516c167f5a33ec3b46d75371a"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.det_vandermonde_eigenRatio_ne_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/UnitaryOrbit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+    "note": "Sec. II, Eq. (11) condition 3 of 0912.2101v1 (p. 3): if all eigenfrequency ratios\n`x_{jk} = e^{-i(φ_j - φ_k)}` belonging to a finite family of ordered index pairs are\npairwise distinct, the Vandermonde determinant of the orbit evaluation matrix is nonzero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem det_vandermonde_eigenRatio_ne_zero : ∀ {m : ℕ} {κ : Type u_2} (φ : κ → ℝ) (P : Fin m → κ × κ),\n  (Function.Injective fun k => QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ (P k)) →\n    (Matrix.vandermonde fun k => QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ (P k)).det ≠ 0",
+    "statement_sha256": "b09a67458ad6791b92418f97793f14d67d34d2696f4d074b915bf41f3264ce2c"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.det_vandermonde_eq_prod": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/UnitaryOrbit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+    "note": "Sec. II, Eq. (10) of 0912.2101v1 (p. 3): the Vandermonde determinant of the\neigenfrequency ratios `x_k = e^{-iΔ_k}` equals the product `∏_{p<q} (x_q - x_p)` over pairs\nof nodes, which is the paper's formula for `det V`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem det_vandermonde_eq_prod : ∀ {m : ℕ} (x : Fin m → ℂ), (Matrix.vandermonde x).det = ∏ p, ∏ q > p, (x q - x p)",
+    "statement_sha256": "bd58f7fd62a360561539dd4d5348ddf39607905d2892a421be7c3a8f0be655ee"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.det_vandermonde_freqRatio_ne_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/UnitaryOrbit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+    "note": "Sec. II, Eqs. (10)-(11) of 0912.2101v1 (p. 3): for a finite family of frequency\ndifferences `Δ_k`, pairwise distinctness of the eigenfrequency ratios `x_k = e^{-iΔ_k}`\nmakes the Vandermonde determinant of the orbit evaluation matrix nonzero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem det_vandermonde_freqRatio_ne_zero : ∀ {m : ℕ} (Δ : Fin m → ℝ),\n  (Function.Injective fun k => QatlibQuantumMeasurement.Papers.RandUnitary09.freqRatio (Δ k)) →\n    (Matrix.vandermonde fun k => QatlibQuantumMeasurement.Papers.RandUnitary09.freqRatio (Δ k)).det ≠ 0",
+    "statement_sha256": "1eb40b47fcf06ed5653354c7f37f7c7e7bdd6de21df8d5da53f18704a4437adb"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.det_vandermonde_ne_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/UnitaryOrbit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+    "note": "Sec. II, Eq. (11) of 0912.2101v1 (p. 3): when the eigenfrequency ratios `x_k` are\npairwise distinct — condition 3 of Eq. (11) in exponential form — the Vandermonde\ndeterminant `∏_{p<q} (x_q - x_p)` is nonzero, so the orbit operators `O_0, …, O_{m-1}` are\nlinearly independent and the bound `dim A ≤ d² - d + 1` of Eq. (3) is saturated.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem det_vandermonde_ne_zero : ∀ {m : ℕ} (x : Fin m → ℂ), Function.Injective x → (Matrix.vandermonde x).det ≠ 0",
+    "statement_sha256": "4831ce84b80c9a94167e40d773003d9a8a40fc09782e2b9164be6699437b3539"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_diagonal_entry": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/UnitaryOrbit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+    "note": "Sec. II, Eqs. (5)–(6) of 0912.2101v1 (pp. 2–3): for the diagonal unitary\n`U₀ = diag(e^{-iφ_j})`, the `(k, j)` matrix element of the `n`-th orbit operator `O_n`\nscales by the `n`-th power of the eigenfrequency ratio `e^{-i(φ_j - φ_k)}`, connecting the\noperator orbit directly to the Vandermonde matrix of Eqs. (9)–(10).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem orbit_diagonal_entry : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (φ : ι → ℝ) (O : Matrix ι ι ℂ) (n : ℕ) (k j : ι),\n  QatlibQuantumMeasurement.Papers.RandUnitary09.orbit\n      (Matrix.diagonal fun a => QatlibQuantumMeasurement.Papers.RandUnitary09.freqRatio (φ a)) O n k j =\n    QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ (j, k) ^ n * O k j",
+    "statement_sha256": "db871b06945ff7146afee3a2d4d4302b9452e53e48aa49c64a8c752b4dcee918"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_eq_pow": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/UnitaryOrbit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+    "note": "The recursive orbit is the paper's one-parameter trajectory of 0912.2101v1, Sec. II,\np. 2: `O_n = (U₀†)^n O U₀^n` for every `n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem orbit_eq_pow : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U O : Matrix ι ι ℂ) (n : ℕ),\n  QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O n = U.conjTranspose ^ n * O * U ^ n",
+    "statement_sha256": "a0f7934b586ce1d88efbdeaf047a1adc4df09fe2207d991de973124fc2326090"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_succ": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/UnitaryOrbit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+    "note": "Recursion step of the orbit of 0912.2101v1, Sec. II, p. 2: `O_{n+1} = U₀† O_n U₀`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem orbit_succ : ∀ {ι : Type u_1} [inst : Fintype ι] (U O : Matrix ι ι ℂ) (n : ℕ),\n  QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O (n + 1) =\n    U.conjTranspose * QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O n * U",
+    "statement_sha256": "f9d48d99c0e3da98ecde288bb620dab80a03290ca0f4b49675b3d39d812774b4"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/UnitaryOrbit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+    "note": "Base case of the orbit recursion of 0912.2101v1, Sec. II, p. 2: `O_0 = O`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem orbit_zero : ∀ {ι : Type u_1} [inst : Fintype ι] (U O : Matrix ι ι ℂ), QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O 0 = O",
+    "statement_sha256": "51e78840db6bf776a7e73eac4ffa2bf72101790b3c7d42916028d7a5893a05bb"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.trace_orbit_mul_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/UnitaryOrbit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+    "note": "Sec. II, Eq. (2) of 0912.2101v1 (p. 2): for a matrix `g` commuting with the unitary `U₀`\n(`U₀ g U₀† = g`), the trace pairing `Tr(O_n g)` with the one-parameter orbit is independent\nof `n` and equals `Tr(O g)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem trace_orbit_mul_eq : ∀ {ι : Type u_1} [inst : Fintype ι] (U O g : Matrix ι ι ℂ),\n  U * g * U.conjTranspose = g →\n    ∀ (n : ℕ), (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O n * g).trace = (O * g).trace",
+    "statement_sha256": "e4f52ab862dab445353b55461955d395f641955f41d3fcfae96a10cee4a5bbec"
+  },
+  "QatlibQuantumMeasurement.Papers.RandUnitary09.trace_orbit_mul_eq_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/RandUnitary09/UnitaryOrbit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+    "note": "Sec. II, Eqs. (2)-(3) of 0912.2101v1 (p. 2), the obstruction `B ⊆ A^⊥`: a matrix `g`\nthat commutes with `U₀` (`U₀ g U₀† = g`) and is trace-orthogonal to `O` is trace-orthogonal\nto every operator `O_n` of the one-parameter orbit.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RandUnitary09"
+      }
+    ],
+    "statement": "theorem trace_orbit_mul_eq_zero : ∀ {ι : Type u_1} [inst : Fintype ι] (U O g : Matrix ι ι ℂ),\n  U * g * U.conjTranspose = g →\n    (g * O).trace = 0 → ∀ (n : ℕ), (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O n * g).trace = 0",
+    "statement_sha256": "f361b77e7e64e00f27cccc068a89c259ed83df13411b3b0b2d942af77e0bbc0f"
   },
   "QatlibQuantumMeasurement.Papers.Rehacek13.fisherMatrix_mul_covarianceMatrix": {
     "file": "QatlibQuantumMeasurement/Papers/Rehacek13/SimplexInverse.lean",
@@ -9253,6 +10323,118 @@
     ],
     "statement": "theorem trace_tangentMap : ∀ {n : Type u_1} [inst : Fintype n] (X ρ : Matrix n n ℂ),\n  (QatlibQuantumMeasurement.Papers.Saini25.tangentMap X ρ).trace = (ρ * X).trace",
     "statement_sha256": "39de3edfc878a89311084923c0140e435595f37985ccc2c1af1d14ff1914fc1a"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/SchattenRates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates",
+    "note": "The Schatten 1-norm is nonnegative (Sec. II, p. 3, `‖A‖₁ = tr |A|`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem l1Norm_nonneg : ∀ {d : ℕ} (v : Fin d → ℂ), 0 ≤ QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm v",
+    "statement_sha256": "ca37151af59a279b8d12a60be54907964a57ac319b73c0fad794e60043cd4b80"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm_sub_le_three_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/SchattenRates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates",
+    "note": "**Theorem 1 of `0711.0721v1`, Eq. (1)** (p. 4): if `‖a₀‖₁ = ‖a‖₁ = 1` and `p > 1`,\nthen `‖a₀ - a‖₁ ≤ 3 N^{(p-1)/p} ‖a₀ - a‖ₚ + 2 ∑_{i ∉ S} ‖a₀ i‖` for every finite set\n`S` of `N` indices, the diagonal finite-dimensional form of Eq. (1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem l1Norm_sub_le_three_mul : ∀ {d : ℕ} {p : ℝ},\n  1 < p →\n    ∀ (a₀ a : Fin d → ℂ) (S : Finset (Fin d)),\n      QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm a₀ = 1 →\n        QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm a = 1 →\n          (QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm fun i => a₀ i - a i) ≤\n            (3 * ↑S.card ^ ((p - 1) / p) *\n                QatlibQuantumMeasurement.Papers.SchattenConv07.lpNorm p fun i => a₀ i - a i) +\n              2 * ∑ i ∈ Sᶜ, ‖a₀ i‖",
+    "statement_sha256": "2ccfab69bce40e9ef49e2c1e685c730e3f1b09311be2672cce2310466b67d149"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm_sub_le_two_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/SchattenRates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates",
+    "note": "**Theorem 1 of `0711.0721v1`, sharpened form** (p. 4): if `‖a₀‖₁ = ‖a‖₁ = 1` and\n`p > 1`, then\n`‖a₀ - a‖₁ ≤ 2 N^{(p-1)/p} ‖a₀ - a‖ₚ + 2 ∑_{i ∉ S} ‖a₀ i‖`, with `N = |S|`; this is\nEq. (1) with the constant `2` in place of `3`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem l1Norm_sub_le_two_mul : ∀ {d : ℕ} {p : ℝ},\n  1 < p →\n    ∀ (a₀ a : Fin d → ℂ) (S : Finset (Fin d)),\n      QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm a₀ = 1 →\n        QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm a = 1 →\n          (QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm fun i => a₀ i - a i) ≤\n            (2 * ↑S.card ^ ((p - 1) / p) *\n                QatlibQuantumMeasurement.Papers.SchattenConv07.lpNorm p fun i => a₀ i - a i) +\n              2 * ∑ i ∈ Sᶜ, ‖a₀ i‖",
+    "statement_sha256": "74edcc125344478ce1f541d061be1798b03c85995fd70e1e974390308eedddbd"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm_sub_le_two_support": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/SchattenRates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates",
+    "note": "The tail-mass complement inequality used in the proof of Theorem 1 of `0711.0721v1`\n(p. 4): if `‖a₀‖₁ = ‖a‖₁ = 1`, then the `ℓ¹`-distance is bounded by twice the mass of\n`a₀ - a` on the support `S` plus twice the mass of `a₀` on the complement of `S`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem l1Norm_sub_le_two_support : ∀ {d : ℕ} (a₀ a : Fin d → ℂ) (S : Finset (Fin d)),\n  QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm a₀ = 1 →\n    QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm a = 1 →\n      (QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm fun i => a₀ i - a i) ≤\n        2 * ∑ i ∈ S, ‖a₀ i - a i‖ + 2 * ∑ i ∈ Sᶜ, ‖a₀ i‖",
+    "statement_sha256": "9ab3a0c1ac137fcceddb8cb97525d7685d85313b31e0ffdaa458393df47e13d7"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm_tendsto_zero_of_lpNorm_tendsto_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/SchattenRates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates",
+    "note": "**Corollary 1 of `0711.0721v1`** (p. 5): if `‖a₀‖₁ = 1`, `‖aₙ‖₁ = 1` for every `n`,\n`p > 1` and `‖a₀ - aₙ‖ₚ → 0`, then `‖a₀ - aₙ‖₁ → 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem l1Norm_tendsto_zero_of_lpNorm_tendsto_zero : ∀ {d : ℕ} {p : ℝ},\n  1 < p →\n    ∀ (a₀ : Fin d → ℂ) (a : ℕ → Fin d → ℂ),\n      QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm a₀ = 1 →\n        (∀ (n : ℕ), QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm (a n) = 1) →\n          Filter.Tendsto (fun n => QatlibQuantumMeasurement.Papers.SchattenConv07.lpNorm p fun i => a₀ i - a n i)\n              Filter.atTop (nhds 0) →\n            Filter.Tendsto (fun n => QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm fun i => a₀ i - a n i)\n              Filter.atTop (nhds 0)",
+    "statement_sha256": "4f63bb3178b40d35193fbf98f1550b065939478439e42548c9a14d68c2c37624"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.lpNorm_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/SchattenRates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates",
+    "note": "The Schatten p-norm is nonnegative (Sec. II, p. 3, `‖A‖ₚ = [tr (|A|ᵖ)]^{1/p}`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem lpNorm_nonneg : ∀ {d : ℕ} (p : ℝ) (v : Fin d → ℂ), 0 ≤ QatlibQuantumMeasurement.Papers.SchattenConv07.lpNorm p v",
+    "statement_sha256": "1a8ca974ead208deb824dac34c1e4144506ae29b089506e5a6809e8efac0cc32"
+  },
+  "QatlibQuantumMeasurement.Papers.SchattenConv07.sum_norm_le_card_rpow_mul_lpNorm": {
+    "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/SchattenRates.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates",
+    "note": "Hölder's inequality on a support set: for `p > 1` the `ℓ¹`-mass of `w` on a finite set\n`S` is at most `|S|^{(p-1)/p}` times the `ℓᵖ`-norm of `w`.  This is the estimate applied on\nthe support `S` of size `N` in the proof of Theorem 1 of `0711.0721v1` (p. 4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SchattenConv07"
+      }
+    ],
+    "statement": "theorem sum_norm_le_card_rpow_mul_lpNorm : ∀ {d : ℕ} {p : ℝ},\n  1 < p →\n    ∀ (S : Finset (Fin d)) (w : Fin d → ℂ),\n      ∑ i ∈ S, ‖w i‖ ≤ ↑S.card ^ ((p - 1) / p) * QatlibQuantumMeasurement.Papers.SchattenConv07.lpNorm p w",
+    "statement_sha256": "1df7d886029f2a8e010c8216aa0aadd02e95b1e1b36b0a4b3f7015ac6fe40dc6"
   },
   "QatlibQuantumMeasurement.Papers.Schwemmer13.noEndpointMeans": {
     "file": "QatlibQuantumMeasurement/Papers/Schwemmer13/OverlapBias.lean",
@@ -10888,6 +12070,278 @@
     ],
     "statement": "theorem weighted_frequency_eq_trial_sum : ∀ {J : Type u_1} {M : J → Type u_2} [inst : Fintype J] [inst_1 : (j : J) → Fintype (M j)]\n  [inst_2 : (j : J) → DecidableEq (M j)] (n : J → ℕ)\n  (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst) (B : (j : J) → M j → ℝ),\n  ∑ j, ∑ k, B j k * QatlibQuantumMeasurement.Papers.Sugiyama13.outcomeFrequency n y j k =\n    ∑ t, B t.fst (y t) / ↑(n t.fst)",
     "statement_sha256": "4e83d6685820f9533caac10e2fcc91d5015bdbe461221599690873a3b8635dfa"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.appendix_A1_decomposition": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "Theorem A.1 (Eqs. (A.1)-(A.4) of quant-ph/0302064v1). If a matrix `ρ` is a real\nlinear combination `ρ = ∑ⱼ cⱼ P̂ⱼ` of the projectors `P̂ⱼ` of a complete set\n(`∑ⱼ P̂ⱼ = 1`, Eq. (A.3)) with `∑ⱼ cⱼ = 1` (the normalisation `Tr ρ̂ = 1`), then\n`ρ = α ρ_s - β 1` with `α > 0`, `β ≥ 0` (Eq. (A.1)) and `ρ_s = ∑ⱼ wⱼ P̂ⱼ` a convex\ncombination of the projectors (`wⱼ ≥ 0`, `∑ⱼ wⱼ = 1`, Eq. (A.4)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem appendix_A1_decomposition : ∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] (P : ι → Matrix (Fin d) (Fin d) ℂ) (c : ι → ℝ)\n  (ρ : Matrix (Fin d) (Fin d) ℂ),\n  ∑ j, P j = 1 →\n    ∑ j, c j = 1 →\n      ρ = ∑ j, ↑(c j) • P j →\n        ∃ α β w, 0 < α ∧ 0 ≤ β ∧ (∀ (j : ι), 0 ≤ w j) ∧ ∑ j, w j = 1 ∧ ρ = ↑α • ∑ j, ↑(w j) • P j - ↑β • 1",
+    "statement_sha256": "77e02a6486185248c97046e732f95d786322161d11a16bea842422dcfa20c2f2"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.clock_conjTranspose_mul_self": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "`V` is unitary, `V†V = I`, for the clock matrix of Eq. (3.3) of\nquant-ph/0302064v1, assuming the diagonal entries have unit modulus.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem clock_conjTranspose_mul_self : ∀ {n : ℕ} [inst : NeZero n] {ζ : ℂ},\n  star ζ * ζ = 1 →\n    (QatlibQuantumMeasurement.Papers.SymmProj03.clock n ζ).conjTranspose *\n        QatlibQuantumMeasurement.Papers.SymmProj03.clock n ζ =\n      1",
+    "statement_sha256": "f4f5224682bd6aa11255b02b2bc5cb647426d5a5ebd11be3abe0f0de89940772"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.clock_pow_card": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "`V^n = 1`: the `n`-th power of the clock matrix is the identity when `ζ^n = 1`,\nthe periodicity used in the proof of Theorem 3.1 of quant-ph/0302064v1 (Eq. (3.3)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem clock_pow_card : ∀ {n : ℕ} [inst : NeZero n] {ζ : ℂ}, ζ ^ n = 1 → QatlibQuantumMeasurement.Papers.SymmProj03.clock n ζ ^ n = 1",
+    "statement_sha256": "4ab85c3b32396688e94bcf9a39538f45045c0966e603485dfaa2c991433a6d29"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.clock_step": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "The clock diagonal advances by the factor `ζ` under the cyclic shift of the\nindex, the key step of the Weyl commutation relation of Eq. (3.3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem clock_step : ∀ {n : ℕ} [NeZero n] {ζ : ℂ}, ζ ^ n = 1 → ∀ (i : ZMod n), ζ ^ (i + 1).val = ζ * ζ ^ i.val",
+    "statement_sha256": "9c2251959613a3a68f5c37c3cd7ab368771c4612e41098a22567302e6e6ea6b3"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.clock_zeta_conjTranspose_mul_self": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "Unitarity `V† V = I` for the concrete clock matrix with `ζ = exp(2πi/n)`, Eq. (3.3) of\nquant-ph/0302064v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem clock_zeta_conjTranspose_mul_self : ∀ {n : ℕ} [inst : NeZero n],\n  (QatlibQuantumMeasurement.Papers.SymmProj03.clock n\n          (QatlibQuantumMeasurement.Papers.SymmProj03.zeta n)).conjTranspose *\n      QatlibQuantumMeasurement.Papers.SymmProj03.clock n (QatlibQuantumMeasurement.Papers.SymmProj03.zeta n) =\n    1",
+    "statement_sha256": "c178835cbeab76ce648bdab824b6c11641b73520db3ede2391657cb17e60b230"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.clock_zeta_pow_card": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "`V^n = 1` for the concrete clock matrix with `ζ = exp(2πi/n)`, Eq. (3.3) of\nquant-ph/0302064v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem clock_zeta_pow_card : ∀ {n : ℕ} [inst : NeZero n],\n  0 < n → QatlibQuantumMeasurement.Papers.SymmProj03.clock n (QatlibQuantumMeasurement.Papers.SymmProj03.zeta n) ^ n = 1",
+    "statement_sha256": "b5dabb68e203d36989e0375911d93ece0e7c36bd552e3cd4d4b1801ca7f340f2"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.pow_mod_of_pow_eq_one": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "Reduction of exponents of a root of unity modulo `n`, the arithmetic underlying\nEq. (3.3) and the proof of Theorem 3.1 of quant-ph/0302064v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem pow_mod_of_pow_eq_one : ∀ {ζ : ℂ} {n : ℕ}, ζ ^ n = 1 → ∀ (a : ℕ), ζ ^ a = ζ ^ (a % n)",
+    "statement_sha256": "cdf77a74b85957753e9ccb580d85ff628c29421d8b90e4bc7b03b5d8618cffff"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.shift_conjTranspose_mul_self": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "`U` is unitary, `U†U = I`, for the cyclic shift matrix of Eq. (3.3) of\nquant-ph/0302064v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem shift_conjTranspose_mul_self : ∀ {n : ℕ} [inst : NeZero n],\n  (QatlibQuantumMeasurement.Papers.SymmProj03.shift n).conjTranspose *\n      QatlibQuantumMeasurement.Papers.SymmProj03.shift n =\n    1",
+    "statement_sha256": "c266337cfb2314f1c647562851bf8521f2b7a75cd78ee1fa3797a1c1be9b06dd"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.shift_mul_apply": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "The matrix form of `U |k⟩ = |k - 1⟩` in Eq. (3.3): left multiplication by the\ncyclic shift matrix translates the rows of a matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem shift_mul_apply : ∀ {n : ℕ} [inst : NeZero n] (M : Matrix (ZMod n) (ZMod n) ℂ) (i j : ZMod n),\n  (QatlibQuantumMeasurement.Papers.SymmProj03.shift n * M) i j = M (i + 1) j",
+    "statement_sha256": "a82a020a5652c709e39ed4299d818b78293bf1c3100b74716290b1ecf373f0d6"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.shift_pow_card": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "`U^n = 1`: the `n`-th power of the cyclic shift matrix is the identity — the\nperiodicity used in the proof of Theorem 3.1 of quant-ph/0302064v1 (Eq. (3.3)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem shift_pow_card : ∀ {n : ℕ} [inst : NeZero n], QatlibQuantumMeasurement.Papers.SymmProj03.shift n ^ n = 1",
+    "statement_sha256": "4cb39dbb6163be8e5f76cb307a409f5bef1977599f41e845a90ce7f36c127f7c"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.shift_pow_mul_apply": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "Powers of the cyclic shift act by translation: `(U^k M) i j = M (i + k) j`, the\niterated form of Eq. (3.3) of quant-ph/0302064v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem shift_pow_mul_apply : ∀ {n : ℕ} [inst : NeZero n] (k : ℕ) (M : Matrix (ZMod n) (ZMod n) ℂ) (i j : ZMod n),\n  (QatlibQuantumMeasurement.Papers.SymmProj03.shift n ^ k * M) i j = M (i + ↑k) j",
+    "statement_sha256": "2ec1553abb158215425198a25cfb4484bd62dffc4a98a4a46ed362e815fe7981"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.shift_pow_mul_clock": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "Powers of the shift commute with the clock matrix up to the phase `ζ^m`, the\nform of Eq. (3.3) used for the monomials `U^m V̂^l` in the proof of Theorem 3.1 of\nquant-ph/0302064v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem shift_pow_mul_clock : ∀ {n : ℕ} [inst : NeZero n] {ζ : ℂ},\n  ζ ^ n = 1 →\n    ∀ (m : ℕ),\n      QatlibQuantumMeasurement.Papers.SymmProj03.shift n ^ m * QatlibQuantumMeasurement.Papers.SymmProj03.clock n ζ =\n        ζ ^ m •\n          (QatlibQuantumMeasurement.Papers.SymmProj03.clock n ζ *\n            QatlibQuantumMeasurement.Papers.SymmProj03.shift n ^ m)",
+    "statement_sha256": "bc4220100f522a490565e094d8c8c5681125bbc0798ba422ed0377264cc3b783"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.weyl_commutation": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "The Weyl–Heisenberg commutation relation `U V = ζ V U` of Eq. (3.3), as used in\nthe proof of Theorem 3.1 of quant-ph/0302064v1 (p. 4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem weyl_commutation : ∀ {n : ℕ} [inst : NeZero n] {ζ : ℂ},\n  ζ ^ n = 1 →\n    QatlibQuantumMeasurement.Papers.SymmProj03.shift n * QatlibQuantumMeasurement.Papers.SymmProj03.clock n ζ =\n      ζ • (QatlibQuantumMeasurement.Papers.SymmProj03.clock n ζ * QatlibQuantumMeasurement.Papers.SymmProj03.shift n)",
+    "statement_sha256": "fa37d6fa613950ebfce7152414d5280ddba7a2c12094f4da4d3f636e32925090"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.weyl_commutation_pow": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "The power form `U^m V^l = ζ^{m l} V^l U^m` of the Weyl commutation relation,\nEq. (3.3) of quant-ph/0302064v1 (used for `Û^k V̂^l` in the proof of Theorem 3.1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem weyl_commutation_pow : ∀ {n : ℕ} [inst : NeZero n] {ζ : ℂ},\n  ζ ^ n = 1 →\n    ∀ (m l : ℕ),\n      QatlibQuantumMeasurement.Papers.SymmProj03.shift n ^ m *\n          QatlibQuantumMeasurement.Papers.SymmProj03.clock n ζ ^ l =\n        ζ ^ (m * l) •\n          (QatlibQuantumMeasurement.Papers.SymmProj03.clock n ζ ^ l *\n            QatlibQuantumMeasurement.Papers.SymmProj03.shift n ^ m)",
+    "statement_sha256": "55307f35320bfc7aa9b01ba45ffc3635bc8013344b2509c26a46ad5b05bbcffd"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.weyl_commutation_zeta": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "The Weyl commutation relation `U V = ζ V U` for the concrete root of unity\n`ζ = exp(2πi/n)` of Eq. (3.3) of quant-ph/0302064v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem weyl_commutation_zeta : ∀ {n : ℕ} [inst : NeZero n],\n  0 < n →\n    QatlibQuantumMeasurement.Papers.SymmProj03.shift n *\n        QatlibQuantumMeasurement.Papers.SymmProj03.clock n (QatlibQuantumMeasurement.Papers.SymmProj03.zeta n) =\n      QatlibQuantumMeasurement.Papers.SymmProj03.zeta n •\n        (QatlibQuantumMeasurement.Papers.SymmProj03.clock n (QatlibQuantumMeasurement.Papers.SymmProj03.zeta n) *\n          QatlibQuantumMeasurement.Papers.SymmProj03.shift n)",
+    "statement_sha256": "72731c5477861e609cac5bf9129fd61d3d9c0e5ae716fc2aedf59001b931a74d"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.zeta_conj_mul_self": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "Unit-modulus identity `star (zeta n) * zeta n = 1` for `ζ = exp(2πi/n)` of Eq. (3.3) of\nquant-ph/0302064v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem zeta_conj_mul_self : ∀ (n : ℕ),\n  star (QatlibQuantumMeasurement.Papers.SymmProj03.zeta n) * QatlibQuantumMeasurement.Papers.SymmProj03.zeta n = 1",
+    "statement_sha256": "39a84821d3427d8a766cd178ee81cd344fd19024ba7547b01e1f50c6ffd63317"
+  },
+  "QatlibQuantumMeasurement.Papers.SymmProj03.zeta_pow_card": {
+    "file": "QatlibQuantumMeasurement/Papers/SymmProj03/WeylProjectors.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors",
+    "note": "The defining periodicity `ζ^n = 1` of `ζ = exp(2πi/n)`, i.e. of Eq. (3.3) of\nquant-ph/0302064v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SymmProj03"
+      }
+    ],
+    "statement": "theorem zeta_pow_card : ∀ {n : ℕ}, 0 < n → QatlibQuantumMeasurement.Papers.SymmProj03.zeta n ^ n = 1",
+    "statement_sha256": "3d654f60b6c84f1df7db73cfa97ff34a10e25c936db50ce051feceee1369c239"
   },
   "QatlibQuantumMeasurement.Papers.Tasnadi08.integral_outcome_coordinate": {
     "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/SphereMean.lean",
