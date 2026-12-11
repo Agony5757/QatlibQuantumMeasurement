@@ -1,0 +1,381 @@
+{
+  "id": "AdaptQubit12",
+  "cite_key": "AdaptQubit12",
+  "title": "Adaptive experimental design for one-qubit state estimation with finite data based on a statistical update criterion",
+  "authors": [
+    "Takanori Sugiyama",
+    "Peter S. Turner",
+    "Mio Murao"
+  ],
+  "year": "2012",
+  "arxiv_id": "1203.3391",
+  "source": {
+    "url": "https://arxiv.org/abs/1203.3391v2",
+    "sha256": "ba2b60de0f98c1266df56e91f743ff17ba51c9b921245795bea1197c6ee4e9bb",
+    "kind": "paper",
+    "version": "v2"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sec. II–III, Eqs. (11)–(21) algebraic core",
+      "statement": "One-qubit Bloch projective Born probability laws, Hilbert-Schmidt and infidelity loss comparison (Delta_HS <= Delta_IF and pure-state coincidence), single-trial Fisher matrix quadratic form and trace bounds, Sherman-Morrison rank-1 inverse/trace A-optimality update identity, and adaptive vs nonadaptive scaling dominance.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. III & Appendices A–C analytic quartic optimizer, measure-theoretic adaptive Cramér-Rao inequality, and Bures-averaged O(N^{-1}) rate",
+      "statement": "Closed-form A-optimal measurement axis optimization over the Bloch sphere, generalized sequential Cramér-Rao inequality, and Bures-averaged expected infidelity O(N^{-1}) asymptotic rate.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_comm",
+      "claims": [
+        "c001"
+      ],
+      "note": "A 3D Bloch vector `s ∈ ℝ³`. -/ public abbrev BlochVec := Fin 3 → ℝ /-- Euclidean inner product `u · v = ∑_{i=1}^3 u_i v_i` on `ℝ³`. -/ public def dot3 (u v : BlochVec) : ℝ := ∑ i : Fin 3, u i * v i /-- Squared Euclidean norm `‖u‖² = u · u` on `ℝ³`. -/ public def normSq3 (u : BlochVec) : ℝ := dot3 u u /-- Symmetry of the 3D inner product: `u · v = v · u`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Nonnegativity of the squared Bloch norm: `0 ≤ ‖u‖²`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_sq_le_normSq3_mul",
+      "claims": [
+        "c001"
+      ],
+      "note": "Cauchy–Schwarz inequality on `ℝ³`: `(u · v)² ≤ ‖u‖² · ‖v‖²`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_sq_le_of_unit_axis",
+      "claims": [
+        "c001"
+      ],
+      "note": "For a valid Bloch vector (`‖s‖² ≤ 1`) and unit measurement axis (`‖a‖² = 1`), `(a · s)² ≤ ‖s‖² ≤ 1` and `|a · s| ≤ 1` (Eq. (16))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProb_sum_eq_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "Born probability of the `+` outcome when measuring `ρ(s)` along axis `a`: `p_+(a|s) = (1 + a · s) / 2` (Eq. (16)). -/ public noncomputable def bornProbPlus (a s : BlochVec) : ℝ := (1 + dot3 a s) / 2 /-- Born probability of the `-` outcome when measuring `ρ(s)` along axis `a`: `p_-(a|s) = (1 - a · s) / 2` (Eq. (16)). -/ public noncomputable def bornProbMinus (a s : BlochVec) : ℝ := (1 - dot3 a s) / 2 /-- Normalization of the binary projective measurement: `p_+(a|s) + p_-(a|s) = 1` (Eq. (16))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbMinus_eq_neg_axis",
+      "claims": [
+        "c001"
+      ],
+      "note": "Axis-flip symmetry: `p_-(a|s) = p_+(-a|s)` (Eq. (16))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProb_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Nonnegativity of Born probabilities on the Bloch ball (`‖a‖² = 1`, `‖s‖² ≤ 1`) (Eq. (16))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProb_pos_interior",
+      "claims": [
+        "c001"
+      ],
+      "note": "Strict positivity of Born probabilities on the interior Bloch ball (`‖s‖² < 1`, Sec. II.D): `0 < p_+(a|s)` and `0 < p_-(a|s)`, ensuring `1 - (a · s)² > 0` so the Fisher matrix is finite."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.four_mul_bornProb_prod",
+      "claims": [
+        "c001"
+      ],
+      "note": "Product identity for binary projective outcomes: `4 · p_+(a|s) · p_-(a|s) = 1 - (a · s)²` (denominator of the 1-qubit Fisher matrix, Eq. (12))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Squared Hilbert–Schmidt distance on the 1-qubit Bloch ball: `Δ_HS(s, s') = (1/4) ‖s - s'‖²` (Eqs. (17)–(18)). -/ public noncomputable def lossHS (s s' : BlochVec) : ℝ := (1 / 4) * normSq3 (fun i => s i - s' i) /-- Infidelity on the 1-qubit Bloch ball: `Δ_IF(s, s') = (1/2) (1 - s · s' - √(1 - ‖s‖²) √(1 - ‖s'‖²))` (Eqs. (19)–(20)). -/ public noncomputable def lossIF (s s' : BlochVec) : ℝ := (1 / 2) * (1 - dot3 s s' - Real.sqrt (1 - normSq3 s) * Real.sqrt (1 - normSq3 s')) /-- Nonnegativity of `Δ_HS(s, s')` (Eq. (18))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_self",
+      "claims": [
+        "c001"
+      ],
+      "note": "Zero-on-diagonal property `Δ_HS(s, s) = 0` (Eq. (18))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_symm",
+      "claims": [
+        "c001"
+      ],
+      "note": "Symmetry `Δ_HS(s, s') = Δ_HS(s', s)` (Eq. (18))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_eq_zero_iff",
+      "claims": [
+        "c001"
+      ],
+      "note": "Separation `Δ_HS(s, s') = 0 → s = s'` (Eq. (18))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_symm",
+      "claims": [
+        "c001"
+      ],
+      "note": "Symmetry of 1-qubit infidelity: `Δ_IF(s, s') = Δ_IF(s', s)` (Eq. (20))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_self",
+      "claims": [
+        "c001"
+      ],
+      "note": "Zero-on-diagonal property of infidelity for valid Bloch vectors: `Δ_IF(s, s) = 0` (Eq. (20))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Nonnegativity of 1-qubit infidelity on the Bloch ball (`‖s‖² ≤ 1`, `‖s'‖² ≤ 1`) (Eq. (20)): proved from the 4D Cauchy–Schwarz inequality on `(s, √(1 - ‖s‖²))`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_eq_lossHS_pure",
+      "claims": [
+        "c001"
+      ],
+      "note": "Pure-state coincidence of the two 1-qubit loss functions (Eqs. (18) and (20)): when `‖s‖² = ‖s'‖² = 1`, `Δ_IF(s, s') = Δ_HS(s, s') = (1 - s · s') / 2`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_le_lossIF",
+      "claims": [
+        "c001"
+      ],
+      "note": "General comparison between Hilbert–Schmidt loss and infidelity on the Bloch ball (Eqs. (18) and (20)): `Δ_HS(s, s') ≤ Δ_IF(s, s')` for all `‖s‖² ≤ 1`, `‖s'‖² ≤ 1`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_quadForm",
+      "claims": [
+        "c001"
+      ],
+      "note": "Single-trial Fisher information matrix for projective measurement along unit axis `a` at Bloch state `s` (`‖s‖ < 1`): `F(a, s) = (1 / (1 - (a · s)²)) a aᵀ` (Eq. (12)). -/ public noncomputable def singleFisher (a s : BlochVec) : Matrix (Fin 3) (Fin 3) ℝ := (1 / (1 - dot3 a s ^ 2)) • Matrix.of fun i j => a i * a j /-- Quadratic form of the single-trial Fisher matrix: `vᵀ F(a, s) v = (a · v)² / (1 - (a · s)²)` (Eq. (12))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_quadForm_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Positive semidefiniteness of the single-trial Fisher matrix on the interior Bloch ball (`‖a‖² = 1`, `‖s‖² < 1`): `vᵀ F(a, s) v ≥ 0` for all `v ∈ ℝ³` (Eq. (12))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_trace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Trace of the single-trial Fisher matrix: for a unit measurement axis `‖a‖² = 1`, `tr F(a, s) = 1 / (1 - (a · s)²) ≥ 1` (Eq. (12))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_trace_bounds",
+      "claims": [
+        "c001"
+      ],
+      "note": "Radial amplification of the single-trial Fisher trace: for `‖a‖² = 1` and `‖s‖² < 1`, `1 ≤ tr F(a, s) ≤ 1 / (1 - ‖s‖²)`, with equality at `a ⊥ s` (lower) and `a ∥ s` (upper) (Eq. (12))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.sherman_morrison_right_inv",
+      "claims": [
+        "c001"
+      ],
+      "note": "Rank-1 matrix `a aᵀ` in `Matrix (Fin n) (Fin n) ℝ`. -/ public def rankOneMat {n : ℕ} (a : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun i j => a i * a j /-- Sherman–Morrison rank-1 update identity (algebraic core of the analytic A-optimality criterion, Eqs. (14)–(15) & Sec. III): if `F * Finv = 1` and `1 + c * (aᵀ Finv a) ≠ 0`, then `Finv - (c / (1 + c * (aᵀ Finv a))) • (Finv * (a aᵀ) * Finv)` is the right inverse of `F + c • (a aᵀ)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.aOptimality_trace_reduction",
+      "claims": [
+        "c001"
+      ],
+      "note": "Trace reduction formula for the A-optimality objective `K̃_{n+1} = tr[H F̃_{n+1}⁻¹]` (Eqs. (14)–(15)): updating `F̃_n` by a rank-1 Fisher term `c a aᵀ` decreases the trace objective by exactly `c · tr[H F̃_n⁻¹ (a aᵀ) F̃_n⁻¹] / (1 + c · aᵀ F̃_n⁻¹ a)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.aOptimality_min_iff_max_gain",
+      "claims": [
+        "c001"
+      ],
+      "note": "A-optimality selection criterion equivalence (Eq. (15)): minimizing the updated objective `K₀ - gain(a)` over candidate axes `a` is equivalent to maximizing the nonnegative gain `gain(a)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.adaptive_beats_nonadaptive_scaling",
+      "claims": [
+        "c001"
+      ],
+      "note": "Two-step adaptive copy allocation: total trials `N = N₁ + N₂` (Eq. (21)). -/ public def twoStepTotal (N1 N2 : ℕ) : ℕ := N1 + N2 /-- Asymptotic scaling comparison (Sec. I & II.D): for every `N ≥ 1`, adaptive `N⁻¹` scaling dominates nonadaptive `N⁻³/⁴` scaling, recorded algebraically as `N⁻¹ ≤ N⁻³/⁴` via `(1/N)^4 ≤ (1/N)^3`."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Bloch Born probabilities, Hilbert-Schmidt vs infidelity inequalities, single-trial Fisher trace bounds, and Sherman-Morrison A-optimality trace reduction.",
+      "boundary": "Proves 1-qubit Bloch probability laws, loss function inequalities, Fisher matrix properties, and the exact Sherman-Morrison A-optimality update; spherical quartic optimization and measure-theoretic adaptive Cramér-Rao asymptotics remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_comm",
+          "coverage": "partial_support",
+          "note": "A 3D Bloch vector `s ∈ ℝ³`. -/ public abbrev BlochVec := Fin 3 → ℝ /-- Euclidean inner product `u · v = ∑_{i=1}^3 u_i v_i` on `ℝ³`. -/ public def dot3 (u v : BlochVec) : ℝ := ∑ i : Fin 3, u i * v i /-- Squared Euclidean norm `‖u‖² = u · u` on `ℝ³`. -/ public def normSq3 (u : BlochVec) : ℝ := dot3 u u /-- Symmetry of the 3D inner product: `u · v = v · u`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3_nonneg",
+          "coverage": "partial_support",
+          "note": "Nonnegativity of the squared Bloch norm: `0 ≤ ‖u‖²`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_sq_le_normSq3_mul",
+          "coverage": "partial_support",
+          "note": "Cauchy–Schwarz inequality on `ℝ³`: `(u · v)² ≤ ‖u‖² · ‖v‖²`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_sq_le_of_unit_axis",
+          "coverage": "partial_support",
+          "note": "For a valid Bloch vector (`‖s‖² ≤ 1`) and unit measurement axis (`‖a‖² = 1`), `(a · s)² ≤ ‖s‖² ≤ 1` and `|a · s| ≤ 1` (Eq. (16))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProb_sum_eq_one",
+          "coverage": "partial_support",
+          "note": "Born probability of the `+` outcome when measuring `ρ(s)` along axis `a`: `p_+(a|s) = (1 + a · s) / 2` (Eq. (16)). -/ public noncomputable def bornProbPlus (a s : BlochVec) : ℝ := (1 + dot3 a s) / 2 /-- Born probability of the `-` outcome when measuring `ρ(s)` along axis `a`: `p_-(a|s) = (1 - a · s) / 2` (Eq. (16)). -/ public noncomputable def bornProbMinus (a s : BlochVec) : ℝ := (1 - dot3 a s) / 2 /-- Normalization of the binary projective measurement: `p_+(a|s) + p_-(a|s) = 1` (Eq. (16))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbMinus_eq_neg_axis",
+          "coverage": "partial_support",
+          "note": "Axis-flip symmetry: `p_-(a|s) = p_+(-a|s)` (Eq. (16))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProb_nonneg",
+          "coverage": "partial_support",
+          "note": "Nonnegativity of Born probabilities on the Bloch ball (`‖a‖² = 1`, `‖s‖² ≤ 1`) (Eq. (16))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProb_pos_interior",
+          "coverage": "partial_support",
+          "note": "Strict positivity of Born probabilities on the interior Bloch ball (`‖s‖² < 1`, Sec. II.D): `0 < p_+(a|s)` and `0 < p_-(a|s)`, ensuring `1 - (a · s)² > 0` so the Fisher matrix is finite."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.four_mul_bornProb_prod",
+          "coverage": "partial_support",
+          "note": "Product identity for binary projective outcomes: `4 · p_+(a|s) · p_-(a|s) = 1 - (a · s)²` (denominator of the 1-qubit Fisher matrix, Eq. (12))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_nonneg",
+          "coverage": "partial_support",
+          "note": "Squared Hilbert–Schmidt distance on the 1-qubit Bloch ball: `Δ_HS(s, s') = (1/4) ‖s - s'‖²` (Eqs. (17)–(18)). -/ public noncomputable def lossHS (s s' : BlochVec) : ℝ := (1 / 4) * normSq3 (fun i => s i - s' i) /-- Infidelity on the 1-qubit Bloch ball: `Δ_IF(s, s') = (1/2) (1 - s · s' - √(1 - ‖s‖²) √(1 - ‖s'‖²))` (Eqs. (19)–(20)). -/ public noncomputable def lossIF (s s' : BlochVec) : ℝ := (1 / 2) * (1 - dot3 s s' - Real.sqrt (1 - normSq3 s) * Real.sqrt (1 - normSq3 s')) /-- Nonnegativity of `Δ_HS(s, s')` (Eq. (18))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_self",
+          "coverage": "partial_support",
+          "note": "Zero-on-diagonal property `Δ_HS(s, s) = 0` (Eq. (18))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_symm",
+          "coverage": "partial_support",
+          "note": "Symmetry `Δ_HS(s, s') = Δ_HS(s', s)` (Eq. (18))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_eq_zero_iff",
+          "coverage": "partial_support",
+          "note": "Separation `Δ_HS(s, s') = 0 → s = s'` (Eq. (18))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_symm",
+          "coverage": "partial_support",
+          "note": "Symmetry of 1-qubit infidelity: `Δ_IF(s, s') = Δ_IF(s', s)` (Eq. (20))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_self",
+          "coverage": "partial_support",
+          "note": "Zero-on-diagonal property of infidelity for valid Bloch vectors: `Δ_IF(s, s) = 0` (Eq. (20))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_nonneg",
+          "coverage": "partial_support",
+          "note": "Nonnegativity of 1-qubit infidelity on the Bloch ball (`‖s‖² ≤ 1`, `‖s'‖² ≤ 1`) (Eq. (20)): proved from the 4D Cauchy–Schwarz inequality on `(s, √(1 - ‖s‖²))`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_eq_lossHS_pure",
+          "coverage": "partial_support",
+          "note": "Pure-state coincidence of the two 1-qubit loss functions (Eqs. (18) and (20)): when `‖s‖² = ‖s'‖² = 1`, `Δ_IF(s, s') = Δ_HS(s, s') = (1 - s · s') / 2`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_le_lossIF",
+          "coverage": "partial_support",
+          "note": "General comparison between Hilbert–Schmidt loss and infidelity on the Bloch ball (Eqs. (18) and (20)): `Δ_HS(s, s') ≤ Δ_IF(s, s')` for all `‖s‖² ≤ 1`, `‖s'‖² ≤ 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_quadForm",
+          "coverage": "partial_support",
+          "note": "Single-trial Fisher information matrix for projective measurement along unit axis `a` at Bloch state `s` (`‖s‖ < 1`): `F(a, s) = (1 / (1 - (a · s)²)) a aᵀ` (Eq. (12)). -/ public noncomputable def singleFisher (a s : BlochVec) : Matrix (Fin 3) (Fin 3) ℝ := (1 / (1 - dot3 a s ^ 2)) • Matrix.of fun i j => a i * a j /-- Quadratic form of the single-trial Fisher matrix: `vᵀ F(a, s) v = (a · v)² / (1 - (a · s)²)` (Eq. (12))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_quadForm_nonneg",
+          "coverage": "partial_support",
+          "note": "Positive semidefiniteness of the single-trial Fisher matrix on the interior Bloch ball (`‖a‖² = 1`, `‖s‖² < 1`): `vᵀ F(a, s) v ≥ 0` for all `v ∈ ℝ³` (Eq. (12))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_trace",
+          "coverage": "partial_support",
+          "note": "Trace of the single-trial Fisher matrix: for a unit measurement axis `‖a‖² = 1`, `tr F(a, s) = 1 / (1 - (a · s)²) ≥ 1` (Eq. (12))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_trace_bounds",
+          "coverage": "partial_support",
+          "note": "Radial amplification of the single-trial Fisher trace: for `‖a‖² = 1` and `‖s‖² < 1`, `1 ≤ tr F(a, s) ≤ 1 / (1 - ‖s‖²)`, with equality at `a ⊥ s` (lower) and `a ∥ s` (upper) (Eq. (12))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.sherman_morrison_right_inv",
+          "coverage": "partial_support",
+          "note": "Rank-1 matrix `a aᵀ` in `Matrix (Fin n) (Fin n) ℝ`. -/ public def rankOneMat {n : ℕ} (a : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun i j => a i * a j /-- Sherman–Morrison rank-1 update identity (algebraic core of the analytic A-optimality criterion, Eqs. (14)–(15) & Sec. III): if `F * Finv = 1` and `1 + c * (aᵀ Finv a) ≠ 0`, then `Finv - (c / (1 + c * (aᵀ Finv a))) • (Finv * (a aᵀ) * Finv)` is the right inverse of `F + c • (a aᵀ)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.aOptimality_trace_reduction",
+          "coverage": "partial_support",
+          "note": "Trace reduction formula for the A-optimality objective `K̃_{n+1} = tr[H F̃_{n+1}⁻¹]` (Eqs. (14)–(15)): updating `F̃_n` by a rank-1 Fisher term `c a aᵀ` decreases the trace objective by exactly `c · tr[H F̃_n⁻¹ (a aᵀ) F̃_n⁻¹] / (1 + c · aᵀ F̃_n⁻¹ a)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.aOptimality_min_iff_max_gain",
+          "coverage": "partial_support",
+          "note": "A-optimality selection criterion equivalence (Eq. (15)): minimizing the updated objective `K₀ - gain(a)` over candidate axes `a` is equivalent to maximizing the nonnegative gain `gain(a)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptQubit12.adaptive_beats_nonadaptive_scaling",
+          "coverage": "partial_support",
+          "note": "Two-step adaptive copy allocation: total trials `N = N₁ + N₂` (Eq. (21)). -/ public def twoStepTotal (N1 N2 : ℕ) : ℕ := N1 + N2 /-- Asymptotic scaling comparison (Sec. I & II.D): for every `N ≥ 1`, adaptive `N⁻¹` scaling dominates nonadaptive `N⁻³/⁴` scaling, recorded algebraically as `N⁻¹ ≤ N⁻³/⁴` via `(1/N)^4 ≤ (1/N)^3`."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "D",
+      "target": "Asymptotic scaling and convergence bounds claimed in the paper.",
+      "boundary": "Bures-averaged O(N^{-1}) vs O(N^{-3/4}) asymptotic expected infidelity rates remain open."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "Single-qubit projective measurements require only single-qubit basis rotations."
+    },
+    "resource": {
+      "rank": "D",
+      "target": "Measurement, sample, or classical-runtime resource bounds claimed in the paper.",
+      "boundary": "Finite-sample sequential copy budgets and classical update runtime bounds remain open."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "f71836f87885f2f8f867cf38e1f47af0c17e1f55",
+    "note": "Proves 1-qubit Bloch probability laws, loss function inequalities, Fisher matrix properties, and the exact Sherman-Morrison A-optimality update; spherical quartic optimization and measure-theoretic adaptive Cramér-Rao asymptotics remain open."
+  }
+}

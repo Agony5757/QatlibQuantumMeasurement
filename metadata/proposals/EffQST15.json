@@ -1,0 +1,177 @@
+{
+  "paper_id": "1508.01907v2",
+  "source": {
+    "url": "https://arxiv.org/abs/1508.01907v2",
+    "sha256": "8c640d5af5da6b0eb1a95185265f9e836b9bfd9a06cfc99e89753470c1eb066a"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Notations 1.9–1.10, Theorems 1.1–1.2, Corollaries 1.3–1.4, Theorem 1.7, and Corollary 1.8 algebraic core (reusing Concepts.SchattenBounds)",
+      "statement": "Empirical Young diagram probability normalization and l2 error rescaling, majorization partial-order and weighted-prefix monotonicity, Frobenius risk decomposition d/n + 3(d-1)/n = (4d-3)/n, rank-restricted total-variation risk bound via Concepts.SchattenBounds, top-k constant bound (1.92 sqrt(k) + 0.5)^2 <= 6k, and copy-complexity chains for O(d/eps^2), O(rd/eps^2), O(r^2/eps^2), and O(k/eps^2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.l2Sq_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem l2Sq_nonneg",
+          "note": "The real spectrum vector of a `d`-level quantum state, indexed by `Fin d`. -/ public def Spectrum (d : ℕ) : Type := Fin d → ℝ /-- Pointwise nonnegativity of a spectrum vector. -/ public def PointwiseNonneg {d : ℕ} (x : Spectrum d) : Prop := ∀ i, 0 ≤ x i /-- A spectrum vector of total mass one. -/ public def SumsToOne {d : ℕ} (x : Spectrum d) : Prop := (∑ i, x i) = 1 /-- A probability distribution on `[d]`: nonnegative with total mass one. -/ public def IsProb {d : ℕ} (x : Spectrum d) : Prop := PointwiseNonneg x ∧ SumsToOne x /-- The nonincreasing order `α₁ ≥ α₂ ≥ ⋯ ≥ α_d` of Notation 1.10. -/ public def SortedDesc {d : ℕ} (x : Spectrum d) : Prop := ∀ i j : Fin d, i ≤ j → x j ≤ x i /-- The squared Euclidean norm `‖x‖₂² = ∑ᵢ xᵢ²`. -/ public def l2Sq {d : ℕ} (x : Spectrum d) : ℝ := ∑ i, x i ^ 2 /-- The `ℓ¹` norm `‖x‖₁ = ∑ᵢ |xᵢ|`. -/ public def l1 {d : ℕ} (x : Spectrum d) : ℝ := ∑ i, |x i| /-- Total-variation distance `d_TV(x, y) = ½‖x − y‖₁` (Theorem 1.7). -/ public noncomputable def tvDist {d : ℕ} (x y : Spectrum d) : ℝ := (1 / 2) * l1 (fun i => x i - y i) /-- Inner product of a spectrum vector with a coefficient vector. -/ public def dot {d : ℕ} (c x : Spectrum d) : ℝ := ∑ i, c i * x i /-- The `k`-th partial sum `x_[1] + ⋯ + x_[k]` of Notation 1.10. -/ public def prefixSum {d : ℕ} (x : Spectrum d) (k : ℕ) : ℝ := ∑ i ∈ (Finset.univ : Finset (Fin d)).filter (fun i : Fin d => i.val < k), x i /-- Majorization `x ≻ y` (Notation 1.10): every partial sum of `x` dominates the corresponding partial sum of `y`. -/ public def Majorizes {d : ℕ} (x y : Spectrum d) : Prop := ∀ k : ℕ, prefixSum y k ≤ prefixSum x k /-- The empirical Young-diagram estimate `λ̄ = (λ₁/n, …, λ_d/n)` attached to a partition `λ ⊢ n` (Section 3). -/ public noncomputable def empiricalVector {d n : ℕ} (lam : Spectrum d) : Spectrum d := fun i => lam i / n /-- The error vector is supported on at most `r` coordinates, the low-rank hypothesis of Corollary 1.4. -/ public def RankLe {d : ℕ} (e : Spectrum d) (r : ℕ) : Prop := ∃ s : Finset (Fin d), s.card ≤ r ∧ ∀ i, e i ≠ 0 → i ∈ s /-- Squared Frobenius norm `‖A‖_F² = ∑ᵢⱼ Aᵢⱼ²` of a `d × d` real matrix (Theorem 1.2). -/ public def frobSq {d : ℕ} (A : Matrix (Fin d) (Fin d) ℝ) : ℝ := ∑ i, ∑ j, A i j ^ 2 /-- Theorem 1.1 stated as a predicate: the squared `ℓ²` risk of the EYD estimate `λ̄ = λ/n` at the true spectrum `α` is at most `d/n`. -/ public noncomputable def SpectrumRiskBound {d : ℕ} (n : ℕ) (alpha lam : Spectrum d) : Prop := l2Sq (fun i => lam i / n - alpha i) ≤ (d : ℝ) / (n : ℝ) /-! ### Basic norm lemmas -/ /-- Section 2 (norms used in eq. (9)): the squared `ℓ²` norm is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.l1_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem l1_nonneg",
+          "note": "Section 3: the `ℓ¹` norm is nonnegative, hence `d_TV ≥ 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.tvDist_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem tvDist_nonneg",
+          "note": "Theorem 1.7 (`d_TV(β, α) = ½∑|βᵢ − αᵢ|`): the total-variation distance is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.tvDist_le_l1",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem tvDist_le_l1",
+          "note": "Section 3 chain: `d_TV(x, y) ≤ ‖x − y‖₁`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.tvDist_triangle",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem tvDist_triangle",
+          "note": "Section 3 (amplification step): the total-variation distance satisfies the triangle inequality, as used when merging repeated EYD runs."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.sumsToOne_empirical",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem sumsToOne_empirical",
+          "note": "Section 3 (`λ ⊢ n`): the empirical vector of a partition of `n` has total mass one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.empirical_isProb",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem empirical_isProb",
+          "note": "Section 3 (Notation 1.9): the EYD estimate of a partition of `n` is a probability vector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.l2Sq_empirical",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem l2Sq_empirical",
+          "note": "Theorem 1.1 (normalisation): `‖λ/n‖₂² = n⁻²‖λ‖₂²`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.l2Sq_error_scaling",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem l2Sq_error_scaling",
+          "note": "Theorem 1.1 (rescaling of the error): `‖λ/n − α‖₂² = n⁻²‖λ − nα‖₂²`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.spectrum_risk_normal_form",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem spectrum_risk_normal_form",
+          "note": "Theorem 1.1 (normal form): the unnormalised risk bound `‖λ − nα‖₂² ≤ d·n` is equivalent to the normalised bound `‖λ/n − α‖₂² ≤ d/n`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.majorizes_refl",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem majorizes_refl",
+          "note": "Notation 1.10: majorization is reflexive."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.majorizes_trans",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem majorizes_trans",
+          "note": "Notation 1.10: majorization is transitive."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.majorizes_of_le",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem majorizes_of_le",
+          "note": "Notation 1.10: pointwise domination implies majorization."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.majorizes_weighted_prefix",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem majorizes_weighted_prefix",
+          "note": "Equation (2) / Proposition 2.1: monotone functionals built from nonnegative weighted partial sums respect majorization."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.frobSq_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem frobSq_nonneg",
+          "note": "Theorem 1.2 (Frobenius side): the squared Frobenius norm is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.frobSq_diagonal",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem frobSq_diagonal",
+          "note": "Theorem 1.2 (diagonal case): `‖diag(λ)‖_F² = ‖λ‖₂²`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.frobenius_risk_decomposition",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem frobenius_risk_decomposition",
+          "note": "Theorem 1.2: the `d/n` spectrum term plus the `3(d−1)/n` Keyl fluctuation term give the `(4d−3)/n` squared-Frobenius risk bound."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.tv_sq_le_of_l2_risk",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem tv_sq_le_of_l2_risk",
+          "note": "Theorem 1.1 combined with the rank-`r` Frobenius-to-trace comparison `‖e‖₁² ≤ r‖e‖₂²` (Cauchy–Schwarz on a rank-`r` support, cf. `RankLe`): if the spectrum risk is `‖e‖₂² ≤ r/n`, then the squared total-variation error is at most `r²/(4n)`, i.e. `d_TV ≤ r/(2√n)` as in the chain after Theorem 1.1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.tv_sq_le_of_supportRank_and_l2_risk",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem tv_sq_le_of_supportRank_and_l2_risk",
+          "note": "Theorem 1.1 + Corollary 1.3 via the shared rank-restricted Schatten bound (`Concepts.SchattenBounds.schattenOne_sq_le_rank_mul_schattenTwoSq`): if the error spectrum `e` has at most `r` nonzero entries and squared `ℓ²` risk at most `r/n`, then its squared total-variation error is at most `r²/(4n)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.copies_frobenius",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem copies_frobenius",
+          "note": "Corollary 1.4 (Frobenius part): `n ≥ 4d/ε²` copies give squared Frobenius risk `d/n ≤ ε²/4`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.copies_trace",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem copies_trace",
+          "note": "Corollary 1.4 (trace-distance part): `n ≥ 4rd/ε²` copies give squared trace error `r(4d − 3)/n ≤ ε²`, i.e. `n = O(rd/ε²)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.copies_spectrum_tv",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem copies_spectrum_tv",
+          "note": "Corollary 1.3 (total-variation part): `n ≥ 4r²/ε²` copies give squared total-variation risk `r²/(4n) ≤ (ε/4)²`, i.e. `n = O(r²/ε²)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.topk_risk_constant",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem topk_risk_constant",
+          "note": "Theorem 1.7 / Corollary 1.8: for `k ≥ 1` the top-`k` constant satisfies `(1.92√k + 0.5)² ≤ 6k`, so the `k`-dependence of the bound is `O(k)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EffQST15.copies_topk_tv",
+          "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+          "statement": "theorem copies_topk_tv",
+          "note": "Corollary 1.8: `n ≥ 6k/ε²` copies suffice for squared total-variation error `ε²` in the top-`k` spectrum estimate of Theorem 1.7, i.e. `n = O(k²/ε²)` jointly with `k = O(k²)`."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Schur-Weyl distribution EYD moment calculation (Theorem 1.1) and Keyl/representation-theoretic matrix Frobenius expectation bound (Theorem 1.2)",
+      "statement": "First-principles Schur-Weyl expectation bounds E[||lambda/n - alpha||_2^2] <= d/n and E[||rho_hat - rho||_F^2] <= (4d-3)/n via Pieri's rule and hook-content formulas.",
+      "status": "open",
+      "gap": "Schur-Weyl probability distribution construction, Pieri's rule moment calculation, and Keyl's representation-theoretic expectation bounds remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local build, lint, axiom audit, and Wave07C01Consumer passed on commit f71836f87885f2f8f867cf38e1f47af0c17e1f55; awaiting GitHub Actions Verify."
+  }
+}

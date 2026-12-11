@@ -1,0 +1,286 @@
+{
+  "id": "HeraldedQST10",
+  "cite_key": "HeraldedQST10",
+  "title": "Heralded Polynomial-Time Quantum State Tomography",
+  "authors": [
+    "Steven T. Flammia",
+    "David Gross",
+    "Stephen D. Bartlett",
+    "Rolando Somma"
+  ],
+  "year": "2010",
+  "arxiv_id": "1002.3839",
+  "source": {
+    "url": "https://arxiv.org/abs/1002.3839v2",
+    "sha256": "2baa9bb7180ddce897c4aa54cb073a2d7370aee953a2f070578a35ddd4cbc313",
+    "kind": "paper",
+    "version": "v2"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Eqs. (1)–(6) heralded post-selection, spectral-gap fidelity certificate, and polynomial MPS scaling core",
+      "statement": "Heralded post-selection probability and unit-trace state normalization, local trace-norm error propagation into the witness sum defining tau, H-MPS fidelity certificate F >= 1 - tau from the spectral gap (1 - 2 gamma), anticommutator gap inequality and eigenvalue lower bound, trace-distance bound sqrt(1 - F^2) <= sqrt(2 tau), and polynomial MPS parameter/copy scaling.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Noncommutative parent-Hamiltonian anticommutator operator inequality, ground-state uniqueness from injectivity, and probabilistic local-tomography tail bounds",
+      "statement": "Full operator-level parent Hamiltonian construction for injective MPS and end-to-end polynomial-copy heralded tomography guarantee with high probability.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.heralded_probability_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Heralded probability: conditioning on success with probability `p`, a joint probability `joint` of success and acceptance becomes `joint / p`. This is the post-selection step behind the statement that the H-MPS procedure heralds its own success (p. 1). -/ public noncomputable def heralded_probability (p joint : ℝ) : ℝ := joint / p /-- Post-selected probabilities are non-negative (p. 1, heralded conditioning)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.heralded_probability_le_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "Post-selected probabilities are at most one, since conditioning on the success event cannot increase the acceptance probability (p. 1, heralded conditioning)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_post_selected_state",
+      "claims": [
+        "c001"
+      ],
+      "note": "The heralded density matrix: conditioning the un-normalised state `rho` on success with probability `p` rescales it by `p⁻¹` (p. 1, heralded conditioning). -/ public noncomputable def post_selected_state {ι : Type*} [Fintype ι] [DecidableEq ι] (p : ℂ) (rho : Matrix ι ι ℂ) : Matrix ι ι ℂ := p⁻¹ • rho /-- Post-selection preserves normalisation: if the un-normalised state has trace `p`, the heralded state has unit trace (p. 1, heralded conditioning)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_tau_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "The H-MPS error parameter of p. 3: `tau = (1 - 2 * gamma)⁻¹ * ∑ j, (Tr[h_j σ_j] + eps_j)`. -/ public noncomputable def hmps_tau {n : ℕ} (gamma : ℝ) (witness eps : Fin n → ℝ) : ℝ := (∑ j, (witness j + eps j)) / (1 - 2 * gamma) /-- The error parameter `tau` is non-negative when `gamma < 1/2` and all local witness expectations and trace-norm errors are non-negative (p. 3, definition of `tau`)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.le_add_of_trace_norm_error_bound",
+      "claims": [
+        "c001"
+      ],
+      "note": "Equation (1): the local trace-norm error bound `‖ρ_j - σ_j‖_tr ≤ eps_j`, recorded for the scalar expectation `Tr[h_j (ρ_j - σ_j)]` as `|rho - sigma| ≤ eps`. -/ public noncomputable def trace_norm_error_bound (rho sigma eps : ℝ) : Prop := |rho - sigma| ≤ eps /-- Equation (1) gives the one-sided estimate `rho ≤ sigma + eps` used in the witness sum."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.witness_sum_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "Summing the one-sided bounds from Eq. (1) over all blocks bounds the summed true witness expectation by the numerator of `tau`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.witness_sum_le_of_trace_norm",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (1) summed over the blocks: local trace-norm bounds imply the witness bound entering `tau`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.fidelity_ge_one_sub_tau",
+      "claims": [
+        "c001"
+      ],
+      "note": "Equation (2): if the gap bound `(1 - 2 * gamma) * (1 - F) ≤ N` holds and `tau = N / (1 - 2 * gamma)` with `gamma < 1/2`, then the fidelity `F = <Psi|rho|Psi>` satisfies `F >= 1 - tau`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_fidelity_certificate",
+      "claims": [
+        "c001"
+      ],
+      "note": "H-MPS certificate: the gap bound with the error parameter `tau` gives the fidelity guarantee `F >= 1 - tau` of Eq. (2)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_certificate_from_local",
+      "claims": [
+        "c001"
+      ],
+      "note": "End-to-end certificate: Eq. (1), propagated through the witness sum, yields the fidelity guarantee of Eq. (2)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_parent_hamiltonian_ge",
+      "claims": [
+        "c001"
+      ],
+      "note": "The eigenvalue sum after Eq. (6): if `p_i = <E_i|rho|E_i>` are probabilities with `p_0 = F`, `E_0 = 0`, and every other eigenvalue satisfies `E_i >= 1 - 2 * gamma`, then `Tr[H rho] = ∑ i, E_i * p_i >= (1 - 2 * gamma) * (1 - F)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.gap_inequality_of_anticommutator",
+      "claims": [
+        "c001"
+      ],
+      "note": "Equation (5): `H^2 >= H - gamma * T` together with the telescoping bound `T <= 2 * H` for `T = ∑ j, (h_j + h_{j+1})` gives `H^2 >= (1 - 2 * gamma) * H`, the gap estimate proved after Eq. (6)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.eigenvalue_ge_one_sub_two_gamma",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (5): if `H^2 >= (1 - 2 * gamma) * H` holds on an eigenvector with positive eigenvalue `E`, then `E >= 1 - 2 * gamma`; this is the spectral gap bound `gap(H) >= 1 - 2 * gamma`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.eigenvalue_ge_one_sub_two_gamma_of_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eqs. (5) and (6): if the block parameter satisfies `gamma_j <= gamma = max_j gamma_j`, the eigenvalue bound `E >= 1 - 2 * gamma_j` upgrades to `E >= 1 - 2 * gamma`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_fidelity_certificate_of_spectrum",
+      "claims": [
+        "c001"
+      ],
+      "note": "Full H-MPS certificate of Eq. (2): the spectral data of the parent Hamiltonian (zero ground energy `E 0 = 0`, every other eigenvalue at least `1 - 2 * gamma`, probabilities summing to one with `p 0 = F`) together with the local trace-norm bounds of Eq. (1) yield `F >= 1 - tau`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_distance_le_sqrt_two_tau",
+      "claims": [
+        "c001"
+      ],
+      "note": "Equation (2) implies a trace-distance bound: if `0 <= F <= 1` and `F >= 1 - tau`, then `1 - F^2 <= 2 * tau`, so a trace-distance error `sqrt (1 - F^2)` is at most `sqrt (2 * tau)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.mps_parameter_count_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "The MPS of Eq. (3) with bond dimension `D` on `n` sites is specified by `n * D^2` complex parameters (p. 2). -/ public def mps_parameter_count (n D : ℕ) : ℕ := n * D ^ 2 /-- Parameter counting for Eq. (3): if the bond dimension satisfies `D <= d^k`, the `n * D^2` parameters are at most `n * d^(2k)`, polynomial in `n` for fixed local dimension `d` and block length `k`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.statistical_error_sq_mul_copies",
+      "claims": [
+        "c001"
+      ],
+      "note": "Copy scaling: a local estimate with statistical error `sqrt (C / N)` after `N` copies satisfies `eps^2 * N = C`, so the squared error is inversely proportional to the number of copies (p. 1, polynomial measurement resources)."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Heralded post-selection normalization, local-to-global witness propagation, spectral-gap fidelity/trace-distance certificate, and MPS parameter scaling.",
+      "boundary": "Proves heralded normalization, local trace-norm witness propagation, spectral-gap fidelity and trace-distance bounds, and MPS parameter counting; noncommutative parent-Hamiltonian construction and statistical concentration remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.heralded_probability_nonneg",
+          "coverage": "partial_support",
+          "note": "Heralded probability: conditioning on success with probability `p`, a joint probability `joint` of success and acceptance becomes `joint / p`. This is the post-selection step behind the statement that the H-MPS procedure heralds its own success (p. 1). -/ public noncomputable def heralded_probability (p joint : ℝ) : ℝ := joint / p /-- Post-selected probabilities are non-negative (p. 1, heralded conditioning)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.heralded_probability_le_one",
+          "coverage": "partial_support",
+          "note": "Post-selected probabilities are at most one, since conditioning on the success event cannot increase the acceptance probability (p. 1, heralded conditioning)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_post_selected_state",
+          "coverage": "partial_support",
+          "note": "The heralded density matrix: conditioning the un-normalised state `rho` on success with probability `p` rescales it by `p⁻¹` (p. 1, heralded conditioning). -/ public noncomputable def post_selected_state {ι : Type*} [Fintype ι] [DecidableEq ι] (p : ℂ) (rho : Matrix ι ι ℂ) : Matrix ι ι ℂ := p⁻¹ • rho /-- Post-selection preserves normalisation: if the un-normalised state has trace `p`, the heralded state has unit trace (p. 1, heralded conditioning)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_tau_nonneg",
+          "coverage": "partial_support",
+          "note": "The H-MPS error parameter of p. 3: `tau = (1 - 2 * gamma)⁻¹ * ∑ j, (Tr[h_j σ_j] + eps_j)`. -/ public noncomputable def hmps_tau {n : ℕ} (gamma : ℝ) (witness eps : Fin n → ℝ) : ℝ := (∑ j, (witness j + eps j)) / (1 - 2 * gamma) /-- The error parameter `tau` is non-negative when `gamma < 1/2` and all local witness expectations and trace-norm errors are non-negative (p. 3, definition of `tau`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.le_add_of_trace_norm_error_bound",
+          "coverage": "partial_support",
+          "note": "Equation (1): the local trace-norm error bound `‖ρ_j - σ_j‖_tr ≤ eps_j`, recorded for the scalar expectation `Tr[h_j (ρ_j - σ_j)]` as `|rho - sigma| ≤ eps`. -/ public noncomputable def trace_norm_error_bound (rho sigma eps : ℝ) : Prop := |rho - sigma| ≤ eps /-- Equation (1) gives the one-sided estimate `rho ≤ sigma + eps` used in the witness sum."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.witness_sum_le",
+          "coverage": "partial_support",
+          "note": "Summing the one-sided bounds from Eq. (1) over all blocks bounds the summed true witness expectation by the numerator of `tau`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.witness_sum_le_of_trace_norm",
+          "coverage": "partial_support",
+          "note": "Eq. (1) summed over the blocks: local trace-norm bounds imply the witness bound entering `tau`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.fidelity_ge_one_sub_tau",
+          "coverage": "partial_support",
+          "note": "Equation (2): if the gap bound `(1 - 2 * gamma) * (1 - F) ≤ N` holds and `tau = N / (1 - 2 * gamma)` with `gamma < 1/2`, then the fidelity `F = <Psi|rho|Psi>` satisfies `F >= 1 - tau`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_fidelity_certificate",
+          "coverage": "partial_support",
+          "note": "H-MPS certificate: the gap bound with the error parameter `tau` gives the fidelity guarantee `F >= 1 - tau` of Eq. (2)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_certificate_from_local",
+          "coverage": "partial_support",
+          "note": "End-to-end certificate: Eq. (1), propagated through the witness sum, yields the fidelity guarantee of Eq. (2)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_parent_hamiltonian_ge",
+          "coverage": "partial_support",
+          "note": "The eigenvalue sum after Eq. (6): if `p_i = <E_i|rho|E_i>` are probabilities with `p_0 = F`, `E_0 = 0`, and every other eigenvalue satisfies `E_i >= 1 - 2 * gamma`, then `Tr[H rho] = ∑ i, E_i * p_i >= (1 - 2 * gamma) * (1 - F)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.gap_inequality_of_anticommutator",
+          "coverage": "partial_support",
+          "note": "Equation (5): `H^2 >= H - gamma * T` together with the telescoping bound `T <= 2 * H` for `T = ∑ j, (h_j + h_{j+1})` gives `H^2 >= (1 - 2 * gamma) * H`, the gap estimate proved after Eq. (6)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.eigenvalue_ge_one_sub_two_gamma",
+          "coverage": "partial_support",
+          "note": "Eq. (5): if `H^2 >= (1 - 2 * gamma) * H` holds on an eigenvector with positive eigenvalue `E`, then `E >= 1 - 2 * gamma`; this is the spectral gap bound `gap(H) >= 1 - 2 * gamma`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.eigenvalue_ge_one_sub_two_gamma_of_le",
+          "coverage": "partial_support",
+          "note": "Eqs. (5) and (6): if the block parameter satisfies `gamma_j <= gamma = max_j gamma_j`, the eigenvalue bound `E >= 1 - 2 * gamma_j` upgrades to `E >= 1 - 2 * gamma`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_fidelity_certificate_of_spectrum",
+          "coverage": "partial_support",
+          "note": "Full H-MPS certificate of Eq. (2): the spectral data of the parent Hamiltonian (zero ground energy `E 0 = 0`, every other eigenvalue at least `1 - 2 * gamma`, probabilities summing to one with `p 0 = F`) together with the local trace-norm bounds of Eq. (1) yield `F >= 1 - tau`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_distance_le_sqrt_two_tau",
+          "coverage": "partial_support",
+          "note": "Equation (2) implies a trace-distance bound: if `0 <= F <= 1` and `F >= 1 - tau`, then `1 - F^2 <= 2 * tau`, so a trace-distance error `sqrt (1 - F^2)` is at most `sqrt (2 * tau)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.mps_parameter_count_le",
+          "coverage": "partial_support",
+          "note": "The MPS of Eq. (3) with bond dimension `D` on `n` sites is specified by `n * D^2` complex parameters (p. 2). -/ public def mps_parameter_count (n D : ℕ) : ℕ := n * D ^ 2 /-- Parameter counting for Eq. (3): if the bond dimension satisfies `D <= d^k`, the `n * D^2` parameters are at most `n * d^(2k)`, polynomial in `n` for fixed local dimension `d` and block length `k`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HeraldedQST10.statistical_error_sq_mul_copies",
+          "coverage": "partial_support",
+          "note": "Copy scaling: a local estimate with statistical error `sqrt (C / N)` after `N` copies satisfies `eps^2 * N = C`, so the squared error is inversely proportional to the number of copies (p. 1, polynomial measurement resources)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "D",
+      "target": "Asymptotic scaling and convergence bounds claimed in the paper.",
+      "boundary": "Polynomial-in-n high-probability sample complexity bounds for local tomography remain open."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "Local block measurements on MPS states do not require deep global entangling circuits."
+    },
+    "resource": {
+      "rank": "D",
+      "target": "Measurement, sample, or classical-runtime resource bounds claimed in the paper.",
+      "boundary": "Total measurement copies and classical MPS singular-value reconstruction runtime remain open."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "f71836f87885f2f8f867cf38e1f47af0c17e1f55",
+    "note": "Proves heralded normalization, local trace-norm witness propagation, spectral-gap fidelity and trace-distance bounds, and MPS parameter counting; noncommutative parent-Hamiltonian construction and statistical concentration remain open."
+  }
+}

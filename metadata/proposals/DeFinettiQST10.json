@@ -1,0 +1,237 @@
+{
+  "paper_id": "1010.1875v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1010.1875v1",
+    "sha256": "2e348a55d1bf44e972191f936f96e56d998008a8c7d801ba5b221d974e02793a"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Eqs. (1)–(11), Theorem 1, and Corollary 1 quantitative algebraic core",
+      "statement": "Symmetric-subspace dimension identities, universal cloning and estimation fidelity recursion and monotonicity, Chu-Vandermonde normalization of loss-mixture weights, Bernoulli-type lower bound on the maximal weight p_k, diamond-norm error bound 2k(d+k-1)/(M+d) with O(k/M) decay and vanishing limit, and operator-level POVM/measure-and-prepare trace preservation.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_zero",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem symDim_zero",
+          "note": "`d_+^{(M)} = binom(d + M - 1, M)`: the dimension of the symmetric subspace `(H^{⊗M})_+ ⊆ H^{⊗M}` for `H ≃ ℂ^d`, i.e. the coefficient `binom(d+M-1, M)` appearing in the normalisation `d_+^{(M)}` of the coherent-state POVM of Eq. (1). -/ public def symDim (d M : ℕ) : ℕ := (d + M - 1).choose M /-- `d_+^{(0)} = 1`: the symmetric subspace of the trivial tensor power is one-dimensional, the `M = 0` case of Eq. (1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_one",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem symDim_one",
+          "note": "`d_+^{(1)} = d`: a single copy spans the whole one-particle space, the `M = 1` case of the normalisation `binom(d + M - 1, M)` of Eq. (1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_pos",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem symDim_pos",
+          "note": "`d_+^{(M)} > 0` for `d ≥ 1`: the symmetric subspace is non-trivial, so the normalisation `d_+^{(M)}` of the coherent-state POVM in Eq. (1) is positive."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_eq_choose_sub",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem symDim_eq_choose_sub",
+          "note": "`d_+^{(M)} = binom(d + M - 1, d - 1)`: the equivalent form of the dimension of `(H^{⊗M})_+` obtained by symmetry of the binomial coefficient in Eq. (1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_self",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem cloningFactor_self",
+          "note": "The factor `d_+^{(s)}/d_+^{(k)}` multiplying `P_+^{(k)}(ρ ⊗ I^{⊗(k−s)})P_+^{(k)}` in the universal `s → k` cloning channel `UClon_{s,k}` of Eq. (7), written in the telescoped product form `∏_{j<k−s} (s+1+j)/(d+s+j)` valid for `s ≤ k`. -/ public noncomputable def cloningFactor (d s k : ℕ) : ℝ := ∏ j ∈ range (k - s), (((s : ℝ) + 1 + (j : ℝ)) / ((d : ℝ) + (s : ℝ) + (j : ℝ))) /-- `UClon_{k,k}` is the identity on `(H^{⊗k})_+`: the cloning factor `d_+^{(k)}/d_+^{(k)}` of Eq. (7) equals one, as noted after Eq. (6)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem cloningFactor_nonneg",
+          "note": "The cloning factor `d_+^{(s)}/d_+^{(k)}` of Eq. (7) is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_le_one",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem cloningFactor_le_one",
+          "note": "The cloning factor `d_+^{(s)}/d_+^{(k)}` never exceeds one for `d ≥ 1`: the single-site fidelity `(s+1+j)/(d+s+j)` of Eq. (7) is at most unit."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_succ",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem cloningFactor_succ",
+          "note": "Telescoping step of the ratio `d_+^{(s)}/d_+^{(k)}`: for `s ≤ k`, `d_+^{(s)}/d_+^{(k+1)} = (d_+^{(s)}/d_+^{(k)}) · (k+1)/(d+k)`, the recursion behind the fidelity `F_{M,k} = d_+^{(M)}/d_+^{(M+k)}` of Eq. (5) and the cloning channel (7)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_zero",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem estimationFidelity_zero",
+          "note": "The fidelity `F_{M,k} = d_+^{(M)}/d_+^{(M+k)}` between the output `U^{MeasPrep}_{M,k}(|ψ⟩⟨ψ|^{⊗M})` of the universal measure-and-prepare channel and the target `|ψ⟩⟨ψ|^{⊗k}` (p. 3, immediately below Eq. (5)). -/ public noncomputable def estimationFidelity (d M k : ℕ) : ℝ := cloningFactor d M (M + k) /-- `F_{M,0} = 1`: preparing no output copy reproduces the trivial state, the `k = 0` case of the fidelity `d_+^{(M)}/d_+^{(M+k)}` below Eq. (5)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_succ",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem estimationFidelity_succ",
+          "note": "Recursion of the fidelity of Eq. (5): `F_{M,k+1} = F_{M,k} · (M+1+k)/(d+M+k)`, i.e. `d_+^{(M+k)}/d_+^{(M+k+1)} = (M+k+1)/(d+M+k)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_pos",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem estimationFidelity_pos",
+          "note": "The fidelity `F_{M,k} = d_+^{(M)}/d_+^{(M+k)}` of Eq. (5) is positive."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_le_one",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem estimationFidelity_le_one",
+          "note": "`F_{M,k} ≤ 1`: the fidelity of the measure-and-prepare channel is at most the optimal value `d_+^{(M)}/d_+^{(M+k)}` displayed below Eq. (5)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_antitone",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem estimationFidelity_antitone",
+          "note": "`F_{M,k+1} ≤ F_{M,k}`: the fidelity below Eq. (5) decreases as the number of requested copies grows, since each factor `(M+1+j)/(d+M+j)` is at most one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lossWeight_nonneg",
+          "note": "The weight `p_s = binom(M,s) binom(d+k−1,k−s) / binom(d+M+k−1,k)` of the loss-then-clone term `UClon_{s,k} ∘ Tr_{M−s}` in the mixture representation Eq. (6) of the universal measure-and-prepare channel `U^{MeasPrep}_{M,k}`. -/ public noncomputable def lossWeight (d M k s : ℕ) : ℝ := ((M.choose s : ℝ) * ((d + k - 1).choose (k - s) : ℝ)) / ((d + M + k - 1).choose k : ℝ) /-- The weights `p_s` of Eq. (6) are nonnegative: they are ratios of binomial coefficients."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.sum_choose_mul_choose",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem sum_choose_mul_choose",
+          "note": "Chu--Vandermonde convolution (Eq. (8) of 1010.1875v1) at the parameters of Eq. (6): `∑_{s=0}^{k} binom(M,s) binom(d+k−1,k−s) = binom(d+M+k−1,k)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_sum_eq_one",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lossWeight_sum_eq_one",
+          "note": "The normalisation `∑_{s=0}^{k} p_s = 1` of the mixture representation Eq. (6), which 1010.1875v1 derives from the Chu--Vandermonde convolution Eq. (8)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_last",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lossWeight_last",
+          "note": "The `s = k` weight of Eq. (6) is `binom(M,k)/binom(d+M+k−1,k)`, the form used in the proof of Theorem 1 to lower bound `p_k`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lastLossWeight_nonneg",
+          "note": "`p_k` in the falling-factorial form of the proof of Theorem 1: `p_k = M(M−1)⋯(M−k+1) / ((d+M+k−1)(d+M+k−2)⋯(d+M))`. -/ public noncomputable def lastLossWeight (d M k : ℕ) : ℝ := ∏ i ∈ range k, (((M : ℝ) - (i : ℝ)) / ((d : ℝ) + (M : ℝ) + (k : ℝ) - 1 - (i : ℝ))) /-- `p_k ≥ 0` in the falling-factorial form of the proof of Theorem 1, for `k ≤ M` and `d ≥ 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_factor_ge",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lastLossWeight_factor_ge",
+          "note": "Each factor of the falling-factorial form of `p_k` is at least `(M−k+1)/(M+d)`: for `i < k` one has `(M−i)/(d+M+k−1−i) ≥ (M−k+1)/(M+d)`, the first step of the chain in the proof of Theorem 1 of 1010.1875v1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_ge_pow",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lastLossWeight_ge_pow",
+          "note": "`p_k ≥ ((M−k+1)/(M+d))^k`: multiplying the factorwise bound `lastLossWeight_factor_ge` over the `k` factors of the proof of Theorem 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.one_sub_pow_ge",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem one_sub_pow_ge",
+          "note": "Bernoulli's inequality in the form used in the proof of Theorem 1: `(1 − x)^k ≥ 1 − k x` for `0 ≤ x ≤ 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_ge_one_sub",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lastLossWeight_ge_one_sub",
+          "note": "The chain `p_k ≥ (1 − (d+k−1)/(M+d))^k ≥ 1 − k(d+k−1)/(M+d)` of the proof of Theorem 1, using `M − k + 1 = M + d − (d + k − 1)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.two_mul_one_sub_le_diamondErrorBound",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem two_mul_one_sub_le_diamondErrorBound",
+          "note": "The diamond-norm error bound of Theorem 1 (Eq. (10)): `‖U^{MeasPrep}_{M,k} − Tr_{M−k}‖_⋄ ≤ 2k(d+k−1)/(M+d)`. -/ public noncomputable def diamondErrorBound (d k M : ℕ) : ℝ := 2 * (k : ℝ) * ((d : ℝ) + (k : ℝ) - 1) / ((M : ℝ) + (d : ℝ)) /-- The first step of the proof of Theorem 1: writing `U^{MeasPrep}_{M,k} = p_k Tr_{M−k} + (1−p_k) Rest` with `‖Rest − Tr_{M−k}‖_⋄ ≤ 2` gives `‖U^{MeasPrep}_{M,k} − Tr_{M−k}‖_⋄ ≤ 2(1 − p_k)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_eq_two_one_sub",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem diamondErrorBound_eq_two_one_sub",
+          "note": "Eq. (10) has the form `2(1 − p)` with `p = 1 − k(d+k−1)/(M+d)` produced by the proof of Theorem 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem diamondErrorBound_nonneg",
+          "note": "The bound `2k(d+k−1)/(M+d)` of Theorem 1, Eq. (10), is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_le_two_k_div_M",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem diamondErrorBound_le_two_k_div_M",
+          "note": "Eq. (10) decays like `O(k/M)`: `2k(d+k−1)/(M+d) ≤ 2k(d+k)/M` for `M ≥ 1`, `d ≥ 1`, which is the quantitative content of the convergence statement of Theorem 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_eventually_lt",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem diamondErrorBound_eventually_lt",
+          "note": "Theorem 1, limit form: for every `ε > 0` the bound of Eq. (10) is eventually below `ε`, i.e. `U^{MeasPrep}_{M,k} → Tr_{M−k}` in diamond norm as `M → ∞`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem1_diamond_bound",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem theorem1_diamond_bound",
+          "note": "Theorem 1 (Eq. (10)): the diamond-norm distance between `U^{MeasPrep}_{M,k}` and `Tr_{M−k}` is at most `2k(d+k−1)/(M+d)`, hence vanishes as `M → ∞` (convergence to ideal estimation)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.deFinettiErrorBound_eq_diamondErrorBound",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem deFinettiErrorBound_eq_diamondErrorBound",
+          "note": "The trace-distance bound of Corollary 1 (Eq. (11)) for the `k`-particle restrictions `ρ^{(k)} = Tr_{M−k}[ρ]` and `ρ̃^{(k)} = Tr_{M−k}[ρ̃]` of a state `ρ` supported on the symmetric subspace `(H^{⊗M})_+`. -/ public noncomputable def deFinettiErrorBound (d k M : ℕ) : ℝ := 2 * (k : ℝ) * ((d : ℝ) + (k : ℝ) - 1) / ((M : ℝ) + (d : ℝ)) /-- Corollary 1, Eq. (11), has exactly the same bound as the diamond-norm estimate of Theorem 1, Eq. (10)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.corollary1_trace_distance",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem corollary1_trace_distance",
+          "note": "Corollary 1 (Eq. (11)): with `ρ̃ = U^{MeasPrep}_{M,M}(ρ)` one has `‖ρ^{(k)} − ρ̃^{(k)}‖₁ ≤ ‖U^{MeasPrep}_{M,k} − Tr_{M−k}‖_⋄ ≤ 2k(d+k−1)/(M+d)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.povm_probabilities_sum",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem povm_probabilities_sum",
+          "note": "A finite POVM on `ℂ^d` with outcomes `Fin n`; the coherent-state POVM `P_φ^{(M)} dφ` of Eq. (1) is the continuous instance discretised here. -/ public structure FinitePOVM (d n : ℕ) where outcome : Fin n → Matrix (Fin d) (Fin d) ℂ /-- The POVM resolves the identity, `∑ i, P i = 1`: this is the content of Eq. (3), where the coherent-state POVM integrates to the projector `P_+^{(M)}` on the symmetric subspace. -/ public def IsPOVM {d n : ℕ} (P : FinitePOVM d n) : Prop := (∑ i, P.outcome i) = 1 /-- Born-rule normalisation (Eq. (3)): for a POVM resolving the identity, the outcome probabilities `Tr[P i ρ]` sum to `Tr ρ`, so the estimate of Eq. (4) is normalised."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.measure_prepare_trace_preserving",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem measure_prepare_trace_preserving",
+          "note": "Eq. (4): the measure-and-prepare channel `U^{MeasPrep}_{M,k}(ρ) = ∑ i p_i σ_i`, with `p_i` the Born probabilities of Eq. (3) and `σ_i = |φ_i⟩⟨φ_i|^{⊗k}` states, is trace preserving."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.measure_prepare_fidelity_le",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem measure_prepare_fidelity_le",
+          "note": "The fidelity bound below Eq. (5): a measure-and-prepare channel with POVM `{P_i}` on `(H^{⊗M})_+` and states `{ρ_i}` on `(H^{⊗k})_+` has average fidelity `F = F_{M,k} ∑_i Tr[P_i ⊗ ρ_i] ≤ F_{M,k}`, because `∑_i Tr[P_i ⊗ ρ_i] ≤ Tr[P_+^{(M+k)}] = 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.productMixture_trace",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem productMixture_trace",
+          "note": "The single-site factor `|ψ⟩⟨ψ| = ψ ψᴴ` of an `M`-fold product state, as used in the mixture `ρ̃ = ∑_i p_i |ψ_i⟩⟨ψ_i|^{⊗M}` of Corollary 1. -/ public def rankOne {d : ℕ} (psi : Matrix (Fin d) (Fin 1) ℂ) : Matrix (Fin d) (Fin d) ℂ := psi * psiᴴ /-- The mixture `ρ̃ = ∑_i p_i |ψ_i⟩⟨ψ_i|^{⊗M}` of Corollary 1, assembled from single-site factors through `rankOne`. -/ public noncomputable def productMixture {d n : ℕ} (p : Fin n → ℝ) (psi : Fin n → Matrix (Fin d) (Fin 1) ℂ) : Matrix (Fin d) (Fin d) ℂ := ∑ i, (p i : ℂ) • rankOne (psi i) /-- `ρ̃` is a state (`Tr ρ̃ = 1`) when the weights sum to one and each `|ψ_i⟩` is normalised: the approximant `ρ̃ = ∑_i p_i |ψ_i⟩⟨ψ_i|^{⊗M}` of Corollary 1."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Operator-level covariant measure-and-prepare channel decomposition Eq. (6) and full diamond-norm / symmetric-subspace de Finetti proof",
+      "statement": "Exact operator-level decomposition of the universal covariant measure-and-prepare channel into loss-then-clone channels and full diamond-norm norm bound for arbitrary entangled input states.",
+      "status": "open",
+      "gap": "Continuous Haar/coherent-state POVM integration, representation-theoretic Schur's lemma on symmetric subspaces, and operator-level diamond-norm norm derivation remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local build, lint, axiom audit, and Wave07C01Consumer passed on commit f71836f87885f2f8f867cf38e1f47af0c17e1f55; awaiting GitHub Actions Verify."
+  }
+}
