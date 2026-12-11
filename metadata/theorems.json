@@ -659,6 +659,118 @@
     "statement": "theorem strict_region_coverage : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (stat : Ω → ℝ),\n  Measurable stat →\n    ∀ (cut α tail atom : ℝ),\n      μ.real {ω | cut < stat ω} ≤ tail →\n        μ.real {ω | stat ω = cut} ≤ atom → tail + atom ≤ 1 - α → α ≤ μ.real {ω | stat ω < cut}",
     "statement_sha256": "f1dc85b4025442ee1dcec7b552249e54c67f7ff01006c042ab426f9b4c308798"
   },
+  "QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity_eq_paper": {
+    "file": "QatlibQuantumMeasurement/Papers/BrussOpt98/CloningLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+    "note": "Equation (2): the universal `N → M` cloning fidelity\n`(M(N+1) + N(d-1))/(M(N+d))`, obtained here as the unreduced form of\n`cloningFidelity`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BrussOpt98"
+      }
+    ],
+    "statement": "theorem cloningFidelity_eq_paper : ∀ (N M d : ℝ),\n  M ≠ 0 →\n    N + d ≠ 0 →\n      QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity N M d = (M * (N + 1) + N * (d - 1)) / (M * (N + d))",
+    "statement_sha256": "6302f7409cc393d12be71cdaec65bab7bc8ffcb9f360e34e978d12fb01c80a52"
+  },
+  "QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity_eq_limit_cloningFidelity": {
+    "file": "QatlibQuantumMeasurement/Papers/BrussOpt98/CloningLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+    "note": "Equations (1) and (16): the universal cloning fidelity tends, as the\nnumber `M` of outputs goes to infinity, to the optimal estimation fidelity\n`(N+1)/(N+d)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BrussOpt98"
+      }
+    ],
+    "statement": "theorem estimationFidelity_eq_limit_cloningFidelity : ∀ (N d : ℝ),\n  N + d ≠ 0 →\n    Filter.Tendsto (fun M => QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity N M d) Filter.atTop\n      (nhds (QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity N d))",
+    "statement_sha256": "ec5501321f6fc801a10b458dd948204ac84a9c8b5367552df1108cd9b4a62e77"
+  },
+  "QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity_le_cloningFidelity": {
+    "file": "QatlibQuantumMeasurement/Papers/BrussOpt98/CloningLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+    "note": "The finite-copy universal cloning fidelity upper-bounds the optimal\nestimation fidelity for `N ≥ 0`, `M > 0`, and `d ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BrussOpt98"
+      }
+    ],
+    "statement": "theorem estimationFidelity_le_cloningFidelity : ∀ (N M d : ℝ),\n  0 ≤ N →\n    0 < M →\n      1 ≤ d →\n        QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity N d ≤\n          QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity N M d",
+    "statement_sha256": "b1c66c05f447c75e6fe351ea5e4e67e62b7f6828aafd32c864155acecaae2145"
+  },
+  "QatlibQuantumMeasurement.Papers.BrussOpt98.fidelityFromShrinking_shrinkingFactor": {
+    "file": "QatlibQuantumMeasurement/Papers/BrussOpt98/CloningLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+    "note": "Equation (8) evaluated at the shrinking factor `η = N/(N+d)` gives the\noptimal estimation fidelity `(N+1)/(N+d)` of Eq. (16).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BrussOpt98"
+      }
+    ],
+    "statement": "theorem fidelityFromShrinking_shrinkingFactor : ∀ (N d : ℝ),\n  d ≠ 0 →\n    N + d ≠ 0 →\n      QatlibQuantumMeasurement.Papers.BrussOpt98.fidelityFromShrinking d\n          (QatlibQuantumMeasurement.Papers.BrussOpt98.shrinkingFactor N d) =\n        QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity N d",
+    "statement_sha256": "c19c853179b0c5dcc25ca0eb7576e97285b321d7fec8262f6631f8b7fc050369"
+  },
+  "QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity_convexCombination": {
+    "file": "QatlibQuantumMeasurement/Papers/BrussOpt98/CloningLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+    "note": "Equation (13) is affine in the weights of the decomposition (12): for\nweights `α_i` with `∑_i α_i = 1`, the average of the component fidelities\nequals the fidelity of the averaged overlap.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BrussOpt98"
+      }
+    ],
+    "statement": "theorem mixtureFidelity_convexCombination : ∀ {ι : Type u_1} [inst : Fintype ι] (d eta : ℝ) (α c : ι → ℝ),\n  ∑ i, α i = 1 →\n    ∑ i, α i * QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity d eta (c i) =\n      QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity d eta (∑ i, α i * c i)",
+    "statement_sha256": "503517ecdc98b7352f431e7f64bcfe2b8cedbd47cc9a0d439c1b571da52f4055"
+  },
+  "QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity_one": {
+    "file": "QatlibQuantumMeasurement/Papers/BrussOpt98/CloningLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+    "note": "In the limit `η → 1` (the `L → ∞` limit of Eq. (14)), the affine form of\nEq. (13) reduces to the overlap `c`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BrussOpt98"
+      }
+    ],
+    "statement": "theorem mixtureFidelity_one : ∀ (d c : ℝ), QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity d 1 c = c",
+    "statement_sha256": "6fd5d2ef4e564cfb8bda74ebc50446ca37836d78d30d4c80a4c392d21d40d25f"
+  },
+  "QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity_one_eq_fidelityFromShrinking": {
+    "file": "QatlibQuantumMeasurement/Papers/BrussOpt98/CloningLimit.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+    "note": "Equation (8) is the special case `c = 1` of the affine fidelity form\n(13).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BrussOpt98"
+      }
+    ],
+    "statement": "theorem mixtureFidelity_one_eq_fidelityFromShrinking : ∀ (d eta : ℝ),\n  d ≠ 0 →\n    QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity d eta 1 =\n      QatlibQuantumMeasurement.Papers.BrussOpt98.fidelityFromShrinking d eta",
+    "statement_sha256": "84353df9cd22a06fb71e13a4918eb80f238c5078f9607004a65076be090cc487"
+  },
   "QatlibQuantumMeasurement.Papers.ChrRenner12.failure_average_le": {
     "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/PredictionAverage.lean",
     "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.PredictionAverage",
@@ -674,6 +786,118 @@
     ],
     "statement": "theorem failure_average_le : ∀ {I : Type u_1} [inst : Fintype I] (w q exactFail referenceFail : I → ℝ) {c ε : ℝ},\n  0 < c →\n    (∀ (i : I), 0 ≤ q i) →\n      ∑ i, q i = 1 →\n        (∀ (i : I), w i * exactFail i ≤ q i * (c * referenceFail i)) →\n          (∀ (i : I), referenceFail i ≤ ε / c) → ∑ i, w i * exactFail i ≤ ε",
     "statement_sha256": "e58bce1fa82bdccb7cf3f18b82a339a2e8feac3fef75729e3935660d24ba050e"
+  },
+  "QatlibQuantumMeasurement.Papers.CollectQST25.frobNorm_sub_kron": {
+    "file": "QatlibQuantumMeasurement/Papers/CollectQST25/Realignment.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CollectQST25.Realignment",
+    "note": "Eq. (35) of 2510.25466v1, p. 7, unsquared Frobenius norm form:\n`‖M - ρ₁ ⊗ ρ₂‖_F = ‖R M - vec ρ₁ (vec ρ₂)ᵀ‖_F`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CollectQST25"
+      }
+    ],
+    "statement": "theorem frobNorm_sub_kron : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (M : Matrix (α × β) (α × β) ℂ)\n  (ρ₁ : Matrix α α ℂ) (ρ₂ : Matrix β β ℂ),\n  QatlibQuantumMeasurement.Papers.CollectQST25.frobNorm (M - QatlibQuantumMeasurement.Papers.CollectQST25.kron ρ₁ ρ₂) =\n    QatlibQuantumMeasurement.Papers.CollectQST25.frobNorm\n      (QatlibQuantumMeasurement.Papers.CollectQST25.realign M -\n        QatlibQuantumMeasurement.Papers.CollectQST25.outer (QatlibQuantumMeasurement.Papers.CollectQST25.vec ρ₁)\n          (QatlibQuantumMeasurement.Papers.CollectQST25.vec ρ₂))",
+    "statement_sha256": "4df5bf79e859847002cd36262168344fa6b9fe6d62179d78acd256d3e4944676"
+  },
+  "QatlibQuantumMeasurement.Papers.CollectQST25.frobSq_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/CollectQST25/Realignment.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CollectQST25.Realignment",
+    "note": "The squared Frobenius norm is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CollectQST25"
+      }
+    ],
+    "statement": "theorem frobSq_nonneg : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] (M : Matrix m n ℂ),\n  0 ≤ QatlibQuantumMeasurement.Papers.CollectQST25.frobSq M",
+    "statement_sha256": "bb6f00ccc837a4e43d1b4bf67877b018ca8a6fad7e6431d24b1ec6d332d33148"
+  },
+  "QatlibQuantumMeasurement.Papers.CollectQST25.frobSq_realign": {
+    "file": "QatlibQuantumMeasurement/Papers/CollectQST25/Realignment.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CollectQST25.Realignment",
+    "note": "The realignment preserves the squared Frobenius norm: `‖R M‖_F² = ‖M‖_F²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CollectQST25"
+      }
+    ],
+    "statement": "theorem frobSq_realign : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (M : Matrix (α × β) (α × β) ℂ),\n  QatlibQuantumMeasurement.Papers.CollectQST25.frobSq (QatlibQuantumMeasurement.Papers.CollectQST25.realign M) =\n    QatlibQuantumMeasurement.Papers.CollectQST25.frobSq M",
+    "statement_sha256": "cab7b86d26fb0f89b680e3f130f69033275ccb356344ef334897729262f6eca3"
+  },
+  "QatlibQuantumMeasurement.Papers.CollectQST25.frobSq_sub_kron": {
+    "file": "QatlibQuantumMeasurement/Papers/CollectQST25/Realignment.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CollectQST25.Realignment",
+    "note": "Eq. (35) of 2510.25466v1, p. 7, squared form:\n`‖M - ρ₁ ⊗ ρ₂‖_F² = ‖R M - vec ρ₁ (vec ρ₂)ᵀ‖_F²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CollectQST25"
+      }
+    ],
+    "statement": "theorem frobSq_sub_kron : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (M : Matrix (α × β) (α × β) ℂ)\n  (ρ₁ : Matrix α α ℂ) (ρ₂ : Matrix β β ℂ),\n  QatlibQuantumMeasurement.Papers.CollectQST25.frobSq (M - QatlibQuantumMeasurement.Papers.CollectQST25.kron ρ₁ ρ₂) =\n    QatlibQuantumMeasurement.Papers.CollectQST25.frobSq\n      (QatlibQuantumMeasurement.Papers.CollectQST25.realign M -\n        QatlibQuantumMeasurement.Papers.CollectQST25.outer (QatlibQuantumMeasurement.Papers.CollectQST25.vec ρ₁)\n          (QatlibQuantumMeasurement.Papers.CollectQST25.vec ρ₂))",
+    "statement_sha256": "9b269c2d4026b0f0a274804f3b5b8f4047667ab05b1e2ee863eabbcc7b7b9d9a"
+  },
+  "QatlibQuantumMeasurement.Papers.CollectQST25.realignInv_realign": {
+    "file": "QatlibQuantumMeasurement/Papers/CollectQST25/Realignment.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CollectQST25.Realignment",
+    "note": "`realign` followed by `realignInv` is the identity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CollectQST25"
+      }
+    ],
+    "statement": "theorem realignInv_realign : ∀ {α : Type u_1} {β : Type u_2} (M : Matrix (α × β) (α × β) ℂ),\n  QatlibQuantumMeasurement.Papers.CollectQST25.realignInv (QatlibQuantumMeasurement.Papers.CollectQST25.realign M) = M",
+    "statement_sha256": "3306d0c9e973b8d0f8b776cc51c0cb5cc5636460ee4bd052c79f5be11b423ffe"
+  },
+  "QatlibQuantumMeasurement.Papers.CollectQST25.realign_kron": {
+    "file": "QatlibQuantumMeasurement/Papers/CollectQST25/Realignment.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CollectQST25.Realignment",
+    "note": "Eq. (35) of 2510.25466v1, p. 7, first half: the perfect-shuffle realignment\nsends a Kronecker product to the outer product of the vectorizations,\n`R (ρ₁ ⊗ ρ₂) = vec ρ₁ (vec ρ₂)ᵀ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CollectQST25"
+      }
+    ],
+    "statement": "theorem realign_kron : ∀ {α : Type u_1} {β : Type u_2} (ρ₁ : Matrix α α ℂ) (ρ₂ : Matrix β β ℂ),\n  QatlibQuantumMeasurement.Papers.CollectQST25.realign (QatlibQuantumMeasurement.Papers.CollectQST25.kron ρ₁ ρ₂) =\n    QatlibQuantumMeasurement.Papers.CollectQST25.outer (QatlibQuantumMeasurement.Papers.CollectQST25.vec ρ₁)\n      (QatlibQuantumMeasurement.Papers.CollectQST25.vec ρ₂)",
+    "statement_sha256": "866b8a8462fe0376351d7c72a34719be092eae81a22f1d60efcdb5fd39c5f03d"
+  },
+  "QatlibQuantumMeasurement.Papers.CollectQST25.realign_realignInv": {
+    "file": "QatlibQuantumMeasurement/Papers/CollectQST25/Realignment.lean",
+    "module": "QatlibQuantumMeasurement.Papers.CollectQST25.Realignment",
+    "note": "`realignInv` followed by `realign` is the identity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CollectQST25"
+      }
+    ],
+    "statement": "theorem realign_realignInv : ∀ {α : Type u_1} {β : Type u_2} (N : Matrix (α × α) (β × β) ℂ),\n  QatlibQuantumMeasurement.Papers.CollectQST25.realign (QatlibQuantumMeasurement.Papers.CollectQST25.realignInv N) = N",
+    "statement_sha256": "74852d9d449fae9e0fecedb0bb2c2c74adb896ad301b18e08501902bef89bc11"
   },
   "QatlibQuantumMeasurement.Papers.ConfRegion23.bernstein_radius_exponent": {
     "file": "QatlibQuantumMeasurement/Papers/ConfRegion23/BernsteinRadius.lean",
@@ -4793,6 +5017,86 @@
     "statement": "theorem zero_sample_support : ∀ {W : Type u_1} [Fintype W] {M : ℕ} [inst : MeasurableSpace (Fin M → W)] [MeasurableSingletonClass (Fin M → W)]\n  (p : W → ℝ) (μ : MeasureTheory.Measure (Fin M → W)) [MeasureTheory.IsFiniteMeasure μ],\n  (∀ (x : Fin M → W), μ.real {x} = QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass p x) →\n    μ.real {x | ∃ i, p (x i) = 0} = 0",
     "statement_sha256": "35ff467e842a5a5b1c4f7590a6bba68c7c712ce2238d2ab0b01552926bec95b9"
   },
+  "QatlibQuantumMeasurement.Papers.MeanKing05.DesignData.lam_eq_mul_kappa": {
+    "file": "QatlibQuantumMeasurement/Papers/MeanKing05/AffineDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign",
+    "note": "Lemma 6(ii) in the real form `λ = (r - 1) k / v`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MeanKing05"
+      }
+    ],
+    "statement": "theorem lam_eq_mul_kappa : ∀ {Point : Type u_1} {Block : Type u_2} [inst : Fintype Block]\n  (D : QatlibQuantumMeasurement.Papers.MeanKing05.DesignData Point Block),\n  D.IsAffineResolvable → ↑D.lam = (↑D.r - 1) * D.kappa",
+    "statement_sha256": "4d3a5e9414583c8b5f6306099cce660436489ccb64b66c0ed1ea8227d8093c64"
+  },
+  "QatlibQuantumMeasurement.Papers.MeanKing05.classSum_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/MeanKing05/AffineDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign",
+    "note": "Parallel-class invariance of the uniform class sum (quant-ph/0502138v1,\npp. 12–13): `∑_{B ∈ C₀} |B⟩ = ∑_{B ∈ C₁} |B⟩` for any two parallel classes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MeanKing05"
+      }
+    ],
+    "statement": "theorem classSum_eq : ∀ {Point : Type u_1} {Block : Type u_2} [inst : Fintype Block] {H : Type u_3} [inst_1 : NormedAddCommGroup H]\n  [inst_2 : InnerProductSpace ℝ H] [DecidableEq Block]\n  (D : QatlibQuantumMeasurement.Papers.MeanKing05.DesignData Point Block) (vec : Block → H),\n  D.IsAffineResolvable →\n    D.IsRealization vec →\n      ∀ (C₀ C₁ : Block),\n        QatlibQuantumMeasurement.Papers.MeanKing05.classSum D vec C₀ =\n          QatlibQuantumMeasurement.Papers.MeanKing05.classSum D vec C₁",
+    "statement_sha256": "8ffda88f87f65669f682b63d38d855538b18b53277d40227cd16e98e87c79493"
+  },
+  "QatlibQuantumMeasurement.Papers.MeanKing05.inner_psi_psi": {
+    "file": "QatlibQuantumMeasurement/Papers/MeanKing05/AffineDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign",
+    "note": "Theorem 9 of quant-ph/0502138v1 (pp. 10–12): the reconstruction states\n`{|ψ_p⟩ : p ∈ X}` of Eq. (4) form an orthonormal family, `⟪ψ_p, ψ_q⟫ = δ_{pq}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MeanKing05"
+      }
+    ],
+    "statement": "theorem inner_psi_psi : ∀ {Point : Type u_1} {Block : Type u_2} [inst : Fintype Block] {H : Type u_3} [inst_1 : NormedAddCommGroup H]\n  [inst_2 : InnerProductSpace ℝ H] [inst_3 : DecidableEq Point] [DecidableEq Block]\n  (D : QatlibQuantumMeasurement.Papers.MeanKing05.DesignData Point Block) (vec : Block → H),\n  D.IsAffineResolvable →\n    D.IsRealization vec →\n      ∀ (C₀ : Block) (p q : Point),\n        inner ℝ (QatlibQuantumMeasurement.Papers.MeanKing05.psi D vec C₀ p)\n            (QatlibQuantumMeasurement.Papers.MeanKing05.psi D vec C₀ q) =\n          if p = q then 1 else 0",
+    "statement_sha256": "5bdabd96b5b3f32d018c5ed338eef97c388cc1b86cc59e349d4177b4e4e23ee3"
+  },
+  "QatlibQuantumMeasurement.Papers.MeanKing05.inner_psi_vec": {
+    "file": "QatlibQuantumMeasurement/Papers/MeanKing05/AffineDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign",
+    "note": "Theorem 10 (exact overlap evaluation, quant-ph/0502138v1, pp. 12–13):\n`⟪ψ_p, |B₀⟩⟫ = 1 / √k` if `p ∈ B₀` and `0` if `p ∉ B₀`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MeanKing05"
+      }
+    ],
+    "statement": "theorem inner_psi_vec : ∀ {Point : Type u_1} {Block : Type u_2} [inst : Fintype Block] {H : Type u_3} [inst_1 : NormedAddCommGroup H]\n  [inst_2 : InnerProductSpace ℝ H] [DecidableEq Block]\n  (D : QatlibQuantumMeasurement.Papers.MeanKing05.DesignData Point Block) (vec : Block → H),\n  D.IsAffineResolvable →\n    D.IsRealization vec →\n      ∀ (C₀ B₀ : Block) (p : Point),\n        inner ℝ (QatlibQuantumMeasurement.Papers.MeanKing05.psi D vec C₀ p) (vec B₀) = if D.mem p B₀ then D.beta else 0",
+    "statement_sha256": "42e91adf31d266949f1a3796ad0608ad00c5d885d85c4649f5d99d74a8998011"
+  },
+  "QatlibQuantumMeasurement.Papers.MeanKing05.inner_psi_vec_ne_zero_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/MeanKing05/AffineDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign",
+    "note": "Theorem 10 of quant-ph/0502138v1 (p. 12): exact support discrimination,\n`⟪ψ_p, |B₀⟩⟫ ≠ 0 ↔ p ∈ B₀`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MeanKing05"
+      }
+    ],
+    "statement": "theorem inner_psi_vec_ne_zero_iff : ∀ {Point : Type u_1} {Block : Type u_2} [inst : Fintype Block] {H : Type u_3} [inst_1 : NormedAddCommGroup H]\n  [inst_2 : InnerProductSpace ℝ H] [DecidableEq Block]\n  (D : QatlibQuantumMeasurement.Papers.MeanKing05.DesignData Point Block) (vec : Block → H),\n  D.IsAffineResolvable →\n    D.IsRealization vec →\n      ∀ (C₀ B₀ : Block) (p : Point),\n        inner ℝ (QatlibQuantumMeasurement.Papers.MeanKing05.psi D vec C₀ p) (vec B₀) ≠ 0 ↔ D.mem p B₀",
+    "statement_sha256": "a599b968ad81a0c6e6399f905c3998707a0d55c14b38eba34433bb757f44d01e"
+  },
   "QatlibQuantumMeasurement.Papers.Medlock20.analysis_injective_of_dual": {
     "file": "QatlibQuantumMeasurement/Papers/Medlock20/FrameInverse.lean",
     "module": "QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse",
@@ -8014,6 +8318,262 @@
     "statement": "theorem normalizedProjection_isState : ∀ {n : Type u_1} [inst : Fintype n] (P : Matrix n n ℂ),\n  P.conjTranspose = P →\n    P * P = P →\n      ∀ {r : ℝ},\n        0 < r →\n          P.trace = ↑r →\n            (QatlibQuantumMeasurement.Papers.ProjTomog25.normalizedProjection P r).PosSemidef ∧\n              (QatlibQuantumMeasurement.Papers.ProjTomog25.normalizedProjection P r).trace = 1",
     "statement_sha256": "286591a32f84fb46df01407fffb8cb824a5fcb2149ddc9e358268bc2729560e7"
   },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.expected_purityDefect_le": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Eq. (26) supermartingale property of the Lyapunov purity defect:\n`E[V(ρ₁)] ≤ V(ρ)` for every positive semidefinite state `ρ` with `tr ρ = 1`\nand every finite Kraus instrument `∑ i, (V i)† * V i = 1` with positive outcome\nprobabilities.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem expected_purityDefect_le : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype κ] (V : κ → Matrix ι ι ℂ)\n  (ρ : Matrix ι ι ℂ),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      ∑ i, (V i).conjTranspose * V i = 1 →\n        (∀ (i : κ), 0 < (QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb (V i) ρ).re) →\n          ∑ i,\n              (QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb (V i) ρ).re *\n                QatlibQuantumMeasurement.Papers.PurifyRate26.purityDefect\n                  (QatlibQuantumMeasurement.Papers.PurifyRate26.postState (V i) ρ) ≤\n            QatlibQuantumMeasurement.Papers.PurifyRate26.purityDefect ρ",
+    "statement_sha256": "2e5ea6b06ac1eb20e7a6a6b67dfd5889e4cda8c1539da73bb09abbef70fe0925"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.expected_purity_defect_identity": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Exact conditional-expectation identity for the purity defect\n`V(ρ) = 1 - tr(ρ²)` of Eq. (26) of 2601.14023v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem expected_purity_defect_identity : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] (V : κ → Matrix ι ι ℂ) (ρ : Matrix ι ι ℂ),\n  (∀ (i : κ), QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb (V i) ρ ≠ 0) →\n    ∑ i,\n          QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb (V i) ρ *\n            QatlibQuantumMeasurement.Papers.PurifyRate26.purity\n              (QatlibQuantumMeasurement.Papers.PurifyRate26.postState (V i) ρ) -\n        QatlibQuantumMeasurement.Papers.PurifyRate26.purity ρ =\n      ∑ i,\n          (QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb (V i) ρ)⁻¹ *\n            QatlibQuantumMeasurement.Papers.PurifyRate26.purity (V i * ρ * (V i).conjTranspose) -\n        QatlibQuantumMeasurement.Papers.PurifyRate26.purity ρ",
+    "statement_sha256": "ac9e4402f46708bcdd3a54be9c0693aa989051bcbf42b0d357d5112fef8ac7a9"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.purityDefect_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Eq. (26) of 2601.14023v1: the Lyapunov purity defect is `1` minus the real\npart of the purity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem purityDefect_eq : ∀ {ι : Type u_1} [inst : Fintype ι] (ρ : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.PurifyRate26.purityDefect ρ =\n    1 - (QatlibQuantumMeasurement.Papers.PurifyRate26.purity ρ).re",
+    "statement_sha256": "560a0eee01dcc24ceaaa5ad4cedfe2290b0fd72f1517266c65ad918bb40277ac"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.purityDefect_mul_unitary": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Eq. (26) of 2601.14023v1, equality case: conjugation by a single isometric\nKraus operator (`U† U = 1`) preserves the purity defect.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem purityDefect_mul_unitary : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U ρ : Matrix ι ι ℂ),\n  U.conjTranspose * U = 1 →\n    QatlibQuantumMeasurement.Papers.PurifyRate26.purityDefect (U * ρ * U.conjTranspose) =\n      QatlibQuantumMeasurement.Papers.PurifyRate26.purityDefect ρ",
+    "statement_sha256": "ec55d38de8e67b8ed341452a25903a784d8b7f5bce92354ee5e45db39bfe2d3a"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.purity_le_expected_postState": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "One-step expected purity increase (variance dissipation) for a positive\nsemidefinite state `ρ` with `tr ρ = 1` under any finite Kraus instrument\nsatisfying `∑ i, (V i)† * V i = 1`: `tr(ρ²) ≤ ∑ i, pᵢ tr(ρᵢ²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem purity_le_expected_postState : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype κ] (V : κ → Matrix ι ι ℂ)\n  (ρ : Matrix ι ι ℂ),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      ∑ i, (V i).conjTranspose * V i = 1 →\n        (∀ (i : κ), 0 < (QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb (V i) ρ).re) →\n          (QatlibQuantumMeasurement.Papers.PurifyRate26.purity ρ).re ≤\n            ∑ i,\n              (QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb (V i) ρ).re *\n                (QatlibQuantumMeasurement.Papers.PurifyRate26.purity\n                    (QatlibQuantumMeasurement.Papers.PurifyRate26.postState (V i) ρ)).re",
+    "statement_sha256": "4ae8d5393313cad84b0255599042d79c59493e1907879879a8ef3b2ed7361659"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.purity_mul_unitary": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Eq. (6) of 2601.14023v1, equality case: conjugation by a single isometric\nKraus operator (`U† U = 1`) preserves the purity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem purity_mul_unitary : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U ρ : Matrix ι ι ℂ),\n  U.conjTranspose * U = 1 →\n    QatlibQuantumMeasurement.Papers.PurifyRate26.purity (U * ρ * U.conjTranspose) =\n      QatlibQuantumMeasurement.Papers.PurifyRate26.purity ρ",
+    "statement_sha256": "b2243f5c33b5158529a3fee4de0d642b764ba8800f2457c39662d3d0636bd4f0"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.purity_postState": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Eqs. (3) and (6) of 2601.14023v1: with `p = tr(V ρ V†)`, the purity of the\nnormalized post-measurement state is `p⁻² tr((V ρ V†)²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem purity_postState : ∀ {ι : Type u_1} [inst : Fintype ι] (V ρ : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.PurifyRate26.purity (QatlibQuantumMeasurement.Papers.PurifyRate26.postState V ρ) =\n    (QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb V ρ)⁻¹ ^ 2 *\n      QatlibQuantumMeasurement.Papers.PurifyRate26.purity (V * ρ * V.conjTranspose)",
+    "statement_sha256": "8157a2d06326730b615c22a77470c7c3f709b5e525582066272c7d91da095aab"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.purity_scale": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Purity of a scalar multiple, Eq. (6) of 2601.14023v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem purity_scale : ∀ {ι : Type u_1} [inst : Fintype ι] (c : ℂ) (M : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.PurifyRate26.purity (QatlibQuantumMeasurement.Papers.PurifyRate26.scale c M) =\n    c ^ 2 * QatlibQuantumMeasurement.Papers.PurifyRate26.purity M",
+    "statement_sha256": "2e1cef3ecbe64aa41998bc832e5bbc913b26a551fa4dc2f56d2bcdd48ffc995d"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.scale_apply": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Entrywise formula for `scale`, Eq. (3) of 2601.14023v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem scale_apply : ∀ {ι : Type u_1} (c : ℂ) (M : Matrix ι ι ℂ) (i j : ι),\n  QatlibQuantumMeasurement.Papers.PurifyRate26.scale c M i j = c * M i j",
+    "statement_sha256": "e714ee56374542d4355217f39cef6e8d82458de3c818158d1e72f7f840e411b3"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.scale_mul_scale": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Square of an entrywise scalar multiple.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem scale_mul_scale : ∀ {ι : Type u_1} [inst : Fintype ι] (c : ℂ) (M : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.PurifyRate26.scale c M * QatlibQuantumMeasurement.Papers.PurifyRate26.scale c M =\n    QatlibQuantumMeasurement.Papers.PurifyRate26.scale (c * c) (M * M)",
+    "statement_sha256": "c0603fc3b4c5d5842335615063f82afe95cf50ae76d2201492ed15a713e5e03a"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.sum_outcomeProb_eq_one": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Eqs. (2) and (3) of 2601.14023v1 for a normalized state: the outcome\nprobabilities of one measurement step sum to one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem sum_outcomeProb_eq_one : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype κ] (V : κ → Matrix ι ι ℂ)\n  (ρ : Matrix ι ι ℂ),\n  ∑ i, (V i).conjTranspose * V i = 1 →\n    ρ.trace = 1 → ∑ i, QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb (V i) ρ = 1",
+    "statement_sha256": "81a9ed38e6420227d98ee5d8278fb62ccbd00a296b3fa4bfb234bd02b8d1a8ca"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.sum_outcomeProb_eq_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Eqs. (2) and (3) of 2601.14023v1: under the Kraus completeness relation\n`∑ i, (Vᵢ)† * Vᵢ = 1`, the outcome probabilities `pᵢ = tr(Vᵢ ρ Vᵢ†)` sum to\n`tr ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem sum_outcomeProb_eq_trace : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype κ] (V : κ → Matrix ι ι ℂ)\n  (ρ : Matrix ι ι ℂ),\n  ∑ i, (V i).conjTranspose * V i = 1 → ∑ i, QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb (V i) ρ = ρ.trace",
+    "statement_sha256": "6404087ddce4c24a76686bda82a11b6cf36a444eab301019fa1dcd5d425904ad"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.sum_outcomeProb_mul_purity_postState": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Exact conditional-expectation identity behind the variance-dissipation step\nof Section 3 of 2601.14023v1:\n`∑ i, pᵢ tr(ρᵢ²) = ∑ i, pᵢ⁻¹ tr((Vᵢ ρ Vᵢ†)²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem sum_outcomeProb_mul_purity_postState : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] (V : κ → Matrix ι ι ℂ) (ρ : Matrix ι ι ℂ),\n  (∀ (i : κ), QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb (V i) ρ ≠ 0) →\n    ∑ i,\n        QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb (V i) ρ *\n          QatlibQuantumMeasurement.Papers.PurifyRate26.purity\n            (QatlibQuantumMeasurement.Papers.PurifyRate26.postState (V i) ρ) =\n      ∑ i,\n        (QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb (V i) ρ)⁻¹ *\n          QatlibQuantumMeasurement.Papers.PurifyRate26.purity (V i * ρ * (V i).conjTranspose)",
+    "statement_sha256": "16bee86cbcb45197d56945285f83c8f915297f0c2b110b8dae31dbbb8f0235e3"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.trace_postState": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Eq. (3) of 2601.14023v1: the normalized post-measurement state has unit\ntrace whenever its outcome probability is nonzero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem trace_postState : ∀ {ι : Type u_1} [inst : Fintype ι] (V ρ : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.PurifyRate26.outcomeProb V ρ ≠ 0 →\n    (QatlibQuantumMeasurement.Papers.PurifyRate26.postState V ρ).trace = 1",
+    "statement_sha256": "6108d1a744b0be5091d2ad6a5b27a8c7f78f0dcf83c1b8f70fc3ed4a0890f880"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.trace_scale": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "Trace of an entrywise scalar multiple.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem trace_scale : ∀ {ι : Type u_1} [inst : Fintype ι] (c : ℂ) (M : Matrix ι ι ℂ),\n  (QatlibQuantumMeasurement.Papers.PurifyRate26.scale c M).trace = c * M.trace",
+    "statement_sha256": "9a0a10001f4a2e6d68f7f17f122e59664f01c239f35c9cd96f0b42bd36f378f6"
+  },
+  "QatlibQuantumMeasurement.Papers.PurifyRate26.trace_sum_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
+    "note": "The trace is additive over finite sums of matrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PurifyRate26"
+      }
+    ],
+    "statement": "theorem trace_sum_eq : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] (A : κ → Matrix ι ι ℂ),\n  (∑ i, A i).trace = ∑ i, (A i).trace",
+    "statement_sha256": "9edcf93a95e4f4c041fab09eadbefa3fb467d5183bc35f03390c8a435e01f263"
+  },
   "QatlibQuantumMeasurement.Papers.QinJameson23.mpo_variance_budget": {
     "file": "QatlibQuantumMeasurement/Papers/QinJameson23/CountNoise.lean",
     "module": "QatlibQuantumMeasurement.Papers.QinJameson23.CountNoise",
@@ -8123,6 +8683,390 @@
     ],
     "statement": "theorem fisherMatrix_mul_covarianceMatrix : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ) (q : ℝ),\n  (∀ (i : I), 0 < p i) →\n    0 < q →\n      ∑ i, p i + q = 1 →\n        QatlibQuantumMeasurement.Papers.Rehacek13.fisherMatrix p q *\n            QatlibQuantumMeasurement.Papers.Rehacek13.covarianceMatrix p =\n          1",
     "statement_sha256": "212eb68631904acc8707fe8d8aedada6abe223b61f1711ef7d74b57919bc2b5c"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.hs_sum_right": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/MUBInvariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance",
+    "note": "Additivity of the Hilbert–Schmidt form in its second argument.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem hs_sum_right : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]\n  (s : QatlibQuantumMeasurement.Papers.RehacekInv01.MUBData V) (x : V) {ι : Type u_2} [inst_2 : Fintype ι] (f : ι → V),\n  (s.hs x) (∑ i, f i) = ∑ i, (s.hs x) (f i)",
+    "statement_sha256": "1457358a23f5506dc6a6a03fe54f2df0ea6217316bdbb7e91de10437b4ed6a14"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.hs_sum_smul": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/MUBInvariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance",
+    "note": "Bilinearity of the Hilbert–Schmidt form with respect to a finite linear\ncombination.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem hs_sum_smul : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]\n  (s : QatlibQuantumMeasurement.Papers.RehacekInv01.MUBData V) (x : V) {ι : Type u_2} [inst_2 : Fintype ι] (c : ι → ℝ)\n  (f : ι → V), (s.hs x) (∑ i, c i • f i) = ∑ i, c i * (s.hs x) (f i)",
+    "statement_sha256": "5c768e30eb2bc03f1a78f126f379360fc3d1e380e6a87e3fb94cdd7e106ba6ec"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.hs_sum_smul₂": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/MUBInvariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance",
+    "note": "Bilinearity of the Hilbert–Schmidt form with respect to a doubly indexed finite\nlinear combination.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem hs_sum_smul₂ : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]\n  (s : QatlibQuantumMeasurement.Papers.RehacekInv01.MUBData V) (x : V) (c : Fin (s.d + 1) → Fin s.d → ℝ)\n  (f : Fin (s.d + 1) → Fin s.d → V), (s.hs x) (∑ a, ∑ j, c a j • f a j) = ∑ a, ∑ j, c a j * (s.hs x) (f a j)",
+    "statement_sha256": "baf987123f29e3832dfb5a182baea317644b4ba12acce9bb8cbbd461875c42f9"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.invariant_information": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/MUBInvariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance",
+    "note": "Brukner–Zeilinger invariant information:\n`∑_{a,j} (p_{a,j} - 1/d)² = Tr ρ̄² - 1/d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem invariant_information : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]\n  (s : QatlibQuantumMeasurement.Papers.RehacekInv01.MUBData V),\n  s.IsValid → ∑ a, ∑ j, (s.prob a j - (↑s.d)⁻¹) ^ 2 = (s.hs s.rho) s.rho - (↑s.d)⁻¹",
+    "statement_sha256": "79cb203dc18fa2b86ff57e060804cf1990cf27a0f6e614c3639999da5bb69199"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.purity_sum_rule": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/MUBInvariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance",
+    "note": "Purity sum rule of Eq. (10): `∑_{a,j} p_{a,j}² = Tr ρ̄² + 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem purity_sum_rule : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]\n  (s : QatlibQuantumMeasurement.Papers.RehacekInv01.MUBData V),\n  s.IsValid → ∑ a, ∑ j, s.prob a j ^ 2 = (s.hs s.rho) s.rho + 1",
+    "statement_sha256": "48df56034476940004b558038bf4a3e42917e40aadd7ffc380219eef5ebb7eae"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/MUBInvariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance",
+    "note": "Eqs. (4)–(7): the state reconstructed from the measured probabilities is\n`ρ = ∑_{a,j} p_{a,j} P_{a,j} - 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem reconstruction : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]\n  (s : QatlibQuantumMeasurement.Papers.RehacekInv01.MUBData V),\n  s.IsValid → s.rho = ∑ a, ∑ j, s.prob a j • s.proj a j - s.one",
+    "statement_sha256": "d15509e0b310ccd3ae006339f8d744f1eadd4066df7ebafc1be2cc97bc4fb49e"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.sum_prob": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/MUBInvariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance",
+    "note": "Normalization of the Born probabilities: `∑_{a,j} p_{a,j} = d + 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem sum_prob : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]\n  (s : QatlibQuantumMeasurement.Papers.RehacekInv01.MUBData V), s.IsValid → ∑ a, ∑ j, s.prob a j = ↑s.d + 1",
+    "statement_sha256": "fae4aa3018b5938fd20da6744a677b12240006494102b53c553f752252937a83"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.sum_sq_sub_const": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/MUBInvariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance",
+    "note": "Auxiliary expansion behind Eq. (10) and the Brukner–Zeilinger identity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem sum_sq_sub_const : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] (p : ι → κ → ℝ) (c : ℝ),\n  ∑ a, ∑ b, (p a b - c) ^ 2 =\n    ∑ a, ∑ b, p a b ^ 2 - 2 * c * ∑ a, ∑ b, p a b + ↑(Fintype.card ι) * ↑(Fintype.card κ) * c ^ 2",
+    "statement_sha256": "6cf4eec36ed0d058e7744b99c2875617fab97d4fda80781b19957014d2dfcf09"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekInv01.total_lack_of_information": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekInv01/MUBInvariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance",
+    "note": "Eqs. (1) and (3): the Brukner–Zeilinger total lack of information\n`E = ∑_{a,j} p_{a,j}(1 - p_{a,j})` equals `d - Tr ρ̄²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekInv01"
+      }
+    ],
+    "statement": "theorem total_lack_of_information : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]\n  (s : QatlibQuantumMeasurement.Papers.RehacekInv01.MUBData V),\n  s.IsValid → ∑ a, ∑ j, s.prob a j * (1 - s.prob a j) = ↑s.d - (s.hs s.rho) s.rho",
+    "statement_sha256": "020b29ad63c0037cd2c0f0607316e9750b7aea14f96df1ef5cdd3699a2f27356"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.blochOp_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Trace of `blochOp a` is `2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem blochOp_trace : ∀ (a : QatlibQuantumMeasurement.Papers.RehacekMin04.Vec3),\n  (QatlibQuantumMeasurement.Papers.RehacekMin04.blochOp a).trace = 2",
+    "statement_sha256": "58213b032ef4b05969ab353b806aae395cd39b7db1861b52f3caaad241acda3d"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.bloch_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Eq. (2.11): linear Bloch-vector reconstruction `s = 3 ∑_j p_j a_j`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem bloch_reconstruction : ∀ (s : QatlibQuantumMeasurement.Papers.RehacekMin04.Vec3),\n  3 *\n        ∑ j,\n          QatlibQuantumMeasurement.Papers.RehacekMin04.bornProb s j *\n            (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec j).1 =\n      s.1 ∧\n    3 *\n          ∑ j,\n            QatlibQuantumMeasurement.Papers.RehacekMin04.bornProb s j *\n              (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec j).2.1 =\n        s.2.1 ∧\n      3 *\n          ∑ j,\n            QatlibQuantumMeasurement.Papers.RehacekMin04.bornProb s j *\n              (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec j).2.2 =\n        s.2.2",
+    "statement_sha256": "ee9fdf39749681afe3578dc2be97181e0ea7fb07bba5fcb64cb14af4d1ffa070"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.born_rule": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Eq. (2.10): Born rule for the tetrahedral POVM,\n`Tr(ρ(s) P_j) = (1/4)(1 + a_j · s)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem born_rule : ∀ (s : QatlibQuantumMeasurement.Papers.RehacekMin04.Vec3) (j : Fin 4),\n  (QatlibQuantumMeasurement.Papers.RehacekMin04.rho s *\n        QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM j).trace =\n    ↑(QatlibQuantumMeasurement.Papers.RehacekMin04.bornProb s j)",
+    "statement_sha256": "51aea9a4ed926948cb2a925f4e66a36d36dc484c02c0f4c9124552e512cb55e7"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.rho_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Trace of `rho s` is `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem rho_trace : ∀ (s : QatlibQuantumMeasurement.Papers.RehacekMin04.Vec3),\n  (QatlibQuantumMeasurement.Papers.RehacekMin04.rho s).trace = 1",
+    "statement_sha256": "b264e80d2894e1dde4f543469de366cf1495e28b84a62199295417293ad0d731"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.state_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Eqs. (2.11)–(2.12): exact linear state reconstruction from the four Born\nprobabilities via the dual frame `Q_j = 6 P_j - 1`: `∑_j p_j Q_j = ρ(s)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem state_reconstruction : ∀ (s : QatlibQuantumMeasurement.Papers.RehacekMin04.Vec3),\n  ∑ j,\n      ↑(QatlibQuantumMeasurement.Papers.RehacekMin04.bornProb s j) •\n        QatlibQuantumMeasurement.Papers.RehacekMin04.dualOp j =\n    QatlibQuantumMeasurement.Papers.RehacekMin04.rho s",
+    "statement_sha256": "829432665910952bc20973ee0d21a09a445563b685549ef03351cbaa47beaa7e"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.sum_bornProb": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Normalization of the four Born probabilities: `∑_j p_j = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem sum_bornProb : ∀ (s : QatlibQuantumMeasurement.Papers.RehacekMin04.Vec3),\n  ∑ j, QatlibQuantumMeasurement.Papers.RehacekMin04.bornProb s j = 1",
+    "statement_sha256": "3524ca98c202e2494c40d816ea636aa582947a87cec84eec5c0d848d9f7918cb"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM_complete": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Eq. (2.9): completeness of the minimal tetrahedral POVM, `∑_j P_j = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem tetraPOVM_complete : ∑ j, QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM j = 1",
+    "statement_sha256": "c369bf0b7f9ddba6790f6c0ffbc00740e860aef944593ff210f71d61125d04c3"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM_isHermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Each tetrahedral POVM element is Hermitian (`P_j† = P_j`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem tetraPOVM_isHermitian : ∀ (j : Fin 4), (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM j).IsHermitian",
+    "statement_sha256": "1ea174b711085df9f8b822adbde622064c69818b5175f115cd6668a563a93720"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM_posSemidef": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Eq. (2.9): each tetrahedral POVM element is positive semidefinite.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem tetraPOVM_posSemidef : ∀ (j : Fin 4), (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM j).PosSemidef",
+    "statement_sha256": "57c8ca23883ed619920ccaff05f0bdc66c6663906c78fb2c68b34826cec57663"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM_sq": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Eq. (2.9): each tetrahedral POVM element is rank-one sub-idempotent,\n`P_j² = (1/2) P_j`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem tetraPOVM_sq : ∀ (j : Fin 4),\n  QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM j * QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM j =\n    ↑(1 / 2) • QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM j",
+    "statement_sha256": "d8b917a56df7ec38a18d1b229576870c24a6722cc324b250311b0a0f77d5bc36"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM_trace_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Symmetric informationally complete (SIC) Gram matrix:\n`Tr(P_j P_k) = 1/4` if `j = k` and `1/12` if `j ≠ k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem tetraPOVM_trace_mul : ∀ (j k : Fin 4),\n  (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM j *\n        QatlibQuantumMeasurement.Papers.RehacekMin04.tetraPOVM k).trace =\n    if j = k then 1 / 4 else 1 / 12",
+    "statement_sha256": "ed27c454c546a4538a99910378fcd363c25ab7022e3e0f0e45a250e3363fe5ab"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec_dot": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Eq. (2.5): pairwise inner products of the tetrahedral quartet,\n`a_j · a_k = (4/3) δ_{jk} - 1/3`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem tetraVec_dot : ∀ (j k : Fin 4),\n  QatlibQuantumMeasurement.Papers.RehacekMin04.dot3 (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec j)\n      (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec k) =\n    if j = k then 1 else -(1 / 3)",
+    "statement_sha256": "d7489f2cab9ab40ea4de77ab464441854e79278819d93a4d5b6055b9034fc6e6"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec_frame": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Tight-frame resolution of `ℝ³`: `∑_j (a_j · s) a_j = (4/3) s`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem tetraVec_frame : ∀ (s : QatlibQuantumMeasurement.Papers.RehacekMin04.Vec3),\n  ∑ j,\n        QatlibQuantumMeasurement.Papers.RehacekMin04.dot3 (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec j) s *\n          (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec j).1 =\n      4 / 3 * s.1 ∧\n    ∑ j,\n          QatlibQuantumMeasurement.Papers.RehacekMin04.dot3 (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec j)\n              s *\n            (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec j).2.1 =\n        4 / 3 * s.2.1 ∧\n      ∑ j,\n          QatlibQuantumMeasurement.Papers.RehacekMin04.dot3 (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec j)\n              s *\n            (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec j).2.2 =\n        4 / 3 * s.2.2",
+    "statement_sha256": "53943b660c323584a447a2d272fa0c867702405730d213ef8c51cbfb2c629828"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec_sum_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Eq. (2.7): the four tetrahedral vectors sum to zero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem tetraVec_sum_zero : ∑ j, (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec j).1 = 0 ∧\n  ∑ j, (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec j).2.1 = 0 ∧\n    ∑ j, (QatlibQuantumMeasurement.Papers.RehacekMin04.tetraVec j).2.2 = 0",
+    "statement_sha256": "b9c196acb1ad663bab9a85ba52f700fa928be6aadefe2f9dafbab4289040d5d1"
+  },
+  "QatlibQuantumMeasurement.Papers.RehacekMin04.trace_blochOp_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/RehacekMin04/TetrahedralPOVM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM",
+    "note": "Trace of the product of two Bloch operators:\n`Tr((1 + a · σ)(1 + b · σ)) = 2(1 + a · b)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RehacekMin04"
+      }
+    ],
+    "statement": "theorem trace_blochOp_mul : ∀ (a b : QatlibQuantumMeasurement.Papers.RehacekMin04.Vec3),\n  (QatlibQuantumMeasurement.Papers.RehacekMin04.blochOp a *\n        QatlibQuantumMeasurement.Papers.RehacekMin04.blochOp b).trace =\n    2 * (1 + ↑(QatlibQuantumMeasurement.Papers.RehacekMin04.dot3 a b))",
+    "statement_sha256": "330fd672acad935f1e9e1ac0410b931dc774dfc318f6b53f71bfbd56ac112884"
   },
   "QatlibQuantumMeasurement.Papers.RuleOfThree20.binary_luders_record_law": {
     "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/LudersLikelihood.lean",
@@ -8433,6 +9377,150 @@
     ],
     "statement": "theorem recover : ∀ (a b x y z X Y Z : ℝ),\n  |a| ≤ Real.pi →\n    |b| ≤ Real.pi →\n      QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 2 ≠\n          QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 1 →\n        (QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings b X Y Z =\n            QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z ↔\n          b = a ∧ X = x ∧ Y = y ∧ Z = z ∨ b = -a ∧ X = -x ∧ Y = -y ∧ Z = z)",
     "statement_sha256": "5efc2678ff881faef8068f9d149cb645959251736ccaa7709a0f42bc15a62de3"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner_involutive": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqFourier13/DiscreteFourier.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
+    "note": "Eq. (3) involution property `φ̄̄_B = φ_B`: on `[1 - d, d - 1] \\ {0}`, the\nalias map `n ↦ n - sgn(n) d` is an involution.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SeqFourier13"
+      }
+    ],
+    "statement": "theorem aliasPartner_involutive : ∀ {d : ℕ} {n : ℤ},\n  1 - ↑d ≤ n →\n    n ≤ ↑d - 1 →\n      QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner d\n          (QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner d n) =\n        n",
+    "statement_sha256": "de3520d9fce541ac5472b6d5e5ee640684bbf92f4413d1e35c7b2303166d1fc0"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqFourier13.dirichlet_fin": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqFourier13/DiscreteFourier.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
+    "note": "Specialization of `dirichlet_sum` to indices `a, c : Fin d`:\n`(1 / d) ∑_{b : Fin d} exp (2 π i b (a - c) / d) = δ_{ac}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SeqFourier13"
+      }
+    ],
+    "statement": "theorem dirichlet_fin : ∀ {d : ℕ},\n  0 < d →\n    ∀ (a c : Fin d),\n      (↑d)⁻¹ * ∑ b, QatlibQuantumMeasurement.Papers.SeqFourier13.fourierPhase d (↑↑b * (↑↑a - ↑↑c)) =\n        if a = c then 1 else 0",
+    "statement_sha256": "cd9f035f9a07b39a43375c094283bfe9bc93fad12bb4b28140c69333b1ade6e3"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqFourier13.dirichlet_sum": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqFourier13/DiscreteFourier.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
+    "note": "Discrete Dirichlet-kernel / root-of-unity orthogonality identity behind\nEqs. (4), (15), and (16) of 1303.7154v1:\n`(1 / d) ∑_{b : Fin d} exp (2 π i b k / d) = 1` if `d ∣ k` and `0` otherwise.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SeqFourier13"
+      }
+    ],
+    "statement": "theorem dirichlet_sum : ∀ {d : ℕ},\n  0 < d →\n    ∀ (k : ℤ),\n      (↑d)⁻¹ * ∑ b, QatlibQuantumMeasurement.Papers.SeqFourier13.fourierPhase d (↑↑b * k) = if ↑d ∣ k then 1 else 0",
+    "statement_sha256": "69fdb3ac3d3c0fb939a9f5d639efcb1f6dc737b689af71c418649aca0cb064a9"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqFourier13.dvd_neg_iff_eq_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqFourier13/DiscreteFourier.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
+    "note": "Eq. (17) single-term collapse at `φ_B = 0`: for `a ∈ [1 - d, d - 1]`,\n`d ∣ (-a)` holds if and only if `a = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SeqFourier13"
+      }
+    ],
+    "statement": "theorem dvd_neg_iff_eq_zero : ∀ {d : ℕ}, 0 < d → ∀ {a : ℤ}, 1 - ↑d ≤ a → a ≤ ↑d - 1 → (↑d ∣ -a ↔ a = 0)",
+    "statement_sha256": "1d96fd38bac60a2328d4ae63d4e03f479b435285493c7012cbcb468ca1469c08"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqFourier13.dvd_sub_iff_eq_or_aliasPartner": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqFourier13/DiscreteFourier.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
+    "note": "Eq. (16) two-term alias collapse: for `n, a ∈ [1 - d, d - 1]` with `n ≠ 0`,\n`d ∣ (n - a)` holds if and only if `a = n` or `a = aliasPartner d n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SeqFourier13"
+      }
+    ],
+    "statement": "theorem dvd_sub_iff_eq_or_aliasPartner : ∀ {d : ℕ},\n  0 < d →\n    ∀ {n a : ℤ},\n      1 - ↑d ≤ n →\n        n ≤ ↑d - 1 →\n          1 - ↑d ≤ a →\n            a ≤ ↑d - 1 → (↑d ∣ n - a ↔ a = n ∨ a = QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner d n)",
+    "statement_sha256": "79732c48c0b540fe4d4686add925218c6eed6164ce8968158c3cc808c9d52821"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqFourier13.fourierMatrix_conjTranspose_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqFourier13/DiscreteFourier.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
+    "note": "Eq. (14): left unitarity `U† U = 1` of the Fourier-conjugate basis matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SeqFourier13"
+      }
+    ],
+    "statement": "theorem fourierMatrix_conjTranspose_mul : ∀ {d : ℕ},\n  0 < d →\n    (QatlibQuantumMeasurement.Papers.SeqFourier13.fourierMatrix d).conjTranspose *\n        QatlibQuantumMeasurement.Papers.SeqFourier13.fourierMatrix d =\n      1",
+    "statement_sha256": "21c79a5769564659e02331447f801717edf2fdafa480263d33674c0e40b69ec5"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqFourier13.fourierMatrix_mul_conjTranspose": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqFourier13/DiscreteFourier.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
+    "note": "Eq. (14): right unitarity `U U† = 1` of the Fourier-conjugate basis matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SeqFourier13"
+      }
+    ],
+    "statement": "theorem fourierMatrix_mul_conjTranspose : ∀ {d : ℕ},\n  0 < d →\n    QatlibQuantumMeasurement.Papers.SeqFourier13.fourierMatrix d *\n        (QatlibQuantumMeasurement.Papers.SeqFourier13.fourierMatrix d).conjTranspose =\n      1",
+    "statement_sha256": "3256b8cf8127d6c849ca9bd90dee4e66a66c34e9c83b9c23d215808a0bea31a1"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqFourier13.invMoyalTransform_moyalTransform": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqFourier13/DiscreteFourier.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
+    "note": "Eq. (4) inverts Eq. (1): exact discrete Fourier recovery of the density\nmatrix from its Moyal quasicharacteristic function.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SeqFourier13"
+      }
+    ],
+    "statement": "theorem invMoyalTransform_moyalTransform : ∀ {d : ℕ},\n  0 < d →\n    ∀ (f : Fin d → ℂ) (k : Fin d),\n      QatlibQuantumMeasurement.Papers.SeqFourier13.invMoyalTransform\n          (QatlibQuantumMeasurement.Papers.SeqFourier13.moyalTransform f) k =\n        f k",
+    "statement_sha256": "f756a1321b5714a7086dfd5e5f2d0065d7fe78707c85f7b99a174e517d37dfb5"
+  },
+  "QatlibQuantumMeasurement.Papers.SeqFourier13.invert_characteristic_pair": {
+    "file": "QatlibQuantumMeasurement/Papers/SeqFourier13/DiscreteFourier.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
+    "note": "Closed-form `2 × 2` inversion of Eq. (3) of 1303.7154v1: from the measured\ncharacteristic values `Z₁ = z₁ (a₁₁ x + a₁₂ y)` and `Z₂ = z₂ (a₂₁ x + a₂₂ y)`\nat `(φ_A, φ_B)` and `(φ_A, φ̄_B)`, the two unknown Moyal values `x, y` are\nuniquely recovered whenever `z₁ ≠ 0`, `z₂ ≠ 0`, and `a₁₁ a₂₂ - a₁₂ a₂₁ ≠ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SeqFourier13"
+      }
+    ],
+    "statement": "theorem invert_characteristic_pair : ∀ {z₁ z₂ a₁₁ a₁₂ a₂₁ a₂₂ x y Z₁ Z₂ : ℂ},\n  z₁ ≠ 0 →\n    z₂ ≠ 0 →\n      a₁₁ * a₂₂ - a₁₂ * a₂₁ ≠ 0 →\n        Z₁ = z₁ * (a₁₁ * x + a₁₂ * y) →\n          Z₂ = z₂ * (a₂₁ * x + a₂₂ * y) →\n            x = (a₂₂ * (Z₁ / z₁) - a₁₂ * (Z₂ / z₂)) / (a₁₁ * a₂₂ - a₁₂ * a₂₁) ∧\n              y = (-a₂₁ * (Z₁ / z₁) + a₁₁ * (Z₂ / z₂)) / (a₁₁ * a₂₂ - a₁₂ * a₂₁)",
+    "statement_sha256": "95c5d5eed873e0d79ff6ed6a157a63f83e589aa3b25f2ffe097d8f67c8c4117d"
   },
   "QatlibQuantumMeasurement.Papers.SeqTomog20.dimension_le_record_count": {
     "file": "QatlibQuantumMeasurement/Papers/SeqTomog20/SequentialEffects.lean",
@@ -9863,6 +10951,166 @@
     ],
     "statement": "theorem card_pauli_multiplicities : ∀ (N : ℕ), Fintype.card (QatlibQuantumMeasurement.Papers.Toth10.PauliMultiplicities N) = (N + 2).choose 2",
     "statement_sha256": "208d79cb8633b1687ac4793ac1d71cbc31d236a10bd6573516ad3efce877f906"
+  },
+  "QatlibQuantumMeasurement.Papers.TransportQST25.imAlpha_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/TransportQST25/Inversion.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TransportQST25.Inversion",
+    "note": "Eq. (8a) inverted.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TransportQST25"
+      }
+    ],
+    "statement": "theorem imAlpha_reconstruction : ∀ {gLp gLm gRp gRm dIL IL dIR IR gres a : ℝ},\n  gres ≠ 0 →\n    -4 * gres * a = QatlibQuantumMeasurement.Papers.TransportQST25.derivComboMinus gLp gLm gRp gRm dIL IL dIR IR →\n      a =\n        QatlibQuantumMeasurement.Papers.TransportQST25.imAlpha gres\n          (QatlibQuantumMeasurement.Papers.TransportQST25.derivComboMinus gLp gLm gRp gRm dIL IL dIR IR)",
+    "statement_sha256": "bf0480d95c608c4e478207cae54335f4a5885e183e467b8b1405823c42fa0b89"
+  },
+  "QatlibQuantumMeasurement.Papers.TransportQST25.imAlpha_spec": {
+    "file": "QatlibQuantumMeasurement/Papers/TransportQST25/Inversion.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TransportQST25.Inversion",
+    "note": "Consistency of the closed form of Eq. (8a).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TransportQST25"
+      }
+    ],
+    "statement": "theorem imAlpha_spec : ∀ {gres u : ℝ}, gres ≠ 0 → -4 * gres * QatlibQuantumMeasurement.Papers.TransportQST25.imAlpha gres u = u",
+    "statement_sha256": "f9d27d5c8b691f3ddc9c69970c7e0301795aa92c0326ea1844b4ce0eab432a37"
+  },
+  "QatlibQuantumMeasurement.Papers.TransportQST25.imBeta_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/TransportQST25/Inversion.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TransportQST25.Inversion",
+    "note": "Eq. (8b) inverted.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TransportQST25"
+      }
+    ],
+    "statement": "theorem imBeta_reconstruction : ∀ {gLp gLm gRp gRm dIL IL dIR IR goff b : ℝ},\n  goff ≠ 0 →\n    -4 * goff * b = QatlibQuantumMeasurement.Papers.TransportQST25.derivComboPlus gLp gLm gRp gRm dIL IL dIR IR →\n      b =\n        QatlibQuantumMeasurement.Papers.TransportQST25.imBeta goff\n          (QatlibQuantumMeasurement.Papers.TransportQST25.derivComboPlus gLp gLm gRp gRm dIL IL dIR IR)",
+    "statement_sha256": "03797e0ab989adb25ab2f42c930eadfd55416d60b467285c4ab19ef7b791d8ac"
+  },
+  "QatlibQuantumMeasurement.Papers.TransportQST25.imBeta_spec": {
+    "file": "QatlibQuantumMeasurement/Papers/TransportQST25/Inversion.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TransportQST25.Inversion",
+    "note": "Consistency of the closed form of Eq. (8b).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TransportQST25"
+      }
+    ],
+    "statement": "theorem imBeta_spec : ∀ {goff u : ℝ}, goff ≠ 0 → -4 * goff * QatlibQuantumMeasurement.Papers.TransportQST25.imBeta goff u = u",
+    "statement_sha256": "97f08b6b1c5282fd4ef017daaf2cf8befb4ac63bd5fe638c24e0652ea5ba8e0f"
+  },
+  "QatlibQuantumMeasurement.Papers.TransportQST25.nL_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/TransportQST25/Inversion.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TransportQST25.Inversion",
+    "note": "Eq. (4a) inverted: left occupation from the left current.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "TransportQST25"
+      }
+    ],
+    "statement": "theorem nL_reconstruction : ∀ {gLp gLm r10 r11 IL : ℝ},\n  gLp + gLm ≠ 0 →\n    QatlibQuantumMeasurement.Papers.TransportQST25.currentL gLp gLm r10 r11 = IL → r10 + r11 = (gLp - IL) / (gLp + gLm)",
+    "statement_sha256": "150ac6d425e93778d35272f93d0bef123a166bafdb3b4ce860bbb433111add43"
+  },
+  "QatlibQuantumMeasurement.Papers.TransportQST25.nR_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/TransportQST25/Inversion.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TransportQST25.Inversion",
+    "note": "Eq. (4b) inverted: right occupation from the right current.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "TransportQST25"
+      }
+    ],
+    "statement": "theorem nR_reconstruction : ∀ {gRp gRm r01 r11 IR : ℝ},\n  gRp + gRm ≠ 0 →\n    QatlibQuantumMeasurement.Papers.TransportQST25.currentR gRp gRm r01 r11 = IR → r01 + r11 = (gRp - IR) / (gRp + gRm)",
+    "statement_sha256": "c4e32fb452e8a7654272efa185df0088ecd91b1e578aa0388d15a7a14500279a"
+  },
+  "QatlibQuantumMeasurement.Papers.TransportQST25.populations_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/TransportQST25/Inversion.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TransportQST25.Inversion",
+    "note": "Eqs. (6a)–(6c): unique closed-form recovery of the four populations.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "TransportQST25"
+      }
+    ],
+    "statement": "theorem populations_reconstruction : ∀ {gLp gLm gRp gRm r00 r01 r10 r11 IL IR S : ℝ},\n  gLp + gLm ≠ 0 →\n    gRp + gRm ≠ 0 →\n      QatlibQuantumMeasurement.Papers.TransportQST25.currentL gLp gLm r10 r11 = IL →\n        QatlibQuantumMeasurement.Papers.TransportQST25.currentR gRp gRm r01 r11 = IR →\n          QatlibQuantumMeasurement.Papers.TransportQST25.crossCorr gLp gLm gRp gRm r10 r01 r11 = S →\n            r00 + r01 + r10 + r11 = 1 →\n              r11 = QatlibQuantumMeasurement.Papers.TransportQST25.r11Rec gLp gLm gRp gRm IL IR S ∧\n                r01 = QatlibQuantumMeasurement.Papers.TransportQST25.r01Rec gLp gLm gRp gRm IL IR S ∧\n                  r10 = QatlibQuantumMeasurement.Papers.TransportQST25.r10Rec gLp gLm gRp gRm IL IR S ∧\n                    r00 = QatlibQuantumMeasurement.Papers.TransportQST25.r00Rec gLp gLm gRp gRm IL IR S",
+    "statement_sha256": "bec56ef8acb02d60dd76d0480985febbb868cf34a4a3cd1f0ccf96ee70cf6677"
+  },
+  "QatlibQuantumMeasurement.Papers.TransportQST25.populations_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/TransportQST25/Inversion.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TransportQST25.Inversion",
+    "note": "Uniqueness of the population inversion for Eqs. (6a)–(6c).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "TransportQST25"
+      }
+    ],
+    "statement": "theorem populations_unique : ∀ {gLp gLm gRp gRm r00 r01 r10 r11 r00' r01' r10' r11' IL IR S : ℝ},\n  gLp + gLm ≠ 0 →\n    gRp + gRm ≠ 0 →\n      QatlibQuantumMeasurement.Papers.TransportQST25.currentL gLp gLm r10 r11 = IL →\n        QatlibQuantumMeasurement.Papers.TransportQST25.currentR gRp gRm r01 r11 = IR →\n          QatlibQuantumMeasurement.Papers.TransportQST25.crossCorr gLp gLm gRp gRm r10 r01 r11 = S →\n            r00 + r01 + r10 + r11 = 1 →\n              QatlibQuantumMeasurement.Papers.TransportQST25.currentL gLp gLm r10' r11' = IL →\n                QatlibQuantumMeasurement.Papers.TransportQST25.currentR gRp gRm r01' r11' = IR →\n                  QatlibQuantumMeasurement.Papers.TransportQST25.crossCorr gLp gLm gRp gRm r10' r01' r11' = S →\n                    r00' + r01' + r10' + r11' = 1 → r00 = r00' ∧ r01 = r01' ∧ r10 = r10' ∧ r11 = r11'",
+    "statement_sha256": "35789be1fd0d42ed9fbee181392d8d964f7a6336c646019a58e6feb7d0eb7ee6"
+  },
+  "QatlibQuantumMeasurement.Papers.TransportQST25.r11_from_crossCorr": {
+    "file": "QatlibQuantumMeasurement/Papers/TransportQST25/Inversion.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TransportQST25.Inversion",
+    "note": "Eq. (5) inverted: `r11 = S_LR / (Γ_L Γ_R) + n_L n_R`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "TransportQST25"
+      }
+    ],
+    "statement": "theorem r11_from_crossCorr : ∀ {gLp gLm gRp gRm r10 r01 r11 S : ℝ},\n  (gLp + gLm) * (gRp + gRm) ≠ 0 →\n    QatlibQuantumMeasurement.Papers.TransportQST25.crossCorr gLp gLm gRp gRm r10 r01 r11 = S →\n      r11 = S / ((gLp + gLm) * (gRp + gRm)) + (r10 + r11) * (r01 + r11)",
+    "statement_sha256": "f79ca70b9fc7a7406cad215d797ffe5716ccf0c8071560c268867617fd1a142d"
+  },
+  "QatlibQuantumMeasurement.Papers.TransportQST25.reconstruction_reproduces": {
+    "file": "QatlibQuantumMeasurement/Papers/TransportQST25/Inversion.lean",
+    "module": "QatlibQuantumMeasurement.Papers.TransportQST25.Inversion",
+    "note": "Consistency of Eqs. (6a)–(6c): reconstructed populations reproduce `I_L`,\n`I_R`, `S_LR` and trace one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "TransportQST25"
+      }
+    ],
+    "statement": "theorem reconstruction_reproduces : ∀ {gLp gLm gRp gRm IL IR S : ℝ},\n  gLp + gLm ≠ 0 →\n    gRp + gRm ≠ 0 →\n      QatlibQuantumMeasurement.Papers.TransportQST25.currentL gLp gLm\n            (QatlibQuantumMeasurement.Papers.TransportQST25.r10Rec gLp gLm gRp gRm IL IR S)\n            (QatlibQuantumMeasurement.Papers.TransportQST25.r11Rec gLp gLm gRp gRm IL IR S) =\n          IL ∧\n        QatlibQuantumMeasurement.Papers.TransportQST25.currentR gRp gRm\n              (QatlibQuantumMeasurement.Papers.TransportQST25.r01Rec gLp gLm gRp gRm IL IR S)\n              (QatlibQuantumMeasurement.Papers.TransportQST25.r11Rec gLp gLm gRp gRm IL IR S) =\n            IR ∧\n          QatlibQuantumMeasurement.Papers.TransportQST25.crossCorr gLp gLm gRp gRm\n                (QatlibQuantumMeasurement.Papers.TransportQST25.r10Rec gLp gLm gRp gRm IL IR S)\n                (QatlibQuantumMeasurement.Papers.TransportQST25.r01Rec gLp gLm gRp gRm IL IR S)\n                (QatlibQuantumMeasurement.Papers.TransportQST25.r11Rec gLp gLm gRp gRm IL IR S) =\n              S ∧\n            QatlibQuantumMeasurement.Papers.TransportQST25.r00Rec gLp gLm gRp gRm IL IR S +\n                    QatlibQuantumMeasurement.Papers.TransportQST25.r01Rec gLp gLm gRp gRm IL IR S +\n                  QatlibQuantumMeasurement.Papers.TransportQST25.r10Rec gLp gLm gRp gRm IL IR S +\n                QatlibQuantumMeasurement.Papers.TransportQST25.r11Rec gLp gLm gRp gRm IL IR S =\n              1",
+    "statement_sha256": "2d3f3ae30c858cfe7e897cad2a4c37fe57bf323437390071507f1326346f3f1d"
   },
   "QatlibQuantumMeasurement.Papers.VargasFSM24.normSq_add_sub_normSq": {
     "file": "QatlibQuantumMeasurement/Papers/VargasFSM24/PairedBorn.lean",
