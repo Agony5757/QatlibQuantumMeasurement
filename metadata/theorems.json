@@ -708,6 +708,422 @@
     "statement": "theorem trace_mic : ∀ {ι : Type u_1} {α : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype α] (M : α → Matrix ι ι ℂ),\n  (∀ (a : α), (M a).trace ≠ 0) →\n    ∑ a, M a = 1 → ∀ (A : Matrix ι ι ℂ), (QatlibQuantumMeasurement.Papers.Acharya25.mic M A).trace = A.trace",
     "statement_sha256": "62b7cbe44e61613f243e424b982b2200a8e787f99726e0fe9390ac3b1be5bb5e"
   },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.aOptimality_min_iff_max_gain": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "A-optimality selection criterion equivalence (Eq. (15)): minimizing the updated objective\n`K₀ - gain(a)` over candidate axes `a` is equivalent to maximizing the nonnegative gain\n`gain(a)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem aOptimality_min_iff_max_gain : ∀ {K0 g1 g2 : ℝ}, K0 - g1 ≤ K0 - g2 ↔ g2 ≤ g1",
+    "statement_sha256": "4c064b373d48a7a281b4dab7b219e9aa8de2146ef70d95d0fae12227c4cbca9f"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.aOptimality_trace_reduction": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Trace reduction formula for the A-optimality objective `K̃_{n+1} = tr[H F̃_{n+1}⁻¹]`\n(Eqs. (14)–(15)): updating `F̃_n` by a rank-1 Fisher term `c a aᵀ` decreases the trace\nobjective by exactly `c · tr[H F̃_n⁻¹ (a aᵀ) F̃_n⁻¹] / (1 + c · aᵀ F̃_n⁻¹ a)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem aOptimality_trace_reduction : ∀ {n : ℕ} (H Finv : Matrix (Fin n) (Fin n) ℝ) (a : Fin n → ℝ) (c alpha : ℝ),\n  (H *\n        (Finv -\n          (c / (1 + c * alpha)) • (Finv * QatlibQuantumMeasurement.Papers.AdaptQubit12.rankOneMat a * Finv))).trace =\n    (H * Finv).trace -\n      c / (1 + c * alpha) * (H * (Finv * QatlibQuantumMeasurement.Papers.AdaptQubit12.rankOneMat a * Finv)).trace",
+    "statement_sha256": "4adecfd8e55862fb5c2a178f3d6d826e4f10a522d751bfabee8ee1c98b8320ae"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.adaptive_beats_nonadaptive_scaling": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Asymptotic scaling comparison (Sec. I & II.D): for every `N ≥ 1`, adaptive `N⁻¹` scaling\ndominates nonadaptive `N⁻³/⁴` scaling, recorded algebraically as `N⁻¹ ≤ N⁻³/⁴` via\n`(1/N)^4 ≤ (1/N)^3`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem adaptive_beats_nonadaptive_scaling : ∀ {N : ℝ}, 1 ≤ N → (1 / N) ^ 4 ≤ (1 / N) ^ 3",
+    "statement_sha256": "75754ce0c0e0556bcb19b783bc2a88a543506abf47eb9c101ceed925ed7975d6"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbMinus_eq_neg_axis": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Axis-flip symmetry: `p_-(a|s) = p_+(-a|s)` (Eq. (16)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem bornProbMinus_eq_neg_axis : ∀ (a s : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbMinus a s =\n    QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbPlus (fun i => -a i) s",
+    "statement_sha256": "94d79c2b8846909f30beef43d03cd09f178457bbad2106c5e8ae3222e5e47609"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProb_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Nonnegativity of Born probabilities on the Bloch ball (`‖a‖² = 1`, `‖s‖² ≤ 1`) (Eq. (16)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem bornProb_nonneg : ∀ {a s : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 a = 1 →\n    QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s ≤ 1 →\n      0 ≤ QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbPlus a s ∧\n        0 ≤ QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbMinus a s",
+    "statement_sha256": "42e22a77823f39bdefac603c8ad897cfd21eac4029dc4bf68d91738ad4fb5c22"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProb_pos_interior": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Strict positivity of Born probabilities on the interior Bloch ball (`‖s‖² < 1`, Sec. II.D):\n`0 < p_+(a|s)` and `0 < p_-(a|s)`, ensuring `1 - (a · s)² > 0` so the Fisher matrix is finite.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem bornProb_pos_interior : ∀ {a s : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 a = 1 →\n    QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s < 1 →\n      0 < QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbPlus a s ∧\n        0 < QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbMinus a s",
+    "statement_sha256": "bacaa51c8063d8e94f9f9ab6ead0ede738b759f5a063c4d80c06e53229f7bcca"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProb_sum_eq_one": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Normalization of the binary projective measurement: `p_+(a|s) + p_-(a|s) = 1` (Eq. (16)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem bornProb_sum_eq_one : ∀ (a s : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbPlus a s +\n      QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbMinus a s =\n    1",
+    "statement_sha256": "6fcb3fcca15d7320b6b1a4c424b0a74cb54bd389a644b97f3a7f18d9964496c7"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_comm": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Symmetry of the 3D inner product: `u · v = v · u`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem dot3_comm : ∀ (u v : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3 u v = QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3 v u",
+    "statement_sha256": "7630719150b64504826a82720eeedf9ea6551868d1d7d97806d6bcfa2d34565b"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_sq_le_normSq3_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Cauchy–Schwarz inequality on `ℝ³`: `(u · v)² ≤ ‖u‖² · ‖v‖²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem dot3_sq_le_normSq3_mul : ∀ (u v : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3 u v ^ 2 ≤\n    QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 u * QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 v",
+    "statement_sha256": "2f2025fb5691d4bff69e85776ded24ab9f85da979f8dfb55c742471ed0eb9ce7"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_sq_le_of_unit_axis": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "For a valid Bloch vector (`‖s‖² ≤ 1`) and unit measurement axis (`‖a‖² = 1`),\n`(a · s)² ≤ ‖s‖² ≤ 1` and `|a · s| ≤ 1` (Eq. (16)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem dot3_sq_le_of_unit_axis : ∀ {a s : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 a = 1 →\n    QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3 a s ^ 2 ≤ QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s",
+    "statement_sha256": "e0727182fc0051cd3a12853937eca397e87b9872456400af30fb7252de9bddbd"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.four_mul_bornProb_prod": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Product identity for binary projective outcomes:\n`4 · p_+(a|s) · p_-(a|s) = 1 - (a · s)²` (denominator of the 1-qubit Fisher matrix, Eq. (12)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem four_mul_bornProb_prod : ∀ (a s : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n  4 * QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbPlus a s *\n      QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbMinus a s =\n    1 - QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3 a s ^ 2",
+    "statement_sha256": "cb639ea9fdff33dce79c5aa2663c57c158084dee2497589a7586555feb16ffb8"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_eq_zero_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Separation `Δ_HS(s, s') = 0 → s = s'` (Eq. (18)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem lossHS_eq_zero_iff : ∀ (s s' : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS s s' = 0 ↔ s = s'",
+    "statement_sha256": "1a30d3707a5bbe5138e92c616a50c3ce2aba1a60043c440768a901865ae0dc7a"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_le_lossIF": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "General comparison between Hilbert–Schmidt loss and infidelity on the Bloch ball\n(Eqs. (18) and (20)): `Δ_HS(s, s') ≤ Δ_IF(s, s')` for all `‖s‖² ≤ 1`, `‖s'‖² ≤ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem lossHS_le_lossIF : ∀ {s s' : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s ≤ 1 →\n    QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s' ≤ 1 →\n      QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS s s' ≤\n        QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF s s'",
+    "statement_sha256": "5a2836718d9778989ffe71c12fbb876750e5c603c27539f9b25aff5304653e1c"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Nonnegativity of `Δ_HS(s, s')` (Eq. (18)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem lossHS_nonneg : ∀ (s s' : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n  0 ≤ QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS s s'",
+    "statement_sha256": "6f387befa1fa6c5cd48f0e1fde76943e49cdc6b4196b5bcb05d337ea58228d2e"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_self": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Zero-on-diagonal property `Δ_HS(s, s) = 0` (Eq. (18)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem lossHS_self : ∀ (s : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS s s = 0",
+    "statement_sha256": "d4820affcc780a12ced5fd99c1543c6e2c75b42a8a2c4a5fb331a75de3054543"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_symm": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Symmetry `Δ_HS(s, s') = Δ_HS(s', s)` (Eq. (18)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem lossHS_symm : ∀ (s s' : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS s s' = QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS s' s",
+    "statement_sha256": "2f074a76457b12c936f34b8a1e29b56f56dfea28be5b4716b4dfdd9c6ecf0872"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_eq_lossHS_pure": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Pure-state coincidence of the two 1-qubit loss functions (Eqs. (18) and (20)):\nwhen `‖s‖² = ‖s'‖² = 1`, `Δ_IF(s, s') = Δ_HS(s, s') = (1 - s · s') / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem lossIF_eq_lossHS_pure : ∀ {s s' : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s = 1 →\n    QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s' = 1 →\n      QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF s s' =\n        QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS s s'",
+    "statement_sha256": "4d2d37832ca30097bd4d803197ce248e32f3a64296aa48612c99e0946853b2ca"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Nonnegativity of 1-qubit infidelity on the Bloch ball (`‖s‖² ≤ 1`, `‖s'‖² ≤ 1`)\n(Eq. (20)): proved from the 4D Cauchy–Schwarz inequality on `(s, √(1 - ‖s‖²))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem lossIF_nonneg : ∀ {s s' : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s ≤ 1 →\n    QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s' ≤ 1 →\n      0 ≤ QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF s s'",
+    "statement_sha256": "db42018a50c39b7fbbeacf21e1b1bd3b62378511ff3d6df943da00e6ebdef639"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_self": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Zero-on-diagonal property of infidelity for valid Bloch vectors: `Δ_IF(s, s) = 0`\n(Eq. (20)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem lossIF_self : ∀ {s : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s ≤ 1 →\n    QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF s s = 0",
+    "statement_sha256": "c2da57795dd45d7bbd376a07dfd72863af0e6548711f4f7f1bc493fb670be065"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_symm": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Symmetry of 1-qubit infidelity: `Δ_IF(s, s') = Δ_IF(s', s)` (Eq. (20)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem lossIF_symm : ∀ (s s' : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF s s' = QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF s' s",
+    "statement_sha256": "fffe42f1bc32cf171251a6f4b9d5a4260b90b41e11fc004e5ee9bff616204098"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Nonnegativity of the squared Bloch norm: `0 ≤ ‖u‖²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem normSq3_nonneg : ∀ (u : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n  0 ≤ QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 u",
+    "statement_sha256": "738e685dd512daeae7dc31209992c2cc39f83cf3b2c887ad91ff91407b991a2a"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.sherman_morrison_right_inv": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Sherman–Morrison rank-1 update identity (algebraic core of the analytic A-optimality\ncriterion, Eqs. (14)–(15) & Sec. III): if `F * Finv = 1` and `1 + c * (aᵀ Finv a) ≠ 0`, then\n`Finv - (c / (1 + c * (aᵀ Finv a))) • (Finv * (a aᵀ) * Finv)` is the right inverse of\n`F + c • (a aᵀ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem sherman_morrison_right_inv : ∀ {n : ℕ} (F Finv : Matrix (Fin n) (Fin n) ℝ) (a : Fin n → ℝ) (c : ℝ),\n  F * Finv = 1 →\n    1 + c * ∑ i, ∑ j, a i * Finv i j * a j ≠ 0 →\n      (F + c • QatlibQuantumMeasurement.Papers.AdaptQubit12.rankOneMat a) *\n          (Finv -\n            (c / (1 + c * ∑ i, ∑ j, a i * Finv i j * a j)) •\n              (Finv * QatlibQuantumMeasurement.Papers.AdaptQubit12.rankOneMat a * Finv)) =\n        1",
+    "statement_sha256": "2fa8187c57a378a41f086fbc8bd4b1e643b1bfe787b85d0724eb7a22402c33d8"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_quadForm": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Quadratic form of the single-trial Fisher matrix:\n`vᵀ F(a, s) v = (a · v)² / (1 - (a · s)²)` (Eq. (12)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem singleFisher_quadForm : ∀ (a s v : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n  ∑ i, ∑ j, v i * QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher a s i j * v j =\n    QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3 a v ^ 2 /\n      (1 - QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3 a s ^ 2)",
+    "statement_sha256": "a6ebda18903a64b62a7091bb23131618afb67d084c0f69db3f7bd5dfaff9a5d4"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_quadForm_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Positive semidefiniteness of the single-trial Fisher matrix on the interior Bloch ball\n(`‖a‖² = 1`, `‖s‖² < 1`): `vᵀ F(a, s) v ≥ 0` for all `v ∈ ℝ³` (Eq. (12)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem singleFisher_quadForm_nonneg : ∀ {a s : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 a = 1 →\n    QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s < 1 →\n      ∀ (v : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec),\n        0 ≤ ∑ i, ∑ j, v i * QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher a s i j * v j",
+    "statement_sha256": "ab3db0d1e59dae4f38ee48bdf713424081587ca024e1f1b1347b54da0cdf8136"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Trace of the single-trial Fisher matrix: for a unit measurement axis `‖a‖² = 1`,\n`tr F(a, s) = 1 / (1 - (a · s)²) ≥ 1` (Eq. (12)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem singleFisher_trace : ∀ {a s : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 a = 1 →\n    (QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher a s).trace =\n      1 / (1 - QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3 a s ^ 2)",
+    "statement_sha256": "dc9a4b66d003904d754091e4fe4a493355e472b3749a1961bac6d28215c75c98"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_trace_bounds": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptQubit12/AdaptiveQubitDesign.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign",
+    "note": "Radial amplification of the single-trial Fisher trace: for `‖a‖² = 1` and `‖s‖² < 1`,\n`1 ≤ tr F(a, s) ≤ 1 / (1 - ‖s‖²)`, with equality at `a ⊥ s` (lower) and `a ∥ s` (upper)\n(Eq. (12)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptQubit12"
+      }
+    ],
+    "statement": "theorem singleFisher_trace_bounds : ∀ {a s : QatlibQuantumMeasurement.Papers.AdaptQubit12.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 a = 1 →\n    QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s < 1 →\n      1 ≤ (QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher a s).trace ∧\n        (QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher a s).trace ≤\n          1 / (1 - QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3 s)",
+    "statement_sha256": "70edc1dfa2c33d946b6cde6f2f06258ec983417862f8c8aa42a0b924d7886425"
+  },
   "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomial_variance_le": {
     "file": "QatlibQuantumMeasurement/Papers/AdaptiveQubit13/BinomialVariance.lean",
     "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance",
@@ -2631,6 +3047,294 @@
     "statement": "theorem projected_reconstruction_error : ∀ {V : Type u_1} {W : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℝ V] [inst_2 : AddCommGroup W]\n  [inst_3 : Module ℝ W] (M : V →ₗ[ℝ] W) (L : W →ₗ[ℝ] V),\n  Function.LeftInverse ⇑L ⇑M → ∀ (ρ : V) (f : W), M (ρ - L f) = (M ∘ₗ L) (M ρ - f)",
     "statement_sha256": "56097cf563a39b1060f9f2b9932d51f2c6646752ee0910d9da1a954dbc8e0f7c"
   },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb.le_one": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "In a distribution `P_C = (p_1, ..., p_k)` every probability is at most one, the bound used\nfor the range `E_rho : C -> [0, ln n]` of the contextual entropy.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem le_one : ∀ {ι : Type u_1} [inst : Fintype ι] {p : ι → ℝ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb p → ∀ (i : ι), p i ≤ 1",
+    "statement_sha256": "ab3d9a12ae5643805468f84bad97b4b8d091fb1ca1daa67170ae0c333182be7c"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_eq_zero_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "The binary entropy vanishes exactly for deterministic distributions, `H(x) = 0` iff\n`x = 0` or `x = 1`; this is the purity criterion `E_rho(C_rho) = 0` of the section\n'Pure states'.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem binaryEntropy_eq_zero_iff : ∀ {x : ℝ}, 0 ≤ x → x ≤ 1 → (QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy x = 0 ↔ x = 0 ∨ x = 1)",
+    "statement_sha256": "938f1837cd7ed2b2f251e1ce6a711423c083ac650eae298413c78fc26df7854b"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "Nonnegativity of the binary entropy on `[0,1]`, the contextual entropy of the binary\ncontext `(P_i, 1 - P_i)` of Step 2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem binaryEntropy_nonneg : ∀ {x : ℝ}, 0 ≤ x → x ≤ 1 → 0 ≤ QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy x",
+    "statement_sha256": "507af4d315aa17afa65035293b63c98fe6fd5e4eb5ee888aced899fecd91052f"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_symm": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "Symmetry `H(x) = H(1-x)` of the binary entropy: solving `E_rho(C_i) = -x ln x\n- (1-x) ln(1-x)` in Step 2 of the reconstruction yields the two candidates `c_i` and\n`1 - c_i`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem binaryEntropy_symm : ∀ (x : ℝ),\n  QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy (1 - x) =\n    QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy x",
+    "statement_sha256": "959f48619ca5831b4c5eee11e24dbfdc490f2f68b0b4ea810aa332ff32bcd7d9"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_born": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "Definition of the contextual entropy of a state in a context:\n`E_rho(C) = H(tr(rho P_1), ..., tr(rho P_k))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem contextualEntropy_born : ∀ {n : ℕ} {κ : Type u_1} [inst : Fintype κ] (ρ : Matrix (Fin n) (Fin n) ℂ) (P : κ → Matrix (Fin n) (Fin n) ℂ),\n  (QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun i =>\n      QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ (P i)) =\n    QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy fun i =>\n      QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ (P i)",
+    "statement_sha256": "5cb7ac5176338ea1299d97aee46e212fb7f63d9f1304d205f612dc64c64f091f"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_concave": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "Concavity of the contextual entropy in the Born probability vector:\n`E(lam p + (1-lam) q) >= lam E(p) + (1-lam) E(q)` for `lam` in `[0,1]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem contextualEntropy_concave : ∀ {κ : Type u_1} [inst : Fintype κ] {p q : κ → ℝ} {lam : ℝ},\n  (∀ (i : κ), 0 < p i) →\n    (∀ (i : κ), 0 < q i) →\n      ∑ i, p i = 1 →\n        ∑ i, q i = 1 →\n          0 ≤ lam →\n            lam ≤ 1 →\n              lam * QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy p +\n                  (1 - lam) * QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy q ≤\n                QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun i => lam * p i + (1 - lam) * q i",
+    "statement_sha256": "18f15dc6705249dd541d53b972d52ee8b95bdbba101763a6c34de6e1d7776f48"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_diagonal_eq_vonNeumann": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "Von Neumann entropy from contextual entropy: on a context in which the state is diagonal,\n`E_rho(C_rho) = H(lam_1, ..., lam_n) = S(rho)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem contextualEntropy_diagonal_eq_vonNeumann : ∀ {ι : Type u_1} [inst : Fintype ι] (lam : ι → ℝ),\n  QatlibQuantumMeasurement.Papers.ContextEnt12.vonNeumannEntropy lam =\n    QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy lam",
+    "statement_sha256": "0d207eb3d8719efb691c3178901cbe08b9f86c6e2cfc14d52393c42623085a22"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_le_log_card": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "`E_rho(C) <= ln k` for a context with `k` outcomes: the upper bound of\n`E_rho : C -> [0, ln n]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem contextualEntropy_le_log_card : ∀ {κ : Type u_1} [inst : Fintype κ] [Nonempty κ] {p : κ → ℝ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb p →\n    QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy p ≤ Real.log ↑(Fintype.card κ)",
+    "statement_sha256": "01bb032aae1c058800dfb636d402bfe4e2ec00ef4b2f9972b8fb9a34797baf2d"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "`E_rho(C) >= 0`: the lower bound of the contextual entropy range `E_rho : C -> [0, ln n]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem contextualEntropy_nonneg : ∀ {κ : Type u_1} [inst : Fintype κ] {p : κ → ℝ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb p →\n    0 ≤ QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy p",
+    "statement_sha256": "53069cc45ba95cf09d84bfca541ce829c8b6735882583223ca2d5ff841284da2"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.diagonalState_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "Reconstruction uniqueness in a maximal context: two states diagonal in the same context,\n`rho = sum_i lam_i P_i` and `sigma = sum_i mu_i P_i`, coincide when their spectra agree\n(Step 1 of the mixed-state reconstruction).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem diagonalState_unique : ∀ {κ : Type u_1} {M : Type u_2} [inst : Fintype κ] [inst_1 : AddCommMonoid M] [inst_2 : Module ℝ M] (P : κ → M)\n  {lam mu : κ → ℝ},\n  (∀ (i : κ), lam i = mu i) →\n    QatlibQuantumMeasurement.Papers.ContextEnt12.diagonalState P lam =\n      QatlibQuantumMeasurement.Papers.ContextEnt12.diagonalState P mu",
+    "statement_sha256": "e3a334d097ea98d59acf7d9e7e33c742dd5d3d6076a8c5511e2422ccb264840c"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_from_coarse_graining": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "Compatible coarse-grained contexts determine the state: if two probability assignments\nagree on every coarse-graining `S -> sum_{i in S} p_i`, then `p = q` (uniqueness of the\nreconstruction from compatible context data).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem reconstruction_from_coarse_graining : ∀ {ι : Type u_1} [Fintype ι] {p q : ι → ℝ}, (∀ (S : Finset ι), ∑ i ∈ S, p i = ∑ i ∈ S, q i) → p = q",
+    "statement_sha256": "5c34eaf0e78163a2f9a4c4cf1eb64f1a4cad33b3e0482110e9c4ee2f5d1e97fe"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_top_row_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "Step 3(a) of the reconstruction algorithm: if the top-row values `c_i` with\n`0 <= c_i <= 1/2` already sum to one, the only spectrum `lam_i` with `lam_i = c_i` or\n`lam_i = 1 - c_i` and `sum_i lam_i = 1` is `lam = c`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem reconstruction_top_row_unique : ∀ {ι : Type u_1} [inst : Fintype ι] {c lam : ι → ℝ},\n  (∀ (i : ι), 0 ≤ c i) →\n    (∀ (i : ι), c i ≤ 1 / 2) → (∀ (i : ι), lam i = c i ∨ lam i = 1 - c i) → ∑ i, c i = 1 → ∑ i, lam i = 1 → lam = c",
+    "statement_sha256": "7b5a8d42f593df011084ad0e5ed80bbc96a1a352aa8b8859b555cb4c14b3a174"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.relativeEntropy_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "Gibbs' inequality `0 <= D(p||q)`: the relative entropy of probability distributions is\nnonnegative when `q` has full support.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem relativeEntropy_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] {p q : ι → ℝ},\n  (∀ (i : ι), 0 ≤ p i) →\n    (∀ (i : ι), 0 < q i) →\n      ∑ i, p i = 1 → ∑ i, q i = 1 → 0 ≤ QatlibQuantumMeasurement.Papers.ContextEnt12.relativeEntropy p q",
+    "statement_sha256": "7e9502f66c2d888b1888fb41211f9d34d5044cdc6b74a8707ec470498f8d46b6"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_concave": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "Concavity of the Shannon entropy (hence of the contextual entropy as a function of the\nstate): `H(lam p + (1-lam) q) >= lam H(p) + (1-lam) H(q)` for `lam` in `[0,1]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem shannonEntropy_concave : ∀ {ι : Type u_1} [inst : Fintype ι] {p q : ι → ℝ} {lam : ℝ},\n  (∀ (i : ι), 0 < p i) →\n    (∀ (i : ι), 0 < q i) →\n      ∑ i, p i = 1 →\n        ∑ i, q i = 1 →\n          0 ≤ lam →\n            lam ≤ 1 →\n              lam * QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy p +\n                  (1 - lam) * QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy q ≤\n                QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy fun i => lam * p i + (1 - lam) * q i",
+    "statement_sha256": "c68bbe382d5b8bffaea3fd436ccd082aa89c39ff7f237a9a17609da2034db42d"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_le_log_card": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "MaxEnt upper bound of the contextual entropy range: a distribution on `k` outcomes has\nShannon entropy at most `ln k` (the upper end of `E_rho : C -> [0, ln n]`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem shannonEntropy_le_log_card : ∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] {p : ι → ℝ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb p →\n    QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy p ≤ Real.log ↑(Fintype.card ι)",
+    "statement_sha256": "37d027531a050f3c2bebf3e593123aee1e7804c96eb7f712430e664648ad1275"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_le_neg_sum_log": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "Gibbs' inequality in entropy form: `H(p) <= -sum_i p_i ln q_i` for a full-support\nprobability distribution `q` (the MaxEnt optimality inequality).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem shannonEntropy_le_neg_sum_log : ∀ {ι : Type u_1} [inst : Fintype ι] {p q : ι → ℝ},\n  (∀ (i : ι), 0 ≤ p i) →\n    (∀ (i : ι), 0 < q i) →\n      ∑ i, p i = 1 →\n        ∑ i, q i = 1 → QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy p ≤ -∑ i, p i * Real.log (q i)",
+    "statement_sha256": "f6d877190e1ec730008399d3cf5366bdc701ea9929c7f95f0e7e99932556cc5f"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "Nonnegativity of the Shannon entropy, `0 <= H(P_C)` for every probability distribution:\nthe lower bound of the contextual entropy range `E_rho : C -> [0, ln n]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem shannonEntropy_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] {p : ι → ℝ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb p →\n    0 ≤ QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy p",
+    "statement_sha256": "b2edb0f5fbe3e8b68a7db833ebf9dd8b2ddfeb231a9847e2fdecc04de9647b6c"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_uniform": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "The uniform distribution saturates the MaxEnt bound `ln k` and hence maximises the\nShannon (contextual) entropy on `k` outcomes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem shannonEntropy_uniform : ∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι],\n  (QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy fun x => 1 / ↑(Fintype.card ι)) =\n    Real.log ↑(Fintype.card ι)",
+    "statement_sha256": "2c6f0e1f1906833c6a43d77b537c277ec456c2d6bf39171260b4aab40e8e05cf"
+  },
   "QatlibQuantumMeasurement.Papers.CramerMPS10.energy_ge_gap_mul_infidelity": {
     "file": "QatlibQuantumMeasurement/Papers/CramerMPS10/FidelityWitness.lean",
     "module": "QatlibQuantumMeasurement.Papers.CramerMPS10.FidelityWitness",
@@ -2741,6 +3445,550 @@
     "statement": "theorem sum_tetraEffect : ∑ i, QatlibQuantumMeasurement.Papers.DeBurgh08.tetraEffect i = 1",
     "statement_sha256": "fd01b7000bb3495e62866eb4acee5d5e738472e361cc05d16b03ab380981ce8d"
   },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_le_one": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "The cloning factor `d_+^{(s)}/d_+^{(k)}` never exceeds one for `d ≥ 1`: the\nsingle-site fidelity `(s+1+j)/(d+s+j)` of Eq. (7) is at most unit.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem cloningFactor_le_one : ∀ {d : ℕ}, 1 ≤ d → ∀ (s k : ℕ), QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor d s k ≤ 1",
+    "statement_sha256": "b12d17f08939f0a4d91258ec88ce7e434eeb707bcaa10dc5bae67ecdbe2501c2"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "The cloning factor `d_+^{(s)}/d_+^{(k)}` of Eq. (7) is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem cloningFactor_nonneg : ∀ (d s k : ℕ), 0 ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor d s k",
+    "statement_sha256": "f5a03dc12a6592818aa42e486489fe6903eb9f4d3b6b34d1c635edc93b6deb7e"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_self": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "`UClon_{k,k}` is the identity on `(H^{⊗k})_+`: the cloning factor `d_+^{(k)}/d_+^{(k)}`\nof Eq. (7) equals one, as noted after Eq. (6).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem cloningFactor_self : ∀ (d s : ℕ), QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor d s s = 1",
+    "statement_sha256": "67d4df50f4c8b53da02c62af202a99a017f9392aed769a2d3a44fa520805f7c0"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_succ": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "Telescoping step of the ratio `d_+^{(s)}/d_+^{(k)}`: for `s ≤ k`,\n`d_+^{(s)}/d_+^{(k+1)} = (d_+^{(s)}/d_+^{(k)}) · (k+1)/(d+k)`, the recursion behind\nthe fidelity `F_{M,k} = d_+^{(M)}/d_+^{(M+k)}` of Eq. (5) and the cloning channel (7).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem cloningFactor_succ : ∀ {d s k : ℕ},\n  s ≤ k →\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor d s (k + 1) =\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor d s k * ((↑k + 1) / (↑d + ↑k))",
+    "statement_sha256": "1eb6fa2a5789f342f7aa3c73c6248f28b209c0eb5e59b550cb4460784c3434a6"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.corollary1_trace_distance": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "Corollary 1 (Eq. (11)): with `ρ̃ = U^{MeasPrep}_{M,M}(ρ)` one has\n`‖ρ^{(k)} − ρ̃^{(k)}‖₁ ≤ ‖U^{MeasPrep}_{M,k} − Tr_{M−k}‖_⋄ ≤ 2k(d+k−1)/(M+d)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem corollary1_trace_distance : ∀ {d M k : ℕ} (ε δ : ℝ),\n  ε ≤ δ →\n    δ ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M →\n      ε ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.deFinettiErrorBound d k M",
+    "statement_sha256": "be71460627b32fca677efd6a1d1f4aa55048fb8af7c2a1d8e96308362358b22a"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.deFinettiErrorBound_eq_diamondErrorBound": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "Corollary 1, Eq. (11), has exactly the same bound as the diamond-norm estimate of\nTheorem 1, Eq. (10).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem deFinettiErrorBound_eq_diamondErrorBound : ∀ (d k M : ℕ),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.deFinettiErrorBound d k M =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M",
+    "statement_sha256": "d77153320db0ce5c269e6f0a5c2f33b1b7353efbcb64166f0d563817b1803627"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_eq_two_one_sub": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "Eq. (10) has the form `2(1 − p)` with `p = 1 − k(d+k−1)/(M+d)` produced by the\nproof of Theorem 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem diamondErrorBound_eq_two_one_sub : ∀ (d k M : ℕ),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M =\n    2 * (1 - (1 - ↑k * (↑d + ↑k - 1) / (↑M + ↑d)))",
+    "statement_sha256": "209437565cf03b5a2a5dcba730f16bce0d6044bd0c987205a4a3937f264fa417"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_eventually_lt": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "Theorem 1, limit form: for every `ε > 0` the bound of Eq. (10) is eventually below\n`ε`, i.e. `U^{MeasPrep}_{M,k} → Tr_{M−k}` in diamond norm as `M → ∞`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem diamondErrorBound_eventually_lt : ∀ (d k : ℕ) {ε : ℝ},\n  0 < ε → ∀ᶠ (M : ℕ) in Filter.atTop, QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M < ε",
+    "statement_sha256": "a1a539060d8f1aa37b80f4cbd1c7ba2cb255579c793872ee5ec945e00d80c4f6"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_le_two_k_div_M": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "Eq. (10) decays like `O(k/M)`: `2k(d+k−1)/(M+d) ≤ 2k(d+k)/M` for `M ≥ 1`, `d ≥ 1`,\nwhich is the quantitative content of the convergence statement of Theorem 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem diamondErrorBound_le_two_k_div_M : ∀ {d M k : ℕ},\n  1 ≤ M → 1 ≤ d → QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M ≤ 2 * ↑k * (↑d + ↑k) / ↑M",
+    "statement_sha256": "778e12ac95e1d0e8151e4677118a43002bc0e377125e2479eb519cc9e12a6f53"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "The bound `2k(d+k−1)/(M+d)` of Theorem 1, Eq. (10), is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem diamondErrorBound_nonneg : ∀ (d k M : ℕ), 1 ≤ d → 0 ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M",
+    "statement_sha256": "7c72d7d422a6a2c3d0b641adbbabf4eeca7ab87eb6454225557dd256eb24e1f1"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_antitone": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "`F_{M,k+1} ≤ F_{M,k}`: the fidelity below Eq. (5) decreases as the number of\nrequested copies grows, since each factor `(M+1+j)/(d+M+j)` is at most one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem estimationFidelity_antitone : ∀ (d M k : ℕ),\n  1 ≤ d →\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M (k + 1) ≤\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k",
+    "statement_sha256": "d436fdf3fabf50b2caeef09213c681e9461d18b8929a5b9fb575256f5217bd1b"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_le_one": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "`F_{M,k} ≤ 1`: the fidelity of the measure-and-prepare channel is at most the\noptimal value `d_+^{(M)}/d_+^{(M+k)}` displayed below Eq. (5).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem estimationFidelity_le_one : ∀ (d M k : ℕ), 1 ≤ d → QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k ≤ 1",
+    "statement_sha256": "24a2fd346fc9effefe51b417de82d3723bc0e890e4a4a92f53f98864f92a2a96"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_pos": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "The fidelity `F_{M,k} = d_+^{(M)}/d_+^{(M+k)}` of Eq. (5) is positive.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem estimationFidelity_pos : ∀ (d M k : ℕ), 1 ≤ d → 0 < QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k",
+    "statement_sha256": "cdbc9a2f491358dbfbc4f8c0f6796dcc4dbaf22a91f36740868830630323021e"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_succ": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "Recursion of the fidelity of Eq. (5):\n`F_{M,k+1} = F_{M,k} · (M+1+k)/(d+M+k)`, i.e. `d_+^{(M+k)}/d_+^{(M+k+1)} = (M+k+1)/(d+M+k)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem estimationFidelity_succ : ∀ (d M k : ℕ),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M (k + 1) =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k * ((↑M + 1 + ↑k) / (↑d + ↑M + ↑k))",
+    "statement_sha256": "97775ac9b1b89a5158fc87faa8d0487f905771d2f804d155db3aa23f7735b1cf"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "`F_{M,0} = 1`: preparing no output copy reproduces the trivial state, the `k = 0`\ncase of the fidelity `d_+^{(M)}/d_+^{(M+k)}` below Eq. (5).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem estimationFidelity_zero : ∀ (d M : ℕ), QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M 0 = 1",
+    "statement_sha256": "9bc1271e081104752ce6aef5fd19e67221ff604298f2b93292c4030435713fee"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_factor_ge": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "Each factor of the falling-factorial form of `p_k` is at least `(M−k+1)/(M+d)`:\nfor `i < k` one has `(M−i)/(d+M+k−1−i) ≥ (M−k+1)/(M+d)`, the first step of the\nchain in the proof of Theorem 1 of 1010.1875v1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem lastLossWeight_factor_ge : ∀ {d M k : ℕ}, k ≤ M → 1 ≤ d → ∀ {i : ℕ}, i < k → (↑M - ↑k + 1) / (↑M + ↑d) ≤ (↑M - ↑i) / (↑d + ↑M + ↑k - 1 - ↑i)",
+    "statement_sha256": "75b224556e34530bc1cd4cf371d017ceccaa6e59fe3820ac01e0d86563e503e3"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_ge_one_sub": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "The chain `p_k ≥ (1 − (d+k−1)/(M+d))^k ≥ 1 − k(d+k−1)/(M+d)` of the proof of\nTheorem 1, using `M − k + 1 = M + d − (d + k − 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem lastLossWeight_ge_one_sub : ∀ {d M k : ℕ},\n  k ≤ M →\n    1 ≤ d → 1 - ↑k * (↑d + ↑k - 1) / (↑M + ↑d) ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight d M k",
+    "statement_sha256": "6090ca485aa1f95acb6314415704b3737d7f37a4a3e6b1bde06ce25f5f5177ad"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_ge_pow": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "`p_k ≥ ((M−k+1)/(M+d))^k`: multiplying the factorwise bound\n`lastLossWeight_factor_ge` over the `k` factors of the proof of Theorem 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem lastLossWeight_ge_pow : ∀ {d M k : ℕ},\n  k ≤ M → 1 ≤ d → ((↑M - ↑k + 1) / (↑M + ↑d)) ^ k ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight d M k",
+    "statement_sha256": "38a78211db18bf3767f8afc68a4b475947784cce87a9dacf54b8d7f3eac4b0af"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "`p_k ≥ 0` in the falling-factorial form of the proof of Theorem 1, for `k ≤ M`\nand `d ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem lastLossWeight_nonneg : ∀ {d M k : ℕ}, k ≤ M → 1 ≤ d → 0 ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight d M k",
+    "statement_sha256": "e8e9cb58996240b68c633989fa7a55a03b10dfc4ba3a7c0ea827cb097aa93e30"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_last": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "The `s = k` weight of Eq. (6) is `binom(M,k)/binom(d+M+k−1,k)`, the form used in\nthe proof of Theorem 1 to lower bound `p_k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem lossWeight_last : ∀ (d M k : ℕ),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight d M k k = ↑(M.choose k) / ↑((d + M + k - 1).choose k)",
+    "statement_sha256": "6ea7bfa400c3a245304bb3e5d4bc2beb667913b5a7afdfd9f3ba6209c6f01980"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "The weights `p_s` of Eq. (6) are nonnegative: they are ratios of binomial\ncoefficients.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem lossWeight_nonneg : ∀ (d M k s : ℕ), 0 ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight d M k s",
+    "statement_sha256": "bee4fec913011e22b8e2815f17e2ceaa8f7b394b8ba19f8eb15b480f9376701c"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_sum_eq_one": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "The normalisation `∑_{s=0}^{k} p_s = 1` of the mixture representation Eq. (6), which\n1010.1875v1 derives from the Chu--Vandermonde convolution Eq. (8).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem lossWeight_sum_eq_one : ∀ (d M k : ℕ),\n  1 ≤ d → 1 ≤ k → ∑ s ∈ Finset.range (k + 1), QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight d M k s = 1",
+    "statement_sha256": "d7fafaf790f5dc69f44ec92d1d14e4e87be9228a115edf0f317c4546fcc10925"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.measure_prepare_fidelity_le": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "The fidelity bound below Eq. (5): a measure-and-prepare channel with POVM `{P_i}` on\n`(H^{⊗M})_+` and states `{ρ_i}` on `(H^{⊗k})_+` has average fidelity\n`F = F_{M,k} ∑_i Tr[P_i ⊗ ρ_i] ≤ F_{M,k}`, because `∑_i Tr[P_i ⊗ ρ_i] ≤ Tr[P_+^{(M+k)}] = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem measure_prepare_fidelity_le : ∀ {d M k n : ℕ} (t : Fin n → ℝ),\n  0 ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k →\n    (∀ (i : Fin n), 0 ≤ t i) →\n      ∑ i, t i ≤ 1 →\n        QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k * ∑ i, t i ≤\n          QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k",
+    "statement_sha256": "2ed6ed0adc5040c3926468db075311741ebbdab7d125d7b641daa49a669d62b4"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.measure_prepare_trace_preserving": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "Eq. (4): the measure-and-prepare channel `U^{MeasPrep}_{M,k}(ρ) = ∑ i p_i σ_i`, with\n`p_i` the Born probabilities of Eq. (3) and `σ_i = |φ_i⟩⟨φ_i|^{⊗k}` states, is\ntrace preserving.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem measure_prepare_trace_preserving : ∀ {d n : ℕ} (p : Fin n → ℂ) (σ : Fin n → Matrix (Fin d) (Fin d) ℂ),\n  ∑ i, p i = 1 → (∀ (i : Fin n), (σ i).trace = 1) → (∑ i, p i • σ i).trace = 1",
+    "statement_sha256": "1950b92b8744cd570ec9aee1f493de7596e01f326ca12609b132cfd260beef61"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.one_sub_pow_ge": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "Bernoulli's inequality in the form used in the proof of Theorem 1:\n`(1 − x)^k ≥ 1 − k x` for `0 ≤ x ≤ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem one_sub_pow_ge : ∀ (k : ℕ) {x : ℝ}, 0 ≤ x → x ≤ 1 → 1 - ↑k * x ≤ (1 - x) ^ k",
+    "statement_sha256": "57bd4cb065b35d21ba26c9450f35d09af0514278de472df56c8db833ef175a9e"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.povm_probabilities_sum": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "Born-rule normalisation (Eq. (3)): for a POVM resolving the identity, the outcome\nprobabilities `Tr[P i ρ]` sum to `Tr ρ`, so the estimate of Eq. (4) is normalised.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem povm_probabilities_sum : ∀ {d n : ℕ} (P : QatlibQuantumMeasurement.Papers.DeFinettiQST10.FinitePOVM d n),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.IsPOVM P →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ), ∑ i, (P.outcome i * ρ).trace = ρ.trace",
+    "statement_sha256": "25e15d469e748dc943fdb85b20fa52b16eb83d2ce25ddb688100bc9d122422db"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.productMixture_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "`ρ̃` is a state (`Tr ρ̃ = 1`) when the weights sum to one and each `|ψ_i⟩` is\nnormalised: the approximant `ρ̃ = ∑_i p_i |ψ_i⟩⟨ψ_i|^{⊗M}` of Corollary 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem productMixture_trace : ∀ {d n : ℕ} (p : Fin n → ℝ) (psi : Fin n → Matrix (Fin d) (Fin 1) ℂ),\n  ∑ i, ↑(p i) = 1 →\n    (∀ (i : Fin n), (QatlibQuantumMeasurement.Papers.DeFinettiQST10.rankOne (psi i)).trace = 1) →\n      (QatlibQuantumMeasurement.Papers.DeFinettiQST10.productMixture p psi).trace = 1",
+    "statement_sha256": "eb5765d7a85a7702a069694ccd7bc021ad2d5979e8a4267e07a46d5a0928fa44"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.sum_choose_mul_choose": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "Chu--Vandermonde convolution (Eq. (8) of 1010.1875v1) at the parameters of Eq. (6):\n`∑_{s=0}^{k} binom(M,s) binom(d+k−1,k−s) = binom(d+M+k−1,k)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem sum_choose_mul_choose : ∀ (d M k : ℕ),\n  1 ≤ k → ∑ s ∈ Finset.range (k + 1), ↑(M.choose s) * ↑((d + k - 1).choose (k - s)) = ↑((d + M + k - 1).choose k)",
+    "statement_sha256": "25d8b041a0574ac6997e1669247a152c6df114eff91bfa7d81cb86ccdd93474c"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_eq_choose_sub": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "`d_+^{(M)} = binom(d + M - 1, d - 1)`: the equivalent form of the dimension of\n`(H^{⊗M})_+` obtained by symmetry of the binomial coefficient in Eq. (1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem symDim_eq_choose_sub : ∀ (d M : ℕ), 1 ≤ d → QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d M = (d + M - 1).choose (d - 1)",
+    "statement_sha256": "49c28d7b1434f6e2f6140df63afd7404e2ea6ebe4ccf2b4b00a5b513b00b8846"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_one": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "`d_+^{(1)} = d`: a single copy spans the whole one-particle space, the `M = 1`\ncase of the normalisation `binom(d + M - 1, M)` of Eq. (1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem symDim_one : ∀ (d : ℕ), QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d 1 = d",
+    "statement_sha256": "ecf7afa44d636b12f037b27580ed03b7874a11f65b826c7e396486bf6c17f4d3"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_pos": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "`d_+^{(M)} > 0` for `d ≥ 1`: the symmetric subspace is non-trivial, so the\nnormalisation `d_+^{(M)}` of the coherent-state POVM in Eq. (1) is positive.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem symDim_pos : ∀ {d : ℕ}, 1 ≤ d → ∀ (M : ℕ), 0 < QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d M",
+    "statement_sha256": "6c1abe140c39decbcc7403f6fb5858659f74d5e6941a9b62ba059bc1c0c03d26"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "`d_+^{(0)} = 1`: the symmetric subspace of the trivial tensor power is\none-dimensional, the `M = 0` case of Eq. (1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem symDim_zero : ∀ (d : ℕ), QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d 0 = 1",
+    "statement_sha256": "23587887a5b744e2a93b1dcf3ad52f948c02178c061fcb4d02ea9127d866e818"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem1_diamond_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "Theorem 1 (Eq. (10)): the diamond-norm distance between `U^{MeasPrep}_{M,k}` and\n`Tr_{M−k}` is at most `2k(d+k−1)/(M+d)`, hence vanishes as `M → ∞` (convergence to\nideal estimation).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem theorem1_diamond_bound : ∀ {d M k : ℕ},\n  k ≤ M →\n    1 ≤ d →\n      ∀ δ ≤ 2 * (1 - QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight d M k),\n        δ ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M",
+    "statement_sha256": "31bdeaf89b89a59aa699d164e055c0c58f3b7a2c60e5073d47fc935b6cff8bd6"
+  },
+  "QatlibQuantumMeasurement.Papers.DeFinettiQST10.two_mul_one_sub_le_diamondErrorBound": {
+    "file": "QatlibQuantumMeasurement/Papers/DeFinettiQST10/FiniteDeFinetti.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+    "note": "The first step of the proof of Theorem 1: writing\n`U^{MeasPrep}_{M,k} = p_k Tr_{M−k} + (1−p_k) Rest` with `‖Rest − Tr_{M−k}‖_⋄ ≤ 2`\ngives `‖U^{MeasPrep}_{M,k} − Tr_{M−k}‖_⋄ ≤ 2(1 − p_k)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DeFinettiQST10"
+      }
+    ],
+    "statement": "theorem two_mul_one_sub_le_diamondErrorBound : ∀ {d M k : ℕ},\n  k ≤ M →\n    1 ≤ d →\n      2 * (1 - QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight d M k) ≤\n        QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M",
+    "statement_sha256": "3a150839ac74c79678dd1996e5520c0e01491ebb3509cc2ecbbb251669ae486b"
+  },
   "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depol": {
     "file": "QatlibQuantumMeasurement/Papers/DetectorNoise26/Probability.lean",
     "module": "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability",
@@ -2817,6 +4065,390 @@
     ],
     "statement": "theorem noisyEffect_floor : ∀ {p : ℝ},\n  p ≤ 1 →\n    ∀ (n : ℕ) (ρ E : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),\n      ρ.trace = 1 →\n        0 ≤ (E * ρ).trace.re →\n          p / 2 ^ n * E.trace.re ≤\n            (QatlibQuantumMeasurement.Papers.DetectorNoise26.depolEffect p (2 ^ n) E * ρ).trace.re",
     "statement_sha256": "32024db79b8096d80e94f10a26cc586f701f874783a3e33dfb5277cbd17271a4"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.copies_frobenius": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Corollary 1.4 (Frobenius part): `n ≥ 4d/ε²` copies give squared Frobenius risk\n`d/n ≤ ε²/4`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem copies_frobenius : ∀ {d n eps : ℝ}, 0 < d → 0 < eps → 0 < n → 4 * d / eps ^ 2 ≤ n → d / n ≤ eps ^ 2 / 4",
+    "statement_sha256": "364b70eb7a815add95eacb4ec03109acfa524a9bcb0a4e3464cd543cb2fb628a"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.copies_spectrum_tv": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Corollary 1.3 (total-variation part): `n ≥ 4r²/ε²` copies give squared\ntotal-variation risk `r²/(4n) ≤ (ε/4)²`, i.e. `n = O(r²/ε²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem copies_spectrum_tv : ∀ {r n eps : ℝ}, 0 ≤ r → 0 < eps → 0 < n → 4 * r ^ 2 / eps ^ 2 ≤ n → r ^ 2 / (4 * n) ≤ (eps / 4) ^ 2",
+    "statement_sha256": "d8ea0ed93a73dcebeda6dfa9225da5e70bd6de68ac310448a7814702561cd55e"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.copies_topk_tv": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Corollary 1.8: `n ≥ 6k/ε²` copies suffice for squared total-variation error `ε²`\nin the top-`k` spectrum estimate of Theorem 1.7, i.e. `n = O(k²/ε²)` jointly with\n`k = O(k²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem copies_topk_tv : ∀ {k n eps : ℝ}, 1 ≤ k → 0 < eps → 0 < n → 6 * k / eps ^ 2 ≤ n → (1.92 * √k + 0.5) ^ 2 / n ≤ eps ^ 2",
+    "statement_sha256": "f8e5b91171dad2817dad0475f4faf9e552212f3726068075d02b3a896d3b7297"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.copies_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Corollary 1.4 (trace-distance part): `n ≥ 4rd/ε²` copies give squared trace error\n`r(4d − 3)/n ≤ ε²`, i.e. `n = O(rd/ε²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem copies_trace : ∀ {r d n eps : ℝ}, 0 ≤ r → 0 ≤ d → 0 < eps → 0 < n → 4 * r * d / eps ^ 2 ≤ n → r * (4 * d - 3) / n ≤ eps ^ 2",
+    "statement_sha256": "5adcec52d3c5682dd4b225f8f768e31c63613fc3a69442324c6d9edbb41dbd63"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.empirical_isProb": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Section 3 (Notation 1.9): the EYD estimate of a partition of `n` is a probability\nvector.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem empirical_isProb : ∀ {d n : ℕ} (lam : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d),\n  ↑n ≠ 0 →\n    (∀ (i : Fin d), 0 ≤ lam i) → ∑ i, lam i = ↑n → QatlibQuantumMeasurement.Papers.EffQST15.IsProb fun i => lam i / ↑n",
+    "statement_sha256": "ae5041dc6a70886dd74bf445b1d7e3417f01862aac21cc86445ad2cae0e55cda"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.frobSq_diagonal": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Theorem 1.2 (diagonal case): `‖diag(λ)‖_F² = ‖λ‖₂²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem frobSq_diagonal : ∀ {d : ℕ} (x : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d),\n  QatlibQuantumMeasurement.Papers.EffQST15.frobSq (Matrix.diagonal x) = QatlibQuantumMeasurement.Papers.EffQST15.l2Sq x",
+    "statement_sha256": "ba6a2158f563c477cc52e069fbd3617717a82eb27e2ceea5056d1a9e18ab67df"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.frobSq_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Theorem 1.2 (Frobenius side): the squared Frobenius norm is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem frobSq_nonneg : ∀ {d : ℕ} (A : Matrix (Fin d) (Fin d) ℝ), 0 ≤ QatlibQuantumMeasurement.Papers.EffQST15.frobSq A",
+    "statement_sha256": "1a91efc5f664403739e8ba779e1d9e3550f587fc81ad124b117d5e78aa693c8f"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.frobenius_risk_decomposition": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Theorem 1.2: the `d/n` spectrum term plus the `3(d−1)/n` Keyl fluctuation term\ngive the `(4d−3)/n` squared-Frobenius risk bound.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem frobenius_risk_decomposition : ∀ {d n : ℝ}, n ≠ 0 → ∀ (spec keyl : ℝ), spec ≤ d / n → keyl ≤ 3 * (d - 1) / n → spec + keyl ≤ (4 * d - 3) / n",
+    "statement_sha256": "05b75f51df3dd30d7cb04acfa515ea7e86fea05cb21f9ede326190e6f8ca0474"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.l1_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Section 3: the `ℓ¹` norm is nonnegative, hence `d_TV ≥ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem l1_nonneg : ∀ {d : ℕ} (x : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d), 0 ≤ QatlibQuantumMeasurement.Papers.EffQST15.l1 x",
+    "statement_sha256": "ab13eb61a8700e00d885965e52cbc5c29f7b2fb5c0841f5934068ec24c4c53d8"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.l2Sq_empirical": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Theorem 1.1 (normalisation): `‖λ/n‖₂² = n⁻²‖λ‖₂²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem l2Sq_empirical : ∀ {d n : ℕ} (lam : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d),\n  (QatlibQuantumMeasurement.Papers.EffQST15.l2Sq fun i => lam i / ↑n) =\n    QatlibQuantumMeasurement.Papers.EffQST15.l2Sq lam / ↑n ^ 2",
+    "statement_sha256": "2ab6c9d3a800a6884882bd650f2bde3d72b00cca4e3a9c1bd91b4da792ea4550"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.l2Sq_error_scaling": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Theorem 1.1 (rescaling of the error): `‖λ/n − α‖₂² = n⁻²‖λ − nα‖₂²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem l2Sq_error_scaling : ∀ {d : ℕ} (lam alpha : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d) (n : ℕ),\n  ↑n ≠ 0 →\n    (QatlibQuantumMeasurement.Papers.EffQST15.l2Sq fun i => lam i / ↑n - alpha i) =\n      (QatlibQuantumMeasurement.Papers.EffQST15.l2Sq fun i => lam i - ↑n * alpha i) / ↑n ^ 2",
+    "statement_sha256": "96daf52140a7eefebf9b1f5665642c183ac4ea92816a05d8b96511b39c9e9b7f"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.l2Sq_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Section 2 (norms used in eq. (9)): the squared `ℓ²` norm is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem l2Sq_nonneg : ∀ {d : ℕ} (x : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d), 0 ≤ QatlibQuantumMeasurement.Papers.EffQST15.l2Sq x",
+    "statement_sha256": "03d50c61616faecfa2f91abfc0cf9d0b431998e51ecbd0113da185a6abc2513f"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.majorizes_of_le": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Notation 1.10: pointwise domination implies majorization.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem majorizes_of_le : ∀ {d : ℕ} {x y : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d},\n  (∀ (i : Fin d), y i ≤ x i) → QatlibQuantumMeasurement.Papers.EffQST15.Majorizes x y",
+    "statement_sha256": "02f1d2fcc7972302febd325c84436fabf86370a0a68f328a4109202c746299af"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.majorizes_refl": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Notation 1.10: majorization is reflexive.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem majorizes_refl : ∀ {d : ℕ} (x : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d),\n  QatlibQuantumMeasurement.Papers.EffQST15.Majorizes x x",
+    "statement_sha256": "b7d55b00b116e2846d840ff8aeeabcb9c553a8f09e98a004fbe2858bf14bca1b"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.majorizes_trans": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Notation 1.10: majorization is transitive.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem majorizes_trans : ∀ {d : ℕ} {x y z : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d},\n  QatlibQuantumMeasurement.Papers.EffQST15.Majorizes x y →\n    QatlibQuantumMeasurement.Papers.EffQST15.Majorizes y z → QatlibQuantumMeasurement.Papers.EffQST15.Majorizes x z",
+    "statement_sha256": "8ac1e94cc2feccfeaf3b00835b48c7eaa8efeb61ac3ed0942449755b22053239"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.majorizes_weighted_prefix": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Equation (2) / Proposition 2.1: monotone functionals built from nonnegative\nweighted partial sums respect majorization.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem majorizes_weighted_prefix : ∀ {d : ℕ} {x y : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d} (w : ℕ → ℝ),\n  (∀ (k : ℕ), 0 ≤ w k) →\n    QatlibQuantumMeasurement.Papers.EffQST15.Majorizes x y →\n      ∑ k ∈ Finset.range (d + 1), w k * QatlibQuantumMeasurement.Papers.EffQST15.prefixSum y k ≤\n        ∑ k ∈ Finset.range (d + 1), w k * QatlibQuantumMeasurement.Papers.EffQST15.prefixSum x k",
+    "statement_sha256": "fec02b3e0959a512c489a88074e1dbf06c0fe36fb897502e78e35abc765e393f"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.spectrum_risk_normal_form": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Theorem 1.1 (normal form): the unnormalised risk bound `‖λ − nα‖₂² ≤ d·n` is\nequivalent to the normalised bound `‖λ/n − α‖₂² ≤ d/n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem spectrum_risk_normal_form : ∀ {d : ℕ} (n : ℕ),\n  0 < n →\n    ∀ (alpha lam : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d),\n      (QatlibQuantumMeasurement.Papers.EffQST15.l2Sq fun i => lam i - ↑n * alpha i) ≤ ↑d * ↑n →\n        QatlibQuantumMeasurement.Papers.EffQST15.SpectrumRiskBound n alpha lam",
+    "statement_sha256": "330ba69acafca82f1722b3acd32fe0eb7cda54a2eb6361f047eea098dabb55d7"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.sumsToOne_empirical": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Section 3 (`λ ⊢ n`): the empirical vector of a partition of `n` has total mass one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem sumsToOne_empirical : ∀ {d n : ℕ} (lam : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d),\n  ↑n ≠ 0 → ∑ i, lam i = ↑n → QatlibQuantumMeasurement.Papers.EffQST15.SumsToOne fun i => lam i / ↑n",
+    "statement_sha256": "a5fd28ca5a4ebe761c3688696676d4d8682090d776f576e615b4cdc30b6a4b6e"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.topk_risk_constant": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Theorem 1.7 / Corollary 1.8: for `k ≥ 1` the top-`k` constant satisfies\n`(1.92√k + 0.5)² ≤ 6k`, so the `k`-dependence of the bound is `O(k)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem topk_risk_constant : ∀ {k : ℝ}, 1 ≤ k → (1.92 * √k + 0.5) ^ 2 ≤ 6 * k",
+    "statement_sha256": "671ddaf456a9aa0428976d9209b8b10265200d18bd9f9c331be28b4492cf35c7"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.tvDist_le_l1": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Section 3 chain: `d_TV(x, y) ≤ ‖x − y‖₁`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem tvDist_le_l1 : ∀ {d : ℕ} (x y : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d),\n  QatlibQuantumMeasurement.Papers.EffQST15.tvDist x y ≤ QatlibQuantumMeasurement.Papers.EffQST15.l1 fun i => x i - y i",
+    "statement_sha256": "532590258d0d1bb85c7cfea1201cb2574e57c96f2a5237e0a8fe91f7869d3fe1"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.tvDist_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Theorem 1.7 (`d_TV(β, α) = ½∑|βᵢ − αᵢ|`): the total-variation distance is\nnonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem tvDist_nonneg : ∀ {d : ℕ} (x y : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d),\n  0 ≤ QatlibQuantumMeasurement.Papers.EffQST15.tvDist x y",
+    "statement_sha256": "3f615bc365ba1ab8d0fc11f1adb2e1c2176f535cd4836308e7725c33f68344c0"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.tvDist_triangle": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Section 3 (amplification step): the total-variation distance satisfies the\ntriangle inequality, as used when merging repeated EYD runs.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem tvDist_triangle : ∀ {d : ℕ} (x y z : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d),\n  QatlibQuantumMeasurement.Papers.EffQST15.tvDist x z ≤\n    QatlibQuantumMeasurement.Papers.EffQST15.tvDist x y + QatlibQuantumMeasurement.Papers.EffQST15.tvDist y z",
+    "statement_sha256": "e1971e40f495e98532d378da7c779169a3f3e7286dd9862773100f98eff2c760"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.tv_sq_le_of_l2_risk": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Theorem 1.1 combined with the rank-`r` Frobenius-to-trace comparison\n`‖e‖₁² ≤ r‖e‖₂²` (Cauchy–Schwarz on a rank-`r` support, cf. `RankLe`): if the\nspectrum risk is `‖e‖₂² ≤ r/n`, then the squared total-variation error is at most\n`r²/(4n)`, i.e. `d_TV ≤ r/(2√n)` as in the chain after Theorem 1.1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem tv_sq_le_of_l2_risk : ∀ {d : ℕ} (e : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d) {r n : ℝ},\n  0 ≤ r →\n    0 < n →\n      QatlibQuantumMeasurement.Papers.EffQST15.l1 e ^ 2 ≤ r * QatlibQuantumMeasurement.Papers.EffQST15.l2Sq e →\n        QatlibQuantumMeasurement.Papers.EffQST15.l2Sq e ≤ r / n →\n          (QatlibQuantumMeasurement.Papers.EffQST15.tvDist e fun x => 0) ^ 2 ≤ r ^ 2 / (4 * n)",
+    "statement_sha256": "7c22563b214d3168cd03fa28cf8ca0aac2e50abf19a47b904516324f6dcb5e09"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.tv_sq_le_of_supportRank_and_l2_risk": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Theorem 1.1 + Corollary 1.3 via the shared rank-restricted Schatten bound\n(`Concepts.SchattenBounds.schattenOne_sq_le_rank_mul_schattenTwoSq`): if the error spectrum `e`\nhas at most `r` nonzero entries and squared `ℓ²` risk at most `r/n`, then its squared\ntotal-variation error is at most `r²/(4n)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem tv_sq_le_of_supportRank_and_l2_risk : ∀ {d r : ℕ} (e : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d) {n : ℝ},\n  0 < n →\n    QatlibQuantumMeasurement.Concepts.SchattenBounds.supportRank e ≤ r →\n      QatlibQuantumMeasurement.Papers.EffQST15.l2Sq e ≤ ↑r / n →\n        (QatlibQuantumMeasurement.Papers.EffQST15.tvDist e fun x => 0) ^ 2 ≤ ↑r ^ 2 / (4 * n)",
+    "statement_sha256": "12fa8d8755f8785c1d275ac2a9e8c6da5d252cb0350d075eefa7a3b921317b68"
   },
   "QatlibQuantumMeasurement.Papers.EquidistQST09.charVal_add_left": {
     "file": "QatlibQuantumMeasurement/Papers/EquidistQST09/FourierBlock.lean",
@@ -3009,6 +4641,358 @@
     ],
     "statement": "theorem sum_equidistProb_eq : ∀ {N : ℕ} [inst : NeZero N] (w : ZMod N → ℝ),\n  ∑ k, w k ^ 2 = ↑N →\n    ∀ (ρ : Matrix (ZMod N) (ZMod N) ℂ),\n      ∑ s, ∑ j, QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w ρ s j = ↑N * ρ.trace",
     "statement_sha256": "95d04ed09d803e2f42401bcdf73b1de0c3f98099d25b20e462392ee63e7162e6"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.abs_sub_isDistance": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "The absolute value `|a - b|` is a distance on `ℝ` (Sec. III, p. 3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem abs_sub_isDistance : QatlibQuantumMeasurement.Papers.ErrorProb10.IsDistance fun a b => |a - b|",
+    "statement_sha256": "bb2dee8742db4c22cc211c4425d9576cd856938a2acbf4e8687be61ce96bdaad"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProbRate_bounds_via_riskRate": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Reciprocal comparison between error-probability rate and risk rate (Sec. IV.C):\nunder `0 < eigs 0` and `∀ α, 0 ≤ eigs α ≤ eigs 0`,\n`1 / riskRate eigs ≤ errorProbRate (eigs 0) ≤ (k + 1) / riskRate eigs`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem errorProbRate_bounds_via_riskRate : ∀ {k : ℕ} (eigs : Fin (k + 1) → ℝ),\n  0 < eigs 0 →\n    (∀ (a : Fin (k + 1)), 0 ≤ eigs a) →\n      (∀ (a : Fin (k + 1)), eigs a ≤ eigs 0) →\n        1 / QatlibQuantumMeasurement.Papers.ErrorProb10.riskRate eigs ≤\n            QatlibQuantumMeasurement.Papers.ErrorProb10.errorProbRate (eigs 0) ∧\n          QatlibQuantumMeasurement.Papers.ErrorProb10.errorProbRate (eigs 0) ≤\n            ↑(k + 1) / QatlibQuantumMeasurement.Papers.ErrorProb10.riskRate eigs",
+    "statement_sha256": "e5c51bd46c2081f3c1abd7213ad55c13c995f46c0fd4a00782f349511a81b1e6"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProbRate_strict_antitone": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Tester comparison monotonicity (Sec. IV.B): a tester with strictly smaller maximal eigenvalue\n`0 < σ₁(G_s') < σ₁(G_s)` achieves a strictly larger error-probability decay rate.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem errorProbRate_strict_antitone : ∀ {s1 s2 : ℝ},\n  0 < s1 →\n    s1 < s2 →\n      QatlibQuantumMeasurement.Papers.ErrorProb10.errorProbRate s2 <\n        QatlibQuantumMeasurement.Papers.ErrorProb10.errorProbRate s1",
+    "statement_sha256": "41e1788b646f6c49c2f9510694a95e12d7f96668ce063ee275f12ab003cf35e0"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_antitone_threshold": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Monotonicity of error probability in the threshold: larger thresholds `ε₁ ≤ ε₂` yield\nsmaller error probability `P_{ε₂} ≤ P_{ε₁}` (Eqs. (7)–(8)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem errorProb_antitone_threshold : ∀ {Ω : Type u_1} [inst : Fintype Ω] {p loss : Ω → ℝ},\n  (∀ (x : Ω), 0 ≤ p x) →\n    ∀ {eps1 eps2 : ℝ},\n      eps1 ≤ eps2 →\n        QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb p loss eps2 ≤\n          QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb p loss eps1",
+    "statement_sha256": "be545ccee5d049d8a2972b4824f6b1941fa58927cfbeac8dc27e567e8ac7c086"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_le_one": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "The error probability is bounded above by one for any probability distribution\n(Eqs. (7)–(8)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem errorProb_le_one : ∀ {Ω : Type u_1} [inst : Fintype Ω] {p loss : Ω → ℝ},\n  QatlibQuantumMeasurement.Papers.ErrorProb10.IsProbDist p →\n    ∀ (eps : ℝ), QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb p loss eps ≤ 1",
+    "statement_sha256": "1d6d61186cb052636efd6132423ca990c95c8b0e9130849f5b309a17f4207c18"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_le_riskFunction_div": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Risk-to-error-probability upper bound: `P_ε^(N) ≤ D̄^(N) / ε` for `ε > 0`\n(consequence of Eqs. (5) and (7)–(8)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem errorProb_le_riskFunction_div : ∀ {Ω : Type u_1} [inst : Fintype Ω] {p loss : Ω → ℝ},\n  (∀ (x : Ω), 0 ≤ p x) →\n    (∀ (x : Ω), 0 ≤ loss x) →\n      ∀ {eps : ℝ},\n        0 < eps →\n          QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb p loss eps ≤\n            QatlibQuantumMeasurement.Papers.ErrorProb10.riskFunction p loss / eps",
+    "statement_sha256": "958fafec5991c1eae7ee9c5ede9fc44658e9d52df3dab5b55d259ad69de4dcef"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Nonnegativity of the error probability `P_ε^(N) ≥ 0` (Eqs. (7)–(8)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem errorProb_nonneg : ∀ {Ω : Type u_1} [inst : Fintype Ω] {p loss : Ω → ℝ},\n  (∀ (x : Ω), 0 ≤ p x) → ∀ (eps : ℝ), 0 ≤ QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb p loss eps",
+    "statement_sha256": "a6218329fce686f853e6619c546a5e0c12103c63a511f995c3c5aa15d1a254bf"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.euclidean_errorProbRate": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Euclidean loss specialization (Eqs. (18)–(19)): when `H_s = 2 I` and `σ₁(F_s⁻¹) = 1 / σ_k(F_s)`,\n`σ₁(G_s) = 2 / σ_k(F_s)` so the error-probability rate equals `σ_k(F_s) / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem euclidean_errorProbRate : ∀ {sigmaMinF : ℝ},\n  0 < sigmaMinF → QatlibQuantumMeasurement.Papers.ErrorProb10.errorProbRate (2 / sigmaMinF) = sigmaMinF / 2",
+    "statement_sha256": "64b9229f708e922c3d2bf3df6522977f435d4544239154a52841a1c5ea52a39d"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.identifiable_iff_infoComplete": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Lemma 6 (Sec. IV.A): in linear quantum tomography, statistical identifiability is\nequivalent to informational completeness of the tester.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem identifiable_iff_infoComplete : ∀ {Ω : Type u_1} {k : ℕ} (T : QatlibQuantumMeasurement.Papers.ErrorProb10.LinearTester Ω k),\n  QatlibQuantumMeasurement.Papers.ErrorProb10.IsIdentifiable T ↔\n    QatlibQuantumMeasurement.Papers.ErrorProb10.IsInfoComplete T",
+    "statement_sha256": "a8bcfd0bcf69197d591fcfb3f6ebd98e678c489505c5bdd3ee11880ead412708"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.instrumentParamDim_one": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "For a single-outcome instrument (`M = 1`), instrument tomography reduces to process\ntomography: `instrumentParamDim d 1 = processParamDim d` (Sec. IV.A, p. 5).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem instrumentParamDim_one : ∀ (d : ℕ),\n  QatlibQuantumMeasurement.Papers.ErrorProb10.instrumentParamDim d 1 =\n    QatlibQuantumMeasurement.Papers.ErrorProb10.processParamDim d",
+    "statement_sha256": "9b29ef72c203adb93754252c7b3de0ca2678fca205cd34c00912fee600c77959"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.isPseudoDistance_of_isDistance": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Every distance is in particular a pseudo-distance (Sec. III, p. 3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem isPseudoDistance_of_isDistance : ∀ {Γ : Type u_1} {D : Γ → Γ → ℝ},\n  QatlibQuantumMeasurement.Papers.ErrorProb10.IsDistance D →\n    QatlibQuantumMeasurement.Papers.ErrorProb10.IsPseudoDistance D",
+    "statement_sha256": "b300df8f9ebf596c69bd48068346e3d8aba339678aaa24faec0f75593ff0ac09"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_eq_zero_imp": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Strict separation of KL divergence (`K(q ‖ p) = 0 → q = p`): the Kullback–Leibler\ndivergence is a pseudo-distance on strictly positive distributions (Sec. III, p. 3–4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem klDiv_eq_zero_imp : ∀ {Ω : Type u_1} [inst : Fintype Ω] {q p : Ω → ℝ},\n  QatlibQuantumMeasurement.Papers.ErrorProb10.IsProbDist q →\n    QatlibQuantumMeasurement.Papers.ErrorProb10.IsProbDist p →\n      (∀ (x : Ω), 0 < p x) → QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv q p = 0 → q = p",
+    "statement_sha256": "77ac07a716b93292c82076be4935bfb89a3ff5e7910654d319d6f761df486397"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Gibbs' inequality: `K(q ‖ p) ≥ 0` for probability distributions with `p > 0`\n(loss condition (i), p. 4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem klDiv_nonneg : ∀ {Ω : Type u_1} [inst : Fintype Ω] {q p : Ω → ℝ},\n  QatlibQuantumMeasurement.Papers.ErrorProb10.IsProbDist q →\n    QatlibQuantumMeasurement.Papers.ErrorProb10.IsProbDist p →\n      (∀ (x : Ω), 0 < p x) → 0 ≤ QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv q p",
+    "statement_sha256": "ecb35342b142715b62f448af23fe8e2d6411aa17a85ae55fb860c56f62065813"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_self": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "`K(p ‖ p) = 0` for any strictly positive distribution `p` (loss condition (ii), p. 4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem klDiv_self : ∀ {Ω : Type u_1} [inst : Fintype Ω] {p : Ω → ℝ},\n  (∀ (x : Ω), 0 < p x) → QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv p p = 0",
+    "statement_sha256": "a7755b0596370bf411a36b97107f99b00a5130dce281a2800f0fc97023b0f43d"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.kl_loss_rates": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Kullback–Leibler loss specialization (Sec. IV.C, p. 5): when `H_s = F_s`, all `k` eigenvalues\nof `G_s` equal `1`, giving `errorProbRate 1 = 1` and `riskRate = k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem kl_loss_rates : ∀ (k : ℕ),\n  QatlibQuantumMeasurement.Papers.ErrorProb10.errorProbRate 1 = 1 ∧\n    (QatlibQuantumMeasurement.Papers.ErrorProb10.riskRate fun x => 1) = ↑k",
+    "statement_sha256": "6bd204c00f8597390f0260cb0cb5f229a082ca249f521ef7c71735d399767b98"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.maxEig_bounds_riskRate": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Comparison between the maximal eigenvalue `σ₁(G_s)` and the trace `∑ σ_α(G_s)` (Eqs. (17)\nand (23)): if `eigs ≥ 0` and `eigs 0` is the maximal eigenvalue (`∀ α, eigs α ≤ eigs 0`), then\n`eigs 0 ≤ riskRate eigs ≤ k · eigs 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem maxEig_bounds_riskRate : ∀ {k : ℕ} (eigs : Fin (k + 1) → ℝ),\n  (∀ (a : Fin (k + 1)), 0 ≤ eigs a) →\n    (∀ (a : Fin (k + 1)), eigs a ≤ eigs 0) →\n      eigs 0 ≤ QatlibQuantumMeasurement.Papers.ErrorProb10.riskRate eigs ∧\n        QatlibQuantumMeasurement.Papers.ErrorProb10.riskRate eigs ≤ ↑(k + 1) * eigs 0",
+    "statement_sha256": "2ec73fc719c1f8cc8c61d14ac070ecc89be73795ca0615ac3d5e9e5a0e912860"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.mul_errorProb_le_riskFunction": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Markov's inequality linking risk and error probability: for any threshold `ε > 0` and\nnonnegative loss, `ε · P_ε^(N) ≤ D̄^(N)` (Eqs. (5) and (7)–(8)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem mul_errorProb_le_riskFunction : ∀ {Ω : Type u_1} [inst : Fintype Ω] {p loss : Ω → ℝ},\n  (∀ (x : Ω), 0 ≤ p x) →\n    (∀ (x : Ω), 0 ≤ loss x) →\n      ∀ {eps : ℝ},\n        0 < eps →\n          eps * QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb p loss eps ≤\n            QatlibQuantumMeasurement.Papers.ErrorProb10.riskFunction p loss",
+    "statement_sha256": "caf2120e51cc353432ca8c61e5aea537a9f5f48893edcd8f3fcf9624a363ddf3"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.processParamDim_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Process tomography dimension factors as `d² · (d² - 1)` (Sec. IV.A, p. 5).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem processParamDim_eq : ∀ (d : ℕ),\n  1 ≤ d →\n    QatlibQuantumMeasurement.Papers.ErrorProb10.processParamDim d =\n      d ^ 2 * QatlibQuantumMeasurement.Papers.ErrorProb10.stateParamDim d",
+    "statement_sha256": "c33faea09277de95a88954e93a0913363d1ae13386dd4126e2d173c924d9688a"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.pullback_isPseudoDistance_of_injective": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Pulling back a pseudo-distance along an injective map `g` remains a pseudo-distance\n(Sec. III, p. 3–4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem pullback_isPseudoDistance_of_injective : ∀ {Θ : Type u_1} {Γ : Type u_2} {D : Γ → Γ → ℝ},\n  QatlibQuantumMeasurement.Papers.ErrorProb10.IsPseudoDistance D →\n    ∀ {g : Θ → Γ},\n      Function.Injective g → QatlibQuantumMeasurement.Papers.ErrorProb10.IsPseudoDistance fun a b => D (g a) (g b)",
+    "statement_sha256": "41c82f9f20492b39958fecad4bc60ab834e06e08b9449dced7e3e646cf92e49a"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.pullback_isSemiDistance": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Pulling back a semi-distance `D` along any map `g : Θ → Γ` produces a semi-distance\n`(θ, θ') ↦ D (g θ) (g θ')` (Sec. III, example `|g(θ) - g(θ')|`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem pullback_isSemiDistance : ∀ {Θ : Type u_1} {Γ : Type u_2} {D : Γ → Γ → ℝ},\n  QatlibQuantumMeasurement.Papers.ErrorProb10.IsSemiDistance D →\n    ∀ (g : Θ → Γ), QatlibQuantumMeasurement.Papers.ErrorProb10.IsSemiDistance fun a b => D (g a) (g b)",
+    "statement_sha256": "76bd541572f11392888a6b7a2cf1a9cd2fd8489d5402193fe8eb438eaccb56aa"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.riskFunction_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Nonnegativity of the risk function for any nonnegative loss function (Eq. (5)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem riskFunction_nonneg : ∀ {Ω : Type u_1} [inst : Fintype Ω] {p loss : Ω → ℝ},\n  (∀ (x : Ω), 0 ≤ p x) → (∀ (x : Ω), 0 ≤ loss x) → 0 ≤ QatlibQuantumMeasurement.Papers.ErrorProb10.riskFunction p loss",
+    "statement_sha256": "537d78169c99e7e1fb24682f64d89d86ebd86386fd49fd069959d016b4470f06"
+  },
+  "QatlibQuantumMeasurement.Papers.ErrorProb10.same_riskRate_different_errorProbRate": {
+    "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/ErrorProbability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability",
+    "note": "Core separation theorem (Abstract & Sec. IV.C): in 1-qubit state tomography (`k = 3`),\ntwo testers can have identical risk-function rate `∑ σ_α(G_s)` yet strictly different\nerror-probability rates `1 / σ₁(G_s)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ErrorProb10"
+      }
+    ],
+    "statement": "theorem same_riskRate_different_errorProbRate : ∃ e1 e2,\n  (∀ (a : Fin 3), 0 < e1 a) ∧\n    (∀ (a : Fin 3), 0 < e2 a) ∧\n      (∀ (a : Fin 3), e1 a ≤ e1 0) ∧\n        (∀ (a : Fin 3), e2 a ≤ e2 0) ∧\n          QatlibQuantumMeasurement.Papers.ErrorProb10.riskRate e1 =\n              QatlibQuantumMeasurement.Papers.ErrorProb10.riskRate e2 ∧\n            QatlibQuantumMeasurement.Papers.ErrorProb10.errorProbRate (e1 0) <\n              QatlibQuantumMeasurement.Papers.ErrorProb10.errorProbRate (e2 0)",
+    "statement_sha256": "be44c75770bfdf775f6a7114dee5bb2781d2a69c1841b64ffea9edec4da5a40f"
   },
   "QatlibQuantumMeasurement.Papers.FastOptQST18.diagonalStateSet_subset_stateSet": {
     "file": "QatlibQuantumMeasurement/Papers/FastOptQST18/ProjectedLeastSquares.lean",
@@ -5847,6 +7831,294 @@
     ],
     "statement": "theorem sum_indicator : ∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (v : W), (∑ w, if v = w then 1 else 0) = 1",
     "statement_sha256": "dd328e151c5517f9fe6531a18bf34d07ff79b52c7a90b2b34fe2c6a572296aa1"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.eigenvalue_ge_one_sub_two_gamma": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Eq. (5): if `H^2 >= (1 - 2 * gamma) * H` holds on an eigenvector with positive eigenvalue\n`E`, then `E >= 1 - 2 * gamma`; this is the spectral gap bound `gap(H) >= 1 - 2 * gamma`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem eigenvalue_ge_one_sub_two_gamma : ∀ {E gamma : ℝ}, 0 < E → (1 - 2 * gamma) * E ≤ E ^ 2 → 1 - 2 * gamma ≤ E",
+    "statement_sha256": "e9b26f0e188a81ae2d26849fca424e07a0dfe9c0333838327a00596aaf232033"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.eigenvalue_ge_one_sub_two_gamma_of_le": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Eqs. (5) and (6): if the block parameter satisfies `gamma_j <= gamma = max_j gamma_j`, the\neigenvalue bound `E >= 1 - 2 * gamma_j` upgrades to `E >= 1 - 2 * gamma`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem eigenvalue_ge_one_sub_two_gamma_of_le : ∀ {E gamma gam : ℝ}, 0 < E → gam ≤ gamma → (1 - 2 * gam) * E ≤ E ^ 2 → 1 - 2 * gamma ≤ E",
+    "statement_sha256": "0ee140e6fea167f468b2e417c915ac26c6eb185766ef98cb43ecc1ed06a9f37e"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.fidelity_ge_one_sub_tau": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Equation (2): if the gap bound `(1 - 2 * gamma) * (1 - F) ≤ N` holds and\n`tau = N / (1 - 2 * gamma)` with `gamma < 1/2`, then the fidelity `F = <Psi|rho|Psi>` satisfies\n`F >= 1 - tau`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem fidelity_ge_one_sub_tau : ∀ {gamma F N tau : ℝ}, 2 * gamma < 1 → (1 - 2 * gamma) * (1 - F) ≤ N → tau = N / (1 - 2 * gamma) → 1 - tau ≤ F",
+    "statement_sha256": "a42fdf2548db551af89ce6234761e1c180c8390e54530ce01e576e591e2fa331"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.gap_inequality_of_anticommutator": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Equation (5): `H^2 >= H - gamma * T` together with the telescoping bound `T <= 2 * H`\nfor `T = ∑ j, (h_j + h_{j+1})` gives `H^2 >= (1 - 2 * gamma) * H`, the gap estimate proved\nafter Eq. (6).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem gap_inequality_of_anticommutator : ∀ {H T gamma : ℝ}, 0 ≤ gamma → T ≤ 2 * H → H - gamma * T ≤ H ^ 2 → (1 - 2 * gamma) * H ≤ H ^ 2",
+    "statement_sha256": "3a5db044fc3d0d776b0c65eb3e65c7186de8fb55c7d866fccabfac6c23668949"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.heralded_probability_le_one": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Post-selected probabilities are at most one, since conditioning on the success event\ncannot increase the acceptance probability (p. 1, heralded conditioning).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem heralded_probability_le_one : ∀ {p joint : ℝ}, 0 < p → joint ≤ p → QatlibQuantumMeasurement.Papers.HeraldedQST10.heralded_probability p joint ≤ 1",
+    "statement_sha256": "c74ccf3a8ce2dc8d11421edd03cd23d294d74601be24d697adbc1ea0eda6cec4"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.heralded_probability_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Post-selected probabilities are non-negative (p. 1, heralded conditioning).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem heralded_probability_nonneg : ∀ {p joint : ℝ}, 0 < p → 0 ≤ joint → 0 ≤ QatlibQuantumMeasurement.Papers.HeraldedQST10.heralded_probability p joint",
+    "statement_sha256": "114d8da678a9544d24288b93235e99ff4a6a0ecb24e7f2535b3eec52a7c524e2"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_certificate_from_local": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "End-to-end certificate: Eq. (1), propagated through the witness sum, yields the fidelity\nguarantee of Eq. (2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem hmps_certificate_from_local : ∀ {n : ℕ} {gamma F : ℝ} {sigma rho eps : Fin n → ℝ},\n  2 * gamma < 1 →\n    (∀ (j : Fin n), QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_norm_error_bound (rho j) (sigma j) (eps j)) →\n      (1 - 2 * gamma) * (1 - F) ≤ ∑ j, rho j →\n        1 - QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_tau gamma sigma eps ≤ F",
+    "statement_sha256": "0d223ae2cfd3366eaf3efa588cb9548eba7075245a44de3a17155163c1a7df4d"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_fidelity_certificate": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "H-MPS certificate: the gap bound with the error parameter `tau` gives the fidelity\nguarantee `F >= 1 - tau` of Eq. (2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem hmps_fidelity_certificate : ∀ {n : ℕ} {gamma F : ℝ} {witness eps : Fin n → ℝ},\n  2 * gamma < 1 →\n    (1 - 2 * gamma) * (1 - F) ≤ ∑ j, (witness j + eps j) →\n      1 - QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_tau gamma witness eps ≤ F",
+    "statement_sha256": "1ae08b147b5bdfadcbe4e433334ae11490102a34863bee420e9781714dc8ed5d"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_fidelity_certificate_of_spectrum": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Full H-MPS certificate of Eq. (2): the spectral data of the parent Hamiltonian (zero\nground energy `E 0 = 0`, every other eigenvalue at least `1 - 2 * gamma`, probabilities\nsumming to one with `p 0 = F`) together with the local trace-norm bounds of Eq. (1) yield\n`F >= 1 - tau`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem hmps_fidelity_certificate_of_spectrum : ∀ {m : ℕ} {gamma F : ℝ} {E p sigma eps : Fin (m + 1) → ℝ},\n  2 * gamma < 1 →\n    E 0 = 0 →\n      (∀ (i : Fin m), 1 - 2 * gamma ≤ E i.succ) →\n        (∀ (i : Fin (m + 1)), 0 ≤ p i) →\n          ∑ i, p i = 1 →\n            p 0 = F →\n              (∀ (j : Fin (m + 1)),\n                  QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_norm_error_bound (E j * p j) (sigma j) (eps j)) →\n                1 - QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_tau gamma sigma eps ≤ F",
+    "statement_sha256": "60252a176bd943366934bffbb919bebceed6fa0187fec2358a4301d46611d25d"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_tau_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "The error parameter `tau` is non-negative when `gamma < 1/2` and all local witness\nexpectations and trace-norm errors are non-negative (p. 3, definition of `tau`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem hmps_tau_nonneg : ∀ {n : ℕ} {gamma : ℝ} {witness eps : Fin n → ℝ},\n  gamma < 1 / 2 →\n    (∀ (j : Fin n), 0 ≤ witness j) →\n      (∀ (j : Fin n), 0 ≤ eps j) → 0 ≤ QatlibQuantumMeasurement.Papers.HeraldedQST10.hmps_tau gamma witness eps",
+    "statement_sha256": "e92dc0b07118059f8533c12ee662bc2f0a7fe854e74847602674db377b966480"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.le_add_of_trace_norm_error_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Equation (1) gives the one-sided estimate `rho ≤ sigma + eps` used in the witness sum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem le_add_of_trace_norm_error_bound : ∀ {rho sigma eps : ℝ},\n  QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_norm_error_bound rho sigma eps → rho ≤ sigma + eps",
+    "statement_sha256": "00dacaa11d83b3556c165dd2cc9fe630d7e9c8ab07e9c66ba1c6cdaf5af57274"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.mps_parameter_count_le": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Parameter counting for Eq. (3): if the bond dimension satisfies `D <= d^k`, the\n`n * D^2` parameters are at most `n * d^(2k)`, polynomial in `n` for fixed local dimension\n`d` and block length `k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem mps_parameter_count_le : ∀ {n D d k : ℕ}, D ≤ d ^ k → QatlibQuantumMeasurement.Papers.HeraldedQST10.mps_parameter_count n D ≤ n * d ^ (2 * k)",
+    "statement_sha256": "a66b71e646ef7efc4e25fdf8937f161a98de6a41ce91397438afc293829af585"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.statistical_error_sq_mul_copies": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Copy scaling: a local estimate with statistical error `sqrt (C / N)` after `N` copies\nsatisfies `eps^2 * N = C`, so the squared error is inversely proportional to the number of\ncopies (p. 1, polynomial measurement resources).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem statistical_error_sq_mul_copies : ∀ {C N eps : ℝ}, 0 < N → 0 ≤ C → eps = √(C / N) → eps ^ 2 * N = C",
+    "statement_sha256": "1f8ece4a3fdacd4d83268e3a87780872283c681d9dfbc85eb3cb2c5541382f03"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_distance_le_sqrt_two_tau": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Equation (2) implies a trace-distance bound: if `0 <= F <= 1` and `F >= 1 - tau`, then\n`1 - F^2 <= 2 * tau`, so a trace-distance error `sqrt (1 - F^2)` is at most\n`sqrt (2 * tau)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem trace_distance_le_sqrt_two_tau : ∀ {F tau : ℝ}, 0 ≤ F → F ≤ 1 → 1 - tau ≤ F → √(1 - F ^ 2) ≤ √(2 * tau)",
+    "statement_sha256": "7ae10a1a260b1f6ae7c64dc509cc1f2c678b9f846f4fe74f7592fad77e19e856"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_parent_hamiltonian_ge": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "The eigenvalue sum after Eq. (6): if `p_i = <E_i|rho|E_i>` are probabilities with\n`p_0 = F`, `E_0 = 0`, and every other eigenvalue satisfies `E_i >= 1 - 2 * gamma`, then\n`Tr[H rho] = ∑ i, E_i * p_i >= (1 - 2 * gamma) * (1 - F)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem trace_parent_hamiltonian_ge : ∀ {m : ℕ} {E p : Fin (m + 1) → ℝ} {gamma F : ℝ},\n  E 0 = 0 →\n    (∀ (i : Fin m), 1 - 2 * gamma ≤ E i.succ) →\n      (∀ (i : Fin (m + 1)), 0 ≤ p i) → ∑ i, p i = 1 → p 0 = F → (1 - 2 * gamma) * (1 - F) ≤ ∑ i, E i * p i",
+    "statement_sha256": "68eea3e211d6f742144a4a28f6b8964f597ff15314c0ab20e9ecd84dfbe485d2"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_post_selected_state": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Post-selection preserves normalisation: if the un-normalised state has trace `p`, the\nheralded state has unit trace (p. 1, heralded conditioning).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem trace_post_selected_state : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ℂ} {rho : Matrix ι ι ℂ},\n  p ≠ 0 → rho.trace = p → (QatlibQuantumMeasurement.Papers.HeraldedQST10.post_selected_state p rho).trace = 1",
+    "statement_sha256": "bf9227bd6b851d748e63efd4df4a986d3817e86102a93f98e6b16381b62af417"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.witness_sum_le": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Summing the one-sided bounds from Eq. (1) over all blocks bounds the summed true witness\nexpectation by the numerator of `tau`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem witness_sum_le : ∀ {n : ℕ} {sigma rho eps : Fin n → ℝ}, (∀ (j : Fin n), rho j ≤ sigma j + eps j) → ∑ j, rho j ≤ ∑ j, (sigma j + eps j)",
+    "statement_sha256": "d615267c50c2b196da4dc31137d3e6f650d64fda15857436c504625a7b42f040"
+  },
+  "QatlibQuantumMeasurement.Papers.HeraldedQST10.witness_sum_le_of_trace_norm": {
+    "file": "QatlibQuantumMeasurement/Papers/HeraldedQST10/HeraldedMPS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS",
+    "note": "Eq. (1) summed over the blocks: local trace-norm bounds imply the witness bound entering\n`tau`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HeraldedQST10"
+      }
+    ],
+    "statement": "theorem witness_sum_le_of_trace_norm : ∀ {n : ℕ} {sigma rho eps : Fin n → ℝ},\n  (∀ (j : Fin n), QatlibQuantumMeasurement.Papers.HeraldedQST10.trace_norm_error_bound (rho j) (sigma j) (eps j)) →\n    ∑ j, rho j ≤ ∑ j, (sigma j + eps j)",
+    "statement_sha256": "cbfe9979b55a84afbe24cc272052ef9682a13668d7e210185cb9365160f7b25b"
   },
   "QatlibQuantumMeasurement.Papers.Innocenti23.sum_prob_mul_inner_dual_eq_inner": {
     "file": "QatlibQuantumMeasurement/Papers/Innocenti23/ShadowMean.lean",
@@ -13886,8 +16158,8 @@
         "paper_id": "NussCher09"
       }
     ],
-    "statement": "theorem overlap_laws_are_probabilities : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I],\n  ∀ U ∈ Matrix.unitaryGroup I ℂ,\n    ∀ (a b : I → ℝ),\n      ∑ i, a i = 1 →\n        ∑ j, b j = 1 →\n          (∀ (i : I), 0 ≤ a i) →\n            (∀ (j : I), 0 ≤ b j) →\n              ∑ i, ∑ j, a i * Complex.normSq (U i j) = 1 ∧\n                ∑ i, ∑ j, b j * Complex.normSq (U i j) = 1 ∧\n                  (∀ (i j : I), 0 ≤ a i * Complex.normSq (U i j)) ∧ ∀ (i j : I), 0 ≤ b j * Complex.normSq (U i j)",
-    "statement_sha256": "ab66b81e70efbe5ca36407968cd0921d499af57286e1c6cd1fc14994495d2a03"
+    "statement": "theorem overlap_laws_are_probabilities : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I],\n  ∀ U ∈ 𝐔[I],\n    ∀ (a b : I → ℝ),\n      ∑ i, a i = 1 →\n        ∑ j, b j = 1 →\n          (∀ (i : I), 0 ≤ a i) →\n            (∀ (j : I), 0 ≤ b j) →\n              ∑ i, ∑ j, a i * Complex.normSq (U i j) = 1 ∧\n                ∑ i, ∑ j, b j * Complex.normSq (U i j) = 1 ∧\n                  (∀ (i j : I), 0 ≤ a i * Complex.normSq (U i j)) ∧ ∀ (i j : I), 0 ≤ b j * Complex.normSq (U i j)",
+    "statement_sha256": "2a91a04e61c6a310e9c0c50e48710dbc68ed89842200e16e0cc9e97e03e3c32a"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.productOverlap_eq_zero_of_disjoint": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/ClassicalRisk.lean",
@@ -13976,8 +16248,8 @@
         "supplemental": "s006"
       }
     ],
-    "statement": "theorem projection_error_ge_classical_overlap : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a b : I → ℝ),\n  (∀ (i : I), 0 ≤ a i) →\n    (∀ (j : I), 0 ≤ b j) →\n      ∀ (P U : Matrix I I ℂ),\n        U ∈ Matrix.unitaryGroup I ℂ →\n          P.conjTranspose = P →\n            P * P = P →\n              1 / 4 * ∑ i, ∑ j, min (a i * Complex.normSq (U i j)) (b j * Complex.normSq (U i j)) ≤\n                1 / 2 *\n                  (((Matrix.diagonal fun i => ↑(a i)) * P).trace.re +\n                    ((U * Matrix.diagonal fun j => ↑(b j)) * U.conjTranspose * (1 - P)).trace.re)",
-    "statement_sha256": "cf5ea5fb4a96597b51ca4d89216484c72dc76b40101a582eb0a2d9ba5e9564ea"
+    "statement": "theorem projection_error_ge_classical_overlap : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a b : I → ℝ),\n  (∀ (i : I), 0 ≤ a i) →\n    (∀ (j : I), 0 ≤ b j) →\n      ∀ (P U : Matrix I I ℂ),\n        U ∈ 𝐔[I] →\n          P.conjTranspose = P →\n            P * P = P →\n              1 / 4 * ∑ i, ∑ j, min (a i * Complex.normSq (U i j)) (b j * Complex.normSq (U i j)) ≤\n                1 / 2 *\n                  (((Matrix.diagonal fun i => ↑(a i)) * P).trace.re +\n                    ((U * Matrix.diagonal fun j => ↑(b j)) * U.conjTranspose * (1 - P)).trace.re)",
+    "statement_sha256": "9e950bc88a1d61a92f1c1fe731519115a4faabcea27f29e9d35bd6074a162cee"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.projection_error_ge_product_overlap": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/TensorOverlap.lean",
@@ -14294,8 +16566,8 @@
         "supplemental": "s004"
       }
     ],
-    "statement": "theorem trace_diagonal_projection : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a : I → ℝ) (P U : Matrix I I ℂ),\n  U ∈ Matrix.unitaryGroup I ℂ →\n    P.conjTranspose = P →\n      P * P = P → ((Matrix.diagonal fun i => ↑(a i)) * P).trace = ↑(∑ i, a i * ∑ j, Complex.normSq ((P * U) i j))",
-    "statement_sha256": "96ebfe714b4e3376816d99251b666d92b122d21eeec7e4499e779244b85b8686"
+    "statement": "theorem trace_diagonal_projection : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a : I → ℝ) (P U : Matrix I I ℂ),\n  U ∈ 𝐔[I] →\n    P.conjTranspose = P →\n      P * P = P → ((Matrix.diagonal fun i => ↑(a i)) * P).trace = ↑(∑ i, a i * ∑ j, Complex.normSq ((P * U) i j))",
+    "statement_sha256": "b62606a9b111d94b9ed0560867661b94125470d2e9978dc2d0fa8a63313ddedc"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.trace_rotated_diagonal_projection": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/SpectralProjections.lean",
@@ -18236,6 +20508,662 @@
     ],
     "statement": "theorem trace_tangentMap : ∀ {n : Type u_1} [inst : Fintype n] (X ρ : Matrix n n ℂ),\n  (QatlibQuantumMeasurement.Papers.Saini25.tangentMap X ρ).trace = (ρ * X).trace",
     "statement_sha256": "39de3edfc878a89311084923c0140e435595f37985ccc2c1af1d14ff1914fc1a"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Binary entropy is nonnegative on `[0,1]`, the entropy term in Fano's\ninequality (Theorem 4 lower bound).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem binaryEntropy_nonneg : ∀ (p : ℝ), 0 ≤ p → p ≤ 1 → 0 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy p",
+    "statement_sha256": "e806d5bd2c6e0d785c0dcf1a6d0d76b364389d6ca868520eb3b5bd1de9d3da9c"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy_symm": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Binary entropy is symmetric: `h₂(p) = h₂(1 - p)` (Fano's inequality,\nTheorem 4 lower bound).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem binaryEntropy_symm : ∀ (p : ℝ),\n  QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy p =\n    QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy (1 - p)",
+    "statement_sha256": "6160ef160f6c119d1d0a95b205f3bd4ddcc7a83bb7c3a758d93efaf7a5dbebbd"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.collective_le_independent_lower": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Table I: the independent-measurement lower bound `d r² / δ²` dominates\nthe collective infidelity bound `d r / δ` when `δ ≤ 1 ≤ r`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem collective_le_independent_lower : ∀ (d r : ℕ) (delta : ℝ),\n  1 ≤ r →\n    0 < delta →\n      delta ≤ 1 → QatlibQuantumMeasurement.Papers.SampleOpt15.infidelityCopies d r delta ≤ ↑d * ↑r ^ 2 / delta ^ 2",
+    "statement_sha256": "35b348c4746910501fe735a3c9e5f21e1b405694303f977a8342bf8cdb4e602e"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.copies_infidelity_from_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Table I: a trace-distance lower bound `n ≥ d r / ε²` with `ε² ≤ δ`\nimplies the infidelity lower bound `n ≥ d r / δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem copies_infidelity_from_trace : ∀ (d r : ℕ) (eps delta n : ℝ),\n  0 < eps →\n    eps ^ 2 ≤ delta →\n      QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d r eps ≤ n →\n        QatlibQuantumMeasurement.Papers.SampleOpt15.infidelityCopies d r delta ≤ n",
+    "statement_sha256": "fa87cdb5da892647f2b05bdc9a204288b9f293e7b8ee160370d2d91c392bbf9e"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.copies_trace_from_infidelity": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Table I: an infidelity guarantee `δ ≤ ε² / 2` with `n ≥ d r / δ` copies\nimplies the trace-distance guarantee `n ≥ 2 d r / ε²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem copies_trace_from_infidelity : ∀ (d r : ℕ) (eps delta n : ℝ),\n  0 < d →\n    0 < r →\n      0 < eps →\n        0 < delta →\n          delta ≤ eps ^ 2 / 2 →\n            QatlibQuantumMeasurement.Papers.SampleOpt15.infidelityCopies d r delta ≤ n →\n              2 * QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d r eps ≤ n",
+    "statement_sha256": "494a84a6dfa802dd207276f70d7f051e84747c7c7639bf298fb42bd7024f2a17"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.fano_mutualInfo_lower_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Fano's inequality (used in the lower-bound step of Theorem 4):\nif `I ≥ log M - (h₂(p) + p log (M - 1))`, then\n`I ≥ (1 - p) log M - h₂(p)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem fano_mutualInfo_lower_bound : ∀ (M : ℕ),\n  2 ≤ M →\n    ∀ (pe I : ℝ),\n      0 ≤ pe →\n        I ≥ Real.log ↑M - (QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy pe + pe * Real.log (↑M - 1)) →\n          I ≥ (1 - pe) * Real.log ↑M - QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy pe",
+    "statement_sha256": "1a40666a0040bd9173ba02f172def2535202def0588714825098be0cc5fb35ca"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.fidelityTraceAdmissible_trace_le_sqrt_two_infidelity": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Eq. (1): `F ∈ [0,1]` and `1 - F ≤ T ≤ sqrt (1 - F²)` imply\n`T ≤ sqrt (2 (1 - F))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem fidelityTraceAdmissible_trace_le_sqrt_two_infidelity : ∀ (F T : ℝ),\n  0 ≤ F → F ≤ 1 → QatlibQuantumMeasurement.Papers.SampleOpt15.FidelityTraceAdmissible F T → T ≤ √(2 * (1 - F))",
+    "statement_sha256": "8b20d73540aa48fbc68e7bf687368b9596a13b7de5db73993dabd3e54f1b3e55"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.holevo_mutualInfo_le_log_card": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Holevo's bound (used in Theorem 4): `I(X;Y) ≤ H(X) ≤ log M`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem holevo_mutualInfo_le_log_card : ∀ (M : ℕ) (I Hx : ℝ), I ≤ Hx → Hx ≤ Real.log ↑M → I ≤ Real.log ↑M",
+    "statement_sha256": "3ea7256af647517f3c22181ef031b5e7ffac6fddc23ab22c38994529ff1e20e0"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.independentCopies_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Table I: the independent-measurement copy complexity is nonnegative\nwhen the logarithmic factor is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem independentCopies_nonneg : ∀ (d r : ℕ) (delta : ℝ),\n  0 < delta → 0 ≤ Real.log (1 / delta) → 0 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.independentCopies d r delta",
+    "statement_sha256": "40fedf143e822b9505ca912a5534b9b9e4f2ed8153d6cfb6e23a5e43104a0364"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.infidelityCopies_pos": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Table I: for positive `d`, `r` and `δ`, the infidelity copy complexity\n`d r / δ` is positive.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem infidelityCopies_pos : ∀ (d r : ℕ) (delta : ℝ),\n  0 < d → 0 < r → 0 < delta → 0 < QatlibQuantumMeasurement.Papers.SampleOpt15.infidelityCopies d r delta",
+    "statement_sha256": "e961303bee5e0084ee1f12421813cf46af157e2c1a567152be49090f55017e33"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.loggedTraceCopies_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Table I: the log-enhanced trace bound `(d r / ε²) ln(d/ε)` is\nnonnegative for positive parameters and a nonnegative logarithm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem loggedTraceCopies_nonneg : ∀ (d r : ℕ) (eps : ℝ),\n  0 < d →\n    0 < r →\n      0 < eps → 0 ≤ Real.log (↑d / eps) → 0 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.loggedTraceCopies d r eps",
+    "statement_sha256": "fd14250143a970231856292668f8db655ad0b05b8cac3382a1ddc9c499a415ee"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.logged_rank_copies_le_general": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Table I: for `r ≤ d` and `log (d/δ) ≥ 0`, the rank-`r` log-enhanced\nbound is at most the general `d²` log-enhanced bound.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem logged_rank_copies_le_general : ∀ (d r : ℕ) (delta : ℝ),\n  r ≤ d →\n    0 < delta →\n      0 ≤ Real.log (↑d / delta) →\n        QatlibQuantumMeasurement.Papers.SampleOpt15.loggedInfidelityCopies d r delta ≤\n          QatlibQuantumMeasurement.Papers.SampleOpt15.loggedInfidelityCopies d d delta",
+    "statement_sha256": "0d7d57c69748baf5b7f458ab8a53589ac9b35a870af7946c26cf9840b7737725"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.sampleOptimal_beats_previous": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Table I / Section II A: when `ln(d/ε) ≤ r`, the sample-optimal bound\n`(d r / ε²) ln(d/ε)` is at most the previous bound `d r² / ε²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem sampleOptimal_beats_previous : ∀ (d r : ℕ) (eps : ℝ),\n  0 < d →\n    0 < r →\n      0 < eps →\n        Real.log (↑d / eps) ≤ ↑r →\n          QatlibQuantumMeasurement.Papers.SampleOpt15.loggedTraceCopies d r eps ≤\n            QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d (r * r) eps",
+    "statement_sha256": "5b0dd52639e24c0d275a875670949e5978775bfe0294234605f5ce274abab9f8"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies_le_quadratic": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Table I: if `r ≤ d`, the rank-`r` bound `d r / ε²` is at most the\ngeneral bound `d² / ε²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem traceCopies_le_quadratic : ∀ (d r : ℕ) (eps : ℝ),\n  r ≤ d →\n    QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d r eps ≤\n      QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d d eps",
+    "statement_sha256": "ba37d1d657f467e810ff6ea2875088709034e3320197a2c44f2a4a7f6eb7b056"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies_mono_rank": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Table I: the copy complexity `d r / ε²` is monotone in the rank bound\n`r`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem traceCopies_mono_rank : ∀ (d r1 r2 : ℕ) (eps : ℝ),\n  r1 ≤ r2 →\n    QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d r1 eps ≤\n      QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d r2 eps",
+    "statement_sha256": "a1703c969fda0b20bf54527c6c040215e5392e9f57ea7b1e9d8aed6df757e8d4"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies_pos": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Table I: for positive `d`, `r` and `ε`, the rank-`r` copy complexity\n`d r / ε²` is positive.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem traceCopies_pos : ∀ (d r : ℕ) (eps : ℝ), 0 < d → 0 < r → 0 < eps → 0 < QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d r eps",
+    "statement_sha256": "38b0dd26ffed4a3738791c01a5004baaa45b580a8eeab9cc28d16ec12ba68cc0"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.traceDistance_from_frobenius": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Section II A: the rank-`r` conversion `‖ρ - σ‖₁ ≤ sqrt r · ‖ρ - σ‖₂`\ncombined with `‖ρ - σ‖₂ ≤ sqrt (d r / n)` gives\n`‖ρ - σ‖₁ ≤ sqrt (d r² / n)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem traceDistance_from_frobenius : ∀ (d r n : ℕ) (frob T : ℝ), T ≤ √↑r * frob → frob ≤ √(↑d * ↑r / ↑n) → T ≤ √(↑r * (↑d * ↑r / ↑n))",
+    "statement_sha256": "a45ca3ae4fcc4d307720ed2fd8cd35f71c5c075483728984230e534577a86dd1"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.traceDistance_le_sqrt_one_sub_fidelity_sq": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Eq. (1): if `T² ≤ 1 - F²` and `0 ≤ T`, then `T ≤ sqrt (1 - F²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem traceDistance_le_sqrt_one_sub_fidelity_sq : ∀ (F T : ℝ), 0 ≤ F → F ≤ 1 → 0 ≤ T → T ^ 2 ≤ 1 - F ^ 2 → T ≤ √(1 - F ^ 2)",
+    "statement_sha256": "a0433aa254e9d5ea4a49db879b94c68ec2d04ee3279135b52208d10a384526fa"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.traceDistance_le_sqrt_two_infidelity": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Eq. (1): if the infidelity is `δ = 1 - F` and `T² ≤ 1 - (1 - δ)²`,\nthen `T ≤ sqrt (2 δ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem traceDistance_le_sqrt_two_infidelity : ∀ (delta T : ℝ), 0 ≤ delta → 0 ≤ T → T ^ 2 ≤ 1 - (1 - delta) ^ 2 → T ≤ √(2 * delta)",
+    "statement_sha256": "8317e2bc1829e741fb18dd30e860f3efc380b3eb9c7c374c69784145ac1eb733"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.EIJ_eq_of_reduction_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Eq. (4): the map `E_{IJ}` depends only on the reduction `Ô_{I∪J}` of `Ô` to\n`I ∪ J`, so two operators with the same reduction induce the same map.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem EIJ_eq_of_reduction_eq : ∀ {Op : Type u_1} {Red : Type u_2} {X : Type u_3} {Y : Type u_4} (reduction : Op → Red) (G : Red → X → Y) {O O' : Op},\n  reduction O = reduction O' →\n    QatlibQuantumMeasurement.Papers.ScalableQST12.EIJ reduction G O =\n      QatlibQuantumMeasurement.Papers.ScalableQST12.EIJ reduction G O'",
+    "statement_sha256": "6d8be4b52cdf9939adf07a4b0129c1fe8846d828377e106d938407ecbf64d4cb"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.blockCount_le_succ_siteCount": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "The block index range of Eq. (8) is bounded by `N + 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem blockCount_le_succ_siteCount : ∀ (N R : ℕ), N - R + 1 ≤ N + 1",
+    "statement_sha256": "25be185fefb495d261a197d2f97f9556e7cf7873faafdc3a4c26bbccf83ee42e"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.coefficient_eq_expectation": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Eq. (1): expanding a reduction `ρ̂_k = ∑_α c_α P̂^{(α)}` in an orthonormal\noperator basis — the Gram matrix being `⟨P̂^{(α)}, P̂^{(β)}⟩ = δ_{αβ}`, here rendered\nby `gram` — the expansion coefficients are recovered from the expectation values\n`tr[ρ̂_k P̂^{(β)}]`, written as the pairing `∑_α c_α ⟨P̂^{(α)}, P̂^{(β)}⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem coefficient_eq_expectation : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c : ι → ℝ) (gram : ι → ι → ℝ),\n  (∀ (a b : ι), gram a b = if a = b then 1 else 0) → ∀ (b : ι), ∑ a, c a * gram a b = c b",
+    "statement_sha256": "72de6143922fd61154e576c4d683633f79e1ad40b5b0bb014f0b15be29152f26"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.densityMatrix_trace_eq_one": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "A density matrix has unit trace by definition.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem densityMatrix_trace_eq_one : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {A : Matrix n n ℂ},\n  QatlibQuantumMeasurement.Papers.ScalableQST12.IsDensityMatrix A → A.trace = 1",
+    "statement_sha256": "ee97bb0db9cd399e13613fc574022b76dcb5edde38a5ab30ab2559e53fff3398"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.eq_of_map_eq_of_ker_trivial": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Eq. (A5)–(A6): if `φ` — the comparison map of Eq. (A4) — preserves differences\nand has trivial kernel (`dim ker φ = 0`), then `φ (E(Ŷ)) = φ (E(X̂ Ŷ))` forces\n`E(Ŷ) = E(X̂ Ŷ)`; this is the step that makes the recursion of Eq. (A2) well defined.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem eq_of_map_eq_of_ker_trivial : ∀ {V : Type u_1} {W : Type u_2} [inst : AddCommGroup V] [inst_1 : AddCommGroup W] (φ : V → W),\n  (∀ (a b : V), φ (a - b) = φ a - φ b) → (∀ (z : V), φ z = 0 → z = 0) → ∀ {a b : V}, φ a = φ b → a = b",
+    "statement_sha256": "b90ea276a1419a8f08385ca7af360fbda6d932e1b3bdb01a9b3d371a1c343b17"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.expectation_eq_local_form": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Theorem 1, Eq. (6)/(A1)/(A8): if the local replacement step of Eq. (7) leaves the\nexpectation value `F k = tr_N [X̂_1 ⋯ X̂_k Ŷ_k ρ̂]` invariant at every site\n`k = l, …, m - 1`, then the global expectation value at `m` equals the local form at\n`l`, i.e. `tr_N [X̂_1 ⋯ X̂_N ρ̂] = tr_N [X̂_1 ⋯ X̂_l Ŷ_l ρ̂]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem expectation_eq_local_form : ∀ {F : ℕ → ℝ} {l : ℕ}, (∀ (k : ℕ), l ≤ k → F (k + 1) = F k) → ∀ {m : ℕ}, l ≤ m → F m = F l",
+    "statement_sha256": "d459497316ebceebf515021e6a685402fb5c94274b98fc054bf8151dc60f3860"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_le_of_abs_le": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Eq. (9) and Fig. 2: a bound `|dev| ≤ bound` on the Hilbert–Schmidt norm difference\nyields the state-error bound `D ≤ bound / ‖ρ̂‖₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem hsDistance_le_of_abs_le : ∀ (dev bound purity : ℝ),\n  0 < purity → |dev| ≤ bound → QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance dev purity ≤ bound / purity",
+    "statement_sha256": "ad344390ce0fc526fe2b4d3961a990223e2fef20cd20537b6eab5f3e01fed8b8"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_mono": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Monotonicity of `D` of Eq. (9) in the norm difference, at fixed positive purity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem hsDistance_mono : ∀ (dev dev' purity : ℝ),\n  0 < purity →\n    dev ≤ dev' →\n      QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance dev purity ≤\n        QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance dev' purity",
+    "statement_sha256": "a1243f21eb3077fabb9b3f24bcf8c0fc4040112b4fb566cda819ff2fdfc709df"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_purity_one": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "With unit purity `‖ρ̂‖₂ = 1` the distance `D` of Eq. (9) reduces to the raw\nHilbert–Schmidt difference.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem hsDistance_purity_one : ∀ (dev : ℝ), QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance dev 1 = dev",
+    "statement_sha256": "9101abfea5575476021c94f32fe095d1112c1f314eb5ea1d954544d0bf09b2db"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_self": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "`D(ρ̂, ρ̂) = 0`: the distance of a state to itself vanishes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem hsDistance_self : ∀ (purity : ℝ), QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance 0 purity = 0",
+    "statement_sha256": "8563c7d1132abafaa1d0671d1f43e982e56d472ea9e8393104bd2224041066ae"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.hsNorm_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "The Hilbert–Schmidt norm of the zero operator vanishes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem hsNorm_zero : ∀ {n : Type u_1} [inst : Fintype n], QatlibQuantumMeasurement.Papers.ScalableQST12.hsNorm 0 = 0",
+    "statement_sha256": "3bcbb62c6e28ee460ace503934e7d143f10bf4cb71518a9e82a0bb55db734490"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.inverse_amplification": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Sec. C and the remark below Eq. (8): errors on small singular values are amplified\nby the inversion. If the singular value `sigma` drops below `dev / M`, the\nreconstruction error exceeds `M`, so `1 / sigma` blows up as `sigma → 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem inverse_amplification : ∀ (dev sigma M : ℝ), 0 < sigma → M * sigma < dev → M < dev / sigma",
+    "statement_sha256": "4210cb6f0bdcef46ba39a5c73f42f9c440d9f0af41f9ff8e3cc8700be7650200"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.localData_card": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Eq. (8): the input of the reconstruction scheme consists of the\n`(N - R + 1) * (d^2)^R` local expectation values of all products of basis operators\non all blocks of `R` contiguous sites.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem localData_card : ∀ (d N R : ℕ), Fintype.card (Fin (N - R + 1) × (Fin R → Fin (d ^ 2))) = (N - R + 1) * (d ^ 2) ^ R",
+    "statement_sha256": "e0159aa82738829370ee3b27d9eedcd92f195bafbbac01f8f367cb063d3e3709"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.localData_card_le": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Eq. (8) again: the number of local data is at most `(N + 1) * (d^2)^R`, hence\nlinear in the system size `N` once `R` and `d` are fixed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem localData_card_le : ∀ (d N R : ℕ), (N - R + 1) * (d ^ 2) ^ R ≤ (N + 1) * (d ^ 2) ^ R",
+    "statement_sha256": "05fa667ccaae576485fbb521363771f98d07774209d83f4cc708858b75daa615"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.localOperatorSpaceDim_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Eq. (2): the space `V_I` spanned by the products `P̂_i^{(α_i)}`, `i ∈ I`, has\ndimension `d ^ (2 * m)` for `|I| = m`, i.e. `(d^2)^m` basis operators.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem localOperatorSpaceDim_eq : ∀ (d m : ℕ), d ^ (2 * m) = (d ^ 2) ^ m",
+    "statement_sha256": "6376eabb98f1a964559caefe8fba8c2b5d0354a125ad35d051d7e23931a5e7a8"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.mpo_parameter_count": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Eq. (B1): a matrix product operator with bond dimension `D` and `d^2 = |ι|` basis\noperators per site is parametrized by `N * (d^2 * D^2)` real numbers, i.e. linearly\nmany in the number of sites.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem mpo_parameter_count : ∀ (N D : ℕ) (ι : Type u_1) [inst : Fintype ι], ∑ _i, Fintype.card ι * D * D = N * (Fintype.card ι * D * D)",
+    "statement_sha256": "a82dccdc48828ddf7e6dad5d4b364ae8fce0e8f9259c968f9913ea5872d74d39"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.pinv_iterate_consistent": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Eq. (7)/(A2)–(A3): if `Ē` satisfies the Penrose condition `E Ē E = E`, then each\nstep `Ŷ_{k-1} = Ē (X̂_k Ŷ_k)` of the recursion preserves the value of `E`, and hence\nso do all iterates over the chain `k = N - r, …, l + 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem pinv_iterate_consistent : ∀ {V : Type u_1} {W : Type u_2} (p : QatlibQuantumMeasurement.Papers.ScalableQST12.PseudoInversePair V W),\n  p.IsPenroseOnRange →\n    ∀ (v : V) (n : ℕ),\n      p.map (QatlibQuantumMeasurement.Papers.ScalableQST12.iterateMap (fun x => p.pinv (p.map x)) n v) = p.map v",
+    "statement_sha256": "fc05ae3d980ffd762b15968559627173c730a7cc9872207da432243e8f81a1b9"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.rank_defect_vanishes": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Eq. (A5): the rank defect `dim ker φ` vanishes, because the two ranks occurring\nin the rank–nullity bound coincide by the `(l,r)`-invertibility condition of\nDefinition 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem rank_defect_vanishes : ∀ (dimKer rk1 rk2 : ℕ), dimKer ≤ rk1 - rk2 → rk1 = rk2 → dimKer = 0",
+    "statement_sha256": "5b60ced4ff89cfb047e2e76e5d0b63f7063b6cd185327492be85043d42c430d1"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.reconstruction_error_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Fig. 2: a bound `dev ≤ (N - R + 1) * sigma` on the norm difference — the local\nnoise `sigma` accumulated over the `N - R + 1` blocks — gives the state-error bound\n`D ≤ (N - R + 1) * sigma / ‖ρ̂‖₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem reconstruction_error_bound : ∀ (g : QatlibQuantumMeasurement.Papers.ScalableQST12.ChainGeometry) (dev sigma purity : ℝ),\n  0 < purity →\n    dev ≤ ↑g.blockCount * sigma →\n      QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance dev purity ≤ ↑g.blockCount * sigma / purity",
+    "statement_sha256": "27a1c6cd4a06993f21637799fd8b58fe88d7accc7eb8f506a55c3b4a58aa169c"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.reconstruction_error_bound_linear": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Fig. 2, second scaling law: the error bound of `reconstruction_error_bound` grows\nat most linearly in the system size, since `N - R + 1 ≤ N + 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem reconstruction_error_bound_linear : ∀ (N R : ℕ) (sigma purity : ℝ), 0 ≤ sigma → 0 < purity → ↑(N - R + 1) * (sigma / purity) ≤ ↑(N + 1) * (sigma / purity)",
+    "statement_sha256": "3d5e67be242fb3d2eded683bd13c4da4081a554330a790b5b83fff1789e58fdb"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.reduction_determined_by_expectations": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Eq. (1) and Eq. (8): the local expectation values determine the reduction\nuniquely — two coefficient vectors that produce the same expectation values coincide.\nThis is the statement that the `ρ̂_k` are \"completely specified\" by the local data.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem reduction_determined_by_expectations : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (gram : ι → ι → ℝ),\n  (∀ (a b : ι), gram a b = if a = b then 1 else 0) →\n    ∀ {c c' : ι → ℝ}, (∀ (b : ι), ∑ a, c a * gram a b = ∑ a, c' a * gram a b) → c = c'",
+    "statement_sha256": "ec6e903f2763241825a5d5c3acbabaed2f8f10e7d43b3544fa954fa712091e5a"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.sqrt_scale": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Scaling law of the Hilbert–Schmidt norm, `‖c A‖₂ = |c| ‖A‖₂`, obtained from\n`tr ((c A)^2) = c^2 tr (A^2)` (so `‖A‖₂ = s` is written as `sqrt ((c * s)^2)`); it is\nwhat makes the distance `D` of Eq. (9) scale invariant.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem sqrt_scale : ∀ (c s : ℝ), 0 ≤ s → √((c * s) ^ 2) = |c| * s",
+    "statement_sha256": "fde3fb0129a6b6d4ea609c9d9c1995b14a17564851be31d74ab4b3258ad2648d"
   },
   "QatlibQuantumMeasurement.Papers.SchattenConv07.l1Norm_nonneg": {
     "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/SchattenRates.lean",
