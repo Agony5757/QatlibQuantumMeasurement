@@ -1,0 +1,108 @@
+{
+  "paper_id": "1610.03714v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1610.03714v1",
+    "sha256": "90eb6f69f061dd174e606bf77ce1bd785c31f4b97c1892fb1bf02c6650d62fab"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 12–13, Fig. 4 and the detector likelihood before Eq. (27), and p. 14 Eq. (33)",
+      "statement": "For a normalized distribution of true outcomes and path efficiencies in the unit interval, the conditionally independent detector decisions give the probabilities for four coincidences, four single detections and the both-missing event.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.aliceMass",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+          "statement": "theorem aliceMass : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ) (i : Bool),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (some i, none) = a i * ∑ j, p (i, j) * (1 - b j)",
+          "note": "Alice's single count sums over Bob's two possible missed paths."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.bobMass",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+          "statement": "theorem bobMass : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ) (j : Bool),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, some j) = b j * ∑ i, p (i, j) * (1 - a i)",
+          "note": "Bob's single count sums over Alice's two possible missed paths."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.bothMass",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+          "statement": "theorem bothMass : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ) (i j : Bool),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (some i, some j) = p (i, j) * (a i * b j)",
+          "note": "Both detectors register a specific pair only when both paths succeed."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.detTotal",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+          "statement": "theorem detTotal : ∀ (η : Bool → ℝ) (i : Bool), ∑ o, QatlibQuantumMeasurement.Papers.WilliamsLoss16.detProb η i o = 1",
+          "note": "All outcomes of one detector account for its whole conditional mass."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.lostMass",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+          "statement": "theorem lostMass : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none) = ∑ i, p i * ((1 - a i.1) * (1 - b i.2))",
+          "note": "The both-missing probability is Eq. (33)'s efficiency-weighted sum."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMassNN",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+          "statement": "theorem obsMassNN : ∀ {p : Bool × Bool → ℝ} {a b : Bool → ℝ},\n  (∀ (i : Bool × Bool), 0 ≤ p i) →\n    (∀ (i : Bool), a i ∈ Set.Icc 0 1) →\n      (∀ (j : Bool), b j ∈ Set.Icc 0 1) →\n        ∀ (o : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Readout),\n          0 ≤ QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b o",
+          "note": "Every recorded category has nonnegative mass for physical efficiencies and nonnegative input probabilities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsTotal",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+          "statement": "theorem obsTotal : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ),\n  ∑ i, p i = 1 → ∑ o, QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b o = 1",
+          "note": "The eight visible categories and the both-missing category exhaust the incoming probability mass."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 13–14, likelihood under Eq. (27), Eq. (28) at differentiation order zero and Eq. (30)",
+      "statement": "The fixed-count likelihood sums over all nonnegative missing counts to the visible likelihood product times its fixed factorial coefficient and the detection complement to the power with exponent minus the recorded count minus one, when the both-missing probability is below one.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownFactor",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Marginal",
+          "statement": "theorem knownFactor : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ) (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ) (m : ℕ),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownLike p a b c m =\n    ↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c).factorial /\n            ↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenFacts c) *\n          QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenProd p a b c *\n        ↑((m + QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c).choose\n            (QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c)) *\n      QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none) ^ m",
+          "note": "The factorial ratio splits into the negative-binomial coefficient and a factor that depends only on the visible counts."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossLtOne",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Marginal",
+          "statement": "theorem lossLtOne : ∀ {p : Bool × Bool → ℝ} {a b : Bool → ℝ},\n  (∀ (i : Bool × Bool), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      (∀ (i : Bool), a i ∈ Set.Icc 0 1) →\n        (∀ (i : Bool), b i ∈ Set.Icc 0 1) →\n          ∀ (o : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible),\n            0 < QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b ↑o →\n              QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none) < 1",
+          "note": "If at least one visible record has positive mass, the all-loss probability of the actual detector law is strictly below one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossMarginal",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Marginal",
+          "statement": "theorem lossMarginal : ∀ {p : Bool × Bool → ℝ} {a b : Bool → ℝ} (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ),\n  (∀ (i : Bool × Bool), 0 ≤ p i) →\n    (∀ (i : Bool), a i ∈ Set.Icc 0 1) →\n      (∀ (i : Bool), b i ∈ Set.Icc 0 1) →\n        QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none) < 1 →\n          HasSum (QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownLike p a b c)\n            (↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c).factorial /\n                  ↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenFacts c) *\n                QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenProd p a b c /\n              (1 - QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none)) ^\n                (QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c + 1))",
+          "note": "At zero differentiation order Eq. (28) sums the fixed-emission likelihoods over the missing count and gives the power of the detection complement in Eq. (30). The visible factorial constant is included."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCountEq",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Marginal",
+          "statement": "theorem seenCountEq : ∀ (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ),\n  have joint := ∑ i, ∑ j, c ⟨(some i, some j), ⋯⟩;\n  have singles := ∑ i, c ⟨(some i, none), ⋯⟩ + ∑ j, c ⟨(none, some j), ⋯⟩ + 2 * joint;\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c = singles - joint",
+          "note": "The number of visible pairs equals the raw single detections minus the coincidences. This is the source's relation k = s - n."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 14, Eqs. (31)–(33)",
+      "statement": "The stated Bayesian posterior integration yields means of physical parameters and the unknown emitted-pair count.",
+      "status": "open",
+      "gap": "Posterior integration, the count-weighted generating-function step, identifiability and the reported experimental reconstruction remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Pinned local Lean, ordinary downstream imports and the independent axiom audit passed. Hosted joint verification is pending."
+  }
+}
