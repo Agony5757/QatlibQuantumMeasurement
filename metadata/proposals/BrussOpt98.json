@@ -1,0 +1,84 @@
+{
+  "paper_id": "quant-ph/9812016v1",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/9812016v1",
+    "sha256": "abdc4f92d554b53839dd5b7f62aa51f14b0323b6283b9d58d0b7db12e121d988"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 1–3, Eqs. (1)–(2), (8), and (16)",
+      "statement": "The universal N-to-M cloning fidelity F(N, M, d) = (M(N+1) + N(d-1))/(M(N+d)) upper-bounds the optimal N-copy d-dimensional pure-state estimation fidelity F_est(N, d) = (N+1)/(N+d), agrees with the shrinking-factor formula (1 + (d-1)η)/d at η = N/(N+d), and converges to F_est(N, d) as M → ∞.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity_eq_paper",
+          "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+          "statement": "theorem cloningFidelity_eq_paper : ∀ (N M d : ℝ),\n  M ≠ 0 →\n    N + d ≠ 0 →\n      QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity N M d = (M * (N + 1) + N * (d - 1)) / (M * (N + d))",
+          "note": "Eq. (2): algebraic equivalence between reduced and printed universal N-to-M cloning fidelity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity_le_cloningFidelity",
+          "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+          "statement": "theorem estimationFidelity_le_cloningFidelity : ∀ (N M d : ℝ),\n  0 ≤ N →\n    0 < M →\n      1 ≤ d →\n        QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity N d ≤\n          QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity N M d",
+          "note": "Eqs. (2) and (16): finite-copy cloning fidelity upper-bounds optimal estimation fidelity for N ≥ 0, M > 0, d ≥ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.fidelityFromShrinking_shrinkingFactor",
+          "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+          "statement": "theorem fidelityFromShrinking_shrinkingFactor : ∀ (N d : ℝ),\n  d ≠ 0 →\n    N + d ≠ 0 →\n      QatlibQuantumMeasurement.Papers.BrussOpt98.fidelityFromShrinking d\n          (QatlibQuantumMeasurement.Papers.BrussOpt98.shrinkingFactor N d) =\n        QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity N d",
+          "note": "Eqs. (8) and (16): evaluating F = (1 + (d-1)η)/d at shrinking factor η = N/(N+d) yields (N+1)/(N+d)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity_eq_limit_cloningFidelity",
+          "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+          "statement": "theorem estimationFidelity_eq_limit_cloningFidelity : ∀ (N d : ℝ),\n  N + d ≠ 0 →\n    Filter.Tendsto (fun M => QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity N M d) Filter.atTop\n      (nhds (QatlibQuantumMeasurement.Papers.BrussOpt98.estimationFidelity N d))",
+          "note": "Eqs. (1) and (16): M → ∞ limit of the universal cloning fidelity equals the optimal estimation fidelity (N+1)/(N+d)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 2, Eqs. (8), (12)–(14)",
+      "statement": "The component fidelity η c + (1 - η)/d of a depolarized covariant output is affine over convex combinations of squared overlaps c_i, reduces to Eq. (8) at c = 1, and recovers c in the η → 1 limit.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity_convexCombination",
+          "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+          "statement": "theorem mixtureFidelity_convexCombination : ∀ {ι : Type u_1} [inst : Fintype ι] (d eta : ℝ) (α c : ι → ℝ),\n  ∑ i, α i = 1 →\n    ∑ i, α i * QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity d eta (c i) =\n      QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity d eta (∑ i, α i * c i)",
+          "note": "Eq. (13): affinity of component fidelity η c + (1-η)/d over convex weight combinations."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity_one",
+          "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+          "statement": "theorem mixtureFidelity_one : ∀ (d c : ℝ), QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity d 1 c = c",
+          "note": "Eq. (14): at η = 1 the affine component fidelity reduces to the squared overlap c."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity_one_eq_fidelityFromShrinking",
+          "module": "QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit",
+          "statement": "theorem mixtureFidelity_one_eq_fidelityFromShrinking : ∀ (d eta : ℝ),\n  d ≠ 0 →\n    QatlibQuantumMeasurement.Papers.BrussOpt98.mixtureFidelity d eta 1 =\n      QatlibQuantumMeasurement.Papers.BrussOpt98.fidelityFromShrinking d eta",
+          "note": "Eqs. (8) and (13): unit-overlap specialization recovers the shrinking-factor fidelity."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 1–3, Eqs. (4)–(7), (11), and (15)",
+      "statement": "In d-dimensional Hilbert space, covariant cloning channels on the symmetric subspace have multiplicative shrinking factors, yielding the operational upper bound F_est ≤ (N+1)/(N+d) over all N-copy state-estimation POVMs.",
+      "status": "open",
+      "gap": "Hilbert-space SU(d) Bloch representation, CPTP covariant cloners, symmetric-subspace decomposition, and POVM optimality inequalities remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local lake build, scripts/check.py lint/audit, and verification/Wave01C01Consumer.lean passed at Lean commit 8011abe1ff08ece39d1189ab5bc6b3933a4946b0; awaiting CI Verify run."
+  }
+}

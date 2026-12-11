@@ -1,0 +1,72 @@
+{
+  "paper_id": "quant-ph/0502138v1",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/0502138v1",
+    "sha256": "164337cc601bce5990188051adc456b892911b303a49da911bdde6eea46fbedf"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 9–12, Lemma 6 and Theorem 9 (Eqs. (2) and (4))",
+      "statement": "For any realization {|B⟩} of an affine resolvable (v, b, r, k, λ) design satisfying Eq. (2), the uniform parallel-class sum is independent of the chosen parallel class, and the vectors |ψ_p⟩ = -α ∑_{B ∈ C} |B⟩ + β ∑_{B ∋ p} |B⟩ with α = (r-1)√k/v and β = 1/√k form an orthonormal family.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MeanKing05.DesignData.lam_eq_mul_kappa",
+          "module": "QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign",
+          "statement": "theorem lam_eq_mul_kappa : ∀ {Point : Type u_1} {Block : Type u_2} [inst : Fintype Block]\n  (D : QatlibQuantumMeasurement.Papers.MeanKing05.DesignData Point Block),\n  D.IsAffineResolvable → ↑D.lam = (↑D.r - 1) * D.kappa",
+          "note": "Lemma 6(ii)–(iii): λ = (r-1) k / v."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MeanKing05.classSum_eq",
+          "module": "QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign",
+          "statement": "theorem classSum_eq : ∀ {Point : Type u_1} {Block : Type u_2} [inst : Fintype Block] {H : Type u_3} [inst_1 : NormedAddCommGroup H]\n  [inst_2 : InnerProductSpace ℝ H] [DecidableEq Block]\n  (D : QatlibQuantumMeasurement.Papers.MeanKing05.DesignData Point Block) (vec : Block → H),\n  D.IsAffineResolvable →\n    D.IsRealization vec →\n      ∀ (C₀ C₁ : Block),\n        QatlibQuantumMeasurement.Papers.MeanKing05.classSum D vec C₀ =\n          QatlibQuantumMeasurement.Papers.MeanKing05.classSum D vec C₁",
+          "note": "PDF pp. 12–13: parallel-class invariance of the uniform block sum ∑_{B ∈ C} |B⟩."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MeanKing05.inner_psi_psi",
+          "module": "QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign",
+          "statement": "theorem inner_psi_psi : ∀ {Point : Type u_1} {Block : Type u_2} [inst : Fintype Block] {H : Type u_3} [inst_1 : NormedAddCommGroup H]\n  [inst_2 : InnerProductSpace ℝ H] [inst_3 : DecidableEq Point] [DecidableEq Block]\n  (D : QatlibQuantumMeasurement.Papers.MeanKing05.DesignData Point Block) (vec : Block → H),\n  D.IsAffineResolvable →\n    D.IsRealization vec →\n      ∀ (C₀ : Block) (p q : Point),\n        inner ℝ (QatlibQuantumMeasurement.Papers.MeanKing05.psi D vec C₀ p)\n            (QatlibQuantumMeasurement.Papers.MeanKing05.psi D vec C₀ q) =\n          if p = q then 1 else 0",
+          "note": "Theorem 9 (Eq. (4), pp. 10–12): exact orthonormality ⟪ψ_p, ψ_q⟫ = δ_{pq} derived directly from the affine design axioms."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 12–13, Theorem 10",
+      "statement": "For every block B₀ and every point p, the overlap ⟪ψ_p, |B₀⟩⟫ equals 1/√k when p ∈ B₀ and 0 when p ∉ B₀, so ⟪ψ_p, |B₀⟩⟫ ≠ 0 if and only if p ∈ B₀.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MeanKing05.inner_psi_vec",
+          "module": "QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign",
+          "statement": "theorem inner_psi_vec : ∀ {Point : Type u_1} {Block : Type u_2} [inst : Fintype Block] {H : Type u_3} [inst_1 : NormedAddCommGroup H]\n  [inst_2 : InnerProductSpace ℝ H] [DecidableEq Block]\n  (D : QatlibQuantumMeasurement.Papers.MeanKing05.DesignData Point Block) (vec : Block → H),\n  D.IsAffineResolvable →\n    D.IsRealization vec →\n      ∀ (C₀ B₀ : Block) (p : Point),\n        inner ℝ (QatlibQuantumMeasurement.Papers.MeanKing05.psi D vec C₀ p) (vec B₀) = if D.mem p B₀ then D.beta else 0",
+          "note": "Theorem 10 (pp. 12–13): exact overlap value ⟪ψ_p, |B₀⟩⟫ = if p ∈ B₀ then 1/√k else 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MeanKing05.inner_psi_vec_ne_zero_iff",
+          "module": "QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign",
+          "statement": "theorem inner_psi_vec_ne_zero_iff : ∀ {Point : Type u_1} {Block : Type u_2} [inst : Fintype Block] {H : Type u_3} [inst_1 : NormedAddCommGroup H]\n  [inst_2 : InnerProductSpace ℝ H] [DecidableEq Block]\n  (D : QatlibQuantumMeasurement.Papers.MeanKing05.DesignData Point Block) (vec : Block → H),\n  D.IsAffineResolvable →\n    D.IsRealization vec →\n      ∀ (C₀ B₀ : Block) (p : Point),\n        inner ℝ (QatlibQuantumMeasurement.Papers.MeanKing05.psi D vec C₀ p) (vec B₀) ≠ 0 ↔ D.mem p B₀",
+          "note": "Theorem 10 (p. 12): exact support discrimination ⟪ψ_p, |B₀⟩⟫ ≠ 0 ↔ p ∈ B₀."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 10 and 13–15, Lemma 8 and Generic King's Problem",
+      "statement": "Every affine resolvable design admits a vector realization in ℂ^v (Lemma 8), making {|ψ_p⟩} a complete orthonormal basis of ℂ^v that solves the generic Mean King's problem.",
+      "status": "open",
+      "gap": "General existence construction of realizations (Lemma 8), complexification and spanning of ℂ^v, and protocol resource examples in Sec. 4 remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local lake build, scripts/check.py lint/audit, and verification/Wave01C01Consumer.lean passed at Lean commit 8011abe1ff08ece39d1189ab5bc6b3933a4946b0; awaiting CI Verify run."
+  }
+}
