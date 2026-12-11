@@ -13,6 +13,7 @@ public import QatlibQuantumMeasurement.Papers.CramerMPS10.EnergyCertificate
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.FidelityWitness
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.LocalWitness
 public import QatlibQuantumMeasurement.Papers.CryptoDisting99.Helstrom
+public import QatlibQuantumMeasurement.Papers.DeBurgh08.TetraEffects
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliAdmissibility
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliPosterior
@@ -31,6 +32,9 @@ public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Gram
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.LeastSquares
 public import QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockNorm
 public import QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockWitness
+public import QatlibQuantumMeasurement.Papers.LocalMinimax26.RectBlock
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramTrace
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixTrace
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PureStateLoss
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative
@@ -88,6 +92,7 @@ public import QatlibQuantumMeasurement.Papers.NussCher09.SpectralProjections
 public import QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorPower
+public import QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
 public import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood
@@ -106,5 +111,6 @@ public import QatlibQuantumMeasurement.Papers.StreamTomog24.RankMoment
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.SchurProbabilities
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.TraceAccuracy
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels
+public import QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
 public import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb

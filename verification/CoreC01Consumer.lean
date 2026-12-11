@@ -1,0 +1,18 @@
+import QatlibQuantumMeasurement.Papers.DeBurgh08.TetraEffects
+import QatlibQuantumMeasurement.Papers.LocalMinimax26.RectBlock
+import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramTrace
+import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain
+import QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet
+import QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean
+
+open QatlibQuantumMeasurement.Papers
+
+#check DeBurgh08.sum_tetraEffect
+#check DeBurgh08.flux_estimator_mean
+#check LocalMinimax26.traceNorm_offdiag_add
+#check LocalMinimax26.traceNorm_square_block_le_half
+#check LocalSICTomo24.gramTrace_eq_transfer
+#check LocalSICTomo24.conditionalMass_distribution
+#check LocalSICTomo24.chainMass_eq_joint
+#check PetzRuppert12.det_averageError
+#check Tasnadi08.integral_outcome_coordinate
