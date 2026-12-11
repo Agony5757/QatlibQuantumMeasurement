@@ -2443,6 +2443,68 @@
     "statement": "theorem densityTransfer_eq_prod_ofFn : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (l : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)) (z : Fin l.length → Bool × Bool),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityTransfer l z = (List.ofFn fun r => l.get r (z r).1 (z r).2).prod",
     "statement_sha256": "588784b79d93ef83f84562d8cc76666bce106a804090508e4e7ca1b41920dfb3"
   },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher_one_shot_det": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/EmpiricalRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalRank",
+    "note": "With one shot, the empirical Fisher matrix on two parameter coordinates\nis the outer product of one score vector and has zero determinant.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c029"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem empFisher_one_shot_det : ∀ {W : Type u_1} (s : W → Fin 2 → ℝ) (w : W),\n  (Matrix.det fun j k => QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher s (fun x => w) j k) = 0",
+    "statement_sha256": "a4afa8678c90f42018950f969b9799aa371460b67c55cd826db0099e7b7c7d2e"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher_quadratic_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/EmpiricalFisher.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalFisher",
+    "note": "Every realized empirical Fisher matrix has a nonnegative quadratic\nform, by the score Gram identity on its sample rows.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c029"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem empFisher_quadratic_nonneg : ∀ {W : Type u_1} {J : Type u_2} {M : ℕ} [inst : Fintype J] (s : W → J → ℝ) (x : Fin M → W) (v : J → ℝ),\n  0 ≤ ∑ j, ∑ k, v j * QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher s x j k * v k",
+    "statement_sha256": "3894c99332dcb48283c96aedf3525f19b1415b00f7818b555de785664d192366"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.empiricalMean_expectation": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/EmpiricalFisher.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalFisher",
+    "note": "The iid expected sample mean is the one-shot mean.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s058"
+      }
+    ],
+    "statement": "theorem empiricalMean_expectation : ∀ {W : Type u_1} {M : ℕ} [inst : Fintype W] (P : W → ℝ),\n  ∑ w, P w = 1 →\n    M ≠ 0 →\n      ∀ (f : W → ℝ),\n        ∑ x,\n            QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass P x *\n              QatlibQuantumMeasurement.Papers.LocalSICTomo24.empMean f x =\n          ∑ w, P w * f w",
+    "statement_sha256": "e0d9d4046467698f7bcfbc095363a3d5aaded7eaf2de37948195d02097f6dbdc"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.empiricalMean_mse": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/EmpiricalMSE.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalMSE",
+    "note": "The mean squared error of an iid sample mean is the one-shot variance\ndivided by the number of observations. The centered statistic uses the\nexisting diagonal and cross-draw identities for iid Fisher information.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s059"
+      }
+    ],
+    "statement": "theorem empiricalMean_mse : ∀ {W : Type u_1} [inst : Fintype W] {M : ℕ} (P : W → ℝ),\n  ∑ w, P w = 1 →\n    M ≠ 0 →\n      ∀ (f : W → ℝ),\n        have μ := ∑ w, P w * f w;\n        ∑ x,\n            QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass P x *\n              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.empMean f x - μ) ^ 2 =\n          (∑ w, P w * (f w - μ) ^ 2) / ↑M",
+    "statement_sha256": "527aeabcdde988cf26a3b45fd1a839b5234b4f92d328b078f1609a5a6c6fb0ea"
+  },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.finiteLaw_apply": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/IIDLaw.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDLaw",
@@ -3017,6 +3079,85 @@
     "statement": "theorem matrixEntryRisk_eq_realImag : ∀ {W : Type u_1} {I : Type u_2} {J : Type u_3} [inst : Fintype W] [inst_1 : Fintype I] [inst_2 : Fintype J] (p : W → ℝ)\n  (T : W → Matrix I J ℂ) (target : Matrix I J ℂ),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.matrixEntryRisk p T target =\n    ∑ w, p w * ∑ i, ∑ j, (((T w i j).re - (target i j).re) ^ 2 + ((T w i j).im - (target i j).im) ^ 2)",
     "statement_sha256": "2607aad0141a45d0c8210684e66910c9a1368521cf5cfe6d8ce59b2e576ca263"
   },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.measureReal_ge_le": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/EmpiricalTail.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalTail",
+    "note": "A finite probability law obeys Markov's inequality for every\nnonnegative real statistic at a positive threshold.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s060"
+      }
+    ],
+    "statement": "theorem measureReal_ge_le : ∀ {Ω : Type u_1} [Fintype Ω] [inst : MeasurableSpace Ω] [MeasurableSingletonClass Ω] (μ : MeasureTheory.Measure Ω)\n  [MeasureTheory.IsFiniteMeasure μ] (e : Ω → ℝ),\n  (∀ (x : Ω), 0 ≤ e x) → ∀ {δ : ℝ}, 0 < δ → μ.real {x | δ ≤ e x} ≤ (∫ (x : Ω), e x ∂μ) / δ",
+    "statement_sha256": "797423a0712a17dc1c576be8c0d51cd7c642334b357745939b8846cf5522255c"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher_all_tail": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalFisher.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalFisher",
+    "note": "A simultaneous error beyond the chosen threshold in any entry of the\nphysical empirical Fisher matrix is bounded by the sum of its entry bounds.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c028"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem mpdoEmpFisher_all_tail : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (M : ℕ) (C : Fin N → K → Bool → Matrix I I ℂ),\n  M ≠ 0 →\n    ∀ (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re) (ε : ℝ),\n      0 < ε →\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz).real\n            {x |\n              ∃ j k,\n                ε ≤\n                  |QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher C x j k -\n                      QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisher C j k|} ≤\n          (∑ j, ∑ k, QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisherVar C j k) / (↑M * ε ^ 2)",
+    "statement_sha256": "a99dbbad0c09cdbadb455b25e03c412804080028e3b225bbb64a4897451d646c"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher_mean": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalFisher.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalFisher",
+    "note": "Averaging the score products evaluated at the true physical chart\norigin has mean equal to the one-shot Fisher entry.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c027"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem mpdoEmpFisher_mean : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (M : ℕ) (C : Fin N → K → Bool → Matrix I I ℂ),\n  M ≠ 0 →\n    ∀ (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re)\n      (j k : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n      ∫ (x : Fin M → Fin N → Fin 4),\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher C x j\n            k ∂QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz =\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisher C j k",
+    "statement_sha256": "68659ac2e860fbae5d9a76b086a4e5cade67bdc0fbe213cb53724421c1ea93cb"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher_mse": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalFisher.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalFisher",
+    "note": "The actual sampling mean-square error is the single-shot product-score\nvariance divided by the positive number of shots.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c028"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem mpdoEmpFisher_mse : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (M : ℕ) (C : Fin N → K → Bool → Matrix I I ℂ),\n  M ≠ 0 →\n    ∀ (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re)\n      (j k : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n      ∫ (x : Fin M → Fin N → Fin 4),\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher C x j k -\n              QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisher C j k) ^\n            2 ∂QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz =\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisherVar C j k / ↑M",
+    "statement_sha256": "b72cfb6a5f3059d544e85761a83a102e0271e0f923e16889b813aa2405baff71"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher_tail": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalFisher.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalFisher",
+    "note": "The physical empirical Fisher entry has a finite-shot Chebyshev bound\nfor a prescribed positive absolute error threshold.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c028"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem mpdoEmpFisher_tail : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (M : ℕ) (C : Fin N → K → Bool → Matrix I I ℂ),\n  M ≠ 0 →\n    ∀ (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re)\n      (j k : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K) (ε : ℝ),\n      0 < ε →\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz).real\n            {x |\n              ε ≤\n                |QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoEmpFisher C x j k -\n                    QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisher C j k|} ≤\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisherVar C j k / (↑M * ε ^ 2)",
+    "statement_sha256": "787d889625f521cefbe26c044c351477e1f0a31e5881e27772f53f5138070768"
+  },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm_axis_hasDerivAt": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PathNormalize.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize",
@@ -3112,6 +3253,67 @@
     ],
     "statement": "theorem mpdoRaw_eq_density : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : Fin N → K → Bool → Matrix I I ℂ),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityAtLength\n      (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor (List.ofFn C)) ⋯",
     "statement_sha256": "a37fba59b979d36973506ac49cb950cb720526b8b08a327baed695559d5cc92c"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoScore_eq_logDeriv": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalScore",
+    "note": "On positive support the evaluated physical score equals the actual\nlog Born-weight derivative at the chart origin.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c027"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem mpdoScore_eq_logDeriv : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (C : Fin N → K → Bool → Matrix I I ℂ) (w : Fin N → Fin 4)\n  (j : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n  0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re →\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) w ≠\n        0 →\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoScore C w j =\n        deriv\n          (fun u =>\n            Real.log\n              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n                (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm\n                  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart C (Function.update 0 j u)))\n                w))\n          0",
+    "statement_sha256": "d748b2fd74ca5e84d2901194b74e7a50eb317374260872cbbb63602b797845fb"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoScore_eq_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalScore",
+    "note": "The score convention assigns zero to a word outside the true support.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s055"
+      }
+    ],
+    "statement": "theorem mpdoScore_eq_zero : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (C : Fin N → K → Bool → Matrix I I ℂ) (w : Fin N → Fin 4)\n  (j : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) w =\n      0 →\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoScore C w j = 0",
+    "statement_sha256": "83eba80719cc42c25674e8a5e33ff7758ca5dc6924f95234ff66e21a0ceba9e1"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw_prob": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalScore",
+    "note": "The M-shot physical law is a probability measure.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s056"
+      }
+    ],
+    "statement": "theorem mpdoShotLaw_prob : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K] (M : ℕ)\n  (C : Fin N → K → Bool → Matrix I I ℂ) (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re),\n  MeasureTheory.IsProbabilityMeasure (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz)",
+    "statement_sha256": "6573b385dbdc3125b47b8d340830d1c2a33569172274668af42bfc0014103dbc"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw_singleton": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalScore.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalScore",
+    "note": "The physical tuple mass is the product of the normalized word masses.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s057"
+      }
+    ],
+    "statement": "theorem mpdoShotLaw_singleton : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K] (M : ℕ)\n  (C : Fin N → K → Bool → Matrix I I ℂ) (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re)\n  (x : Fin M → Fin N → Fin 4),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz).real {x} =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C))\n      x",
+    "statement_sha256": "a1b6ee8c0c07cfc5e30e84c312f390d6d1d01d24d052b762e6871c5e284ee4b2"
   },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTrace_axis_hasDerivAt": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PathNormalize.lean",
@@ -6888,8 +7090,8 @@
         "paper_id": "NussCher09"
       }
     ],
-    "statement": "theorem overlap_laws_are_probabilities : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I],\n  ∀ U ∈ 𝐔[I],\n    ∀ (a b : I → ℝ),\n      ∑ i, a i = 1 →\n        ∑ j, b j = 1 →\n          (∀ (i : I), 0 ≤ a i) →\n            (∀ (j : I), 0 ≤ b j) →\n              ∑ i, ∑ j, a i * Complex.normSq (U i j) = 1 ∧\n                ∑ i, ∑ j, b j * Complex.normSq (U i j) = 1 ∧\n                  (∀ (i j : I), 0 ≤ a i * Complex.normSq (U i j)) ∧ ∀ (i j : I), 0 ≤ b j * Complex.normSq (U i j)",
-    "statement_sha256": "2a91a04e61c6a310e9c0c50e48710dbc68ed89842200e16e0cc9e97e03e3c32a"
+    "statement": "theorem overlap_laws_are_probabilities : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I],\n  ∀ U ∈ Matrix.unitaryGroup I ℂ,\n    ∀ (a b : I → ℝ),\n      ∑ i, a i = 1 →\n        ∑ j, b j = 1 →\n          (∀ (i : I), 0 ≤ a i) →\n            (∀ (j : I), 0 ≤ b j) →\n              ∑ i, ∑ j, a i * Complex.normSq (U i j) = 1 ∧\n                ∑ i, ∑ j, b j * Complex.normSq (U i j) = 1 ∧\n                  (∀ (i j : I), 0 ≤ a i * Complex.normSq (U i j)) ∧ ∀ (i j : I), 0 ≤ b j * Complex.normSq (U i j)",
+    "statement_sha256": "ab66b81e70efbe5ca36407968cd0921d499af57286e1c6cd1fc14994495d2a03"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.productOverlap_eq_zero_of_disjoint": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/ClassicalRisk.lean",
@@ -6978,8 +7180,8 @@
         "supplemental": "s006"
       }
     ],
-    "statement": "theorem projection_error_ge_classical_overlap : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a b : I → ℝ),\n  (∀ (i : I), 0 ≤ a i) →\n    (∀ (j : I), 0 ≤ b j) →\n      ∀ (P U : Matrix I I ℂ),\n        U ∈ 𝐔[I] →\n          P.conjTranspose = P →\n            P * P = P →\n              1 / 4 * ∑ i, ∑ j, min (a i * Complex.normSq (U i j)) (b j * Complex.normSq (U i j)) ≤\n                1 / 2 *\n                  (((Matrix.diagonal fun i => ↑(a i)) * P).trace.re +\n                    ((U * Matrix.diagonal fun j => ↑(b j)) * U.conjTranspose * (1 - P)).trace.re)",
-    "statement_sha256": "9e950bc88a1d61a92f1c1fe731519115a4faabcea27f29e9d35bd6074a162cee"
+    "statement": "theorem projection_error_ge_classical_overlap : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a b : I → ℝ),\n  (∀ (i : I), 0 ≤ a i) →\n    (∀ (j : I), 0 ≤ b j) →\n      ∀ (P U : Matrix I I ℂ),\n        U ∈ Matrix.unitaryGroup I ℂ →\n          P.conjTranspose = P →\n            P * P = P →\n              1 / 4 * ∑ i, ∑ j, min (a i * Complex.normSq (U i j)) (b j * Complex.normSq (U i j)) ≤\n                1 / 2 *\n                  (((Matrix.diagonal fun i => ↑(a i)) * P).trace.re +\n                    ((U * Matrix.diagonal fun j => ↑(b j)) * U.conjTranspose * (1 - P)).trace.re)",
+    "statement_sha256": "cf5ea5fb4a96597b51ca4d89216484c72dc76b40101a582eb0a2d9ba5e9564ea"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.projection_error_ge_product_overlap": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/TensorOverlap.lean",
@@ -7296,8 +7498,8 @@
         "supplemental": "s004"
       }
     ],
-    "statement": "theorem trace_diagonal_projection : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a : I → ℝ) (P U : Matrix I I ℂ),\n  U ∈ 𝐔[I] →\n    P.conjTranspose = P →\n      P * P = P → ((Matrix.diagonal fun i => ↑(a i)) * P).trace = ↑(∑ i, a i * ∑ j, Complex.normSq ((P * U) i j))",
-    "statement_sha256": "b62606a9b111d94b9ed0560867661b94125470d2e9978dc2d0fa8a63313ddedc"
+    "statement": "theorem trace_diagonal_projection : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a : I → ℝ) (P U : Matrix I I ℂ),\n  U ∈ Matrix.unitaryGroup I ℂ →\n    P.conjTranspose = P →\n      P * P = P → ((Matrix.diagonal fun i => ↑(a i)) * P).trace = ↑(∑ i, a i * ∑ j, Complex.normSq ((P * U) i j))",
+    "statement_sha256": "96ebfe714b4e3376816d99251b666d92b122d21eeec7e4499e779244b85b8686"
   },
   "QatlibQuantumMeasurement.Papers.NussCher09.trace_rotated_diagonal_projection": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/SpectralProjections.lean",
@@ -7484,6 +7686,22 @@
     ],
     "statement": "theorem min_le_rpow_mul_rpow : ∀ {a b s : ℝ}, 0 ≤ a → 0 ≤ b → 0 ≤ s → s ≤ 1 → min a b ≤ a ^ s * b ^ (1 - s)",
     "statement_sha256": "9c239daa8cefc54292d3974fb0a020b1a228af3516c167f5a33ec3b46d75371a"
+  },
+  "QatlibQuantumMeasurement.Papers.Rehacek13.fisherMatrix_mul_covarianceMatrix": {
+    "file": "QatlibQuantumMeasurement/Papers/Rehacek13/SimplexInverse.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Rehacek13.SimplexInverse",
+    "note": "Eq. (2.6): the reduced Fisher matrix and the multinomial covariance\nmatrix multiply to the identity in the given order.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Rehacek13"
+      }
+    ],
+    "statement": "theorem fisherMatrix_mul_covarianceMatrix : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ) (q : ℝ),\n  (∀ (i : I), 0 < p i) →\n    0 < q →\n      ∑ i, p i + q = 1 →\n        QatlibQuantumMeasurement.Papers.Rehacek13.fisherMatrix p q *\n            QatlibQuantumMeasurement.Papers.Rehacek13.covarianceMatrix p =\n          1",
+    "statement_sha256": "212eb68631904acc8707fe8d8aedada6abe223b61f1711ef7d74b57919bc2b5c"
   },
   "QatlibQuantumMeasurement.Papers.RuleOfThree20.binary_luders_record_law": {
     "file": "QatlibQuantumMeasurement/Papers/RuleOfThree20/LudersLikelihood.lean",
@@ -9411,6 +9629,99 @@
     ],
     "statement": "theorem trace_eq_inv_of_sum_eq_one_and_trace_pairing : ∀ {d n : ℕ} (A : Fin n → Matrix (Fin d) (Fin d) ℂ),\n  ∑ i, A i = 1 →\n    (∀ (i j : Fin n), (A i * A j).trace = if i = j then (↑d)⁻¹ else 0) → ∀ (i : Fin n), (A i).trace = (↑d)⁻¹",
     "statement_sha256": "71cd69ec9294fee008e2d6fa66b277eecfb15cbeddf8d2cfd9ad5a68881ac2b5"
+  },
+  "QatlibQuantumMeasurement.Papers.Yu21.superfidelity_equal_purity": {
+    "file": "QatlibQuantumMeasurement/Papers/Yu21/SamePurity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Yu21.SamePurity",
+    "note": "For an equal-purity pair the modified Bures distance in Eq. (3) is\nfour times the Hilbert–Schmidt distance squared.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Yu21"
+      }
+    ],
+    "statement": "theorem superfidelity_equal_purity : ∀ {n : Type u_1} [inst : Fintype n] (A B : Matrix n n ℂ) (p : ℝ),\n  A.IsHermitian →\n    B.IsHermitian →\n      (A * A).trace.re = p →\n        (B * B).trace.re = p →\n          p ≤ 1 →\n            8 * (1 - ((A.conjTranspose * B).trace.re + √((1 - p) * (1 - p)))) =\n              4 * ((A - B).conjTranspose * (A - B)).trace.re",
+    "statement_sha256": "ac1685a01cfe45a8a9f9b21bb020ac4bef71801d6f398087a5d9d84bed26c14f"
+  },
+  "QatlibQuantumMeasurement.Papers.YueGeZheng16.det_gradientSum": {
+    "file": "QatlibQuantumMeasurement/Papers/YueGeZheng16/QFIMDet.lean",
+    "module": "QatlibQuantumMeasurement.Papers.YueGeZheng16.QFIMDet",
+    "note": "Determinant of a real 2×2 weighted sum of two rank-one matrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "YueGeZheng16",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem det_gradientSum : ∀ (a b x₀ x₁ y₀ y₁ : ℝ),\n  (QatlibQuantumMeasurement.Papers.YueGeZheng16.gradientSum a b x₀ x₁ y₀ y₁).det = a * b * (x₀ * y₁ - x₁ * y₀) ^ 2",
+    "statement_sha256": "d34360cc2a93e33bea85e4100a4c65993d3f14cf923955a00c6b430cc13f4a37"
+  },
+  "QatlibQuantumMeasurement.Papers.YueGeZheng16.det_gradientSum_ne_zero_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/YueGeZheng16/QFIMDet.lean",
+    "module": "QatlibQuantumMeasurement.Papers.YueGeZheng16.QFIMDet",
+    "note": "With both weights nonzero the determinant vanishes exactly when the two gradient\nvectors are parallel, i.e. when their cross product `x₀ y₁ - x₁ y₀` vanishes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "YueGeZheng16",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem det_gradientSum_ne_zero_iff : ∀ (a b x₀ x₁ y₀ y₁ : ℝ),\n  a ≠ 0 →\n    b ≠ 0 → ((QatlibQuantumMeasurement.Papers.YueGeZheng16.gradientSum a b x₀ x₁ y₀ y₁).det ≠ 0 ↔ x₀ * y₁ - x₁ * y₀ ≠ 0)",
+    "statement_sha256": "e2fc89bb5831c7f9cc5fbae574aaf88f9f6719bcfde2ca5e02580396f7a3bbb7"
+  },
+  "QatlibQuantumMeasurement.Papers.YueGeZheng16.det_qfim": {
+    "file": "QatlibQuantumMeasurement/Papers/YueGeZheng16/QFIMDet.lean",
+    "module": "QatlibQuantumMeasurement.Papers.YueGeZheng16.QFIMDet",
+    "note": "Eq. (16): `det F_xy = Λ/(λ - λ²) * (∂xλ ∂yh - ∂yλ ∂xh)²`, for `λ - λ² ≠ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "YueGeZheng16"
+      }
+    ],
+    "statement": "theorem det_qfim : ∀ (lam L dlamx dlamy dhx dhy : ℝ),\n  (QatlibQuantumMeasurement.Papers.YueGeZheng16.qfim lam L dlamx dlamy dhx dhy).det =\n    L / (lam - lam ^ 2) * (dlamx * dhy - dlamy * dhx) ^ 2",
+    "statement_sha256": "a6dd8f700f7045314f9aee6bb8cd9443c04cdc6be946354a20526500107fe364"
+  },
+  "QatlibQuantumMeasurement.Papers.YueGeZheng16.det_qfim_ne_zero_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/YueGeZheng16/QFIMDet.lean",
+    "module": "QatlibQuantumMeasurement.Papers.YueGeZheng16.QFIMDet",
+    "note": "Invertibility criterion: on the nondegenerate branch, `F_xy` is invertible exactly when\nthe cross product of the two gradient vectors is nonzero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "YueGeZheng16"
+      }
+    ],
+    "statement": "theorem det_qfim_ne_zero_iff : ∀ (lam L dlamx dlamy dhx dhy : ℝ),\n  0 < lam →\n    lam < 1 →\n      0 < L →\n        ((QatlibQuantumMeasurement.Papers.YueGeZheng16.qfim lam L dlamx dlamy dhx dhy).det ≠ 0 ↔\n          dlamx * dhy - dlamy * dhx ≠ 0)",
+    "statement_sha256": "7e1ed1210ba1e78f558b73c673264bc84caac0c41ff97acea3f05992a5987150"
+  },
+  "QatlibQuantumMeasurement.Papers.YueGeZheng16.qfim_weights_pos": {
+    "file": "QatlibQuantumMeasurement/Papers/YueGeZheng16/QFIMDet.lean",
+    "module": "QatlibQuantumMeasurement.Papers.YueGeZheng16.QFIMDet",
+    "note": "Both weights of Eq. (15) are positive on the nondegenerate branch `0 < λ < 1`,\n`0 < Λ` used in the source.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "YueGeZheng16",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem qfim_weights_pos : ∀ (lam L : ℝ), 0 < lam → lam < 1 → 0 < L → 0 < 1 / (lam - lam ^ 2) ∧ 0 < L",
+    "statement_sha256": "d4db2d5f3a18726dbbbc2766942c442605b2d1f62e7278ad75ea1ce1015dde6a"
   },
   "QatlibQuantumMeasurement.Papers.Zambrano26.conditional_algebra": {
     "file": "QatlibQuantumMeasurement/Papers/Zambrano26/ConditionalMean.lean",
