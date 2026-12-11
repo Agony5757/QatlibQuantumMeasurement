@@ -1,0 +1,153 @@
+{
+  "paper_id": "1912.05754v2",
+  "source": {
+    "url": "https://arxiv.org/abs/1912.05754v2",
+    "sha256": "1da43fa43f7f82413fa49c1d23aa6b666201e699ed6a71073151b97d1b258ac5"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Secs. II–III, hyperplane projection operator (PIO), sequential projections, and linear-inversion variance/error bounds",
+      "statement": "Hyperplane projection operator (PIO) expectation imposition, unbiasedness, idempotence, fixed-point characterization on physical states, composition and commutativity under Hilbert–Schmidt orthogonality Tr(E_1 E_2) = 0, orthogonal linear projection properties, sample-variance algebraic identity, and rank-r Schatten trace-to-Frobenius norm bound.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_imposes",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem pio_imposes : ∀ {d : ℕ} (E : Matrix (Fin d) (Fin d) ℂ) (p : ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  (E * E).trace ≠ 0 → (QatlibQuantumMeasurement.Papers.FastSimple19.pio E p ρ * E).trace = p",
+          "note": "Proposition II.1(1) (imposition of physical information): the operator of Eq. (1) imposes the Born probability `p` on the outcome `E`, `Tr[T_E^p(ρ) E] = p`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_unbiased",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem pio_unbiased : ∀ {d : ℕ} (E ρ ρ' : Matrix (Fin d) (Fin d) ℂ),\n  (E * E).trace ≠ 0 → (QatlibQuantumMeasurement.Papers.FastSimple19.pio E (ρ * E).trace ρ' * E).trace = (ρ * E).trace",
+          "note": "Linear-inversion unbiasedness of the PIO update: if the target probability is the Born probability of a state `ρ`, then the updated operator reproduces it, whatever the input `ρ'` is."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_eq_self",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem pio_eq_self : ∀ {d : ℕ} (E : Matrix (Fin d) (Fin d) ℂ) (p : ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  (ρ * E).trace = p → QatlibQuantumMeasurement.Papers.FastSimple19.pio E p ρ = ρ",
+          "note": "Fixed-point property following Eq. (2): an operator that already carries the Born probability `p` for `E` is left unchanged by `T_E^p`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_idem",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem pio_idem : ∀ {d : ℕ} (E : Matrix (Fin d) (Fin d) ℂ) (p : ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  (E * E).trace ≠ 0 →\n    QatlibQuantumMeasurement.Papers.FastSimple19.pio E p (QatlibQuantumMeasurement.Papers.FastSimple19.pio E p ρ) =\n      QatlibQuantumMeasurement.Papers.FastSimple19.pio E p ρ",
+          "note": "Eq. (2): the physical imposition operator is an orthogonal projection, `T_E^2 = T_E`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_comp",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem pio_comp : ∀ {d : ℕ} (Ei Ej : Matrix (Fin d) (Fin d) ℂ) (pi pj : ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  (Ei * Ei).trace ≠ 0 →\n    (Ej * Ej).trace ≠ 0 →\n      QatlibQuantumMeasurement.Papers.FastSimple19.pio Ej pj\n          (QatlibQuantumMeasurement.Papers.FastSimple19.pio Ei pi ρ) =\n        QatlibQuantumMeasurement.Papers.FastSimple19.pio Ei pi ρ +\n              QatlibQuantumMeasurement.Papers.FastSimple19.pio Ej pj ρ -\n            ρ -\n          ((pi - (ρ * Ei).trace) * (Ei * Ej).trace / ((Ei * Ei).trace * (Ej * Ej).trace)) • Ej",
+          "note": "Proposition II.1(2) (composition of two physical imposition operators), in the general POVM form with denominators `Tr(E_i^2)` and `Tr(E_j^2)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_comp_of_trace_mul_eq_zero",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem pio_comp_of_trace_mul_eq_zero : ∀ {d : ℕ} (Ei Ej : Matrix (Fin d) (Fin d) ℂ) (pi pj : ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  (Ei * Ei).trace ≠ 0 →\n    (Ej * Ej).trace ≠ 0 →\n      (Ei * Ej).trace = 0 →\n        QatlibQuantumMeasurement.Papers.FastSimple19.pio Ej pj\n            (QatlibQuantumMeasurement.Papers.FastSimple19.pio Ei pi ρ) =\n          QatlibQuantumMeasurement.Papers.FastSimple19.pio Ei pi ρ +\n              QatlibQuantumMeasurement.Papers.FastSimple19.pio Ej pj ρ -\n            ρ",
+          "note": "Eq. (3)–(4), orthogonal case: when the two POVM elements have vanishing cross trace, the composition of their imposition operators is additive up to the identity, `T_j ∘ T_i = T_i + T_j − id`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pio_commute_of_trace_mul_eq_zero",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem pio_commute_of_trace_mul_eq_zero : ∀ {d : ℕ} (Ei Ej : Matrix (Fin d) (Fin d) ℂ) (pi pj : ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  (Ei * Ei).trace ≠ 0 →\n    (Ej * Ej).trace ≠ 0 →\n      (Ei * Ej).trace = 0 →\n        QatlibQuantumMeasurement.Papers.FastSimple19.pio Ei pi\n            (QatlibQuantumMeasurement.Papers.FastSimple19.pio Ej pj ρ) =\n          QatlibQuantumMeasurement.Papers.FastSimple19.pio Ej pj\n            (QatlibQuantumMeasurement.Papers.FastSimple19.pio Ei pi ρ)",
+          "note": "Proposition III.1 / Eq. (6), pairwise core: physical imposition operators with mutually orthogonal directions commute."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.generatorState_fixed",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem generatorState_fixed : ∀ {d : ℕ} {ι : Type u_1} (E : ι → Matrix (Fin d) (Fin d) ℂ) (p : ι → ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  QatlibQuantumMeasurement.Papers.FastSimple19.IsGeneratorState E p ρ →\n    ∀ (i : ι), QatlibQuantumMeasurement.Papers.FastSimple19.pio (E i) (p i) ρ = ρ",
+          "note": "Definition II.2 and Eq. (2): every generator state is a fixed point of each individual physical imposition operator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pioSeq_fixed",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem pioSeq_fixed : ∀ {d : ℕ} {ι : Type u_1} (E : ι → Matrix (Fin d) (Fin d) ℂ) (p : ι → ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  QatlibQuantumMeasurement.Papers.FastSimple19.IsGeneratorState E p ρ →\n    ∀ (l : List ι), QatlibQuantumMeasurement.Papers.FastSimple19.pioSeq E p l ρ = ρ",
+          "note": "Eq. (3) and Definition II.2: the composite map `T_{A_ℓ} ∘ ⋯ ∘ T_{A_1}` fixes every generator state, so the Picard iteration of Algorithm 1 returns `ρ_gen`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.linearInversionEstimator_unbiased",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem linearInversionEstimator_unbiased : ∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (E : ι → Matrix (Fin d) (Fin d) ℂ) (p : ι → ℂ)\n  (ρ : Matrix (Fin d) (Fin d) ℂ),\n  (∀ (i j : ι), i ≠ j → E i * E j = 0) →\n    (∀ (i : ι), E i * E i = E i) →\n      (∀ (i : ι), (E i).trace = 1) →\n        (∀ (i : ι), p i = (ρ * E i).trace) →\n          ∀ (j : ι), (QatlibQuantumMeasurement.Papers.FastSimple19.linearInversionEstimator E p * E j).trace = p j",
+          "note": "Linear-inversion unbiasedness for Pauli/MUB data: for a family of orthogonal rank-one projectors, the estimator `∑ i, p i • E i` reproduces every measured Born probability exactly, `Tr[ρ̂ E_j] = p_j`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.sum_sq_sub",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem sum_sq_sub : ∀ {N : ℕ} (x : Fin N → ℝ) (m : ℝ), ∑ k, (x k - m) ^ 2 = ∑ k, x k ^ 2 - 2 * m * ∑ k, x k + ↑N * m ^ 2",
+          "note": "Expansion of the sum of squared deviations about an arbitrary center `m`, the algebraic form of the exact variance identity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.sampleVariance_identity",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem sampleVariance_identity : ∀ {N : ℕ},\n  ↑N ≠ 0 →\n    ∀ (x : Fin N → ℝ),\n      ∑ k, (x k - QatlibQuantumMeasurement.Papers.FastSimple19.sampleMean x) ^ 2 =\n        ∑ k, x k ^ 2 - ↑N * QatlibQuantumMeasurement.Papers.FastSimple19.sampleMean x ^ 2",
+          "note": "Exact variance identity for the empirical Pauli estimator: at the empirical mean, the sum of squared deviations equals the mean of squares minus `N` times the squared mean."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.traceNorm_sq_le_rank_mul_frobenius_sq",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem traceNorm_sq_le_rank_mul_frobenius_sq : ∀ {r : ℕ} (σ : Fin r → ℝ), (∑ i, σ i) ^ 2 ≤ ↑r * ∑ i, σ i ^ 2",
+          "note": "Rank-`r` Frobenius-to-trace-norm conversion in squared form: for singular values `σ`, `(∑ σ)^2 ≤ r ∑ σ^2`, the algebraic core of `‖A‖_tr ≤ √rank(A) ‖A‖_F`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.traceNorm_le_sqrt_rank_mul_frobenius",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem traceNorm_le_sqrt_rank_mul_frobenius : ∀ {r : ℕ} (σ : Fin r → ℝ), (∀ (i : Fin r), 0 ≤ σ i) → ∑ i, σ i ≤ √↑r * √(∑ i, σ i ^ 2)",
+          "note": "Rank-`r` Frobenius-to-trace-norm conversion: for nonnegative singular values `σ`, `∑ σ ≤ √r √(∑ σ^2)`, i.e. `‖A‖_tr ≤ √rank(A) ‖A‖_F`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pioLin_trace_mul",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem pioLin_trace_mul : ∀ {d : ℕ} (E ρ : Matrix (Fin d) (Fin d) ℂ),\n  (E * E).trace ≠ 0 → (QatlibQuantumMeasurement.Papers.FastSimple19.pioLin E ρ * E).trace = 0",
+          "note": "The linear part of the PIO annihilates the constraint direction: `Tr[pioLin_E(ρ) E] = 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pioLin_eq_self_iff",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem pioLin_eq_self_iff : ∀ {d : ℕ} (E ρ : Matrix (Fin d) (Fin d) ℂ),\n  (E * E).trace ≠ 0 → (QatlibQuantumMeasurement.Papers.FastSimple19.pioLin E ρ = ρ ↔ (ρ * E).trace = 0)",
+          "note": "`pioLin_E` fixes exactly the hyperplane of operators already satisfying the Born constraint `Tr(ρ E) = 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pioLin_idem",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem pioLin_idem : ∀ {d : ℕ} (E ρ : Matrix (Fin d) (Fin d) ℂ),\n  (E * E).trace ≠ 0 →\n    QatlibQuantumMeasurement.Papers.FastSimple19.pioLin E (QatlibQuantumMeasurement.Papers.FastSimple19.pioLin E ρ) =\n      QatlibQuantumMeasurement.Papers.FastSimple19.pioLin E ρ",
+          "note": "The linear part of the PIO is idempotent, the projection identity of Eq. (2) for `p = 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pioLin_hsInner_self",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem pioLin_hsInner_self : ∀ {d : ℕ} (E ρ σ : Matrix (Fin d) (Fin d) ℂ),\n  (E * E).trace ≠ 0 →\n    (QatlibQuantumMeasurement.Papers.FastSimple19.pioLin E ρ * σ).trace =\n      (ρ * QatlibQuantumMeasurement.Papers.FastSimple19.pioLin E σ).trace",
+          "note": "The linear part of the PIO is self-adjoint with respect to the Hilbert–Schmidt inner product `(ρ, σ) ↦ Tr(ρ σ)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.pioLin_isOrthogonalProjection",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem pioLin_isOrthogonalProjection : ∀ {d : ℕ} (E : Matrix (Fin d) (Fin d) ℂ),\n  (E * E).trace ≠ 0 →\n    (∀ (ρ : Matrix (Fin d) (Fin d) ℂ),\n        QatlibQuantumMeasurement.Papers.FastSimple19.pioLin E\n            (QatlibQuantumMeasurement.Papers.FastSimple19.pioLin E ρ) =\n          QatlibQuantumMeasurement.Papers.FastSimple19.pioLin E ρ) ∧\n      (∀ (ρ σ : Matrix (Fin d) (Fin d) ℂ),\n          (QatlibQuantumMeasurement.Papers.FastSimple19.pioLin E ρ * σ).trace =\n            (ρ * QatlibQuantumMeasurement.Papers.FastSimple19.pioLin E σ).trace) ∧\n        ∀ (ρ : Matrix (Fin d) (Fin d) ℂ), (QatlibQuantumMeasurement.Papers.FastSimple19.pioLin E ρ * E).trace = 0",
+          "note": "Proposition II.1(3), projection form: the linear part of the physical imposition operator is the orthogonal projection onto the physical-information hyperplane `{ρ | Tr(ρ E) = 0}`. The conjunction records idempotence, self-adjointness for the Hilbert–Schmidt inner product, and vanishing on the constraint direction."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FastSimple19.physicalState_pio_fixed",
+          "module": "QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection",
+          "statement": "theorem physicalState_pio_fixed : ∀ {d : ℕ} (E : Matrix (Fin d) (Fin d) ℂ) (p : ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  QatlibQuantumMeasurement.Papers.FastSimple19.IsPhysical ρ →\n    (ρ * E).trace = p → QatlibQuantumMeasurement.Papers.FastSimple19.pio E p ρ = ρ",
+          "note": "The physical imposition operator fixes every physical state that already reproduces the measured Born probability, i.e. the projection onto the physical state space `D(H_d)` of Algorithm 1."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. IV numerical alternating-projection convergence and empirical multi-qubit fidelity benchmarks",
+      "statement": "Convergence rates of alternating PIO and positive-semidefinite cone projections under finite-sample noise.",
+      "status": "open",
+      "gap": "Alternating-projection convergence rates onto the PSD cone and numerical multi-qubit benchmarks remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local lake build, check.py lint/audit, and verification/Wave05C01Consumer.lean passed on commit 1c6b0ca7c2e700fb5ecbd41d52f053bc9e62ce32; GitHub Actions candidate CI pending."
+  }
+}

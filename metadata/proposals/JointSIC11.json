@@ -1,0 +1,129 @@
+{
+  "paper_id": "1105.4561v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1105.4561v1",
+    "sha256": "592ad218bbe7eb7dc2076d190fe1240978e7d80ac78c7ee295b00bacffadbc56"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Secs. II–IV, Eqs. (10), (14)–(17), (35), (40)–(41), and Fig. 3",
+      "statement": "SIC-POVM overlap matrix Tr(P_j P_k) = (d δ_{jk} + 1)/(d^2(d+1)) Eq. (10) and its closed-form inverse, canonical reconstruction operators Θ_j = d(d+1) P_j - I Eq. (16) via DualFrameTomography, Kronecker factorization of product SIC-POVM overlap matrices and inverses Eq. (40), Cauchy–Schwarz frame-superoperator optimality Eqs. (14)–(15), exact joint and product MSE formulas Eqs. (17), (35), (41), exact bipartite gap (d_1-1)(d_2-1)(d_1+d_2+2)/N, two-qutrit ratio 34/25, and n-qubit exponential scaling (5/4)^n.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.sicOverlapMatrix_mul_sicInverseMatrix",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem sicOverlapMatrix_mul_sicInverseMatrix : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d : ℕ},\n  d ≠ 0 →\n    Fintype.card ι = d ^ 2 →\n      QatlibQuantumMeasurement.Papers.JointSIC11.sicOverlapMatrix d ι *\n          QatlibQuantumMeasurement.Papers.JointSIC11.sicInverseMatrix d ι =\n        1",
+          "note": "Exact right-inverse identity `G * G⁻¹ = I` for the `d² × d²` SIC-POVM overlap matrix (1105.4561v1, Eqs. (10) and (16))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.sicInverseMatrix_mul_sicOverlapMatrix",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem sicInverseMatrix_mul_sicOverlapMatrix : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d : ℕ},\n  d ≠ 0 →\n    Fintype.card ι = d ^ 2 →\n      QatlibQuantumMeasurement.Papers.JointSIC11.sicInverseMatrix d ι *\n          QatlibQuantumMeasurement.Papers.JointSIC11.sicOverlapMatrix d ι =\n        1",
+          "note": "Exact left-inverse identity `G⁻¹ * G = I` for the `d² × d²` SIC-POVM overlap matrix (1105.4561v1, Eqs. (10) and (16))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.dualFromInverse_sic_eq_sicDual",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem dualFromInverse_sic_eq_sicDual : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d : ℕ} {P : ι → Matrix (Fin d) (Fin d) ℂ},\n  ∑ k, P k = 1 →\n    ∀ (j : ι),\n      QatlibQuantumMeasurement.Concepts.DualFrameTomography.dualFromInverse\n          (QatlibQuantumMeasurement.Papers.JointSIC11.sicInverseMatrix d ι) P j =\n        QatlibQuantumMeasurement.Papers.JointSIC11.sicDual P j",
+          "note": "Eq. (16): the Gram-inverse dual frame `dualFromInverse (sicInverseMatrix d ι) P` coincides with the canonical SIC-POVM reconstruction operators `Θ_j = d(d + 1) P_j - I`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.sic_reconstruct_on_span",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem sic_reconstruct_on_span : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d : ℕ} {P : ι → Matrix (Fin d) (Fin d) ℂ},\n  d ≠ 0 →\n    Fintype.card ι = d ^ 2 →\n      QatlibQuantumMeasurement.Papers.JointSIC11.IsSICPOVM P →\n        ∀ (c : ι → ℂ),\n          QatlibQuantumMeasurement.Concepts.DualFrameTomography.reconstruct\n              (QatlibQuantumMeasurement.Papers.JointSIC11.sicDual P)\n              (QatlibQuantumMeasurement.Concepts.DualFrameTomography.bornProb P (∑ k, c k • P k)) =\n            ∑ k, c k • P k",
+          "note": "Exact linear state reconstruction `∑_j Tr(P_j ρ) Θ_j = ρ` on the operator span of any SIC-POVM, deduced directly via `Concepts.DualFrameTomography` (1105.4561v1, Sec. II A and Eq. (16))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.sic_isDualFrame_of_span",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem sic_isDualFrame_of_span : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d : ℕ} {P : ι → Matrix (Fin d) (Fin d) ℂ},\n  d ≠ 0 →\n    Fintype.card ι = d ^ 2 →\n      QatlibQuantumMeasurement.Papers.JointSIC11.IsSICPOVM P →\n        (∀ (A : Matrix (Fin d) (Fin d) ℂ), ∃ c, A = ∑ k, c k • P k) →\n          QatlibQuantumMeasurement.Concepts.DualFrameTomography.IsDualFrame P\n            (QatlibQuantumMeasurement.Papers.JointSIC11.sicDual P)",
+          "note": "Informational completeness of a spanning SIC-POVM: `(P, sicDual P)` is a dual tomographic frame in the sense of `Concepts.DualFrameTomography` (1105.4561v1, Sec. II A–C and Eq. (16))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.productSIC_overlap_eq_kron",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem productSIC_overlap_eq_kron : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] [inst_2 : DecidableEq ι₁]\n  [inst_3 : DecidableEq ι₂] {d₁ d₂ : ℕ} {P₁ : ι₁ → Matrix (Fin d₁) (Fin d₁) ℂ} {P₂ : ι₂ → Matrix (Fin d₂) (Fin d₂) ℂ},\n  QatlibQuantumMeasurement.Papers.JointSIC11.IsSICPOVM P₁ →\n    QatlibQuantumMeasurement.Papers.JointSIC11.IsSICPOVM P₂ →\n      ∀ (a b : ι₁ × ι₂),\n        (QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron (P₁ a.1) (P₂ a.2) *\n              QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron (P₁ b.1) (P₂ b.2)).trace =\n          QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron\n            (QatlibQuantumMeasurement.Papers.JointSIC11.sicOverlapMatrix d₁ ι₁)\n            (QatlibQuantumMeasurement.Papers.JointSIC11.sicOverlapMatrix d₂ ι₂) a b",
+          "note": "Sec. IV: the overlap matrix of a bipartite product SIC-POVM factorizes as the Kronecker product `G₁ ⊗ G₂` of the local SIC-POVM overlap matrices (1105.4561v1, Sec. IV and Eq. (40))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.productSIC_inverse_left_inv",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem productSIC_inverse_left_inv : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] [inst_2 : DecidableEq ι₁]\n  [inst_3 : DecidableEq ι₂] {d₁ d₂ : ℕ},\n  d₁ ≠ 0 →\n    d₂ ≠ 0 →\n      Fintype.card ι₁ = d₁ ^ 2 →\n        Fintype.card ι₂ = d₂ ^ 2 →\n          QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron\n                (QatlibQuantumMeasurement.Papers.JointSIC11.sicInverseMatrix d₁ ι₁)\n                (QatlibQuantumMeasurement.Papers.JointSIC11.sicInverseMatrix d₂ ι₂) *\n              QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron\n                (QatlibQuantumMeasurement.Papers.JointSIC11.sicOverlapMatrix d₁ ι₁)\n                (QatlibQuantumMeasurement.Papers.JointSIC11.sicOverlapMatrix d₂ ι₂) =\n            1",
+          "note": "Sec. IV: the inverse of a bipartite product SIC-POVM overlap matrix is the Kronecker product `G₁⁻¹ ⊗ G₂⁻¹` of the local SIC-POVM inverses, deduced directly from `Concepts.DualFrameTomography.kron_left_inv` (1105.4561v1, Eq. (40))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.product_reconstruct_kron",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem product_reconstruct_kron : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] {d₁ d₂ : ℕ}\n  {P₁ Θ₁ : ι₁ → Matrix (Fin d₁) (Fin d₁) ℂ} {P₂ Θ₂ : ι₂ → Matrix (Fin d₂) (Fin d₂) ℂ},\n  QatlibQuantumMeasurement.Concepts.DualFrameTomography.IsDualFrame P₁ Θ₁ →\n    QatlibQuantumMeasurement.Concepts.DualFrameTomography.IsDualFrame P₂ Θ₂ →\n      ∀ (ρ₁ : Matrix (Fin d₁) (Fin d₁) ℂ) (ρ₂ : Matrix (Fin d₂) (Fin d₂) ℂ),\n        ∑ p,\n            (QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron (P₁ p.1) (P₂ p.2) *\n                  QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron ρ₁ ρ₂).trace •\n              QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron (Θ₁ p.1) (Θ₂ p.2) =\n          QatlibQuantumMeasurement.Concepts.DualFrameTomography.kron ρ₁ ρ₂",
+          "note": "Sec. IV: product reconstruction operators `Θ_{j₁,j₂} = Θ_{j₁} ⊗ Θ_{j₂}` reconstruct any product operator `ρ₁ ⊗ ρ₂` from local product Born probabilities `Tr((P_{j₁} ⊗ P_{j₂})(ρ₁ ⊗ ρ₂))` (1105.4561v1, Sec. IV, before Eq. (40))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.frameSuperop_inv_trace_lower_bound",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem frameSuperop_inv_trace_lower_bound : ∀ {κ : Type u_1} [inst : Fintype κ] {d : ℕ},\n  2 ≤ d →\n    Fintype.card κ = d ^ 2 - 1 →\n      ∀ {lam : κ → ℝ}, (∀ (k : κ), 0 < lam k) → ∑ k, lam k ≤ ↑d - 1 → (↑d + 1) * (↑d ^ 2 - 1) ≤ ∑ k, (lam k)⁻¹",
+          "note": "Eqs. (14)–(15): Cauchy–Schwarz lower bound on `Tr(F₀⁻¹) = ∑_k λ_k⁻¹` over the `(d² - 1)`-dimensional traceless Hermitian subspace when the positive eigenvalues `λ_k` satisfy `Tr(F₀) = ∑_k λ_k ≤ d - 1`, giving `Tr(F₀⁻¹) ≥ (d + 1)(d² - 1)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.jointSICMSE_maximally_mixed",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem jointSICMSE_maximally_mixed : ∀ {d : ℕ},\n  d ≠ 0 →\n    ∀ {N : ℝ},\n      N ≠ 0 → QatlibQuantumMeasurement.Papers.JointSIC11.jointSICMSE d N (1 / ↑d) = (↑d + 1) * (↑d ^ 2 - 1) / (↑d * N)",
+          "note": "Eq. (15) saturation: at the completely mixed state `ρ = I / d` (purity `1 / d`), the joint SIC-POVM MSE equals `(d + 1)(d² - 1) / (d N)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.qubit_bloch_mse_eq",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem qubit_bloch_mse_eq : ∀ (N s : ℝ), N ≠ 0 → 2 * QatlibQuantumMeasurement.Papers.JointSIC11.jointSICMSE 2 N ((1 + s ^ 2) / 2) = (9 - s ^ 2) / N",
+          "note": "Eq. (35): for the qubit SIC-POVM (`d = 2`) and a state with Bloch-vector length `s` (purity `(1 + s²) / 2`), the Bloch-vector MSE `E(|Δs|²) = 2 E_M(ρ)` equals `(9 - s²) / N`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.productSICMSE_sub_jointSICMSE",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem productSICMSE_sub_jointSICMSE : ∀ (d₁ d₂ : ℕ) (N purity : ℝ),\n  QatlibQuantumMeasurement.Papers.JointSIC11.productSICMSE d₁ d₂ N purity -\n      QatlibQuantumMeasurement.Papers.JointSIC11.jointSICMSE (d₁ * d₂) N purity =\n    1 / N * ((↑d₁ - 1) * (↑d₂ - 1) * (↑d₁ + ↑d₂ + 2))",
+          "note": "Exact bipartite MSE gap between product and joint SIC-POVMs (comparing Eq. (41) against Eq. (17) at dimension `d = d₁ d₂`): `productSICMSE d₁ d₂ N p - jointSICMSE (d₁ * d₂) N p = (d₁ - 1)(d₂ - 1)(d₁ + d₂ + 2) / N`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.jointSICMSE_lt_productSICMSE",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem jointSICMSE_lt_productSICMSE : ∀ {d₁ d₂ : ℕ},\n  2 ≤ d₁ →\n    2 ≤ d₂ →\n      ∀ {N : ℝ},\n        0 < N →\n          ∀ (purity : ℝ),\n            QatlibQuantumMeasurement.Papers.JointSIC11.jointSICMSE (d₁ * d₂) N purity <\n              QatlibQuantumMeasurement.Papers.JointSIC11.productSICMSE d₁ d₂ N purity",
+          "note": "Sec. IV: for every bipartite system (`d₁, d₂ ≥ 2`) and `N > 0`, the joint SIC-POVM strictly outperforms the product SIC-POVM in MSE, independent of the true state's purity (1105.4561v1, Eqs. (17) and (41))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.twoQutrit_mse_ratio_eq",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem twoQutrit_mse_ratio_eq : ∀ {N : ℝ},\n  N ≠ 0 →\n    QatlibQuantumMeasurement.Papers.JointSIC11.productSICMSE 3 3 N (1 / 9) /\n        QatlibQuantumMeasurement.Papers.JointSIC11.jointSICMSE 9 N (1 / 9) =\n      34 / 25",
+          "note": "Fig. 3 (Sec. IV): for a two-qutrit maximally mixed state (`d₁ = d₂ = 3`, purity `1/9`), the MSE ratio `E_M^prod / E_M^joint` equals `34 / 25 = 1.36`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.nQubit_product_over_joint_leading_ratio",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem nQubit_product_over_joint_leading_ratio : ∀ (n : ℕ), 5 ^ n / 4 ^ n = (5 / 4) ^ n",
+          "note": "Sec. IV B: for `n`-qubit systems (`d = 2^n`), the product SIC-POVM scaled purity-independent MSE factor `5^n` grows exponentially faster than the joint SIC-POVM leading factor `4^n`: `(5 / 4)^n * (4^n) = 5^n`, and for `n ≥ 1`, `4^n + 2^n - 1 < 5^n` (for `n ≥ 2`) with `5^n / 4^n = (5 / 4)^n`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointSIC11.nQubit_joint_factor_lt_product_factor",
+          "module": "QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC",
+          "statement": "theorem nQubit_joint_factor_lt_product_factor : ∀ {n : ℕ}, 2 ≤ n → 4 ^ n + 2 ^ n - 1 < 5 ^ n",
+          "note": "Sec. IV B: for every `n ≥ 2` qubits, the product SIC-POVM factor `5^n` strictly exceeds the joint SIC-POVM factor `4^n + 2^n - 1`."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. III random-matrix Wigner semicircle mean trace distance Eq. (21) and product-SIC variance approximation Eq. (42)",
+      "statement": "Gaussian unitary ensemble random-matrix approximation for mean trace distance E_tr ≈ (4/(3π)) √(d E_M) and multipartite variance asymptotics.",
+      "status": "open",
+      "gap": "Random-matrix Wigner semicircle integral approximation Eq. (21) and finite-N Gaussian approximation error bounds remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local lake build, check.py lint/audit, and verification/Wave05C01Consumer.lean passed on commit 1c6b0ca7c2e700fb5ecbd41d52f053bc9e62ce32; GitHub Actions candidate CI pending."
+  }
+}
