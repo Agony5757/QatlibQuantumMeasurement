@@ -1,6 +1,7 @@
 module
 
 public import QatlibQuantumMeasurement.Concepts.FiniteEvent
+public import QatlibQuantumMeasurement.Concepts.MoorePenrose
 public import QatlibQuantumMeasurement.Concepts.OverlapLaws
 public import QatlibQuantumMeasurement.Concepts.ProductOverlapLaws
 public import QatlibQuantumMeasurement.Concepts.Purification
@@ -101,6 +102,8 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TraceDeriv
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.WeightedFisher
 public import QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse
 public import QatlibQuantumMeasurement.Papers.MeleCV24.PhotonTail
+public import QatlibQuantumMeasurement.Papers.MotkaWillful21.RankCounterexample
+public import QatlibQuantumMeasurement.Papers.MotkaWillful21.ReverseOrder
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.BlockFactors
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.BoundaryFactors
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.CanonicalChain
