@@ -9,11 +9,63 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Section III, Eq. (14) and contraction of Eq. (13)",
-      "statement": "For the authors’ MPDO parameterization, differentiating a density-matrix entry with respect to an individual real tensor parameter replaces one tensor factor in the original product by the stated derivative tensor. Its Jacobian Gram matrix is obtained by contracting pairs of those differentiated tensor networks.",
+      "locator": "Section III, Eq. (14), p. 5",
+      "statement": "Differentiating an MPDO entry from Eq. (5) with respect to a single real or imaginary Kraus matrix coordinate inserts the corresponding local derivative tensor D into the ordered trace product. The two local terms differentiate the tensor factor and its entrywise conjugate.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative",
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_tensor_hasDerivAt",
+          "statement": "theorem mpdo_tensor_hasDerivAt (C : K → Bool → Matrix I I ℂ)\n    (k₀ : K) (s₀ : Bool) (i j : I) (imaginary s s' : Bool) (a b : I × I) :\n    let E := krausCoordinate k₀ s₀ i j imaginary\n    HasDerivAt\n      (fun u : ℝ => mpdoTensor (fun k label => C k label + (u : ℂ) • E k label) s s' a b)\n      (mpdoTensorDerivative C k₀ s₀ i j imaginary s s' a b) 0",
+          "note": "The local tensor differentiates to both terms of the paper's real-coordinate formula, including at positions where the chosen physical label occurs in both the original and the conjugated factor."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative",
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_entry_hasDerivAt",
+          "statement": "theorem mpdo_entry_hasDerivAt (before after : List (Matrix (I × I) (I × I) ℂ))\n    (C : K → Bool → Matrix I I ℂ) (k₀ : K) (s₀ : Bool) (i j : I)\n    (imaginary s s' : Bool) :\n    let E := krausCoordinate k₀ s₀ i j imaginary\n    HasDerivAt\n      (fun u : ℝ => (before ++ mpdoTensor (fun k label => C k label + (u : ℂ) • E k label)\n        s s' :: after).prod.trace)\n      (before.prod * mpdoTensorDerivative C k₀ s₀ i j imaginary s s' * after.prod).trace 0",
+          "note": "Equation (14) for a real or imaginary physical tensor parameter in the actual ordered product. `before` and `after` are the fixed tensors at sites before and after the varied site."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Section III, Eq. (13) and the paragraph after Eq. (14), pp. 4–5",
+      "statement": "The Jacobian Gram entry is the sum of each derivative entry for parameter α times the conjugate derivative entry for β. For the MPDO model, the sum is evaluated by contracting the two derivative networks over every physical label.",
       "status": "open",
       "lean": [],
-      "gap": "Equation (9) is proved for normalized vectors. The original calculation of the Jacobian and Fisher information for a specific local SIC model, and its resource consequences, remain open."
+      "gap": "The local insertion formula is proved. The contraction across all physical labels and any operation count remain open."
+    },
+    {
+      "id": "c003",
+      "locator": "Section III, Eq. (15) using the weights of Eq. (7), pp. 3 and 5",
+      "statement": "The derivative of the raw local-SIC outcome weight is an ordered trace with the one varied local outcome tensor replaced by the Eq. (7) contraction applied to D. Outcomes 1 through 3 use 2D¹¹ in the diagonal term, as dictated by Eq. (7).",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative",
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sic_weight_hasDerivAt",
+          "statement": "theorem sic_weight_hasDerivAt (before after : List (Matrix (I × I) (I × I) ℂ))\n    (C : K → Bool → Matrix I I ℂ) (k₀ : K) (s₀ : Bool) (i j : I)\n    (imaginary : Bool) (m : Fin 4) :\n    let E := krausCoordinate k₀ s₀ i j imaginary\n    HasDerivAt\n      (fun u : ℝ => (before ++ sicTensor m\n        (mpdoTensor (fun k label => C k label + (u : ℂ) • E k label)) :: after).prod.trace)\n      (before.prod * sicTensor m (mpdoTensorDerivative C k₀ s₀ i j imaginary) * after.prod).trace\n      0",
+          "note": "Equation (15) for the measurement weight from Eq. (7). One local SIC tensor is differentiated inside the existing ordered trace contraction."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "Section III, Eqs. (11)–(12) and (17), pp. 4–5",
+      "statement": "The local-SIC Fisher matrix uses inverse outcome-probability weighting of products of probability derivatives. For an unbiased estimator, the Jacobian Gram matrix and the Fisher pseudoinverse give the Cramér–Rao lower bound for expected squared Hilbert–Schmidt error, with factor one over the number of copies.",
+      "status": "open",
+      "lean": [],
+      "gap": "The normalized score, treatment of zero probabilities, Fisher estimation and the associated risk bound remain open."
+    },
+    {
+      "id": "c005",
+      "locator": "Section III, Eq. (16) and the autoregressive sampling steps, p. 5",
+      "statement": "Sequential sampling uses the trace contraction of each outcome prefix with summed suffix tensors, normalizing the four candidate weights for each sampled prefix. The rule gives the normalized joint local-SIC outcome law on positive-probability prefixes.",
+      "status": "open",
+      "lean": [],
+      "gap": "The normalization of the prefix traces and the joint-law identity remain open."
     }
   ],
   "supplemental_results": [
@@ -39,7 +91,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions run 48575854582 verified the partial implementation, imports, independent axiom audit, ordinary consumers and v4 declaration inventory. The core gaps remain in the claim list."
+    "status": "not_run",
+    "evidence": "Pinned local Lean compilation, ordinary import and independent axiom audit passed. Hosted joint validation is pending."
   }
 }

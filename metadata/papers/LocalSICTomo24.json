@@ -21,11 +21,44 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Section III, Eq. (14) and contraction of Eq. (13)",
-      "statement": "For the authors’ MPDO parameterization, differentiating a density-matrix entry with respect to an individual real tensor parameter replaces one tensor factor in the original product by the stated derivative tensor. Its Jacobian Gram matrix is obtained by contracting pairs of those differentiated tensor networks.",
+      "locator": "Section III, Eq. (14), p. 5",
+      "statement": "Differentiating an MPDO entry from Eq. (5) with respect to a single real or imaginary Kraus matrix coordinate inserts the corresponding local derivative tensor D into the ordered trace product. The two local terms differentiate the tensor factor and its entrywise conjugate.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section III, Eq. (13) and the paragraph after Eq. (14), pp. 4–5",
+      "statement": "The Jacobian Gram entry is the sum of each derivative entry for parameter α times the conjugate derivative entry for β. For the MPDO model, the sum is evaluated by contracting the two derivative networks over every physical label.",
       "aspects": [
         "math",
         "resource"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section III, Eq. (15) using the weights of Eq. (7), pp. 3 and 5",
+      "statement": "The derivative of the raw local-SIC outcome weight is an ordered trace with the one varied local outcome tensor replaced by the Eq. (7) contraction applied to D. Outcomes 1 through 3 use 2D¹¹ in the diagonal term, as dictated by Eq. (7).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section III, Eqs. (11)–(12) and (17), pp. 4–5",
+      "statement": "The local-SIC Fisher matrix uses inverse outcome-probability weighting of products of probability derivatives. For an unbiased estimator, the Jacobian Gram matrix and the Fisher pseudoinverse give the Cramér–Rao lower bound for expected squared Hilbert–Schmidt error, with factor one over the number of copies.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Section III, Eq. (16) and the autoregressive sampling steps, p. 5",
+      "statement": "Sequential sampling uses the trace contraction of each outcome prefix with summed suffix tensors, normalizing the four candidate weights for each sampled prefix. The rule gives the normalized joint local-SIC outcome law on positive-probability prefixes.",
+      "aspects": [
+        "math"
       ]
     }
   ],
@@ -41,6 +74,27 @@
       "claims": [],
       "supplemental": "s002",
       "note": "For normalized vectors the squared Hilbert–Schmidt difference of the corresponding pure-state matrices equals twice one minus the squared overlap, as in Eq. (9)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_tensor_hasDerivAt",
+      "claims": [
+        "c001"
+      ],
+      "note": "The local tensor differentiates to both terms of the paper's real-coordinate formula, including at positions where the chosen physical label occurs in both the original and the conjugated factor."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_entry_hasDerivAt",
+      "claims": [
+        "c001"
+      ],
+      "note": "Equation (14) for a real or imaginary physical tensor parameter in the actual ordered product. `before` and `after` are the fixed tensors at sites before and after the varied site."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sic_weight_hasDerivAt",
+      "claims": [
+        "c003"
+      ],
+      "note": "Equation (15) for the measurement weight from Eq. (7). One local SIC tensor is differentiated inside the existing ordered trace contraction."
     }
   ],
   "supplemental_results": [
@@ -59,13 +113,39 @@
       ]
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "typo",
+      "summary": "The term with coefficient 2 in each of G¹, G² and G³ in Eq. (15) is printed as 2D⁰¹. The Eq. (7) contraction gives 2D¹¹ in each case.",
+      "source": {
+        "locator": "Eq. (15) and the replacement rule immediately after it, compared with Eq. (7)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2408.07115v1#page=5",
+          "https://arxiv.org/pdf/2408.07115v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Equation (7) assigns 2/6 to the (1,1) entry. Differentiating its linear contraction substitutes D for A at the same pair of physical indices."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sic_weight_hasDerivAt",
+          "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/TensorDerivative.lean"
+        }
+      ]
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "C",
       "target": "Evaluation of the specific MPDO Jacobian and local-SIC Fisher information in Section III.",
-      "boundary": "Equation (9) is proved for normalized vectors. The original calculation of the Jacobian and Fisher information for a specific local SIC model, and its resource consequences, remain open.",
+      "boundary": "Equation (9) remains available for normalized pure states. Equation (14) is proved on the actual MPDO coordinates, and Eq. (15) is proved for the raw outcome weight using the Eq. (7) coefficients. The Jacobian Gram contraction, normalized prefix law, Fisher information and risk or resource bounds are open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_normSq_pureDensity_sub",
@@ -76,6 +156,21 @@
           "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.pure_state_sq_hilbert_schmidt_eq",
           "coverage": "partial_support",
           "note": "For normalized vectors the squared Hilbert–Schmidt difference of the corresponding pure-state matrices equals twice one minus the squared overlap, as in Eq. (9)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_tensor_hasDerivAt",
+          "coverage": "partial_support",
+          "note": "The local tensor differentiates to both terms of the paper's real-coordinate formula, including at positions where the chosen physical label occurs in both the original and the conjugated factor."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_entry_hasDerivAt",
+          "coverage": "partial_support",
+          "note": "Equation (14) for a real or imaginary physical tensor parameter in the actual ordered product. `before` and `after` are the fixed tensors at sites before and after the varied site."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sic_weight_hasDerivAt",
+          "coverage": "partial_support",
+          "note": "Equation (15) for the measurement weight from Eq. (7). One local SIC tensor is differentiated inside the existing ordered trace contraction."
         }
       ]
     },
@@ -96,7 +191,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "293c9530b64fb8e505cca7ea0f1af1ca4acac664",
-    "note": "Equation (9) is proved for normalized vectors. The original calculation of the Jacobian and Fisher information for a specific local SIC model, and its resource consequences, remain open."
+    "library_commit": "bb6f5668844061b4453305d0e13b379c78dabfa2",
+    "note": "Equation (9) remains available for normalized pure states. Equation (14) is proved on the actual MPDO coordinates, and Eq. (15) is proved for the raw outcome weight using the Eq. (7) coefficients. The Jacobian Gram contraction, normalized prefix law, Fisher information and risk or resource bounds are open."
   }
 }
