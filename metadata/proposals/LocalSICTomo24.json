@@ -64,7 +64,7 @@
       "statement": "The local-SIC Fisher matrix uses inverse outcome-probability weighting of products of probability derivatives. For an unbiased estimator, the Jacobian Gram matrix and the Fisher pseudoinverse give the Cramér–Rao lower bound for expected squared Hilbert–Schmidt error, with factor one over the number of copies.",
       "status": "open",
       "lean": [],
-      "gap": "The finite trace-risk bound uses explicit physical Kraus derivatives and an entrywise local unbiasedness hypothesis. The empirical Fisher at the true score has an exact mean and MSE. Supplemental results transfer its joint tail to scores fitted on the same tuple under explicit fit error and probability-floor hypotheses, with an additive bad-fit probability. The article does not establish those fitted-score hypotheses. Finite-sample unbiasedness of the specific MPS/MPDO fit, the estimated pseudoinverse, asymptotic efficiency and scaling with chain length remain open."
+      "gap": "The finite trace-risk bound assumes local unbiasedness and uses explicit physical Kraus derivatives. Section V does not establish finite-sample local unbiasedness of the actual fitted MPS or MPDO estimator. A supplemental obstruction rules out being unbiased simultaneously at two specific basis preparations for any always-physical estimator under the actual one-qubit SIC experiment. The interior chart property, fitted-score error hypotheses, estimated pseudoinverse, asymptotic efficiency, and chain-length scaling remain open."
     },
     {
       "id": "c005",
@@ -1417,10 +1417,70 @@
         "statement": "theorem mpdoPluginRatio_tail : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (M : ℕ) (C : Fin N → K → Bool → Matrix I I ℂ),\n  0 < M →\n    ∀ (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re)\n      (q : (Fin M → Fin N → Fin 4) → (Fin N → Fin 4) → ℝ)\n      (dHat :\n        (Fin M → Fin N → Fin 4) →\n          (Fin N → Fin 4) → Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K → ℝ)\n      (badFit : Set (Fin M → Fin N → Fin 4)) {κ B η δ ε : ℝ},\n      0 < κ →\n        0 ≤ B →\n          0 ≤ η →\n            0 ≤ δ →\n              0 < ε →\n                (∀ x ∉ badFit,\n                    ∀ (i : Fin M),\n                      QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n                            (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) (x i) ≠\n                          0 →\n                        κ ≤\n                            QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n                              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) (x i) ∧\n                          κ ≤ q x (x i) ∧\n                            |QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n                                      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) (x i) -\n                                    q x (x i)| ≤\n                                δ ∧\n                              ∀ (j : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n                                |QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicNormInsert C j.1 j.2 (x i)| ≤ B ∧\n                                  |QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicNormInsert C j.1 j.2 (x i) -\n                                        dHat x (x i) j| ≤\n                                    η) →\n                  have γ := η / κ + B * δ / κ ^ 2;\n                  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz).real\n                      {x |\n                        ∃ j k,\n                          ε + γ * (2 * (B / κ) + γ) ≤\n                            |QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher\n                                  (fun w j =>\n                                    QatlibQuantumMeasurement.Papers.LocalSICTomo24.supportScore (q x w) (dHat x w j))\n                                  x j k -\n                                QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisher C j k|} ≤\n                    (∑ j, ∑ k, QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisherVar C j k) / (↑M * ε ^ 2) +\n                      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz).real badFit",
         "note": "Fitted Born probabilities and their fitted derivatives may be computed from the observed tuple. On sampled support, a common positive probability floor translates their errors into a physical empirical Fisher tail bound."
       }
+    },
+    {
+      "id": "s068",
+      "note": "The tuple with SIC label one on every shot has positive mass under each of the two basis preparations.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.basisOverlap",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDBasisBias",
+        "statement": "theorem basisOverlap : ∀ (M : ℕ) (b : Bool), 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.basisLaw M b).real {fun x x_1 => 1}",
+        "note": "The tuple with SIC label one on every shot has positive mass under each of the two basis preparations."
+      }
+    },
+    {
+      "id": "s069",
+      "note": "A computational-basis projector is positive semidefinite.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.basisPSD",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDBasisBias",
+        "statement": "theorem basisPSD : ∀ (b : Bool), Matrix.PosSemidef (QatlibQuantumMeasurement.Papers.LocalSICTomo24.basisState b)",
+        "note": "A computational-basis projector is positive semidefinite."
+      }
+    },
+    {
+      "id": "s070",
+      "note": "Both computational-basis projectors have unit trace.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.basisTrace",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDBasisBias",
+        "statement": "theorem basisTrace : ∀ (b : Bool), Matrix.trace (QatlibQuantumMeasurement.Papers.LocalSICTomo24.basisState b) = 1",
+        "note": "Both computational-basis projectors have unit trace."
+      }
+    },
+    {
+      "id": "s071",
+      "note": "The single-word mass reduces to the corresponding diagonal coefficient of the one-qubit SIC effect.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.basisWeight",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDBasisBias",
+        "statement": "theorem basisWeight : ∀ (b : Bool) (w : Fin 1 → Fin 4),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.basisState b) w =\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicWeight (w 0) b b).re",
+        "note": "The single-word mass reduces to the corresponding diagonal coefficient of the one-qubit SIC effect."
+      }
+    },
+    {
+      "id": "s072",
+      "note": "Every outcome has a nonnegative Born weight at a basis preparation.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.basisWeightNN",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDBasisBias",
+        "statement": "theorem basisWeightNN : ∀ (b : Bool) (w : Fin 1 → Fin 4),\n  0 ≤\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.basisState b) w",
+        "note": "Every outcome has a nonnegative Born weight at a basis preparation."
+      }
+    },
+    {
+      "id": "s073",
+      "note": "The expectation of the real first diagonal entry cannot be correct simultaneously at the two basis preparations for any always-physical estimate from the same finite sample space and the actual SIC measurement law.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBasisBias",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDBasisBias",
+        "statement": "theorem sicBasisBias : ∀ (M : ℕ) (T : (Fin M → Fin 1 → Fin 4) → QatlibQuantumMeasurement.Papers.LocalSICTomo24.WordMatrix 1),\n  (∀ (x : Fin M → Fin 1 → Fin 4), Matrix.PosSemidef (T x)) →\n    (∀ (x : Fin M → Fin 1 → Fin 4), Matrix.trace (T x) = 1) →\n      ¬(∫ (x : Fin M → Fin 1 → Fin 4),\n              (T x (fun x => false) fun x =>\n                  false).re ∂QatlibQuantumMeasurement.Papers.LocalSICTomo24.basisLaw M false =\n            1 ∧\n          ∫ (x : Fin M → Fin 1 → Fin 4),\n              (T x (fun x => false) fun x => false).re ∂QatlibQuantumMeasurement.Papers.LocalSICTomo24.basisLaw M true =\n            0)",
+        "note": "The expectation of the real first diagonal entry cannot be correct simultaneously at the two basis preparations for any always-physical estimate from the same finite sample space and the actual SIC measurement law."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48773316296 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, ordinary downstream imports and the independent axiom audit passed. Hosted joint verification is pending."
   }
 }
