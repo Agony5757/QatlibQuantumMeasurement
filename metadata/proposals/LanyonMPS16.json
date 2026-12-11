@@ -1,0 +1,68 @@
+{
+  "paper_id": "1612.08000v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1612.08000v1",
+    "sha256": "a8a0e6f58e8b78feb0aa65db25e5ae3cdf9a22ae8af4da22f23a462f72179b68"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "validation": {
+    "status": "not_run",
+    "evidence": "Pinned Lean, lint, an ordinary qubit consumer and independent axiom audit passed. Hosted joint validation is pending."
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Supplement VIII.D, Theorem 6, Eqs. (99)–(105)",
+      "statement": "For the state obtained from the paper's two-layer local approximation to a quench, there is a parent Hamiltonian with a unique zero ground state, unit gap, largest eigenvalue N/Ω+1, and summands supported on at most 2Ω consecutive qubits.",
+      "status": "open",
+      "gap": "The local projector construction and the preservation of its spectrum by the actual two-layer unitary are open.",
+      "lean": []
+    },
+    {
+      "id": "c002",
+      "locator": "Supplement VIII.D, Corollary 7, Eqs. (106)–(109)",
+      "statement": "For the approximating pure state of a unit-gap parent Hamiltonian with operator norm at most N/Ω+1, the laboratory-state fidelity is at least one minus the parent energy, which is at least one minus (N/Ω+1) times the trace-norm discrepancy from the approximating state.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.fidelity_ge_of_fixed_width_parent",
+          "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate",
+          "statement": "theorem fidelity_ge_of_fixed_width_parent (G ρ : Matrix I I ℂ) (hG : G.IsHermitian)\n    (hρ : ρ.PosSemidef) (hTrace : ρ.trace = 1) (g : I)\n    (hGround : hG.eigenvalues g = 0) (hGap : ∀ i, i ≠ g → 1 ≤ hG.eigenvalues i)\n    {N Ω : ℝ} (hNorm : ‖G‖ ≤ N/Ω+1) :\n    1 - (N/Ω+1)*(ρ-groundProjector hG g).traceNorm ≤ 1-(G*ρ).trace.re ∧\n      1-(G*ρ).trace.re ≤ (Matrix.trace (groundProjector hG g*ρ)).re",
+          "note": "Corollary 7 for a parent Hamiltonian of operator norm at most N/Ω+1. The unit spectral gap gives the fidelity bound and trace-norm control gives the associated upper bound on energy."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Supplement VIII.D, Theorem 9, Eqs. (111)–(116)",
+      "statement": "In the stated nearest-neighbor quench model with source approximation and error assumptions, the measured parent energy gives fidelity at least 1−I for the concrete approximate quench state.",
+      "status": "open",
+      "gap": "The trace-norm triangle and energy scaling are proved once Eq. (114)'s approximation hypothesis is supplied. The preparation and locality parts of the source theorem remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.fidelity_ge_of_quench_energy",
+        "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate",
+        "statement": "theorem fidelity_ge_of_quench_energy (G ρ : Matrix I I ℂ) (hG : G.IsHermitian)\n    (hρ : ρ.PosSemidef) (hTrace : ρ.trace = 1) (g : I)\n    (hGround : hG.eigenvalues g = 0) (hGap : ∀ i, i ≠ g → 1 ≤ hG.eigenvalues i) :\n    1 - ‖G‖ * (ρ-groundProjector hG g).traceNorm ≤ (1 - (G*ρ).trace.re) ∧\n      1 - (G*ρ).trace.re ≤ (Matrix.trace (groundProjector hG g * ρ)).re",
+        "note": "Both inequalities in Supplement Eq. (106), for the specified unit-gap parent Hamiltonian. The second inequality uses the actual trace-norm error and the Hamiltonian's operator norm."
+      },
+      "note": "Both inequalities in Supplement Eq. (106), for the specified unit-gap parent Hamiltonian. The second inequality uses the actual trace-norm error and the Hamiltonian's operator norm."
+    },
+    {
+      "id": "s002",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.infidelity_le_of_quench_approximation",
+        "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate",
+        "statement": "theorem infidelity_le_of_quench_approximation (G ρ exactState : Matrix I I ℂ)\n    (hG : G.IsHermitian) (hρ : ρ.PosSemidef) (hTrace : ρ.trace = 1)\n    (g : I) (hGround : hG.eigenvalues g = 0)\n    (hGap : ∀ i, i ≠ g → 1 ≤ hG.eigenvalues i)\n    {N Ω Imax : ℝ} (hN : 1 ≤ N) (hΩ : 1 ≤ Ω)\n    (hNorm : ‖G‖ ≤ N/Ω+1)\n    (hApprox : (exactState-groundProjector hG g).traceNorm ≤\n      Imax/(2*N) - (ρ-exactState).traceNorm) :\n    1-Imax ≤ 1-(G*ρ).trace.re ∧\n      1-(G*ρ).trace.re ≤ (Matrix.trace (groundProjector hG g*ρ)).re",
+        "note": "The numerical step in Supplement Eqs. (113)–(116). The input trace-norm approximation error is bounded by I/(2N) minus the laboratory discrepancy. The certificate operator-norm bound is N/Ω+1."
+      },
+      "note": "The numerical step in Supplement Eqs. (113)–(116). The input trace-norm approximation error is bounded by I/(2N) minus the laboratory discrepancy. The certificate operator-norm bound is N/Ω+1."
+    }
+  ]
+}
