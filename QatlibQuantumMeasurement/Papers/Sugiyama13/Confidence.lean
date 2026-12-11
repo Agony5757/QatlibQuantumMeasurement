@@ -1,6 +1,7 @@
 module
 
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents
+public import QatlibQuantumMeasurement.Concepts.FiniteEvent
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Probability.Moments.SubGaussian
 
@@ -32,8 +33,8 @@ private theorem abs_tail_le (μ : Measure Ω) [IsFiniteMeasure μ]
       exact add_le_add (h.measure_ge_le hε) (hn.measure_ge_le hε))
 
 /-- Transfer of sub-Gaussian coordinate confidence bounds to the ENM
-estimator. The loss is half the squared Bloch error as in Appendix A.
-Only the coordinate MGF bounds for the unconstrained estimator are supplied. -/
+estimator for half-squared Bloch loss. For the Hilbert–Schmidt distance
+in Appendix A, the threshold must be rescaled to the unsquared norm. -/
 theorem enm_subgaussian_error_le (μ : Measure Ω) [IsFiniteMeasure μ] {d : ℕ}
     {V : Set (EuclideanSpace ℝ (Fin d))} (hV : Convex ℝ V)
     {truth : EuclideanSpace ℝ (Fin d)} (ht : truth ∈ V)
@@ -61,8 +62,7 @@ theorem enm_subgaussian_error_le (μ : Measure Ω) [IsFiniteMeasure μ] {d : ℕ
   calc
     _ ≤ μ.real {ω | (d : ℝ) * ε ^ 2 / 2 < ‖lls ω - truth‖ ^ 2 / 2} :=
       measureReal_mono (enm_error_subset hV ht lls enm _ hmem hmin) (measure_ne_top _ _)
-    _ ≤ μ.real (⋃ i, B i) := measureReal_mono hcover (measure_ne_top _ _)
-    _ ≤ ∑ i, μ.real (B i) := measureReal_iUnion_fintype_le B
-    _ ≤ _ := Finset.sum_le_sum fun i _ => abs_tail_le μ (hmgf i) hε
+    _ ≤ _ := Concepts.FiniteEvent.measureReal_le_sum_of_cover μ _ B hcover _
+      (fun i => abs_tail_le μ (hmgf i) hε)
 
 end QatlibQuantumMeasurement.Papers.Sugiyama13

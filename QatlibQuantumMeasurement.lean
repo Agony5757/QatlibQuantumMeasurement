@@ -1,5 +1,6 @@
 module
 
+public import QatlibQuantumMeasurement.Concepts.FiniteEvent
 public import QatlibQuantumMeasurement.Concepts.OverlapLaws
 public import QatlibQuantumMeasurement.Concepts.ProductOverlapLaws
 public import QatlibQuantumMeasurement.Concepts.Purification
@@ -8,6 +9,9 @@ public import QatlibQuantumMeasurement.Concepts.UnitReport
 public import QatlibQuantumMeasurement.Concepts.UnitaryOverlap
 public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance
 public import QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess
+public import QatlibQuantumMeasurement.Papers.BlumeKohout10.DeterminantHedge
+public import QatlibQuantumMeasurement.Papers.BlumeKohout12.RegionCoverage
+public import QatlibQuantumMeasurement.Papers.ChrRenner12.PredictionAverage
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.BernsteinRadius
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.Estimator
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.ProjectedResidual
@@ -28,6 +32,7 @@ public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneGenericity
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneIdentifiability
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.PolynomialNullity
+public import QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery
 public import QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate
 public import QatlibQuantumMeasurement.Papers.Li23.Purification
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates
@@ -123,9 +128,14 @@ public import QatlibQuantumMeasurement.Papers.StreamTomog24.SchurProbabilities
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.TraceAccuracy
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.Confidence
+public import QatlibQuantumMeasurement.Papers.Sugiyama13.CountConcentration
+public import QatlibQuantumMeasurement.Papers.Sugiyama13.CountModel
+public import QatlibQuantumMeasurement.Papers.Sugiyama13.Counts
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents
+public import QatlibQuantumMeasurement.Papers.Sugiyama13.HilbertSchmidtTail
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.Projection
 public import QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
 public import QatlibQuantumMeasurement.Papers.Toth10.PauliCounts
 public import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb
+public import QatlibQuantumMeasurement.Papers.WangScholz19.HalfspaceCoverage
