@@ -64,7 +64,7 @@
       "statement": "The local-SIC Fisher matrix uses inverse outcome-probability weighting of products of probability derivatives. For an unbiased estimator, the Jacobian Gram matrix and the Fisher pseudoinverse give the Cramér–Rao lower bound for expected squared Hilbert–Schmidt error, with factor one over the number of copies.",
       "status": "open",
       "lean": [],
-      "gap": "The finite multiparameter trace-risk bound for M independent product-SIC words now includes the exact 1/M factor, covers singular Fisher matrices and uses the actual probability law. The concrete MPDO estimator’s local unbiasedness, end-to-end parameter derivatives, Fisher estimation from samples and asymptotic guarantees remain open."
+      "gap": "The actual physical Kraus chart now supplies the full ordered derivatives of trace-normalized density entries and SIC Born probabilities, including the trace derivative, to the independent-shot finite-sample trace-risk bound. Local unbiasedness of the concrete MPDO fitting algorithm, empirical Fisher accuracy, and asymptotic efficiency remain open."
     },
     {
       "id": "c005",
@@ -574,6 +574,108 @@
           "note": "For M actual independent product-SIC shots, the trace-square risk of a locally unbiased Hermitian estimate satisfies the Cramér–Rao sum of one-shot pseudoinverse contrast terms divided by M."
         }
       ]
+    },
+    {
+      "id": "c023",
+      "locator": "Sec. III, Eq. (14), physical Kraus coordinate and ordered density contraction",
+      "statement": "A real or imaginary entry of any physical Kraus site gives the ordered full-chain density derivative by replacing the one selected transfer with its two-term local derivative.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart_update",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.MPDOAxes",
+          "statement": "theorem krausChart_update : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (C : Fin N → K → Bool → Matrix I I ℂ) (r : Fin N)\n  (a : QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K) (u : ℝ),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart C (Function.update 0 (r, a) u) =\n    Function.update C r fun k s => C r k s + ↑u • QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausDirection a k s",
+          "note": "Varying one coordinate in the physical chart changes exactly the selected site, with all other Kraus sites held fixed."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw_axis_hasDerivAt",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathDeriv",
+          "statement": "theorem mpdoRaw_axis_hasDerivAt : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (C : Fin N → K → Bool → Matrix I I ℂ) (r : Fin N)\n  (a : QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K) (s t : Fin N → Bool),\n  HasDerivAt\n    (fun u =>\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart C (Function.update 0 (r, a) u)) s t)\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoInsert C r a s t) 0",
+          "note": "A physical coordinate path differentiates the complete raw density at the actual indexed entry, including the two conjugate Kraus contributions."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw_eq_density",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize",
+          "statement": "theorem mpdoRaw_eq_density : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : Fin N → K → Bool → Matrix I I ℂ),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityAtLength\n      (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor (List.ofFn C)) ⋯",
+          "note": "The raw state is the existing physical MPDO with the same list of Kraus sites, with its dependent word index reindexed to the chart length."
+        }
+      ]
+    },
+    {
+      "id": "c024",
+      "locator": "Sec. III, Eqs. (7), (15) and (16), full physical product-SIC contraction and normalization",
+      "statement": "The same physical coordinate gives the derivative of the actual normalized product-SIC word probability. Its quotient uses the inserted SIC transfer and the derivative of the total density trace. The base Born weights equal those of the conditional chain sampler.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicRaw_axis_hasDerivAt",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathDeriv",
+          "statement": "theorem sicRaw_axis_hasDerivAt : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (C : Fin N → K → Bool → Matrix I I ℂ) (r : Fin N)\n  (a : QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K) (w : Fin N → Fin 4),\n  HasDerivAt\n    (fun u =>\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicRaw\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart C (Function.update 0 (r, a) u)) w)\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicInsert C r a w) 0",
+          "note": "The measured branch of the same coordinate path differentiates the actual ordered SIC contraction with the contracted derivative insertion."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight_eq_chain",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize",
+          "statement": "theorem sicBornWeight_eq_chain : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : Fin N → K → Bool → Matrix I I ℂ),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re ≠ 0 →\n    ∀ (w : Fin N → Fin 4),\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C) w =\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight (List.ofFn C) fun i => w (Fin.cast ⋯ i)",
+          "note": "For nonzero real trace, the normalized product-SIC outcome probability is exactly the weight of the physical conditional chain sampler."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicNorm_axis_hasDerivAt",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize",
+          "statement": "theorem sicNorm_axis_hasDerivAt : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (C : Fin N → K → Bool → Matrix I I ℂ) (r : Fin N)\n  (a : QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K) (w : Fin N → Fin 4),\n  0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re →\n    HasDerivAt\n      (fun u =>\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm\n            (QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart C (Function.update 0 (r, a) u)))\n          w)\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicNormInsert C r a w) 0",
+          "note": "The differentiable probability is the normalized Born probability of the actual physical chart, with the explicit quotient derivative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicRaw_eq_born",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize",
+          "statement": "theorem sicRaw_eq_born : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : Fin N → K → Bool → Matrix I I ℂ) (w : Fin N → Fin 4),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicRaw C w =\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C *\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordEffect w).trace.re",
+          "note": "The raw weight is the actual product-SIC Born numerator of the chart."
+        }
+      ]
+    },
+    {
+      "id": "c025",
+      "locator": "Sec. III, Eqs. (12)–(15), normalized physical density entry",
+      "statement": "The physical state divided by its real trace is Hermitian and has unit real trace at positive raw trace. Its real-coordinate entry derivative follows the trace quotient with the full chain insertion.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm_axis_hasDerivAt",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize",
+          "statement": "theorem mpdoNorm_axis_hasDerivAt : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (C : Fin N → K → Bool → Matrix I I ℂ) (r : Fin N)\n  (a : QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K) (s t : Fin N → Bool),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re ≠ 0 →\n    HasDerivAt\n      (fun u =>\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart C (Function.update 0 (r, a) u)) s t)\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNormInsert C r a s t) 0",
+          "note": "The end-to-end entry derivative includes the real trace quotient of the physical MPDO, with no assumption that the perturbed raw trace is constant."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm_isHermitian",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize",
+          "statement": "theorem mpdoNorm_isHermitian : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : Fin N → K → Bool → Matrix I I ℂ), Matrix.IsHermitian (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C)",
+          "note": "The normalized state is Hermitian because it is a real multiple of a physical MPDO density."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm_trace_re",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize",
+          "statement": "theorem mpdoNorm_trace_re : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : Fin N → K → Bool → Matrix I I ℂ),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re ≠ 0 →\n    (Matrix.trace (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C)).re = 1",
+          "note": "Normalization by the positive physical trace has unit real trace."
+        }
+      ]
+    },
+    {
+      "id": "c026",
+      "locator": "Sec. III, Eqs. (10)–(16), finite-sample risk in the physical Kraus chart",
+      "statement": "A Hermitian estimator from a positive number of independent product-SIC words satisfies the finite trace-square Cramér–Rao lower bound with the explicit normalized Kraus insertion derivatives, under entrywise local unbiasedness around the physical chart origin.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm_traceCR",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.MPDORisk",
+          "statement": "theorem mpdoNorm_traceCR : ∀ {N M : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (C : Fin N → K → Bool → Matrix I I ℂ),\n  M ≠ 0 →\n    ∀ (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re)\n      (T : (Fin M → Fin N → Fin 4) → QatlibQuantumMeasurement.Papers.LocalSICTomo24.WordMatrix N),\n      (∀ (w : Fin M → Fin N → Fin 4), Matrix.IsHermitian (T w)) →\n        (∀ (s t : Fin N → Bool) (b : Bool) (j : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n            (fun u =>\n                ∑ w,\n                  QatlibQuantumMeasurement.Papers.LocalSICTomo24.entryPart b (T w s t) *\n                    QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicIIDAxisProb\n                      (fun θ =>\n                        QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm\n                          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart C θ))\n                      0 j w u) =ᶠ[nhds 0]\n              fun u =>\n              QatlibQuantumMeasurement.Papers.LocalSICTomo24.entryPart b\n                (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm\n                  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart C (Function.update 0 j u)) s t)) →\n          have ρ := fun θ =>\n            QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm\n              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart C θ);\n          have dp := fun w j => QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicNormInsert C j.1 j.2 w;\n          have D := fun s t b j =>\n            QatlibQuantumMeasurement.Papers.LocalSICTomo24.entryPart b\n              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNormInsert C j.1 j.2 s t);\n          (∑ s,\n                ∑ t,\n                  ∑ b,\n                    QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherContrast\n                      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n                        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C))\n                      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicScores ρ 0 dp) (D s t b)) /\n              ↑M ≤\n            ∑ w,\n              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornIIDLaw M\n                      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) ⋯ ⋯).real\n                  {w} *\n                ((T w - QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) *\n                      (T w - QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C)).trace.re",
+          "note": "A locally unbiased Hermitian estimate of the normalized physical MPDO from M independent SIC words has the trace-square Fisher lower bound with the explicit Kraus insertion derivatives for both probabilities and entries."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -906,10 +1008,220 @@
         "statement": "theorem sum_iidMass_score_offdiag : ∀ {M : Type u_1} {ι : Type u_2} [inst : Fintype M] {n : ℕ} (P : M → ℝ),\n  ∑ m, P m = 1 →\n    ∀ (score : M → ι → ℝ),\n      (∀ (α : ι), ∑ m, P m * score m α = 0) →\n        ∀ (α β : ι) {i j : Fin n},\n          i ≠ j → ∑ x, QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass P x * score (x i) α * score (x j) β = 0",
         "note": "Off-diagonal term: distinct draws are independent, so the double sum factors, and centered scores kill the product."
       }
+    },
+    {
+      "id": "s034",
+      "note": "The origin represents the specified physical Kraus family.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart_zero",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.MPDOAxes",
+        "statement": "theorem krausChart_zero : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (C : Fin N → K → Bool → Matrix I I ℂ),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart C 0 = C",
+        "note": "The origin represents the specified physical Kraus family."
+      }
+    },
+    {
+      "id": "s035",
+      "note": "The real trace derivative is the real part of the complex trace derivative along a real parameter.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.realTrace_hasDerivAt",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TraceDeriv",
+        "statement": "theorem realTrace_hasDerivAt : ∀ {A : Type u_1} [inst : Fintype A] (X : ℝ → Matrix A A ℂ) (D : Matrix A A ℂ) (t : ℝ),\n  (∀ (a b : A), HasDerivAt (fun u => X u a b) (D a b) t) → HasDerivAt (fun u => (X u).trace.re) D.trace.re t",
+        "note": "The real trace derivative is the real part of the complex trace derivative along a real parameter."
+      }
+    },
+    {
+      "id": "s036",
+      "note": "Entrywise differentiation commutes with the finite matrix trace.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.trace_hasDerivAt",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TraceDeriv",
+        "statement": "theorem trace_hasDerivAt : ∀ {A : Type u_1} [inst : Fintype A] (X : ℝ → Matrix A A ℂ) (D : Matrix A A ℂ) (t : ℝ),\n  (∀ (a b : A), HasDerivAt (fun u => X u a b) (D a b) t) → HasDerivAt (fun u => (X u).trace) D.trace t",
+        "note": "Entrywise differentiation commutes with the finite matrix trace."
+      }
+    },
+    {
+      "id": "s037",
+      "note": "The reindexed Born trace is the actual ordered SIC outcome contraction.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.bornAtLength_eq_outcome",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ChainSemantics",
+        "statement": "theorem bornAtLength_eq_outcome : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (S : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)) {N : ℕ} (h : S.length = N)\n  (w : Fin N → Fin 4),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityAtLength S h *\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordEffect w).trace =\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.outcomeTransfer S fun i => w (Fin.cast h i)).trace",
+        "note": "The reindexed Born trace is the actual ordered SIC outcome contraction."
+      }
+    },
+    {
+      "id": "s038",
+      "note": "The reindexed chain weight equals the normalized Born weight of the same physical MPDO at the fixed word length.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight_eq_bornAtLength",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ChainSemantics",
+        "statement": "theorem chainWeight_eq_bornAtLength : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ)) {N : ℕ}\n  (h : (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length = N),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re ≠\n      0 →\n    ∀ (w : Fin N → Fin 4),\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C fun i => w (Fin.cast h i)) =\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityAtLength\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C) h)\n          w",
+        "note": "The reindexed chain weight equals the normalized Born weight of the same physical MPDO at the fixed word length."
+      }
+    },
+    {
+      "id": "s039",
+      "note": "Reindexing preserves the physical trace.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityAtLength_trace",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ChainSemantics",
+        "statement": "theorem densityAtLength_trace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (S : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)) {N : ℕ} (h : S.length = N),\n  Matrix.trace (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityAtLength S h) =\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator S).trace",
+        "note": "Reindexing preserves the physical trace."
+      }
+    },
+    {
+      "id": "s040",
+      "note": "Entrywise derivative of a constant left factor times a varying right factor.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.hasDerivAt_const_mul_entry",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.OrderedDeriv",
+        "statement": "theorem hasDerivAt_const_mul_entry : ∀ {I : Type u_1} [inst : Fintype I] (P : Matrix I I ℂ) {Q : ℝ → Matrix I I ℂ} {Q' : Matrix I I ℂ},\n  (∀ (i j : I), HasDerivAt (fun u => Q u i j) (Q' i j) 0) →\n    ∀ (i j : I), HasDerivAt (fun u => (P * Q u) i j) ((P * Q') i j) 0",
+        "note": "Entrywise derivative of a constant left factor times a varying right factor."
+      }
+    },
+    {
+      "id": "s041",
+      "note": "Entrywise derivative of a varying left factor times a constant right factor.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.hasDerivAt_mul_const_entry",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.OrderedDeriv",
+        "statement": "theorem hasDerivAt_mul_const_entry : ∀ {I : Type u_1} [inst : Fintype I] (Q : Matrix I I ℂ) {P : ℝ → Matrix I I ℂ} {P' : Matrix I I ℂ},\n  (∀ (i j : I), HasDerivAt (fun u => P u i j) (P' i j) 0) →\n    ∀ (i j : I), HasDerivAt (fun u => (P u * Q) i j) ((P' * Q) i j) 0",
+        "note": "Entrywise derivative of a varying left factor times a constant right factor."
+      }
+    },
+    {
+      "id": "s042",
+      "note": "Entrywise derivative under `siteReplace`, by induction on `N` and splitting the site `r` with `Fin.lastCases`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.hasDerivAt_siteReplace",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.OrderedDeriv",
+        "statement": "theorem hasDerivAt_siteReplace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (N : ℕ) (A : Fin N → Matrix I I ℂ) (r : Fin N)\n  (D : Matrix I I ℂ) (X : ℝ → Matrix I I ℂ),\n  (∀ (i j : I), HasDerivAt (fun u => X u i j) (D i j) 0) →\n    ∀ (i j : I),\n      HasDerivAt (fun u => QatlibQuantumMeasurement.Papers.LocalSICTomo24.siteReplace A r (X u) i j)\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.siteReplace A r D i j) 0",
+        "note": "Entrywise derivative under `siteReplace`, by induction on `N` and splitting the site `r` with `Fin.lastCases`."
+      }
+    },
+    {
+      "id": "s043",
+      "note": "Trace corollary: the trace inherits the entrywise derivative.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.hasDerivAt_trace_siteReplace",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.OrderedDeriv",
+        "statement": "theorem hasDerivAt_trace_siteReplace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {N : ℕ} (A : Fin N → Matrix I I ℂ) (r : Fin N)\n  (D : Matrix I I ℂ) (X : ℝ → Matrix I I ℂ),\n  (∀ (i j : I), HasDerivAt (fun u => X u i j) (D i j) 0) →\n    HasDerivAt (fun u => (QatlibQuantumMeasurement.Papers.LocalSICTomo24.siteReplace A r (X u)).trace)\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.siteReplace A r D).trace 0",
+        "note": "Trace corollary: the trace inherits the entrywise derivative."
+      }
+    },
+    {
+      "id": "s044",
+      "note": "Splitting the ordered product at a non-last site.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.siteReplace_castSucc",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.OrderedDeriv",
+        "statement": "theorem siteReplace_castSucc : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {n : ℕ} (A : Fin (n + 1) → Matrix I I ℂ) (r' : Fin n)\n  (M : Matrix I I ℂ),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.siteReplace A r'.castSucc M =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.siteReplace (fun k => A k.castSucc) r' M * A (Fin.last n)",
+        "note": "Splitting the ordered product at a non-last site."
+      }
+    },
+    {
+      "id": "s045",
+      "note": "Splitting the ordered product at the last site.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.siteReplace_last",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.OrderedDeriv",
+        "statement": "theorem siteReplace_last : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {n : ℕ} (A : Fin (n + 1) → Matrix I I ℂ)\n  (M : Matrix I I ℂ),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.siteReplace A (Fin.last n) M =\n    (List.ofFn fun k => A k.castSucc).prod * M",
+        "note": "Splitting the ordered product at the last site."
+      }
+    },
+    {
+      "id": "s046",
+      "note": "Length-indexed product form of `densityTransfer`, using the nil/cons recurrences of the existing physical-density transfer.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityTransfer_eq_prod_ofFn",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IndexedChain",
+        "statement": "theorem densityTransfer_eq_prod_ofFn : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (l : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)) (z : Fin l.length → Bool × Bool),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityTransfer l z = (List.ofFn fun r => l.get r (z r).1 (z r).2).prod",
+        "note": "Length-indexed product form of `densityTransfer`, using the nil/cons recurrences of the existing physical-density transfer."
+      }
+    },
+    {
+      "id": "s047",
+      "note": "A fixed-length physical word uses the actual density transfer.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.indexedDensityTransfer",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IndexedChain",
+        "statement": "theorem indexedDensityTransfer : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {N : ℕ}\n  (A : Fin N → QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I) (s t : Fin N → Bool),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityTransfer (List.ofFn A)\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.castPairWord A s t) =\n    (List.ofFn fun r => A r (s r) (t r)).prod",
+        "note": "A fixed-length physical word uses the actual density transfer."
+      }
+    },
+    {
+      "id": "s048",
+      "note": "A fixed-length measurement word uses the actual SIC transfer.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.indexedOutcomeTransfer",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IndexedChain",
+        "statement": "theorem indexedOutcomeTransfer : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {N : ℕ}\n  (A : Fin N → QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I) (w : Fin N → Fin 4),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.outcomeTransfer (List.ofFn A)\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.castWord A w) =\n    (List.ofFn fun r => QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor (w r) (A r)).prod",
+        "note": "A fixed-length measurement word uses the actual SIC transfer."
+      }
+    },
+    {
+      "id": "s049",
+      "note": "Length-indexed product form of `outcomeTransfer`, using the nil/cons recurrences of the existing measured-word transfer.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.outcomeTransfer_eq_prod_ofFn",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.IndexedChain",
+        "statement": "theorem outcomeTransfer_eq_prod_ofFn : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (l : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)) (w : Fin l.length → Fin 4),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.outcomeTransfer l w =\n    (List.ofFn fun r => QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor (w r) (l.get r)).prod",
+        "note": "Length-indexed product form of `outcomeTransfer`, using the nil/cons recurrences of the existing measured-word transfer."
+      }
+    },
+    {
+      "id": "s050",
+      "note": "The physical SIC transfer derivative is the local SIC contraction of the two-term Kraus coordinate derivative.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor_hasDerivAt",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.MeasuredDeriv",
+        "statement": "theorem sicTensor_hasDerivAt : ∀ {I : Type u_1} {K : Type u_2} [inst : DecidableEq I] [inst_1 : Fintype K] [inst_2 : DecidableEq K]\n  (C : K → Bool → Matrix I I ℂ) (a : QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K) (m : Fin 4)\n  (x y : I × I),\n  HasDerivAt\n    (fun u =>\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor m\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor fun k s =>\n          C k s + ↑u • QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausDirection a k s)\n        x y)\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor m\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensorDerivative C a.1 a.2.1 a.2.2.1 a.2.2.2.1 a.2.2.2.2) x y)\n    0",
+        "note": "The physical SIC transfer derivative is the local SIC contraction of the two-term Kraus coordinate derivative."
+      }
+    },
+    {
+      "id": "s051",
+      "note": "The real normalizer is differentiable along the selected physical coordinate, with derivative equal to the trace of the inserted density.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTrace_axis_hasDerivAt",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize",
+        "statement": "theorem mpdoTrace_axis_hasDerivAt : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (C : Fin N → K → Bool → Matrix I I ℂ) (r : Fin N)\n  (a : QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n  HasDerivAt\n    (fun u =>\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw\n            (QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart C (Function.update 0 (r, a) u))).trace.re)\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoInsert C r a).trace.re 0",
+        "note": "The real normalizer is differentiable along the selected physical coordinate, with derivative equal to the trace of the inserted density."
+      }
+    },
+    {
+      "id": "s052",
+      "note": "A positive total trace remains positive along each local physical coordinate path in a neighborhood of its base point.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTrace_axis_pos",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize",
+        "statement": "theorem mpdoTrace_axis_pos : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (C : Fin N → K → Bool → Matrix I I ℂ) (r : Fin N)\n  (a : QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n  0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re →\n    ∀ᶠ (u : ℝ) in nhds 0,\n      0 <\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw\n              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausChart C (Function.update 0 (r, a) u))).trace.re",
+        "note": "A positive total trace remains positive along each local physical coordinate path in a neighborhood of its base point."
+      }
+    },
+    {
+      "id": "s053",
+      "note": "Taking the Born weight of the trace-normalized state agrees with normalizing the raw word contraction once.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight_mpdoNorm",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize",
+        "statement": "theorem sicBornWeight_mpdoNorm : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : Fin N → K → Bool → Matrix I I ℂ),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re ≠ 0 →\n    ∀ (w : Fin N → Fin 4),\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) w =\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicRaw C w /\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re",
+        "note": "Taking the Born weight of the trace-normalized state agrees with normalizing the raw word contraction once."
+      }
+    },
+    {
+      "id": "s054",
+      "note": "Under positive total trace, nonnegative probabilities follow from the physical chain and hold locally along the same path.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicNorm_nonneg",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize",
+        "statement": "theorem sicNorm_nonneg : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : Fin N → K → Bool → Matrix I I ℂ),\n  0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re →\n    ∀ (w : Fin N → Fin 4),\n      0 ≤\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) w",
+        "note": "Under positive total trace, nonnegative probabilities follow from the physical chain and hold locally along the same path."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48753619821 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, ordinary downstream imports and the independent axiom audit passed. Hosted joint verification is pending."
   }
 }
