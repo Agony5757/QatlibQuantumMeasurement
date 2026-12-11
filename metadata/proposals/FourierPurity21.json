@@ -1,0 +1,81 @@
+{
+  "paper_id": "2101.05860v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2101.05860v1",
+    "sha256": "b877967a8cb88ff9da16a55299c89f0d49c68ae38f999abf97774280bc99f5a4"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sec. II, Eqs. (2), (6)–(9), and purity cross-correlation identity",
+      "statement": "Single-qubit spin-basis operator orthogonality Eq. (2), weighted unitary-ensemble measurement map Eq. (6), inverse-map condition Eq. (7), unbiased density-matrix entry and expectation reconstruction Eqs. (8)–(9), and exact purity Tr(ρ^2) = ∑ |ρ_{ab}|^2 two-copy cross-correlation estimator.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPurity21.trace_mul_spinBasisOp",
+          "module": "QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity",
+          "statement": "theorem trace_mul_spinBasisOp : ∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ) (a b : Fin 2),\n  (ρ * QatlibQuantumMeasurement.Papers.FourierPurity21.spinBasisOp a b).trace = ρ a b",
+          "note": "Single-qubit Pauli-combination operators `S_{ab}` of Eq. (2) of `2101.05860v1` (p. 2): `S_{00} = (I + σ_z)/2 = |0⟩⟨0|`, `S_{11} = (I - σ_z)/2 = |1⟩⟨1|`, `S_{01} = (σ_x - i σ_y)/2 = |1⟩⟨0|`, `S_{10} = (σ_x + i σ_y)/2 = |0⟩⟨1|`. -/ public def spinBasisOp (a b : Fin 2) : Matrix (Fin 2) (Fin 2) ℂ := Matrix.of fun i j => if i = b ∧ j = a then 1 else 0 /-- Eq. (2) of `2101.05860v1` (p. 2) for a single qubit (`N = 1`): `Tr(ρ S_{ab}) = ρ_{ab}` for every `2 × 2` matrix `ρ` and every `a, b ∈ Fin 2`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPurity21.trace_spinBasisOp_orth",
+          "module": "QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity",
+          "statement": "theorem trace_spinBasisOp_orth : ∀ (a b c d : Fin 2),\n  ((QatlibQuantumMeasurement.Papers.FourierPurity21.spinBasisOp a b).conjTranspose *\n        QatlibQuantumMeasurement.Papers.FourierPurity21.spinBasisOp c d).trace =\n    if a = c ∧ b = d then 1 else 0",
+          "note": "Hilbert–Schmidt trace orthogonality of the single-qubit basis operators `S_{ab}` of Eq. (2) of `2101.05860v1`: `Tr(S_{ab}† S_{cd}) = δ_{ac} δ_{bd}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPurity21.outcomeProb_eq_sum_measMap",
+          "module": "QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity",
+          "statement": "theorem outcomeProb_eq_sum_measMap : ∀ {ι : Type u_1} {d : ℕ} (U : ι → Matrix (Fin d) (Fin d) ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ) (t : ι) (s : Fin d),\n  QatlibQuantumMeasurement.Papers.FourierPurity21.outcomeProb U ρ t s =\n    ∑ a, ∑ b, QatlibQuantumMeasurement.Papers.FourierPurity21.measMap U t s a b * ρ a b",
+          "note": "Linear measurement map `M_{s,ab}(t) = U_t(s, a) * conj(U_t(s, b))` of Eq. (6) of `2101.05860v1` (p. 2), mapping density-matrix entries `ρ_{ab}` to Z-basis probabilities `P_s(t) = ⟨s| U_t ρ U_t† |s⟩`. -/ public def measMap (U : ι → Matrix (Fin d) (Fin d) ℂ) (t : ι) (s a b : Fin d) : ℂ := U t s a * star (U t s b) /-- Computational-basis Born probability `P_s(t) = (U_t ρ U_t†)_{ss}` of Eq. (6) of `2101.05860v1` (p. 2). -/ public def outcomeProb (U : ι → Matrix (Fin d) (Fin d) ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ) (t : ι) (s : Fin d) : ℂ := (U t * ρ * (U t)ᴴ) s s omit [Fintype ι] in /-- Eq. (6) of `2101.05860v1` (p. 2): `P_s(t) = ∑_{a,b} M_{s,ab}(t) ρ_{ab}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPurity21.trace_reconOp_mul",
+          "module": "QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity",
+          "statement": "theorem trace_reconOp_mul : ∀ {ι : Type u_1} {d : ℕ} (U : ι → Matrix (Fin d) (Fin d) ℂ) (Minv : ι → Fin d → Fin d → Fin d → ℂ)\n  (ρ : Matrix (Fin d) (Fin d) ℂ) (t : ι) (a b : Fin d),\n  (QatlibQuantumMeasurement.Papers.FourierPurity21.reconOp U Minv t a b * ρ).trace =\n    ∑ x, Minv t a b x * QatlibQuantumMeasurement.Papers.FourierPurity21.outcomeProb U ρ t x",
+          "note": "Ensemble inversion condition of Eq. (7) of `2101.05860v1` (p. 2): `∑_t w_t ∑_s M⁻¹_{ab,s}(t) M_{s,ij}(t) = δ_{ai} δ_{bj}`. -/ public def IsInverseMap (w : ι → ℂ) (U : ι → Matrix (Fin d) (Fin d) ℂ) (Minv : ι → Fin d → Fin d → Fin d → ℂ) : Prop := ∀ a b i j : Fin d, (∑ t : ι, w t * ∑ s : Fin d, Minv t a b s * measMap U t s i j) = (if a = i then (1 : ℂ) else 0) * (if b = j then (1 : ℂ) else 0) /-- Reconstruction / shadow operator `R_{ab}(t) = ∑_x M⁻¹_{ab,x}(t) U_t† |x⟩⟨x| U_t` of Eq. (8) of `2101.05860v1` (p. 2) (written so `Tr(R_{ab}(t) ρ) = ∑_x M⁻¹_{ab,x}(t) P_x(t)`). -/ public def reconOp (U : ι → Matrix (Fin d) (Fin d) ℂ) (Minv : ι → Fin d → Fin d → Fin d → ℂ) (t : ι) (a b : Fin d) : Matrix (Fin d) (Fin d) ℂ := Matrix.of fun i j => ∑ x : Fin d, Minv t a b x * star (U t x i) * U t x j omit [Fintype ι] in /-- Exact trace pairing of `reconOp` with any state `ρ` (Eqs. (6) and (8) of `2101.05860v1`, p. 2): `Tr(R_{ab}(t) ρ) = ∑_x M⁻¹_{ab,x}(t) P_x(t)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPurity21.unbiased_prob_estimator",
+          "module": "QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity",
+          "statement": "theorem unbiased_prob_estimator : ∀ {ι : Type u_1} [inst : Fintype ι] {d : ℕ} (w : ι → ℂ) (U : ι → Matrix (Fin d) (Fin d) ℂ)\n  (Minv : ι → Fin d → Fin d → Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.FourierPurity21.IsInverseMap w U Minv →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ) (a b : Fin d),\n      ∑ t, w t * ∑ s, Minv t a b s * QatlibQuantumMeasurement.Papers.FourierPurity21.outcomeProb U ρ t s = ρ a b",
+          "note": "Eq. (9) of `2101.05860v1` (p. 2), probability-estimator form: under the inversion condition Eq. (7), the weighted average of the inverted Z-basis probabilities equals `ρ_{ab}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPurity21.unbiased_reconOp_expectation",
+          "module": "QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity",
+          "statement": "theorem unbiased_reconOp_expectation : ∀ {ι : Type u_1} [inst : Fintype ι] {d : ℕ} (w : ι → ℂ) (U : ι → Matrix (Fin d) (Fin d) ℂ)\n  (Minv : ι → Fin d → Fin d → Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.FourierPurity21.IsInverseMap w U Minv →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ) (a b : Fin d),\n      ∑ t, w t * (QatlibQuantumMeasurement.Papers.FourierPurity21.reconOp U Minv t a b * ρ).trace = ρ a b",
+          "note": "Eq. (9) of `2101.05860v1` (p. 2), operator-expectation form `⟨R̂_{ab}⟩ = ρ_{ab}`: the ensemble-weighted expectation value `∑_t w_t Tr(R_{ab}(t) ρ)` equals `ρ_{ab}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPurity21.purity_eq_sum_star_mul",
+          "module": "QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity",
+          "statement": "theorem purity_eq_sum_star_mul : ∀ {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ), ρ.conjTranspose = ρ → (ρ * ρ).trace = ∑ a, ∑ b, star (ρ a b) * ρ a b",
+          "note": "Purity identity of Sec. II (following Eq. (3) of `2101.05860v1`, p. 2): for any Hermitian matrix `ρ` (`ρᴴ = ρ`), `Tr(ρ * ρ) = ∑_{a,b} star (ρ a b) * ρ a b`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FourierPurity21.purity_twoCopy_estimator",
+          "module": "QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity",
+          "statement": "theorem purity_twoCopy_estimator : ∀ {ι : Type u_1} [inst : Fintype ι] {d : ℕ} (w : ι → ℂ) (U : ι → Matrix (Fin d) (Fin d) ℂ)\n  (Minv : ι → Fin d → Fin d → Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.FourierPurity21.IsInverseMap w U Minv →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ),\n      ρ.conjTranspose = ρ →\n        (ρ * ρ).trace =\n          ∑ a,\n            ∑ b,\n              star\n                  (∑ t₁,\n                    w t₁ *\n                      ∑ s₁, Minv t₁ a b s₁ * QatlibQuantumMeasurement.Papers.FourierPurity21.outcomeProb U ρ t₁ s₁) *\n                ∑ t₂,\n                  w t₂ * ∑ s₂, Minv t₂ a b s₂ * QatlibQuantumMeasurement.Papers.FourierPurity21.outcomeProb U ρ t₂ s₂",
+          "note": "Unbiased two-copy purity cross-correlation estimator (Sec. II / III of `2101.05860v1`): for any Hermitian matrix `ρ` and any ensemble inverse map `(w, U, Minv)` satisfying Eq. (7), the purity `Tr(ρ^2)` equals the bilinear two-copy average over independent draws `(t₁, t₂)` of the reconstructed entries `∑_{a,b} star(E_{t₁}[M⁻¹ P]) * E_{t₂}[M⁻¹ P]`."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. III–V, Bloch-rotation Fourier sampling schedule and multi-qubit statistical variance scaling",
+      "statement": "Explicit Bloch-rotation Fourier sampling weights satisfying IsInverseMap for N qubits and asymptotic variance/sample-complexity bounds.",
+      "status": "open",
+      "gap": "Concrete N-qubit Bloch-rotation inverse weights and statistical variance/sample-complexity bounds remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local build, lint, axiom audit, and Wave03C01Consumer.lean passed at Lean commit df1b476c052f895238c6ec11a2c1d0ca615003e8; awaiting combined candidate CI run on work/c01-wave-03."
+  }
+}

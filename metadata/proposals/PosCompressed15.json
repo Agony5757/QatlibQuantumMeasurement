@@ -1,0 +1,135 @@
+{
+  "paper_id": "1502.00536v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1502.00536v1",
+    "sha256": "798ce422f42b1d34154d03f36a0ca233eae1e243222c0f076f5eeaa2ef5ee3af"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sec. II–III, Theorem 1, Eq. (4), Lemma 2, and Appendix A",
+      "statement": "Strict positive-cone uniqueness equivalence {ρ ≥ 0 | A ρ = A ρ₀} = {ρ₀} ↔ coneKernelDeviations A ρ₀ = ∅ (Theorem 1 / Eq. 4, directly reusing Concepts.StrictComplete), sufficiency of cone-restricted RIP and null-space stability bounds (Lemma 2), automatic trace constancy on the feasible set when I ∈ range A*, and triviality of arbitrary convex/nuclear-norm minimization on a singleton positive feasible set.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSetOf_eq",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem feasibleSetOf_eq : ∀ {d m : ℕ} (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ) (ρ₀ : Matrix (Fin d) (Fin d) ℂ) {p : Fin m → ℂ},\n  p = A ρ₀ →\n    QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSetOf A p =\n      QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀",
+          "note": "The positive feasible set of the recovery problem of arXiv:1502.00536v1, Sec. II: all positive semidefinite matrices whose measurement record under the sensing map `A` agrees with the record `A ρ₀` of the target. -/ public def feasibleSet (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] (Fin m → ℂ)) (ρ₀ : Matrix (Fin d) (Fin d) ℂ) : Set (Matrix (Fin d) (Fin d) ℂ) := QatlibQuantumMeasurement.Concepts.StrictComplete.psdFeasibleSet A ρ₀ /-- The positive feasible set written in terms of the measurement record `p` (Eq. (4) of 1502.00536v1). -/ public def feasibleSetOf (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] (Fin m → ℂ)) (p : Fin m → ℂ) : Set (Matrix (Fin d) (Fin d) ℂ) := {ρ | Matrix.PosSemidef ρ ∧ A ρ = p} /-- The nonzero kernel deviations of `A` that keep `ρ₀` inside the positive semidefinite cone, i.e. the directions `Δ = ρ - ρ₀` along which a second positive solution of `A ρ = A ρ₀` can sit (Theorem 1 of 1502.00536v1). -/ public def coneKernelDeviations (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] (Fin m → ℂ)) (ρ₀ : Matrix (Fin d) (Fin d) ℂ) : Set (Matrix (Fin d) (Fin d) ℂ) := {Δ | Δ ≠ 0 ∧ A Δ = 0 ∧ Matrix.PosSemidef (ρ₀ + Δ)} /-- **Consistency of the two descriptions of the feasible set (1502.00536v1, Sec. II, Eq. (4)).** For a record `p` that comes from the target, `p = A ρ₀`, the set `{ρ ≥ 0 | A ρ = p}` coincides with `{ρ ≥ 0 | A ρ = A ρ₀}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet_eq_singleton_iff",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem feasibleSet_eq_singleton_iff : ∀ {d m : ℕ} (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ) (ρ₀ : Matrix (Fin d) (Fin d) ℂ),\n  ρ₀.PosSemidef →\n    (QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀ = {ρ₀} ↔\n      QatlibQuantumMeasurement.Papers.PosCompressed15.coneKernelDeviations A ρ₀ = ∅)",
+          "note": "**Theorem 1 of 1502.00536v1, Eq. (4), strict positive-cone form.** For a positive semidefinite target `ρ₀`, the feasible set `{ρ | ρ ≥ 0, A ρ = A ρ₀}` is the singleton `{ρ₀}` if and only if the kernel of `A` contains no nonzero deviation `Δ` with `ρ₀ + Δ ≥ 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet_eq_singleton_of_coneInjective",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem feasibleSet_eq_singleton_of_coneInjective : ∀ {d m : ℕ} (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ) (ρ₀ : Matrix (Fin d) (Fin d) ℂ),\n  ρ₀.PosSemidef →\n    QatlibQuantumMeasurement.Papers.PosCompressed15.ConeInjectiveAt A ρ₀ →\n      QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀ = {ρ₀}",
+          "note": "Cone-restricted injectivity of the sensing map at `ρ₀`: every nonzero deviation that keeps `ρ₀` inside the positive cone is detected by the measurements. This is the property extracted from the RIP lower bound `‖A[Δ]‖₂ ≥ c ‖Δ‖_F` on positive semidefinite differences (Theorem 1 and Lemma 2 of 1502.00536v1). -/ public def ConeInjectiveAt (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] (Fin m → ℂ)) (ρ₀ : Matrix (Fin d) (Fin d) ℂ) : Prop := ∀ Δ : Matrix (Fin d) (Fin d) ℂ, Δ ≠ 0 → Matrix.PosSemidef (ρ₀ + Δ) → A Δ ≠ 0 /-- **Theorem 1, uniqueness step (1502.00536v1, Sec. II).** If `A` is injective on the nonzero deviations that keep `ρ₀` positive semidefinite, then `ρ₀` is the unique positive semidefinite solution of `A ρ = A ρ₀`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.coneInjectiveAt_of_restrictedIsometry",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem coneInjectiveAt_of_restrictedIsometry : ∀ {d m : ℕ} (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ) (ρ₀ : Matrix (Fin d) (Fin d) ℂ),\n  ∀ δ < 1,\n    ∀ (ν : Matrix (Fin d) (Fin d) ℂ → ℝ) (vecN : (Fin m → ℂ) → ℝ),\n      (∀ (Δ : Matrix (Fin d) (Fin d) ℂ), Δ ≠ 0 → 0 < ν Δ) →\n        vecN 0 = 0 →\n          QatlibQuantumMeasurement.Papers.PosCompressed15.RestrictedIsometry A δ ν vecN →\n            QatlibQuantumMeasurement.Papers.PosCompressed15.ConeInjectiveAt A ρ₀",
+          "note": "The restricted isometry property (RIP) of 1502.00536v1, Sec. II, Eqs. (3)-(4), in the form `(1 - δ) ‖M‖² ≤ ‖A[M]‖² ≤ (1 + δ) ‖M‖²`, stated for a Frobenius-type measure `ν` on matrices and a norm `vecN` on measurement records. -/ public def RestrictedIsometry (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] (Fin m → ℂ)) (δ : ℝ) (ν : Matrix (Fin d) (Fin d) ℂ → ℝ) (vecN : (Fin m → ℂ) → ℝ) : Prop := ∀ M : Matrix (Fin d) (Fin d) ℂ, (1 - δ) * ν M ≤ vecN (A M) ∧ vecN (A M) ≤ (1 + δ) * ν M /-- **RIP implies cone-restricted injectivity (1502.00536v1, Theorem 1, Sec. II and App. A).** If `A` obeys the RIP lower bound with constant `δ < 1`, the Frobenius-type measure `ν` is positive on nonzero matrices and the record measure vanishes at the zero record, then no nonzero positive semidefinite deviation of `ρ₀` lies in `ker A`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet_eq_singleton_of_restrictedIsometry",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem feasibleSet_eq_singleton_of_restrictedIsometry : ∀ {d m : ℕ} (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ) (ρ₀ : Matrix (Fin d) (Fin d) ℂ),\n  ρ₀.PosSemidef →\n    ∀ δ < 1,\n      ∀ (ν : Matrix (Fin d) (Fin d) ℂ → ℝ) (vecN : (Fin m → ℂ) → ℝ),\n        (∀ (Δ : Matrix (Fin d) (Fin d) ℂ), Δ ≠ 0 → 0 < ν Δ) →\n          vecN 0 = 0 →\n            QatlibQuantumMeasurement.Papers.PosCompressed15.RestrictedIsometry A δ ν vecN →\n              QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀ = {ρ₀}",
+          "note": "**Theorem 1, Eq. (4), RIP form (1502.00536v1, Sec. II).** A sensing map satisfying the RIP with `δ < 1`, together with positivity of the target, makes `ρ₀` the unique positive semidefinite solution of `A ρ = A ρ₀`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.frobNormSq_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem frobNormSq_nonneg : ∀ {d : ℕ} (M : Matrix (Fin d) (Fin d) ℂ), 0 ≤ QatlibQuantumMeasurement.Papers.PosCompressed15.frobNormSq M",
+          "note": "The squared Frobenius norm `‖M‖_F² = ∑ᵢⱼ |Mᵢⱼ|²` of a complex `d × d` matrix (1502.00536v1, Sec. II, definition of `‖·‖_F`). -/ public def frobNormSq (M : Matrix (Fin d) (Fin d) ℂ) : ℝ := ∑ i, ∑ j, ‖M i j‖ ^ 2 /-- The squared Euclidean norm `‖v‖₂² = ∑μ |vμ|²` of a measurement record (1502.00536v1, Sec. II, definition of `‖A[M]‖₂`). -/ public def vecNormSq (v : Fin m → ℂ) : ℝ := ∑ μ, ‖v μ‖ ^ 2 end /-- The squared Frobenius norm is nonnegative (1502.00536v1, Sec. II, Eq. (3))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.frobNormSq_pos",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem frobNormSq_pos : ∀ {d : ℕ} {M : Matrix (Fin d) (Fin d) ℂ}, M ≠ 0 → 0 < QatlibQuantumMeasurement.Papers.PosCompressed15.frobNormSq M",
+          "note": "The squared Frobenius norm is positive on nonzero matrices (1502.00536v1, Sec. II, Eq. (3))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.frobNormSq_ne_zero",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem frobNormSq_ne_zero : ∀ {d : ℕ} {M : Matrix (Fin d) (Fin d) ℂ}, M ≠ 0 → QatlibQuantumMeasurement.Papers.PosCompressed15.frobNormSq M ≠ 0",
+          "note": "The squared Frobenius norm does not vanish on nonzero matrices (1502.00536v1, Sec. II, Eq. (3))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.vecNormSq_zero",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem vecNormSq_zero : ∀ {m : ℕ}, QatlibQuantumMeasurement.Papers.PosCompressed15.vecNormSq 0 = 0",
+          "note": "The squared Euclidean norm of the zero measurement record vanishes (1502.00536v1, Sec. II, Eq. (3))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet_eq_singleton_of_frobenius_restrictedIsometry",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem feasibleSet_eq_singleton_of_frobenius_restrictedIsometry : ∀ {d m : ℕ} (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ) (ρ₀ : Matrix (Fin d) (Fin d) ℂ),\n  ρ₀.PosSemidef →\n    ∀ δ < 1,\n      QatlibQuantumMeasurement.Papers.PosCompressed15.RestrictedIsometry A δ\n          QatlibQuantumMeasurement.Papers.PosCompressed15.frobNormSq\n          QatlibQuantumMeasurement.Papers.PosCompressed15.vecNormSq →\n        QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀ = {ρ₀}",
+          "note": "**Theorem 1, Eq. (4), Frobenius form (1502.00536v1, Sec. II).** With `ν = ‖·‖_F²` and `vecN = ‖·‖₂²`, the RIP `(1 - δ) ‖M‖_F² ≤ ‖A[M]‖₂² ≤ (1 + δ) ‖M‖_F²` with `δ < 1` makes `ρ₀` the unique positive semidefinite solution of `A ρ = A ρ₀`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet_eq_singleton_of_nullspaceProperty",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem feasibleSet_eq_singleton_of_nullspaceProperty : ∀ {d m : ℕ} (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ) (ρ₀ : Matrix (Fin d) (Fin d) ℂ),\n  ρ₀.PosSemidef →\n    ∀ (P : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ),\n      (∀ (Δ : Matrix (Fin d) (Fin d) ℂ),\n          Δ ≠ 0 →\n            A Δ = 0 →\n              QatlibQuantumMeasurement.Papers.PosCompressed15.frobNormSq (P Δ) ≤\n                QatlibQuantumMeasurement.Papers.PosCompressed15.frobNormSq (Δ - P Δ)) →\n        (∀ (Δ : Matrix (Fin d) (Fin d) ℂ),\n            Δ ≠ 0 →\n              (ρ₀ + Δ).PosSemidef →\n                QatlibQuantumMeasurement.Papers.PosCompressed15.frobNormSq (Δ - P Δ) <\n                  QatlibQuantumMeasurement.Papers.PosCompressed15.frobNormSq (P Δ)) →\n          QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀ = {ρ₀}",
+          "note": "**Null-space / RIP stability form of Theorem 1 (1502.00536v1, Sec. II-III).** Let `P` be the linear projection onto the tangent space `T` of the (at most) rank-`r` matrices, so that `P Δ` is the `T`-part of `Δ` and `Δ - P Δ` its `T⊥`-part. If no nonzero element of `ker A` has its `T`-part strictly smaller than its `T⊥`-part in squared Frobenius norm, while every nonzero positive semidefinite deviation of `ρ₀` does, then `ρ₀` is the unique positive semidefinite solution of `A ρ = A ρ₀`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.trace_eq_of_measurement_eq",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem trace_eq_of_measurement_eq : ∀ {d m : ℕ} (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ) (ρ₀ ρ : Matrix (Fin d) (Fin d) ℂ) {h : Fin m → ℂ},\n  QatlibQuantumMeasurement.Papers.PosCompressed15.HasTraceDualFrame A h → A ρ = A ρ₀ → ρ.trace = ρ₀.trace",
+          "note": "The completeness condition `I ∈ range A*` of 1502.00536v1 (App. A), in dual-frame form: `h` is a vector of coefficients whose measurement functionals sum to the trace functional, `Tr M = ∑μ h μ (A M) μ` for every `M`. -/ public def HasTraceDualFrame (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] (Fin m → ℂ)) (h : Fin m → ℂ) : Prop := ∀ M : Matrix (Fin d) (Fin d) ℂ, Matrix.trace M = ∑ μ, h μ * A M μ /-- **Lemma 2 / App. A, trace preservation (1502.00536v1).** If `I ∈ range A*` (witnessed by the dual frame `h`), then the trace is a function of the measurement record: `A ρ = A ρ₀` implies `Tr ρ = Tr ρ₀`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.trace_eq_of_mem_feasibleSet",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem trace_eq_of_mem_feasibleSet : ∀ {d m : ℕ} (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ) (ρ₀ : Matrix (Fin d) (Fin d) ℂ) {h : Fin m → ℂ},\n  QatlibQuantumMeasurement.Papers.PosCompressed15.HasTraceDualFrame A h →\n    ∀ {ρ : Matrix (Fin d) (Fin d) ℂ},\n      ρ ∈ QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀ → ρ.trace = ρ₀.trace",
+          "note": "**Lemma 2, trace-preserving uniqueness step (1502.00536v1, App. A-B).** Every positive semidefinite solution of `A ρ = A ρ₀` carries the same trace as `ρ₀`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.trace_eq_on_feasibleSet",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem trace_eq_on_feasibleSet : ∀ {d m : ℕ} (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ) (ρ₀ : Matrix (Fin d) (Fin d) ℂ) {h : Fin m → ℂ},\n  QatlibQuantumMeasurement.Papers.PosCompressed15.HasTraceDualFrame A h →\n    ∀ {ρ ρ' : Matrix (Fin d) (Fin d) ℂ},\n      ρ ∈ QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀ →\n        ρ' ∈ QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀ → ρ.trace = ρ'.trace",
+          "note": "On the positive feasible set the trace is constant (1502.00536v1, Lemma 2, App. B)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.trace_eq_const_on_feasibleSet",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem trace_eq_const_on_feasibleSet : ∀ {d m : ℕ} (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ) (ρ₀ : Matrix (Fin d) (Fin d) ℂ) {h : Fin m → ℂ},\n  QatlibQuantumMeasurement.Papers.PosCompressed15.HasTraceDualFrame A h →\n    ∃ c, ∀ ρ ∈ QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀, ρ.trace = c",
+          "note": "**Lemma 2, triviality of trace (nuclear-norm) minimisation (1502.00536v1, App. A-B).** When `I ∈ range A*`, the trace takes the single value `Tr ρ₀` on `{ρ ≥ 0 | A ρ = A ρ₀}`; hence every feasible point minimises `Tr` over the positive feasible set and the trace objective carries no information beyond the measurement record."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.eq_of_mem_feasibleSet_of_unique",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem eq_of_mem_feasibleSet_of_unique : ∀ {d m : ℕ} (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ) (ρ₀ : Matrix (Fin d) (Fin d) ℂ),\n  QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀ = {ρ₀} →\n    ∀ {ρ : Matrix (Fin d) (Fin d) ℂ}, ρ ∈ QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀ → ρ = ρ₀",
+          "note": "If the positive feasible set is the singleton `{ρ₀}` (Theorem 1 of 1502.00536v1, Eq. (4)), then every feasible point is `ρ₀`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PosCompressed15.minimiserSet_eq_singleton",
+          "module": "QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed",
+          "statement": "theorem minimiserSet_eq_singleton : ∀ {d m : ℕ} (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ) (ρ₀ : Matrix (Fin d) (Fin d) ℂ),\n  QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀ = {ρ₀} →\n    ∀ (C : Matrix (Fin d) (Fin d) ℂ → ℝ),\n      {ρ |\n          ρ ∈ QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀ ∧\n            ∀ ρ' ∈ QatlibQuantumMeasurement.Papers.PosCompressed15.feasibleSet A ρ₀, C ρ ≤ C ρ'} =\n        {ρ₀}",
+          "note": "**Eqs. (5)-(6) of 1502.00536v1 (Sec. II).** Once the positive feasible set is the singleton `{ρ₀}`, every objective `C` — in particular every convex `C` of Eq. (5) and every norm of the measurement error of Eq. (6) — attains its minimum on the feasible set only at `ρ₀`."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. III–IV, random Pauli / Haar-random RIP concentration and noisy convex recovery bounds",
+      "statement": "Probabilistic proof that O(r d polylog d) random Pauli/unitary measurements satisfy the rank-r RIP and noisy estimation error bounds.",
+      "status": "open",
+      "gap": "Probabilistic RIP concentration for random Pauli/unitary ensembles and noisy SDP estimation bounds remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local build, lint, axiom audit, and Wave03C01Consumer.lean passed at Lean commit df1b476c052f895238c6ec11a2c1d0ca615003e8; awaiting combined candidate CI run on work/c01-wave-03."
+  }
+}

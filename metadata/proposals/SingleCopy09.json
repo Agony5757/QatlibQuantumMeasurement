@@ -1,0 +1,165 @@
+{
+  "paper_id": "0912.3823v1",
+  "source": {
+    "url": "https://arxiv.org/abs/0912.3823v1",
+    "sha256": "8766387cbc26d82e12b5f1b62e84560bed68cb51f60d0642579b6abaaf3f0175"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sec. II, Eqs. (1)–(11) (two-reflection invariant plane, Chebyshev recurrence, and restoration probability)",
+      "statement": "Algebraic backbone of Quantum State Restoration: reflections R_ψ = 2|ψ⟩⟨ψ| - I are Hermitian unitary involutions preserving the 2D span of {ψ, φ}; U = R_ψ R_φ acts via the 2×2 matrix Umat c with trace 2(2|c|^2 - 1), determinant 1, Cayley–Hamilton identity U^2 - 2(2|c|^2 - 1)U + I = 0, exact Chebyshev power recurrence U^k|φ⟩ = a_k|φ⟩ + b_k|ψ⟩, and projective restoration probability invariance and positivity.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.refl_apply",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem refl_apply : ∀ {d : ℕ} (ψ v : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.refl ψ v =\n    (2 * QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ v) • ψ - v",
+          "note": "The complex conjugate of `z`, written out entrywise. -/ public def cconj (z : ℂ) : ℂ := ⟨z.re, -z.im⟩ @[simp] private theorem cconj_re (z : ℂ) : (cconj z).re = z.re := rfl @[simp] private theorem cconj_im (z : ℂ) : (cconj z).im = -z.im := rfl @[simp] private theorem cconj_zero : cconj (0 : ℂ) = 0 := by apply Complex.ext <;> simp [cconj] @[simp] private theorem cconj_one : cconj (1 : ℂ) = 1 := by apply Complex.ext <;> simp [cconj] @[simp] private theorem cconj_cconj (z : ℂ) : cconj (cconj z) = z := by apply Complex.ext <;> simp [cconj] private theorem cconj_mul (z w : ℂ) : cconj (z * w) = cconj z * cconj w := by apply Complex.ext · simp [cconj, Complex.mul_re] · simp [cconj, Complex.mul_im]; ring private theorem cconj_add (z w : ℂ) : cconj (z + w) = cconj z + cconj w := by apply Complex.ext · simp [cconj] · simp [cconj]; ring private theorem cconj_sub (z w : ℂ) : cconj (z - w) = cconj z - cconj w := by apply Complex.ext · simp [cconj] · simp [cconj]; ring @[simp] private theorem csub_re (z w : ℂ) : (z - w).re = z.re - w.re := rfl @[simp] private theorem cconj_two : cconj (2 : ℂ) = 2 := by have h : (2 : ℂ) = 1 + 1 := by norm_num rw [h, cconj_add, cconj_one] @[simp] private theorem cconj_eq_zero_iff (z : ℂ) : cconj z = 0 ↔ z = 0 := by constructor · intro h have h' := congrArg cconj h simpa using h' · intro h rw [h, cconj_zero] /-- `re` as an additive homomorphism, used to push real parts through sums. -/ private def reHom : ℂ →+ ℝ where toFun := Complex.re map_zero' := rfl map_add' := fun _ _ => rfl /-- `im` as an additive homomorphism, used to push imaginary parts through sums. -/ private def imHom : ℂ →+ ℝ where toFun := Complex.im map_zero' := rfl map_add' := fun _ _ => rfl @[simp] private theorem sum_re {ι : Type*} [Fintype ι] (f : ι → ℂ) : (∑ i, f i).re = ∑ i, (f i).re := map_sum reHom f Finset.univ @[simp] private theorem sum_im {ι : Type*} [Fintype ι] (f : ι → ℂ) : (∑ i, f i).im = ∑ i, (f i).im := map_sum imHom f Finset.univ private theorem cconj_sum {ι : Type*} [Fintype ι] (f : ι → ℂ) : cconj (∑ i, f i) = ∑ i, cconj (f i) := by apply Complex.ext · simp [cconj] · simp [cconj, Finset.sum_neg_distrib] /-- The Hermitian inner product `⟨φ, ψ⟩ = ∑ i, conj (φ i) * ψ i`, conjugate-linear in the first entry, on the `d`-dimensional complex Hilbert space `Fin d → ℂ`. -/ public def vdot (φ ψ : Fin d → ℂ) : ℂ := ∑ i : Fin d, cconj (φ i) * ψ i private theorem vdot_add_right (φ u v : Fin d → ℂ) : vdot φ (u + v) = vdot φ u + vdot φ v := by simp only [vdot, Pi.add_apply, mul_add, Finset.sum_add_distrib] private theorem vdot_sub_right (φ u v : Fin d → ℂ) : vdot φ (u - v) = vdot φ u - vdot φ v := by simp only [vdot, Pi.sub_apply, mul_sub, Finset.sum_sub_distrib] private theorem vdot_smul_right (φ v : Fin d → ℂ) (c : ℂ) : vdot φ (c • v) = c * vdot φ v := by simp only [vdot, Pi.smul_apply, smul_eq_mul] rw [Finset.mul_sum] exact Finset.sum_congr rfl (fun i _ => by ring) private theorem vdot_add_left (u v φ : Fin d → ℂ) : vdot (u + v) φ = vdot u φ + vdot v φ := by simp only [vdot, Pi.add_apply, cconj_add, add_mul, Finset.sum_add_distrib] private theorem vdot_sub_left (u v φ : Fin d → ℂ) : vdot (u - v) φ = vdot u φ - vdot v φ := by simp only [vdot, Pi.sub_apply, cconj_sub, sub_mul, Finset.sum_sub_distrib] private theorem vdot_smul_left (c : ℂ) (u φ : Fin d → ℂ) : vdot (c • u) φ = cconj c * vdot u φ := by simp only [vdot, Pi.smul_apply, smul_eq_mul, cconj_mul] rw [Finset.mul_sum] exact Finset.sum_congr rfl (fun i _ => by ring) /-- Conjugate symmetry of the Hermitian inner product: `⟨u, v⟩ = conj ⟨v, u⟩`. -/ private theorem vdot_conj_symm (u v : Fin d → ℂ) : vdot v u = cconj (vdot u v) := by simp only [vdot] rw [cconj_sum] exact Finset.sum_congr rfl (fun i _ => by rw [cconj_mul, cconj_cconj]; ring) /-- The squared modulus of a complex number. -/ public def nsq (z : ℂ) : ℝ := z.re ^ 2 + z.im ^ 2 private theorem nsq_nonneg (z : ℂ) : 0 ≤ nsq z := by have h1 : 0 ≤ z.re ^ 2 := sq_nonneg z.re have h2 : 0 ≤ z.im ^ 2 := sq_nonneg z.im simp only [nsq] linarith private theorem nsq_eq_zero_iff (z : ℂ) : nsq z = 0 ↔ z = 0 := by constructor · intro h have hzre : z.re ^ 2 = 0 := by have h1 : 0 ≤ z.re ^ 2 := sq_nonneg z.re have h2 : 0 ≤ z.im ^ 2 := sq_nonneg z.im simp only [nsq] at h linarith have hzim : z.im ^ 2 = 0 := by have h1 : 0 ≤ z.re ^ 2 := sq_nonneg z.re have h2 : 0 ≤ z.im ^ 2 := sq_nonneg z.im simp only [nsq] at h linarith have hre : z.re = 0 := by have h' : z.re * z.re = 0 := by simpa [pow_two] using hzre rcases mul_eq_zero.mp h' with h'' | h'' · exact h'' · exact h'' have him : z.im = 0 := by have h' : z.im * z.im = 0 := by simpa [pow_two] using hzim rcases mul_eq_zero.mp h' with h'' | h'' · exact h'' · exact h'' exact Complex.ext hre him · intro h rw [h] simp [nsq] private theorem nsq_pos (z : ℂ) (h : z ≠ 0) : 0 < nsq z := by rcases lt_or_eq_of_le (nsq_nonneg z) with hlt | heq · exact hlt · exact absurd ((nsq_eq_zero_iff z).mp heq.symm) h private theorem nsq_cconj (z : ℂ) : nsq (cconj z) = nsq z := by simp only [nsq, cconj_re, cconj_im] ring private theorem mul_cconj_re (z : ℂ) : (z * cconj z).re = nsq z := by simp only [nsq, cconj, Complex.mul_re] ring private theorem mul_cconj_im (z : ℂ) : (z * cconj z).im = 0 := by simp only [cconj, Complex.mul_im] ring /-! ## The reflection `R_ψ = 2|ψ⟩⟨ψ| - I` -/ /-- The reflection `R_ψ = 2|ψ⟩⟨ψ| - I` attached to `ψ`, evaluated on `v`: `R_ψ v = 2⟨ψ|v⟩|ψ⟩ - |v⟩`. This is the factor `2P - I` of the operator `W_i = (2P - I)(2Q_i - I)` of Eq. (10) of 0912.3823v1, with `P = |ψ⟩⟨ψ|`. -/ public def refl (ψ v : Fin d → ℂ) : Fin d → ℂ := (2 * vdot ψ v) • ψ - v /-- Sec. II of 0912.3823v1, `P = |ψ⟩⟨ψ|`, and Eq. (10): the reflection `R_ψ = 2|ψ⟩⟨ψ| - I` in evaluation form, `R_ψ |v⟩ = 2⟨ψ|v⟩|ψ⟩ - |v⟩`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.refl_self",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem refl_self : ∀ {d : ℕ} (ψ : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ ψ = 1 → QatlibQuantumMeasurement.Papers.SingleCopy09.refl ψ ψ = ψ",
+          "note": "The overlap of `R_ψ v` with an arbitrary vector `φ`: expanding `R_ψ v = 2⟨ψ|v⟩|ψ⟩ - |v⟩` gives `⟨φ|R_ψ v⟩ = 2⟨ψ|v⟩⟨φ|ψ⟩ - ⟨φ|v⟩`; this is the elementary computation behind the Hermiticity and invariance lemmas below (Sec. II and Eq. (10) of 0912.3823v1). -/ private theorem vdot_refl_eq (φ ψ v : Fin d → ℂ) : vdot φ (refl ψ v) = 2 * vdot ψ v * vdot φ ψ - vdot φ v := by rw [refl_apply, vdot_sub_right, vdot_smul_right] /-- A unit vector is fixed by its own reflection: `R_ψ|ψ⟩ = |ψ⟩`. This is the algebraic form of the statement of Sec. II of 0912.3823v1 that a state which passes the verification with `P = |ψ⟩⟨ψ|` is returned undamaged."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.refl_preserves_overlap",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem refl_preserves_overlap : ∀ {d : ℕ} (ψ v : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ ψ = 1 →\n    QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ (QatlibQuantumMeasurement.Papers.SingleCopy09.refl ψ v) =\n      QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ v",
+          "note": "The reflection `R_ψ` preserves the verification amplitude: `⟨ψ|R_ψ v⟩ = ⟨ψ|v⟩`. Hence the probability `|⟨ψ|v⟩|²` of the outcome `1` of the projective measurement of `P = |ψ⟩⟨ψ|` (Sec. II of 0912.3823v1) is unchanged by the reflection."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.refl_involutive",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem refl_involutive : ∀ {d : ℕ} (ψ v : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ ψ = 1 →\n    QatlibQuantumMeasurement.Papers.SingleCopy09.refl ψ (QatlibQuantumMeasurement.Papers.SingleCopy09.refl ψ v) = v",
+          "note": "Each factor `2P - I` of Eq. (10) of 0912.3823v1 is an involution: `R_ψ ∘ R_ψ = 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.refl_hermitian",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem refl_hermitian : ∀ {d : ℕ} (ψ u v : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot (QatlibQuantumMeasurement.Papers.SingleCopy09.refl ψ u) v =\n    QatlibQuantumMeasurement.Papers.SingleCopy09.vdot u (QatlibQuantumMeasurement.Papers.SingleCopy09.refl ψ v)",
+          "note": "`R_ψ = 2|ψ⟩⟨ψ| - I` is Hermitian (self-adjoint) with respect to the inner product `vdot`: `⟨R_ψ u, v⟩ = ⟨u, R_ψ v⟩`. This is the Hermiticity of the factors `2P - I` and `2Q_i - I` of the two-reflection product `W_i = (2P - I)(2Q_i - I)` of Eq. (10) of 0912.3823v1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.refl_isometry",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem refl_isometry : ∀ {d : ℕ} (ψ v w : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ ψ = 1 →\n    QatlibQuantumMeasurement.Papers.SingleCopy09.vdot (QatlibQuantumMeasurement.Papers.SingleCopy09.refl ψ v)\n        (QatlibQuantumMeasurement.Papers.SingleCopy09.refl ψ w) =\n      QatlibQuantumMeasurement.Papers.SingleCopy09.vdot v w",
+          "note": "`R_ψ = 2|ψ⟩⟨ψ| - I` is unitary: it preserves the Hermitian inner product, `⟨R_ψ v, R_ψ w⟩ = ⟨v, w⟩`. Together with `refl_hermitian` this makes `R_ψ` a Hermitian unitary involution, i.e. a reflection in the sense of the factors `2P - I` of Eq. (10) of 0912.3823v1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.refl_reflects_span",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem refl_reflects_span : ∀ {d : ℕ} (ψ φ : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ ψ = 1 →\n    ∀ (a b : ℂ),\n      QatlibQuantumMeasurement.Papers.SingleCopy09.refl ψ (a • ψ + b • φ) =\n        (a + 2 * b * QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ φ) • ψ + -b • φ",
+          "note": "Invariance of the plane `span{|ψ⟩, |φ⟩}` under `R_ψ`: on a combination `a|ψ⟩ + b|φ⟩` the reflection acts as `a|ψ⟩ + b|φ⟩ ↦ (a + 2b⟨ψ|φ⟩)|ψ⟩ - b|φ⟩`. This is the two-dimensional invariant subspace `S_i = span{|ψ⟩, |ψ^⊥_i⟩}` of Eqs. (5)-(7) and (10) of 0912.3823v1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.refl_phi_reflects_span",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem refl_phi_reflects_span : ∀ {d : ℕ} (ψ φ : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ φ = 1 →\n    ∀ (a b : ℂ),\n      QatlibQuantumMeasurement.Papers.SingleCopy09.refl φ (a • ψ + b • φ) =\n        -a • ψ + (2 * a * QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ + b) • φ",
+          "note": "Invariance of the plane `span{|ψ⟩, |φ⟩}` under `R_φ`: on a combination `a|ψ⟩ + b|φ⟩` the reflection acts as `a|ψ⟩ + b|φ⟩ ↦ -a|ψ⟩ + (2a⟨φ|ψ⟩ + b)|φ⟩`, the companion of `refl_reflects_span` for the second reflection of the product `U = R_ψ R_φ` (Eq. (10) of 0912.3823v1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.U_phi",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem U_phi : ∀ {d : ℕ} (ψ φ : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ φ = 1 →\n    QatlibQuantumMeasurement.Papers.SingleCopy09.U ψ φ φ =\n      (2 * QatlibQuantumMeasurement.Papers.SingleCopy09.cconj (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ)) •\n          ψ -\n        φ",
+          "note": "The product `U = R_ψ R_φ` of the two reflections, the operator `W_i = (2P - I)(2Q_i - I)` of Eq. (10) of 0912.3823v1, evaluated on a vector. -/ public def U (ψ φ : Fin d → ℂ) : (Fin d → ℂ) → (Fin d → ℂ) := fun v => refl ψ (refl φ v) /-- Eq. (10) of 0912.3823v1 on the guess state: with `c = ⟨φ|ψ⟩`, `U|φ⟩ = R_ψ|φ⟩ = 2c̄|ψ⟩ - |φ⟩`, where `c̄ = conj c = ⟨ψ|φ⟩`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.U_psi",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem U_psi : ∀ {d : ℕ} (ψ φ : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ ψ = 1 →\n    QatlibQuantumMeasurement.Papers.SingleCopy09.U ψ φ ψ =\n      -(2 * QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ) • φ +\n        (4 * QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ *\n              QatlibQuantumMeasurement.Papers.SingleCopy09.cconj\n                (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ) -\n            1) •\n          ψ",
+          "note": "Eq. (10) of 0912.3823v1 on the verifier state: with `c = ⟨φ|ψ⟩`, `U|ψ⟩ = 2c|ψ⟩ - |φ⟩` reflected, i.e. `U|ψ⟩ = -2c|φ⟩ + (4|c|² - 1)|ψ⟩`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.U_apply_combo",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem U_apply_combo : ∀ {d : ℕ} (ψ φ : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ φ = 1 →\n    QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ ψ = 1 →\n      ∀ (a b : ℂ),\n        QatlibQuantumMeasurement.Papers.SingleCopy09.U ψ φ (a • φ + b • ψ) =\n          (-a - 2 * b * QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ) • φ +\n            (2 *\n                    QatlibQuantumMeasurement.Papers.SingleCopy09.cconj\n                      (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ) *\n                  a +\n                (4 * QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ *\n                      QatlibQuantumMeasurement.Papers.SingleCopy09.cconj\n                        (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ) -\n                    1) *\n                  b) •\n              ψ",
+          "note": "Action of `U = R_ψ R_φ` on the invariant plane (Eq. (10) of 0912.3823v1): for unit `φ`, `ψ` and `c = ⟨φ|ψ⟩`, `U(a|φ⟩ + b|ψ⟩) = (-a - 2bc)|φ⟩ + (2c̄ a + (4c c̄ - 1) b)|ψ⟩`, i.e. `U` acts on coefficient pairs by the `2 × 2` matrix `Umat c`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.U_overlap_phi",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem U_overlap_phi : ∀ {d : ℕ} (ψ φ : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ φ = 1 →\n    QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ (QatlibQuantumMeasurement.Papers.SingleCopy09.U ψ φ φ) =\n      2 *\n          (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ *\n            QatlibQuantumMeasurement.Papers.SingleCopy09.cconj\n              (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ)) -\n        1",
+          "note": "The rotation-angle identity of Eq. (8) and Eq. (10) of 0912.3823v1: the overlap of `U|φ⟩` with `|φ⟩` is `2|c|² - 1` where `c = ⟨φ|ψ⟩`. With `cos θ = |c|` this is `cos 2θ`, so that `U` rotates the plane by the doubled principal angle `2θ`, in agreement with `W_i = e^{-2iθ_i σ_y}` on `S_i`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.Umat_trace",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem Umat_trace : ∀ (c : ℂ),\n  (QatlibQuantumMeasurement.Papers.SingleCopy09.Umat c).trace =\n    2 * (2 * (c * QatlibQuantumMeasurement.Papers.SingleCopy09.cconj c) - 1)",
+          "note": "The `2 × 2` coefficient matrix of `U = R_ψ R_φ` in the (not necessarily orthonormal) basis `(|φ⟩, |ψ⟩)`, with `c = ⟨φ|ψ⟩`: `!![-1, -2c; 2c̄, 4cc̄ - 1]`. By `U_apply_combo`, `U` maps the coefficient pair `(a, b)` of `a|φ⟩ + b|ψ⟩` to `(a, b)` multiplied by this matrix (Eq. (10) of 0912.3823v1). -/ public def Umat (c : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := Matrix.of ![![(-1 : ℂ), -(2 * c)], ![2 * cconj c, 4 * c * cconj c - 1]] /-- Trace identity for the two-reflection product `W_i = (2P - I)(2Q_i - I)` of Eq. (10) of 0912.3823v1: the trace of its coefficient matrix on the invariant plane is `2(2|c|² - 1) = 2 cos 2θ`, i.e. the sum of the two eigenvalues is `2 cos 2θ`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.Umat_det",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem Umat_det : ∀ (c : ℂ), (QatlibQuantumMeasurement.Papers.SingleCopy09.Umat c).det = 1",
+          "note": "The coefficient matrix of `U = R_ψ R_φ` has determinant one (Eq. (10) of 0912.3823v1): `U` restricted to the plane is a rotation, so the product of the two eigenvalues is `1` and the eigenvalues are `2|c|² - 1 ± i·2|c|√(1 - |c|²) = e^{±2iθ}` with `cos θ = |c|`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.Umat_mul_self",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem Umat_mul_self : ∀ (c : ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.Umat c * QatlibQuantumMeasurement.Papers.SingleCopy09.Umat c =\n    (2 * (2 * (c * QatlibQuantumMeasurement.Papers.SingleCopy09.cconj c) - 1)) •\n        QatlibQuantumMeasurement.Papers.SingleCopy09.Umat c -\n      1",
+          "note": "Cayley–Hamilton form of the eigenvalue identity (Eq. (10)-(11) of 0912.3823v1): the coefficient matrix of `U = R_ψ R_φ` satisfies `U² - 2(2|c|² - 1)U + 1 = 0`, the characteristic polynomial of a rotation by `2θ` with `cos θ = |c|`; this is the algebraic source of the Chebyshev recurrence for the powers."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.iterState_formula",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem iterState_formula : ∀ {d : ℕ} (ψ φ : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ φ = 1 →\n    QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ ψ = 1 →\n      ∀ (k : ℕ),\n        QatlibQuantumMeasurement.Papers.SingleCopy09.iterState ψ φ k =\n          QatlibQuantumMeasurement.Papers.SingleCopy09.coeffA (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ)\n                k •\n              φ +\n            QatlibQuantumMeasurement.Papers.SingleCopy09.coeffB (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ)\n                k •\n              ψ",
+          "note": "The coefficient pair `(a_k, b_k)` of the exact power `U^k|φ⟩ = a_k|φ⟩ + b_k|ψ⟩`. The recurrence is the one induced by the coefficient matrix of `U` (Eq. (10) of 0912.3823v1): `a_{k+1} = -a_k - 2b_k c`, `b_{k+1} = 2c̄ a_k + (4cc̄ - 1)b_k`, with `a_0 = 1`, `b_0 = 0`. -/ public def coeffPair (c : ℂ) : ℕ → ℂ × ℂ | 0 => (1, 0) | k + 1 => (-(coeffPair c k).1 - 2 * (coeffPair c k).2 * c, 2 * cconj c * (coeffPair c k).1 + (4 * c * cconj c - 1) * (coeffPair c k).2) /-- First coefficient `a_k` of the exact power `U^k|φ⟩ = a_k|φ⟩ + b_k|ψ⟩` (Eq. (10) of 0912.3823v1). -/ public def coeffA (c : ℂ) (k : ℕ) : ℂ := (coeffPair c k).1 /-- Second coefficient `b_k` of the exact power `U^k|φ⟩ = a_k|φ⟩ + b_k|ψ⟩` (Eq. (10) of 0912.3823v1). -/ public def coeffB (c : ℂ) (k : ℕ) : ℂ := (coeffPair c k).2 @[simp] private theorem coeffA_zero (c : ℂ) : coeffA c 0 = 1 := rfl @[simp] private theorem coeffB_zero (c : ℂ) : coeffB c 0 = 0 := rfl private theorem coeffA_succ (c : ℂ) (k : ℕ) : coeffA c (k + 1) = -coeffA c k - 2 * coeffB c k * c := rfl private theorem coeffB_succ (c : ℂ) (k : ℕ) : coeffB c (k + 1) = 2 * cconj c * coeffA c k + (4 * c * cconj c - 1) * coeffB c k := rfl /-- The state `U^k|φ⟩` after `k` applications of `U = R_ψ R_φ` to `|φ⟩` (Eq. (10) of 0912.3823v1). -/ public def iterState (ψ φ : Fin d → ℂ) : ℕ → (Fin d → ℂ) | 0 => φ | k + 1 => U ψ φ (iterState ψ φ k) /-- Exact powers of the two-reflection product (Eq. (10) of 0912.3823v1): for unit `ψ`, `φ` and `c = ⟨φ|ψ⟩`, the `k`-fold application of `U = R_ψ R_φ` to `|φ⟩` is the explicit two-term recurrence `U^k|φ⟩ = a_k|φ⟩ + b_k|ψ⟩`, with `(a_k, b_k)` given by `coeffPair c`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.coeffA_chebyshev",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem coeffA_chebyshev : ∀ (c : ℂ) (k : ℕ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.coeffA c (k + 1 + 1) =\n    2 * (2 * (c * QatlibQuantumMeasurement.Papers.SingleCopy09.cconj c) - 1) *\n        QatlibQuantumMeasurement.Papers.SingleCopy09.coeffA c (k + 1) -\n      QatlibQuantumMeasurement.Papers.SingleCopy09.coeffA c k",
+          "note": "Chebyshev (rotation) recurrence for the first coefficient of the exact powers (Eq. (10) of 0912.3823v1): with `cos 2θ = 2|c|² - 1`, `a_{k+2} = 2 cos 2θ · a_{k+1} - a_k`, the Chebyshev recurrence `T_{k+2}(x) = 2x T_{k+1}(x) - T_k(x)` at `x = 2|c|² - 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.coeffB_chebyshev",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem coeffB_chebyshev : ∀ (c : ℂ) (k : ℕ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.coeffB c (k + 1 + 1) =\n    2 * (2 * (c * QatlibQuantumMeasurement.Papers.SingleCopy09.cconj c) - 1) *\n        QatlibQuantumMeasurement.Papers.SingleCopy09.coeffB c (k + 1) -\n      QatlibQuantumMeasurement.Papers.SingleCopy09.coeffB c k",
+          "note": "Chebyshev (rotation) recurrence for the second coefficient of the exact powers (Eq. (10) of 0912.3823v1): with `cos 2θ = 2|c|² - 1`, `b_{k+2} = 2 cos 2θ · b_{k+1} - b_k`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.projApply_normalized",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem projApply_normalized : ∀ {d : ℕ} (ψ v : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ v ≠ 0 →\n    (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ v)⁻¹ •\n        QatlibQuantumMeasurement.Papers.SingleCopy09.projApply ψ v =\n      ψ",
+          "note": "The action `|ψ⟩⟨ψ| v = ⟨ψ|v⟩|ψ⟩` of the verifier projector `P = |ψ⟩⟨ψ|` of Sec. II of 0912.3823v1. -/ public def projApply (ψ v : Fin d → ℂ) : Fin d → ℂ := (vdot ψ v) • ψ /-- State restoration, Eq. (2)-(3) region of Sec. II of 0912.3823v1: after a successful projective measurement of `P = |ψ⟩⟨ψ|`, the (renormalized) post-measurement state is exactly `|ψ⟩`, i.e. `⟨ψ|v⟩⁻¹ • P|v⟩ = |ψ⟩` whenever `⟨ψ|v⟩ ≠ 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.restoration_probability_invariant",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem restoration_probability_invariant : ∀ {d : ℕ} (ψ v : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ ψ = 1 →\n    QatlibQuantumMeasurement.Papers.SingleCopy09.nsq\n        (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ (QatlibQuantumMeasurement.Papers.SingleCopy09.refl ψ v)) =\n      QatlibQuantumMeasurement.Papers.SingleCopy09.nsq (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ v)",
+          "note": "The Born-rule success probability `|⟨ψ|v⟩|²` of the projective measurement of `P = |ψ⟩⟨ψ|` is unchanged by the reflection `R_ψ` (Sec. II of 0912.3823v1, where the failed branch of the algorithm re-applies `2P - I` before repeating the attempt)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.restoration_probability_pos",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem restoration_probability_pos : ∀ {d : ℕ} (ψ v : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ v ≠ 0 →\n    0 < QatlibQuantumMeasurement.Papers.SingleCopy09.nsq (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ v)",
+          "note": "State-restoration lower bound of Sec. II of 0912.3823v1: the probability `|⟨ψ|v⟩|²` of obtaining the outcome `1` when measuring `P = |ψ⟩⟨ψ|` on `|v⟩` is strictly positive whenever the amplitude `⟨ψ|v⟩` is nonzero. This is the per-attempt success probability `1/(χ d)` of the running-time analysis of Theorem 1 (the `χ · d` value itself is not formalized here)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleCopy09.restoration_probability_symmetric",
+          "module": "QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy",
+          "statement": "theorem restoration_probability_symmetric : ∀ {d : ℕ} (ψ φ : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleCopy09.nsq (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot ψ φ) =\n    QatlibQuantumMeasurement.Papers.SingleCopy09.nsq (QatlibQuantumMeasurement.Papers.SingleCopy09.vdot φ ψ)",
+          "note": "The success probability is insensitive to the conjugation convention: `|⟨ψ|φ⟩|² = |⟨φ|ψ⟩|²`, as used when comparing the amplitude `q_i = ⟨ψ|Q_i|ψ⟩` of Eq. (8) of 0912.3823v1 with `|⟨v_i|ψ⟩|²`."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. II–IV, randomized reflection schedule, expected query complexity O(1/ε), and single-copy tomography protocol",
+      "statement": "Expected number of verification-oracle queries and end-to-end single-copy tomography accuracy/query bounds.",
+      "status": "open",
+      "gap": "Randomized-schedule expectation analysis, oracle query complexity, and full single-copy tomography protocol remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local build, lint, axiom audit, and Wave03C01Consumer.lean passed at Lean commit df1b476c052f895238c6ec11a2c1d0ca615003e8; awaiting combined candidate CI run on work/c01-wave-03."
+  }
+}

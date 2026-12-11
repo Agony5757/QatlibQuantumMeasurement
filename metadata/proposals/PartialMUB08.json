@@ -1,0 +1,75 @@
+{
+  "paper_id": "0812.0636v1",
+  "source": {
+    "url": "https://arxiv.org/abs/0812.0636v1",
+    "sha256": "ea4d597fa72557d4a682f58283244c07519a451651c4fc1c4f4b5cdc23a60662"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sec. II, Eqs. (2.1)–(2.9)",
+      "statement": "For a finite additive commutative group G of order d with a single-particle MUB family satisfying Eqs. (2.1)–(2.3), the d^2 two-particle states |Φ^(b)_{c,s}⟩ of Eq. (2.7) are normalized and mutually orthonormal inside each basis b, have maximally mixed reduced density matrix Tr_2 |Φ⟩⟨Φ| = (1/d) I_d (Eq. 2.8), satisfy partial unbiasedness |⟨Φ^(b)_{c,s}|Φ^(b')_{c',s'}⟩|^2 = δ_{s,s'}/d for b ≠ b' (Eq. 2.9), and form a complete basis on ℂ^d ⊗ ℂ^d.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.hsInner_twoPart",
+          "module": "QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB",
+          "statement": "theorem hsInner_twoPart : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : Fintype G] [inst_2 : DecidableEq G]\n  (M : QatlibQuantumMeasurement.Papers.PartialMUB08.MubData G) (b c s b' c' s' : G),\n  QatlibQuantumMeasurement.Papers.PartialMUB08.hsInner (QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b c s)\n      (QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b' c' s') =\n    if s = s' then ∑ n, star (M.amp b c n) * M.amp b' c' n else 0",
+          "note": "Amplitude data for the single-particle MUB: `amp b c n` is the coefficient of the computational basis vector `|n⟩` in the `c`-th vector `|φ_c^(b)⟩` of the basis labelled `b` (Paper Eq. (2.1), with `d = Fintype.card G`). -/ public structure MubData (G : Type*) where /-- Coefficient of `|n⟩` in the `c`-th vector of the basis labelled `b`. -/ amp : G → G → G → ℂ /-- The MUB axioms used in Sec. II of 0812.0636v1, for the label group `G` with `d = Fintype.card G`: unit-modulus amplitudes (Eq. (2.1)), orthonormality inside each basis (Eq. (2.2)), completeness of each basis, and constant cross-basis overlap of squared modulus `1/d` (Eq. (2.3)). -/ public def IsMUB (M : MubData G) : Prop := (∀ b c n : G, M.amp b c n * star (M.amp b c n) = (Fintype.card G : ℂ)⁻¹) ∧ ((∀ b c c' : G, (∑ n : G, star (M.amp b c n) * M.amp b c' n) = if c = c' then 1 else 0) ∧ ((∀ b n n' : G, (∑ c : G, M.amp b c n * star (M.amp b c n')) = if n = n' then 1 else 0) ∧ (∀ (b b' : G), b ≠ b' → ∀ c c' : G, Complex.normSq (∑ n : G, star (M.amp b c n) * M.amp b' c' n) = (Fintype.card G : ℝ)⁻¹))) /-! ### Elementary finite sums -/ /-- Sum of a single non-zero term: `∑ x, [x = a] f x = f a`. -/ private theorem sum_ite_single_eq {α : Type*} [Fintype α] [DecidableEq α] (a : α) (f : α → ℂ) : (∑ x : α, (if x = a then f x else 0)) = f a := by simp /-- Sum of a product of two translate indicators: `∑ s, [m = n + s] [m' = n' + s] c` equals `c` exactly when `m - n = m' - n'`, and `0` otherwise. -/ private theorem sum_ite_pair (n m n' m' : G) (c : ℂ) : (∑ s : G, (if m = n + s then (if m' = n' + s then c else 0) else 0)) = if m - n = m' - n' then c else 0 := by classical have hleft : ∀ s : G, m = n + s → s = -n + m := by intro s h rw [h] abel have hzero : ∀ s ∈ (Finset.univ : Finset G), s ≠ -n + m → (if m = n + s then (if m' = n' + s then c else 0) else 0) = 0 := by intro s _ hs have hne : m ≠ n + s := fun h => hs (hleft s h) simp [hne] rw [Finset.sum_eq_single_of_mem (-n + m) (Finset.mem_univ (-n + m)) hzero] have h1 : m = n + (-n + m) := by abel rw [ite_eq_left_iff.mpr (fun hc => absurd h1 hc)] have h2 : (m' = n' + (-n + m)) ↔ (m - n = m' - n') := by constructor · intro h rw [h] abel · intro h have h3 : -n + m = m' - n' := by rw [← h] abel rw [h3] abel by_cases hh : m - n = m' - n' · simp [h2.mpr hh, hh] · have hne' : ¬ (m' = n' + (-n + m)) := fun h => hh (h2.mp h) simp [hne', hh] omit [DecidableEq G] in /-- The constant amplitude `(card G)⁻¹` sums to `1` over the label group. -/ private theorem sum_inv_card : (∑ _x : G, ((Fintype.card G : ℂ))⁻¹) = 1 := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] exact mul_inv_cancel₀ (by have hpos : 0 < Fintype.card G := Fintype.card_pos_iff.mpr ⟨0⟩ exact_mod_cast hpos.ne') /-! ### Two-particle states -/ /-- Hilbert–Schmidt inner product `⟨A, B⟩ = ∑_{n,m} \\overline{A_{nm}} B_{nm}` on the two-particle space `C^d ⊗ C^d`, `d = Fintype.card G`. -/ public def hsInner (A B : Matrix G G ℂ) : ℂ := ∑ n : G, ∑ m : G, star (A n m) * B n m /-- The two-particle state `|Φ^(b)_{c,s}⟩` of Eq. (2.7) of 0812.0636v1, written in the product computational basis: the entry `(n, m)` is the coefficient of `|n⟩₁ |m⟩₂`. -/ public def twoPart (M : MubData G) (b c s : G) : Matrix G G ℂ := fun n m => if m = n + s then M.amp b c n else 0 /-- Overlap formula behind Eqs. (2.7)-(2.9): the overlap of `|Φ^(b)_{c,s}⟩` with `|Φ^(b')_{c',s'}⟩` equals the single-particle MUB overlap when the shift labels agree, and vanishes otherwise."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_normalized",
+          "module": "QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB",
+          "statement": "theorem twoPart_normalized : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : Fintype G] [inst_2 : DecidableEq G]\n  {M : QatlibQuantumMeasurement.Papers.PartialMUB08.MubData G},\n  QatlibQuantumMeasurement.Papers.PartialMUB08.IsMUB M →\n    ∀ (b c s : G),\n      QatlibQuantumMeasurement.Papers.PartialMUB08.hsInner\n          (QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b c s)\n          (QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b c s) =\n        1",
+          "note": "Normalization of Eq. (2.7): every state `|Φ^(b)_{c,s}⟩` has unit norm, `⟨Φ^(b)_{c,s}|Φ^(b)_{c,s}⟩ = 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_orthonormal",
+          "module": "QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB",
+          "statement": "theorem twoPart_orthonormal : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : Fintype G] [inst_2 : DecidableEq G]\n  {M : QatlibQuantumMeasurement.Papers.PartialMUB08.MubData G},\n  QatlibQuantumMeasurement.Papers.PartialMUB08.IsMUB M →\n    ∀ (b c s c' s' : G),\n      QatlibQuantumMeasurement.Papers.PartialMUB08.hsInner\n          (QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b c s)\n          (QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b c' s') =\n        if s = s' ∧ c = c' then 1 else 0",
+          "note": "Eq. (2.2) for the two-particle family of Eq. (2.7): for a fixed basis label `b` the `d²` states are mutually orthonormal, `⟨Φ^(b)_{c,s}|Φ^(b)_{c',s'}⟩ = δ_{c,c'} δ_{s,s'}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_reducedDensity_apply",
+          "module": "QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB",
+          "statement": "theorem twoPart_reducedDensity_apply : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : Fintype G] [inst_2 : DecidableEq G]\n  {M : QatlibQuantumMeasurement.Papers.PartialMUB08.MubData G},\n  QatlibQuantumMeasurement.Papers.PartialMUB08.IsMUB M →\n    ∀ (b c s n n' : G),\n      ∑ m,\n          QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b c s n m *\n            star (QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b c s n' m) =\n        if n = n' then (↑(Fintype.card G))⁻¹ else 0",
+          "note": "Eq. (2.8) on matrix elements: the partial trace of `|Φ^(b)_{c,s}⟩⟨Φ^(b)_{c,s}|` over the second particle is the maximally mixed state, `(Tr₂ |Φ⟩⟨Φ|)_{n,n'} = δ_{n,n'}/d`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_reducedDensity",
+          "module": "QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB",
+          "statement": "theorem twoPart_reducedDensity : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : Fintype G] [inst_2 : DecidableEq G]\n  {M : QatlibQuantumMeasurement.Papers.PartialMUB08.MubData G},\n  QatlibQuantumMeasurement.Papers.PartialMUB08.IsMUB M →\n    ∀ (b c s : G),\n      QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b c s *\n          (QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b c s).conjTranspose =\n        (↑(Fintype.card G))⁻¹ • 1",
+          "note": "Eq. (2.8) in matrix form: `Tr₂ |Φ^(b)_{c,s}⟩⟨Φ^(b)_{c,s}| = (1/d) I_d`, i.e. every state of Eq. (2.7) is maximally entangled."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_partialUnbiased",
+          "module": "QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB",
+          "statement": "theorem twoPart_partialUnbiased : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : Fintype G] [inst_2 : DecidableEq G]\n  {M : QatlibQuantumMeasurement.Papers.PartialMUB08.MubData G},\n  QatlibQuantumMeasurement.Papers.PartialMUB08.IsMUB M →\n    ∀ {b b' : G},\n      b ≠ b' →\n        ∀ (c s c' s' : G),\n          Complex.normSq\n              (QatlibQuantumMeasurement.Papers.PartialMUB08.hsInner\n                (QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b c s)\n                (QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b' c' s')) =\n            if s = s' then (↑(Fintype.card G))⁻¹ else 0",
+          "note": "Eq. (2.9) (with the companion statement for `s ≠ s'`): for distinct bases `b ≠ b'` the two-particle overlap has squared modulus `1/d` when the shift labels agree and is zero otherwise. Hence the states are partially unbiased, but do not form a MUB."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_complete",
+          "module": "QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB",
+          "statement": "theorem twoPart_complete : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : Fintype G] [inst_2 : DecidableEq G]\n  {M : QatlibQuantumMeasurement.Papers.PartialMUB08.MubData G},\n  QatlibQuantumMeasurement.Papers.PartialMUB08.IsMUB M →\n    ∀ (b n m n' m' : G),\n      ∑ s,\n          ∑ c,\n            QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b c s n m *\n              star (QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart M b c s n' m') =\n        if n = n' ∧ m = m' then 1 else 0",
+          "note": "Completeness of the `d²` states of Eq. (2.7): the rank-one operators `|Φ^(b)_{c,s}⟩⟨Φ^(b)_{c,s}|` sum to the identity on `C^d ⊗ C^d`, written on matrix elements as `∑_{c,s} Φ_{c,s}(n,m) \\overline{Φ_{c,s}(n',m')} = δ_{n,n'} δ_{m,m'}`."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. III–IV and Appendices A–B (prime-power Galois-field MUBs, continuous-variable limit, and Wigner function)",
+      "statement": "Explicit prime-power Galois-field MUB constructions, infinite-dimensional EPR limit, and discrete Wigner-function applications.",
+      "status": "open",
+      "gap": "Prime-power Galois-field MUB constructions, infinite-dimensional limit, and Wigner-function cryptography applications remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local build, lint, axiom audit, and Wave03C01Consumer.lean passed at Lean commit df1b476c052f895238c6ec11a2c1d0ca615003e8; awaiting combined candidate CI run on work/c01-wave-03."
+  }
+}

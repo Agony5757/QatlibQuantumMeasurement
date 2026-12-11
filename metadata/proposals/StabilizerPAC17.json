@@ -1,0 +1,129 @@
+{
+  "paper_id": "1705.00345v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1705.00345v1",
+    "sha256": "84457c029aed4fd7a5dddd702ec1ebfbc93746e628892c1d6b8968f2ab1f2018"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sec. 3–4, Eqs. (5)–(7), Lemma 1, and Algorithm 2 exactness",
+      "statement": "Normalization Tr(ρ) = 1 of stabilizer state Eq. (5), Pauli POVM idempotency, exact Pauli expectation computation Tr(P ρ) ∈ {1, -1, 0} and Tr(E_P ρ) ∈ {1, 1/2, 0}, full Lemma 1 biconditionals (Tr(E_P ρ) = 1 ↔ P ∈ G, = 0 ↔ -P ∈ G, = 1/2 ↔ P, -P ∉ G) and trichotomy, stabilizer-action characterization P ρ = ρ ↔ P ∈ G, exactness of Algorithm 2 predictions on any Pauli training set, and uniqueness from Pauli expectations.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.trace_one_qubit",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem trace_one_qubit : ∀ (n : ℕ), Matrix.trace 1 = 2 ^ n",
+          "note": "The algebra of linear operators on the `2^n`-dimensional Hilbert space of `n` qubits (Section 2 of 1705.00345v1). -/ public abbrev Op (n : ℕ) : Type := Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ /-- The identity operator on `n` qubits has trace `2^n`, the dimension of the underlying Hilbert space (Section 2 of 1705.00345v1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.trace_neg_one_qubit",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem trace_neg_one_qubit : ∀ (n : ℕ), Matrix.trace (-1) = -2 ^ n",
+          "note": "The operator `-1` on `n` qubits has trace `-2^n`; this is the value of `Tr(-P)` used in the case `-P ∈ G` of Lemma 1 of 1705.00345v1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM_mul_self",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem pauliPOVM_mul_self : ∀ {n : ℕ} {P : QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n},\n  P * P = 1 →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM P *\n        QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM P =\n      QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM P",
+          "note": "A Pauli operator on `n` qubits, presented as a matrix: Hermitian and squaring to the identity (Section 3 of 1705.00345v1: \"The Pauli matrices are a set of Hermitian, idempotent, unitary matrices\"). -/ public def IsPauli (P : Op n) : Prop := P * P = 1 ∧ P.conjTranspose = P /-- The two-outcome POVM element `E_P = (I + P)/2` associated with the Pauli measurement `P` (Section 3 of 1705.00345v1: `E_i^{(1)} = (I + P_i)/2`). -/ public noncomputable def pauliPOVM (P : Op n) : Op n := (2 : ℂ)⁻¹ • (1 + P) /-- For a Pauli operator `P` the POVM element `E_P = (I + P)/2` is a projection: this is the statement of Eq. (5) of Section 3 of 1705.00345v1 that `(I + S)/2` is the projection onto the `+1` eigenspace of `S`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.card_of_isStabilizerGroup",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem card_of_isStabilizerGroup : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] {G : Finset 𝔓} {neg : 𝔓},\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg → G.card = 2 ^ n",
+          "note": "A faithful matrix representation `rep` of the `n`-qubit Pauli group modulo the phase `±i`, in which `neg` denotes the central element `-I`. Every element squares to the identity, `-I` acts as `-1`, and every Pauli operator other than `±I` is traceless (Section 3 of 1705.00345v1: \"Apart from the identity operator the Pauli matrices are traceless\"). -/ public def IsPauliGroupRep {𝔓 : Type*} [AddCommGroup 𝔓] (rep : 𝔓 → Op n) (neg : 𝔓) : Prop := rep 0 = 1 ∧ (∀ a b, rep (a + b) = rep a * rep b) ∧ (∀ a : 𝔓, a + a = 0) ∧ rep neg = -1 ∧ Function.Injective rep ∧ (∀ a, (rep a).conjTranspose = rep a) ∧ (∀ a, a ≠ 0 → a ≠ neg → (rep a).trace = 0) /-- An abelian Pauli subgroup `G`, given as a finite set of group elements, of order `2^n` and not containing `-I`: the stabiliser group of a pure stabiliser state (Section 3 of 1705.00345v1: \"`S` must be Abelian and not include `-I`\"; \"When a stabiliser contains `2^n` elements then `|V_S| = 1`\"). -/ public def IsStabilizerGroup (n : ℕ) {𝔓 : Type*} [AddCommGroup 𝔓] (G : Finset 𝔓) (neg : 𝔓) : Prop := 0 ∈ G ∧ (∀ a ∈ G, ∀ b ∈ G, a + b ∈ G) ∧ neg ∉ G ∧ G.card = 2 ^ n /-- The stabiliser group of a pure stabiliser state has order `2^n` (Section 3 of 1705.00345v1), the normalisation used in Eq. (5)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.isPauli_rep",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem isPauli_rep : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n)\n  (neg : 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    ∀ (p : 𝔓), QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauli (rep p)",
+          "note": "Every element of the Pauli group is a Pauli operator in the sense of `IsPauli`: it is Hermitian and squares to the identity (Section 3 of 1705.00345v1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.trace_stabilizerState",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem trace_stabilizerState : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      Matrix.trace (QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G) = 1",
+          "note": "The stabiliser state of Eq. (5) of Section 3 of 1705.00345v1: `ρ = (1/2^n) ∑_{S ∈ G} S`. Applied to a subgroup of order `2^l` with `l < n` the same formula is the (generally mixed) state of Eq. (6). -/ public noncomputable def stabilizerState {𝔓 : Type*} [AddCommGroup 𝔓] (rep : 𝔓 → Op n) (G : Finset 𝔓) : Op n := ((2 : ℂ) ^ n)⁻¹ • ∑ a ∈ G, rep a /-- The state of Eq. (5)/(6) of Section 3 of 1705.00345v1 is normalised: `Tr(ρ) = 1` (\"this expression is still a valid quantum state because `Tr(ρ) = 1`\")."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.trace_pauli_mul_stabilizerState",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem trace_pauli_mul_stabilizerState : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [inst_1 : DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      ∀ (p : 𝔓),\n        (rep p * QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace =\n          if p ∈ G then 1 else if p + neg ∈ G then -1 else 0",
+          "note": "The key computation behind Lemma 1 of Section 3 of 1705.00345v1: for a Pauli operator `P = rep p` and the stabiliser state `ρ = (1/2^n) ∑_{S ∈ G} S` of Eq. (5) one has `Tr(P ρ) = 1` if `P ∈ G` (so `Tr(P ρ) = 1`), `Tr(P ρ) = -1` if `-P ∈ G`, and `Tr(P ρ) = 0` otherwise. This is the displayed computation `Tr(Eρ) = (1/2^{n+1})(2^n + Tr(∑_{S_i ∈ S ∖ I} P S_i))` of the proof of Lemma 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.trace_povm_mul_stabilizerState",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem trace_povm_mul_stabilizerState : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      ∀ (p : 𝔓),\n        (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep p) *\n              QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace =\n          (1 + (rep p * QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace) / 2",
+          "note": "The expectation of the Pauli POVM `E_P = (I + P)/2` is `Tr(E_P ρ) = (1 + Tr(P ρ))/2`, the algebraic identity used in Lemma 1 of Section 3 of 1705.00345v1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.predictions_exact",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem predictions_exact : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [inst_1 : DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      ∀ (p : 𝔓),\n        (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep p) *\n              QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace =\n          if p ∈ G then 1 else if p + neg ∈ G then 0 else 1 / 2",
+          "note": "Algorithm 2 of Section 4 of 1705.00345v1 is exact: for the stabiliser state `ρ` of Eq. (5) the prediction `1` (if `P ∈ G`), `0` (if `-P ∈ G`) and `1/2` (otherwise) computed from the generator list coincides with the true expectation `Tr(E_P ρ)`. Consequently Eq. (1) holds with `η = 0` on any Pauli training set, i.e. the hypothesis of Eq. (7) is exactly consistent with the training data."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.lemma1_eq_one_iff",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem lemma1_eq_one_iff : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      ∀ (p : 𝔓),\n        (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep p) *\n                QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace =\n            1 ↔\n          p ∈ G",
+          "note": "Lemma 1(1) of Section 3 of 1705.00345v1: `Tr(E_P ρ) = 1` if and only if `P` is a stabiliser of `ρ`, that is, if and only if `P ∈ G` (equivalently `Tr(P ρ) = 1`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.lemma1_eq_zero_iff",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem lemma1_eq_zero_iff : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      ∀ (p : 𝔓),\n        (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep p) *\n                QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace =\n            0 ↔\n          p + neg ∈ G",
+          "note": "Lemma 1(3) of Section 3 of 1705.00345v1: `Tr(E_P ρ) = 0` if and only if `-P` is a stabiliser of `ρ`, that is, if and only if `-P ∈ G` (equivalently `Tr(P ρ) = -1`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.lemma1_eq_half_iff",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem lemma1_eq_half_iff : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      ∀ (p : 𝔓),\n        (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep p) *\n                QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace =\n            1 / 2 ↔\n          p ∉ G ∧ p + neg ∉ G",
+          "note": "Lemma 1(2) of Section 3 of 1705.00345v1: `Tr(E_P ρ) = 1/2` if and only if neither `P` nor `-P` is a stabiliser of `ρ` (equivalently `Tr(P ρ) = 0`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.lemma1_trichotomy",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem lemma1_trichotomy : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      ∀ (p : 𝔓),\n        (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep p) *\n                QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace =\n            1 ∨\n          (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep p) *\n                  QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace =\n              1 / 2 ∨\n            (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep p) *\n                  QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace =\n              0",
+          "note": "Lemma 1 of Section 3 of 1705.00345v1: `Tr(E_P ρ)` takes only the values `{0, 1/2, 1}` for every Pauli measurement `P`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.mul_stabilizerState_of_mem",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem mul_stabilizerState_of_mem : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      ∀ {p : 𝔓},\n        p ∈ G →\n          rep p * QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G =\n            QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G",
+          "note": "Section 3 of 1705.00345v1: every `P ∈ G` stabilises the state of Eq. (5), `P ρ = ρ`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizes_iff_mem",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem stabilizes_iff_mem : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      ∀ (p : 𝔓),\n        rep p * QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G =\n            QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G ↔\n          p ∈ G",
+          "note": "Lemma 1(1) of Section 3 of 1705.00345v1 in state form: `P` stabilises the state of Eq. (5) if and only if `P ∈ G`. Hence the stabiliser subgroup of `ρ` is exactly `G`, which is what singles out `ρ` among the states of Eq. (5)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState_unique_of_pauli_expectations",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
+          "statement": "theorem stabilizerState_unique_of_pauli_expectations : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n)\n  (_neg : 𝔓) (G : Finset 𝔓),\n  (∀ (X : QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n), (∀ (q : 𝔓), (rep q * X).trace = 0) → X = 0) →\n    ∀ (ρ : QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n),\n      (∀ (q : 𝔓),\n          (rep q * ρ).trace = (rep q * QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace) →\n        ρ = QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G",
+          "note": "Uniqueness of a stabiliser state from its Pauli expectation values (Section 3 of 1705.00345v1: \"When a stabiliser contains `2^n` elements then `|V_S| = 1` and the state stabilised is unique\"). If two operators have the same expectations against every Pauli operator and Pauli operators separate operators (trace orthogonality of the Pauli basis), then they coincide, so the subgroup `G` together with Eq. (5) determines `ρ` uniquely."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. 4–5, Theorem 2 (PAC sample complexity, Aaronson fat-shattering bound, and O(n^3) Gaussian-elimination runtime)",
+      "statement": "Sample complexity bound for PAC-learning stabilizer states from Pauli measurements and O(n^3) classical runtime of Algorithm 1.",
+      "status": "open",
+      "gap": "PAC sample-complexity generalization bound (Aaronson's theorem) and polynomial-time Gaussian elimination analysis of Algorithm 1 remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local build, lint, axiom audit, and Wave03C01Consumer.lean passed at Lean commit df1b476c052f895238c6ec11a2c1d0ca615003e8; awaiting combined candidate CI run on work/c01-wave-03."
+  }
+}
