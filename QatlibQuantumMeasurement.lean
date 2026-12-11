@@ -1,5 +1,6 @@
 module
 
+public import QatlibQuantumMeasurement.Concepts.DualFrameTomography
 public import QatlibQuantumMeasurement.Concepts.FiniteEvent
 public import QatlibQuantumMeasurement.Concepts.MoorePenrose
 public import QatlibQuantumMeasurement.Concepts.OverlapLaws
@@ -26,6 +27,7 @@ public import QatlibQuantumMeasurement.Papers.CramerMPS10.LocalWitness
 public import QatlibQuantumMeasurement.Papers.CryptoDisting99.Helstrom
 public import QatlibQuantumMeasurement.Papers.DeBurgh08.TetraEffects
 public import QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability
+public import QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock
 public import QatlibQuantumMeasurement.Papers.FerrieKueng15.Simplex
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliAdmissibility
@@ -40,6 +42,7 @@ public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneGenericity
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneIdentifiability
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.PolynomialNullity
+public import QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound
 public import QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram
 public import QatlibQuantumMeasurement.Papers.Innocenti23.ShadowMean
 public import QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery
@@ -102,6 +105,7 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TotalRisk
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TraceDeriv
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.WeightedFisher
+public import QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace
 public import QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign
 public import QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse
 public import QatlibQuantumMeasurement.Papers.MeleCV24.PhotonTail
@@ -165,18 +169,22 @@ public import QatlibQuantumMeasurement.Papers.NussCher09.SpectralProjections
 public import QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorPower
+public import QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame
 public import QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
+public import QatlibQuantumMeasurement.Papers.PureMinPOVM25.VitalBound
 public import QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect
 public import QatlibQuantumMeasurement.Papers.QinJameson23.CountNoise
 public import QatlibQuantumMeasurement.Papers.Quadeer18.Quadratic
 public import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
+public import QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit
 public import QatlibQuantumMeasurement.Papers.Rehacek13.SimplexInverse
 public import QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance
 public import QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk
 public import QatlibQuantumMeasurement.Papers.Saini25.Tangent
+public import QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates
 public import QatlibQuantumMeasurement.Papers.Schwemmer13.OverlapBias
 public import QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery
 public import QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier
@@ -208,6 +216,7 @@ public import QatlibQuantumMeasurement.Papers.Sugiyama13.LossyInverse
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.PauliDesign
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.PauliENM
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.Projection
+public import QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors
 public import QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
 public import QatlibQuantumMeasurement.Papers.Toth10.PauliCounts
