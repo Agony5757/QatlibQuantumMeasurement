@@ -99,13 +99,28 @@
       "locator": "PDF p. 14, Eqs. (31)–(33)",
       "statement": "The stated Bayesian posterior integration yields means of physical parameters and the unknown emitted-pair count.",
       "status": "open",
-      "gap": "Posterior integration, the count-weighted generating-function step, identifiability and the reported experimental reconstruction remain open.",
+      "gap": "The fixed-parameter conditional emitted-count mean in Eq. (32) is established by c004. Integrating that mean or Eq. (31) over the physical-parameter posterior, posterior normalization, identifiability and the reported experimental reconstruction remain open.",
       "lean": []
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 13–14, Eq. (28) at first order and the conditional integrand of Eq. (32)",
+      "statement": "For fixed source probabilities and path efficiencies, recorded count k=s−n, both-missing probability g<1, and a positive likelihood factor for the visible counts, the conditional mean of the total emitted-pair count is (k+g)/(1−g).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.pairCountMean",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.PairMean",
+          "statement": "theorem pairCountMean : ∀ {p : Bool × Bool → ℝ} {a b : Bool → ℝ} (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ),\n  (∀ (i : Bool × Bool), 0 ≤ p i) →\n    (∀ (i : Bool), a i ∈ Set.Icc 0 1) →\n      (∀ (i : Bool), b i ∈ Set.Icc 0 1) →\n        QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none) < 1 →\n          0 < QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenProd p a b c →\n            have g := QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none);\n            (∑' (m : ℕ),\n                  ↑(m + QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c) *\n                    QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownLike p a b c m) /\n                ∑' (m : ℕ), QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownLike p a b c m =\n              (↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c) + g) / (1 - g)",
+          "note": "In Eq. (32) the mean emitted-pair count conditional on the recorded counts and fixed parameters is the normalized likelihood moment. The observed likelihood product must be positive."
+        }
+      ]
     }
   ],
   "evidence": {
-    "lean_commit": "c2b06b4ddd663b7ce9285d8860ff84bfa634b5f3",
-    "scope": "Theorems give the eight visible and one hidden detection categories and the exact infinite likelihood sum with the observed factorial factor retained. They use independent detector decisions conditional on a true outcome pair and keep the two input outcomes correlated. This is Eq. (28) at differentiation order zero and the event-product form of Eq. (30), with a parameter-independent visible coefficient. Unit weights over missing counts are an algebraic likelihood convention. A normalized Bayesian prior over emission counts, posterior normalization, Eq. (32), identifiability, and experimental performance are outside this proof.",
+    "lean_commit": "c9590fdc32e1cd2bb86cbc9bf11def983c60e079",
+    "scope": "The exact detector class likelihood and its missing-count sum retain their original scope. With fixed physical parameters, positive visible likelihood and joint loss below one, the binomial identity and one-index shift give the first moment and the Eq. (32) conditional mean of the emitted count. The integration over a normalized physical-parameter posterior, Eq. (31), identifiability and experimental performance remain open.",
     "consumer_path": "verification/LossMarginalC01Consumer.lean"
   }
 }
