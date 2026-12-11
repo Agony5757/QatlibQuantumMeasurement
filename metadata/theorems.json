@@ -9935,6 +9935,21 @@
     "statement": "theorem lostMass : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none) = ∑ i, p i * ((1 - a i.1) * (1 - b i.2))",
     "statement_sha256": "883f3b51c66afb444ea7b4e403f84c908e8109c0842b6b3ed686d01fcf0c4ecf"
   },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.missCountSum": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/PairMean.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.PairMean",
+    "note": "The first missing-count moment of the unnormalized binomial weights.\nThe zero term vanishes and the remaining series starts at order one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "WilliamsLoss16",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem missCountSum : ∀ (k : ℕ) {g : ℝ}, ‖g‖ < 1 → HasSum (fun m => ↑m * ↑((m + k).choose k) * g ^ m) ((↑k + 1) * g / (1 - g) ^ (k + 2))",
+    "statement_sha256": "f7a3155999c1eb3a4d43877c26f8fd9dd4f6e64039deb9a8110e3e50be9e9994"
+  },
   "QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMassNN": {
     "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Detection.lean",
     "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
@@ -9966,6 +9981,37 @@
     ],
     "statement": "theorem obsTotal : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ),\n  ∑ i, p i = 1 → ∑ o, QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b o = 1",
     "statement_sha256": "9af98af9c776c64d803841c608adc4f26f89032630eaeed498ca7dad833a5a93"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.pairCountMean": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/PairMean.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.PairMean",
+    "note": "In Eq. (32) the mean emitted-pair count conditional on the recorded\ncounts and fixed parameters is the normalized likelihood moment. The\nobserved likelihood product must be positive.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem pairCountMean : ∀ {p : Bool × Bool → ℝ} {a b : Bool → ℝ} (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ),\n  (∀ (i : Bool × Bool), 0 ≤ p i) →\n    (∀ (i : Bool), a i ∈ Set.Icc 0 1) →\n      (∀ (i : Bool), b i ∈ Set.Icc 0 1) →\n        QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none) < 1 →\n          0 < QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenProd p a b c →\n            have g := QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none);\n            (∑' (m : ℕ),\n                  ↑(m + QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c) *\n                    QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownLike p a b c m) /\n                ∑' (m : ℕ), QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownLike p a b c m =\n              (↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c) + g) / (1 - g)",
+    "statement_sha256": "81ea9d2a3f46926b8e37b94a4203e998732ea94a346ee3b0e37e4676aa18e2c2"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.pairCountSum": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/PairMean.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.PairMean",
+    "note": "The emitted count is the visible count plus the missing count. Its\nunnormalized first moment combines the base and missing-count series.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "WilliamsLoss16",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem pairCountSum : ∀ (k : ℕ) {g : ℝ}, ‖g‖ < 1 → HasSum (fun m => ↑(m + k) * ↑((m + k).choose k) * g ^ m) ((↑k + g) / (1 - g) ^ (k + 2))",
+    "statement_sha256": "4936dfb2854e63d48978b033ba6fb92490927ea7d4d8b27bb1401b3f9f43acb8"
   },
   "QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCountEq": {
     "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Marginal.lean",
