@@ -44,6 +44,15 @@
     "statement": "theorem proposition1_error_lower_bound : ∀ {D : ℕ} (ρ σ : Qatlib.Foundations.PureStateMath.Operator D)\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ)\n  (hσ : Qatlib.Foundations.PureStateMath.IsDensityOperator σ),\n  1 / 2 - Qatlib.Concepts.MixedFidelity.FidelityMetric.traceDistance ρ σ / 2 ≤\n    Qatlib.Papers.CryptoDisting99.Equivalence.quantumErrProb ρ σ hρ hσ",
     "statement_sha256": "40c5fbb083660d2f17c95b6ec552d1796c35937671c08b8d767fcb4e527ff31d"
   },
+  "QatlibQuantumMeasurement.Concepts.FiniteEvent.measureReal_le_sum_of_cover": {
+    "file": "QatlibQuantumMeasurement/Concepts/FiniteEvent.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.FiniteEvent",
+    "note": "A bad event covered by finitely many error events has probability\nbounded by the sum of their individual upper bounds.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem measureReal_le_sum_of_cover : ∀ {Ω : Type u_1} {I : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : Fintype I] (μ : MeasureTheory.Measure Ω)\n  [MeasureTheory.IsFiniteMeasure μ] (bad : Set Ω) (err : I → Set Ω),\n  bad ⊆ ⋃ i, err i → ∀ (bound : I → ℝ), (∀ (i : I), μ.real (err i) ≤ bound i) → μ.real bad ≤ ∑ i, bound i",
+    "statement_sha256": "bc304f05d6903bb9dc656297213eac424f4d0d0cf81c66370065efb5c3d7bf5a"
+  },
   "QatlibQuantumMeasurement.Concepts.OverlapLaws.leftMass_nonneg": {
     "file": "QatlibQuantumMeasurement/Concepts/OverlapLaws.lean",
     "module": "QatlibQuantumMeasurement.Concepts.OverlapLaws",
@@ -376,6 +385,54 @@
     ],
     "statement": "theorem totalNorm_zero_outcome : ∀ {ι : Type u_1} [inst : Fintype ι], (QatlibQuantumMeasurement.Papers.BaganPure04.totalNorm fun x => 0) = 0",
     "statement_sha256": "ac242b59ac45e8a962aa883a1c0fa3bf70db606275eb9383cd31d25d4c3ec38c"
+  },
+  "QatlibQuantumMeasurement.Papers.BlumeKohout10.hedged_maximizer_posDef": {
+    "file": "QatlibQuantumMeasurement/Papers/BlumeKohout10/DeterminantHedge.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BlumeKohout10.DeterminantHedge",
+    "note": "A positive determinant hedge excludes a singular maximizing state as\nsoon as a positive definite feasible competitor has positive likelihood.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BlumeKohout10"
+      }
+    ],
+    "statement": "theorem hedged_maximizer_posDef : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {β : ℝ},\n  0 < β →\n    ∀ (likelihood : Matrix I I ℂ → ℝ) {ρ σ : Matrix I I ℂ},\n      ρ.PosSemidef →\n        σ.PosDef →\n          0 < likelihood σ →\n            QatlibQuantumMeasurement.Papers.BlumeKohout10.hedgedLikelihood β likelihood σ ≤\n                QatlibQuantumMeasurement.Papers.BlumeKohout10.hedgedLikelihood β likelihood ρ →\n              ρ.PosDef",
+    "statement_sha256": "47c0c8f2c2f6379f8b8b9a77b6b53e7a232031ddd3cbe9269937d9d5f35b43f0"
+  },
+  "QatlibQuantumMeasurement.Papers.BlumeKohout12.strict_region_coverage": {
+    "file": "QatlibQuantumMeasurement/Papers/BlumeKohout12/RegionCoverage.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BlumeKohout12.RegionCoverage",
+    "note": "Coverage of the strict likelihood-ratio region of Definition 1 of\narXiv:1202.5270v1. A strictly greater tail bound, as in Lemma 1, requires\nan additional budget for outcomes lying exactly on the cutoff.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BlumeKohout12"
+      }
+    ],
+    "statement": "theorem strict_region_coverage : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (stat : Ω → ℝ),\n  Measurable stat →\n    ∀ (cut α tail atom : ℝ),\n      μ.real {ω | cut < stat ω} ≤ tail →\n        μ.real {ω | stat ω = cut} ≤ atom → tail + atom ≤ 1 - α → α ≤ μ.real {ω | stat ω < cut}",
+    "statement_sha256": "f1dc85b4025442ee1dcec7b552249e54c67f7ff01006c042ab426f9b4c308798"
+  },
+  "QatlibQuantumMeasurement.Papers.ChrRenner12.failure_average_le": {
+    "file": "QatlibQuantumMeasurement/Papers/ChrRenner12/PredictionAverage.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.PredictionAverage",
+    "note": "The final outcome-average step of Theorem 1 in arXiv:1108.5329v2.\nA reference law normalized to one, a supplied domination inequality,\nand the reference conditional test bounds yield the total failure bound.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ChrRenner12"
+      }
+    ],
+    "statement": "theorem failure_average_le : ∀ {I : Type u_1} [inst : Fintype I] (w q exactFail referenceFail : I → ℝ) {c ε : ℝ},\n  0 < c →\n    (∀ (i : I), 0 ≤ q i) →\n      ∑ i, q i = 1 →\n        (∀ (i : I), w i * exactFail i ≤ q i * (c * referenceFail i)) →\n          (∀ (i : I), referenceFail i ≤ ε / c) → ∑ i, w i * exactFail i ≤ ε",
+    "statement_sha256": "e58bce1fa82bdccb7cf3f18b82a339a2e8feac3fef75729e3935660d24ba050e"
   },
   "QatlibQuantumMeasurement.Papers.ConfRegion23.bernstein_radius_exponent": {
     "file": "QatlibQuantumMeasurement/Papers/ConfRegion23/BernsteinRadius.lean",
@@ -1280,6 +1337,38 @@
     ],
     "statement": "theorem one_mode_symplectic_identifies_covariance : QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeSqueeze.transpose *\n        QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeSymplectic *\n      QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeSqueeze =\n    QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeSymplectic ∧\n  QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeDirection ⬝ᵥ\n        QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeDirection =\n      1 ∧\n    ∀ (A B : Matrix (Fin 2) (Fin 2) ℝ),\n      A.IsSymm →\n        B.IsSymm →\n          (∀ i < 3,\n              QatlibQuantumMeasurement.Papers.GaussianDyn26.homodyneCov\n                  QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeSqueeze\n                  QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeDirection A i =\n                QatlibQuantumMeasurement.Papers.GaussianDyn26.homodyneCov\n                  QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeSqueeze\n                  QatlibQuantumMeasurement.Papers.GaussianDyn26.oneModeDirection B i) →\n            A = B",
     "statement_sha256": "2894add78e79b3554b187da7330bb514a568904da2d981f12c7338b27ed3c5b0"
+  },
+  "QatlibQuantumMeasurement.Papers.Kalev16.feasible_measurements_close": {
+    "file": "QatlibQuantumMeasurement/Papers/Kalev16/StrictRecovery.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery",
+    "note": "Any two fits feasible for the noisy constraint in Eq. (6) have\npredicted measurement data within twice the noise radius.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Kalev16"
+      }
+    ],
+    "statement": "theorem feasible_measurements_close : ∀ {I : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] (measure : Matrix I I ℂ → E) {truth fit : Matrix I I ℂ}\n  {data : E} {ε : ℝ}, ‖measure truth - data‖ ≤ ε → ‖measure fit - data‖ ≤ ε → ‖measure fit - measure truth‖ ≤ 2 * ε",
+    "statement_sha256": "c538d3a1a17389bc57767379902de781ed4eeae1debc35d2a8dc86dbc0b9185b"
+  },
+  "QatlibQuantumMeasurement.Papers.Kalev16.strict_measurement_exact_fit": {
+    "file": "QatlibQuantumMeasurement/Papers/Kalev16/StrictRecovery.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery",
+    "note": "The noiseless least-residual part of Corollary 1 of arXiv:1511.01433v2.\nIf the measurements identify the true state among positive semidefinite\nmatrices, every positive semidefinite minimizer recovers it.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Kalev16"
+      }
+    ],
+    "statement": "theorem strict_measurement_exact_fit : ∀ {I : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] (measure : Matrix I I ℂ → E) {truth fit : Matrix I I ℂ}\n  {data : E},\n  truth.PosSemidef →\n    fit.PosSemidef →\n      measure truth = data →\n        (∀ (X : Matrix I I ℂ), X.PosSemidef → measure X = measure truth → X = truth) →\n          (∀ (X : Matrix I I ℂ), X.PosSemidef → ‖measure fit - data‖ ≤ ‖measure X - data‖) → fit = truth",
+    "statement_sha256": "03cee6418fe3bec142f8eae6919bb6dea4b068cbf38c85cd41cee9a12472c010"
   },
   "QatlibQuantumMeasurement.Papers.LanyonMPS16.fidelity_ge_of_fixed_width_parent": {
     "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/QuenchCertificate.lean",
@@ -5824,10 +5913,42 @@
     "statement": "theorem youngLabel_card_le : ∀ (n r : ℕ), Nat.card (QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabel n r) ≤ (n + 1) ^ r",
     "statement_sha256": "6d1435865e0bcab800f0c86385c00eafa86fa3404c4ad4e9cd0da537c0577218"
   },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.centeredFrequencyScore_subgaussian": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/CountConcentration.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.CountConcentration",
+    "note": "For independent categorical shots, the centered coordinate score has a\nsub-Gaussian MGF obtained from the actual trial scores (A10). Each exact\nsetting probability is supplied as the corresponding one-shot marginal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem centeredFrequencyScore_subgaussian : ∀ {J : Type u_1} {M : J → Type u_2} [inst : Fintype J] [inst_1 : (j : J) → Fintype (M j)]\n  [inst_2 : (j : J) → DecidableEq (M j)] [inst_3 : (j : J) → MeasurableSpace (M j)]\n  [∀ (j : J), MeasurableSingletonClass (M j)] {Ω : Type u_3} [inst_5 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n  [MeasureTheory.IsProbabilityMeasure μ] (n : J → ℕ),\n  (∀ (j : J), n j ≠ 0) →\n    ∀ (Y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → Ω → M t.fst),\n      (∀ (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n), Measurable (Y t)) →\n        ProbabilityTheory.iIndepFun Y μ →\n          ∀ (p B : (j : J) → M j → ℝ),\n            (∀ (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) (a : M t.fst),\n                μ.real {ω | Y t ω = a} = p t.fst a) →\n              ∀ (lo hi : J → ℝ),\n                (∀ (j : J) (a : M j), B j a ∈ Set.Icc (lo j) (hi j)) →\n                  ProbabilityTheory.HasSubgaussianMGF\n                    (fun ω => QatlibQuantumMeasurement.Papers.Sugiyama13.centeredFrequencyScore n (fun t => Y t ω) p B)\n                    (∑ t, QatlibQuantumMeasurement.Papers.Sugiyama13.trialProxy n lo hi t) μ",
+    "statement_sha256": "ba6c77256c87b6d7676ae2feb5be9fd1eb0dc22f5817a36a928a0588aa14adba"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_count_hs_error_le": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/HilbertSchmidtTail.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.HilbertSchmidtTail",
+    "note": "The Hilbert–Schmidt failure bound (A18) for independent categorical\nshots. Here the denominator uses `c′α = cα/N` from (A13), with any lower and\nupper coefficient endpoints that bound the given inverse-design row.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem enm_count_hs_error_le : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {J : Type u_2} {M : J → Type u_3} [inst_1 : Fintype J]\n  [inst_2 : (j : J) → Fintype (M j)] [inst_3 : (j : J) → DecidableEq (M j)] [inst_4 : (j : J) → MeasurableSpace (M j)]\n  [∀ (j : J), MeasurableSingletonClass (M j)] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  {d : ℕ},\n  0 < d →\n    ∀ {V : Set (EuclideanSpace ℝ (Fin d))},\n      Convex ℝ V →\n        ∀ {truth : EuclideanSpace ℝ (Fin d)},\n          truth ∈ V →\n            ∀ (lls enm : Ω → EuclideanSpace ℝ (Fin d)),\n              (∀ (ω : Ω), enm ω ∈ V) →\n                (∀ (ω : Ω), ∀ x ∈ V, ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2) →\n                  ∀ (n : J → ℕ),\n                    (∀ (j : J), n j ≠ 0) →\n                      ∀ (Y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → Ω → M t.fst),\n                        (∀ (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n), Measurable (Y t)) →\n                          ProbabilityTheory.iIndepFun Y μ →\n                            ∀ (p : (j : J) → M j → ℝ) (B : Fin d → (j : J) → M j → ℝ),\n                              (∀ (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) (a : M t.fst),\n                                  μ.real {ω | Y t ω = a} = p t.fst a) →\n                                ∀ (lo hi : Fin d → J → ℝ),\n                                  (∀ (i : Fin d) (j : J) (a : M j), B i j a ∈ Set.Icc (lo i j) (hi i j)) →\n                                    (∀ (ω : Ω) (i : Fin d),\n                                        (lls ω - truth).ofLp i =\n                                          QatlibQuantumMeasurement.Papers.Sugiyama13.centeredFrequencyScore n\n                                            (fun t => Y t ω) p (B i)) →\n                                      ∀ {δ : ℝ},\n                                        0 ≤ δ →\n                                          μ.real {ω | δ < ‖enm ω - truth‖ / 2} ≤\n                                            ∑ i,\n                                              2 * Real.exp (-(8 * δ ^ 2) / (↑d * ∑ j, (hi i j - lo i j) ^ 2 / ↑(n j)))",
+    "statement_sha256": "404462793dcd43ca73c1f90475f06d24cb5bc5dffbcf978623698b1f9bd289f8"
+  },
   "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_error_measure_le": {
     "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/ErrorEvents.lean",
     "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents",
-    "note": "The error-event comparison (A2) for the projected estimator (A3), under\nthe supplied sample law. Every upper bound on the LLS event transfers to ENM.",
+    "note": "The squared-error event comparison for the projected estimator (A3).\nThis is an intermediate form of (A2) under the supplied sample law.",
     "note_source": "docstring",
     "paper_links": [
       {
@@ -5843,7 +5964,7 @@
   "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_error_subset": {
     "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/ErrorEvents.lean",
     "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents",
-    "note": "The pointwise squared-loss implication (A4). In the paper's Bloch\ncoordinates the Hilbert–Schmidt loss is half the squared Euclidean error.",
+    "note": "The squared-error form of the projection argument. Threshold conversion\nrecovers (A4) for half the Euclidean distance.",
     "note_source": "docstring",
     "paper_links": [
       {
@@ -5856,10 +5977,58 @@
     "statement": "theorem enm_error_subset : ∀ {E : Type u_1} {Ω : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {V : Set E},\n  Convex ℝ V →\n    ∀ {truth : E},\n      truth ∈ V →\n        ∀ (lls enm : Ω → E) (δ : ℝ),\n          (∀ (ω : Ω), enm ω ∈ V) →\n            (∀ (ω : Ω), ∀ x ∈ V, ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2) →\n              {ω | δ < ‖enm ω - truth‖ ^ 2 / 2} ⊆ {ω | δ < ‖lls ω - truth‖ ^ 2 / 2}",
     "statement_sha256": "d17a70d291b0635d1368f99b5c7945656eb0d8403548090d1df6bd9c66527056"
   },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_hs_error_measure_le": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/ErrorEvents.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents",
+    "note": "The literal threshold event in (A2) for the paper's Hilbert–Schmidt\ndistance. In Bloch coordinates this distance is half the Euclidean norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem enm_hs_error_measure_le : ∀ {E : Type u_1} {Ω : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) {V : Set E},\n  Convex ℝ V →\n    ∀ {truth : E},\n      truth ∈ V →\n        ∀ (lls enm : Ω → E) (δ : ℝ),\n          (∀ (ω : Ω), enm ω ∈ V) →\n            (∀ (ω : Ω), ∀ x ∈ V, ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2) →\n              μ {ω | δ < ‖enm ω - truth‖ / 2} ≤ μ {ω | δ < ‖lls ω - truth‖ / 2}",
+    "statement_sha256": "aa42df31b6635a477356d93b46ca58914b6fdf4b5723034a174f3689eb3e0959"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_hs_subgaussian_error_le": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/HilbertSchmidtTail.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.HilbertSchmidtTail",
+    "note": "The exact Hilbert–Schmidt loss in the paper's Bloch coordinates is\nhalf the unsquared Euclidean distance. The previous squared-loss bound\nis applied at the corresponding squared threshold.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem enm_hs_subgaussian_error_le : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsFiniteMeasure μ] {d : ℕ},\n  0 < d →\n    ∀ {V : Set (EuclideanSpace ℝ (Fin d))},\n      Convex ℝ V →\n        ∀ {truth : EuclideanSpace ℝ (Fin d)},\n          truth ∈ V →\n            ∀ (lls enm : Ω → EuclideanSpace ℝ (Fin d)),\n              (∀ (ω : Ω), enm ω ∈ V) →\n                (∀ (ω : Ω), ∀ x ∈ V, ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2) →\n                  ∀ {c : Fin d → NNReal},\n                    (∀ (i : Fin d), ProbabilityTheory.HasSubgaussianMGF (fun ω => (lls ω - truth).ofLp i) (c i) μ) →\n                      ∀ {δ : ℝ},\n                        0 ≤ δ → μ.real {ω | δ < ‖enm ω - truth‖ / 2} ≤ ∑ i, 2 * Real.exp (-(2 * δ ^ 2) / (↑d * ↑(c i)))",
+    "statement_sha256": "90db8c3becc107110a5da838f18d35f1d637db54034f71e7c9e30c5b7b9785e0"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_product_hs_error_le": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/CountModel.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.CountModel",
+    "note": "Independent categorical sampling is realized by the product of the\nsetting laws over the actual trial indices. This yields (A18) for the\nleast-squares estimator (9) projected onto the convex feasible set.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem enm_product_hs_error_le : ∀ {J : Type u_1} {M : J → Type u_2} [inst : Fintype J] [inst_1 : (j : J) → Fintype (M j)]\n  [inst_2 : (j : J) → DecidableEq (M j)] [inst_3 : (j : J) → MeasurableSpace (M j)]\n  [∀ (j : J), MeasurableSingletonClass (M j)] {d : ℕ},\n  0 < d →\n    ∀ (n : J → ℕ),\n      (∀ (j : J), n j ≠ 0) →\n        ∀ (ν : (j : J) → MeasureTheory.Measure (M j)) [∀ (j : J), MeasureTheory.IsProbabilityMeasure (ν j)]\n          (A : (j : J) → M j → Fin d → ℝ) (B : Fin d → (j : J) → M j → ℝ) (offset : (j : J) → M j → ℝ)\n          (truth : EuclideanSpace ℝ (Fin d)),\n          (∀ (j : J) (a : M j), (ν j).real {a} = offset j a + ∑ k, A j a k * truth.ofLp k) →\n            (∀ (i k : Fin d), ∑ j, ∑ a, B i j a * A j a k = if i = k then 1 else 0) →\n              ∀ {V : Set (EuclideanSpace ℝ (Fin d))},\n                Convex ℝ V →\n                  truth ∈ V →\n                    ∀\n                      (enm :\n                        ((t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst) →\n                          EuclideanSpace ℝ (Fin d)),\n                      (∀ (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst), enm y ∈ V) →\n                        (∀ (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst),\n                            ∀ x ∈ V,\n                              ‖QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit n y B offset - enm y‖ ^ 2 ≤\n                                ‖QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit n y B offset - x‖ ^ 2) →\n                          ∀ (lo hi : Fin d → J → ℝ),\n                            (∀ (i : Fin d) (j : J) (a : M j), B i j a ∈ Set.Icc (lo i j) (hi i j)) →\n                              ∀ {δ : ℝ},\n                                0 ≤ δ →\n                                  (MeasureTheory.Measure.pi fun t => ν t.fst).real {y | δ < ‖enm y - truth‖ / 2} ≤\n                                    ∑ i, 2 * Real.exp (-(8 * δ ^ 2) / (↑d * ∑ j, (hi i j - lo i j) ^ 2 / ↑(n j)))",
+    "statement_sha256": "8d0baf4ff49e3a789bcad3da69fe8b198f5d3d4a35cb59b1953ffaa825dbcd8d"
+  },
   "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_subgaussian_error_le": {
     "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/Confidence.lean",
     "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.Confidence",
-    "note": "Transfer of sub-Gaussian coordinate confidence bounds to the ENM\nestimator. The loss is half the squared Bloch error as in Appendix A.\nOnly the coordinate MGF bounds for the unconstrained estimator are supplied.",
+    "note": "Transfer of sub-Gaussian coordinate confidence bounds to the ENM\nestimator for half-squared Bloch loss. For the Hilbert–Schmidt distance\nin Appendix A, the threshold must be rescaled to the unsquared norm.",
     "note_source": "docstring",
     "paper_links": [
       {
@@ -5888,6 +6057,22 @@
     "statement": "theorem exists_bounded_projection : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {V : Set E},\n  V.Nonempty →\n    IsComplete V →\n      Convex ℝ V → ∀ (w : E), ∃ v ∈ V, (∀ x ∈ V, ‖w - v‖ ^ 2 ≤ ‖w - x‖ ^ 2) ∧ ∀ z ∈ V, ‖v - z‖ ^ 2 ≤ ‖w - z‖ ^ 2",
     "statement_sha256": "48b8acfc1aae80faf7930da8ba8fd68bd99cdfce51995f18dbb4cde42dbd3ef7"
   },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit_sub_truth": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/CountModel.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.CountModel",
+    "note": "An affine probability model and a left inverse of its design turn the\nactual linear least-squares error into the centered frequencies (A8).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem frequencyFit_sub_truth : ∀ {J : Type u_1} {M : J → Type u_2} [inst : Fintype J] [inst_1 : (j : J) → Fintype (M j)]\n  [inst_2 : (j : J) → DecidableEq (M j)] {d : ℕ} (n : J → ℕ)\n  (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst) (A : (j : J) → M j → Fin d → ℝ)\n  (B : Fin d → (j : J) → M j → ℝ) (offset p : (j : J) → M j → ℝ) (truth : EuclideanSpace ℝ (Fin d)),\n  (∀ (j : J) (a : M j), p j a = offset j a + ∑ k, A j a k * truth.ofLp k) →\n    (∀ (i k : Fin d), ∑ j, ∑ a, B i j a * A j a k = if i = k then 1 else 0) →\n      ∀ (i : Fin d),\n        (QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit n y B offset - truth).ofLp i =\n          QatlibQuantumMeasurement.Papers.Sugiyama13.centeredFrequencyScore n y p (B i)",
+    "statement_sha256": "f54c66829c4357194a8ab1e760326271e0333af43a254646302b0ee27061a6a6"
+  },
   "QatlibQuantumMeasurement.Papers.Sugiyama13.projection_nonexpansive_sq": {
     "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/Projection.lean",
     "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.Projection",
@@ -5903,6 +6088,54 @@
     ],
     "statement": "theorem projection_nonexpansive_sq : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {V : Set E},\n  Convex ℝ V → ∀ {w v z : E}, v ∈ V → z ∈ V → (∀ x ∈ V, ‖w - v‖ ^ 2 ≤ ‖w - x‖ ^ 2) → ‖v - z‖ ^ 2 ≤ ‖w - z‖ ^ 2",
     "statement_sha256": "68ff4e415f47f1ab048ed09c053ee7ebd7b62f260cb6f0f27e5f17d230f69258"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.sum_outcomeFrequency": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/Counts.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.Counts",
+    "note": "Summing the proportional weights of one setting yields one whenever\nat least one trial was performed in that setting.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem sum_outcomeFrequency : ∀ {J : Type u_1} {M : J → Type u_2} [inst : (j : J) → Fintype (M j)] [inst_1 : (j : J) → DecidableEq (M j)] (n : J → ℕ)\n  (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst) (j : J),\n  n j ≠ 0 → ∑ m, QatlibQuantumMeasurement.Papers.Sugiyama13.outcomeFrequency n y j m = 1",
+    "statement_sha256": "2bea8465a6fbda59df7272b2e28f3370eed485bdd745165c1a316ce6f4aa7d29"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.sum_trialProxy": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/CountConcentration.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.CountConcentration",
+    "note": "Repeating a setting `n j` times cancels one denominator in the sum of\nsquared trial widths, giving `c′α/4` from (A13).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem sum_trialProxy : ∀ {J : Type u_1} [inst : Fintype J] (n : J → ℕ),\n  (∀ (j : J), n j ≠ 0) →\n    ∀ (lo hi : J → ℝ),\n      ↑(∑ t, QatlibQuantumMeasurement.Papers.Sugiyama13.trialProxy n lo hi t) = ∑ j, (hi j - lo j) ^ 2 / (4 * ↑(n j))",
+    "statement_sha256": "8ab1d5da005d14daa6345031c2637ed0b22e1d82dbfb45cb5cad4e2b37520637"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.weighted_frequency_eq_trial_sum": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/Counts.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.Counts",
+    "note": "The weighted-frequency expression (A9) equals the sum of the individual\nrecorded scores (A10), with each measurement setting divided by its own\nnumber of trials.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem weighted_frequency_eq_trial_sum : ∀ {J : Type u_1} {M : J → Type u_2} [inst : Fintype J] [inst_1 : (j : J) → Fintype (M j)]\n  [inst_2 : (j : J) → DecidableEq (M j)] (n : J → ℕ)\n  (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst) (B : (j : J) → M j → ℝ),\n  ∑ j, ∑ k, B j k * QatlibQuantumMeasurement.Papers.Sugiyama13.outcomeFrequency n y j k =\n    ∑ t, B t.fst (y t) / ↑(n t.fst)",
+    "statement_sha256": "4e83d6685820f9533caac10e2fcc91d5015bdbe461221599690873a3b8635dfa"
   },
   "QatlibQuantumMeasurement.Papers.Tasnadi08.integral_outcome_coordinate": {
     "file": "QatlibQuantumMeasurement/Papers/Tasnadi08/SphereMean.lean",
@@ -6058,5 +6291,21 @@
     ],
     "statement": "theorem sum_outcomeProb_eq_one : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {E : Matrix ι ι ℂ},\n  E.conjTranspose * E = 1 →\n    ∀ {v : ι → ℂ},\n      ∑ i, Complex.normSq (v i) = 1 → ∑ k, QatlibQuantumMeasurement.Papers.VerdeilPure22.outcomeProb E v k = 1",
     "statement_sha256": "b0adb7f6ed25f4a608df6f9c0b3e102584d629c135b6e9caabb4088bc51ef13a"
+  },
+  "QatlibQuantumMeasurement.Papers.WangScholz19.halfspace_coverage": {
+    "file": "QatlibQuantumMeasurement/Papers/WangScholz19/HalfspaceCoverage.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WangScholz19.HalfspaceCoverage",
+    "note": "Simultaneous one-sided coverage in Theorem 1 of arXiv:1808.09988v1,\nwith the Clopper–Pearson marginal bounds supplied. Independence between\nthe outcome counts for different POVM elements is unnecessary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WangScholz19"
+      }
+    ],
+    "statement": "theorem halfspace_coverage : ∀ {Ω : Type u_1} {I : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : Fintype I] (μ : MeasureTheory.Measure Ω)\n  [MeasureTheory.IsProbabilityMeasure μ] (truth : I → ℝ) (threshold : I → Ω → ℝ),\n  (∀ (i : I), Measurable (threshold i)) →\n    ∀ (budget : I → ℝ),\n      (∀ (i : I), μ.real {ω | threshold i ω < truth i} ≤ budget i) →\n        1 - ∑ i, budget i ≤ μ.real {ω | ∀ (i : I), truth i ≤ threshold i ω}",
+    "statement_sha256": "80d2c1d7762dd7a58a0ba6c3db4313d98a7a58c91552d3bf12173c2752a7c2ee"
   }
 }
