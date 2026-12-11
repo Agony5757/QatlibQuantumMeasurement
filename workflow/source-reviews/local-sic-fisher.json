@@ -5,9 +5,10 @@
   "source": {
     "url": "https://arxiv.org/abs/2408.07115v1",
     "sha256": "9b9a332856d2c4f9ed5df8cddcc8c838acaf98c0521f45c3e76d2ae94301ef51",
-    "format": "arXiv fixed-version PDF"
+    "kind": "paper",
+    "version": "v1"
   },
-  "status": "derivative_and_one_step_marginalization_checked_locally",
+  "status": "fixed_source_and_local_lean_checked",
   "core_targets": [
     {
       "id": "c001",
@@ -32,11 +33,18 @@
     },
     {
       "id": "c002",
-      "locator": "Section III, Eq. (13) and the paragraph after Eq. (14), pp. 4–5",
-      "statement": "The Jacobian Gram entry is the sum of each derivative entry for parameter α times the conjugate derivative entry for β. For the MPDO model, the sum is evaluated by contracting the two derivative networks over every physical label.",
-      "status": "open",
-      "lean": [],
-      "gap": "The local insertion formula is proved. The contraction across all physical labels and any operation count remain open."
+      "locator": "Sec. III, Eq. (13) and the paragraph after Eq. (14), pp. 4–5",
+      "statement": "The sum of products of the two complex derivative-entry traces over all physical words equals the trace of an ordered product of transfer matrices. Each transfer matrix sums the Kronecker product of the two local factors over the common physical label, with the second factor conjugated.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramTrace_eq_transfer",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramTrace",
+          "statement": "theorem gramTrace_eq_transfer (sites : List (PairedSite A I J)) :\n    (∑ w : Fin sites.length → A, let p := pairedWord 1 1 sites w; p.1.trace * conj p.2.trace) =\n      (gramTransfer sites).trace",
+          "note": "With identity initial matrices the Jacobian Gram contraction uses only the local transfer matrices; neither initial matrix contributes a factor."
+        }
+      ]
     },
     {
       "id": "c003",
@@ -63,19 +71,60 @@
     },
     {
       "id": "c005",
-      "locator": "Section III, Eq. (16) and the autoregressive sampling steps, p. 5",
-      "statement": "Sequential sampling uses the trace contraction of each outcome prefix with summed suffix tensors, normalizing the four candidate weights for each sampled prefix. The rule gives the normalized joint local-SIC outcome law on positive-probability prefixes.",
+      "locator": "Sec. III, Eq. (16) and the autoregressive sampling steps, p. 5",
+      "statement": "The real trace of the prefix against the summed suffix is the total mass of its descendants. For nonnegative joint weights and positive prefix mass the four next-outcome ratios form a law. Their product along any complete word equals that word’s weight divided by the nonzero initial mass, including words with a zero-mass proper prefix.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_wordMass",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain",
+          "statement": "theorem sum_wordMass (L : Matrix (I × I) (I × I) ℂ) (sites : List (SiteTensor I)) :\n    (∑ w : Fin sites.length → Fin 4, wordMass L sites w) = prefixMass L sites",
+          "note": "A marginalized prefix trace is the sum of all its complete descendant weights."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.conditionalMass_distribution",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain",
+          "statement": "theorem conditionalMass_distribution (L : Matrix (I × I) (I × I) ℂ) (A : SiteTensor I)\n    (sites : List (SiteTensor I)) (hp : 0 < prefixMass L (A :: sites))\n    (hw : ∀ w : Fin (sites.length + 1) → Fin 4, 0 ≤ wordMass L (A :: sites) w) :\n    (∀ m : Fin 4, 0 ≤ prefixMass (L * sicTensor m A) sites / prefixMass L (A :: sites)) ∧\n      (∑ m : Fin 4, prefixMass (L * sicTensor m A) sites / prefixMass L (A :: sites)) = 1",
+          "note": "With nonnegative joint weights and positive prefix mass, the next-outcome ratios are nonnegative and sum to one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainMass_eq_joint",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain",
+          "statement": "theorem chainMass_eq_joint (L : Matrix (I × I) (I × I) ℂ) (sites : List (SiteTensor I))\n    (w : Fin sites.length → Fin 4) (hp : prefixMass L sites ≠ 0)\n    (hw : ∀ z : Fin sites.length → Fin 4, 0 ≤ wordMass L sites z) :\n    chainMass L sites w = wordMass L sites w / prefixMass L sites",
+          "note": "The sampling product recovers the normalized joint weight for every word, including words with a zero-mass proper prefix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_normalized_wordMass",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain",
+          "statement": "theorem sum_normalized_wordMass (L : Matrix (I × I) (I × I) ℂ) (sites : List (SiteTensor I))\n    (hp : prefixMass L sites ≠ 0) :\n    (∑ w : Fin sites.length → Fin 4, wordMass L sites w / prefixMass L sites) = 1",
+          "note": "If the initial mass is nonzero, the normalized joint weights sum to one."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Sec. III, discussion of efficient evaluation after Eq. (14), p. 5",
+      "statement": "Evaluating the Gram entries by local transfer contraction has the stated efficiency relative to direct enumeration of physical words.",
       "status": "open",
-      "lean": [],
-      "gap": "The normalization of the prefix traces and the joint-law identity remain open."
+      "gap": "The double-layer identity is proved and a cost model for its implementation remains open.",
+      "lean": []
+    },
+    {
+      "id": "c007",
+      "locator": "Sec. II, Eqs. (5)–(7), and Sec. III sampling description",
+      "statement": "For the physical MPDO parametrization and qubit SIC POVM, complete real trace weights are nonnegative and the trace masses give the Born distribution after normalization.",
+      "status": "open",
+      "gap": "The sampling proof assumes nonnegative joint weights. Positivity and identification with the full density-operator Born model remain open.",
+      "lean": []
     }
   ],
   "evidence": {
     "qatlas_versioned_markdown_available": false,
     "source_proof": "open",
-    "lean_commit": "fdb6e04af387ab6ab14f0ecd3b1116d6eaf57378",
-    "consumer_path": "verification/LocalSICTensorConsumer.lean",
-    "scope": "Equation (9) remains available for normalized pure states. Equation (14) is proved on the actual MPDO coordinates, and Eq. (15) is proved for the raw outcome weight using the Eq. (7) coefficients. The Jacobian Gram contraction, normalized prefix law, Fisher information and risk or resource bounds are open. The one-step marginalization of Eq. (16) now uses the actual Eq. (7) tensors.",
+    "lean_commit": "cda254812806b09d636fc7d7781133b66d8526fb",
+    "consumer_path": "verification/CoreC01Consumer.lean",
+    "scope": "The finite Gram contraction and the normalized finite-chain sampling identity are proved using the paper’s local tensors. The Eq. (14) derivative and corrected Eq. (15) raw derivative are retained. Born nonnegativity for physical MPDOs, Fisher information and resource bounds remain open.",
     "prefix_module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixTrace"
   }
 }
