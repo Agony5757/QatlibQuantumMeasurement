@@ -28,6 +28,7 @@ public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Gram
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.LeastSquares
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PureStateLoss
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.BlockFactors
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.BoundaryFactors
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.CanonicalChain
