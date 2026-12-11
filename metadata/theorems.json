@@ -125,6 +125,24 @@
     "statement": "theorem prodLeftMass_total : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] (a : I → ℝ) (k : I → J → ℝ),\n  ∑ i, a i = 1 →\n    (∀ (i : I), ∑ j, k i j = 1) →\n      ∑ i,\n          ∑ j,\n            QatlibQuantumMeasurement.Concepts.OverlapLaws.leftMass\n              (QatlibQuantumMeasurement.Concepts.ProductOverlapLaws.prodWeight a)\n              (QatlibQuantumMeasurement.Concepts.ProductOverlapLaws.prodKernel k) i j =\n        1",
     "statement_sha256": "aff8ab5a8c8972c6340d0ba72d5ec7d3534aa6f6e33df729883e62b721eadc6a"
   },
+  "QatlibQuantumMeasurement.Concepts.Purification.reducedDensity_posSemidef": {
+    "file": "QatlibQuantumMeasurement/Concepts/Purification.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.Purification",
+    "note": "Summing over the purification labels gives a positive semidefinite\nphysical matrix.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem reducedDensity_posSemidef : ∀ {P : Type u_1} {K : Type u_2} [Fintype P] [inst : Fintype K] (ψ : Matrix P K ℂ),\n  (QatlibQuantumMeasurement.Concepts.Purification.reducedDensity ψ).PosSemidef",
+    "statement_sha256": "04d51145aed4879f4a3fd6f616255e2d89d5de47aa55eb20bc9aed7c19cf88df"
+  },
+  "QatlibQuantumMeasurement.Concepts.Purification.trace_reducedDensity": {
+    "file": "QatlibQuantumMeasurement/Concepts/Purification.lean",
+    "module": "QatlibQuantumMeasurement.Concepts.Purification",
+    "note": "The trace of the reduced matrix is the squared norm of all amplitude\nentries, hence is real before any normalization.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem trace_reducedDensity : ∀ {P : Type u_1} {K : Type u_2} [inst : Fintype P] [inst_1 : Fintype K] (ψ : Matrix P K ℂ),\n  (QatlibQuantumMeasurement.Concepts.Purification.reducedDensity ψ).trace = ↑(∑ p, ∑ k, Complex.normSq (ψ p k))",
+    "statement_sha256": "75b10a5403bc676370c6ff8caee989262e063644a5ff324a874c44184d300fe1"
+  },
   "QatlibQuantumMeasurement.Concepts.RectTraceNorm.traceNorm_rect_adjoint": {
     "file": "QatlibQuantumMeasurement/Concepts/RectTraceNorm.lean",
     "module": "QatlibQuantumMeasurement.Concepts.RectTraceNorm",
@@ -1309,6 +1327,22 @@
     "statement": "theorem infidelity_le_of_quench_approximation : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (G ρ exactState : Matrix I I ℂ) (hG : G.IsHermitian),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      ∀ (g : I),\n        hG.eigenvalues g = 0 →\n          (∀ (i : I), i ≠ g → 1 ≤ hG.eigenvalues i) →\n            ∀ {N Ω Imax : ℝ},\n              1 ≤ N →\n                1 ≤ Ω →\n                  ‖G‖ ≤ N / Ω + 1 →\n                    (exactState - QatlibQuantumMeasurement.Papers.LanyonMPS16.groundProjector hG g).traceNorm ≤\n                        Imax / (2 * N) - (ρ - exactState).traceNorm →\n                      1 - Imax ≤ 1 - (G * ρ).trace.re ∧\n                        1 - (G * ρ).trace.re ≤\n                          (QatlibQuantumMeasurement.Papers.LanyonMPS16.groundProjector hG g * ρ).trace.re",
     "statement_sha256": "5723867b0ecfb35809fecdeaf65889b43cef704da6a181d94c221b5cfef93d7a"
   },
+  "QatlibQuantumMeasurement.Papers.Li23.purifiedState_physical": {
+    "file": "QatlibQuantumMeasurement/Papers/Li23/Purification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Li23.Purification",
+    "note": "The purification contraction in Eq. (1) is positive semidefinite.\nUnit squared norm of the amplitudes gives unit trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Li23"
+      }
+    ],
+    "statement": "theorem purifiedState_physical : ∀ {P : Type u_1} {K : Type u_2} [inst : Fintype P] [inst_1 : Fintype K] (ψ : Matrix P K ℂ),\n  ∑ p, ∑ k, Complex.normSq (ψ p k) = 1 →\n    (QatlibQuantumMeasurement.Papers.Li23.purifiedState ψ).PosSemidef ∧\n      (QatlibQuantumMeasurement.Papers.Li23.purifiedState ψ).trace = 1",
+    "statement_sha256": "7d3f3dec2ce0fde0121d26b53ffafdaf0ceef937fa7e3785971b221aeff6c10e"
+  },
   "QatlibQuantumMeasurement.Papers.LinRegTomog13.born_coordinates": {
     "file": "QatlibQuantumMeasurement/Papers/LinRegTomog13/Coordinates.lean",
     "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates",
@@ -1510,6 +1544,22 @@
     "statement": "theorem traceNorm_square_block_le_half : ∀ {I : Type u_1} [inst : Fintype I] (P B Q : Matrix I I ℂ),\n  B.traceNorm ≤ (Matrix.fromBlocks P B B.conjTranspose Q).traceNorm / 2",
     "statement_sha256": "32d51f6cb3318d0a8855821f0ada414a317d7d4e84d238a14cadbdc0c2117161"
   },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.born_eq_outcomeTrace": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/BornPairing.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornPairing",
+    "note": "Eqs. (4) and (7) agree as complex scalars: the usual global Born pairing\nwith a product SIC effect equals the ordered local transfer trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem born_eq_outcomeTrace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (sites : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)) (w : Fin sites.length → Fin 4),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator sites *\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordEffect w).trace =\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.outcomeTransfer sites w).trace",
+    "statement_sha256": "c9239080c330e08dd436ec150740d0fe17b4199466c8e30a22f27b22e129fd4a"
+  },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainMass_eq_joint": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PrefixChain.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain",
@@ -1573,6 +1623,54 @@
     "statement": "theorem gramTrace_eq_transfer : ∀ {I : Type u_1} {J : Type u_2} {A : Type u_3} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : Fintype A]\n  [inst_3 : DecidableEq I] [inst_4 : DecidableEq J]\n  (sites : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.PairedSite A I J)),\n  (∑ w,\n      have p := QatlibQuantumMeasurement.Papers.LocalSICTomo24.pairedWord 1 1 sites w;\n      p.1.trace * (starRingEnd ℂ) p.2.trace) =\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramTransfer sites).trace",
     "statement_sha256": "286eb6ed1ff45bd4651720aba2f53f32bbf08b8c6987b72461196ec8767a6c01"
   },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_born_im_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalDensity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+    "note": "The complex Born trace for the physical MPDO and its product SIC effect\nhas zero imaginary part.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem mpdo_born_im_zero : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ))\n  (w : Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length → Fin 4),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C) *\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordEffect w).trace.im =\n    0",
+    "statement_sha256": "242b0eee130ffae567b98e9eed6b1eec34061c401fb04affd39fbe1243c29cba"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_chainMass_eq_born": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/BornNormalize.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+    "note": "A trace-one physical MPDO yields the usual global Born probabilities\nwhen sampled by the local SIC chain.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem mpdo_chainMass_eq_born : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ)),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n          (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace =\n      1 →\n    ∀ (w : Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length → Fin 4),\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainMass 1\n          (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C) w =\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n                (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C) *\n              QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordEffect w).trace.re",
+    "statement_sha256": "d32d608ef8994f23a1e1df2c9a0e03f9f7d113326634e4ae390839b6136e548f"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_chainMass_eq_normalizedBorn": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/BornNormalize.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+    "note": "For nonzero total density trace, the sampler implements the Born law\nof the density normalized by its trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem mpdo_chainMass_eq_normalizedBorn : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ)),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re ≠\n      0 →\n    ∀ (w : Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length → Fin 4),\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainMass 1\n          (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C) w =\n        (↑(QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n                          (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re⁻¹ •\n                QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n                  (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C) *\n              QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordEffect w).trace.re",
+    "statement_sha256": "07fa5d0236982cf33ae05b7b9f4f806fc3f5539640199e3cbee2a325697cea7e"
+  },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_chainMass_eq_wordMass": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalBorn.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalBorn",
@@ -1588,6 +1686,54 @@
     ],
     "statement": "theorem mpdo_chainMass_eq_wordMass : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (sites : List (K → Bool → Matrix I I ℂ)),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass 1\n        (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor sites) =\n      1 →\n    ∀ (w : Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor sites).length → Fin 4),\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainMass 1\n          (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor sites) w =\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordMass 1\n          (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor sites) w",
     "statement_sha256": "5a89f54d90dbc455c8ba7b327cff8a61d2096503c899d34cfb00d84a8d702ac4"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_densityTrace_amplitudes": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalDensity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+    "note": "The global MPDO trace equals the squared norm of its purification\namplitudes and is thereby real.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem mpdo_densityTrace_amplitudes : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ)),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n        (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace =\n    ↑(∑ s, ∑ k, Complex.normSq (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoAmplitude C s k))",
+    "statement_sha256": "8829abe1e04f77afca22652669ab391ecf5624ec3e36c52e4058b8e335583380"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_density_eq_reduced": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalDensity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+    "note": "The Eq. (5) global density matrix is the reduced density of its Kraus\namplitude matrix, using the same periodic trace contraction as Eq. (4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem mpdo_density_eq_reduced : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ)),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n      (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C) =\n    QatlibQuantumMeasurement.Concepts.Purification.reducedDensity\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoAmplitude C)",
+    "statement_sha256": "5dd0a85027cb6841a5aa7cecca06110645ec7c6cf651094825acbed3a061a0e6"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_density_posSemidef": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalDensity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+    "note": "The physical MPDO ansatz in Eq. (5) gives a positive semidefinite\nglobal state before dividing by its trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem mpdo_density_posSemidef : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ)),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n      (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).PosSemidef",
+    "statement_sha256": "79a0c7fcd81e94f8abeef5194fe6abfb7740faacb1a47407dbbc66687e143320"
   },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_entry_hasDerivAt": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/TensorDerivative.lean",
@@ -1636,6 +1782,22 @@
     ],
     "statement": "theorem mpdo_wordMass_nonneg : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (sites : List (K → Bool → Matrix I I ℂ))\n  (w : Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor sites).length → Fin 4),\n  0 ≤\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordMass 1\n      (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor sites) w",
     "statement_sha256": "45f09bf11d63f2e399ee039055b77812bc7bec9761abc384cbcb59094c6fb10d"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass_eq_densityTrace": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/BornNormalize.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+    "note": "The initial total mass of the transfer sampler is the real trace of the\ndensity matrix defined by the same physical MPO.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem prefixMass_eq_densityTrace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (sites : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass 1 sites =\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator sites).trace.re",
+    "statement_sha256": "d19a05fa954e16bd7d82557b21002423b632b96276addeabe4912ae3132c2653"
   },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass_split": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PrefixChain.lean",
@@ -1715,6 +1877,22 @@
     "statement": "theorem sic_weight_hasDerivAt : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (before after : List (Matrix (I × I) (I × I) ℂ)) (C : K → Bool → Matrix I I ℂ) (k₀ : K)\n  (s₀ : Bool) (i j : I) (imaginary : Bool) (m : Fin 4),\n  have E := QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausCoordinate k₀ s₀ i j imaginary;\n  HasDerivAt\n    (fun u =>\n      (before ++\n            QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor m\n                (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor fun k label => C k label + ↑u • E k label) ::\n              after).prod.trace)\n    (before.prod *\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor m\n            (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensorDerivative C k₀ s₀ i j imaginary) *\n        after.prod).trace\n    0",
     "statement_sha256": "4c4856279e33ff629200771318549ca426534673e7c19cdb78fe2748f4a0b0dd"
   },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_born_eq_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/BornNormalize.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+    "note": "Completeness of the product effects normalizes the sum of the exact\ncomplex Born trace pairings to the trace of the MPO density matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem sum_born_eq_trace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (sites : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)),\n  ∑ w,\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator sites *\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordEffect w).trace =\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator sites).trace",
+    "statement_sha256": "6fcc3725ab7818187a24d9476df3d906a65fbb53a504ad09fa4ecfba709038a4"
+  },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_conditionalMass": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PrefixChain.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain",
@@ -1761,6 +1939,22 @@
     "statement": "theorem sum_normalized_wordMass : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (L : Matrix (I × I) (I × I) ℂ)\n  (sites : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass L sites ≠ 0 →\n    ∑ w,\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordMass L sites w /\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass L sites =\n      1",
     "statement_sha256": "8ad6b6b0e79a5fc237c2a7a4466decd151eb9f90d3f73e8a45766795e68164ed"
   },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_sicWeight": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/SICComplete.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICComplete",
+    "note": "The four fixed local SIC coefficient matrices in Eqs. (3) and (7)\nsum to the identity, including cancellation of the opposite phases.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem sum_sicWeight : ∀ (s t : Bool), ∑ m, QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicWeight m s t = if s = t then 1 else 0",
+    "statement_sha256": "11ea5c822f65b010c0d692a946b8507b9645134a9ccc1f85c0e9d15107b9ec48"
+  },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_tracePair_eq_transfer": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/GramTrace.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramTrace",
@@ -1775,6 +1969,22 @@
     ],
     "statement": "theorem sum_tracePair_eq_transfer : ∀ {I : Type u_1} {J : Type u_2} {A : Type u_3} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : Fintype A]\n  [inst_3 : DecidableEq I] [inst_4 : DecidableEq J] (L : Matrix I I ℂ) (R : Matrix J J ℂ)\n  (sites : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.PairedSite A I J)),\n  (∑ w,\n      have p := QatlibQuantumMeasurement.Papers.LocalSICTomo24.pairedWord L R sites w;\n      p.1.trace * (starRingEnd ℂ) p.2.trace) =\n    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) L (R.map ⇑(starRingEnd ℂ)) *\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramTransfer sites).trace",
     "statement_sha256": "0e9f4372732471828099a489c882712fa3c2a890a31ccdb76bb61f588e506f64"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_wordEffect": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/BornNormalize.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+    "note": "The product SIC effects over all outcome words sum to identity on the\nspace indexed by the qubit words, including the empty register.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem sum_wordEffect : ∀ (n : ℕ), ∑ w, QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordEffect w = 1",
+    "statement_sha256": "4e796c73fd8a67ebd994b208f5b44a47a98f4320324c23f5dc2d6ea8e3d9d078"
   },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_wordMass": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PrefixChain.lean",
@@ -1806,6 +2016,37 @@
     ],
     "statement": "theorem trace_mul_sum_sicTensor : ∀ {I : Type u_1} [inst : Fintype I] (L R : Matrix (I × I) (I × I) ℂ) (A : Bool → Bool → Matrix (I × I) (I × I) ℂ),\n  ((L * ∑ m, QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor m A) * R).trace =\n    ∑ m, (L * QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor m A * R).trace",
     "statement_sha256": "9fcfeb67bc4d41efceb6222e6ffd14fdfe085de2e548e9296bc830431cbe9738"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordEffect_posSemidef": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalDensity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+    "note": "A product SIC effect is positive semidefinite, by factoring its\ncoefficients into a single amplitude column and its adjoint.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem wordEffect_posSemidef : ∀ {n : ℕ} (w : Fin n → Fin 4), (QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordEffect w).PosSemidef",
+    "statement_sha256": "5e6b54847e54bdabf38356915f7c6b3fd159f6a674dcec05f9f54718b9d59e1d"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordMass_eq_outcomeTrace": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/BornPairing.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornPairing",
+    "note": "The real part of the ordered complex transfer trace is the existing\nsampler's complete word weight, with any supplied prefix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem wordMass_eq_outcomeTrace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (L : Matrix (I × I) (I × I) ℂ)\n  (sites : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)) (w : Fin sites.length → Fin 4),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordMass L sites w =\n    (L * QatlibQuantumMeasurement.Papers.LocalSICTomo24.outcomeTransfer sites w).trace.re",
+    "statement_sha256": "a2f74655024d0145b91891be417c9a09ce6e5bf4d5c2a0a234f30091bc99b8e3"
   },
   "QatlibQuantumMeasurement.Papers.MeleCV24.fock_cutoff_le": {
     "file": "QatlibQuantumMeasurement/Papers/MeleCV24/PhotonTail.lean",
@@ -3730,6 +3971,38 @@
     "statement": "theorem weighted_counts_eq_scores : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a : I → ℝ) {n : ℕ} (x : Fin n → I),\n  (∑ i, a i * ∑ j, if x j = i then 1 else 0) = ∑ j, a (x j)",
     "statement_sha256": "5d09764a2700d0c6968b2b3c1714c8c4e0b22a3923dbdbadfbf51e1442cbaa37"
   },
+  "QatlibQuantumMeasurement.Papers.Norkin24.centered_quadratic_expansion": {
+    "file": "QatlibQuantumMeasurement/Papers/Norkin24/QuadraticError.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Norkin24.QuadraticError",
+    "note": "Expansion of Eq. (9) for a symmetric Gram weight. For frequencies\n`f_j = n_j / N`, the linear coefficient of `n_j` is\n`-2 * (∑ i, T i j * p i) / N`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Norkin24"
+      }
+    ],
+    "statement": "theorem centered_quadratic_expansion : ∀ {J : Type u_1} [inst : Fintype J] (T : J → J → ℝ),\n  (∀ (i j : J), T i j = T j i) →\n    ∀ (f p : J → ℝ),\n      (QatlibQuantumMeasurement.Papers.Norkin24.quadraticError T fun i => f i - p i) =\n        QatlibQuantumMeasurement.Papers.Norkin24.quadraticError T f - 2 * ∑ j, (∑ i, T i j * p i) * f j +\n          QatlibQuantumMeasurement.Papers.Norkin24.quadraticError T p",
+    "statement_sha256": "ae56451bae10a36c0cc05934f090b9a98ac329d5549ca0e8c6ed30e6fd3c2d7b"
+  },
+  "QatlibQuantumMeasurement.Papers.Norkin24.frequency_covariance_contraction": {
+    "file": "QatlibQuantumMeasurement/Papers/Norkin24/QuadraticError.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Norkin24.QuadraticError",
+    "note": "Contraction against the multinomial frequency covariance yields the\nexact mean correction to the displayed first moment in Eq. (10). This\nidentity takes the covariance kernel as given.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Norkin24"
+      }
+    ],
+    "statement": "theorem frequency_covariance_contraction : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] (T : J → J → ℝ) (p : J → ℝ) (N : ℝ),\n  ∑ i, ∑ j, T i j * (p i * ((if i = j then 1 else 0) - p j) / N) =\n    (∑ i, T i i * p i - QatlibQuantumMeasurement.Papers.Norkin24.quadraticError T p) / N",
+    "statement_sha256": "ebfb04271e8815f1971df324a7e5e2257b6f44ee904634b5ac3d78949b85693a"
+  },
   "QatlibQuantumMeasurement.Papers.NussCher09.chernoffMass_on_support": {
     "file": "QatlibQuantumMeasurement/Papers/NussCher09/CommonSupport.lean",
     "module": "QatlibQuantumMeasurement.Papers.NussCher09.CommonSupport",
@@ -5550,6 +5823,54 @@
     ],
     "statement": "theorem youngLabel_card_le : ∀ (n r : ℕ), Nat.card (QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabel n r) ≤ (n + 1) ^ r",
     "statement_sha256": "6d1435865e0bcab800f0c86385c00eafa86fa3404c4ad4e9cd0da537c0577218"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_error_measure_le": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/ErrorEvents.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents",
+    "note": "The error-event comparison (A2) for the projected estimator (A3), under\nthe supplied sample law. Every upper bound on the LLS event transfers to ENM.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem enm_error_measure_le : ∀ {E : Type u_1} {Ω : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) {V : Set E},\n  Convex ℝ V →\n    ∀ {truth : E},\n      truth ∈ V →\n        ∀ (lls enm : Ω → E) (δ : ℝ),\n          (∀ (ω : Ω), enm ω ∈ V) →\n            (∀ (ω : Ω), ∀ x ∈ V, ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2) →\n              μ {ω | δ < ‖enm ω - truth‖ ^ 2 / 2} ≤ μ {ω | δ < ‖lls ω - truth‖ ^ 2 / 2}",
+    "statement_sha256": "e26e4a51ff3ca9b0809fefce2d9435bb6326b7a073b58ec24bbadb63d77d6cd4"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_error_subset": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/ErrorEvents.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents",
+    "note": "The pointwise squared-loss implication (A4). In the paper's Bloch\ncoordinates the Hilbert–Schmidt loss is half the squared Euclidean error.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem enm_error_subset : ∀ {E : Type u_1} {Ω : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {V : Set E},\n  Convex ℝ V →\n    ∀ {truth : E},\n      truth ∈ V →\n        ∀ (lls enm : Ω → E) (δ : ℝ),\n          (∀ (ω : Ω), enm ω ∈ V) →\n            (∀ (ω : Ω), ∀ x ∈ V, ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2) →\n              {ω | δ < ‖enm ω - truth‖ ^ 2 / 2} ⊆ {ω | δ < ‖lls ω - truth‖ ^ 2 / 2}",
+    "statement_sha256": "d17a70d291b0635d1368f99b5c7945656eb0d8403548090d1df6bd9c66527056"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_subgaussian_error_le": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/Confidence.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.Confidence",
+    "note": "Transfer of sub-Gaussian coordinate confidence bounds to the ENM\nestimator. The loss is half the squared Bloch error as in Appendix A.\nOnly the coordinate MGF bounds for the unconstrained estimator are supplied.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem enm_subgaussian_error_le : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsFiniteMeasure μ] {d : ℕ}\n  {V : Set (EuclideanSpace ℝ (Fin d))},\n  Convex ℝ V →\n    ∀ {truth : EuclideanSpace ℝ (Fin d)},\n      truth ∈ V →\n        ∀ (lls enm : Ω → EuclideanSpace ℝ (Fin d)),\n          (∀ (ω : Ω), enm ω ∈ V) →\n            (∀ (ω : Ω), ∀ x ∈ V, ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2) →\n              ∀ {c : Fin d → NNReal},\n                (∀ (i : Fin d), ProbabilityTheory.HasSubgaussianMGF (fun ω => (lls ω - truth).ofLp i) (c i) μ) →\n                  ∀ {ε : ℝ},\n                    0 ≤ ε →\n                      μ.real {ω | ↑d * ε ^ 2 / 2 < ‖enm ω - truth‖ ^ 2 / 2} ≤ ∑ i, 2 * Real.exp (-ε ^ 2 / (2 * ↑(c i)))",
+    "statement_sha256": "d6def9e54570d173c52962b0a08ebf1e0627d4d15cc065ab6282edc7141c258b"
   },
   "QatlibQuantumMeasurement.Papers.Sugiyama13.exists_bounded_projection": {
     "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/Projection.lean",
