@@ -20,6 +20,7 @@ on:
       - 'metadata/upstream.json'
       - 'metadata/domains.json'
       - 'metadata/references.bib'
+      - 'metadata/reader/**'
       - '.github/workflows/verify.yml'
   workflow_dispatch:
 
@@ -87,7 +88,10 @@ jobs:
           metadata_python="$RUNNER_TEMP/qatlib-metadata-venv/bin/python"
           "$metadata_python" -B -m unittest discover -s scripts -p test_upstream_metadata.py
           options=()
-          if test -f metadata/manifest.json; then options+=(--indexes); fi
+          if test -f metadata/manifest.json; then
+            options+=(--indexes)
+            if test "$GITHUB_REF" = refs/heads/main; then options+=(--check-reader); fi
+          fi
           "$metadata_python" -B scripts/metadata.py --reference .lake/reference-metadata "${options[@]}"
       - name: Save the checked Metadata snapshot
         if: ${{ hashFiles('metadata/manifest.json') != '' }}
@@ -107,4 +111,5 @@ jobs:
             metadata/theorems.json
             metadata/theorems/
             metadata/references.bib
+            metadata/reader/
           if-no-files-found: error

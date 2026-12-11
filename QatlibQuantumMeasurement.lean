@@ -65,6 +65,7 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramError
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramScaling
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramSolve
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramTrace
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDBasisBias
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDFisher
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDLaw
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDRisk
@@ -167,6 +168,7 @@ public import QatlibQuantumMeasurement.Papers.Rehacek13.SimplexInverse
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk
 public import QatlibQuantumMeasurement.Papers.Saini25.Tangent
+public import QatlibQuantumMeasurement.Papers.Schwemmer13.OverlapBias
 public import QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.InstrumentObstruction
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.PhysicalPair

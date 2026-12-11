@@ -172,7 +172,10 @@ def main():
     parser.add_argument("--reference", required=True, type=Path)
     parser.add_argument("--schemas-only", action="store_true")
     parser.add_argument("--indexes", action="store_true")
+    parser.add_argument("--check-reader", action="store_true", help="check the saved browser shards against the generated indexes")
     args = parser.parse_args()
+    if args.check_reader and not args.indexes:
+        parser.error("--check-reader requires --indexes")
     reference_pin(args.reference)
     schemas(args.reference)
     if args.schemas_only:
@@ -182,6 +185,7 @@ def main():
     if args.indexes:
         from qatlib_metadata.indexes import write_indexes
         from qatlib_metadata.schema import validate_tree
+        from qatlib_metadata.web_reader import generate as generate_reader
 
         verify_retained_reviews(compiled)
         write_indexes(Path.cwd(), compiled)
@@ -189,6 +193,8 @@ def main():
         if findings:
             raise SystemExit("\n".join(f"{f.code}: {f.message}" for f in findings))
         print("METADATA_V4_OK")
+        reader = generate_reader(Path.cwd(), check=args.check_reader)
+        print(f"METADATA_READER_OK files={reader['files']} bytes={reader['bytes']}")
 
 
 if __name__ == "__main__":
