@@ -1,0 +1,86 @@
+{
+  "paper_id": "2208.04013v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2208.04013v1",
+    "sha256": "60354413a20af84420a03871bd2005a7b1b2a96990073ee98a612b8b2a6ab183"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sec. II B–C, pp. 3–4",
+      "statement": "The outcome probabilities are squared complex coordinate magnitudes in the measurement eigenbasis. They sum to one on a normalized state, so deleting one component preserves all probability-vector information.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.sum_outcomeProb_eq_one",
+          "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb",
+          "statement": "theorem sum_outcomeProb_eq_one [DecidableEq ι] {E : Matrix ι ι ℂ}\n    (hE : Eᴴ * E = (1 : Matrix ι ι ℂ))\n    {v : ι → ℂ} (hv : ∑ i, Complex.normSq (v i) = 1) :\n    ∑ k, outcomeProb E v k = 1",
+          "note": "Normalization: for a normalized state the outcome probabilities sum to one. This is the paper's observation that the last outcome is redundant."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.outcomeProb_eq_on_last",
+          "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb",
+          "statement": "theorem outcomeProb_eq_on_last [DecidableEq ι] {E F : Matrix ι ι ℂ}\n    (hE : Eᴴ * E = (1 : Matrix ι ι ℂ))\n    (hF : Fᴴ * F = (1 : Matrix ι ι ℂ))\n    {v w : ι → ℂ} (hv : ∑ i, Complex.normSq (v i) = 1)\n    (hw : ∑ i, Complex.normSq (w i) = 1)\n    (k₀ : ι)\n    (h : ∀ k, k ≠ k₀ → outcomeProb E v k = outcomeProb F w k) :\n    outcomeProb E v k₀ = outcomeProb F w k₀",
+          "note": "The last-outcome determination for two normalized states in orthonormal eigenbases."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Secs. III–V, pure-state reconstruction",
+      "statement": "Recover the pure state up to global phase under the paper’s parallel measurement design and reconstruction hypotheses.",
+      "status": "open",
+      "lean": [],
+      "gap": "Basis construction, pure-state identifiability and convergence of the reconstruction remain open."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.outcomeProb_eq_mulVec",
+        "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb",
+        "statement": "theorem outcomeProb_eq_mulVec (E : Matrix ι ι ℂ) (v : ι → ℂ) (k : ι) :\n    outcomeProb E v k = Complex.normSq ((E *ᵥ v) k)",
+        "note": "Coordinate form of the matrix action: `outcomeProb E v k` is the squared modulus of the `k`-th entry of `E *ᵥ v`."
+      },
+      "note": "Coordinate form of the matrix action: `outcomeProb E v k` is the squared modulus of the `k`-th entry of `E *ᵥ v`."
+    },
+    {
+      "id": "s002",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.outcomeProb_nonneg",
+        "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb",
+        "statement": "theorem outcomeProb_nonneg (E : Matrix ι ι ℂ) (v : ι → ℂ) (k : ι) :\n    0 ≤ outcomeProb E v k",
+        "note": "Outcome probabilities are nonnegative."
+      },
+      "note": "Outcome probabilities are nonnegative."
+    },
+    {
+      "id": "s003",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.sum_outcomeProb_cast_eq_one",
+        "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb",
+        "statement": "theorem sum_outcomeProb_cast_eq_one [DecidableEq ι] {E : Matrix ι ι ℂ}\n    (hE : Eᴴ * E = (1 : Matrix ι ι ℂ))\n    {v : ι → ℂ} (hv : ∑ i, Complex.normSq (v i) = 1) :\n    (∑ k, (outcomeProb E v k : ℂ)) = 1",
+        "note": "Normalization in complex form: for a unitary `E` and a normalized state `v`, the outcomes sum to one. This is the formal version of `∑ k, p_M(v) k = 1` in the paper."
+      },
+      "note": "Normalization in complex form: for a unitary `E` and a normalized state `v`, the outcomes sum to one. This is the formal version of `∑ k, p_M(v) k = 1` in the paper."
+    },
+    {
+      "id": "s004",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.eq_on_last_of_eq_on_all_but_one",
+        "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb",
+        "statement": "theorem eq_on_last_of_eq_on_all_but_one [DecidableEq ι] {p q : ι → ℝ}\n    (hp : ∑ k, p k = 1) (hq : ∑ k, q k = 1) (k₀ : ι)\n    (h : ∀ k, k ≠ k₀ → p k = q k) : p k₀ = q k₀",
+        "note": "If two probability vectors sum to one and agree on every outcome except `k₀`, then they agree at `k₀`. This is the numerical content of the paper's remark that no information is lost by removing one element of `p_M(v)`."
+      },
+      "note": "If two probability vectors sum to one and agree on every outcome except `k₀`, then they agree at `k₀`. This is the numerical content of the paper's remark that no information is lost by removing one element of `p_M(v)`."
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Pinned local Lean, ordinary downstream import and independent axiom audit passed. Hosted joint verification is pending."
+  }
+}

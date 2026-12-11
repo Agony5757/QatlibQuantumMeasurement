@@ -1,0 +1,65 @@
+{
+  "track": "C01",
+  "arxiv_id": "2610.05374v1",
+  "title": "Minimax Quantum State Tomography in a Known Trace-Distance Ball",
+  "source": {
+    "url": "https://arxiv.org/abs/2610.05374v1",
+    "sha256": "d19a3218b626f39913975d483df70758bee2b0a1528c0748e416ac412741c522",
+    "kind": "paper",
+    "version": "v1"
+  },
+  "status": "fixed_source_and_local_lean_checked",
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Sec. 3.1, proof of Lemma 3.1",
+      "statement": "For the signed diagonal conjugator J, subtracting JHJ from H and dividing by two leaves the Hermitian block with zero diagonal and original off-diagonal blocks.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMinimax26.block_isolation",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockWitness",
+          "statement": "theorem block_isolation\n    (H11 : Matrix m m ℂ) (B : Matrix m n ℂ) (H22 : Matrix n n ℂ) :\n    (1 / 2 : ℂ) •\n        (fromBlocks H11 B B.conjTranspose H22 -\n          signedConjugation m n * fromBlocks H11 B B.conjTranspose H22 *\n            signedConjugation m n) =\n      fromBlocks 0 B B.conjTranspose 0",
+          "note": "Block isolation identity behind Lemma 3.1: for an arbitrary block matrix `H = [[H11, B], [B†, H22]]`, the signed conjugation `J = diag (I, -I)` gives `(H - J H J) / 2 = [[0, B], [B†, 0]]`. No Hermiticity of `H11` or `H22` is needed for this algebraic identity."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. 3.1, triangle inequality in the proof of Lemma 3.1",
+      "statement": "The trace norm of the signed-conjugation isolation is at most the trace norm of the original block matrix.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMinimax26.traceNorm_offdiag_le",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockNorm",
+          "statement": "theorem traceNorm_offdiag_le [Fintype m] [Fintype n]\n    (H11 : Matrix m m ℂ) (B : Matrix m n ℂ) (H22 : Matrix n n ℂ) :\n    Matrix.traceNorm (fromBlocks 0 B B.conjTranspose 0) ≤\n      Matrix.traceNorm (fromBlocks H11 B B.conjTranspose H22)",
+          "note": "Upper half of the block squeeze: the trace norm of the isolated off-diagonal block `[[0, B], [B†, 0]]` is at most the trace norm of `H = [[H11, B], [B†, H22]]`."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "Sec. 3.1, Lemma 3.1",
+      "statement": "The trace norm of an off-diagonal block B of a Hermitian matrix H is bounded by half the trace norm of H.",
+      "status": "open",
+      "lean": [],
+      "gap": "The paired singular-value spectrum and trace-norm comparison remain open."
+    },
+    {
+      "id": "c004",
+      "locator": "Sec. 2, Theorem 2.1 and Corollary 2.2",
+      "statement": "The local minimax expected risk and confidence radius in the known trace-distance ball have the stated spectrum-dependent rates. The high-accuracy copy cost is of order (Γ + log(1/δ))/ε².",
+      "status": "open",
+      "lean": [],
+      "gap": "The minimax bounds and the sample problem are open."
+    }
+  ],
+  "evidence": {
+    "lean_commit": "fdb6e04af387ab6ab14f0ecd3b1116d6eaf57378",
+    "consumer_path": "verification/FixedSourceC01Consumer.lean",
+    "scope": "The signed conjugation isolates the off-diagonal block. The upper trace-norm comparison after isolation is proved. Its identification with twice the rectangular block norm and the final minimax results remain open."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "track": "C01",
+  "arxiv_id": "2208.04013v1",
+  "title": "Pure State Tomography with Parallel Unentangled Measurements",
+  "source": {
+    "url": "https://arxiv.org/abs/2208.04013v1",
+    "sha256": "60354413a20af84420a03871bd2005a7b1b2a96990073ee98a612b8b2a6ab183",
+    "kind": "paper",
+    "version": "v1"
+  },
+  "status": "fixed_source_and_local_lean_checked",
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Sec. II B–C, pp. 3–4",
+      "statement": "The outcome probabilities are squared complex coordinate magnitudes in the measurement eigenbasis. They sum to one on a normalized state, so deleting one component preserves all probability-vector information.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.sum_outcomeProb_eq_one",
+          "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb",
+          "statement": "theorem sum_outcomeProb_eq_one [DecidableEq ι] {E : Matrix ι ι ℂ}\n    (hE : Eᴴ * E = (1 : Matrix ι ι ℂ))\n    {v : ι → ℂ} (hv : ∑ i, Complex.normSq (v i) = 1) :\n    ∑ k, outcomeProb E v k = 1",
+          "note": "Normalization: for a normalized state the outcome probabilities sum to one. This is the paper's observation that the last outcome is redundant."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VerdeilPure22.outcomeProb_eq_on_last",
+          "module": "QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb",
+          "statement": "theorem outcomeProb_eq_on_last [DecidableEq ι] {E F : Matrix ι ι ℂ}\n    (hE : Eᴴ * E = (1 : Matrix ι ι ℂ))\n    (hF : Fᴴ * F = (1 : Matrix ι ι ℂ))\n    {v w : ι → ℂ} (hv : ∑ i, Complex.normSq (v i) = 1)\n    (hw : ∑ i, Complex.normSq (w i) = 1)\n    (k₀ : ι)\n    (h : ∀ k, k ≠ k₀ → outcomeProb E v k = outcomeProb F w k) :\n    outcomeProb E v k₀ = outcomeProb F w k₀",
+          "note": "The last-outcome determination for two normalized states in orthonormal eigenbases."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Secs. III–V, pure-state reconstruction",
+      "statement": "Recover the pure state up to global phase under the paper’s parallel measurement design and reconstruction hypotheses.",
+      "status": "open",
+      "lean": [],
+      "gap": "Basis construction, pure-state identifiability and convergence of the reconstruction remain open."
+    }
+  ],
+  "evidence": {
+    "lean_commit": "fdb6e04af387ab6ab14f0ecd3b1116d6eaf57378",
+    "consumer_path": "verification/FixedSourceC01Consumer.lean",
+    "scope": "The outcome coordinates in a supplied orthonormal complex measurement basis sum to one, and one outcome coordinate is determined by the others. State identifiability, reconstruction and sampling guarantees remain open."
+  }
+}
