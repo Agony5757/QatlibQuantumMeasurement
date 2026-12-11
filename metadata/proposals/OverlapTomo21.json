@@ -1,0 +1,111 @@
+{
+  "paper_id": "2112.03924v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2112.03924v1",
+    "sha256": "9ffb76c90305fbef4a4ce4c83f8c5efc4ebb4c4717d2eb14169a88da040c4714"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Secs. II–III, Eqs. (3)–(8) and Table I (covering families, hash expansion, setting counts, and simultaneous k-RDM reconstruction)",
+      "statement": "Combinatorial core of overlapping tomography: expanding a nonempty (n,k) hash family with all q^k local basis strings yields a k-covering family of exact size |H| q^k, every k-covering family requires at least q^k settings, exact setting counts 3^k / 2·3^k / 3·3^k for string/ring/torus labellings (Table I), marginal consistency of identity simulation, and simultaneous reconstruction of all k-RDM tables from a marginally consistent covering pool.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo21.hashFamily_expansion_isCovering",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool",
+          "statement": "theorem hashFamily_expansion_isCovering : ∀ {n k q : ℕ} {H : Finset (Fin n → Fin k)},\n  H.Nonempty →\n    QatlibQuantumMeasurement.Papers.OverlapTomo21.IsHashFamily H →\n      0 < q →\n        QatlibQuantumMeasurement.Papers.OverlapTomo21.IsCovering\n          (QatlibQuantumMeasurement.Papers.OverlapTomo21.hashExpansion H) k",
+          "note": "A family of joint measurement settings `F` indexed by `ι` is `k`-covering when every `k`-subset `S` of the `n` sites sees every one of the `q ^ k` local basis strings: the restriction map `t ↦ (i ↦ F t i)` from the pool to `S → Fin q` is surjective. This is the covering-family property used in Sec. II of 2112.03924v1. -/ public def IsCovering {ι : Type*} {n q : ℕ} (F : ι → Fin n → Fin q) (k : ℕ) : Prop := ∀ S : Finset (Fin n), S.card = k → ∀ b : S → Fin q, ∃ t : ι, ∀ i : S, F t i.1 = b i /-- An `(n, k)` hash family, the objects of Refs. [24,26] used in Sec. II A: a finite set of functions `Fin n → Fin k`, each injective on every `k`-subset. -/ public def IsHashFamily {n k : ℕ} (H : Finset (Fin n → Fin k)) : Prop := ∀ h ∈ H, ∀ S : Finset (Fin n), S.card = k → ∀ i ∈ S, ∀ j ∈ S, h i = h j → i = j /-- Expansion of a hash family into measurement settings: the setting `(h, c)` measures site `i` in the local basis `c (h i)`, for `c : Fin k → Fin q`. -/ public def hashExpansion {n k q : ℕ} (H : Finset (Fin n → Fin k)) : ({h : Fin n → Fin k // h ∈ H} × (Fin k → Fin q)) → Fin n → Fin q := fun t i => t.2 (t.1.1 i) /-- Sec. II A, hash functions `(n,k)` (Refs. [24,26]): for `q > 0`, expanding a nonempty `(n,k)` hash family with all `q ^ k` local basis strings is `k`-covering. On a `k`-subset `S` each hash is injective, hence bijective onto `Fin k`, so every local string `b : S → Fin q` is realised by `c = b ∘ h⁻¹`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo21.hashFamily_expansion_settingCount",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool",
+          "statement": "theorem hashFamily_expansion_settingCount : ∀ {n k q : ℕ} (H : Finset (Fin n → Fin k)), Fintype.card (↥H × (Fin k → Fin q)) = H.card * q ^ k",
+          "note": "Sec. II A and Table I: expanding `|H|` hash functions with `q` local bases gives exactly `|H| * q ^ k` settings (for qubits, `|H| * 3 ^ k`), the exact count of the shared pool; one labelling gives `q ^ k`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo21.covering_restriction_surjective",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool",
+          "statement": "theorem covering_restriction_surjective : ∀ {ι : Type u_1} {n q k : ℕ} {F : ι → Fin n → Fin q},\n  QatlibQuantumMeasurement.Papers.OverlapTomo21.IsCovering F k →\n    ∀ {S : Finset (Fin n)}, S.card = k → Function.Surjective fun t i => F t ↑i",
+          "note": "Sec. II A, defining property of a covering family: restriction of the pool to any `k`-subset `S` is surjective onto `S → Fin q`, i.e. every `k`-subset sees all `q ^ k` local strings."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo21.covering_settingCount_ge",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool",
+          "statement": "theorem covering_settingCount_ge : ∀ {ι : Type u_1} [inst : Fintype ι] {n q k : ℕ} {F : ι → Fin n → Fin q},\n  QatlibQuantumMeasurement.Papers.OverlapTomo21.IsCovering F k →\n    ∀ {S : Finset (Fin n)}, S.card = k → q ^ k ≤ Fintype.card ι",
+          "note": "Sec. II A and Sec. III A 1 (below Eq. (3)): a `k`-covering pool needs at least `q ^ k` settings, since a fixed `k`-subset must display all `q ^ k` local strings; for qubits this is the `3 ^ k` lower bound matched by the string scheme."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo21.stringScheme_settingCount",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool",
+          "statement": "theorem stringScheme_settingCount : ∀ (k : ℕ), Fintype.card (Fin k → Fin 3) = 3 ^ k",
+          "note": "Sec. III A 1, Eq. (3) and Table I (String): one `k`-labelling with three Pauli bases per label gives exactly `N = 3 ^ k` settings, independent of the system size `n`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo21.labelings_settingCount",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool",
+          "statement": "theorem labelings_settingCount : ∀ (L k : ℕ), Fintype.card (Fin L × (Fin k → Fin 3)) = L * 3 ^ k",
+          "note": "Table I: an `L`-labelling scheme has `L * 3 ^ k` settings, covering the string (`L = 1`), ring (`L = 2`) and torus (`L = 3`) rows."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo21.ringScheme_settingCount",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool",
+          "statement": "theorem ringScheme_settingCount : ∀ (k : ℕ), Fintype.card (Fin 2 × (Fin k → Fin 3)) = 2 * 3 ^ k",
+          "note": "Sec. III A 1, Eq. (4) and Table I (Ring): the two labellings `a` and `b` give `N = 2 * 3 ^ k` settings."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo21.torusScheme_settingCount",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool",
+          "statement": "theorem torusScheme_settingCount : ∀ (k : ℕ), Fintype.card (Fin 3 × (Fin k → Fin 3)) = 3 ^ (k + 1)",
+          "note": "Sec. III A 1, Eqs. (6)-(8) and Table I (Torus): the three labellings `a`, `b`, `c` give `N = 3 * 3 ^ k = 3 ^ (k + 1)` settings."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo21.localTable_marginal",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool",
+          "statement": "theorem localTable_marginal : ∀ {n q : ℕ} {E : (Fin n → Fin q) → ℂ} {S T : Finset (Fin n)},\n  S ⊆ T →\n    ∀ (id : Fin q) (b : ↥S → Fin q),\n      QatlibQuantumMeasurement.Papers.OverlapTomo21.localTable E S id b =\n        QatlibQuantumMeasurement.Papers.OverlapTomo21.localTable E T id fun i => if hi : ↑i ∈ S then b ⟨↑i, hi⟩ else id",
+          "note": "The Pauli/basis table of the `k`-RDM on `S`, read from a global expectation table `E` by identity extension: a local string `b : S → Fin q` is extended by the identity label `id` outside `S`, giving the `q ^ k` entries of the reduced state. -/ public def localTable {n q : ℕ} (E : (Fin n → Fin q) → ℂ) (S : Finset (Fin n)) (id : Fin q) : (S → Fin q) → ℂ := fun b => E (fun i => if hi : i ∈ S then b ⟨i, hi⟩ else id) /-- Sec. II A, partial trace and identity extension: for `S ⊆ T`, the `S`-table is the `T`-table evaluated on the string that agrees with `b` on `S` and is the identity on the complement of `S` in `T`; this is the table form of the partial-trace identity `Tr_{T - S}(ρ_T) = ρ_S`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo21.localTable_eq_of_agrees",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool",
+          "statement": "theorem localTable_eq_of_agrees : ∀ {n q : ℕ} {E : (Fin n → Fin q) → ℂ} {S : Finset (Fin n)} (id : Fin q) (b : ↥S → Fin q) {c : Fin n → Fin q},\n  (∀ (i : ↥S), c ↑i = b i) →\n    QatlibQuantumMeasurement.Papers.OverlapTomo21.localTable E S id b = E fun i => if _hi : i ∈ S then c i else id",
+          "note": "Sec. II A, identity simulation: a string that uses arbitrary Pauli matrices outside `S` but agrees with `b` on `S` yields the same `k`-RDM entry as the identity-extended string, since the identity is simulated by marginalising a Pauli measurement."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo21.reconstructedTable_eq_of_agree",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool",
+          "statement": "theorem reconstructedTable_eq_of_agree : ∀ {ι : Type u_1} {n q : ℕ} {F : ι → Fin n → Fin q} {P : ι → (S : Finset (Fin n)) → (↥S → Fin q) → ℂ},\n  (∀ (t t' : ι) (S : Finset (Fin n)), (∀ (i : ↥S), F t ↑i = F t' ↑i) → P t S = P t' S) →\n    ∀ {k : ℕ} (hF : QatlibQuantumMeasurement.Papers.OverlapTomo21.IsCovering F k) {S : Finset (Fin n)} (hS : S.card = k)\n      (t : ι) (b : ↥S → Fin q),\n      (∀ (i : ↥S), F t ↑i = b i) →\n        QatlibQuantumMeasurement.Papers.OverlapTomo21.reconstructedTable F P hF S hS b = P t S b",
+          "note": "The `k`-RDM table reconstructed from a shared pool: for each local string `b`, choose a pool setting whose restriction to `S` is `b` and read off its `S`-table. -/ public noncomputable def reconstructedTable {ι : Type*} {n q : ℕ} (F : ι → Fin n → Fin q) (P : ι → (S : Finset (Fin n)) → (S → Fin q) → ℂ) {k : ℕ} (hF : IsCovering F k) (S : Finset (Fin n)) (hS : S.card = k) : (S → Fin q) → ℂ := fun b => P (Classical.choose (hF S hS b)) S b /-- Sec. II A and Sec. III, marginal consistency of the pool: if two settings agree on `S`, their `S`-tables coincide, so the reconstructed `S`-table is independent of which covering setting realises a local string `b`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo21.reconstructedTable_eq_localTable",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool",
+          "statement": "theorem reconstructedTable_eq_localTable : ∀ {ι : Type u_1} {n q : ℕ} {F : ι → Fin n → Fin q} {E : (Fin n → Fin q) → ℂ} {id : Fin q}\n  {P : ι → (S : Finset (Fin n)) → (↥S → Fin q) → ℂ},\n  (∀ (t : ι) (S : Finset (Fin n)) (b : ↥S → Fin q),\n      (∀ (i : ↥S), F t ↑i = b i) → P t S b = QatlibQuantumMeasurement.Papers.OverlapTomo21.localTable E S id b) →\n    ∀ {k : ℕ} (hF : QatlibQuantumMeasurement.Papers.OverlapTomo21.IsCovering F k) {S : Finset (Fin n)} (hS : S.card = k)\n      (b : ↥S → Fin q),\n      QatlibQuantumMeasurement.Papers.OverlapTomo21.reconstructedTable F P hF S hS b =\n        QatlibQuantumMeasurement.Papers.OverlapTomo21.localTable E S id b",
+          "note": "Sec. II A and Sec. III: under the identity-simulation model, in which each matching pool setting reproduces the identity-extended global table, the reconstructed `k`-RDM table is exactly the true table `localTable E S id`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo21.simultaneous_reconstruction",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool",
+          "statement": "theorem simultaneous_reconstruction : ∀ {ι : Type u_1} {n q : ℕ} {F : ι → Fin n → Fin q} {P : ι → (S : Finset (Fin n)) → (↥S → Fin q) → ℂ},\n  (∀ (t t' : ι) (S : Finset (Fin n)), (∀ (i : ↥S), F t ↑i = F t' ↑i) → P t S = P t' S) →\n    ∀ {k : ℕ},\n      QatlibQuantumMeasurement.Papers.OverlapTomo21.IsCovering F k →\n        ∃ ρ,\n          ∀ (S : Finset (Fin n)) (hS : S.card = k) (t : ι) (b : ↥S → Fin q),\n            (∀ (i : ↥S), F t ↑i = b i) → ρ S hS b = P t S b",
+          "note": "Sec. III, simultaneous reconstruction: one shared, marginally consistent `k`-covering pool determines the `k`-RDM table of every `k`-subset at once, with each entry obtained from any pool setting whose restriction to `S` is the desired local string."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Secs. III–IV, explicit geometric graph-colouring constructions on 2D/3D lattices and finite-sample statistical error analysis",
+      "statement": "Explicit chromatic/covering constructions for higher-dimensional lattices and finite-sample confidence bounds for overlapping k-RDM estimation.",
+      "status": "open",
+      "gap": "Explicit lattice graph-colouring constructions beyond cardinality bounds and finite-sample statistical error bounds remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local build, lint, axiom audit, and Wave04C01Consumer.lean passed at Lean commit 6b900d1e2bba5be5076c5c68b8976a8fc330301d; awaiting combined candidate CI run on work/c01-wave-04."
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "id": "RandMeas18",
+  "cite_key": "RandMeas18",
+  "title": "Statistical correlations between locally randomized measurements: a toolbox for probing entanglement in many-body quantum states",
+  "authors": [
+    "A. Elben",
+    "B. Vermersch",
+    "C. F. Roos",
+    "P. Zoller"
+  ],
+  "year": "2018",
+  "arxiv_id": "1812.02624",
+  "source": {
+    "url": "https://arxiv.org/abs/1812.02624v1",
+    "sha256": "9faadf10288190d34502f395150a37744c6d92144f1a88cf4984c11d8fcb376a",
+    "kind": "paper",
+    "version": "v1"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Secs. II–III, Eqs. (3), (5), (15)–(19), and (21)",
+      "statement": "Two-copy Kronecker multiplicativity and adjoint laws, swap-operator purity identity Tr(ρ^2) = Tr(S (ρ ⊗ ρ)) Eq. (3), Hamming-weight and Rényi-2 entanglement witness monotonicity, exact unitary 2-design twirl Φ^(2)(O) Eqs. (19), (21), and exact closed-form diagonal and off-diagonal second-order outcome probability cross-correlations E_U[P_U(s) P_U(s')] = (1 - Tr(ρ^2)/d + (Tr(ρ^2) - 1/d) δ_{s,s'})/(d^2 - 1).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Secs. III–V, local tensor-product 2-design Hamming-distance purity formula Eq. (5) for N subsystems and finite-sample statistical variance",
+      "statement": "Multi-subsystem local unitary 2-design purity formula with (-2)^{-D[s,s']} kernel Eq. (5) and finite-measurement variance/sample-complexity analysis.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.pairProb_eq_bornProb_mul",
+      "claims": [
+        "c001"
+      ],
+      "note": "The two-fold copy `A^⊗2 = A ⊗ A` of a `d × d` matrix, as a matrix indexed by `Fin d × Fin d`, i.e. an operator on the doubled space `h^⊗2` of Sec. III A. -/ public def twoCopy {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ := Matrix.of fun p q => A p.1 q.1 * A p.2 q.2 /-- The swap operator `S = W_(1 2)` of Eq. (16) on `h^⊗2`, characterized by `S |s⟩|s'⟩ = |s'⟩|s⟩`. -/ public def swapOp (d : ℕ) : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ := Matrix.of fun p q => if q = (p.2, p.1) then 1 else 0 /-- The purity `Tr(ρ^2)` of Eq. (1). -/ public def purity {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : ℂ := Matrix.trace (ρ * ρ) /-- The occupation probability `P_U(s) = Tr(U ρ U† |s⟩⟨s|)` of Sec. II A, i.e. the diagonal matrix element `(U ρ U†)_ss`. -/ public def bornProb {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) (U : Matrix (Fin d) (Fin d) ℂ) (s : Fin d) : ℂ := (U * ρ * Matrix.conjTranspose U) s s /-- The product `P_U(s) P_U(s')` of two occupation probabilities belonging to one and the same random unitary `U`, realized as a matrix element on the doubled space `h^⊗2`. -/ public def pairProb {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) (U : Matrix (Fin d) (Fin d) ℂ) (s s' : Fin d) : ℂ := twoCopy (U * ρ * Matrix.conjTranspose U) (s, s') (s, s') /-- `P_U(s) P_U(s')` is the product of the two Born probabilities (definitional)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.hamWeight_self",
+      "claims": [
+        "c001"
+      ],
+      "note": "The ensemble average `E_U[P_U(s) P_U(s')]` of a second-order cross-correlation over the finite ensemble `E` (the normalized sum over unitaries of Sec. II A and Eq. (21)). -/ public def pairAvg {d : ℕ} {E : Type} [Fintype E] (ρ : Matrix (Fin d) (Fin d) ℂ) (U : E → Matrix (Fin d) (Fin d) ℂ) (s s' : Fin d) : ℂ := (Fintype.card E : ℂ)⁻¹ * ∑ i ∈ Finset.univ, pairProb ρ (U i) s s' /-- The Hamming distance `D[s,s'] = #{i : s_i ≠ s'_i}` between two basis states of a chain of `n` qudits, as defined after Eq. (5). -/ public def hamDist {n d : ℕ} (s s' : Fin n → Fin d) : ℕ := (Finset.univ.filter (fun i => s i ≠ s' i)).card /-- The Hamming weight `(-d)^{-D[s,s']}` of Eq. (5), written as a product of local weights over the sites. -/ public def hamWeight {n : ℕ} (d : ℕ) (s s' : Fin n → Fin d) : ℂ := ∏ i, (if s i = s' i then 1 else -((d : ℂ))⁻¹) /-- The local Hamming weight `(-d)^{-D}` of a single `d`-level site. -/ public def wt (d : ℕ) (s s' : Fin d) : ℂ := if s = s' then 1 else -((d : ℂ))⁻¹ /-- On equal arguments the Hamming weight equals one."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.hamWeight_eq_pow",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (5): the Hamming weight is the exponential `(-d)^{-D[s,s']}` of the Hamming distance."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.renyi2_gt_iff",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (1): the second Rényi entropy `S₂ = -log₂ Tr(ρ²)` as a function of the purity. -/ public def renyi2 (P : ℝ) : ℝ := -(Real.log P / Real.log 2) /-- Eq. (2): `S₂` is strictly decreasing in the purity, hence `S₂(ρ_A) > S₂(ρ_A∪B)` is equivalent to `Tr(ρ_A²) < Tr(ρ_A∪B²)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.two_le_cast_ne_zero",
+      "claims": [
+        "c001"
+      ],
+      "note": "For `2 ≤ d` the complex cast of the local dimension is nonzero."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.two_le_cast_sq_sub_one_ne_zero",
+      "claims": [
+        "c001"
+      ],
+      "note": "For `2 ≤ d` the twirl denominator `d^2 - 1` is nonzero."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.twoCopy_mul",
+      "claims": [
+        "c001"
+      ],
+      "note": "The two-copy construction is multiplicative."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.twoCopy_conjTranspose",
+      "claims": [
+        "c001"
+      ],
+      "note": "The two-copy construction commutes with the adjoint."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.twoCopy_three_mul",
+      "claims": [
+        "c001"
+      ],
+      "note": "`U^⊗2 (ρ^⊗2) (U^⊗2)†` in terms of `U ρ U†`, the form in which the two-copy twirl is applied in the proof of Eq. (5)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.trace_twoCopy",
+      "claims": [
+        "c001"
+      ],
+      "note": "The trace of `ρ^⊗2` is the square of the trace of `ρ`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.swapOp_diag",
+      "claims": [
+        "c001"
+      ],
+      "note": "Diagonal matrix element of the swap operator of Eq. (16)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.trace_swap_twoCopy",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (3): `Tr(ρ^2) = Tr[S (ρ ⊗ ρ)]`, i.e. the purity is the expectation of the swap operator on two copies of `ρ`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.twoDesign_twirl",
+      "claims": [
+        "c001"
+      ],
+      "note": "The two-fold twirl `Φ^(2)` of Eq. (19), written in the equivalent `1`/`S` coefficient form: the coefficient of the identity `1 = W_(1)(2)` is `(Tr O - Tr(SO)/d)/(d²-1)` and the coefficient of the swap `S = W_(12)` is `(Tr(SO) - Tr O/d)/(d²-1)`. -/ public def twirlTwo {d : ℕ} (O : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ := (1 / ((d : ℂ) ^ 2 - 1)) • ((Matrix.trace O) • (1 : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) + (Matrix.trace (swapOp d * O)) • swapOp d - (((d : ℂ)⁻¹) * Matrix.trace O) • swapOp d - (((d : ℂ)⁻¹) * Matrix.trace (swapOp d * O)) • (1 : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)) /-- Eq. (21) with `k = 2`: a finite ensemble of unitaries is a unitary 2-design when its second-moment twirl `Φ_E^(2)` coincides with the Haar twirl `Φ^(2)` of Eq. (19). The roles of `U` and `U†` are interchanged with respect to Eq. (21); for a unitary ensemble the two conventions define the same average. -/ public def IsUnitaryTwoDesign {d : ℕ} {E : Type} [Fintype E] (U : E → Matrix (Fin d) (Fin d) ℂ) : Prop := ∀ O : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ, (Fintype.card E : ℂ)⁻¹ • (∑ i ∈ Finset.univ, twoCopy (U i) * O * Matrix.conjTranspose (twoCopy (U i))) = twirlTwo O /-- Eqs. (17), (19) and (21): the exact second-moment (twirl) identity for a finite unitary 2-design, `E_U[U^⊗2 O (U†)^⊗2] = Φ^(2)(O)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.pairAvg_eq_twirlTwo",
+      "claims": [
+        "c001"
+      ],
+      "note": "The cross-correlation `E_U[P_U(s) P_U(s')]` is the `((s,s'),(s,s'))` matrix element of the averaged two-copy state `E_U[U^⊗2 ρ^⊗2 (U†)^⊗2]`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.twirlTwo_pair_diag",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (19) evaluated on `O = ρ^⊗2` at a diagonal pair index `(s,s)` with `s = s'`: using `Tr(ρ^⊗2) = 1` and Eq. (3), the two coefficients become `1 - Tr(ρ²)/d` and `Tr(ρ²) - 1/d`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.twirlTwo_pair_off",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (19) evaluated on `O = ρ^⊗2` at an off-diagonal pair index `(s,s')` with `s ≠ s'`: the swap term vanishes and only the coefficient `1 - Tr(ρ²)/d` survives."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.pairAvg_eq_diag",
+      "claims": [
+        "c001"
+      ],
+      "note": "The diagonal cross-correlations `E_U[P_U(s)^2]` of a unitary 2-design in closed form."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.pairAvg_eq_off",
+      "claims": [
+        "c001"
+      ],
+      "note": "The off-diagonal cross-correlations `E_U[P_U(s) P_U(s')]` of a unitary 2-design in closed form."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.pairAvg_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "The closed form of a single second-order cross-correlation of a unitary 2-design (Eq. (19) with `O = ρ^⊗2`), written with an indicator for the diagonal."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Swap-operator purity Eq. (3), unitary 2-design twirl Eqs. (19), (21), and exact closed-form outcome probability cross-correlations.",
+      "boundary": "Proves two-copy algebra, swap purity Eq. (3), Rényi-2 monotonicity, and exact diagonal/off-diagonal 2-design probability cross-correlations; N-subsystem local-product inversion and finite-sample variance remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.pairProb_eq_bornProb_mul",
+          "coverage": "partial_support",
+          "note": "The two-fold copy `A^⊗2 = A ⊗ A` of a `d × d` matrix, as a matrix indexed by `Fin d × Fin d`, i.e. an operator on the doubled space `h^⊗2` of Sec. III A. -/ public def twoCopy {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ := Matrix.of fun p q => A p.1 q.1 * A p.2 q.2 /-- The swap operator `S = W_(1 2)` of Eq. (16) on `h^⊗2`, characterized by `S |s⟩|s'⟩ = |s'⟩|s⟩`. -/ public def swapOp (d : ℕ) : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ := Matrix.of fun p q => if q = (p.2, p.1) then 1 else 0 /-- The purity `Tr(ρ^2)` of Eq. (1). -/ public def purity {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : ℂ := Matrix.trace (ρ * ρ) /-- The occupation probability `P_U(s) = Tr(U ρ U† |s⟩⟨s|)` of Sec. II A, i.e. the diagonal matrix element `(U ρ U†)_ss`. -/ public def bornProb {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) (U : Matrix (Fin d) (Fin d) ℂ) (s : Fin d) : ℂ := (U * ρ * Matrix.conjTranspose U) s s /-- The product `P_U(s) P_U(s')` of two occupation probabilities belonging to one and the same random unitary `U`, realized as a matrix element on the doubled space `h^⊗2`. -/ public def pairProb {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) (U : Matrix (Fin d) (Fin d) ℂ) (s s' : Fin d) : ℂ := twoCopy (U * ρ * Matrix.conjTranspose U) (s, s') (s, s') /-- `P_U(s) P_U(s')` is the product of the two Born probabilities (definitional)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.hamWeight_self",
+          "coverage": "partial_support",
+          "note": "The ensemble average `E_U[P_U(s) P_U(s')]` of a second-order cross-correlation over the finite ensemble `E` (the normalized sum over unitaries of Sec. II A and Eq. (21)). -/ public def pairAvg {d : ℕ} {E : Type} [Fintype E] (ρ : Matrix (Fin d) (Fin d) ℂ) (U : E → Matrix (Fin d) (Fin d) ℂ) (s s' : Fin d) : ℂ := (Fintype.card E : ℂ)⁻¹ * ∑ i ∈ Finset.univ, pairProb ρ (U i) s s' /-- The Hamming distance `D[s,s'] = #{i : s_i ≠ s'_i}` between two basis states of a chain of `n` qudits, as defined after Eq. (5). -/ public def hamDist {n d : ℕ} (s s' : Fin n → Fin d) : ℕ := (Finset.univ.filter (fun i => s i ≠ s' i)).card /-- The Hamming weight `(-d)^{-D[s,s']}` of Eq. (5), written as a product of local weights over the sites. -/ public def hamWeight {n : ℕ} (d : ℕ) (s s' : Fin n → Fin d) : ℂ := ∏ i, (if s i = s' i then 1 else -((d : ℂ))⁻¹) /-- The local Hamming weight `(-d)^{-D}` of a single `d`-level site. -/ public def wt (d : ℕ) (s s' : Fin d) : ℂ := if s = s' then 1 else -((d : ℂ))⁻¹ /-- On equal arguments the Hamming weight equals one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.hamWeight_eq_pow",
+          "coverage": "partial_support",
+          "note": "Eq. (5): the Hamming weight is the exponential `(-d)^{-D[s,s']}` of the Hamming distance."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.renyi2_gt_iff",
+          "coverage": "partial_support",
+          "note": "Eq. (1): the second Rényi entropy `S₂ = -log₂ Tr(ρ²)` as a function of the purity. -/ public def renyi2 (P : ℝ) : ℝ := -(Real.log P / Real.log 2) /-- Eq. (2): `S₂` is strictly decreasing in the purity, hence `S₂(ρ_A) > S₂(ρ_A∪B)` is equivalent to `Tr(ρ_A²) < Tr(ρ_A∪B²)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.two_le_cast_ne_zero",
+          "coverage": "partial_support",
+          "note": "For `2 ≤ d` the complex cast of the local dimension is nonzero."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.two_le_cast_sq_sub_one_ne_zero",
+          "coverage": "partial_support",
+          "note": "For `2 ≤ d` the twirl denominator `d^2 - 1` is nonzero."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.twoCopy_mul",
+          "coverage": "partial_support",
+          "note": "The two-copy construction is multiplicative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.twoCopy_conjTranspose",
+          "coverage": "partial_support",
+          "note": "The two-copy construction commutes with the adjoint."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.twoCopy_three_mul",
+          "coverage": "partial_support",
+          "note": "`U^⊗2 (ρ^⊗2) (U^⊗2)†` in terms of `U ρ U†`, the form in which the two-copy twirl is applied in the proof of Eq. (5)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.trace_twoCopy",
+          "coverage": "partial_support",
+          "note": "The trace of `ρ^⊗2` is the square of the trace of `ρ`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.swapOp_diag",
+          "coverage": "partial_support",
+          "note": "Diagonal matrix element of the swap operator of Eq. (16)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.trace_swap_twoCopy",
+          "coverage": "partial_support",
+          "note": "Eq. (3): `Tr(ρ^2) = Tr[S (ρ ⊗ ρ)]`, i.e. the purity is the expectation of the swap operator on two copies of `ρ`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.twoDesign_twirl",
+          "coverage": "partial_support",
+          "note": "The two-fold twirl `Φ^(2)` of Eq. (19), written in the equivalent `1`/`S` coefficient form: the coefficient of the identity `1 = W_(1)(2)` is `(Tr O - Tr(SO)/d)/(d²-1)` and the coefficient of the swap `S = W_(12)` is `(Tr(SO) - Tr O/d)/(d²-1)`. -/ public def twirlTwo {d : ℕ} (O : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ := (1 / ((d : ℂ) ^ 2 - 1)) • ((Matrix.trace O) • (1 : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) + (Matrix.trace (swapOp d * O)) • swapOp d - (((d : ℂ)⁻¹) * Matrix.trace O) • swapOp d - (((d : ℂ)⁻¹) * Matrix.trace (swapOp d * O)) • (1 : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)) /-- Eq. (21) with `k = 2`: a finite ensemble of unitaries is a unitary 2-design when its second-moment twirl `Φ_E^(2)` coincides with the Haar twirl `Φ^(2)` of Eq. (19). The roles of `U` and `U†` are interchanged with respect to Eq. (21); for a unitary ensemble the two conventions define the same average. -/ public def IsUnitaryTwoDesign {d : ℕ} {E : Type} [Fintype E] (U : E → Matrix (Fin d) (Fin d) ℂ) : Prop := ∀ O : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ, (Fintype.card E : ℂ)⁻¹ • (∑ i ∈ Finset.univ, twoCopy (U i) * O * Matrix.conjTranspose (twoCopy (U i))) = twirlTwo O /-- Eqs. (17), (19) and (21): the exact second-moment (twirl) identity for a finite unitary 2-design, `E_U[U^⊗2 O (U†)^⊗2] = Φ^(2)(O)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.pairAvg_eq_twirlTwo",
+          "coverage": "partial_support",
+          "note": "The cross-correlation `E_U[P_U(s) P_U(s')]` is the `((s,s'),(s,s'))` matrix element of the averaged two-copy state `E_U[U^⊗2 ρ^⊗2 (U†)^⊗2]`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.twirlTwo_pair_diag",
+          "coverage": "partial_support",
+          "note": "Eq. (19) evaluated on `O = ρ^⊗2` at a diagonal pair index `(s,s)` with `s = s'`: using `Tr(ρ^⊗2) = 1` and Eq. (3), the two coefficients become `1 - Tr(ρ²)/d` and `Tr(ρ²) - 1/d`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.twirlTwo_pair_off",
+          "coverage": "partial_support",
+          "note": "Eq. (19) evaluated on `O = ρ^⊗2` at an off-diagonal pair index `(s,s')` with `s ≠ s'`: the swap term vanishes and only the coefficient `1 - Tr(ρ²)/d` survives."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.pairAvg_eq_diag",
+          "coverage": "partial_support",
+          "note": "The diagonal cross-correlations `E_U[P_U(s)^2]` of a unitary 2-design in closed form."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.pairAvg_eq_off",
+          "coverage": "partial_support",
+          "note": "The off-diagonal cross-correlations `E_U[P_U(s) P_U(s')]` of a unitary 2-design in closed form."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandMeas18.pairAvg_eq",
+          "coverage": "partial_support",
+          "note": "The closed form of a single second-order cross-correlation of a unitary 2-design (Eq. (19) with `O = ρ^⊗2`), written with an indicator for the diagonal."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "D",
+      "target": "Asymptotic scaling and convergence bounds claimed in the paper.",
+      "boundary": "Multi-qubit sample-complexity scaling of randomized-measurement purity estimation remains open."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The protocol uses Haar/2-design random unitaries without gate-count circuit bounds."
+    },
+    "resource": {
+      "rank": "D",
+      "target": "Measurement, sample, or classical-runtime resource bounds claimed in the paper.",
+      "boundary": "Number of random unitaries N_U and measurements per unitary N_M for target precision remain open."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "6b900d1e2bba5be5076c5c68b8976a8fc330301d",
+    "note": "Proves two-copy algebra, swap purity Eq. (3), Rényi-2 monotonicity, and exact diagonal/off-diagonal 2-design probability cross-correlations; N-subsystem local-product inversion and finite-sample variance remain open."
+  }
+}

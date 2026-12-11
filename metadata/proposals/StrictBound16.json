@@ -1,0 +1,105 @@
+{
+  "paper_id": "1605.02109v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1605.02109v1",
+    "sha256": "29fe63ed7ce311a8ed1218a8612d5ba4eafac58cf42f0af296e0079fdc5773bf"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Secs. II–IV A, Definitions 1–2 (Eqs. 1–2), Corollary 1 (Eq. 5), Eqs. (11), (16)–(19), and Carmeli-style kernel inertia criterion",
+      "statement": "Measurement-map linearity and tracelessness of POVM kernels, hierarchy and monotonicity of rank-r strict completeness Definitions 1–2, Corollary 1 Eq. (5) feasible-set uniqueness, PSD difference split Eqs. (16)–(19) and Schur-complement block additivity Eq. (18), dimension bound k ≤ matRank X from a k-dimensional positive-definite subspace, and sufficiency of the kernel negative-definite inertia criterion (n_-(X) ≥ r + 1 on nonzero Ker(E)) for rank-r strict completeness.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StrictBound16.quad_sub",
+          "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
+          "statement": "theorem quad_sub : ∀ {d : Type u_1} [inst : Fintype d] (X Y : Matrix d d ℝ) (v : d → ℝ),\n  QatlibQuantumMeasurement.Papers.StrictBound16.quad (X - Y) v =\n    QatlibQuantumMeasurement.Papers.StrictBound16.quad X v - QatlibQuantumMeasurement.Papers.StrictBound16.quad Y v",
+          "note": "Data of a measurement with outcome set `m`: one matrix per outcome. -/ public structure POVMData (d m : Type*) where /-- The effect attached to each outcome. -/ effect : m → Matrix d d ℝ /-- The quadratic form `v ⬝ᵥ X.mulVec v` of a real matrix, written as an explicit sum. -/ public def quad {d : Type*} [Fintype d] (X : Matrix d d ℝ) (v : d → ℝ) : ℝ := ∑ i, v i * (X.mulVec v) i /-- Symmetry of a real matrix, `Xᵀ = X` (the real form of hermiticity). -/ public def IsSymmMat {d : Type*} (X : Matrix d d ℝ) : Prop := Matrix.transpose X = X /-- Positive semidefiniteness: symmetry plus nonnegativity of the quadratic form. -/ public def IsPSD {d : Type*} [Fintype d] (X : Matrix d d ℝ) : Prop := IsSymmMat X ∧ ∀ v : d → ℝ, 0 ≤ quad X v /-- The measurement map `M_E[X]_μ = Tr(E_μ X)` of Sec. II. -/ public def measurementMap {d m : Type*} [Fintype d] (E : POVMData d m) (X : Matrix d d ℝ) : m → ℝ := fun μ => (E.effect μ * X).trace /-- A POVM: positive semidefinite effects that sum to the identity (Sec. II). -/ public def IsPOVM {d m : Type*} [Fintype d] [DecidableEq d] [Fintype m] (E : POVMData d m) : Prop := (∀ μ, IsPSD (E.effect μ)) ∧ ∑ μ, E.effect μ = 1 /-- The kernel `Ker(E) = {X : M_E[X] = 0}` of the measurement map (Sec. II). -/ public def InKernel {d m : Type*} [Fintype d] (E : POVMData d m) (X : Matrix d d ℝ) : Prop := ∀ μ, measurementMap E X μ = 0 /-- The rank of a real matrix, as the dimension of the span of the image of `X.mulVec`. -/ public noncomputable def matRank {d : Type*} [Fintype d] (X : Matrix d d ℝ) : ℕ := Module.finrank ℝ (Submodule.span ℝ (Set.range X.mulVec)) /-- `X` has a `k`-dimensional negative-definite subspace, i.e. `n₋(X) ≥ k` in the sense of Carmeli et al.: there is an injective `d × k` matrix `V` on which the quadratic form of `X` is everywhere negative. -/ public def HasNegDefSubspace {d : Type*} [Fintype d] (X : Matrix d d ℝ) (k : ℕ) : Prop := ∃ V : Matrix d (Fin k) ℝ, Function.Injective V.mulVec ∧ ∀ y : Fin k → ℝ, y ≠ 0 → quad X (V.mulVec y) < 0 /-- `X` has a `k`-dimensional positive-definite subspace, i.e. `n₊(X) ≥ k`. -/ public def HasPosDefSubspace {d : Type*} [Fintype d] (X : Matrix d d ℝ) (k : ℕ) : Prop := ∃ V : Matrix d (Fin k) ℝ, Function.Injective V.mulVec ∧ ∀ y : Fin k → ℝ, y ≠ 0 → 0 < quad X (V.mulVec y) /-- Definition 1 of Sec. II, Eq. (1): rank-`r` completeness. Two positive semidefinite matrices of rank `≤ r` with the same measurement vector coincide. -/ public def IsRankRComplete {d m : Type*} [Fintype d] (E : POVMData d m) (r : ℕ) : Prop := ∀ X₁ X₂ : Matrix d d ℝ, IsPSD X₁ → IsPSD X₂ → matRank X₁ ≤ r → matRank X₂ ≤ r → measurementMap E X₁ = measurementMap E X₂ → X₁ = X₂ /-- Definition 2 of Sec. II, Eq. (2): rank-`r` strict completeness. A positive semidefinite matrix of rank `≤ r` is determined among *all* positive semidefinite matrices by its measurement vector. -/ public def IsRankRStrictlyComplete {d m : Type*} [Fintype d] (E : POVMData d m) (r : ℕ) : Prop := ∀ X₁ X₂ : Matrix d d ℝ, IsPSD X₁ → IsPSD X₂ → matRank X₁ ≤ r → measurementMap E X₁ = measurementMap E X₂ → X₁ = X₂ /-- The kernel condition of Carmeli et al. (Sec. II, paragraph following Definition 2): every nonzero symmetric element of `Ker(E)` has at least `r + 1` negative and at least `r + 1` positive directions. -/ public def HasStrictKernelProperty {d m : Type*} [Fintype d] (E : POVMData d m) (r : ℕ) : Prop := ∀ X : Matrix d d ℝ, IsSymmMat X → InKernel E X → X ≠ 0 → HasNegDefSubspace X (r + 1) ∧ HasPosDefSubspace X (r + 1) /-- The Schur complement `M/A = C - B A⁻¹ Bᵀ` of the block matrix `[[A, Bᵀ], [B, C]]`, Eq. (11) of Sec. IV A. -/ public noncomputable def schurComplement {d : Type*} [Fintype d] [DecidableEq d] (A B C : Matrix d d ℝ) : Matrix d d ℝ := C - B * A⁻¹ * Matrix.transpose B /-- The quadratic form is additive in the matrix: `quad (X - Y) v = quad X v - quad Y v`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StrictBound16.measurementMap_sub",
+          "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
+          "statement": "theorem measurementMap_sub : ∀ {d : Type u_1} {m : Type u_2} [inst : Fintype d] (E : QatlibQuantumMeasurement.Papers.StrictBound16.POVMData d m)\n  (X Y : Matrix d d ℝ),\n  QatlibQuantumMeasurement.Papers.StrictBound16.measurementMap E (X - Y) =\n    QatlibQuantumMeasurement.Papers.StrictBound16.measurementMap E X -\n      QatlibQuantumMeasurement.Papers.StrictBound16.measurementMap E Y",
+          "note": "The measurement map of Sec. II is additive on matrices: `M_E[X - Y] = M_E[X] - M_E[Y]`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StrictBound16.inKernel_sub_of_measurementMap_eq",
+          "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
+          "statement": "theorem inKernel_sub_of_measurementMap_eq : ∀ {d : Type u_1} {m : Type u_2} [inst : Fintype d] (E : QatlibQuantumMeasurement.Papers.StrictBound16.POVMData d m)\n  {X Y : Matrix d d ℝ},\n  QatlibQuantumMeasurement.Papers.StrictBound16.measurementMap E X =\n      QatlibQuantumMeasurement.Papers.StrictBound16.measurementMap E Y →\n    QatlibQuantumMeasurement.Papers.StrictBound16.InKernel E (X - Y)",
+          "note": "Equal measurement vectors define a kernel element, as in the alternative formulation of Definition 1 in Sec. II: the difference `Δ = X - Y` lies in `Ker(E)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StrictBound16.trace_eq_zero_of_mem_kernel",
+          "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
+          "statement": "theorem trace_eq_zero_of_mem_kernel : ∀ {d : Type u_1} {m : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] [inst_2 : Fintype m]\n  (E : QatlibQuantumMeasurement.Papers.StrictBound16.POVMData d m),\n  QatlibQuantumMeasurement.Papers.StrictBound16.IsPOVM E →\n    ∀ {X : Matrix d d ℝ}, QatlibQuantumMeasurement.Papers.StrictBound16.InKernel E X → X.trace = 0",
+          "note": "Sec. II, immediately after the definition of `Ker(E)`: every element of the kernel of a POVM is traceless, because the POVM elements sum to the identity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StrictBound16.strictlyComplete_implies_complete",
+          "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
+          "statement": "theorem strictlyComplete_implies_complete : ∀ {d : Type u_1} {m : Type u_2} [inst : Fintype d] (E : QatlibQuantumMeasurement.Papers.StrictBound16.POVMData d m)\n  (r : ℕ),\n  QatlibQuantumMeasurement.Papers.StrictBound16.IsRankRStrictlyComplete E r →\n    QatlibQuantumMeasurement.Papers.StrictBound16.IsRankRComplete E r",
+          "note": "Definition 2 implies Definition 1 of Sec. II: rank-`r` strict completeness implies rank-`r` completeness."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StrictBound16.strictlyComplete_mono",
+          "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
+          "statement": "theorem strictlyComplete_mono : ∀ {d : Type u_1} {m : Type u_2} [inst : Fintype d] (E : QatlibQuantumMeasurement.Papers.StrictBound16.POVMData d m)\n  {r r' : ℕ},\n  r' ≤ r →\n    QatlibQuantumMeasurement.Papers.StrictBound16.IsRankRStrictlyComplete E r →\n      QatlibQuantumMeasurement.Papers.StrictBound16.IsRankRStrictlyComplete E r'",
+          "note": "Rank-`r` strict completeness of Definition 2 is monotone in `r`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StrictBound16.eq_of_strictlyComplete",
+          "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
+          "statement": "theorem eq_of_strictlyComplete : ∀ {d : Type u_1} {m : Type u_2} [inst : Fintype d] (E : QatlibQuantumMeasurement.Papers.StrictBound16.POVMData d m)\n  (r : ℕ),\n  QatlibQuantumMeasurement.Papers.StrictBound16.IsRankRStrictlyComplete E r →\n    ∀ {ρ X : Matrix d d ℝ},\n      QatlibQuantumMeasurement.Papers.StrictBound16.IsPSD ρ →\n        QatlibQuantumMeasurement.Papers.StrictBound16.IsPSD X →\n          QatlibQuantumMeasurement.Papers.StrictBound16.matRank ρ ≤ r →\n            QatlibQuantumMeasurement.Papers.StrictBound16.measurementMap E ρ =\n                QatlibQuantumMeasurement.Papers.StrictBound16.measurementMap E X →\n              X = ρ",
+          "note": "Corollary 1 (uniqueness), Eq. (5) of Sec. III: for a rank-`r` strictly-complete POVM the feasible set `{X : M_E[X] = M_E[ρ], X ≥ 0}` consists of `ρ` alone, so every convex program of the form of Eqs. (3) and (4) returns `ρ`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StrictBound16.eq_of_mem_kernel_of_psd_split",
+          "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
+          "statement": "theorem eq_of_mem_kernel_of_psd_split : ∀ {d : Type u_1} {m : Type u_2} [inst : Fintype d] (E : QatlibQuantumMeasurement.Papers.StrictBound16.POVMData d m)\n  (r : ℕ),\n  QatlibQuantumMeasurement.Papers.StrictBound16.IsRankRStrictlyComplete E r →\n    ∀ {P N : Matrix d d ℝ},\n      QatlibQuantumMeasurement.Papers.StrictBound16.IsPSD P →\n        QatlibQuantumMeasurement.Papers.StrictBound16.IsPSD N →\n          QatlibQuantumMeasurement.Papers.StrictBound16.matRank N ≤ r →\n            QatlibQuantumMeasurement.Papers.StrictBound16.InKernel E (P - N) → P = N",
+          "note": "Sec. IV A, Eqs. (16)--(19): if `P - N ∈ Ker(E)` with `P`, `N` positive semidefinite and `matRank N ≤ r`, then a rank-`r` strictly-complete POVM forces `P = N`; the difference `σ - ρ` of two PSD matrices with the same measurement vector has no bounded-rank negative part."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StrictBound16.schurComplement_add_block",
+          "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
+          "statement": "theorem schurComplement_add_block : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (A B C V : Matrix d d ℝ),\n  QatlibQuantumMeasurement.Papers.StrictBound16.schurComplement A B (C + V) =\n    QatlibQuantumMeasurement.Papers.StrictBound16.schurComplement A B C + V",
+          "note": "Sec. IV A, Eq. (18): the Schur complement of the block matrix `[[A, Bᵀ], [B, C + V]]` is `C + V - B A⁻¹ Bᵀ = (C - B A⁻¹ Bᵀ) + V`, i.e. `σ/A = ρ/A + V`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StrictBound16.le_matRank_of_posDef_on_range",
+          "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
+          "statement": "theorem le_matRank_of_posDef_on_range : ∀ {d : Type u_1} [inst : Fintype d] {X : Matrix d d ℝ} {k : ℕ} {V : Matrix d (Fin k) ℝ},\n  Function.Injective V.mulVec →\n    (∀ (y : Fin k → ℝ), y ≠ 0 → 0 < QatlibQuantumMeasurement.Papers.StrictBound16.quad X (V.mulVec y)) →\n      k ≤ QatlibQuantumMeasurement.Papers.StrictBound16.matRank X",
+          "note": "Dimension count behind the inertia criterion of Sec. II: if the quadratic form of `X` is positive on the image of an injective `d × k` matrix `V`, then `k ≤ matRank X`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StrictBound16.strictlyComplete_of_negDefKernel",
+          "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
+          "statement": "theorem strictlyComplete_of_negDefKernel : ∀ {d : Type u_1} {m : Type u_2} [inst : Fintype d] (E : QatlibQuantumMeasurement.Papers.StrictBound16.POVMData d m)\n  (r : ℕ),\n  (∀ (X : Matrix d d ℝ),\n      QatlibQuantumMeasurement.Papers.StrictBound16.IsSymmMat X →\n        QatlibQuantumMeasurement.Papers.StrictBound16.InKernel E X →\n          X ≠ 0 → QatlibQuantumMeasurement.Papers.StrictBound16.HasNegDefSubspace X (r + 1)) →\n    QatlibQuantumMeasurement.Papers.StrictBound16.IsRankRStrictlyComplete E r",
+          "note": "Sufficiency half of the kernel/inertia criterion of Sec. II (Carmeli et al.): if every nonzero symmetric element of `Ker(E)` has at least `r + 1` negative directions, then `E` is rank-`r` strictly complete in the sense of Definition 2, Eq. (2)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StrictBound16.strictlyComplete_of_strictKernelProperty",
+          "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
+          "statement": "theorem strictlyComplete_of_strictKernelProperty : ∀ {d : Type u_1} {m : Type u_2} [inst : Fintype d] (E : QatlibQuantumMeasurement.Papers.StrictBound16.POVMData d m)\n  (r : ℕ),\n  QatlibQuantumMeasurement.Papers.StrictBound16.HasStrictKernelProperty E r →\n    QatlibQuantumMeasurement.Papers.StrictBound16.IsRankRStrictlyComplete E r",
+          "note": "The two-sided kernel condition `HasStrictKernelProperty` of Sec. II implies rank-`r` strict completeness (Definition 2): the negative-definite half already suffices."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Secs. II, IV B–V, necessity of the inertia criterion and explicit strictly-complete POVM constructions",
+      "statement": "Necessity direction of the kernel inertia criterion, complex Hermitian spectral decomposition version, and explicit minimal strictly-complete measurement families.",
+      "status": "open",
+      "gap": "Necessity half of the kernel inertia criterion, complex Hermitian spectral extension, and explicit minimal strictly-complete POVM constructions remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local build, lint, axiom audit, and Wave04C01Consumer.lean passed at Lean commit 6b900d1e2bba5be5076c5c68b8976a8fc330301d; awaiting combined candidate CI run on work/c01-wave-04."
+  }
+}

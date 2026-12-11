@@ -1,0 +1,153 @@
+{
+  "paper_id": "0903.3249v1",
+  "source": {
+    "url": "https://arxiv.org/abs/0903.3249v1",
+    "sha256": "00f754f1bc51fcb8ca1494e033ed92cd05b87396fe0dbe12159e365084e55dc4"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Secs. II–III, Lemma 1 (Eq. 2), Proposition 1 (Eqs. 3–5), and Eq. (6)",
+      "statement": "Block partial-trace formula Lemma 1 Eq. (2) and trace preservation, Proposition 1 Eqs. (3)–(4) computing Bob's unnormalized post-selected state ∑_{m,n} α_m α_n^* A_{nm} and normalization scalar ∑_{m,n} α_m α_n^* (ρ_A)_{nm}, tensor-product Hilbert–Schmidt contraction factorization Eq. (6), and bipartite dual-frame reconstruction ρ = ∑_{i,j} Tr((A_i ⊗ B_j) ρ) (A'_i ⊗ B'_j) with completeness.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.sum_sum_swap",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem sum_sum_swap : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} {δ : Type u_4} [inst : Fintype α] [inst_1 : Fintype β]\n  [inst_2 : Fintype γ] [inst_3 : Fintype δ] (f : α → β → γ → δ → ℂ),\n  ∑ a, ∑ b, ∑ c, ∑ d, f a b c d = ∑ a, ∑ c, ∑ b, ∑ d, f a b c d",
+          "note": "Reindexing step used in the proof of Eq. (6) of 0903.3249v1: in a fourfold finite sum the two middle indices can be exchanged."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.sum_rotate",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem sum_rotate : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : Fintype γ]\n  (g : α → β → γ → ℂ), ∑ a, ∑ b, ∑ c, g a b c = ∑ b, ∑ c, ∑ a, g a b c",
+          "note": "Reindexing step used in the proof of Eq. (3) of 0903.3249v1: a threefold finite sum can be rotated cyclically."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.mtrace_eq_trace",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem mtrace_eq_trace : ∀ {m : Type u_1} [inst : Fintype m] (M : Matrix m m ℂ), QatlibQuantumMeasurement.Papers.LocalProj09.mtrace M = M.trace",
+          "note": "The matrix trace `Tr M = ∑ i, M i i`, used for the bipartite-state equations (2)-(4) of 0903.3249v1. -/ public def mtrace {m : Type*} [Fintype m] (M : Matrix m m ℂ) : ℂ := ∑ i, M i i /-- The formal trace `mtrace` is Mathlib's `Matrix.trace` (Eq. (2) of 0903.3249v1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.partialTraceB_apply",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem partialTraceB_apply : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype κ] (ρ : Matrix (ι × κ) (ι × κ) ℂ) (i j : ι),\n  QatlibQuantumMeasurement.Papers.LocalProj09.partialTraceB ρ i j = ∑ ν, ρ (i, ν) (j, ν)",
+          "note": "The `κ × κ` submatrix `A i j` of a bipartite state `ρ` in the computational basis of Eq. (1) of 0903.3249v1. -/ public def block {ι κ : Type*} (ρ : Matrix (ι × κ) (ι × κ) ℂ) (i j : ι) : Matrix κ κ ℂ := fun a b => ρ (i, a) (j, b) /-- Alice's reduced density matrix `ρA = Tr_B ρ` of Eq. (2) of 0903.3249v1: the `(i, j)` entry is the trace of the submatrix `A i j`. -/ public def partialTraceB {ι κ : Type*} [Fintype κ] (ρ : Matrix (ι × κ) (ι × κ) ℂ) : Matrix ι ι ℂ := fun i j => mtrace (block ρ i j) /-- Lemma 1 of 0903.3249v1, Eq. (2): the `(i, j)` entry of Alice's reduced state is `∑ ν, ρ (i, ν) (j, ν)`, i.e. the trace of the submatrix `A i j`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.trace_partialTraceB",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem trace_partialTraceB : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] (ρ : Matrix (ι × κ) (ι × κ) ℂ),\n  QatlibQuantumMeasurement.Papers.LocalProj09.mtrace (QatlibQuantumMeasurement.Papers.LocalProj09.partialTraceB ρ) =\n    QatlibQuantumMeasurement.Papers.LocalProj09.mtrace ρ",
+          "note": "Lemma 1 of 0903.3249v1: the partial trace over Bob preserves the trace, `Tr ρA = Tr ρ`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.partialTraceA_projApply",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem partialTraceA_projApply : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] (ρ : Matrix (ι × κ) (ι × κ) ℂ) (α : ι → ℂ),\n  QatlibQuantumMeasurement.Papers.LocalProj09.partialTraceA\n      (QatlibQuantumMeasurement.Papers.LocalProj09.projApply α ρ) =\n    QatlibQuantumMeasurement.Papers.LocalProj09.postStateNum ρ α",
+          "note": "The rank-one projector `|ψ⟩⟨ψ|`, with `|ψ⟩ = ∑ m, α m • |m⟩`, on Alice's subsystem (Proposition 1 of 0903.3249v1). -/ public def proj {ι : Type*} (α : ι → ℂ) : Matrix ι ι ℂ := fun m n => α m * star (α n) /-- The action of `P_|ψ⟩ ⊗ I_B` on the bipartite matrix `ρ`, written out in the computational basis: `((P ⊗ I) ρ) (μ, b) (ν, c) = ∑ ν', P μ ν' * ρ (ν', b) (ν, c)` (Proposition 1 of 0903.3249v1). -/ public def projApply {ι κ : Type*} [Fintype ι] (α : ι → ℂ) (ρ : Matrix (ι × κ) (ι × κ) ℂ) : Matrix (ι × κ) (ι × κ) ℂ := fun x y => ∑ ν : ι, proj α x.1 ν * ρ (ν, x.2) y /-- Partial trace over Alice: `(Tr_A M) a b = ∑ ν, M (ν, a) (ν, b)` (Proposition 1 of 0903.3249v1). -/ public def partialTraceA {ι κ : Type*} [Fintype ι] (M : Matrix (ι × κ) (ι × κ) ℂ) : Matrix κ κ ℂ := fun a b => ∑ ν : ι, M (ν, a) (ν, b) /-- The numerator `∑ m n, α m α n* A n m` of Bob's post-selected state in Proposition 1, Eq. (3)-(4) of 0903.3249v1. -/ public def postStateNum {ι κ : Type*} [Fintype ι] [Fintype κ] (ρ : Matrix (ι × κ) (ι × κ) ℂ) (α : ι → ℂ) : Matrix κ κ ℂ := ∑ m : ι, ∑ n : ι, (α m * star (α n)) • block ρ n m /-- The denominator `∑ m n, α m α n* (ρA) n m` of Bob's post-selected state in Proposition 1, Eq. (3)-(5) of 0903.3249v1. -/ public def postStateDen {ι κ : Type*} [Fintype ι] [Fintype κ] (ρ : Matrix (ι × κ) (ι × κ) ℂ) (α : ι → ℂ) : ℂ := ∑ m : ι, ∑ n : ι, α m * star (α n) * partialTraceB ρ n m /-- Proposition 1 of 0903.3249v1, Eq. (4): the partial trace over Alice of `(P_|ψ⟩ ⊗ I) ρ` is `∑ m n, α m α n* A n m`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.trace_postStateNum",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem trace_postStateNum : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] (ρ : Matrix (ι × κ) (ι × κ) ℂ) (α : ι → ℂ),\n  QatlibQuantumMeasurement.Papers.LocalProj09.mtrace (QatlibQuantumMeasurement.Papers.LocalProj09.postStateNum ρ α) =\n    QatlibQuantumMeasurement.Papers.LocalProj09.postStateDen ρ α",
+          "note": "Proposition 1 of 0903.3249v1, Eq. (3): the trace of the numerator `∑ m n, α m α n* A n m` of the post-selected state equals the scalar `∑ m n, α m α n* (ρA) n m`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.postStateDen_smul_normalized",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem postStateDen_smul_normalized : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] (ρ : Matrix (ι × κ) (ι × κ) ℂ) (α : ι → ℂ),\n  QatlibQuantumMeasurement.Papers.LocalProj09.postStateDen ρ α ≠ 0 →\n    QatlibQuantumMeasurement.Papers.LocalProj09.postStateDen ρ α •\n        (QatlibQuantumMeasurement.Papers.LocalProj09.postStateDen ρ α)⁻¹ •\n          QatlibQuantumMeasurement.Papers.LocalProj09.postStateNum ρ α =\n      QatlibQuantumMeasurement.Papers.LocalProj09.postStateNum ρ α",
+          "note": "Proposition 1 of 0903.3249v1, Eq. (3): Bob's normalized post-selected state `ρB = D⁻¹ • N`, where `N = ∑ m n, α m α n* A n m` and `D = ∑ m n, α m α n* (ρA) n m`, satisfies `D • ρB = N`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.hsPair_apply",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem hsPair_apply : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] (M N : Matrix m n ℂ),\n  QatlibQuantumMeasurement.Papers.LocalProj09.hsPair M N = ∑ x, ∑ y, star (M y x) * N y x",
+          "note": "The Hilbert–Schmidt pairing `⟨M, N⟩ = Tr(M† N) = ∑ x y, M y x* * N y x`; it is the coefficient of the tomographic expansion of Eq. (6) of 0903.3249v1. -/ public def hsPair {m n : Type*} [Fintype m] [Fintype n] (M N : Matrix m n ℂ) : ℂ := ∑ x, ∑ y, star (M y x) * N y x /-- Entry form of the Hilbert–Schmidt pairing used for the coefficients of Eq. (6) of 0903.3249v1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.hsPair_eq_mtrace",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem hsPair_eq_mtrace : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] (M N : Matrix m n ℂ),\n  QatlibQuantumMeasurement.Papers.LocalProj09.hsPair M N =\n    QatlibQuantumMeasurement.Papers.LocalProj09.mtrace (M.conjTranspose * N)",
+          "note": "The Hilbert–Schmidt pairing is `Tr(M† N)`, Eq. (6) of 0903.3249v1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.hsPair_eq_trace",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem hsPair_eq_trace : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] (M N : Matrix m n ℂ),\n  QatlibQuantumMeasurement.Papers.LocalProj09.hsPair M N = (M.conjTranspose * N).trace",
+          "note": "The Hilbert–Schmidt pairing is `Tr(M† N)` for Mathlib's matrix trace, Eq. (6) of 0903.3249v1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.tensorOp_apply",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem tensorOp_apply : ∀ {ι : Type u_1} {κ : Type u_2} (A : Matrix ι ι ℂ) (B : Matrix κ κ ℂ) (i j : ι) (a b : κ),\n  QatlibQuantumMeasurement.Papers.LocalProj09.tensorOp A B (i, a) (j, b) = A i j * B a b",
+          "note": "The Kronecker product `A ⊗ B` of single-party operators in the computational basis ordering of Eq. (1) of 0903.3249v1. -/ public def tensorOp {ι κ : Type*} (A : Matrix ι ι ℂ) (B : Matrix κ κ ℂ) : Matrix (ι × κ) (ι × κ) ℂ := fun x y => A x.1 y.1 * B x.2 y.2 /-- Entry form of the Kronecker product, Eq. (1) of 0903.3249v1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.tensorOp_conjTranspose",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem tensorOp_conjTranspose : ∀ {ι : Type u_1} {κ : Type u_2} (A : Matrix ι ι ℂ) (B : Matrix κ κ ℂ),\n  (QatlibQuantumMeasurement.Papers.LocalProj09.tensorOp A B).conjTranspose =\n    QatlibQuantumMeasurement.Papers.LocalProj09.tensorOp A.conjTranspose B.conjTranspose",
+          "note": "The Kronecker product of Hermitian operators is Hermitian; this passes from the Hilbert–Schmidt form to the trace form of Eq. (6) of 0903.3249v1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.hsPair_tensorOp",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem hsPair_tensorOp : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] (A : Matrix ι ι ℂ) (B : Matrix κ κ ℂ)\n  (ρ : Matrix (ι × κ) (ι × κ) ℂ),\n  QatlibQuantumMeasurement.Papers.LocalProj09.hsPair (QatlibQuantumMeasurement.Papers.LocalProj09.tensorOp A B) ρ =\n    QatlibQuantumMeasurement.Papers.LocalProj09.hsPair A\n      (QatlibQuantumMeasurement.Papers.LocalProj09.partialContract B ρ)",
+          "note": "Partial contraction of a bipartite state with a single-party operator `B`: `(X B ρ) u v = ∑ r s, B s r* * ρ (u, s) (v, r)`. It is the single-party matrix whose Hilbert–Schmidt coefficient with `A` gives the bipartite coefficient `Tr((A ⊗ B) ρ)` of Eq. (6) of 0903.3249v1. -/ public def partialContract {ι κ : Type*} [Fintype κ] (B : Matrix κ κ ℂ) (ρ : Matrix (ι × κ) (ι × κ) ℂ) : Matrix ι ι ℂ := fun u v => ∑ r : κ, ∑ s : κ, star (B s r) * ρ (u, s) (v, r) /-- Eq. (6) of 0903.3249v1: the tomographic coefficient `Tr((A ⊗ B) ρ)` factorizes as the single-party coefficient of `A` with the partial contraction `X B ρ`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.hsPair_eq_mtrace_of_hermitian",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem hsPair_eq_mtrace_of_hermitian : ∀ {m : Type u_1} [inst : Fintype m] (M N : Matrix m m ℂ),\n  M.conjTranspose = M →\n    QatlibQuantumMeasurement.Papers.LocalProj09.hsPair M N = QatlibQuantumMeasurement.Papers.LocalProj09.mtrace (M * N)",
+          "note": "Eq. (6) of 0903.3249v1: the trace form of the tensor factorization, `Tr((A ⊗ B) ρ) = Tr(A (X B ρ))` for Hermitian `A`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.dualFrame_apply",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem dualFrame_apply : ∀ {ι : Type u_1} {σ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype σ] {A A' : σ → Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Papers.LocalProj09.IsDualFrame A A' →\n    ∀ (X : Matrix ι ι ℂ) (m n : ι), ∑ i, QatlibQuantumMeasurement.Papers.LocalProj09.hsPair (A i) X * A' i m n = X m n",
+          "note": "The family `{A i}` with dual family `{A' i}` is a dual frame for the single-party operator space, Eq. (6) of 0903.3249v1: every operator `X` satisfies `X = ∑ i, Tr((A i)† X) • A' i`. -/ public def IsDualFrame {ι σ : Type*} [Fintype ι] [Fintype σ] (A A' : σ → Matrix ι ι ℂ) : Prop := ∀ X : Matrix ι ι ℂ, ∑ i : σ, hsPair (A i) X • A' i = X /-- Entry form of the dual-frame reconstruction identity, Eq. (6) of 0903.3249v1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.dualFrame_entry_mul",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem dualFrame_entry_mul : ∀ {ι : Type u_1} {σ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype σ] {A A' : σ → Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Papers.LocalProj09.IsDualFrame A A' →\n    ∀ (X : Matrix ι ι ℂ) (m n : ι) (c : ℂ),\n      ∑ i, QatlibQuantumMeasurement.Papers.LocalProj09.hsPair (A i) X * (A' i m n * c) = X m n * c",
+          "note": "The dual-frame identity of Eq. (6) of 0903.3249v1 with an extra scalar factor, used to multiply through the reconstruction sum."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.reconstruct_of_dualFrames",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem reconstruct_of_dualFrames : ∀ {ι : Type u_1} {κ : Type u_2} {σ : Type u_3} {τ : Type u_4} [inst : Fintype ι] [inst_1 : Fintype κ]\n  [inst_2 : Fintype σ] [inst_3 : Fintype τ] (A A' : σ → Matrix ι ι ℂ) (B B' : τ → Matrix κ κ ℂ),\n  QatlibQuantumMeasurement.Papers.LocalProj09.IsDualFrame A A' →\n    QatlibQuantumMeasurement.Papers.LocalProj09.IsDualFrame B B' →\n      ∀ (ρ : Matrix (ι × κ) (ι × κ) ℂ),\n        ∑ p,\n            QatlibQuantumMeasurement.Papers.LocalProj09.hsPair\n                (QatlibQuantumMeasurement.Papers.LocalProj09.tensorOp (A p.1) (B p.2)) ρ •\n              QatlibQuantumMeasurement.Papers.LocalProj09.tensorOp (A' p.1) (B' p.2) =\n          ρ",
+          "note": "The local-projection reconstruction theorem of 0903.3249v1 (Sec. II-III, Eq. (6)): if `{A i}` and `{A' i}` are dual frames of Alice's operator space and `{B j}`, `{B' j}` are dual frames of Bob's, then the tensor products `{A i ⊗ B j}` form a complete tomographic frame with dual frame `{A' i ⊗ B' j}`, and every bipartite state `ρ` is reconstructed from the local statistics `Tr((A i ⊗ B j) ρ)` as `ρ = ∑ i j, Tr((A i ⊗ B j) ρ) • (A' i ⊗ B' j)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.reconstruct_of_dualFrames_trace",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem reconstruct_of_dualFrames_trace : ∀ {ι : Type u_1} {κ : Type u_2} {σ : Type u_3} {τ : Type u_4} [inst : Fintype ι] [inst_1 : Fintype κ]\n  [inst_2 : Fintype σ] [inst_3 : Fintype τ] (A A' : σ → Matrix ι ι ℂ) (B B' : τ → Matrix κ κ ℂ),\n  QatlibQuantumMeasurement.Papers.LocalProj09.IsDualFrame A A' →\n    QatlibQuantumMeasurement.Papers.LocalProj09.IsDualFrame B B' →\n      (∀ (i : σ), (A i).conjTranspose = A i) →\n        (∀ (j : τ), (B j).conjTranspose = B j) →\n          ∀ (ρ : Matrix (ι × κ) (ι × κ) ℂ),\n            ∑ p,\n                QatlibQuantumMeasurement.Papers.LocalProj09.mtrace\n                    (QatlibQuantumMeasurement.Papers.LocalProj09.tensorOp (A p.1) (B p.2) * ρ) •\n                  QatlibQuantumMeasurement.Papers.LocalProj09.tensorOp (A' p.1) (B' p.2) =\n              ρ",
+          "note": "The local-projection reconstruction theorem of 0903.3249v1 in the trace form stated in the paper, `ρ = ∑ i j, Tr((A i ⊗ B j) ρ) • (A' i ⊗ B' j)`, for Hermitian local families."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalProj09.eq_zero_of_forall_hsPair_eq_zero",
+          "module": "QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection",
+          "statement": "theorem eq_zero_of_forall_hsPair_eq_zero : ∀ {ι : Type u_1} {κ : Type u_2} {σ : Type u_3} {τ : Type u_4} [inst : Fintype ι] [inst_1 : Fintype κ]\n  [inst_2 : Fintype σ] [inst_3 : Fintype τ] (A A' : σ → Matrix ι ι ℂ) (B B' : τ → Matrix κ κ ℂ),\n  QatlibQuantumMeasurement.Papers.LocalProj09.IsDualFrame A A' →\n    QatlibQuantumMeasurement.Papers.LocalProj09.IsDualFrame B B' →\n      ∀ (ρ : Matrix (ι × κ) (ι × κ) ℂ),\n        (∀ (p : σ × τ),\n            QatlibQuantumMeasurement.Papers.LocalProj09.hsPair\n                (QatlibQuantumMeasurement.Papers.LocalProj09.tensorOp (A p.1) (B p.2)) ρ =\n              0) →\n          ρ = 0",
+          "note": "Completeness of the local tomographic frame of 0903.3249v1 (Sec. II-III): if all the local statistics `Tr((A i ⊗ B j) ρ)` of a bipartite operator vanish, then `ρ = 0`, so the tensor-product frame is a complete set of tomographic observables."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Secs. III–IV, explicit multipartite extension and concrete qubit/qutrit projective bases",
+      "statement": "Explicit N-partite recursive protocol and concrete minimal projective measurement bases with one-way classical communication counts.",
+      "status": "open",
+      "gap": "General N-partite recursion and explicit minimal projective-basis resource counts remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local build, lint, axiom audit, and Wave04C01Consumer.lean passed at Lean commit 6b900d1e2bba5be5076c5c68b8976a8fc330301d; awaiting combined candidate CI run on work/c01-wave-04."
+  }
+}

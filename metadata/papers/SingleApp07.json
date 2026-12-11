@@ -1,0 +1,175 @@
+{
+  "id": "SingleApp07",
+  "cite_key": "SingleApp07",
+  "title": "Quantum state tomography using a single apparatus",
+  "authors": [
+    "B. Mehmani",
+    "A. E. Allahverdyan",
+    "Th. M. Nieuwenhuizen"
+  ],
+  "year": "2007",
+  "arxiv_id": "0708.1918",
+  "source": {
+    "url": "https://arxiv.org/abs/0708.1918v1",
+    "sha256": "0da4b338ea52a9b619692a2267aeb4d66b2e5ccd33852add3889e27351651b22",
+    "kind": "paper",
+    "version": "v1"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Secs. 1 and 3, Eqs. (3.1) and (3.5)",
+      "statement": "Ancilla-assisted single-apparatus POVM dilation E_v = Tr_A((I ⊗ σ) U† |v⟩⟨v| U): rank-one factorization and positive semidefiniteness for pure assistant states σ = |α⟩⟨α| (Eq. 3.5), Hermiticity for Hermitian σ, completeness ∑_k E_k = I_d, exact Born equivalence Tr_S(E_v ρ) = Tr_{SA}(|v⟩⟨v| U (ρ ⊗ σ) U†), exact qubit Bloch representation Eq. (3.1), and unique qubit state recovery from an invertible 3×3 affine transfer map on three commuting-observable expectations.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Secs. 2–4, infinite-dimensional Jaynes–Cummings unitary Eq. (2.9) and explicit coherent-state determinant analysis",
+      "statement": "Infinite-dimensional Fock-space Jaynes–Cummings evolution Eq. (2.9) on a coherent field state Eq. (3.2) and non-vanishing determinant of the explicit 3×3 (⟨σ_z⟩, ⟨a† a⟩, ⟨σ_z a† a⟩) transfer matrix.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_apply",
+      "claims": [
+        "c001"
+      ],
+      "note": "Kronecker product `(A ⊗ B)((i, r), (j, s)) = A i j * B r s` on `ℂ^d ⊗ ℂ^a` (Eq. 3.5). -/ public def tensorMat {d a : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) (B : Matrix (Fin a) (Fin a) ℂ) : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ := fun x y => A x.1 y.1 * B x.2 y.2 /-- Partial trace over the assistant `ℂ^a`: `(Tr_A M)_{ij} = ∑_r M((i, r), (j, r))`. -/ public def partialTraceA {d a : ℕ} (M : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) : Matrix (Fin d) (Fin d) ℂ := fun i j => ∑ r : Fin a, M (i, r) (j, r) /-- Rank-one operator `|v⟩⟨v|` on a finite index type `ι`. -/ public def ketBra {ι : Type*} (v : ι → ℂ) : Matrix ι ι ℂ := fun x y => v x * star (v y) /-- Evolved joint state `U (ρ ⊗ σ) U†` of system plus assistant (Sec. 3, Eq. 3.5). -/ public def evolvedJoint {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ) (σ : Matrix (Fin a) (Fin a) ℂ) : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ := U * tensorMat ρ σ * Uᴴ /-- Induced system POVM effect `E_v = Tr_A((I ⊗ σ) U† |v⟩⟨v| U)` corresponding to a single joint basis outcome `|v⟩` in the ancilla-assisted measurement protocol of Secs. 1 & 3. -/ public def inducedEffect {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) (σ : Matrix (Fin a) (Fin a) ℂ) (v : Fin d × Fin a → ℂ) : Matrix (Fin d) (Fin d) ℂ := partialTraceA (tensorMat (1 : Matrix (Fin d) (Fin d) ℂ) σ * (Uᴴ * ketBra v * U)) /-- Effective system Kraus vector `w_i = ⟨i, α | U† |v⟩ = ∑_s star (α s) * ∑_x star (U x (i, s)) * v x`, whose outer product `|w⟩⟨w|` gives `E_v` when the assistant starts in `σ = |α⟩⟨α|` (Eq. 3.5). -/ public def pureEffectVec {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) (α : Fin a → ℂ) (v : Fin d × Fin a → ℂ) (i : Fin d) : ℂ := ∑ s : Fin a, star (α s) * ∑ x : Fin d × Fin a, star (U x (i, s)) * v x /-- Matrix-element formula for the induced system effect: `(E_v)_{ij} = ∑_{r, s} σ_{rs} (U† |v⟩⟨v| U)_{(i, s), (j, r)}`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.ketBra_posSemidef",
+      "claims": [
+        "c001"
+      ],
+      "note": "Any rank-one outer product `|w⟩⟨w|` is positive semidefinite."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_pure_eq_ketBra",
+      "claims": [
+        "c001"
+      ],
+      "note": "For a pure assistant state `σ = |α⟩⟨α|` (Eq. 3.5 of `0708.1918v1`), the induced system POVM element `E_v` equals the rank-one operator `|w⟩⟨w|` with `w = pureEffectVec U α v`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_pure_posSemidef",
+      "claims": [
+        "c001"
+      ],
+      "note": "Positivity of the induced single-apparatus POVM elements for any pure assistant state `σ = |α⟩⟨α|` (Eq. 3.5 of `0708.1918v1`): `E_v ≥ 0`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_hermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Hermiticity of the induced system POVM effect for any Hermitian assistant state `σ† = σ` (Secs. 1 & 3 of `0708.1918v1`)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_sum_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "Completeness of the induced single-apparatus POVM (Secs. 1 & 3 of `0708.1918v1`): if the joint measurement basis is complete (`∑_k |v_k⟩⟨v_k| = I`), `U` is unitary (`U† U = I`), and the assistant state has unit trace (`Tr σ = 1`), then `∑_k E_k = I_d`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.trace_inducedEffect_mul_eq_joint",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact Born equivalence for ancilla-assisted single-apparatus tomography (Secs. 1 & 3, Eq. 3.5 of `0708.1918v1`): the system Born probability `Tr_S(E_v ρ)` equals the joint projective measurement probability `Tr_{SA}(|v⟩⟨v| U (ρ ⊗ σ) U†) = ⟨v| U (ρ ⊗ σ) U† |v⟩`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.bloch_expansion_eq31",
+      "claims": [
+        "c001"
+      ],
+      "note": "Qubit Pauli `σ_x`, `σ_y`, `σ_z` matrices used in Eq. (3.1) of `0708.1918v1`. -/ public def pauliX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0] /-- Qubit Pauli `σ_y` matrix of Eq. (3.1) of `0708.1918v1`. -/ public def pauliY : Matrix (Fin 2) (Fin 2) ℂ := !![0, -Complex.I; Complex.I, 0] /-- Qubit Pauli `σ_z` matrix of Eq. (3.1) of `0708.1918v1`. -/ public def pauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1] /-- Bloch vector `(⟨σ_x⟩₀, ⟨σ_y⟩₀, ⟨σ_z⟩₀)` of Eq. (3.1) of `0708.1918v1`. -/ public def blochVec (ρ : Matrix (Fin 2) (Fin 2) ℂ) : Fin 3 → ℂ := ![(pauliX * ρ).trace, (pauliY * ρ).trace, (pauliZ * ρ).trace] /-- Eq. (3.1) of `0708.1918v1`: every unit-trace 2×2 matrix `ρ_S` is reconstructed exactly from its Bloch expectations `⟨σ_x⟩₀, ⟨σ_y⟩₀, ⟨σ_z⟩₀` via `ρ_S = (1/2) (I + ⟨σ_x⟩₀ σ_x + ⟨σ_y⟩₀ σ_y + ⟨σ_z⟩₀ σ_z)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.qubit_unique_of_commuting_averages",
+      "claims": [
+        "c001"
+      ],
+      "note": "Single-apparatus Bloch-vector identifiability (Sec. 3 of `0708.1918v1`): if the three commuting-observable averages `y = M · b + c` depend affinely on the initial Bloch vector `b = blochVec ρ` via an invertible 3×3 transfer matrix `M` (`Minv * M = 1`), then two unit-trace qubit states producing the same single-apparatus averages `y` are identical."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Ancilla-assisted single-apparatus POVM dilation, exact Born equivalence, and qubit Bloch inversion Eq. (3.1).",
+      "boundary": "Proves finite-dimensional ancilla-assisted POVM Hermiticity, pure-ancilla positivity, completeness, exact Born equivalence, Eq. (3.1) Bloch expansion, and linear identifiability; infinite-dimensional Jaynes–Cummings Fock dynamics and coherent-state determinant positivity remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_apply",
+          "coverage": "partial_support",
+          "note": "Kronecker product `(A ⊗ B)((i, r), (j, s)) = A i j * B r s` on `ℂ^d ⊗ ℂ^a` (Eq. 3.5). -/ public def tensorMat {d a : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) (B : Matrix (Fin a) (Fin a) ℂ) : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ := fun x y => A x.1 y.1 * B x.2 y.2 /-- Partial trace over the assistant `ℂ^a`: `(Tr_A M)_{ij} = ∑_r M((i, r), (j, r))`. -/ public def partialTraceA {d a : ℕ} (M : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) : Matrix (Fin d) (Fin d) ℂ := fun i j => ∑ r : Fin a, M (i, r) (j, r) /-- Rank-one operator `|v⟩⟨v|` on a finite index type `ι`. -/ public def ketBra {ι : Type*} (v : ι → ℂ) : Matrix ι ι ℂ := fun x y => v x * star (v y) /-- Evolved joint state `U (ρ ⊗ σ) U†` of system plus assistant (Sec. 3, Eq. 3.5). -/ public def evolvedJoint {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ) (σ : Matrix (Fin a) (Fin a) ℂ) : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ := U * tensorMat ρ σ * Uᴴ /-- Induced system POVM effect `E_v = Tr_A((I ⊗ σ) U† |v⟩⟨v| U)` corresponding to a single joint basis outcome `|v⟩` in the ancilla-assisted measurement protocol of Secs. 1 & 3. -/ public def inducedEffect {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) (σ : Matrix (Fin a) (Fin a) ℂ) (v : Fin d × Fin a → ℂ) : Matrix (Fin d) (Fin d) ℂ := partialTraceA (tensorMat (1 : Matrix (Fin d) (Fin d) ℂ) σ * (Uᴴ * ketBra v * U)) /-- Effective system Kraus vector `w_i = ⟨i, α | U† |v⟩ = ∑_s star (α s) * ∑_x star (U x (i, s)) * v x`, whose outer product `|w⟩⟨w|` gives `E_v` when the assistant starts in `σ = |α⟩⟨α|` (Eq. 3.5). -/ public def pureEffectVec {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) (α : Fin a → ℂ) (v : Fin d × Fin a → ℂ) (i : Fin d) : ℂ := ∑ s : Fin a, star (α s) * ∑ x : Fin d × Fin a, star (U x (i, s)) * v x /-- Matrix-element formula for the induced system effect: `(E_v)_{ij} = ∑_{r, s} σ_{rs} (U† |v⟩⟨v| U)_{(i, s), (j, r)}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.ketBra_posSemidef",
+          "coverage": "partial_support",
+          "note": "Any rank-one outer product `|w⟩⟨w|` is positive semidefinite."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_pure_eq_ketBra",
+          "coverage": "partial_support",
+          "note": "For a pure assistant state `σ = |α⟩⟨α|` (Eq. 3.5 of `0708.1918v1`), the induced system POVM element `E_v` equals the rank-one operator `|w⟩⟨w|` with `w = pureEffectVec U α v`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_pure_posSemidef",
+          "coverage": "partial_support",
+          "note": "Positivity of the induced single-apparatus POVM elements for any pure assistant state `σ = |α⟩⟨α|` (Eq. 3.5 of `0708.1918v1`): `E_v ≥ 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_hermitian",
+          "coverage": "partial_support",
+          "note": "Hermiticity of the induced system POVM effect for any Hermitian assistant state `σ† = σ` (Secs. 1 & 3 of `0708.1918v1`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_sum_one",
+          "coverage": "partial_support",
+          "note": "Completeness of the induced single-apparatus POVM (Secs. 1 & 3 of `0708.1918v1`): if the joint measurement basis is complete (`∑_k |v_k⟩⟨v_k| = I`), `U` is unitary (`U† U = I`), and the assistant state has unit trace (`Tr σ = 1`), then `∑_k E_k = I_d`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.trace_inducedEffect_mul_eq_joint",
+          "coverage": "partial_support",
+          "note": "Exact Born equivalence for ancilla-assisted single-apparatus tomography (Secs. 1 & 3, Eq. 3.5 of `0708.1918v1`): the system Born probability `Tr_S(E_v ρ)` equals the joint projective measurement probability `Tr_{SA}(|v⟩⟨v| U (ρ ⊗ σ) U†) = ⟨v| U (ρ ⊗ σ) U† |v⟩`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.bloch_expansion_eq31",
+          "coverage": "partial_support",
+          "note": "Qubit Pauli `σ_x`, `σ_y`, `σ_z` matrices used in Eq. (3.1) of `0708.1918v1`. -/ public def pauliX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0] /-- Qubit Pauli `σ_y` matrix of Eq. (3.1) of `0708.1918v1`. -/ public def pauliY : Matrix (Fin 2) (Fin 2) ℂ := !![0, -Complex.I; Complex.I, 0] /-- Qubit Pauli `σ_z` matrix of Eq. (3.1) of `0708.1918v1`. -/ public def pauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1] /-- Bloch vector `(⟨σ_x⟩₀, ⟨σ_y⟩₀, ⟨σ_z⟩₀)` of Eq. (3.1) of `0708.1918v1`. -/ public def blochVec (ρ : Matrix (Fin 2) (Fin 2) ℂ) : Fin 3 → ℂ := ![(pauliX * ρ).trace, (pauliY * ρ).trace, (pauliZ * ρ).trace] /-- Eq. (3.1) of `0708.1918v1`: every unit-trace 2×2 matrix `ρ_S` is reconstructed exactly from its Bloch expectations `⟨σ_x⟩₀, ⟨σ_y⟩₀, ⟨σ_z⟩₀` via `ρ_S = (1/2) (I + ⟨σ_x⟩₀ σ_x + ⟨σ_y⟩₀ σ_y + ⟨σ_z⟩₀ σ_z)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.qubit_unique_of_commuting_averages",
+          "coverage": "partial_support",
+          "note": "Single-apparatus Bloch-vector identifiability (Sec. 3 of `0708.1918v1`): if the three commuting-observable averages `y = M · b + c` depend affinely on the initial Bloch vector `b = blochVec ρ` via an invertible 3×3 transfer matrix `M` (`Minv * M = 1`), then two unit-trace qubit states producing the same single-apparatus averages `y` are identical."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The single-apparatus dilation and qubit Bloch inversion are exact finite-dimensional identities."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The paper models a continuous-time Jaynes–Cummings atom-field interaction rather than a gate circuit."
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "No asymptotic sample-complexity bound is claimed."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "6b900d1e2bba5be5076c5c68b8976a8fc330301d",
+    "note": "Proves finite-dimensional ancilla-assisted POVM Hermiticity, pure-ancilla positivity, completeness, exact Born equivalence, Eq. (3.1) Bloch expansion, and linear identifiability; infinite-dimensional Jaynes–Cummings Fock dynamics and coherent-state determinant positivity remain open."
+  }
+}

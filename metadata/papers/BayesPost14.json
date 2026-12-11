@@ -1,0 +1,245 @@
+{
+  "id": "BayesPost14",
+  "cite_key": "BayesPost14",
+  "title": "Explicit form of the Bayesian posterior estimate of a quantum state under the uninformative prior",
+  "authors": [
+    "V. S. Shchesnovich"
+  ],
+  "year": "2014",
+  "arxiv_id": "1403.5158",
+  "source": {
+    "url": "https://arxiv.org/abs/1403.5158v1",
+    "sha256": "b4791e0e829e20602f776d761e2d28b8bdd8ac65600c366d03f4e363833fd044",
+    "kind": "paper",
+    "version": "v1"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Secs. 2–3, Eqs. (3), (4), (12), and (15)",
+      "statement": "Multinomial likelihood positivity Eq. (3), denominator normalization Eq. (12), Dirichlet/Beta shrinkage posterior mean weights (n_i + α_i)/(N + ∑ α_j), uniform von Neumann POVM Laplace rule (n_k + 1)/(N + d) Eq. (15) yielding a valid diagonal density matrix with ≥ 1/(N+d) floor, observable interval convexity, and trace preservation of finite weighted ensembles Eq. (4).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Secs. 2–4, Hilbert–Schmidt prior integration for general non-commuting POVMs and mixed states",
+      "statement": "Exact Haar/Hilbert–Schmidt multidimensional integral representation of the posterior mean for general non-commuting rank-1 POVMs and mixed states.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.likelihood_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "The multinomial likelihood kernel `∏ k, p k ^ n k` of Eq. (3) of 1403.5158v1, where `p k = |⟨φ_k|ψ⟩|²` is the Born probability of the outcome `k` and `n k` is the observed frequency of that outcome. The multinomial combinatorial prefactor is dropped, since it cancels in the normalised posterior (footnote k of the paper). -/ public def likelihood (p : ι → ℝ) (n : ι → ℕ) : ℝ := ∏ i ∈ Finset.univ, p i ^ n i /-- Eq. (3) of 1403.5158v1: the multinomial likelihood of the observed frequencies is nonnegative whenever all Born probabilities are nonnegative."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.likelihood_pos",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (3) of 1403.5158v1: the multinomial likelihood is strictly positive whenever every outcome has strictly positive Born probability, so that the Bayesian posterior of Eq. (4) is well defined."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.sum_add_priorTotal",
+      "claims": [
+        "c001"
+      ],
+      "note": "The total number of measurements `N = ∑ k, n k` of Sec. 2 of 1403.5158v1, as a real number. -/ public def totalCount (n : ι → ℕ) : ℝ := ∑ i ∈ Finset.univ, (n i : ℝ) /-- The total prior weight `∑ k, α k`, i.e. the parameter `∑ α_j` of the Beta/Dirichlet posterior mean. -/ public def priorTotal (α : ι → ℝ) : ℝ := ∑ i ∈ Finset.univ, α i /-- The normalising denominator `N + ∑ α_j` of the Dirichlet posterior mean, i.e. the total probability of Eq. (5) of 1403.5158v1 in the commuting case (up to the outcome-independent prefactor). -/ public def posteriorDenom (n : ι → ℕ) (α : ι → ℝ) : ℝ := totalCount n + priorTotal α /-- The Beta/Dirichlet posterior mean weight `(n_i + α_i)/(N + ∑ α_j)` of the closed-form shrinkage estimator for commuting POVM counts (the `α ≡ 1` case is Eq. (15) of 1403.5158v1). -/ public noncomputable def posteriorWeight (n : ι → ℕ) (α : ι → ℝ) (i : ι) : ℝ := ((n i : ℝ) + α i) / posteriorDenom n α /-- The Laplace-rule weights `(n_k + 1)/(N + d)` of Eq. (15) of 1403.5158v1, i.e. the posterior mean weights under the uniform (von Neumann POVM) case. -/ public noncomputable def laplaceWeight (n : ι → ℕ) (i : ι) : ℝ := ((n i : ℝ) + 1) / (totalCount n + (Fintype.card ι : ℝ)) /-- The posterior mean of a real-valued observable `o` for the finite posterior weight ensemble of Eq. (4) of 1403.5158v1. -/ public noncomputable def posteriorMean (n : ι → ℕ) (α : ι → ℝ) (o : ι → ℝ) : ℝ := ∑ i ∈ Finset.univ, posteriorWeight n α i * o i /-! ## Diagonal density matrices (Eq. (15)) -/ /-- A diagonal (commuting) density matrix over a finite outcome index set, given by its diagonal entries. This is the form taken by the posterior mean in the von Neumann POVM case of Eq. (15) of 1403.5158v1. -/ public structure DiagState (α : Type*) where /-- The diagonal entries of the state. -/ entry : α → ℝ /-- Predicate: the diagonal state `s` is a density matrix, i.e. has nonnegative entries (positivity) and unit trace (trace preservation). -/ public def IsDiagDensity (s : DiagState ι) : Prop := (∀ i, 0 ≤ s.entry i) ∧ ∑ i ∈ Finset.univ, s.entry i = 1 /-- The Laplace posterior mean of Eq. (15) of 1403.5158v1 as a diagonal state, with entries `(n_k + 1)/(N + d)`. -/ public noncomputable def laplaceState (n : ι → ℕ) : DiagState ι := ⟨laplaceWeight n⟩ /-! ## Finite weighted-ensemble form (Eq. (4)) -/ /-- Finite weighted-ensemble form of the Bayesian posterior mean of Eq. (4) of 1403.5158v1: the normalised posterior average `∑ i, c i • ρ i` of the states `ρ i` with posterior weights `c i` (in Eq. (4) the weights are `p(D|ψ)/P(D)`). -/ public def weightedEnsemble {V : Type*} [AddCommMonoid V] [Module ℝ V] (c : ι → ℝ) (ρ : ι → V) : V := ∑ i ∈ Finset.univ, c i • ρ i /-! ## Proved statements -/ /-- Eq. (12) of 1403.5158v1 (denominator expansion): the numerator weights of the posterior mean add up to the normalising denominator `N + ∑ α_j`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.sum_posteriorWeight",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (15) of 1403.5158v1 (normalisation): the Dirichlet posterior mean weights sum to one, `∑ i, (n_i + α_i)/(N + ∑ α_j) = 1`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.posteriorWeight_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (15) of 1403.5158v1 (positivity): the Dirichlet posterior mean weights are nonnegative for nonnegative prior parameters `α`, so the estimator is a positive operator in the commuting case."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.add_div_shrinkage",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (15) of 1403.5158v1 (Beta/Dirichlet shrinkage, scalar form): for nonzero totals `T`, `A` the normalised weight `(x + y)/(T + A)` is the convex combination of the observed frequency `x/T` and the prior mean `y/A` with weights `T/(T+A)` and `A/(T+A)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.posteriorWeight_shrinkage",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (15) of 1403.5158v1: the Dirichlet posterior mean weight `(n_i + α_i)/ (N + ∑ α_j)` is a convex combination (shrinkage) of the observed frequency `n_i/N` and the prior mean `α_i/∑ α_j`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.priorTotal_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (15) of 1403.5158v1 (uniform case): for `α ≡ 1` the total prior weight is the dimension `d` of the outcome space, `∑ k, 1 = d`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.posteriorWeight_one_eq_laplaceWeight",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (15) of 1403.5158v1: with `α ≡ 1` the Dirichlet posterior mean weight reduces to the Laplace weight `(n_k + 1)/(N + d)` of the von Neumann POVM posterior mean."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.sum_laplaceWeight",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (15) of 1403.5158v1 (trace preservation): the Laplace weights sum to one, `∑ k, (n_k + 1)/(N + d) = 1`, i.e. the von Neumann POVM posterior mean has unit trace."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.laplaceWeight_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (15) of 1403.5158v1 (positivity): the Laplace weights `(n_k + 1)/(N + d)` are nonnegative."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.one_div_le_laplaceWeight",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (15) of 1403.5158v1 (Laplace's rule of succession): every outcome keeps probability at least `1/(N + d)` under the posterior mean."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.isDiagDensity_laplaceState",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (15) of 1403.5158v1: the von Neumann POVM posterior mean with diagonal entries `(n_k + 1)/(N + d)` is a density matrix, i.e. positive with unit trace."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.posteriorMean_mem_Icc",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (4) of 1403.5158v1 (convexity): the posterior mean of any real observable whose values lie in `[a, b]` again lies in `[a, b]`, i.e. the posterior mean estimator is a convex combination of the point values."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.trace_weightedEnsemble",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (4) of 1403.5158v1 in finite weighted-ensemble form (trace preservation): a linear trace functional that is normalised on every state of the ensemble is normalised on the posterior mean."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Multinomial likelihood Eq. (3), Dirichlet/Laplace posterior weights Eqs. (12), (15), and weighted-ensemble convexity Eq. (4).",
+      "boundary": "Proves likelihood positivity, Dirichlet shrinkage, Laplace density-matrix validity and floor Eq. (15), and finite ensemble convexity/trace preservation Eq. (4); continuous Hilbert–Schmidt prior integrals for non-commuting POVMs remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.likelihood_nonneg",
+          "coverage": "partial_support",
+          "note": "The multinomial likelihood kernel `∏ k, p k ^ n k` of Eq. (3) of 1403.5158v1, where `p k = |⟨φ_k|ψ⟩|²` is the Born probability of the outcome `k` and `n k` is the observed frequency of that outcome. The multinomial combinatorial prefactor is dropped, since it cancels in the normalised posterior (footnote k of the paper). -/ public def likelihood (p : ι → ℝ) (n : ι → ℕ) : ℝ := ∏ i ∈ Finset.univ, p i ^ n i /-- Eq. (3) of 1403.5158v1: the multinomial likelihood of the observed frequencies is nonnegative whenever all Born probabilities are nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.likelihood_pos",
+          "coverage": "partial_support",
+          "note": "Eq. (3) of 1403.5158v1: the multinomial likelihood is strictly positive whenever every outcome has strictly positive Born probability, so that the Bayesian posterior of Eq. (4) is well defined."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.sum_add_priorTotal",
+          "coverage": "partial_support",
+          "note": "The total number of measurements `N = ∑ k, n k` of Sec. 2 of 1403.5158v1, as a real number. -/ public def totalCount (n : ι → ℕ) : ℝ := ∑ i ∈ Finset.univ, (n i : ℝ) /-- The total prior weight `∑ k, α k`, i.e. the parameter `∑ α_j` of the Beta/Dirichlet posterior mean. -/ public def priorTotal (α : ι → ℝ) : ℝ := ∑ i ∈ Finset.univ, α i /-- The normalising denominator `N + ∑ α_j` of the Dirichlet posterior mean, i.e. the total probability of Eq. (5) of 1403.5158v1 in the commuting case (up to the outcome-independent prefactor). -/ public def posteriorDenom (n : ι → ℕ) (α : ι → ℝ) : ℝ := totalCount n + priorTotal α /-- The Beta/Dirichlet posterior mean weight `(n_i + α_i)/(N + ∑ α_j)` of the closed-form shrinkage estimator for commuting POVM counts (the `α ≡ 1` case is Eq. (15) of 1403.5158v1). -/ public noncomputable def posteriorWeight (n : ι → ℕ) (α : ι → ℝ) (i : ι) : ℝ := ((n i : ℝ) + α i) / posteriorDenom n α /-- The Laplace-rule weights `(n_k + 1)/(N + d)` of Eq. (15) of 1403.5158v1, i.e. the posterior mean weights under the uniform (von Neumann POVM) case. -/ public noncomputable def laplaceWeight (n : ι → ℕ) (i : ι) : ℝ := ((n i : ℝ) + 1) / (totalCount n + (Fintype.card ι : ℝ)) /-- The posterior mean of a real-valued observable `o` for the finite posterior weight ensemble of Eq. (4) of 1403.5158v1. -/ public noncomputable def posteriorMean (n : ι → ℕ) (α : ι → ℝ) (o : ι → ℝ) : ℝ := ∑ i ∈ Finset.univ, posteriorWeight n α i * o i /-! ## Diagonal density matrices (Eq. (15)) -/ /-- A diagonal (commuting) density matrix over a finite outcome index set, given by its diagonal entries. This is the form taken by the posterior mean in the von Neumann POVM case of Eq. (15) of 1403.5158v1. -/ public structure DiagState (α : Type*) where /-- The diagonal entries of the state. -/ entry : α → ℝ /-- Predicate: the diagonal state `s` is a density matrix, i.e. has nonnegative entries (positivity) and unit trace (trace preservation). -/ public def IsDiagDensity (s : DiagState ι) : Prop := (∀ i, 0 ≤ s.entry i) ∧ ∑ i ∈ Finset.univ, s.entry i = 1 /-- The Laplace posterior mean of Eq. (15) of 1403.5158v1 as a diagonal state, with entries `(n_k + 1)/(N + d)`. -/ public noncomputable def laplaceState (n : ι → ℕ) : DiagState ι := ⟨laplaceWeight n⟩ /-! ## Finite weighted-ensemble form (Eq. (4)) -/ /-- Finite weighted-ensemble form of the Bayesian posterior mean of Eq. (4) of 1403.5158v1: the normalised posterior average `∑ i, c i • ρ i` of the states `ρ i` with posterior weights `c i` (in Eq. (4) the weights are `p(D|ψ)/P(D)`). -/ public def weightedEnsemble {V : Type*} [AddCommMonoid V] [Module ℝ V] (c : ι → ℝ) (ρ : ι → V) : V := ∑ i ∈ Finset.univ, c i • ρ i /-! ## Proved statements -/ /-- Eq. (12) of 1403.5158v1 (denominator expansion): the numerator weights of the posterior mean add up to the normalising denominator `N + ∑ α_j`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.sum_posteriorWeight",
+          "coverage": "partial_support",
+          "note": "Eq. (15) of 1403.5158v1 (normalisation): the Dirichlet posterior mean weights sum to one, `∑ i, (n_i + α_i)/(N + ∑ α_j) = 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.posteriorWeight_nonneg",
+          "coverage": "partial_support",
+          "note": "Eq. (15) of 1403.5158v1 (positivity): the Dirichlet posterior mean weights are nonnegative for nonnegative prior parameters `α`, so the estimator is a positive operator in the commuting case."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.add_div_shrinkage",
+          "coverage": "partial_support",
+          "note": "Eq. (15) of 1403.5158v1 (Beta/Dirichlet shrinkage, scalar form): for nonzero totals `T`, `A` the normalised weight `(x + y)/(T + A)` is the convex combination of the observed frequency `x/T` and the prior mean `y/A` with weights `T/(T+A)` and `A/(T+A)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.posteriorWeight_shrinkage",
+          "coverage": "partial_support",
+          "note": "Eq. (15) of 1403.5158v1: the Dirichlet posterior mean weight `(n_i + α_i)/ (N + ∑ α_j)` is a convex combination (shrinkage) of the observed frequency `n_i/N` and the prior mean `α_i/∑ α_j`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.priorTotal_one",
+          "coverage": "partial_support",
+          "note": "Eq. (15) of 1403.5158v1 (uniform case): for `α ≡ 1` the total prior weight is the dimension `d` of the outcome space, `∑ k, 1 = d`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.posteriorWeight_one_eq_laplaceWeight",
+          "coverage": "partial_support",
+          "note": "Eq. (15) of 1403.5158v1: with `α ≡ 1` the Dirichlet posterior mean weight reduces to the Laplace weight `(n_k + 1)/(N + d)` of the von Neumann POVM posterior mean."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.sum_laplaceWeight",
+          "coverage": "partial_support",
+          "note": "Eq. (15) of 1403.5158v1 (trace preservation): the Laplace weights sum to one, `∑ k, (n_k + 1)/(N + d) = 1`, i.e. the von Neumann POVM posterior mean has unit trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.laplaceWeight_nonneg",
+          "coverage": "partial_support",
+          "note": "Eq. (15) of 1403.5158v1 (positivity): the Laplace weights `(n_k + 1)/(N + d)` are nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.one_div_le_laplaceWeight",
+          "coverage": "partial_support",
+          "note": "Eq. (15) of 1403.5158v1 (Laplace's rule of succession): every outcome keeps probability at least `1/(N + d)` under the posterior mean."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.isDiagDensity_laplaceState",
+          "coverage": "partial_support",
+          "note": "Eq. (15) of 1403.5158v1: the von Neumann POVM posterior mean with diagonal entries `(n_k + 1)/(N + d)` is a density matrix, i.e. positive with unit trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.posteriorMean_mem_Icc",
+          "coverage": "partial_support",
+          "note": "Eq. (4) of 1403.5158v1 (convexity): the posterior mean of any real observable whose values lie in `[a, b]` again lies in `[a, b]`, i.e. the posterior mean estimator is a convex combination of the point values."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.trace_weightedEnsemble",
+          "coverage": "partial_support",
+          "note": "Eq. (4) of 1403.5158v1 in finite weighted-ensemble form (trace preservation): a linear trace functional that is normalised on every state of the ensemble is normalised on the posterior mean."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "Eqs. (3), (4), (12), and (15) are exact finite-sample algebraic identities."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "No quantum circuit synthesis is claimed."
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "No sample-complexity or circuit-resource bound is claimed in Eqs. (3)–(15)."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "6b900d1e2bba5be5076c5c68b8976a8fc330301d",
+    "note": "Proves likelihood positivity, Dirichlet shrinkage, Laplace density-matrix validity and floor Eq. (15), and finite ensemble convexity/trace preservation Eq. (4); continuous Hilbert–Schmidt prior integrals for non-commuting POVMs remain open."
+  }
+}

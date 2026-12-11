@@ -1,0 +1,330 @@
+{
+  "id": "MultFidel15",
+  "cite_key": "MultFidel15",
+  "title": "The Fidelity of Recovery is Multiplicative",
+  "authors": [
+    "Mario Berta",
+    "Marco Tomamichel"
+  ],
+  "year": "2015",
+  "arxiv_id": "1502.07973",
+  "source": {
+    "url": "https://arxiv.org/abs/1502.07973v1",
+    "sha256": "8ab791346024d0ef5dff8cdccfc34fb3d5bfd7a561a34e71ecffd7f1f2438e77",
+    "kind": "paper",
+    "version": "v1"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Secs. II–III, Eqs. (4), (11), (13)–(14), (27)–(33), and Proposition 2",
+      "statement": "Product-purification overlap and pure Uhlmann fidelity multiplicativity Eqs. (4), (13)–(14), Kronecker trace/multiplication factorization for the Alberti dual objective Eq. (28), AM–GM scaling step Eqs. (26)–(28), commuting Alberti-form dual program feasibility and tensor multiplicativity Eqs. (31)–(33), classical fidelity multiplicativity for product recovery maps Eq. (30), and Proposition 2 multiplicativity Eq. (29) in the commuting presentation.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Secs. III–V, general non-commuting SDP strong duality (Theorem 1 / Eq. 11) and operational Theorem 3 (Eq. 48)",
+      "statement": "Strong SDP duality for general non-commuting quantum states in Theorem 1 and operational quantum-Markov-chain / conditional-mutual-information bounds in Sections IV–V.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.cAbs2_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "The squared modulus `z.re ^ 2 + z.im ^ 2` of a complex number. This is the `|tr √(√ρ σ √ρ)|²` quantity of eq. (4) in the pure-state case, written without relying on `Complex.normSq`. -/ public def cAbs2 (z : ℂ) : ℝ := z.re ^ 2 + z.im ^ 2 /-- The squared modulus of a complex number is nonnegative (auxiliary identity for the fidelity `F(ρ,σ) = (tr √(√ρ σ √ρ))²` of eq. (4))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.cAbs2_mul",
+      "claims": [
+        "c001"
+      ],
+      "note": "The squared modulus is multiplicative, `cAbs2 (z * w) = cAbs2 z * cAbs2 w`. This is the arithmetic content of the multiplicativity of the fidelity `F` of eq. (4) for product states."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.overlap_pairVec",
+      "claims": [
+        "c001"
+      ],
+      "note": "The sesquilinear overlap `∑ i, conj (x i) * y i` of two vectors. -/ public def overlap {ι : Type*} [Fintype ι] (x y : ι → ℂ) : ℂ := ∑ i, star (x i) * y i /-- Uhlmann's squared fidelity of two unnormalised pure states, i.e. the pure-state case of `F(ρ,σ) = (tr √(√ρ σ √ρ))²` from eq. (4). -/ public def uhlmannFid {ι : Type*} [Fintype ι] (x y : ι → ℂ) : ℝ := cAbs2 (overlap x y) /-- The product vector `(i, j) ↦ x i * y j` on the product index set, i.e. the bipartite product purification appearing in the Schmidt decomposition of eq. (14). -/ public def pairVec {ι κ : Type*} (x : ι → ℂ) (y : κ → ℂ) : ι × κ → ℂ := fun i => x i.1 * y i.2 /-- Overlaps of product vectors factorize, `⟨x ⊗ y, x' ⊗ y'⟩ = ⟨x, x'⟩ ⟨y, y'⟩`. This is the pure-state content of the purification identities (13) and (14) of `1502.07973v1`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.uhlmannFid_pairVec",
+      "claims": [
+        "c001"
+      ],
+      "note": "The squared Uhlmann fidelity is multiplicative on bipartite product purifications, `F(x ⊗ y, x' ⊗ y') = F(x, x') · F(y, y')`. For maximally entangled `Φ_AB` this is the statement that the fidelity of eqs. (8) and (10) factorizes over tensor products, and it is the purification-side input to Proposition 2 (eq. (29)) of `1502.07973v1`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.kron_trace",
+      "claims": [
+        "c001"
+      ],
+      "note": "The Kronecker product of square complex matrices. -/ public def kron {ι κ : Type*} (M : Matrix ι ι ℂ) (N : Matrix κ κ ℂ) : Matrix (ι × κ) (ι × κ) ℂ := fun i j => M i.1 j.1 * N i.2 j.2 /-- The trace of a tensor product is the product of the traces, `tr (M ⊗ N) = tr M · tr N`. This is the identity that makes the Alberti-form objective `tr (ρ_AB R_AB⁻¹) · tr (σ_AD Q_AD)` of eq. (28) multiplicative for product states."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.kron_mul",
+      "claims": [
+        "c001"
+      ],
+      "note": "The Kronecker product is multiplicative, `(M ⊗ N) (M' ⊗ N') = (M M') ⊗ (N N')`. This is the operator identity behind the feasibility computation `(1 ⊗ Q)(1 ⊗ Q') ≥ (R ⊗ 1)(R' ⊗ 1)` of eq. (31) in `1502.07973v1`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.matDualObj_tensor",
+      "claims": [
+        "c001"
+      ],
+      "note": "The Alberti-form objective `tr (ρ R⁻¹) · tr (σ Q⁻¹)` of eq. (28) factorizes over tensor products: `tr ((ρ ⊗ σ)(R ⊗ Q)) = tr (ρ R) · tr (σ Q)`. Combined with `kron_mul` this is the matrix-level statement that the dual objective of eq. (11) is multiplicative."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.sqrt_mul_le_half_add",
+      "claims": [
+        "c001"
+      ],
+      "note": "The arithmetic--geometric mean inequality of eq. (27) of `1502.07973v1`: `√(a b) ≤ (a + b) / 2` for nonnegative `a`, `b`. This is the step that replaces the sum of the two trace terms in eq. (26) by `2 √(tr (ρ R⁻¹) · tr (σ Q))`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.exists_scale_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "The rescaling used between eq. (26) and eq. (28) of `1502.07973v1`: for positive trace values `c` and `d` there is a scale `λ > 0` for which the two trace terms `λ c` and `d / λ` coincide, and their sum is `2 √(c d)`. This justifies restricting the minimization of eq. (28) to rescaled pairs of operators, as done in the proof of Lemma 1."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.feas_tensor",
+      "claims": [
+        "c001"
+      ],
+      "note": "Feasibility for the dual program of eqs. (11) and (28) in the commuting presentation: `R_AB > 0`, `Q_AD > 0`, and the operator inequality `1_B ⊗ Q_AD ≥ R_AB ⊗ 1_D` holding entrywise as `R a b ≤ Q a d` for all `a`, `b`, `d`. -/ public def Feas {A B D : Type*} (r : A × B → ℝ) (q : A × D → ℝ) : Prop := (∀ i, 0 < r i) ∧ (∀ j, 0 < q j) ∧ ∀ (a : A) (b : B) (d : D), r (a, b) ≤ q (a, d) /-- The pointwise tensor product of functions on `A × B` and `A' × B'`. Applied to the states it is `ρ_AB ⊗ τ_A'B'`, applied to the dual variables it is `R_AB ⊗ R_A'B'`, and similarly for `Q_AD`. -/ public def funTensor {A B A' B' : Type*} (f : A × B → ℝ) (f' : A' × B' → ℝ) : (A × A') × (B × B') → ℝ := fun i => f (i.1.1, i.2.1) * f' (i.1.2, i.2.2) /-- The objective `tr (ρ_AB R_AB⁻¹) · tr (σ_AC Q_AD)` of the Alberti-form dual program, eq. (28) of `1502.07973v1`, in the commuting presentation. -/ public noncomputable def dualVal {A B D : Type*} [Fintype A] [Fintype B] [Fintype D] (ρ : A × B → ℝ) (σ : A × D → ℝ) (r : A × B → ℝ) (q : A × D → ℝ) : ℝ := (∑ i, ρ i / r i) * (∑ j, σ j * q j) /-- Equation (31) of `1502.07973v1`: the tensor product of two feasible pairs is feasible for the tensor-product program. If `1_B ⊗ Q_AD ≥ R_AB ⊗ 1_D` and `1_B' ⊗ Q_A'D' ≥ R_A'B' ⊗ 1_D'`, then `1_BB' ⊗ Q_AD ⊗ Q_A'D' ≥ R_AB ⊗ R_A'B' ⊗ 1_DD'`, which in the commuting presentation is the entrywise inequality `R a b · R' a' b' ≤ Q a d · Q' a' d'`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.sum_four_swap",
+      "claims": [
+        "c001"
+      ],
+      "note": "Auxiliary reindexing for eq. (32) of `1502.07973v1`: swapping the two inner sums."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.sum_four_factor",
+      "claims": [
+        "c001"
+      ],
+      "note": "Auxiliary factorization for eq. (32) of `1502.07973v1`: a fourfold sum whose summand is a product of an `(a, b)`-term and an `(a', b')`-term factors into a product of twofold sums."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.sum_div_funTensor",
+      "claims": [
+        "c001"
+      ],
+      "note": "The `tr (ρ R⁻¹)`-factor of the objective (28) of `1502.07973v1` factorizes over tensor products, i.e. `tr ((ρ ⊗ ρ')(R ⊗ R')⁻¹) = tr (ρ R⁻¹) · tr (ρ' R'⁻¹)` in the commuting presentation."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.sum_mul_funTensor",
+      "claims": [
+        "c001"
+      ],
+      "note": "The `tr (σ Q)`-factor of the objective (28) of `1502.07973v1` factorizes over tensor products, i.e. `tr ((σ ⊗ σ')(Q ⊗ Q')) = tr (σ Q) · tr (σ' Q')` in the commuting presentation."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.dualVal_tensor",
+      "claims": [
+        "c001"
+      ],
+      "note": "Equation (32) of `1502.07973v1`: the dual objective of eq. (28) factorizes over tensor products, `tr ((ρ ⊗ ρ')(R ⊗ R')⁻¹) · tr ((σ ⊗ σ')(Q ⊗ Q')) = [tr (ρ R⁻¹) tr (σ Q)] · [tr (ρ' R'⁻¹) tr (σ' Q')]`. This is the algebraic identity that converts the feasible tensor pair of eq. (31) into the multiplicative upper bound of eq. (33)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.bddBelow_valueSet",
+      "claims": [
+        "c001"
+      ],
+      "note": "The fidelity of recovery in the Alberti form of eq. (28) of `1502.07973v1`: the infimum of the dual objective `tr (ρ_AB R_AB⁻¹) · tr (σ_AC Q_AD)` over all feasible pairs of eq. (11). -/ public noncomputable def recFid {A B D : Type*} [Fintype A] [Fintype B] [Fintype D] (ρ : A × B → ℝ) (σ : A × D → ℝ) : ℝ := sInf {v : ℝ | ∃ r : A × B → ℝ, ∃ q : A × D → ℝ, Feas r q ∧ dualVal ρ σ r q = v} /-- The value set of eq. (28) is bounded below by `0` as soon as both states are nonnegative. This is the boundedness needed for the infimum in eq. (28) to be well behaved."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.nonempty_valueSet",
+      "claims": [
+        "c001"
+      ],
+      "note": "The value set of eq. (28) is nonempty: the constant pair `R = Q = 1` is feasible."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.recFid_le_dualVal",
+      "claims": [
+        "c001"
+      ],
+      "note": "Any feasible pair gives an upper bound for the infimum of eq. (28): this is the elementary half of the duality statement of Lemma 1 of `1502.07973v1`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.recFid_eq_of_isOpt",
+      "claims": [
+        "c001"
+      ],
+      "note": "A value `F` is optimal for the dual program of eq. (28) of `1502.07973v1` if it is attained by a feasible pair and is a lower bound for all feasible dual values. -/ public def IsOpt {A B D : Type*} [Fintype A] [Fintype B] [Fintype D] (ρ : A × B → ℝ) (σ : A × D → ℝ) (F : ℝ) : Prop := (∀ r q, Feas r q → F ≤ dualVal ρ σ r q) ∧ ∃ r q, Feas r q ∧ dualVal ρ σ r q = F /-- If `F` is an attained minimum of the dual program, then it computes the infimum of eq. (28) of `1502.07973v1`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.recFid_tensor_le_mul",
+      "claims": [
+        "c001"
+      ],
+      "note": "Equations (32) and (33) of `1502.07973v1`: the fidelity of recovery is submultiplicative under tensor products in the dual formulation. Given optimal dual pairs for `ρ_AB ‖ σ_AC` and `τ_A'B' ‖ ω_A'C'`, the tensored pair is feasible by eq. (31), its objective is the product of the objectives by eq. (32), and hence the infimum of eq. (28) for the product problem is at most the product of the two infima."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.clFid_tensor",
+      "claims": [
+        "c001"
+      ],
+      "note": "The classical fidelity `F(ρ, γ) = (∑ᵢ √(ρᵢ γᵢ))²`, the commuting presentation of Uhlmann's fidelity `(tr √(√ρ σ √ρ))²` of eq. (4) of `1502.07973v1`. It is the quantity reconstructed by a recovery map in the definition (6). -/ public noncomputable def clFid {ι : Type*} [Fintype ι] (ρ γ : ι → ℝ) : ℝ := (∑ i, Real.sqrt (ρ i * γ i)) ^ 2 /-- The fidelity of eq. (4) is multiplicative for product states and product reconstructions, `F(ρ ⊗ ρ', γ ⊗ γ') = F(ρ, γ) · F(ρ', γ')`. This is the substantive input to eq. (30) of `1502.07973v1`, where restricting the supremum of eq. (6) to recovery maps of product structure yields `F_rec(ρ ⊗ τ ‖ σ ⊗ ω) ≥ F_rec(ρ ‖ σ) · F_rec(τ ‖ ω)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.recFid_mul",
+      "claims": [
+        "c001"
+      ],
+      "note": "Equation (29), Proposition 2 of `1502.07973v1`: the fidelity of recovery is multiplicative for product states, `F(AA'; BB' | CC')_{ρ ⊗ τ} = F(A; B|C)_ρ · F(A'; B'|C')_τ`. The upper bound is the dual estimate of eqs. (32) and (33), formalized as `recFid_tensor_le_mul`; the hypothesis `h30` is the supermultiplicativity of eq. (30), which the paper obtains by restricting the supremum of eq. (4) to recovery maps of product structure (see `clFid_tensor`)."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Product purification fidelity, Kronecker dual-objective factorization, and commuting Proposition 2 multiplicativity Eqs. (28)–(33).",
+      "boundary": "Proves pure-state Uhlmann fidelity multiplicativity, matrix Kronecker trace/objective factorization, AM–GM rescaling, and exact commuting dual-program multiplicativity (Proposition 2); general non-commuting SDP strong duality and operational Secs. IV–V remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.cAbs2_nonneg",
+          "coverage": "partial_support",
+          "note": "The squared modulus `z.re ^ 2 + z.im ^ 2` of a complex number. This is the `|tr √(√ρ σ √ρ)|²` quantity of eq. (4) in the pure-state case, written without relying on `Complex.normSq`. -/ public def cAbs2 (z : ℂ) : ℝ := z.re ^ 2 + z.im ^ 2 /-- The squared modulus of a complex number is nonnegative (auxiliary identity for the fidelity `F(ρ,σ) = (tr √(√ρ σ √ρ))²` of eq. (4))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.cAbs2_mul",
+          "coverage": "partial_support",
+          "note": "The squared modulus is multiplicative, `cAbs2 (z * w) = cAbs2 z * cAbs2 w`. This is the arithmetic content of the multiplicativity of the fidelity `F` of eq. (4) for product states."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.overlap_pairVec",
+          "coverage": "partial_support",
+          "note": "The sesquilinear overlap `∑ i, conj (x i) * y i` of two vectors. -/ public def overlap {ι : Type*} [Fintype ι] (x y : ι → ℂ) : ℂ := ∑ i, star (x i) * y i /-- Uhlmann's squared fidelity of two unnormalised pure states, i.e. the pure-state case of `F(ρ,σ) = (tr √(√ρ σ √ρ))²` from eq. (4). -/ public def uhlmannFid {ι : Type*} [Fintype ι] (x y : ι → ℂ) : ℝ := cAbs2 (overlap x y) /-- The product vector `(i, j) ↦ x i * y j` on the product index set, i.e. the bipartite product purification appearing in the Schmidt decomposition of eq. (14). -/ public def pairVec {ι κ : Type*} (x : ι → ℂ) (y : κ → ℂ) : ι × κ → ℂ := fun i => x i.1 * y i.2 /-- Overlaps of product vectors factorize, `⟨x ⊗ y, x' ⊗ y'⟩ = ⟨x, x'⟩ ⟨y, y'⟩`. This is the pure-state content of the purification identities (13) and (14) of `1502.07973v1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.uhlmannFid_pairVec",
+          "coverage": "partial_support",
+          "note": "The squared Uhlmann fidelity is multiplicative on bipartite product purifications, `F(x ⊗ y, x' ⊗ y') = F(x, x') · F(y, y')`. For maximally entangled `Φ_AB` this is the statement that the fidelity of eqs. (8) and (10) factorizes over tensor products, and it is the purification-side input to Proposition 2 (eq. (29)) of `1502.07973v1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.kron_trace",
+          "coverage": "partial_support",
+          "note": "The Kronecker product of square complex matrices. -/ public def kron {ι κ : Type*} (M : Matrix ι ι ℂ) (N : Matrix κ κ ℂ) : Matrix (ι × κ) (ι × κ) ℂ := fun i j => M i.1 j.1 * N i.2 j.2 /-- The trace of a tensor product is the product of the traces, `tr (M ⊗ N) = tr M · tr N`. This is the identity that makes the Alberti-form objective `tr (ρ_AB R_AB⁻¹) · tr (σ_AD Q_AD)` of eq. (28) multiplicative for product states."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.kron_mul",
+          "coverage": "partial_support",
+          "note": "The Kronecker product is multiplicative, `(M ⊗ N) (M' ⊗ N') = (M M') ⊗ (N N')`. This is the operator identity behind the feasibility computation `(1 ⊗ Q)(1 ⊗ Q') ≥ (R ⊗ 1)(R' ⊗ 1)` of eq. (31) in `1502.07973v1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.matDualObj_tensor",
+          "coverage": "partial_support",
+          "note": "The Alberti-form objective `tr (ρ R⁻¹) · tr (σ Q⁻¹)` of eq. (28) factorizes over tensor products: `tr ((ρ ⊗ σ)(R ⊗ Q)) = tr (ρ R) · tr (σ Q)`. Combined with `kron_mul` this is the matrix-level statement that the dual objective of eq. (11) is multiplicative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.sqrt_mul_le_half_add",
+          "coverage": "partial_support",
+          "note": "The arithmetic--geometric mean inequality of eq. (27) of `1502.07973v1`: `√(a b) ≤ (a + b) / 2` for nonnegative `a`, `b`. This is the step that replaces the sum of the two trace terms in eq. (26) by `2 √(tr (ρ R⁻¹) · tr (σ Q))`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.exists_scale_eq",
+          "coverage": "partial_support",
+          "note": "The rescaling used between eq. (26) and eq. (28) of `1502.07973v1`: for positive trace values `c` and `d` there is a scale `λ > 0` for which the two trace terms `λ c` and `d / λ` coincide, and their sum is `2 √(c d)`. This justifies restricting the minimization of eq. (28) to rescaled pairs of operators, as done in the proof of Lemma 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.feas_tensor",
+          "coverage": "partial_support",
+          "note": "Feasibility for the dual program of eqs. (11) and (28) in the commuting presentation: `R_AB > 0`, `Q_AD > 0`, and the operator inequality `1_B ⊗ Q_AD ≥ R_AB ⊗ 1_D` holding entrywise as `R a b ≤ Q a d` for all `a`, `b`, `d`. -/ public def Feas {A B D : Type*} (r : A × B → ℝ) (q : A × D → ℝ) : Prop := (∀ i, 0 < r i) ∧ (∀ j, 0 < q j) ∧ ∀ (a : A) (b : B) (d : D), r (a, b) ≤ q (a, d) /-- The pointwise tensor product of functions on `A × B` and `A' × B'`. Applied to the states it is `ρ_AB ⊗ τ_A'B'`, applied to the dual variables it is `R_AB ⊗ R_A'B'`, and similarly for `Q_AD`. -/ public def funTensor {A B A' B' : Type*} (f : A × B → ℝ) (f' : A' × B' → ℝ) : (A × A') × (B × B') → ℝ := fun i => f (i.1.1, i.2.1) * f' (i.1.2, i.2.2) /-- The objective `tr (ρ_AB R_AB⁻¹) · tr (σ_AC Q_AD)` of the Alberti-form dual program, eq. (28) of `1502.07973v1`, in the commuting presentation. -/ public noncomputable def dualVal {A B D : Type*} [Fintype A] [Fintype B] [Fintype D] (ρ : A × B → ℝ) (σ : A × D → ℝ) (r : A × B → ℝ) (q : A × D → ℝ) : ℝ := (∑ i, ρ i / r i) * (∑ j, σ j * q j) /-- Equation (31) of `1502.07973v1`: the tensor product of two feasible pairs is feasible for the tensor-product program. If `1_B ⊗ Q_AD ≥ R_AB ⊗ 1_D` and `1_B' ⊗ Q_A'D' ≥ R_A'B' ⊗ 1_D'`, then `1_BB' ⊗ Q_AD ⊗ Q_A'D' ≥ R_AB ⊗ R_A'B' ⊗ 1_DD'`, which in the commuting presentation is the entrywise inequality `R a b · R' a' b' ≤ Q a d · Q' a' d'`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.sum_four_swap",
+          "coverage": "partial_support",
+          "note": "Auxiliary reindexing for eq. (32) of `1502.07973v1`: swapping the two inner sums."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.sum_four_factor",
+          "coverage": "partial_support",
+          "note": "Auxiliary factorization for eq. (32) of `1502.07973v1`: a fourfold sum whose summand is a product of an `(a, b)`-term and an `(a', b')`-term factors into a product of twofold sums."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.sum_div_funTensor",
+          "coverage": "partial_support",
+          "note": "The `tr (ρ R⁻¹)`-factor of the objective (28) of `1502.07973v1` factorizes over tensor products, i.e. `tr ((ρ ⊗ ρ')(R ⊗ R')⁻¹) = tr (ρ R⁻¹) · tr (ρ' R'⁻¹)` in the commuting presentation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.sum_mul_funTensor",
+          "coverage": "partial_support",
+          "note": "The `tr (σ Q)`-factor of the objective (28) of `1502.07973v1` factorizes over tensor products, i.e. `tr ((σ ⊗ σ')(Q ⊗ Q')) = tr (σ Q) · tr (σ' Q')` in the commuting presentation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.dualVal_tensor",
+          "coverage": "partial_support",
+          "note": "Equation (32) of `1502.07973v1`: the dual objective of eq. (28) factorizes over tensor products, `tr ((ρ ⊗ ρ')(R ⊗ R')⁻¹) · tr ((σ ⊗ σ')(Q ⊗ Q')) = [tr (ρ R⁻¹) tr (σ Q)] · [tr (ρ' R'⁻¹) tr (σ' Q')]`. This is the algebraic identity that converts the feasible tensor pair of eq. (31) into the multiplicative upper bound of eq. (33)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.bddBelow_valueSet",
+          "coverage": "partial_support",
+          "note": "The fidelity of recovery in the Alberti form of eq. (28) of `1502.07973v1`: the infimum of the dual objective `tr (ρ_AB R_AB⁻¹) · tr (σ_AC Q_AD)` over all feasible pairs of eq. (11). -/ public noncomputable def recFid {A B D : Type*} [Fintype A] [Fintype B] [Fintype D] (ρ : A × B → ℝ) (σ : A × D → ℝ) : ℝ := sInf {v : ℝ | ∃ r : A × B → ℝ, ∃ q : A × D → ℝ, Feas r q ∧ dualVal ρ σ r q = v} /-- The value set of eq. (28) is bounded below by `0` as soon as both states are nonnegative. This is the boundedness needed for the infimum in eq. (28) to be well behaved."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.nonempty_valueSet",
+          "coverage": "partial_support",
+          "note": "The value set of eq. (28) is nonempty: the constant pair `R = Q = 1` is feasible."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.recFid_le_dualVal",
+          "coverage": "partial_support",
+          "note": "Any feasible pair gives an upper bound for the infimum of eq. (28): this is the elementary half of the duality statement of Lemma 1 of `1502.07973v1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.recFid_eq_of_isOpt",
+          "coverage": "partial_support",
+          "note": "A value `F` is optimal for the dual program of eq. (28) of `1502.07973v1` if it is attained by a feasible pair and is a lower bound for all feasible dual values. -/ public def IsOpt {A B D : Type*} [Fintype A] [Fintype B] [Fintype D] (ρ : A × B → ℝ) (σ : A × D → ℝ) (F : ℝ) : Prop := (∀ r q, Feas r q → F ≤ dualVal ρ σ r q) ∧ ∃ r q, Feas r q ∧ dualVal ρ σ r q = F /-- If `F` is an attained minimum of the dual program, then it computes the infimum of eq. (28) of `1502.07973v1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.recFid_tensor_le_mul",
+          "coverage": "partial_support",
+          "note": "Equations (32) and (33) of `1502.07973v1`: the fidelity of recovery is submultiplicative under tensor products in the dual formulation. Given optimal dual pairs for `ρ_AB ‖ σ_AC` and `τ_A'B' ‖ ω_A'C'`, the tensored pair is feasible by eq. (31), its objective is the product of the objectives by eq. (32), and hence the infimum of eq. (28) for the product problem is at most the product of the two infima."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.clFid_tensor",
+          "coverage": "partial_support",
+          "note": "The classical fidelity `F(ρ, γ) = (∑ᵢ √(ρᵢ γᵢ))²`, the commuting presentation of Uhlmann's fidelity `(tr √(√ρ σ √ρ))²` of eq. (4) of `1502.07973v1`. It is the quantity reconstructed by a recovery map in the definition (6). -/ public noncomputable def clFid {ι : Type*} [Fintype ι] (ρ γ : ι → ℝ) : ℝ := (∑ i, Real.sqrt (ρ i * γ i)) ^ 2 /-- The fidelity of eq. (4) is multiplicative for product states and product reconstructions, `F(ρ ⊗ ρ', γ ⊗ γ') = F(ρ, γ) · F(ρ', γ')`. This is the substantive input to eq. (30) of `1502.07973v1`, where restricting the supremum of eq. (6) to recovery maps of product structure yields `F_rec(ρ ⊗ τ ‖ σ ⊗ ω) ≥ F_rec(ρ ‖ σ) · F_rec(τ ‖ ω)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.recFid_mul",
+          "coverage": "partial_support",
+          "note": "Equation (29), Proposition 2 of `1502.07973v1`: the fidelity of recovery is multiplicative for product states, `F(AA'; BB' | CC')_{ρ ⊗ τ} = F(A; B|C)_ρ · F(A'; B'|C')_τ`. The upper bound is the dual estimate of eqs. (32) and (33), formalized as `recFid_tensor_le_mul`; the hypothesis `h30` is the supermultiplicativity of eq. (30), which the paper obtains by restricting the supremum of eq. (4) to recovery maps of product structure (see `clFid_tensor`)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "Proposition 2 is an exact finite-dimensional multiplicativity identity."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "No quantum circuit synthesis is claimed."
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "No sample-complexity or circuit-resource bound is claimed in Proposition 2."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "6b900d1e2bba5be5076c5c68b8976a8fc330301d",
+    "note": "Proves pure-state Uhlmann fidelity multiplicativity, matrix Kronecker trace/objective factorization, AM–GM rescaling, and exact commuting dual-program multiplicativity (Proposition 2); general non-commuting SDP strong duality and operational Secs. IV–V remain open."
+  }
+}
