@@ -1,0 +1,114 @@
+{
+  "paper_id": "0910.5943v1",
+  "source": {
+    "url": "https://arxiv.org/abs/0910.5943v1",
+    "sha256": "cd96988acea57b5f13161f0f9983835dea6be46ed30cd1438ffbc7f2a511439f"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sec. III, Eqs. (9), (12), (13) and Sec. IV, Eqs. (15)–(16), pp. 2–3",
+      "statement": "For any dimension N ≥ 1 and spectral weights w_k = √λ_k normalized by ∑_k λ_k = N, the equidistant-state Born probabilities P_j^s = (1/N) ∑_{p,q} ω^{(p-q)j} √(λ_{p-s} λ_{q-s}) ρ_{q,p} sum to N Tr(ρ), and their discrete Fourier transform decouples into diagonal-offset blocks P̃_r^s = ∑_q √(λ_{q+r-s} λ_{q-s}) ρ_{q, q+r}.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.omega_pow_card",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+          "statement": "theorem omega_pow_card : ∀ {N : ℕ}, 0 < N → QatlibQuantumMeasurement.Papers.EquidistQST09.omega N ^ N = 1",
+          "note": "Periodicity `ω^N = 1` for `N > 0` (`0910.5943v1`, Eq. (13), p. 2)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.omega_pow_mod",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+          "statement": "theorem omega_pow_mod : ∀ {N : ℕ},\n  0 < N →\n    ∀ (a : ℕ),\n      QatlibQuantumMeasurement.Papers.EquidistQST09.omega N ^ a =\n        QatlibQuantumMeasurement.Papers.EquidistQST09.omega N ^ (a % N)",
+          "note": "Unit-root power reduction modulo `N`: `ω^a = ω^(a % N)` for `N > 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.charVal_add_left",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+          "statement": "theorem charVal_add_left : ∀ {N : ℕ} [NeZero N] (a b c : ZMod N),\n  QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N (a + b) c =\n    QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N a c *\n      QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N b c",
+          "note": "Multiplicativity of the discrete Fourier character on `ZMod N` for `N > 0`: `charVal N (a + b) c = charVal N a c * charVal N b c`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.sum_charVal",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+          "statement": "theorem sum_charVal : ∀ {N : ℕ} [inst : NeZero N] (a : ZMod N),\n  ∑ j, QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N a j = if a = 0 then ↑N else 0",
+          "note": "Character orthogonality on `ZMod N`: `∑_{j : ZMod N} ω^{a · j} = N` if `a = 0` and `0` otherwise (`0910.5943v1`, Eqs. (9), (12), (15)–(16), pp. 2–3)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb_add",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+          "statement": "theorem equidistProb_add : ∀ {N : ℕ} [inst : NeZero N] (w : ZMod N → ℝ) (ρ Δ : Matrix (ZMod N) (ZMod N) ℂ) (s j : ZMod N),\n  QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w (ρ + Δ) s j =\n    QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w ρ s j +\n      QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w Δ s j",
+          "note": "Eq. (13) linearity in `ρ`: the equidistant-state probability map is additive in the matrix argument `ρ`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.sum_equidistProb_eq",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+          "statement": "theorem sum_equidistProb_eq : ∀ {N : ℕ} [inst : NeZero N] (w : ZMod N → ℝ),\n  ∑ k, w k ^ 2 = ↑N →\n    ∀ (ρ : Matrix (ZMod N) (ZMod N) ℂ),\n      ∑ s, ∑ j, QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w ρ s j = ↑N * ρ.trace",
+          "note": "Eqs. (9) and (12) of `0910.5943v1` (p. 2): summing `P_j^s` over all `j` isolates the diagonal terms `∑_p λ_{p-s} ρ_{p,p}`; summing further over `s` yields `N Tr(ρ)` whenever `∑_k λ_k = N` (Eq. (5))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.fourierBlock_eq",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+          "statement": "theorem fourierBlock_eq : ∀ {N : ℕ} [inst : NeZero N] (w : ZMod N → ℝ) (ρ : Matrix (ZMod N) (ZMod N) ℂ) (r s : ZMod N),\n  QatlibQuantumMeasurement.Papers.EquidistQST09.fourierBlock w ρ r s = ∑ q, ↑(w (q + r - s) * w (q - s)) * ρ q (q + r)",
+          "note": "Eqs. (15)–(16) of `0910.5943v1` (p. 3): discrete Fourier transformation over `j` decouples the equidistant-state linear system into diagonal-offset blocks `P̃_r^s = ∑_q √(λ_{q+r-s} λ_{q-s}) ρ_{q, q+r}`."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. III, Eq. (14), pp. 2–3",
+      "statement": "In every even dimension N = 2m (m ≥ 1), the half-period Fourier phase ω^{mj} = (-1)^j is real, so any nonzero purely imaginary Hermitian traceless perturbation on the half-period off-diagonal (0, m) leaves all N² equidistant-state measurement probabilities identically unchanged and renders the scheme informationally incomplete.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.charVal_halfPeriod_eq_neg_one_pow",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+          "statement": "theorem charVal_halfPeriod_eq_neg_one_pow : ∀ {m : ℕ},\n  0 < m → ∀ (j : ZMod (2 * m)), QatlibQuantumMeasurement.Papers.EquidistQST09.charVal (2 * m) (↑m) j = (-1) ^ j.val",
+          "note": "Half-period phase in even dimension `N = 2m`: `ω^{m · j} = (-1)^j ∈ ℝ`, which makes the sine coefficient in Eq. (14) of `0910.5943v1` (pp. 2–3) vanish identically."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb_isHermitian",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+          "statement": "theorem halfPeriodPerturb_isHermitian : ∀ {m : ℕ},\n  0 < m →\n    ∀ (c : ℝ),\n      (QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb m c).conjTranspose =\n        QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb m c",
+          "note": "The half-period perturbation is Hermitian: `Δ† = Δ` (`0910.5943v1`, Eq. (14), pp. 2–3)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb_trace",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+          "statement": "theorem halfPeriodPerturb_trace : ∀ {m : ℕ} [inst : NeZero (2 * m)],\n  0 < m → ∀ (c : ℝ), (QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb m c).trace = 0",
+          "note": "The half-period perturbation is traceless: `Tr(Δ) = 0` (`0910.5943v1`, Eq. (14), pp. 2–3)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.even_halfPeriod_unobservable",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+          "statement": "theorem even_halfPeriod_unobservable : ∀ {m : ℕ} [inst : NeZero (2 * m)],\n  0 < m →\n    ∀ (w : ZMod (2 * m) → ℝ) (c : ℝ) (s j : ZMod (2 * m)),\n      QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w\n          (QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb m c) s j =\n        0",
+          "note": "Even-dimensional obstruction of Sec. III, Eq. (14) of `0910.5943v1` (pp. 2–3): for every even dimension `N = 2m` (`m ≥ 1`), every real `c`, and every equidistant weight profile `w`, the purely imaginary half-period perturbation `Δ = halfPeriodPerturb m c` gives identically zero equidistant-state measurement signal `P_j^s(Δ) = 0`, so `P_j^s(ρ + Δ) = P_j^s(ρ)` for all `s, j ∈ ZMod (2m)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.even_not_informationally_complete",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock",
+          "statement": "theorem even_not_informationally_complete : ∀ {m : ℕ} [inst : NeZero (2 * m)],\n  0 < m →\n    ∀ (w : ZMod (2 * m) → ℝ) (ρ : Matrix (ZMod (2 * m)) (ZMod (2 * m)) ℂ) (c : ℝ),\n      c ≠ 0 →\n        ρ + QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb m c ≠ ρ ∧\n          ∀ (s j : ZMod (2 * m)),\n            QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w\n                (ρ + QatlibQuantumMeasurement.Papers.EquidistQST09.halfPeriodPerturb m c) s j =\n              QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w ρ s j",
+          "note": "Informational incompleteness in even dimension `N = 2m` (Sec. III, Eq. (14) of `0910.5943v1`, pp. 2–3): for any matrix `ρ` and any `c ≠ 0`, `ρ + halfPeriodPerturb m c ≠ ρ` yet all equidistant measurement probabilities coincide: `equidistProb w (ρ + Δ) s j = equidistProb w ρ s j`."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Secs. II, IV–V, Eqs. (2)–(6), (17)–(32)",
+      "statement": "Nonvanishing of the circulant block determinants for odd dimensions N, explicit inversion of the (N+1)/2 circulant systems, and the optimal inner-product bound |α_θ|.",
+      "status": "open",
+      "gap": "Explicit circulant determinant nonvanishing for arbitrary odd N and analytical inversion of the odd-dimensional linear systems remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local lake build, scripts/check.py lint/audit, and verification/Wave02C01Consumer.lean passed at Lean commit 4760a7ddb56daf74d78f48fcd4fa8d61e59055e3; awaiting CI Verify run."
+  }
+}
