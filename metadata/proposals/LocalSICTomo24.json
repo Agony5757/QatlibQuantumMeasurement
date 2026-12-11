@@ -64,7 +64,7 @@
       "statement": "The local-SIC Fisher matrix uses inverse outcome-probability weighting of products of probability derivatives. For an unbiased estimator, the Jacobian Gram matrix and the Fisher pseudoinverse give the Cramér–Rao lower bound for expected squared Hilbert–Schmidt error, with factor one over the number of copies.",
       "status": "open",
       "lean": [],
-      "gap": "The normalized score, treatment of zero probabilities, Fisher estimation and the associated risk bound remain open."
+      "gap": "The actual normalized SIC law, positive score formula, Fisher positive semidefiniteness and scalar locally-unbiased Cramér–Rao result are proved. The multiparameter pseudoinverse and shared null space, boundary outcomes, efficient estimation and total density risk remain open."
     },
     {
       "id": "c005",
@@ -247,6 +247,114 @@
           "note": "The global MPDO trace equals the squared norm of its purification amplitudes and is thereby real."
         }
       ]
+    },
+    {
+      "id": "c012",
+      "locator": "Sec. III, sampling around Eq. (16)",
+      "statement": "The product SIC law of the physical MPDO is a finite PMF with nonnegative normalized outcome weights.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainPMF_apply",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICLaw",
+          "statement": "theorem chainPMF_apply : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ))\n  (hpos :\n    0 <\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re)\n  (w : Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length → Fin 4),\n  ((QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainPMF C hpos) w).toReal =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C w",
+          "note": "The PMF assigns each outcome word its normalized product SIC probability."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICLaw",
+          "statement": "theorem chainWeight_nonneg : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ)),\n  0 <\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re →\n    ∀ (w : Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length → Fin 4),\n      0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C w",
+          "note": "Each chain weight is nonnegative when the total density trace is strictly positive. Strict positivity, not mere nonvanishing, is required because the weights are word masses divided by the prefix mass."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight_sum_eq_one",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICLaw",
+          "statement": "theorem chainWeight_sum_eq_one : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ)),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re ≠\n      0 →\n    ∑ w, QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C w = 1",
+          "note": "The local SIC chain weights sum to one whenever the total density trace is nonzero. This is the normalization used by the sampling procedure of the paper (lines 337-371): the word mass is divided by the total prefix mass."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_sicBornWeight",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+          "statement": "theorem sum_sicBornWeight : ∀ {N : ℕ} (ρ : Matrix (Fin N → Bool) (Fin N → Bool) ℂ),\n  ρ.trace.re ≠ 0 → ∑ w, QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight ρ w = 1",
+          "note": "The word weights sum to one whenever the real state trace is nonzero, by completeness of the product SIC effects."
+        }
+      ]
+    },
+    {
+      "id": "c013",
+      "locator": "Sec. III, Eqs. (11) and (15), normalized outcome scores",
+      "statement": "For a positive outcome mass and a positive total mass, the log-probability derivative is the difference of their logarithmic derivatives. A constant trace-one normalization eliminates the total-mass derivative.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.hasDerivAt_log_div",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.Score",
+          "statement": "theorem hasDerivAt_log_div : ∀ {M Z : ℝ → ℝ} {M' Z' θ : ℝ},\n  HasDerivAt M M' θ →\n    HasDerivAt Z Z' θ → 0 < M θ → 0 < Z θ → HasDerivAt (fun t => Real.log (M t / Z t)) (M' / M θ - Z' / Z θ) θ",
+          "note": "If `M` and `Z` are differentiable at `θ` and positive there, then the log-ratio `fun t => Real.log (M t / Z t)` has derivative `M' / M θ - Z' / Z θ` at `θ`. Positivity is assumed only at the base point; no global positivity, continuity, or smoothness is assumed beyond the two `HasDerivAt` hypotheses."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.hasDerivAt_log_div_traceOne",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.Score",
+          "statement": "theorem hasDerivAt_log_div_traceOne : ∀ {M : ℝ → ℝ} {M' θ : ℝ}, HasDerivAt M M' θ → 0 < M θ → HasDerivAt (fun t => Real.log (M t / 1)) (M' / M θ) θ",
+          "note": "Trace-one specialization: when the normalizing mass is identically one, the derivative of `Real.log (M t / 1)` is `M' / M θ`. This is the `Z ≡ 1`, `Z' = 0` case of `hasDerivAt_log_div`."
+        }
+      ]
+    },
+    {
+      "id": "c014",
+      "locator": "Sec. III, Eq. (11)",
+      "statement": "The finite Fisher matrix is symmetric and its quadratic form is a nonnegative weighted sum of projected scores. This conclusion applies to the actual normalized physical MPDO outcome law.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry_quadratic_eq",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram",
+          "statement": "theorem fisherEntry_quadratic_eq : ∀ {M : Type u_1} {ι : Type u_2} [inst : Fintype M] [inst_1 : Fintype ι] (P : M → ℝ) (score : M → ι → ℝ) (x : ι → ℝ),\n  ∑ α, ∑ β, x α * QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry P score α β * x β =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherQuadratic P score x",
+          "note": "The quadratic form of the finite Fisher matrix is the weighted sum of squared score projections. This identity is the algebraic source of positive semidefiniteness; the Fisher information is evaluated at the fixed parameter point."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry_symm",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram",
+          "statement": "theorem fisherEntry_symm : ∀ {M : Type u_1} {ι : Type u_2} [inst : Fintype M] (P : M → ℝ) (score : M → ι → ℝ) (α β : ι),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry P score α β =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry P score β α",
+          "note": "Eq. (11) is symmetric in the two parameter indices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicFisher_quadratic_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+          "statement": "theorem sicFisher_quadratic_nonneg : ∀ {I : Type u_1} {K : Type u_2} {J : Type u_3} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : Fintype J] (C : List (K → Bool → Matrix I I ℂ)),\n  0 <\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re →\n    ∀ (score : (Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length → Fin 4) → J → ℝ)\n      (x : J → ℝ),\n      0 ≤\n        ∑ α,\n          ∑ β,\n            x α *\n                QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry\n                  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C) score α β *\n              x β",
+          "note": "The finite Eq. (11) Fisher form is nonnegative for the actual normalized product-SIC law of a physical MPDO. The scores specify the chosen parameters."
+        }
+      ]
+    },
+    {
+      "id": "c015",
+      "locator": "Sec. III, Eqs. (10)–(12), scalar finite locally unbiased case",
+      "statement": "For the actual product SIC measurement of a differentiable one-parameter state family with positive word probabilities and positive Fisher information, local unbiasedness yields the scalar reciprocal-Fisher mean-squared-error bound.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.scalarCR_local_unbiased",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+          "statement": "theorem scalarCR_local_unbiased : ∀ {W : Type u_1} [inst : Fintype W] (p : W → ℝ → ℝ) (p' v : W → ℝ) (θ : ℝ),\n  (∀ (w : W), HasDerivAt (p w) (p' w) θ) →\n    (∀ (w : W), 0 < p w θ) →\n      ((fun t => ∑ w, p w t) =ᶠ[nhds θ] fun x => 1) →\n        ((fun t => ∑ w, v w * p w t) =ᶠ[nhds θ] fun t => t) →\n          0 < ∑ w, p w θ * deriv (fun t => Real.log (p w t)) θ ^ 2 →\n            1 / ∑ w, p w θ * deriv (fun t => Real.log (p w t)) θ ^ 2 ≤ ∑ w, p w θ * (v w - θ) ^ 2",
+          "note": "The finite scalar Cramér–Rao inequality for a differentiable positive model and a locally unbiased estimate, with no score-moment premise."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.scalarScore_moment",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+          "statement": "theorem scalarScore_moment : ∀ {W : Type u_1} [inst : Fintype W] (p : W → ℝ → ℝ) (p' v : W → ℝ) (θ : ℝ),\n  (∀ (w : W), HasDerivAt (p w) (p' w) θ) →\n    (∀ (w : W), 0 < p w θ) →\n      ((fun t => ∑ w, p w t) =ᶠ[nhds θ] fun x => 1) →\n        ((fun t => ∑ w, v w * p w t) =ᶠ[nhds θ] fun t => t) →\n          ∑ w, p w θ * (v w - θ) * deriv (fun t => Real.log (p w t)) θ = 1",
+          "note": "At an interior parameter of a differentiable finite probability model, local unbiasedness and normalization give the scalar score moment required by the Cramér–Rao inequality."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBorn_scalarCR",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+          "statement": "theorem sicBorn_scalarCR : ∀ {N : ℕ} (ρ : ℝ → Matrix (Fin N → Bool) (Fin N → Bool) ℂ) (p' v : (Fin N → Fin 4) → ℝ) (θ : ℝ),\n  (∀ᶠ (t : ℝ) in nhds θ, (ρ t).trace.re ≠ 0) →\n    (∀ (w : Fin N → Fin 4),\n        HasDerivAt (fun t => QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ t) w) (p' w) θ) →\n      (∀ (w : Fin N → Fin 4), 0 < QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w) →\n        ((fun t => ∑ w, v w * QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ t) w) =ᶠ[nhds θ] fun t =>\n            t) →\n          0 <\n              ∑ w,\n                QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w *\n                  deriv (fun t => Real.log (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ t) w)) θ ^\n                    2 →\n            1 /\n                ∑ w,\n                  QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w *\n                    deriv (fun t => Real.log (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ t) w)) θ ^\n                      2 ≤\n              ∑ w, QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w * (v w - θ) ^ 2",
+          "note": "Scalar Cramér–Rao for a differentiable one-parameter family measured by the concrete product SIC POVM, under local unbiasedness and strict positivity of the word probabilities at the parameter being estimated."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -329,10 +437,60 @@
         "statement": "theorem wordMass_eq_outcomeTrace (L : Matrix (I × I) (I × I) ℂ)\n    (sites : List (SiteTensor I)) (w : Fin sites.length → Fin 4) :\n    wordMass L sites w = (L * outcomeTransfer sites w).trace.re",
         "note": "The real part of the ordered complex transfer trace is the existing sampler's complete word weight, with any supplied prefix."
       }
+    },
+    {
+      "id": "s009",
+      "note": "The finite Fisher matrix is positive semidefinite on real parameter vectors when all probabilities are nonnegative.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry_quadratic_nonneg",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram",
+        "statement": "theorem fisherEntry_quadratic_nonneg : ∀ {M : Type u_1} {ι : Type u_2} [inst : Fintype M] [inst_1 : Fintype ι] (P : M → ℝ) (score : M → ι → ℝ),\n  (∀ (m : M), 0 ≤ P m) →\n    ∀ (x : ι → ℝ), 0 ≤ ∑ α, ∑ β, x α * QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry P score α β * x β",
+        "note": "The finite Fisher matrix is positive semidefinite on real parameter vectors when all probabilities are nonnegative."
+      }
+    },
+    {
+      "id": "s010",
+      "note": "Each term of the weighted-square representation is nonnegative when the corresponding probability is nonnegative.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherQuadratic_nonneg",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram",
+        "statement": "theorem fisherQuadratic_nonneg : ∀ {M : Type u_1} {ι : Type u_2} [inst : Fintype M] [inst_1 : Fintype ι] (P : M → ℝ) (score : M → ι → ℝ),\n  (∀ (m : M), 0 ≤ P m) → ∀ (x : ι → ℝ), 0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherQuadratic P score x",
+        "note": "Each term of the weighted-square representation is nonnegative when the corresponding probability is nonnegative."
+      }
+    },
+    {
+      "id": "s011",
+      "note": "**Scalar finite Cramér–Rao bound.** With strictly positive Fisher information `I = ∑ i, p i * (score i) ^ 2`, the undivided bound of `scalar_cramer_rao_undivided` gives `1 / I ≤ ∑ i, p i * (v i - θ) ^ 2`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.scalar_cramer_rao",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ScalarCR",
+        "statement": "theorem scalar_cramer_rao : ∀ {ι : Type u_1} [inst : Fintype ι] (p v score : ι → ℝ) (θ : ℝ),\n  (∀ (i : ι), 0 ≤ p i) →\n    ∑ i, p i * (v i - θ) * score i = 1 →\n      0 < ∑ i, p i * score i ^ 2 → 1 / ∑ i, p i * score i ^ 2 ≤ ∑ i, p i * (v i - θ) ^ 2",
+        "note": "**Scalar finite Cramér–Rao bound.** With strictly positive Fisher information `I = ∑ i, p i * (score i) ^ 2`, the undivided bound of `scalar_cramer_rao_undivided` gives `1 / I ≤ ∑ i, p i * (v i - θ) ^ 2`."
+      }
+    },
+    {
+      "id": "s012",
+      "note": "**Scalar finite Cramér–Rao bound, undivided form.** If `p` is a nonnegative weight family, `v` an estimator of the real parameter `θ`, `score` the score `∂_θ log p` at `θ`, and the differentiated unbiasedness (moment) identity `∑ i, p i * (v i - θ) * score i = 1` holds, then the mean squared error `∑ i, p i * (v i - θ) ^ 2` and the Fisher information `∑ i, p i * (score i) ^ 2` satisfy `1 ≤ MSE * I`. No division is performed, so positivity of the Fisher information is not needed.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.scalar_cramer_rao_undivided",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ScalarCR",
+        "statement": "theorem scalar_cramer_rao_undivided : ∀ {ι : Type u_1} [inst : Fintype ι] (p v score : ι → ℝ) (θ : ℝ),\n  (∀ (i : ι), 0 ≤ p i) → ∑ i, p i * (v i - θ) * score i = 1 → 1 ≤ (∑ i, p i * (v i - θ) ^ 2) * ∑ i, p i * score i ^ 2",
+        "note": "**Scalar finite Cramér–Rao bound, undivided form.** If `p` is a nonnegative weight family, `v` an estimator of the real parameter `θ`, `score` the score `∂_θ log p` at `θ`, and the differentiated unbiasedness (moment) identity `∑ i, p i * (v i - θ) * score i = 1` holds, then the mean squared error `∑ i, p i * (v i - θ) ^ 2` and the Fisher information `∑ i, p i * (score i) ^ 2` satisfy `1 ≤ MSE * I`. No division is performed, so positivity of the Fisher information is not needed."
+      }
+    },
+    {
+      "id": "s013",
+      "note": "Weighted Cauchy–Schwarz inequality for a finite family with nonnegative weights. This is Cauchy–Schwarz for the semi-inner product `⟨a, b⟩ = ∑ i, p i * a i * b i`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.weighted_cauchy_schwarz",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ScalarCR",
+        "statement": "theorem weighted_cauchy_schwarz : ∀ {ι : Type u_1} [inst : Fintype ι] (p a b : ι → ℝ),\n  (∀ (i : ι), 0 ≤ p i) → (∑ i, p i * a i * b i) ^ 2 ≤ (∑ i, p i * a i ^ 2) * ∑ i, p i * b i ^ 2",
+        "note": "Weighted Cauchy–Schwarz inequality for a finite family with nonnegative weights. This is Cauchy–Schwarz for the semi-inner product `⟨a, b⟩ = ∑ i, p i * a i * b i`."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48718333805 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, ordinary downstream imports and the independent axiom audit passed. Hosted joint verification is pending."
   }
 }

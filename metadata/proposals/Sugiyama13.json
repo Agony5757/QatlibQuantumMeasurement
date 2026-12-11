@@ -60,7 +60,7 @@
       "locator": "Theorem 1 and corrected Appendix A, Lemma 3",
       "statement": "The ENM estimate has the stated explicit finite-data confidence guarantee across the paper’s losses, via concentration under the given experimental design.",
       "status": "open",
-      "gap": "The ideal one-qubit three-Pauli specialization now proves operator Hilbert–Schmidt and trace-distance bounds. General-dimensional informationally complete designs, nonunit detection efficiency, and the infidelity branch remain open.",
+      "gap": "The concrete one-qubit Pauli ENM now proves matrix loss bounds with ideal axes and any positive efficiency up to one. The general-dimensional IC theorem, infidelity branch and multiparticle examples remain open.",
       "lean": []
     },
     {
@@ -275,6 +275,84 @@
           "note": "With `n` trials per setting, the one-qubit, unit-efficiency case of Eq. (22) gives a trace-distance failure bound at total count `3 * n`."
         }
       ]
+    },
+    {
+      "id": "c011",
+      "locator": "Appendix B, Eqs. (B5)–(B6) and (B12)",
+      "statement": "Pauli measurements with detection efficiency from zero to one have the stated three positive operator effects and their true Born sampling law. For positive efficiency the reconstruction matrix is a left inverse with squared trial-weighted width 4/(eta^2 n_i).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossBorn",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+          "statement": "theorem lossBorn : ∀ (η : ℝ) (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (j : Fin 3),\n  (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n            QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j 0).trace.re =\n      η * (1 + s.ofLp j) / 2 ∧\n    (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n              QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j 1).trace.re =\n        η * (1 - s.ofLp j) / 2 ∧\n      (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n              QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j 2).trace.re =\n        1 - η",
+          "note": "The three exact real Born probabilities of the lossy Pauli POVM."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect_isPOVM",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+          "statement": "theorem lossEffect_isPOVM : ∀ {η : ℝ},\n  0 ≤ η →\n    η ≤ 1 →\n      ∀ (j : Fin 3),\n        (∀ (k : Fin 3), (QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j k).PosSemidef) ∧\n          ∑ k, QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j k = 1",
+          "note": "The lossy effects form a POVM: they are positive semidefinite and sum to the identity for `0 ≤ η ≤ 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossy_coeff_range",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyInverse",
+          "statement": "theorem lossy_coeff_range : ∀ (η : ℝ),\n  0 < η →\n    ∀ (i j a : Fin 3),\n      QatlibQuantumMeasurement.Papers.Sugiyama13.lossyInverse η i j a ∈\n        Set.Icc (-QatlibQuantumMeasurement.Papers.Sugiyama13.lossyRadius η i j)\n          (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyRadius η i j)",
+          "note": "Each coefficient lies in the interval used by the Hoeffding bound."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossy_coeff_width",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyInverse",
+          "statement": "theorem lossy_coeff_width : ∀ (η : ℝ) (n : Fin 3 → ℕ) (i : Fin 3),\n  ∑ j,\n      (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyRadius η i j -\n            -QatlibQuantumMeasurement.Papers.Sugiyama13.lossyRadius η i j) ^\n          2 /\n        ↑(n j) =\n    4 / (η ^ 2 * ↑(n i))",
+          "note": "The squared coefficient width divided by the shot count, summed over settings, is 4/(η² nᵢ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossy_inverse_left",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyInverse",
+          "statement": "theorem lossy_inverse_left : ∀ (η : ℝ),\n  η ≠ 0 →\n    ∀ (i k : Fin 3),\n      ∑ j,\n          ∑ a,\n            QatlibQuantumMeasurement.Papers.Sugiyama13.lossyInverse η i j a *\n              QatlibQuantumMeasurement.Papers.Sugiyama13.lossyDesign η j a k =\n        if i = k then 1 else 0",
+          "note": "The actual left inverse in (B12) for one qubit with positive efficiency."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliLaw_probability",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyENM",
+          "statement": "theorem lossyPauliLaw_probability : ∀ (η : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (hs : ‖s‖ ≤ 1)\n  (j : Fin 3),\n  MeasureTheory.IsProbabilityMeasure (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliLaw η hη0 hη1 s hs j)",
+          "note": "Each lossy Pauli law is a probability measure."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliLaw_singleton",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyENM",
+          "statement": "theorem lossyPauliLaw_singleton : ∀ (η : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (hs : ‖s‖ ≤ 1)\n  (j a : Fin 3),\n  (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliLaw η hη0 hη1 s hs j).real {a} =\n    (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n          QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j a).trace.re",
+          "note": "The categorical law has exactly the operator Born probability of each lossy Pauli effect (B5)–(B6)."
+        }
+      ]
+    },
+    {
+      "id": "c012",
+      "locator": "Sec. IV, Eq. (22) at k=1, and Appendix A (A18)–(A19)",
+      "statement": "For positive one-qubit detection efficiency, the projected Pauli ENM under the product law obeys the trace-distance failure bound with exponent −2 eta^2 n_i delta^2/3 per setting. Equal allocation gives 6 exp(−2 eta^2 N delta^2/9).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM_balanced",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyENM",
+          "statement": "theorem lossyPauliENM_balanced : ∀ (η : ℝ) (hη : 0 < η) (hη1 : η ≤ 1) (n : ℕ),\n  n ≠ 0 →\n    ∀ (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (hs : ‖s‖ ≤ 1) {δ : ℝ},\n      0 ≤ δ →\n        (MeasureTheory.Measure.pi fun t =>\n                QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliLaw η ⋯ hη1 s hs t.fst).real\n            {data |\n              δ <\n                (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix\n                        (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM η (fun x => n) data) -\n                      QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s).traceNorm /\n                  2} ≤\n          6 * Real.exp (-(2 * η ^ 2 * ↑(3 * n) * δ ^ 2) / 9)",
+          "note": "The balanced one-qubit and nonunit-efficiency instance of Eq. (22), where the total trial count is 3n."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM_physical",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyENM",
+          "statement": "theorem lossyPauliENM_physical : ∀ (η : ℝ) (n : Fin 3 → ℕ) (data : QatlibQuantumMeasurement.Papers.Sugiyama13.LossyPauliData n),\n  (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix\n        (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM η n data)).PosSemidef ∧\n    (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix\n          (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM η n data)).trace =\n      1",
+          "note": "The projected lossy estimate is a positive semidefinite trace-one qubit operator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM_trace_bound",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyENM",
+          "statement": "theorem lossyPauliENM_trace_bound : ∀ (η : ℝ) (hη : 0 < η) (hη1 : η ≤ 1) (n : Fin 3 → ℕ),\n  (∀ (j : Fin 3), n j ≠ 0) →\n    ∀ (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (hs : ‖s‖ ≤ 1) {δ : ℝ},\n      0 ≤ δ →\n        (MeasureTheory.Measure.pi fun t =>\n                QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliLaw η ⋯ hη1 s hs t.fst).real\n            {data |\n              δ <\n                (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix\n                        (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM η n data) -\n                      QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s).traceNorm /\n                  2} ≤\n          ∑ i, 2 * Real.exp (-(2 * η ^ 2 * ↑(n i) * δ ^ 2) / 3)",
+          "note": "For ideal axes with efficiency η, the actual trace-distance error law obeys the A18 Hoeffding bound with η² times the shot count in each setting."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -287,10 +365,60 @@
         "statement": "theorem bloch_difference_gram (s t : QubitBloch) :\n    (qubitMatrix s - qubitMatrix t)ᴴ * (qubitMatrix s - qubitMatrix t) =\n      (‖s - t‖ ^ 2 / 4) • (1 : Matrix (Fin 2) (Fin 2) ℂ)",
         "note": "Squaring the magnitude of a difference of qubit Bloch matrices gives the scalar identity with the squared coordinate distance over four."
       }
+    },
+    {
+      "id": "s002",
+      "note": "Exact real Born probability of the no-detection outcome, assuming the state has unit real trace.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossBorn_loss",
+        "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+        "statement": "theorem lossBorn_loss : ∀ (η : ℝ) (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (j : Fin 3),\n  (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n          QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j 2).trace.re =\n    1 - η",
+        "note": "Exact real Born probability of the no-detection outcome, assuming the state has unit real trace."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Exact real Born probability of the `-1` outcome under detection loss.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossBorn_minus",
+        "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+        "statement": "theorem lossBorn_minus : ∀ (η : ℝ) (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (j : Fin 3),\n  (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n          QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j 1).trace.re =\n    η * (1 - s.ofLp j) / 2",
+        "note": "Exact real Born probability of the `-1` outcome under detection loss."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Exact real Born probability of the `+1` outcome under detection loss.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossBorn_plus",
+        "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+        "statement": "theorem lossBorn_plus : ∀ (η : ℝ) (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (j : Fin 3),\n  (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n          QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j 0).trace.re =\n    η * (1 + s.ofLp j) / 2",
+        "note": "Exact real Born probability of the `+1` outcome under detection loss."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "Each lossy Pauli effect is positive semidefinite for `0 ≤ η ≤ 1`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect_posSemidef",
+        "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+        "statement": "theorem lossEffect_posSemidef : ∀ {η : ℝ}, 0 ≤ η → η ≤ 1 → ∀ (j k : Fin 3), (QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j k).PosSemidef",
+        "note": "Each lossy Pauli effect is positive semidefinite for `0 ≤ η ≤ 1`."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "The three lossy effects sum to the identity matrix.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.sum_lossEffect",
+        "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+        "statement": "theorem sum_lossEffect : ∀ (η : ℝ) (j : Fin 3), ∑ k, QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j k = 1",
+        "note": "The three lossy effects sum to the identity matrix."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48729591194 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, ordinary downstream imports and the independent axiom audit passed. Hosted joint verification is pending."
   }
 }

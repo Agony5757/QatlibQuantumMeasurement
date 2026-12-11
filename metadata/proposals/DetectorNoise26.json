@@ -1,0 +1,76 @@
+{
+  "paper_id": "2601.04020v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2601.04020v1",
+    "sha256": "3a3863b22f5c154f820a966028e9a61e9714b43b1bc1eaa4e523e9192284b255"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sec. II, Eq. (5), and Sec. IV, Eq. (22)",
+      "statement": "A depolarizing mixture shifts each real Born weight by the stated trace contribution. For a nonnegative ideal weight the noisy weight is bounded below by depolarizing strength divided by dimension times the effect trace.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depolEffect",
+          "module": "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability",
+          "statement": "theorem bornWeight_depolEffect : ∀ (p : ℝ) (d : ℕ) (ρ E : Matrix (Fin d) (Fin d) ℂ),\n  ρ.trace = 1 →\n    (QatlibQuantumMeasurement.Papers.DetectorNoise26.depolEffect p d E * ρ).trace.re =\n      (E * QatlibQuantumMeasurement.Papers.DetectorNoise26.depol p d ρ).trace.re",
+          "note": "Applying depolarization to the effect gives the same Born weight as applying it to the normalized state."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.noisyEffect_floor",
+          "module": "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability",
+          "statement": "theorem noisyEffect_floor : ∀ {p : ℝ},\n  p ≤ 1 →\n    ∀ (n : ℕ) (ρ E : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),\n      ρ.trace = 1 →\n        0 ≤ (E * ρ).trace.re →\n          p / 2 ^ n * E.trace.re ≤\n            (QatlibQuantumMeasurement.Papers.DetectorNoise26.depolEffect p (2 ^ n) E * ρ).trace.re",
+          "note": "The detector's depolarized POVM effect obeys the probability floor in Eq. (22) on a normalized n-qubit state."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Remaining main results of the fixed edition",
+      "statement": "Noisy adaptive Fisher optimization, changes in mean-infidelity scaling and numerical validation.",
+      "status": "open",
+      "gap": "Noisy adaptive Fisher optimization, changes in mean-infidelity scaling and numerical validation.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Exact depolarized Born weight. For arbitrary complex `d × d` matrices `ρ` and `E`, `Re tr (E ((1 - p) ρ + (p / d) 1)) = (1 - p) Re tr (E ρ) + (p / d) Re tr E`. No positivity of `ρ` or `E` is used.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depol",
+        "module": "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability",
+        "statement": "theorem bornWeight_depol : ∀ (p : ℝ) (d : ℕ) (ρ E : Matrix (Fin d) (Fin d) ℂ),\n  (E * QatlibQuantumMeasurement.Papers.DetectorNoise26.depol p d ρ).trace.re =\n    (1 - p) * (E * ρ).trace.re + p / ↑d * E.trace.re",
+        "note": "Exact depolarized Born weight. For arbitrary complex `d × d` matrices `ρ` and `E`, `Re tr (E ((1 - p) ρ + (p / d) 1)) = (1 - p) Re tr (E ρ) + (p / d) Re tr E`. No positivity of `ρ` or `E` is used."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Outcome floor. If `p ≤ 1` and the Born weight `Re tr (E ρ)` is nonnegative, then the depolarized Born weight is at least `(p / d) Re tr E`. This is the finite-dimensional content of Sec. IV, Eq. (22), with `Re tr E` in the role of `τ_γ`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depol_lower",
+        "module": "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability",
+        "statement": "theorem bornWeight_depol_lower : ∀ {p : ℝ},\n  p ≤ 1 →\n    ∀ {d : ℕ} (ρ E : Matrix (Fin d) (Fin d) ℂ),\n      0 ≤ (E * ρ).trace.re →\n        p / ↑d * E.trace.re ≤ (E * QatlibQuantumMeasurement.Papers.DetectorNoise26.depol p d ρ).trace.re",
+        "note": "Outcome floor. If `p ≤ 1` and the Born weight `Re tr (E ρ)` is nonnegative, then the depolarized Born weight is at least `(p / d) Re tr E`. This is the finite-dimensional content of Sec. IV, Eq. (22), with `Re tr E` in the role of `τ_γ`."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Qubit specialization of the outcome floor: for `d = 2^n`, `(p / 2^n) Re tr E ≤ Re tr (E (Edepol ρ))`, the `τ_γ p / 2^n` form of Sec. IV, Eq. (22).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depol_lower_qubit",
+        "module": "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability",
+        "statement": "theorem bornWeight_depol_lower_qubit : ∀ {p : ℝ},\n  p ≤ 1 →\n    ∀ (n : ℕ) (ρ E : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),\n      0 ≤ (E * ρ).trace.re →\n        p / 2 ^ n * E.trace.re ≤ (E * QatlibQuantumMeasurement.Papers.DetectorNoise26.depol p (2 ^ n) ρ).trace.re",
+        "note": "Qubit specialization of the outcome floor: for `d = 2^n`, `(p / 2^n) Re tr E ≤ Re tr (E (Edepol ρ))`, the `τ_γ p / 2^n` form of Sec. IV, Eq. (22)."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Pinned local Lean, ordinary downstream imports and the independent axiom audit passed. Hosted joint verification is pending."
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "track": "C01",
+  "arxiv_id": "2408.07115v1",
+  "title": "Optimal quantum state tomography with local informationally complete measurements",
+  "source": {
+    "url": "https://arxiv.org/abs/2408.07115v1",
+    "sha256": "9b9a332856d2c4f9ed5df8cddcc8c838acaf98c0521f45c3e76d2ae94301ef51",
+    "kind": "paper",
+    "version": "v1"
+  },
+  "status": "fixed_source_and_local_lean_checked",
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section III, Eq. (14), p. 5",
+      "statement": "Differentiating an MPDO entry from Eq. (5) with respect to a single real or imaginary Kraus matrix coordinate inserts the corresponding local derivative tensor D into the ordered trace product. The two local terms differentiate the tensor factor and its entrywise conjugate.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative",
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_tensor_hasDerivAt",
+          "statement": "theorem mpdo_tensor_hasDerivAt (C : K → Bool → Matrix I I ℂ)\n    (k₀ : K) (s₀ : Bool) (i j : I) (imaginary s s' : Bool) (a b : I × I) :\n    let E := krausCoordinate k₀ s₀ i j imaginary\n    HasDerivAt\n      (fun u : ℝ => mpdoTensor (fun k label => C k label + (u : ℂ) • E k label) s s' a b)\n      (mpdoTensorDerivative C k₀ s₀ i j imaginary s s' a b) 0",
+          "note": "The local tensor differentiates to both terms of the paper's real-coordinate formula, including at positions where the chosen physical label occurs in both the original and the conjugated factor."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative",
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_entry_hasDerivAt",
+          "statement": "theorem mpdo_entry_hasDerivAt (before after : List (Matrix (I × I) (I × I) ℂ))\n    (C : K → Bool → Matrix I I ℂ) (k₀ : K) (s₀ : Bool) (i j : I)\n    (imaginary s s' : Bool) :\n    let E := krausCoordinate k₀ s₀ i j imaginary\n    HasDerivAt\n      (fun u : ℝ => (before ++ mpdoTensor (fun k label => C k label + (u : ℂ) • E k label)\n        s s' :: after).prod.trace)\n      (before.prod * mpdoTensorDerivative C k₀ s₀ i j imaginary s s' * after.prod).trace 0",
+          "note": "Equation (14) for a real or imaginary physical tensor parameter in the actual ordered product. `before` and `after` are the fixed tensors at sites before and after the varied site."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. III, Eq. (13) and the paragraph after Eq. (14), pp. 4–5",
+      "statement": "The sum of products of the two complex derivative-entry traces over all physical words equals the trace of an ordered product of transfer matrices. Each transfer matrix sums the Kronecker product of the two local factors over the common physical label, with the second factor conjugated.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramTrace_eq_transfer",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramTrace",
+          "statement": "theorem gramTrace_eq_transfer (sites : List (PairedSite A I J)) :\n    (∑ w : Fin sites.length → A, let p := pairedWord 1 1 sites w; p.1.trace * conj p.2.trace) =\n      (gramTransfer sites).trace",
+          "note": "With identity initial matrices the Jacobian Gram contraction uses only the local transfer matrices; neither initial matrix contributes a factor."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section III, Eq. (15) using the weights of Eq. (7), pp. 3 and 5",
+      "statement": "The derivative of the raw local-SIC outcome weight is an ordered trace with the one varied local outcome tensor replaced by the Eq. (7) contraction applied to D. Outcomes 1 through 3 use 2D¹¹ in the diagonal term, as dictated by Eq. (7).",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative",
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sic_weight_hasDerivAt",
+          "statement": "theorem sic_weight_hasDerivAt (before after : List (Matrix (I × I) (I × I) ℂ))\n    (C : K → Bool → Matrix I I ℂ) (k₀ : K) (s₀ : Bool) (i j : I)\n    (imaginary : Bool) (m : Fin 4) :\n    let E := krausCoordinate k₀ s₀ i j imaginary\n    HasDerivAt\n      (fun u : ℝ => (before ++ sicTensor m\n        (mpdoTensor (fun k label => C k label + (u : ℂ) • E k label)) :: after).prod.trace)\n      (before.prod * sicTensor m (mpdoTensorDerivative C k₀ s₀ i j imaginary) * after.prod).trace\n      0",
+          "note": "Equation (15) for the measurement weight from Eq. (7). One local SIC tensor is differentiated inside the existing ordered trace contraction."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "Section III, Eqs. (11)–(12) and (17), pp. 4–5",
+      "statement": "The local-SIC Fisher matrix uses inverse outcome-probability weighting of products of probability derivatives. For an unbiased estimator, the Jacobian Gram matrix and the Fisher pseudoinverse give the Cramér–Rao lower bound for expected squared Hilbert–Schmidt error, with factor one over the number of copies.",
+      "status": "open",
+      "lean": [],
+      "gap": "The actual normalized SIC law, positive score formula, Fisher positive semidefiniteness and scalar locally-unbiased Cramér–Rao result are proved. The multiparameter pseudoinverse and shared null space, boundary outcomes, efficient estimation and total density risk remain open."
+    },
+    {
+      "id": "c005",
+      "locator": "Sec. III, Eq. (16) and the autoregressive sampling steps, p. 5",
+      "statement": "The real trace of the prefix against the summed suffix is the total mass of its descendants. For nonnegative joint weights and positive prefix mass the four next-outcome ratios form a law. Their product along any complete word equals that word’s weight divided by the nonzero initial mass, including words with a zero-mass proper prefix.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_wordMass",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain",
+          "statement": "theorem sum_wordMass (L : Matrix (I × I) (I × I) ℂ) (sites : List (SiteTensor I)) :\n    (∑ w : Fin sites.length → Fin 4, wordMass L sites w) = prefixMass L sites",
+          "note": "A marginalized prefix trace is the sum of all its complete descendant weights."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.conditionalMass_distribution",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain",
+          "statement": "theorem conditionalMass_distribution (L : Matrix (I × I) (I × I) ℂ) (A : SiteTensor I)\n    (sites : List (SiteTensor I)) (hp : 0 < prefixMass L (A :: sites))\n    (hw : ∀ w : Fin (sites.length + 1) → Fin 4, 0 ≤ wordMass L (A :: sites) w) :\n    (∀ m : Fin 4, 0 ≤ prefixMass (L * sicTensor m A) sites / prefixMass L (A :: sites)) ∧\n      (∑ m : Fin 4, prefixMass (L * sicTensor m A) sites / prefixMass L (A :: sites)) = 1",
+          "note": "With nonnegative joint weights and positive prefix mass, the next-outcome ratios are nonnegative and sum to one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainMass_eq_joint",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain",
+          "statement": "theorem chainMass_eq_joint (L : Matrix (I × I) (I × I) ℂ) (sites : List (SiteTensor I))\n    (w : Fin sites.length → Fin 4) (hp : prefixMass L sites ≠ 0)\n    (hw : ∀ z : Fin sites.length → Fin 4, 0 ≤ wordMass L sites z) :\n    chainMass L sites w = wordMass L sites w / prefixMass L sites",
+          "note": "The sampling product recovers the normalized joint weight for every word, including words with a zero-mass proper prefix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_normalized_wordMass",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain",
+          "statement": "theorem sum_normalized_wordMass (L : Matrix (I × I) (I × I) ℂ) (sites : List (SiteTensor I))\n    (hp : prefixMass L sites ≠ 0) :\n    (∑ w : Fin sites.length → Fin 4, wordMass L sites w / prefixMass L sites) = 1",
+          "note": "If the initial mass is nonzero, the normalized joint weights sum to one."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Sec. III, discussion of efficient evaluation after Eq. (14), p. 5",
+      "statement": "Evaluating the Gram entries by local transfer contraction has the stated efficiency relative to direct enumeration of physical words.",
+      "status": "open",
+      "gap": "The double-layer identity is proved and a cost model for its implementation remains open.",
+      "lean": []
+    },
+    {
+      "id": "c007",
+      "locator": "Sec. II, Eqs. (3)–(7), and Sec. III, Eq. (16), pp. 3–5",
+      "statement": "The global Born trace pairing of the Eq. (4) density operator with the outcome product SIC effect equals the ordered Eq. (7) local transfer trace. For physical MPDOs with nonzero initial trace, the sampler gives the Born law of the normalized density matrix.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.born_eq_outcomeTrace",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornPairing",
+          "statement": "theorem born_eq_outcomeTrace (sites : List (SiteTensor I)) (w : Fin sites.length → Fin 4) :\n    (densityOperator sites * wordEffect w).trace = (outcomeTransfer sites w).trace",
+          "note": "Eqs. (4) and (7) agree as complex scalars: the usual global Born pairing with a product SIC effect equals the ordered local transfer trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_chainMass_eq_born",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+          "statement": "theorem mpdo_chainMass_eq_born (C : List (K → Bool → Matrix I I ℂ))\n    (hn : (densityOperator (C.map mpdoTensor)).trace = 1)\n    (w : Fin (C.map mpdoTensor).length → Fin 4) :\n    chainMass 1 (C.map mpdoTensor) w =\n      (densityOperator (C.map mpdoTensor) * wordEffect w).trace.re",
+          "note": "A trace-one physical MPDO yields the usual global Born probabilities when sampled by the local SIC chain."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_chainMass_eq_normalizedBorn",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+          "statement": "theorem mpdo_chainMass_eq_normalizedBorn (C : List (K → Bool → Matrix I I ℂ))\n    (hn : (densityOperator (C.map mpdoTensor)).trace.re ≠ 0)\n    (w : Fin (C.map mpdoTensor).length → Fin 4) :\n    chainMass 1 (C.map mpdoTensor) w =\n      ((((densityOperator (C.map mpdoTensor)).trace.re⁻¹ : ℝ) : ℂ) •\n        densityOperator (C.map mpdoTensor) * wordEffect w).trace.re",
+          "note": "For nonzero total density trace, the sampler implements the Born law of the density normalized by its trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_born_im_zero",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+          "statement": "theorem mpdo_born_im_zero (C : List (K → Bool → Matrix I I ℂ))\n    (w : Fin (C.map mpdoTensor).length → Fin 4) :\n    (densityOperator (C.map mpdoTensor) * wordEffect w).trace.im = 0",
+          "note": "The complex Born trace for the physical MPDO and its product SIC effect has zero imaginary part."
+        }
+      ]
+    },
+    {
+      "id": "c008",
+      "locator": "Sec. II, Eqs. (5) and (7), pp. 3–4",
+      "statement": "For the local Kraus parametrization in Eq. (5), the real trace of the ordered product of the SIC-contracted site tensors in Eq. (7) is nonnegative for every complete outcome word.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicWeight_factor",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICFactor",
+          "statement": "theorem sicWeight_factor (m : Fin 4) (s t : Bool) :\n    sicWeight m s t = (sicScale m : ℂ) * (sicAmplitude m s * conj (sicAmplitude m t))",
+          "note": "The coefficients in Eq. (7) are a scaled outer product, including the three nontrivial phase choices for the off-diagonal entries."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor_mpdo_factor",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICFactor",
+          "statement": "theorem sicTensor_mpdo_factor (C : K → Bool → Matrix I I ℂ) (m : Fin 4) :\n    sicTensor m (mpdoTensor C) = (sicScale m : ℂ) •\n      ∑ k, sicKraus C m k ⊗ₖ (sicKraus C m k).map conj",
+          "note": "Substituting Eq. (5) into Eq. (7) gives a finite sum of double-layer terms at every physical SIC outcome."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_wordMass_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalBorn",
+          "statement": "theorem mpdo_wordMass_nonneg (sites : List (K → Bool → Matrix I I ℂ))\n    (w : Fin (sites.map mpdoTensor).length → Fin 4) :\n    0 ≤ wordMass 1 (sites.map mpdoTensor) w",
+          "note": "Every full outcome of the physical MPDO in Eq. (5) has nonnegative unnormalized SIC weight in Eq. (7)."
+        }
+      ]
+    },
+    {
+      "id": "c009",
+      "locator": "Sec. III, Eq. (16), p. 5",
+      "statement": "A physical MPDO with unit total outcome weight has the conditional sampling law of Eq. (16); its product equals the complete SIC word weight.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_chainMass_eq_wordMass",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalBorn",
+          "statement": "theorem mpdo_chainMass_eq_wordMass (sites : List (K → Bool → Matrix I I ℂ))\n    (htotal : prefixMass 1 (sites.map mpdoTensor) = 1)\n    (w : Fin (sites.map mpdoTensor).length → Fin 4) :\n    chainMass 1 (sites.map mpdoTensor) w = wordMass 1 (sites.map mpdoTensor) w",
+          "note": "When the physical MPDO has unit total outcome mass, its conditional sampler reproduces the full word weight."
+        }
+      ]
+    },
+    {
+      "id": "c010",
+      "locator": "Sec. II, Eqs. (3)–(7), pp. 3–4",
+      "statement": "The product local SIC effects are positive semidefinite and sum to identity. The total mass of the initial transfer contraction equals the real trace of the density.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_sicWeight",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICComplete",
+          "statement": "theorem sum_sicWeight (s t : Bool) :\n    (∑ m : Fin 4, sicWeight m s t) = if s = t then 1 else 0",
+          "note": "The four fixed local SIC coefficient matrices in Eqs. (3) and (7) sum to the identity, including cancellation of the opposite phases."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_wordEffect",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+          "statement": "theorem sum_wordEffect (n : ℕ) :\n    (∑ w : Fin n → Fin 4, wordEffect w) = 1",
+          "note": "The product SIC effects over all outcome words sum to identity on the space indexed by the qubit words, including the empty register."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_born_eq_trace",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+          "statement": "theorem sum_born_eq_trace (sites : List (SiteTensor I)) :\n    (∑ w : Fin sites.length → Fin 4, (densityOperator sites * wordEffect w).trace) =\n      (densityOperator sites).trace",
+          "note": "Completeness of the product effects normalizes the sum of the exact complex Born trace pairings to the trace of the MPO density matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass_eq_densityTrace",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+          "statement": "theorem prefixMass_eq_densityTrace (sites : List (SiteTensor I)) :\n    prefixMass 1 sites = (densityOperator sites).trace.re",
+          "note": "The initial total mass of the transfer sampler is the real trace of the density matrix defined by the same physical MPO."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordEffect_posSemidef",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+          "statement": "theorem wordEffect_posSemidef {n : ℕ} (w : Fin n → Fin 4) : (wordEffect w).PosSemidef",
+          "note": "A product SIC effect is positive semidefinite, by factoring its coefficients into a single amplitude column and its adjoint."
+        }
+      ]
+    },
+    {
+      "id": "c011",
+      "locator": "Sec. II, description immediately after Eq. (5), p. 3",
+      "statement": "The physical MPDO is the reduced density of the single-layer amplitudes indexed by the Kraus word, so it is positive semidefinite and its trace equals the squared norm of those amplitudes.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_density_eq_reduced",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+          "statement": "theorem mpdo_density_eq_reduced (C : List (K → Bool → Matrix I I ℂ)) :\n    densityOperator (C.map mpdoTensor) = Concepts.Purification.reducedDensity (mpdoAmplitude C)",
+          "note": "The Eq. (5) global density matrix is the reduced density of its Kraus amplitude matrix, using the same periodic trace contraction as Eq. (4)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_density_posSemidef",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+          "statement": "theorem mpdo_density_posSemidef (C : List (K → Bool → Matrix I I ℂ)) :\n    (densityOperator (C.map mpdoTensor)).PosSemidef",
+          "note": "The physical MPDO ansatz in Eq. (5) gives a positive semidefinite global state before dividing by its trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_densityTrace_amplitudes",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+          "statement": "theorem mpdo_densityTrace_amplitudes (C : List (K → Bool → Matrix I I ℂ)) :\n    (densityOperator (C.map mpdoTensor)).trace =\n      (↑(∑ s, ∑ k, Complex.normSq (mpdoAmplitude C s k)) : ℂ)",
+          "note": "The global MPDO trace equals the squared norm of its purification amplitudes and is thereby real."
+        }
+      ]
+    },
+    {
+      "id": "c012",
+      "locator": "Sec. III, sampling around Eq. (16)",
+      "statement": "The product SIC law of the physical MPDO is a finite PMF with nonnegative normalized outcome weights.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainPMF_apply",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICLaw",
+          "statement": "theorem chainPMF_apply : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ))\n  (hpos :\n    0 <\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re)\n  (w : Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length → Fin 4),\n  ((QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainPMF C hpos) w).toReal =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C w",
+          "note": "The PMF assigns each outcome word its normalized product SIC probability."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICLaw",
+          "statement": "theorem chainWeight_nonneg : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ)),\n  0 <\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re →\n    ∀ (w : Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length → Fin 4),\n      0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C w",
+          "note": "Each chain weight is nonnegative when the total density trace is strictly positive. Strict positivity, not mere nonvanishing, is required because the weights are word masses divided by the prefix mass."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight_sum_eq_one",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICLaw",
+          "statement": "theorem chainWeight_sum_eq_one : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ)),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re ≠\n      0 →\n    ∑ w, QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C w = 1",
+          "note": "The local SIC chain weights sum to one whenever the total density trace is nonzero. This is the normalization used by the sampling procedure of the paper (lines 337-371): the word mass is divided by the total prefix mass."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_sicBornWeight",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+          "statement": "theorem sum_sicBornWeight : ∀ {N : ℕ} (ρ : Matrix (Fin N → Bool) (Fin N → Bool) ℂ),\n  ρ.trace.re ≠ 0 → ∑ w, QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight ρ w = 1",
+          "note": "The word weights sum to one whenever the real state trace is nonzero, by completeness of the product SIC effects."
+        }
+      ]
+    },
+    {
+      "id": "c013",
+      "locator": "Sec. III, Eqs. (11) and (15), normalized outcome scores",
+      "statement": "For a positive outcome mass and a positive total mass, the log-probability derivative is the difference of their logarithmic derivatives. A constant trace-one normalization eliminates the total-mass derivative.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.hasDerivAt_log_div",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.Score",
+          "statement": "theorem hasDerivAt_log_div : ∀ {M Z : ℝ → ℝ} {M' Z' θ : ℝ},\n  HasDerivAt M M' θ →\n    HasDerivAt Z Z' θ → 0 < M θ → 0 < Z θ → HasDerivAt (fun t => Real.log (M t / Z t)) (M' / M θ - Z' / Z θ) θ",
+          "note": "If `M` and `Z` are differentiable at `θ` and positive there, then the log-ratio `fun t => Real.log (M t / Z t)` has derivative `M' / M θ - Z' / Z θ` at `θ`. Positivity is assumed only at the base point; no global positivity, continuity, or smoothness is assumed beyond the two `HasDerivAt` hypotheses."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.hasDerivAt_log_div_traceOne",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.Score",
+          "statement": "theorem hasDerivAt_log_div_traceOne : ∀ {M : ℝ → ℝ} {M' θ : ℝ}, HasDerivAt M M' θ → 0 < M θ → HasDerivAt (fun t => Real.log (M t / 1)) (M' / M θ) θ",
+          "note": "Trace-one specialization: when the normalizing mass is identically one, the derivative of `Real.log (M t / 1)` is `M' / M θ`. This is the `Z ≡ 1`, `Z' = 0` case of `hasDerivAt_log_div`."
+        }
+      ]
+    },
+    {
+      "id": "c014",
+      "locator": "Sec. III, Eq. (11)",
+      "statement": "The finite Fisher matrix is symmetric and its quadratic form is a nonnegative weighted sum of projected scores. This conclusion applies to the actual normalized physical MPDO outcome law.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry_quadratic_eq",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram",
+          "statement": "theorem fisherEntry_quadratic_eq : ∀ {M : Type u_1} {ι : Type u_2} [inst : Fintype M] [inst_1 : Fintype ι] (P : M → ℝ) (score : M → ι → ℝ) (x : ι → ℝ),\n  ∑ α, ∑ β, x α * QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry P score α β * x β =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherQuadratic P score x",
+          "note": "The quadratic form of the finite Fisher matrix is the weighted sum of squared score projections. This identity is the algebraic source of positive semidefiniteness; the Fisher information is evaluated at the fixed parameter point."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry_symm",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram",
+          "statement": "theorem fisherEntry_symm : ∀ {M : Type u_1} {ι : Type u_2} [inst : Fintype M] (P : M → ℝ) (score : M → ι → ℝ) (α β : ι),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry P score α β =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry P score β α",
+          "note": "Eq. (11) is symmetric in the two parameter indices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicFisher_quadratic_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+          "statement": "theorem sicFisher_quadratic_nonneg : ∀ {I : Type u_1} {K : Type u_2} {J : Type u_3} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : Fintype J] (C : List (K → Bool → Matrix I I ℂ)),\n  0 <\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re →\n    ∀ (score : (Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length → Fin 4) → J → ℝ)\n      (x : J → ℝ),\n      0 ≤\n        ∑ α,\n          ∑ β,\n            x α *\n                QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry\n                  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C) score α β *\n              x β",
+          "note": "The finite Eq. (11) Fisher form is nonnegative for the actual normalized product-SIC law of a physical MPDO. The scores specify the chosen parameters."
+        }
+      ]
+    },
+    {
+      "id": "c015",
+      "locator": "Sec. III, Eqs. (10)–(12), scalar finite locally unbiased case",
+      "statement": "For the actual product SIC measurement of a differentiable one-parameter state family with positive word probabilities and positive Fisher information, local unbiasedness yields the scalar reciprocal-Fisher mean-squared-error bound.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.scalarCR_local_unbiased",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+          "statement": "theorem scalarCR_local_unbiased : ∀ {W : Type u_1} [inst : Fintype W] (p : W → ℝ → ℝ) (p' v : W → ℝ) (θ : ℝ),\n  (∀ (w : W), HasDerivAt (p w) (p' w) θ) →\n    (∀ (w : W), 0 < p w θ) →\n      ((fun t => ∑ w, p w t) =ᶠ[nhds θ] fun x => 1) →\n        ((fun t => ∑ w, v w * p w t) =ᶠ[nhds θ] fun t => t) →\n          0 < ∑ w, p w θ * deriv (fun t => Real.log (p w t)) θ ^ 2 →\n            1 / ∑ w, p w θ * deriv (fun t => Real.log (p w t)) θ ^ 2 ≤ ∑ w, p w θ * (v w - θ) ^ 2",
+          "note": "The finite scalar Cramér–Rao inequality for a differentiable positive model and a locally unbiased estimate, with no score-moment premise."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.scalarScore_moment",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+          "statement": "theorem scalarScore_moment : ∀ {W : Type u_1} [inst : Fintype W] (p : W → ℝ → ℝ) (p' v : W → ℝ) (θ : ℝ),\n  (∀ (w : W), HasDerivAt (p w) (p' w) θ) →\n    (∀ (w : W), 0 < p w θ) →\n      ((fun t => ∑ w, p w t) =ᶠ[nhds θ] fun x => 1) →\n        ((fun t => ∑ w, v w * p w t) =ᶠ[nhds θ] fun t => t) →\n          ∑ w, p w θ * (v w - θ) * deriv (fun t => Real.log (p w t)) θ = 1",
+          "note": "At an interior parameter of a differentiable finite probability model, local unbiasedness and normalization give the scalar score moment required by the Cramér–Rao inequality."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBorn_scalarCR",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+          "statement": "theorem sicBorn_scalarCR : ∀ {N : ℕ} (ρ : ℝ → Matrix (Fin N → Bool) (Fin N → Bool) ℂ) (p' v : (Fin N → Fin 4) → ℝ) (θ : ℝ),\n  (∀ᶠ (t : ℝ) in nhds θ, (ρ t).trace.re ≠ 0) →\n    (∀ (w : Fin N → Fin 4),\n        HasDerivAt (fun t => QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ t) w) (p' w) θ) →\n      (∀ (w : Fin N → Fin 4), 0 < QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w) →\n        ((fun t => ∑ w, v w * QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ t) w) =ᶠ[nhds θ] fun t =>\n            t) →\n          0 <\n              ∑ w,\n                QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w *\n                  deriv (fun t => Real.log (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ t) w)) θ ^\n                    2 →\n            1 /\n                ∑ w,\n                  QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w *\n                    deriv (fun t => Real.log (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ t) w)) θ ^\n                      2 ≤\n              ∑ w, QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w * (v w - θ) ^ 2",
+          "note": "Scalar Cramér–Rao for a differentiable one-parameter family measured by the concrete product SIC POVM, under local unbiasedness and strict positivity of the word probabilities at the parameter being estimated."
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "lean_commit": "7e4947100d5af260d437e11dcca7158cd60c0d27",
+    "scope": "The normalized product-SIC law is a PMF, the positive log-score derivative is exact, and the real Fisher quadratic form is nonnegative on the actual outcome law. A one-parameter locally unbiased estimator obeys the scalar Cramér–Rao bound on positive support. Multiparameter pseudoinverse risk, boundary outcomes and large-sample and computational guarantees remain open.",
+    "consumer_path": "verification/FisherLossC01Consumer.lean"
+  }
+}

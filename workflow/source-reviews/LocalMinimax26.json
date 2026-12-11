@@ -61,7 +61,7 @@
       "statement": "The local minimax expected risk and confidence radius in the known trace-distance ball have the stated spectrum-dependent rates. The high-accuracy copy cost is of order (Γ + log(1/δ))/ε².",
       "status": "open",
       "lean": [],
-      "gap": "The minimax bounds and the sample problem are open."
+      "gap": "The sample/radius branch rule and deterministic nearest-alternative decoding are proved. The statewise measurement estimate, existence and testing of the quantized alternatives, spectral minimax rates and copy complexity remain open."
     },
     {
       "id": "c005",
@@ -77,11 +77,71 @@
           "note": "The trace norm of the Hermitian dilation splits into the trace norms of the given rectangular block and its adjoint."
         }
       ]
+    },
+    {
+      "id": "c006",
+      "locator": "Sec. 5.6, expected-risk and confidence-radius return-center cutoff",
+      "statement": "For positive radius and sample size the sample cutoff is equivalent to comparison of radius and square-root rate. Conditional risk estimates for the selected branches transfer to the minimum-rate envelope.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMinimax26.cutoff_iff_sqrt",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.Cutoff",
+          "statement": "theorem cutoff_iff_sqrt : ∀ {Γ R n : ℝ}, 0 < Γ → 0 < R → 0 < n → (n ≤ Γ / R ^ 2 ↔ R ≤ √(Γ / n))",
+          "note": "The cutoff equivalence: for positive `Γ`, `R`, and `n`, the condition `n ≤ Γ / R²` is equivalent to the radius condition `R ≤ sqrt (Γ / n)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMinimax26.piecewiseRisk_le_confidenceBound",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.Cutoff",
+          "statement": "theorem piecewiseRisk_le_confidenceBound : ∀ {Γ R n δ rCenter rHigh C : ℝ},\n  0 < Γ →\n    0 < R →\n      0 < n →\n        1 ≤ C →\n          0 < δ →\n            δ ≤ 1 / 3 →\n              rCenter ≤ R →\n                (QatlibQuantumMeasurement.Papers.LocalMinimax26.gammaDelta Γ δ / R ^ 2 < n →\n                    rHigh ≤ C * √(QatlibQuantumMeasurement.Papers.LocalMinimax26.gammaDelta Γ δ / n)) →\n                  QatlibQuantumMeasurement.Papers.LocalMinimax26.piecewiseRisk rCenter rHigh\n                      (QatlibQuantumMeasurement.Papers.LocalMinimax26.gammaDelta Γ δ) R n ≤\n                    C *\n                      QatlibQuantumMeasurement.Papers.LocalMinimax26.cutoffBound\n                        (QatlibQuantumMeasurement.Papers.LocalMinimax26.gammaDelta Γ δ) R n",
+          "note": "The confidence-radius cutoff uses Γ plus log(1/δ) and preserves the constant in the large-sample confidence bound, including the constant 16 of (56) when the corresponding large-sample hypothesis is available."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMinimax26.piecewiseRisk_le_cutoffBound",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.Cutoff",
+          "statement": "theorem piecewiseRisk_le_cutoffBound : ∀ {Γ R n rCenter rHigh C : ℝ},\n  0 < Γ →\n    0 < R →\n      0 < n →\n        1 ≤ C →\n          rCenter ≤ R →\n            (Γ / R ^ 2 < n → rHigh ≤ C * √(Γ / n)) →\n              QatlibQuantumMeasurement.Papers.LocalMinimax26.piecewiseRisk rCenter rHigh Γ R n ≤\n                C * QatlibQuantumMeasurement.Papers.LocalMinimax26.cutoffBound Γ R n",
+          "note": "The cutoff rule combines the center risk and the large-sample risk. The large-sample estimate is used only where that procedure is selected."
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "locator": "Sec. 6, after Lemma 6.1, nearest-alternative decoding",
+      "statement": "When the two alternatives are separated by more than twice the radius, an estimate in the radius ball of either is assigned to that alternative. Wrong-side decoding forces error greater than the radius.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMinimax26.nearestAlternative_eq_left",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.TwoPoint",
+          "statement": "theorem nearestAlternative_eq_left : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] {a b x : X} {δ : ℝ},\n  2 * δ < dist a b → dist x a ≤ δ → QatlibQuantumMeasurement.Papers.LocalMinimax26.nearestAlternative a b x = a",
+          "note": "Under the same separation, the nearest-alternative decoder assigns every point in the `δ`-ball around `a` to `a`. The tie rule is not needed in this case, because the point is strictly closer to `a`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMinimax26.nearestAlternative_eq_right",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.TwoPoint",
+          "statement": "theorem nearestAlternative_eq_right : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] {a b x : X} {δ : ℝ},\n  2 * δ < dist a b → dist x b ≤ δ → QatlibQuantumMeasurement.Papers.LocalMinimax26.nearestAlternative a b x = b",
+          "note": "Under the same separation, the nearest-alternative decoder assigns every point in the `δ`-ball around `b` to `b`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMinimax26.wrong_side_left_implies_dist_gt",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.TwoPoint",
+          "statement": "theorem wrong_side_left_implies_dist_gt : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] {a b x : X} {δ : ℝ},\n  0 ≤ δ → 2 * δ < dist a b → QatlibQuantumMeasurement.Papers.LocalMinimax26.nearestAlternative a b x = b → δ < dist x a",
+          "note": "Wrong-side error: if the decoder chooses `b` while `a` is the left alternative, then the estimate is farther than `δ` from `a`. Equivalently, a wrong nearest-alternative decision forces distance error greater than `δ`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMinimax26.wrong_side_right_implies_dist_gt",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.TwoPoint",
+          "statement": "theorem wrong_side_right_implies_dist_gt : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] {a b x : X} {δ : ℝ},\n  0 ≤ δ → 2 * δ < dist a b → QatlibQuantumMeasurement.Papers.LocalMinimax26.nearestAlternative a b x = a → δ < dist x b",
+          "note": "Symmetric wrong-side error: if the decoder chooses `a` while `b` is the right alternative, then the estimate is farther than `δ` from `b`."
+        }
+      ]
     }
   ],
   "evidence": {
-    "lean_commit": "ffbf40bc41de9cd00f028fd48f9910a73ab37e02",
-    "consumer_path": "verification/PhysicalC01Consumer.lean",
-    "scope": "Lemma 3.1 holds for different as well as equal row and column dimensions. The proof uses trace-norm preservation by an isometric padding of the block into a square matrix. The spectrum-dependent expected risk, confidence radius and copy bounds remain open."
+    "lean_commit": "7e4947100d5af260d437e11dcca7158cd60c0d27",
+    "consumer_path": "verification/FisherLossC01Consumer.lean",
+    "scope": "The return-center sample cutoff and deterministic two-point decoding are verified. Both the statewise high-count bound and the construction and fidelity of two separated alternatives remain separate proof obligations. This does not yet determine the minimax rate."
   }
 }
