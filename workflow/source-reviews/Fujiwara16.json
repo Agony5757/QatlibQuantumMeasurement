@@ -1,0 +1,54 @@
+{
+  "track": "C01",
+  "arxiv_id": "1608.07983v1",
+  "title": "Data processing for qubit state tomography: An information geometric approach",
+  "source": {
+    "url": "https://arxiv.org/abs/1608.07983v1",
+    "sha256": "8f8af173f25648ac86f6ce07cc2445ea0734e28888e88d86e621663bfe576a4f",
+    "kind": "paper",
+    "version": "v1"
+  },
+  "status": "fixed_source_and_local_lean_checked",
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Sec. 3, Eqs. (7)–(9), Stokes coordinate",
+      "statement": "The logistic transform of the Stokes logit equals half of one plus the Stokes coordinate on the open interval, and the logit derivative is two divided by one minus the coordinate squared.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.exp_logit_div_one_add_exp_logit",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.Logit",
+          "statement": "theorem exp_logit_div_one_add_exp_logit : ∀ (ξ : ℝ),\n  -1 < ξ ∧ ξ < 1 →\n    Real.exp (QatlibQuantumMeasurement.Papers.Fujiwara16.logit ξ) /\n        (1 + Real.exp (QatlibQuantumMeasurement.Papers.Fujiwara16.logit ξ)) =\n      QatlibQuantumMeasurement.Papers.Fujiwara16.meanCoordinate ξ",
+          "note": "Scalar form of (9): on `-1 < ξ < 1`, the logistic transform of the logit coordinate is exactly the mean coordinate `(1 + ξ) / 2`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.finite_stokes_mean_eq",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.Logit",
+          "statement": "theorem finite_stokes_mean_eq : ∀ (k : ℕ) (ξ : Fin k → ℝ),\n  (∀ (i : Fin k), -1 < ξ i ∧ ξ i < 1) →\n    (fun i =>\n        Real.exp (QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i)) /\n          (1 + Real.exp (QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i)))) =\n      fun i => QatlibQuantumMeasurement.Papers.Fujiwara16.meanCoordinate (ξ i)",
+          "note": "Componentwise finite-k form of (7)--(9): for `ξ : Fin k → ℝ` with every component in `(-1, 1)`, the dual coordinate at each component is `(1 + ξ_i) / 2`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.hasDerivAt_logit",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.Logit",
+          "statement": "theorem hasDerivAt_logit : ∀ (ξ : ℝ), -1 < ξ ∧ ξ < 1 → HasDerivAt QatlibQuantumMeasurement.Papers.Fujiwara16.logit (2 / (1 - ξ ^ 2)) ξ",
+          "note": "Derivative form of (7): on `-1 < ξ < 1`, `d/dξ log ((1 + ξ) / (1 - ξ)) = 2 / (1 - ξ^2)`."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Remaining conclusions of the fixed edition",
+      "statement": "The full Fisher metric, geometric characterization of the maximum-likelihood projection, and numerical algorithm.",
+      "status": "open",
+      "gap": "The full Fisher metric, geometric characterization of the maximum-likelihood projection, and numerical algorithm.",
+      "lean": []
+    }
+  ],
+  "evidence": {
+    "lean_commit": "09af4fa665c3fefbf8c8c5fa59b9d817089ec984",
+    "scope": "The logistic transform of the Stokes logit equals half of one plus the Stokes coordinate on the open interval, and the logit derivative is two divided by one minus the coordinate squared. Open scope: The full Fisher metric, geometric characterization of the maximum-likelihood projection, and numerical algorithm.",
+    "consumer_path": "verification/SICMultivarC01Consumer.lean"
+  }
+}

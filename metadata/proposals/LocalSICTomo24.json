@@ -64,7 +64,7 @@
       "statement": "The local-SIC Fisher matrix uses inverse outcome-probability weighting of products of probability derivatives. For an unbiased estimator, the Jacobian Gram matrix and the Fisher pseudoinverse give the Cramér–Rao lower bound for expected squared Hilbert–Schmidt error, with factor one over the number of copies.",
       "status": "open",
       "lean": [],
-      "gap": "The actual normalized SIC law, positive score formula, Fisher positive semidefiniteness and scalar locally-unbiased Cramér–Rao result are proved. The multiparameter pseudoinverse and shared null space, boundary outcomes, efficient estimation and total density risk remain open."
+      "gap": "A precise finite one-shot multiparameter Cramér–Rao bound is proved for actual product-SIC word weights, including singular Fisher and locally nonnegative zero-probability paths. The product-over-copies factor, exact tensor derivative integration for the full MPDO estimator, efficient estimation and asymptotic risk remain open."
     },
     {
       "id": "c005",
@@ -355,6 +355,117 @@
           "note": "Scalar Cramér–Rao for a differentiable one-parameter family measured by the concrete product SIC POVM, under local unbiasedness and strict positivity of the word probabilities at the parameter being estimated."
         }
       ]
+    },
+    {
+      "id": "c016",
+      "locator": "Sec. III, Eqs. (11) and (15), interior-support treatment",
+      "statement": "Along each differentiable coordinate path, a locally nonnegative zero-probability outcome has derivative zero. The support score then gives the contrast moment for a normalized locally unbiased finite law.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.supportScore_eq_deriv_log",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SupportScore",
+          "statement": "theorem supportScore_eq_deriv_log : ∀ {W : Type u_1} (p : W → ℝ → ℝ) (p' : W → ℝ) (θ : ℝ) (w : W),\n  HasDerivAt (p w) (p' w) θ →\n    p w θ ≠ 0 →\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.supportScore (p w θ) (p' w) = deriv (fun t => Real.log (p w t)) θ",
+          "note": "On positive-probability outcomes the support score agrees with the derivative of the log-likelihood path."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.supportScore_moment",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SupportScore",
+          "statement": "theorem supportScore_moment : ∀ {W : Type u_1} [inst : Fintype W] (p : W → ℝ → ℝ) (p' v : W → ℝ) (f : ℝ → ℝ) (f' θ : ℝ),\n  (∀ (w : W), HasDerivAt (p w) (p' w) θ) →\n    (∀ (w : W), ∀ᶠ (t : ℝ) in nhds θ, 0 ≤ p w t) →\n      ((fun t => ∑ w, p w t) =ᶠ[nhds θ] fun x => 1) →\n        (fun t => ∑ w, v w * p w t) =ᶠ[nhds θ] f →\n          HasDerivAt f f' θ →\n            ∑ w, p w θ * (v w - f θ) * QatlibQuantumMeasurement.Papers.LocalSICTomo24.supportScore (p w θ) (p' w) = f'",
+          "note": "For a locally nonnegative finite law, normalization and local unbiasedness give the contrast score moment. At zero-probability outcomes the derivative vanishes by Fermat's theorem, so the weighted moment discards those terms."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.zeroProb_deriv_eq_zero",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SupportScore",
+          "statement": "theorem zeroProb_deriv_eq_zero : ∀ {p : ℝ → ℝ} {p' θ : ℝ}, HasDerivAt p p' θ → p θ = 0 → (∀ᶠ (t : ℝ) in nhds θ, 0 ≤ p t) → p' = 0",
+          "note": "A locally nonnegative differentiable zero-probability outcome path has `p' = 0` at any interior parameter, since the zero is a local minimum of the path itself."
+        }
+      ]
+    },
+    {
+      "id": "c017",
+      "locator": "Sec. III, Eq. (11) and pseudoinverse discussion after Eq. (13)",
+      "statement": "The real Fisher matrix is the Gram matrix of square-root-probability-weighted scores. After projecting onto the Gram range, the canonical solution of the normal equation is uniquely determined by orthogonality to the kernel.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramPseudoInv_apply_of_mem_range",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramSolve",
+          "statement": "theorem gramPseudoInv_apply_of_mem_range : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F]\n  [inst_5 : FiniteDimensional ℝ F] (A : E →ₗ[ℝ] F),\n  ∀ g ∈ (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram A).range,\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram A)\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramPseudoInv A g) =\n      g",
+          "note": "On the Gram range the canonical solution solves the original equation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramPseudoInv_mem_orthogonal",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramSolve",
+          "statement": "theorem gramPseudoInv_mem_orthogonal : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F]\n  [inst_5 : FiniteDimensional ℝ F] (A : E →ₗ[ℝ] F) (g : E),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramPseudoInv A g ∈\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram A).kerᗮ",
+          "note": "The pseudoinverse selects a vector orthogonal to the Gram kernel."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram_adjoint_mem_range",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramSolve",
+          "statement": "theorem gram_adjoint_mem_range : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F]\n  [inst_5 : FiniteDimensional ℝ F] (A : E →ₗ[ℝ] F) (u : F),\n  (LinearMap.adjoint A) u ∈ (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram A).range",
+          "note": "Normal equations with an adjoint right-hand side are solvable, even when the Gram operator is singular."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram_eq_unique",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramSolve",
+          "statement": "theorem gram_eq_unique : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F]\n  [inst_5 : FiniteDimensional ℝ F] (A : E →ₗ[ℝ] F),\n  ∀ g ∈ (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram A).range,\n    ∃! x,\n      x ∈ (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram A).kerᗮ ∧\n        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram A) x = g",
+          "note": "Each right-hand side in the Gram range has exactly one solution orthogonal to the kernel."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram_range_eq_orthogonal_ker",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramSolve",
+          "statement": "theorem gram_range_eq_orthogonal_ker : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F]\n  [inst_5 : FiniteDimensional ℝ F] (A : E →ₗ[ℝ] F),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram A).range =\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram A).kerᗮ",
+          "note": "The range of the Gram operator is the orthogonal complement of its kernel. This is the finite-dimensional range--kernel relation used by the normal equations."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherMatrix_gram",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.WeightedFisher",
+          "statement": "theorem fisherMatrix_gram : ∀ {W : Type u_1} {J : Type u_2} [inst : Fintype W] [inst_1 : Fintype J] [inst_2 : DecidableEq J] [DecidableEq W]\n  (p : W → ℝ) (score : W → J → ℝ),\n  (∀ (w : W), 0 ≤ p w) →\n    (Matrix.toEuclideanLin fun i j => QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry p score i j) =\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram\n        (Matrix.toEuclideanLin (QatlibQuantumMeasurement.Papers.LocalSICTomo24.weightedScores p score))",
+          "note": "The Gram linear map used in the pseudoinverse is precisely the linear map of the Fisher matrix in Eq. (11)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.weightedScores_gram",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.WeightedFisher",
+          "statement": "theorem weightedScores_gram : ∀ {W : Type u_1} {J : Type u_2} [inst : Fintype W] (p : W → ℝ) (score : W → J → ℝ),\n  (∀ (w : W), 0 ≤ p w) →\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.weightedScores p score).transpose *\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.weightedScores p score =\n      fun i j => QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry p score i j",
+          "note": "Eq. (11) is the Gram matrix of the weighted score rows."
+        }
+      ]
+    },
+    {
+      "id": "c018",
+      "locator": "Sec. III, Eqs. (8) and (10)–(13), finite one-shot product-SIC specialization",
+      "statement": "The weighted sum of squared trace loss for a Hermitian, locally unbiased matrix estimator of a differentiable finite multiparameter SIC model is bounded below by the sum of the real and imaginary coordinate Fisher-pseudoinverse terms. The result applies to singular Fisher and allows zero base probabilities under local nonnegativity.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.weightedFisher_contrast",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.WeightedFisher",
+          "statement": "theorem weightedFisher_contrast : ∀ {W : Type u_1} {J : Type u_2} [inst : Fintype W] [inst_1 : Fintype J] [inst_2 : DecidableEq J] [DecidableEq W]\n  (p : W → ℝ) (score : W → J → ℝ) (e : W → ℝ) (g : J → ℝ),\n  (∀ (w : W), 0 ≤ p w) →\n    (∀ (j : J), ∑ w, p w * e w * score w j = g j) →\n      inner ℝ (WithLp.toLp 2 g)\n          (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramPseudoInv\n            (Matrix.toEuclideanLin (QatlibQuantumMeasurement.Papers.LocalSICTomo24.weightedScores p score))\n            (WithLp.toLp 2 g)) ≤\n        ∑ w, p w * e w ^ 2",
+          "note": "The finite contrast Cramér–Rao bound with the Gram pseudoinverse. The score moment gives the derivative vector and ensures it is in the Gram range. The bound depends on the score law and that derivative vector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBorn_contrastCR",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.MultivarCR",
+          "statement": "theorem sicBorn_contrastCR : ∀ {N : ℕ} {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]\n  (ρ : (J → ℝ) → QatlibQuantumMeasurement.Papers.LocalSICTomo24.WordMatrix N) (θ : J → ℝ) (dp : (Fin N → Fin 4) → J → ℝ)\n  (v : (Fin N → Fin 4) → ℝ) (f : (J → ℝ) → ℝ) (g : J → ℝ),\n  (∀ (w : Fin N → Fin 4), 0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w) →\n    (∀ (j : J), ∀ᶠ (t : ℝ) in nhds (θ j), (Matrix.trace (ρ (Function.update θ j t))).re ≠ 0) →\n      (∀ (j : J) (w : Fin N → Fin 4),\n          ∀ᶠ (t : ℝ) in nhds (θ j), 0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicAxisProb ρ θ j w t) →\n        (∀ (j : J) (w : Fin N → Fin 4),\n            HasDerivAt (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicAxisProb ρ θ j w) (dp w j) (θ j)) →\n          (∀ (j : J), HasDerivAt (fun t => f (Function.update θ j t)) (g j) (θ j)) →\n            (∀ (j : J),\n                (fun t =>\n                    ∑ w, v w * QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicAxisProb ρ θ j w t) =ᶠ[nhds (θ j)]\n                  fun t => f (Function.update θ j t)) →\n              QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherContrast\n                  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ))\n                  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicScores ρ θ dp) g ≤\n                ∑ w, QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w * (v w - f θ) ^ 2",
+          "note": "A locally unbiased contrast estimated from the actual product SIC law satisfies the finite multiparameter Cramér–Rao bound. Coordinate slices are locally nonnegative and can contain outcomes of zero base probability."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBorn_traceCR",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.MultivarCR",
+          "statement": "theorem sicBorn_traceCR : ∀ {N : ℕ} {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]\n  (ρ : (J → ℝ) → QatlibQuantumMeasurement.Papers.LocalSICTomo24.WordMatrix N) (θ : J → ℝ) (dp : (Fin N → Fin 4) → J → ℝ)\n  (T : (Fin N → Fin 4) → QatlibQuantumMeasurement.Papers.LocalSICTomo24.WordMatrix N)\n  (D : (Fin N → Bool) → (Fin N → Bool) → Bool → J → ℝ),\n  Matrix.IsHermitian (ρ θ) →\n    (∀ (w : Fin N → Fin 4), Matrix.IsHermitian (T w)) →\n      (∀ (w : Fin N → Fin 4), 0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w) →\n        (∀ (j : J), ∀ᶠ (t : ℝ) in nhds (θ j), (Matrix.trace (ρ (Function.update θ j t))).re ≠ 0) →\n          (∀ (j : J) (w : Fin N → Fin 4),\n              ∀ᶠ (t : ℝ) in nhds (θ j), 0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicAxisProb ρ θ j w t) →\n            (∀ (j : J) (w : Fin N → Fin 4),\n                HasDerivAt (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicAxisProb ρ θ j w) (dp w j) (θ j)) →\n              (∀ (a b : Fin N → Bool) (k : Bool) (j : J),\n                  HasDerivAt\n                    (fun t =>\n                      QatlibQuantumMeasurement.Papers.LocalSICTomo24.entryPart k (ρ (Function.update θ j t) a b))\n                    (D a b k j) (θ j)) →\n                (∀ (a b : Fin N → Bool) (k : Bool) (j : J),\n                    (fun t =>\n                        ∑ w,\n                          QatlibQuantumMeasurement.Papers.LocalSICTomo24.entryPart k (T w a b) *\n                            QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicAxisProb ρ θ j w t) =ᶠ[nhds (θ j)]\n                      fun t =>\n                      QatlibQuantumMeasurement.Papers.LocalSICTomo24.entryPart k (ρ (Function.update θ j t) a b)) →\n                  ∑ a,\n                      ∑ b,\n                        ∑ k,\n                          QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherContrast\n                            (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ))\n                            (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicScores ρ θ dp) (D a b k) ≤\n                    ∑ w,\n                      QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w *\n                        ((T w - ρ θ) * (T w - ρ θ)).trace.re",
+          "note": "For one product-SIC shot, a Hermitian, locally unbiased matrix estimate has trace-square risk at least the sum of the real-coordinate Fisher pseudoinverse terms, including a singular Fisher matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.trace_hermitian_sq",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.MultivarCR",
+          "statement": "theorem trace_hermitian_sq : ∀ {I : Type u_1} [inst : Fintype I] (D : Matrix I I ℂ),\n  D.IsHermitian → (D * D).trace.re = ∑ i, ∑ j, Complex.normSq (D i j)",
+          "note": "In a Hermitian error matrix, the real trace of its square equals the sum of squared entry moduli."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -487,10 +598,100 @@
         "statement": "theorem weighted_cauchy_schwarz : ∀ {ι : Type u_1} [inst : Fintype ι] (p a b : ι → ℝ),\n  (∀ (i : ι), 0 ≤ p i) → (∑ i, p i * a i * b i) ^ 2 ≤ (∑ i, p i * a i ^ 2) * ∑ i, p i * b i ^ 2",
         "note": "Weighted Cauchy–Schwarz inequality for a finite family with nonnegative weights. This is Cauchy–Schwarz for the semi-inner product `⟨a, b⟩ = ∑ i, p i * a i * b i`."
       }
+    },
+    {
+      "id": "s014",
+      "note": "Applying the Gram map first applies the data map and then its adjoint.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram_apply",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramSolve",
+        "statement": "theorem gram_apply : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F]\n  [inst_5 : FiniteDimensional ℝ F] (A : E →ₗ[ℝ] F) (x : E),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram A) x = (LinearMap.adjoint A) (A x)",
+        "note": "Applying the Gram map first applies the data map and then its adjoint."
+      }
+    },
+    {
+      "id": "s015",
+      "note": "The energy `⟪A† u, x⟫` carried by a normal-equation solution agrees with the fitted contrast energy `‖A x‖²`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram_energy_eq",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ContrastCR",
+        "statement": "theorem gram_energy_eq : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F]\n  [inst_5 : FiniteDimensional ℝ F] {A : E →ₗ[ℝ] F} {u : F} {x : E},\n  (LinearMap.adjoint A) (A x) = (LinearMap.adjoint A) u → inner ℝ ((LinearMap.adjoint A) u) x = ‖A x‖ ^ 2",
+        "note": "The energy `⟪A† u, x⟫` carried by a normal-equation solution agrees with the fitted contrast energy `‖A x‖²`."
+      }
+    },
+    {
+      "id": "s016",
+      "note": "The energy is solution-independent: any two solutions of the normal equation have the same energy `⟪A† u, x⟫`. The proof shows `A x = A x'` from `A† (A x - A x') = 0` by nondegeneracy of the inner product.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram_energy_independent",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ContrastCR",
+        "statement": "theorem gram_energy_independent : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F]\n  [inst_5 : FiniteDimensional ℝ F] {A : E →ₗ[ℝ] F} {u : F} {x x' : E},\n  (LinearMap.adjoint A) (A x) = (LinearMap.adjoint A) u →\n    (LinearMap.adjoint A) (A x') = (LinearMap.adjoint A) u →\n      inner ℝ ((LinearMap.adjoint A) u) x = inner ℝ ((LinearMap.adjoint A) u) x'",
+        "note": "The energy is solution-independent: any two solutions of the normal equation have the same energy `⟪A† u, x⟫`. The proof shows `A x = A x'` from `A† (A x - A x') = 0` by nondegeneracy of the inner product."
+      }
+    },
+    {
+      "id": "s017",
+      "note": "**Contrast information bound.** For a normal-equation solution the fitted contrast energy is bounded by the data energy, `‖A x‖² ≤ ‖u‖²`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram_energy_le",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ContrastCR",
+        "statement": "theorem gram_energy_le : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F]\n  [inst_5 : FiniteDimensional ℝ F] {A : E →ₗ[ℝ] F} {u : F} {x : E},\n  (LinearMap.adjoint A) (A x) = (LinearMap.adjoint A) u → ‖A x‖ ^ 2 ≤ ‖u‖ ^ 2",
+        "note": "**Contrast information bound.** For a normal-equation solution the fitted contrast energy is bounded by the data energy, `‖A x‖² ≤ ‖u‖²`."
+      }
+    },
+    {
+      "id": "s018",
+      "note": "The entry-summed complex risk is the entry-summed sum of the two real quadratic risks of the real and imaginary coordinate tables.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.matrixEntryRisk_eq_realImag",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TotalRisk",
+        "statement": "theorem matrixEntryRisk_eq_realImag : ∀ {W : Type u_1} {I : Type u_2} {J : Type u_3} [inst : Fintype W] [inst_1 : Fintype I] [inst_2 : Fintype J] (p : W → ℝ)\n  (T : W → Matrix I J ℂ) (target : Matrix I J ℂ),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.matrixEntryRisk p T target =\n    ∑ w, p w * ∑ i, ∑ j, (((T w i j).re - (target i j).re) ^ 2 + ((T w i j).im - (target i j).im) ^ 2)",
+        "note": "The entry-summed complex risk is the entry-summed sum of the two real quadratic risks of the real and imaginary coordinate tables."
+      }
+    },
+    {
+      "id": "s019",
+      "note": "Exact split of the entry error: the squared modulus of the difference of two complex numbers is the sum of the squared differences of their real and imaginary parts, with no cross term.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.normSq_sub_eq_re_im",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TotalRisk",
+        "statement": "theorem normSq_sub_eq_re_im : ∀ (a b : ℂ), Complex.normSq (a - b) = (a.re - b.re) ^ 2 + (a.im - b.im) ^ 2",
+        "note": "Exact split of the entry error: the squared modulus of the difference of two complex numbers is the sum of the squared differences of their real and imaginary parts, with no cross term."
+      }
+    },
+    {
+      "id": "s020",
+      "note": "Comparison with abstract coordinate bounds: if every coordinate risk is at least `L r`, then the total risk is at least `Σ_r L r`. This is the algebraic step that turns coordinate-level lower bounds (for instance the diagonal contributions of a Cramér–Rao bound) into a bound on the total risk.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_coordLowerBound_le_totalRisk",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TotalRisk",
+        "statement": "theorem sum_coordLowerBound_le_totalRisk : ∀ {W : Type u_1} {Coord : Type u_2} [inst : Fintype W] [inst_1 : Fintype Coord] (p : W → ℝ) (T : W → Coord → ℝ)\n  (target L : Coord → ℝ),\n  (∀ (r : Coord), L r ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.coordRisk p T target r) →\n    ∑ r, L r ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.totalRisk p T target",
+        "note": "Comparison with abstract coordinate bounds: if every coordinate risk is at least `L r`, then the total risk is at least `Σ_r L r`. This is the algebraic step that turns coordinate-level lower bounds (for instance the diagonal contributions of a Cramér–Rao bound) into a bound on the total risk."
+      }
+    },
+    {
+      "id": "s021",
+      "note": "The total risk is exactly the sum of the coordinate risks: for finite index sets the two summations commute, so `Σ_w p_w Σ_r (T_w,r - target_r)² = Σ_r Σ_w p_w (T_w,r - target_r)²`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.totalRisk_eq_sum_coordRisk",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TotalRisk",
+        "statement": "theorem totalRisk_eq_sum_coordRisk : ∀ {W : Type u_1} {Coord : Type u_2} [inst : Fintype W] [inst_1 : Fintype Coord] (p : W → ℝ) (T : W → Coord → ℝ)\n  (target : Coord → ℝ),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.totalRisk p T target =\n    ∑ r, QatlibQuantumMeasurement.Papers.LocalSICTomo24.coordRisk p T target r",
+        "note": "The total risk is exactly the sum of the coordinate risks: for finite index sets the two summations commute, so `Σ_w p_w Σ_r (T_w,r - target_r)² = Σ_r Σ_w p_w (T_w,r - target_r)²`."
+      }
+    },
+    {
+      "id": "s022",
+      "note": "The squared complex deviation splits into the two squared real coordinate deviations without any cross terms.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_entryPart_sq",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.MultivarCR",
+        "statement": "theorem sum_entryPart_sq : ∀ (a b : ℂ),\n  ∑ k,\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.entryPart k a -\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.entryPart k b) ^\n        2 =\n    Complex.normSq (a - b)",
+        "note": "The squared complex deviation splits into the two squared real coordinate deviations without any cross terms."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48738824779 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, ordinary downstream imports and the independent axiom audit passed. Hosted joint verification is pending."
   }
 }
