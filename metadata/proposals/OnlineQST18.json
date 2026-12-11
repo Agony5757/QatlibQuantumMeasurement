@@ -1,0 +1,201 @@
+{
+  "paper_id": "1807.01852v2",
+  "source": {
+    "url": "https://arxiv.org/abs/1807.01852v2",
+    "sha256": "7ed1feaf685857a873454ec761662d3a17885c1dba9fa2c47182662c022347eb"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Secs. 2–3, Eqs. (4)–(8)",
+      "statement": "Squared-loss and matrix-loss nonnegativity, exact vanishing iff Born prediction matches outcome, gradient identities Eqs. (6)–(7), binary Born-outcome variance identity 4 p(1-p)/N = (1 - y^2)/N Eq. (5), scalar negative-entropy Bregman divergence nonnegativity and three-point identity, exponentiated-gradient update Bregman identity Eq. (8), telescoping regret inequalities, and log-loss gradient bound.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem sqLoss_nonneg : ∀ (y a : ℝ), 0 ≤ QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss y a",
+          "note": "Eq. (6) of 1807.01852v2: the squared loss is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_self",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem sqLoss_self : ∀ (y : ℝ), QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss y y = 0",
+          "note": "Eq. (6) of 1807.01852v2: the squared loss vanishes on its own outcome."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_grad_identity",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem sqLoss_grad_identity : ∀ (y a u : ℝ),\n  QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss y a - QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss y u =\n    QatlibQuantumMeasurement.Papers.OnlineQST18.sqLossGrad y a * (a - u) - (a - u) ^ 2",
+          "note": "Eq. (7) of 1807.01852v2: the gradient identity behind one MEG step, `L_t(σ) − L_t(σ') = ∇L_t(σ)(σ − σ') − (σ − σ')²` in the scalar case."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_grad_abs_le_four",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem sqLoss_grad_abs_le_four : ∀ (y a : ℝ), 0 ≤ a → a ≤ 1 → -1 ≤ y → y ≤ 1 → |QatlibQuantumMeasurement.Papers.OnlineQST18.sqLossGrad y a| ≤ 4",
+          "note": "Eq. (7) of 1807.01852v2: for a state (`0 ≤ a ≤ 1`) and a Pauli outcome (`−1 ≤ y ≤ 1`) the squared-loss gradient `2 (tr(σ X_t) − ŷ_t)` is bounded by `4` in absolute value."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_grad_sq_le_sixteen",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem sqLoss_grad_sq_le_sixteen : ∀ (y a : ℝ), 0 ≤ a → a ≤ 1 → -1 ≤ y → y ≤ 1 → QatlibQuantumMeasurement.Papers.OnlineQST18.sqLossGrad y a ^ 2 ≤ 16",
+          "note": "Eq. (7) of 1807.01852v2: the squared-loss gradient is bounded by `16` in square, the form in which the gradient bound enters the cumulative regret inequality."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqPotential_telescope",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem sqPotential_telescope : ∀ (a u eta g : ℝ), (a - u) ^ 2 - (a - eta * g - u) ^ 2 = 2 * eta * (a - u) * g - eta ^ 2 * g ^ 2",
+          "note": "Section IV A of 1807.01852v2: telescoping identity for the squared-distance potential, `(a − u)² − ((a − ηg) − u)² = 2 η (a − u) g − η² g²`, for one gradient step."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_step_regret_bound",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem sqLoss_step_regret_bound : ∀ (y a u eta : ℝ),\n  0 ≤ eta →\n    2 * eta *\n        (QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss y a -\n          QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss y u) ≤\n      (a - u) ^ 2 - (a - eta * QatlibQuantumMeasurement.Papers.OnlineQST18.sqLossGrad y a - u) ^ 2 +\n        eta ^ 2 * QatlibQuantumMeasurement.Papers.OnlineQST18.sqLossGrad y a ^ 2",
+          "note": "Section IV A of 1807.01852v2: one-step regret inequality for the squared loss, `2 η (L_t(ρ̂_t) − L_t(ρ)) ≤ (ρ̂_t − ρ)² − (ρ̂_{t+1} − ρ)² + η² ‖∇L_t‖²`, obtained from the gradient identity (7) and the telescoping potential."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.regret_telescope_bound",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem regret_telescope_bound : ∀ (y w : ℕ → ℝ) (u eta : ℝ),\n  0 ≤ eta →\n    (∀ (t : ℕ), w (t + 1) = w t - eta * QatlibQuantumMeasurement.Papers.OnlineQST18.sqLossGrad (y t) (w t)) →\n      ∀ (n : ℕ),\n        2 * eta *\n            QatlibQuantumMeasurement.Papers.OnlineQST18.regret\n              (fun t a => QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss (y t) a) w u n ≤\n          (w 0 - u) ^ 2 - (w n - u) ^ 2 +\n            eta ^ 2 *\n              QatlibQuantumMeasurement.Papers.OnlineQST18.gradSqSum\n                (fun t => QatlibQuantumMeasurement.Papers.OnlineQST18.sqLossGrad (y t) (w t)) n",
+          "note": "Section IV A of 1807.01852v2: the squared-distance potential telescopes along the MEG trajectory, giving `2 η R_n ≤ (ρ̂_0 − ρ)² − (ρ̂_n − ρ)² + η² ∑_{t<n} ‖∇L_t‖²`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.regret_bound",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem regret_bound : ∀ (y w : ℕ → ℝ) (u eta : ℝ),\n  0 ≤ eta →\n    (∀ (t : ℕ), w (t + 1) = w t - eta * QatlibQuantumMeasurement.Papers.OnlineQST18.sqLossGrad (y t) (w t)) →\n      ∀ (n : ℕ),\n        2 * eta *\n            QatlibQuantumMeasurement.Papers.OnlineQST18.regret\n              (fun t a => QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss (y t) a) w u n ≤\n          (w 0 - u) ^ 2 +\n            eta ^ 2 *\n              QatlibQuantumMeasurement.Papers.OnlineQST18.gradSqSum\n                (fun t => QatlibQuantumMeasurement.Papers.OnlineQST18.sqLossGrad (y t) (w t)) n",
+          "note": "Section IV A of 1807.01852v2: dropping the final squared-distance term gives the cumulative regret bound `2 η R_n ≤ (ρ̂_0 − ρ)² + η² ∑_{t<n} ‖∇L_t‖²`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.gradSqSum_le_sixteen_mul",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem gradSqSum_le_sixteen_mul : ∀ (y w : ℕ → ℝ),\n  (∀ (t : ℕ), 0 ≤ w t) →\n    (∀ (t : ℕ), w t ≤ 1) →\n      (∀ (t : ℕ), -1 ≤ y t) →\n        (∀ (t : ℕ), y t ≤ 1) →\n          ∀ (n : ℕ),\n            QatlibQuantumMeasurement.Papers.OnlineQST18.gradSqSum\n                (fun t => QatlibQuantumMeasurement.Papers.OnlineQST18.sqLossGrad (y t) (w t)) n ≤\n              16 * ↑n",
+          "note": "Section IV A of 1807.01852v2: for states and Pauli outcomes the accumulated squared gradients grow at most linearly, `∑_{t<n} ‖∇L_t‖² ≤ 16 n`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.regret_bound_of_bounded_grad",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem regret_bound_of_bounded_grad : ∀ (y w : ℕ → ℝ) (u eta : ℝ),\n  0 ≤ eta →\n    (∀ (t : ℕ), w (t + 1) = w t - eta * QatlibQuantumMeasurement.Papers.OnlineQST18.sqLossGrad (y t) (w t)) →\n      (∀ (t : ℕ), 0 ≤ w t) →\n        (∀ (t : ℕ), w t ≤ 1) →\n          (∀ (t : ℕ), -1 ≤ y t) →\n            (∀ (t : ℕ), y t ≤ 1) →\n              ∀ (n : ℕ),\n                2 * eta *\n                    QatlibQuantumMeasurement.Papers.OnlineQST18.regret\n                      (fun t a => QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss (y t) a) w u n ≤\n                  (w 0 - u) ^ 2 + eta ^ 2 * (16 * ↑n)",
+          "note": "Section IV A of 1807.01852v2: cumulative regret bound with bounded gradients, `2 η R_n ≤ (ρ̂_0 − ρ)² + 16 η² n`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bregman_self",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem bregman_self : ∀ (f f' : ℝ → ℝ) (x : ℝ), QatlibQuantumMeasurement.Papers.OnlineQST18.bregman f f' x x = 0",
+          "note": "Eq. (8) of 1807.01852v2: the Bregman divergence of a point with itself vanishes."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bregman_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem bregman_nonneg : ∀ (f f' : ℝ → ℝ),\n  (∀ (x y : ℝ), f y + f' y * (x - y) ≤ f x) →\n    ∀ (x y : ℝ), 0 ≤ QatlibQuantumMeasurement.Papers.OnlineQST18.bregman f f' x y",
+          "note": "Eq. (8) of 1807.01852v2: nonnegativity of the Bregman divergence, equivalently of the Umegaki relative entropy `D(ρ‖σ) ≥ 0`, follows from the supporting-hyperplane inequality for the generating convex function."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bregman_three_point",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem bregman_three_point : ∀ (f f' : ℝ → ℝ) (x y z : ℝ),\n  QatlibQuantumMeasurement.Papers.OnlineQST18.bregman f f' x y =\n    QatlibQuantumMeasurement.Papers.OnlineQST18.bregman f f' x z +\n        QatlibQuantumMeasurement.Papers.OnlineQST18.bregman f f' z y +\n      (f' z - f' y) * (x - z)",
+          "note": "The three-point identity behind Eq. (9) of 1807.01852v2 (cf. Appendix A of [TRW05]): `D_f(x, y) = D_f(x, z) + D_f(z, y) + (f'(z) − f'(y))(x − z)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bregman_negEntropy_eq",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem bregman_negEntropy_eq : ∀ (p q : ℝ),\n  QatlibQuantumMeasurement.Papers.OnlineQST18.bregman QatlibQuantumMeasurement.Papers.OnlineQST18.negEntropy Real.log p\n      q =\n    p * (Real.log p - Real.log q) - (p - q)",
+          "note": "Eq. (8) of 1807.01852v2: the Bregman divergence of the negative entropy is `p log(p/q) − (p − q)`, the commuting-case Umegaki relative entropy `D(p‖q)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.relEntropyDiag_sub_self_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem relEntropyDiag_sub_self_nonneg : ∀ (p q : ℝ), 0 < p → 0 < q → 0 ≤ QatlibQuantumMeasurement.Papers.OnlineQST18.relEntropyDiag p q - (p - q)",
+          "note": "Eq. (8) of 1807.01852v2 (Gibbs' inequality): the relative entropy dominates the `L¹` distance, `D(p‖q) ≥ p − q`, hence is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.relEntropyPrefix_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem relEntropyPrefix_nonneg : ∀ (p q : ℕ → ℝ),\n  (∀ (i : ℕ), 0 < p i) →\n    (∀ (i : ℕ), 0 < q i) →\n      (∀ (n : ℕ),\n          QatlibQuantumMeasurement.Papers.OnlineQST18.sumPrefix p n =\n            QatlibQuantumMeasurement.Papers.OnlineQST18.sumPrefix q n) →\n        ∀ (n : ℕ), 0 ≤ QatlibQuantumMeasurement.Papers.OnlineQST18.relEntropyPrefix p q n",
+          "note": "Eq. (8) of 1807.01852v2 (Gibbs' inequality for diagonal states): if two diagonal distributions have equal total mass on every prefix, then `∑_{i<n} p i (log p i − log q i) ≥ 0`, the commuting-case form of `D(ρ‖σ) ≥ 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.megCost_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem megCost_nonneg : ∀ (D : ℝ → ℝ → ℝ) (L : ℝ → ℝ) (eta new old : ℝ),\n  0 ≤ D new old → 0 ≤ L new → 0 ≤ eta → 0 ≤ QatlibQuantumMeasurement.Papers.OnlineQST18.megCost D L eta new old",
+          "note": "Eq. (8) of 1807.01852v2: the MEG cost is nonnegative whenever the divergence and the loss are nonnegative and the learning rate is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp_pos",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem megUpdateExp_pos : ∀ (eta g a : ℝ), 0 < QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp eta g a",
+          "note": "Eq. (10) of 1807.01852v2: the exponentiated update is strictly positive, so a positive definite estimate stays positive definite."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp_log",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem megUpdateExp_log : ∀ (eta g a : ℝ), Real.log (QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp eta g a) = Real.log a - eta * g",
+          "note": "Eq. (9) of 1807.01852v2: the exponentiated update reproduces the stationarity condition `log ρ̂_{t+1} = log ρ̂_t − η ∇L_t(ρ̂_t)` for the negative entropy, whose gradient is `log`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp_zero_rate",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem megUpdateExp_zero_rate : ∀ (g a : ℝ), 0 < a → QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp 0 g a = a",
+          "note": "Eq. (10) of 1807.01852v2: a vanishing learning rate leaves the estimate fixed."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bregman_megUpdateExp_eq",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem bregman_megUpdateExp_eq : ∀ (eta g a : ℝ),\n  0 < a →\n    QatlibQuantumMeasurement.Papers.OnlineQST18.bregman QatlibQuantumMeasurement.Papers.OnlineQST18.negEntropy Real.log\n        (QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp eta g a) a =\n      -eta * g * QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp eta g a -\n        (QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp eta g a - a)",
+          "note": "Eq. (8) of 1807.01852v2: along the exponentiated update the relative-entropy term of the cost is `D(ρ̂_{t+1}‖ρ̂_t) = −η g ρ̂_{t+1} − (ρ̂_{t+1} − ρ̂_t)`, the value used to bound the per-step cost."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.matLoss_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem matLoss_nonneg : ∀ {d : ℕ} (X : Matrix (Fin d) (Fin d) ℝ) (y : ℝ) (sigma : Matrix (Fin d) (Fin d) ℝ),\n  0 ≤ QatlibQuantumMeasurement.Papers.OnlineQST18.matLoss X y sigma",
+          "note": "Eq. (6) of 1807.01852v2: the matrix squared loss is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.matLoss_eq_zero_iff",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem matLoss_eq_zero_iff : ∀ {d : ℕ} (X : Matrix (Fin d) (Fin d) ℝ) (y : ℝ) (sigma : Matrix (Fin d) (Fin d) ℝ),\n  QatlibQuantumMeasurement.Papers.OnlineQST18.matLoss X y sigma = 0 ↔ (sigma * X).trace = y",
+          "note": "Eq. (6) of 1807.01852v2: the matrix loss vanishes exactly when the Born-rule prediction `tr(σ X_t)` matches the outcome `ŷ_t`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.matGrad_eq_smul",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem matGrad_eq_smul : ∀ {d : ℕ} (X : Matrix (Fin d) (Fin d) ℝ) (y : ℝ) (sigma : Matrix (Fin d) (Fin d) ℝ),\n  QatlibQuantumMeasurement.Papers.OnlineQST18.matGrad X y sigma =\n    QatlibQuantumMeasurement.Papers.OnlineQST18.sqLossGrad y (sigma * X).trace • X",
+          "note": "Eq. (7) of 1807.01852v2: the matrix gradient is the squared-loss gradient `2 (tr(σ X_t) − ŷ_t)` times the observable `X_t`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bornVariance_identity",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem bornVariance_identity : ∀ (y : ℝ), 4 * ((1 + y) / 2) * (1 - (1 + y) / 2) = 1 - y ^ 2",
+          "note": "Eq. (5) of 1807.01852v2: with `p = (1 + y)/2` the binary variance satisfies `4 p (1 − p) = 1 − y²`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bornVariance_div",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem bornVariance_div : ∀ (y N : ℝ), N ≠ 0 → 4 * ((1 + y) / 2) * (1 - (1 + y) / 2) / N = (1 - y ^ 2) / N",
+          "note": "Eq. (5) of 1807.01852v2: the variance of the average outcome over `N` shots is `4 p (1 − p)/N = (1 − y²)/N`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.logLoss_grad_abs_le",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
+          "statement": "theorem logLoss_grad_abs_le : ∀ (y p : ℝ), 0 ≤ y → y ≤ 1 → 0 < p → |QatlibQuantumMeasurement.Papers.OnlineQST18.logLossGrad y p| ≤ 1 / p",
+          "note": "Log-loss gradient bound: for `0 ≤ y ≤ 1` and `p > 0` the log-loss gradient is bounded by `1/p`, the log-loss analogue of the squared-loss gradient bound (7) of 1807.01852v2."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Full non-commutative matrix-exponential Golden–Thompson trace inequality and O(√T log d) cumulative regret theorem",
+      "statement": "Non-commutative matrix-exponentiated gradient regret bound using the Golden–Thompson inequality and adaptive streaming simulations.",
+      "status": "open",
+      "gap": "Non-commutative Golden–Thompson trace inequality and full matrix-MEG cumulative regret theorem remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local lake build, check.py lint/audit, and verification/Wave06C01Consumer.lean passed on commit 0faa68fe77b2c11ca8d2a19b7f518d5cd7fc0420; GitHub Actions candidate CI pending."
+  }
+}

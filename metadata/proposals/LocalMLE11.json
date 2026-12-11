@@ -1,0 +1,141 @@
+{
+  "paper_id": "1103.3682v2",
+  "source": {
+    "url": "https://arxiv.org/abs/1103.3682v2",
+    "sha256": "805841cce17c28b2929828b54657f68dbb262250e3cdfc435c1c4c61dfefdb11"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sec. II, Eqs. (1)–(11)",
+      "statement": "Convexity of the density-matrix feasible set, Cholesky Gram-matrix positivity/Hermiticity and ray-invariance ρ(c T) = ρ(T) including sign-flip non-injectivity ρ(-T) = ρ(T) Eqs. (8)–(11), rank-deficiency kernel preservation, linear-inversion Stokes system Eq. (5) and recovery Eq. (2), logarithm segment concavity and negative-log-likelihood convexity, and global optimality of local minima for convex objectives.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.isDensity_convex_combo",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem isDensity_convex_combo : ∀ {d : ℕ} {rho sigma : Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.LocalMLE11.IsDensity rho →\n    QatlibQuantumMeasurement.Papers.LocalMLE11.IsDensity sigma →\n      ∀ {lam : ℝ},\n        0 ≤ lam → lam ≤ 1 → QatlibQuantumMeasurement.Papers.LocalMLE11.IsDensity (↑lam • rho + ↑(1 - lam) • sigma)",
+          "note": "Convexity of the feasible set `S` (Section II, paragraph after Eq. (7)): if `rho` and `sigma` are density matrices and `lam` lies in `[0,1]`, then `lam rho + (1-lam) sigma` is again a density matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.gram_posSemidef",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem gram_posSemidef : ∀ {d : ℕ} (T : Matrix (Fin d) (Fin d) ℂ), (T.conjTranspose * T).PosSemidef",
+          "note": "Eq. (8): for every matrix `T`, the product `T†T` is positive semidefinite, since `<psi|T†T|psi> = <T psi|T psi> >= 0` for every vector `|psi>`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.gram_isHermitian",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem gram_isHermitian : ∀ {d : ℕ} (T : Matrix (Fin d) (Fin d) ℂ), (T.conjTranspose * T).IsHermitian",
+          "note": "Eq. (8): `T†T` is Hermitian, hence the normalization in Eq. (9) is a legitimate candidate density matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam_trace",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem rhoParam_trace : ∀ {d : ℕ} (T : Matrix (Fin d) (Fin d) ℂ),\n  (T.conjTranspose * T).trace ≠ 0 → (QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam T).trace = 1",
+          "note": "Eq. (9): the normalized matrix `T†T / tr(T†T)` has unit trace whenever `tr(T†T) != 0`, so `rho(t)` satisfies the trace constraint in (11)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam_smul",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem rhoParam_smul : ∀ {d : ℕ} (T : Matrix (Fin d) (Fin d) ℂ) {c : ℂ},\n  star c * c ≠ 0 →\n    QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam (c • T) = QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam T",
+          "note": "Eq. (11) and the discussion after it: multiplying `T` by a scalar `c` multiplies `T†T` by `c†c`, so the normalized matrix depends only on the ray of `T`; hence `rho(c t) = rho(t)` for every `c` with `c†c != 0` (in particular every `c != 0`, the paper's `alpha t` with `alpha != 0`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam_neg",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem rhoParam_neg : ∀ {d : ℕ} (T : Matrix (Fin d) (Fin d) ℂ),\n  QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam (-T) = QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam T",
+          "note": "Eq. (11): the sign flip `t -> -t` leaves `rho(t)` invariant; this is the simplest instance of the non-injectivity of the parameterization (the paper's four solutions `(±1/sqrt 2, ±1/sqrt 2, 0, 0)` for `rho = I/2`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam_mulVec_eq_zero",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem rhoParam_mulVec_eq_zero : ∀ {d : ℕ} (T : Matrix (Fin d) (Fin d) ℂ) {x : Fin d → ℂ},\n  T.mulVec x = 0 → (QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam T).mulVec x = 0",
+          "note": "Rank-deficiency boundary condition: if `T` has a kernel vector `x`, then `rho(t) = T†T / tr(T†T)` annihilates `x` as well. Hence singular `T` produces a rank-deficient density matrix on the boundary of `S`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.bornProb_expansion",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem bornProb_expansion : ∀ {d : ℕ} {κ : Type u_1} [inst : Fintype κ] (O : Matrix (Fin d) (Fin d) ℂ) (Gamma : κ → Matrix (Fin d) (Fin d) ℂ)\n  (S : κ → ℂ) (rho : Matrix (Fin d) (Fin d) ℂ),\n  rho = ∑ nu, S nu • Gamma nu → (O * rho).trace = ∑ nu, S nu * (O * Gamma nu).trace",
+          "note": "Eq. (4): expanding `rho = sum_nu S_nu Gamma_nu` in the Hermitian basis converts the Born probability `tr(O_mu rho)` into the linear combination `sum_nu S_nu tr(O_mu Gamma_nu)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.linear_inversion_system",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem linear_inversion_system : ∀ {d : ℕ} {ι : Type u_1} {κ : Type u_2} [inst : Fintype κ] (O : ι → Matrix (Fin d) (Fin d) ℂ)\n  (Gamma : κ → Matrix (Fin d) (Fin d) ℂ) (S : κ → ℂ) (rho : Matrix (Fin d) (Fin d) ℂ),\n  rho = ∑ nu, S nu • Gamma nu →\n    ∀ (mu : ι),\n      (O mu * rho).trace = ∑ nu, QatlibQuantumMeasurement.Papers.LocalMLE11.linearSystemMatrix O Gamma mu nu * S nu",
+          "note": "Eq. (5): with `f_mu = tr(O_mu rho)` and `S` the Stokes vector, the linear-inversion system reads `f = B s`, i.e. `f_mu = sum_nu B_(mu,nu) S_nu`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.stokes_recovery",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem stokes_recovery : ∀ {d : ℕ} {κ : Type u_1} [inst : Fintype κ] [inst_1 : DecidableEq κ] (Gamma : κ → Matrix (Fin d) (Fin d) ℂ) (S : κ → ℂ)\n  (rho : Matrix (Fin d) (Fin d) ℂ),\n  rho = ∑ mu, S mu • Gamma mu →\n    (∀ (nu mu : κ), (Gamma nu * Gamma mu).trace = if nu = mu then 1 else 0) → ∀ (nu : κ), (Gamma nu * rho).trace = S nu",
+          "note": "Eq. (2) with the orthonormality (1): if `tr(Gamma_nu Gamma_mu) = delta_(nu,mu)` and `rho = sum_mu S_mu Gamma_mu`, the Stokes parameters are recovered as `S_nu = tr(Gamma_nu rho)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.log_segment_concave",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem log_segment_concave : ∀ {a b t : ℝ}, 0 < a → 0 < b → 0 ≤ t → t ≤ 1 → (1 - t) * Real.log a + t * Real.log b ≤ Real.log ((1 - t) * a + t * b)",
+          "note": "Concavity of the logarithm on the positive axis (Section II): for `a, b > 0` and `t` in `[0,1]`, `(1-t) log a + t log b <= log((1-t) a + t b)`. This is the scalar inequality behind concavity of the log-likelihood."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.logLikelihood_concave_segment",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem logLikelihood_concave_segment : ∀ {ι : Type u_1} [inst : Fintype ι] (n p q : ι → ℝ),\n  (∀ (mu : ι), 0 ≤ n mu) →\n    (∀ (mu : ι), 0 < p mu) →\n      (∀ (mu : ι), 0 < q mu) →\n        ∀ {t : ℝ},\n          0 ≤ t →\n            t ≤ 1 →\n              (1 - t) * ∑ mu, n mu * Real.log (p mu) + t * ∑ mu, n mu * Real.log (q mu) ≤\n                ∑ mu, n mu * Real.log ((1 - t) * p mu + t * q mu)",
+          "note": "Log-likelihood concavity (Section II, after Eq. (6)): for counts `n_mu >= 0` and positive probabilities `(1-t) p_mu + t q_mu` along the segment from `p` to `q`, the weighted log-likelihood `sum_mu n_mu log((1-t) p_mu + t q_mu)` is concave in `t`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.negLogLikelihood_convex_segment",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem negLogLikelihood_convex_segment : ∀ {ι : Type u_1} [inst : Fintype ι] (n p q : ι → ℝ),\n  (∀ (mu : ι), 0 ≤ n mu) →\n    (∀ (mu : ι), 0 < p mu) →\n      (∀ (mu : ι), 0 < q mu) →\n        ∀ {t : ℝ},\n          0 ≤ t →\n            t ≤ 1 →\n              -∑ mu, n mu * Real.log ((1 - t) * p mu + t * q mu) ≤\n                (1 - t) * -∑ mu, n mu * Real.log (p mu) + t * -∑ mu, n mu * Real.log (q mu)",
+          "note": "Eq. (7): the negative log-likelihood `F = -log L` is convex along segments, `F((1-t) p + t q) <= (1-t) F(p) + t F(q)`, the property invoked after Eq. (7) to conclude that every local minimum is global."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.gaussian_negLogLikelihood_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem gaussian_negLogLikelihood_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] (p f : ι → ℝ), (∀ (mu : ι), 0 < p mu) → 0 ≤ ∑ mu, (p mu - f mu) ^ 2 / (2 * p mu)",
+          "note": "Eq. (15): for Gaussian noise the negative log-likelihood is `F(rho) = sum_mu (p_mu - f_mu)^2 / (2 p_mu)` with `p_mu = tr(O_mu rho)`, and it is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.gaussian_negLogLikelihood_eq_zero_iff",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem gaussian_negLogLikelihood_eq_zero_iff : ∀ {ι : Type u_1} [inst : Fintype ι] (p f : ι → ℝ),\n  (∀ (mu : ι), 0 < p mu) → (∑ mu, (p mu - f mu) ^ 2 / (2 * p mu) = 0 ↔ ∀ (mu : ι), p mu = f mu)",
+          "note": "Eq. (15): the Gaussian negative log-likelihood vanishes exactly when every Born probability equals the observed normalized frequency, i.e. when the linear-inversion prediction `p = f` is feasible and therefore also maximizes the likelihood."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.kkt_stationary_mul",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem kkt_stationary_mul : ∀ {d : ℕ} (grad rho lam : Matrix (Fin d) (Fin d) ℂ) {mu : ℝ},\n  QatlibQuantumMeasurement.Papers.LocalMLE11.KKTStationary grad rho lam mu → grad * rho = ↑mu • rho",
+          "note": "KKT stationarity `grad = mu I - Lambda` together with `Lambda rho = 0` gives the optimality relation `grad * rho = mu rho` of the MLE problem (the `R* rho = rho` condition)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.extremal_equation",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem extremal_equation : ∀ {d : ℕ} (R rho : Matrix (Fin d) (Fin d) ℂ) {mu : ℂ},\n  R * rho = mu • rho → rho * R = mu • rho → mu * mu = 1 → R * rho * R = rho",
+          "note": "The extremal equation of the `R rho R` iteration (Section IV): if `R rho = mu rho`, `rho R = mu rho` and `mu^2 = 1`, then `R rho R = rho`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalMLE11.local_min_is_global_of_convex",
+          "module": "QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood",
+          "statement": "theorem local_min_is_global_of_convex : ∀ {f : ℝ → ℝ} {a b : ℝ},\n  QatlibQuantumMeasurement.Papers.LocalMLE11.ConvexOnInterval f a b →\n    ∀ {x : ℝ},\n      x ∈ Set.Icc a b → (∃ eps > 0, ∀ y ∈ Set.Icc a b, |y - x| < eps → f x ≤ f y) → ∀ y ∈ Set.Icc a b, f x ≤ f y",
+          "note": "Convexity lemma underlying Section V and the paper's main theorem: a local minimum of a convex function on an interval is a global minimum on that interval. Hence, for a convex negative log-likelihood, every local minimizer of the parameterized problem yields the global MLE density matrix."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. III–IV non-convexity of the Cholesky-parameterized MLE landscape, spurious stationary points, and numerical optimization benchmarks",
+      "statement": "Characterization of non-global stationary points of the Cholesky-parameterized MLE objective and empirical solver comparisons.",
+      "status": "open",
+      "gap": "Second-order Hessian characterization of spurious Cholesky saddle points and numerical solver benchmarks remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local lake build, check.py lint/audit, and verification/Wave06C01Consumer.lean passed on commit 0faa68fe77b2c11ca8d2a19b7f518d5cd7fc0420; GitHub Actions candidate CI pending."
+  }
+}
