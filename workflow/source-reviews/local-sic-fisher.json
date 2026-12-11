@@ -112,11 +112,36 @@
     },
     {
       "id": "c007",
-      "locator": "Sec. II, Eqs. (3)–(7), and Sec. III sampling description",
-      "statement": "For the physical MPDO parametrization, the full density-operator Born pairing with the product qubit SIC POVM equals the normalized transfer-contracted word weight.",
-      "status": "open",
-      "gap": "Nonnegative transfer weights and sampling are proved. Identification with the product POVM pairing of the global density operator and equality of the total weight with the density trace remain open.",
-      "lean": []
+      "locator": "Sec. II, Eqs. (3)–(7), and Sec. III, Eq. (16), pp. 3–5",
+      "statement": "The global Born trace pairing of the Eq. (4) density operator with the outcome product SIC effect equals the ordered Eq. (7) local transfer trace. For physical MPDOs with nonzero initial trace, the sampler gives the Born law of the normalized density matrix.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.born_eq_outcomeTrace",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornPairing",
+          "statement": "theorem born_eq_outcomeTrace (sites : List (SiteTensor I)) (w : Fin sites.length → Fin 4) :\n    (densityOperator sites * wordEffect w).trace = (outcomeTransfer sites w).trace",
+          "note": "Eqs. (4) and (7) agree as complex scalars: the usual global Born pairing with a product SIC effect equals the ordered local transfer trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_chainMass_eq_born",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+          "statement": "theorem mpdo_chainMass_eq_born (C : List (K → Bool → Matrix I I ℂ))\n    (hn : (densityOperator (C.map mpdoTensor)).trace = 1)\n    (w : Fin (C.map mpdoTensor).length → Fin 4) :\n    chainMass 1 (C.map mpdoTensor) w =\n      (densityOperator (C.map mpdoTensor) * wordEffect w).trace.re",
+          "note": "A trace-one physical MPDO yields the usual global Born probabilities when sampled by the local SIC chain."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_chainMass_eq_normalizedBorn",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+          "statement": "theorem mpdo_chainMass_eq_normalizedBorn (C : List (K → Bool → Matrix I I ℂ))\n    (hn : (densityOperator (C.map mpdoTensor)).trace.re ≠ 0)\n    (w : Fin (C.map mpdoTensor).length → Fin 4) :\n    chainMass 1 (C.map mpdoTensor) w =\n      ((((densityOperator (C.map mpdoTensor)).trace.re⁻¹ : ℝ) : ℂ) •\n        densityOperator (C.map mpdoTensor) * wordEffect w).trace.re",
+          "note": "For nonzero total density trace, the sampler implements the Born law of the density normalized by its trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_born_im_zero",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+          "statement": "theorem mpdo_born_im_zero (C : List (K → Bool → Matrix I I ℂ))\n    (w : Fin (C.map mpdoTensor).length → Fin 4) :\n    (densityOperator (C.map mpdoTensor) * wordEffect w).trace.im = 0",
+          "note": "The complex Born trace for the physical MPDO and its product SIC effect has zero imaginary part."
+        }
+      ]
     },
     {
       "id": "c008",
@@ -159,14 +184,80 @@
           "note": "When the physical MPDO has unit total outcome mass, its conditional sampler reproduces the full word weight."
         }
       ]
+    },
+    {
+      "id": "c010",
+      "locator": "Sec. II, Eqs. (3)–(7), pp. 3–4",
+      "statement": "The product local SIC effects are positive semidefinite and sum to identity. The total mass of the initial transfer contraction equals the real trace of the density.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_sicWeight",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICComplete",
+          "statement": "theorem sum_sicWeight (s t : Bool) :\n    (∑ m : Fin 4, sicWeight m s t) = if s = t then 1 else 0",
+          "note": "The four fixed local SIC coefficient matrices in Eqs. (3) and (7) sum to the identity, including cancellation of the opposite phases."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_wordEffect",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+          "statement": "theorem sum_wordEffect (n : ℕ) :\n    (∑ w : Fin n → Fin 4, wordEffect w) = 1",
+          "note": "The product SIC effects over all outcome words sum to identity on the space indexed by the qubit words, including the empty register."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_born_eq_trace",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+          "statement": "theorem sum_born_eq_trace (sites : List (SiteTensor I)) :\n    (∑ w : Fin sites.length → Fin 4, (densityOperator sites * wordEffect w).trace) =\n      (densityOperator sites).trace",
+          "note": "Completeness of the product effects normalizes the sum of the exact complex Born trace pairings to the trace of the MPO density matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass_eq_densityTrace",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize",
+          "statement": "theorem prefixMass_eq_densityTrace (sites : List (SiteTensor I)) :\n    prefixMass 1 sites = (densityOperator sites).trace.re",
+          "note": "The initial total mass of the transfer sampler is the real trace of the density matrix defined by the same physical MPO."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordEffect_posSemidef",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+          "statement": "theorem wordEffect_posSemidef {n : ℕ} (w : Fin n → Fin 4) : (wordEffect w).PosSemidef",
+          "note": "A product SIC effect is positive semidefinite, by factoring its coefficients into a single amplitude column and its adjoint."
+        }
+      ]
+    },
+    {
+      "id": "c011",
+      "locator": "Sec. II, description immediately after Eq. (5), p. 3",
+      "statement": "The physical MPDO is the reduced density of the single-layer amplitudes indexed by the Kraus word, so it is positive semidefinite and its trace equals the squared norm of those amplitudes.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_density_eq_reduced",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+          "statement": "theorem mpdo_density_eq_reduced (C : List (K → Bool → Matrix I I ℂ)) :\n    densityOperator (C.map mpdoTensor) = Concepts.Purification.reducedDensity (mpdoAmplitude C)",
+          "note": "The Eq. (5) global density matrix is the reduced density of its Kraus amplitude matrix, using the same periodic trace contraction as Eq. (4)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_density_posSemidef",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+          "statement": "theorem mpdo_density_posSemidef (C : List (K → Bool → Matrix I I ℂ)) :\n    (densityOperator (C.map mpdoTensor)).PosSemidef",
+          "note": "The physical MPDO ansatz in Eq. (5) gives a positive semidefinite global state before dividing by its trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_densityTrace_amplitudes",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
+          "statement": "theorem mpdo_densityTrace_amplitudes (C : List (K → Bool → Matrix I I ℂ)) :\n    (densityOperator (C.map mpdoTensor)).trace =\n      (↑(∑ s, ∑ k, Complex.normSq (mpdoAmplitude C s k)) : ℂ)",
+          "note": "The global MPDO trace equals the squared norm of its purification amplitudes and is thereby real."
+        }
+      ]
     }
   ],
   "evidence": {
     "qatlas_versioned_markdown_available": false,
     "source_proof": "open",
-    "lean_commit": "ffbf40bc41de9cd00f028fd48f9910a73ab37e02",
-    "consumer_path": "verification/PhysicalC01Consumer.lean",
-    "scope": "The exact local SIC coefficients factor into a positive scale and a rank-one outer product. The physical Eq. (5) contraction therefore gives nonnegative Eq. (7) word masses, and for unit total mass the conditional sampler reproduces them. The full density-operator Born pairing, density trace normalization, Cramér–Rao argument and cost analyses remain open.",
+    "lean_commit": "039cf04a68450852dde5605ae28cb2aa28b854da",
+    "consumer_path": "verification/GlobalBornC01Consumer.lean",
+    "scope": "Exact complex global Born pairings equal the ordered transfer traces, the physical MPDO and its effects are positive semidefinite, and global POVM completeness identifies initial transfer mass with the density trace. The chain sampler therefore gives the Born law of the normalized physical MPDO. Fisher inverse weighting, the Cramér–Rao bound, and algorithm costs remain open.",
     "prefix_module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixTrace"
   }
 }

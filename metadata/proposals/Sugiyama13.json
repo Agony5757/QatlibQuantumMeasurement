@@ -30,24 +30,52 @@
     },
     {
       "id": "c002",
-      "locator": "Appendix A, Lemma 2, Eqs. (A2)–(A3)",
-      "statement": "With informational completeness, the Hilbert–Schmidt loss of the ENM estimator has an error-event probability no larger than the unconstrained LLS estimate.",
-      "status": "open",
-      "gap": "The projection step is proved. Its identification with the density-matrix estimator and the probability comparison remain open.",
-      "lean": []
+      "locator": "Appendix A, Lemma 2, Eqs. (A2)–(A4)",
+      "statement": "With the Eq. (A3) ENM fit defined as the convex projection of the LLS estimator and with the true Bloch vector feasible, the tail probability for the half-squared Euclidean loss is at most that of LLS.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_error_subset",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents",
+          "statement": "theorem enm_error_subset {V : Set E} (hV : Convex ℝ V) {truth : E} (ht : truth ∈ V)\n    (lls enm : Ω → E) (δ : ℝ) (hmem : ∀ ω, enm ω ∈ V)\n    (hmin : ∀ ω x, x ∈ V → ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2) :\n    {ω | δ < ‖enm ω - truth‖ ^ 2 / 2} ⊆ {ω | δ < ‖lls ω - truth‖ ^ 2 / 2}",
+          "note": "The pointwise squared-loss implication (A4). In the paper's Bloch coordinates the Hilbert–Schmidt loss is half the squared Euclidean error."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_error_measure_le",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents",
+          "statement": "theorem enm_error_measure_le [MeasurableSpace Ω] (μ : Measure Ω)\n    {V : Set E} (hV : Convex ℝ V) {truth : E} (ht : truth ∈ V)\n    (lls enm : Ω → E) (δ : ℝ) (hmem : ∀ ω, enm ω ∈ V)\n    (hmin : ∀ ω x, x ∈ V → ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2) :\n    μ {ω | δ < ‖enm ω - truth‖ ^ 2 / 2} ≤ μ {ω | δ < ‖lls ω - truth‖ ^ 2 / 2}",
+          "note": "The error-event comparison (A2) for the projected estimator (A3), under the supplied sample law. Every upper bound on the LLS event transfers to ENM."
+        }
+      ]
     },
     {
       "id": "c003",
       "locator": "Theorem 1 and corrected Appendix A, Lemma 3",
       "statement": "The ENM estimate has the stated explicit finite-data confidence guarantee across the paper’s losses, via concentration under the given experimental design.",
       "status": "open",
-      "gap": "Instantiation of the corrected tail inequality and the resulting confidence bound remain open.",
+      "gap": "The projected estimator consumes explicit coordinate sub-Gaussian bounds and gives a half-squared Euclidean loss tail. The paper-specific multinomial observation model, independent summands, design constants, and conversion to the other losses remain open.",
       "lean": []
+    },
+    {
+      "id": "c004",
+      "locator": "Appendix A, Lemma 2 and coordinate tail argument in Lemma 4",
+      "statement": "If the centered LLS coordinates satisfy sub-Gaussian moment-generating-function bounds, the projected estimator inherits an explicit Hilbert–Schmidt tail upper bound via the sum of the two-sided coordinate bounds.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_subgaussian_error_le",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.Confidence",
+          "statement": "theorem enm_subgaussian_error_le (μ : Measure Ω) [IsFiniteMeasure μ] {d : ℕ}\n    {V : Set (EuclideanSpace ℝ (Fin d))} (hV : Convex ℝ V)\n    {truth : EuclideanSpace ℝ (Fin d)} (ht : truth ∈ V)\n    (lls enm : Ω → EuclideanSpace ℝ (Fin d))\n    (hmem : ∀ ω, enm ω ∈ V)\n    (hmin : ∀ ω x, x ∈ V → ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2)\n    {c : Fin d → ℝ≥0}\n    (hmgf : ∀ i, HasSubgaussianMGF (fun ω => (lls ω - truth) i) (c i) μ)\n    {ε : ℝ} (hε : 0 ≤ ε) :\n    μ.real {ω | (d : ℝ) * ε ^ 2 / 2 < ‖enm ω - truth‖ ^ 2 / 2} ≤\n      ∑ i, 2 * Real.exp (-ε ^ 2 / (2 * c i))",
+          "note": "Transfer of sub-Gaussian coordinate confidence bounds to the ENM estimator. The loss is half the squared Bloch error as in Appendix A. Only the coordinate MGF bounds for the unconstrained estimator are supplied."
+        }
+      ]
     }
   ],
   "supplemental_results": [],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48713832476 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, ordinary downstream imports and the independent axiom audit passed. Hosted joint verification is pending."
   }
 }
