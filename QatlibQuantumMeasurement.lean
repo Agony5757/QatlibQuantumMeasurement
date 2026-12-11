@@ -7,6 +7,7 @@ public import QatlibQuantumMeasurement.Concepts.OverlapLaws
 public import QatlibQuantumMeasurement.Concepts.ProductOverlapLaws
 public import QatlibQuantumMeasurement.Concepts.Purification
 public import QatlibQuantumMeasurement.Concepts.RectTraceNorm
+public import QatlibQuantumMeasurement.Concepts.SchattenBounds
 public import QatlibQuantumMeasurement.Concepts.StrictComplete
 public import QatlibQuantumMeasurement.Concepts.UnitReport
 public import QatlibQuantumMeasurement.Concepts.UnitaryOverlap
@@ -52,17 +53,20 @@ public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneIdentifiabil
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.PolynomialNullity
 public import QatlibQuantumMeasurement.Papers.GenModelQST18.ProductPOVM
+public import QatlibQuantumMeasurement.Papers.GenTomoMap12.GeneralizedTomogram
 public import QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound
 public import QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram
 public import QatlibQuantumMeasurement.Papers.Innocenti23.ShadowMean
 public import QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC
 public import QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery
 public import QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate
+public import QatlibQuantumMeasurement.Papers.LearnMarg23.MarginalSufficiency
 public import QatlibQuantumMeasurement.Papers.Li23.Purification
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Gram
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.LeastSquares
 public import QatlibQuantumMeasurement.Papers.Ling08.CountLikelihood
+public import QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood
 public import QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockNorm
 public import QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockWitness
 public import QatlibQuantumMeasurement.Papers.LocalMinimax26.Cutoff
@@ -121,6 +125,7 @@ public import QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace
 public import QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign
 public import QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse
 public import QatlibQuantumMeasurement.Papers.MeleCV24.PhotonTail
+public import QatlibQuantumMeasurement.Papers.MinimalONB23.MinimalPureBases
 public import QatlibQuantumMeasurement.Papers.MixedToPure25.MixedToPureReduction
 public import QatlibQuantumMeasurement.Papers.MotkaWillful21.RankCounterexample
 public import QatlibQuantumMeasurement.Papers.MotkaWillful21.ReverseOrder
@@ -183,11 +188,13 @@ public import QatlibQuantumMeasurement.Papers.NussCher09.SpectralProjections
 public import QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorPower
+public import QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad
 public import QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool
 public import QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame
 public import QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB
 public import QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval
 public import QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState
+public import QatlibQuantumMeasurement.Papers.PauliSample20.PauliSampleComplexity
 public import QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet
 public import QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
@@ -207,6 +214,7 @@ public import QatlibQuantumMeasurement.Papers.Saini25.Tangent
 public import QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates
 public import QatlibQuantumMeasurement.Papers.Schwemmer13.OverlapBias
 public import QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery
+public import QatlibQuantumMeasurement.Papers.SelfCalib12.MultiDimSelfCalib
 public import QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.InstrumentObstruction
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.PhysicalPair
@@ -226,6 +234,7 @@ public import QatlibQuantumMeasurement.Papers.StreamTomog24.SchurProbabilities
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.TraceAccuracy
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels
 public import QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel
+public import QatlibQuantumMeasurement.Papers.StructShadow25.StructuredShadows
 public import QatlibQuantumMeasurement.Papers.Sugiyama12.AffineBorn
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.BlochDistance
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.Confidence
