@@ -64,7 +64,7 @@
       "statement": "The local-SIC Fisher matrix uses inverse outcome-probability weighting of products of probability derivatives. For an unbiased estimator, the Jacobian Gram matrix and the Fisher pseudoinverse give the Cramér–Rao lower bound for expected squared Hilbert–Schmidt error, with factor one over the number of copies.",
       "status": "open",
       "lean": [],
-      "gap": "The physical Kraus chart supplies normalized density and probability derivatives and the actual iid trace-risk bound under local unbiasedness. The empirical Fisher evaluated at the true-model score now has an exact mean, MSE proportional to 1/M, and simultaneous finite-entry tail control. Finite-sample local unbiasedness of the concrete fitted state is left open by Sec. V. Plug-in scores, the estimated pseudoinverse, asymptotic efficiency, and scaling in the chain length remain open."
+      "gap": "The finite trace-risk bound uses explicit physical Kraus derivatives and an entrywise local unbiasedness hypothesis. The empirical Fisher at the true score has an exact mean and MSE. Supplemental results transfer its joint tail to scores fitted on the same tuple under explicit fit error and probability-floor hypotheses, with an additive bad-fit probability. The article does not establish those fitted-score hypotheses. Finite-sample unbiasedness of the specific MPS/MPDO fit, the estimated pseudoinverse, asymptotic efficiency and scaling with chain length remain open."
     },
     {
       "id": "c005",
@@ -1347,10 +1347,80 @@
         "statement": "theorem measureReal_ge_le : ∀ {Ω : Type u_1} [Fintype Ω] [inst : MeasurableSpace Ω] [MeasurableSingletonClass Ω] (μ : MeasureTheory.Measure Ω)\n  [MeasureTheory.IsFiniteMeasure μ] (e : Ω → ℝ),\n  (∀ (x : Ω), 0 ≤ e x) → ∀ {δ : ℝ}, 0 < δ → μ.real {x | δ ≤ e x} ≤ (∫ (x : Ω), e x ∂μ) / δ",
         "note": "A finite probability law obeys Markov's inequality for every nonnegative real statistic at a positive threshold."
       }
+    },
+    {
+      "id": "s061",
+      "note": "Single-factor form: the same lower bound gives `|d / p| ≤ B / κ`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.abs_div_le_floor",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ScoreError",
+        "statement": "theorem abs_div_le_floor : ∀ {κ p d B : ℝ}, 0 < κ → κ ≤ p → |d| ≤ B → |d / p| ≤ B / κ",
+        "note": "Single-factor form: the same lower bound gives `|d / p| ≤ B / κ`."
+      }
+    },
+    {
+      "id": "s062",
+      "note": "If `κ` is a positive lower bound for `p` and `q`, `|d| ≤ B`, `|d - e| ≤ η`, and `|p - q| ≤ δ`, then the scalar quotient error is at most `η / κ + B * δ / κ^2`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.scoreRatio_error",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ScoreError",
+        "statement": "theorem scoreRatio_error : ∀ {κ p q d e B η δ : ℝ},\n  0 < κ → κ ≤ p → κ ≤ q → |d| ≤ B → |d - e| ≤ η → |p - q| ≤ δ → |d / p - e / q| ≤ η / κ + B * δ / κ ^ 2",
+        "note": "If `κ` is a positive lower bound for `p` and `q`, `|d| ≤ B`, `|d - e| ≤ η`, and `|p - q| ≤ δ`, then the scalar quotient error is at most `η / κ + B * δ / κ^2`."
+      }
+    },
+    {
+      "id": "s063",
+      "note": "Finite-sample Gram-entry bound. For every observed draw `i`, assume the two coordinates of `s` are bounded by `B` and the two coordinates of `ŝ` are within `η` of those of `s`. The corresponding `empFisher` entries differ by at most `η * (2 * B + η)`, including when the fitted scores depend on the tuple.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher_error",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramError",
+        "statement": "theorem empFisher_error : ∀ {Sample : Type u_1} {Idx : Type u_2} {M : ℕ},\n  0 < M →\n    ∀ {B η : ℝ},\n      0 ≤ B →\n        0 ≤ η →\n          ∀ (s ŝ : Sample → Idx → ℝ) (x : Fin M → Sample) (j k : Idx),\n            (∀ (i : Fin M), |s (x i) j| ≤ B) →\n              (∀ (i : Fin M), |ŝ (x i) j - s (x i) j| ≤ η) →\n                (∀ (i : Fin M), |s (x i) k| ≤ B) →\n                  (∀ (i : Fin M), |ŝ (x i) k - s (x i) k| ≤ η) →\n                    |QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher ŝ x j k -\n                          QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher s x j k| ≤\n                      η * (2 * B + η)",
+        "note": "Finite-sample Gram-entry bound. For every observed draw `i`, assume the two coordinates of `s` are bounded by `B` and the two coordinates of `ŝ` are within `η` of those of `s`. The corresponding `empFisher` entries differ by at most `η * (2 * B + η)`, including when the fitted scores depend on the tuple."
+      }
+    },
+    {
+      "id": "s064",
+      "note": "Scalar core: if `a`, `b` are bounded by `B` and `a'`, `b'` are within `η` of them, then the corresponding Gram product changes by at most `η * (2 * B + η)`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gram_mul_error",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramError",
+        "statement": "theorem gram_mul_error : ∀ {a a' b b' B η : ℝ},\n  |a| ≤ B → |b| ≤ B → |a' - a| ≤ η → |b' - b| ≤ η → 0 ≤ B → 0 ≤ η → |a' * b' - a * b| ≤ η * (2 * B + η)",
+        "note": "Scalar core: if `a`, `b` are bounded by `B` and `a'`, `b'` are within `η` of them, then the corresponding Gram product changes by at most `η * (2 * B + η)`."
+      }
+    },
+    {
+      "id": "s065",
+      "note": "A finite law whose singleton masses are iid products assigns measure zero to tuples containing a zero-weight observation.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.zero_sample_support",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SampleSupport",
+        "statement": "theorem zero_sample_support : ∀ {W : Type u_1} [Fintype W] {M : ℕ} [inst : MeasurableSpace (Fin M → W)] [MeasurableSingletonClass (Fin M → W)]\n  (p : W → ℝ) (μ : MeasureTheory.Measure (Fin M → W)) [MeasureTheory.IsFiniteMeasure μ],\n  (∀ (x : Fin M → W), μ.real {x} = QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass p x) →\n    μ.real {x | ∃ i, p (x i) = 0} = 0",
+        "note": "A finite law whose singleton masses are iid products assigns measure zero to tuples containing a zero-weight observation."
+      }
+    },
+    {
+      "id": "s066",
+      "note": "A fitted score may be a function of the same observations used to compute the empirical matrix. On the good fit event a pointwise score error enlarges the genuine physical Fisher tail threshold by the Gram error.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoPluginFisher_tail",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PluginFisher",
+        "statement": "theorem mpdoPluginFisher_tail : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (M : ℕ) (C : Fin N → K → Bool → Matrix I I ℂ),\n  0 < M →\n    ∀ (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re)\n      (sHat :\n        (Fin M → Fin N → Fin 4) →\n          (Fin N → Fin 4) → Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K → ℝ)\n      (badFit : Set (Fin M → Fin N → Fin 4)) {B η ε : ℝ},\n      0 ≤ B →\n        0 ≤ η →\n          0 < ε →\n            (∀ x ∉ badFit,\n                ∀ (i : Fin M),\n                  QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n                        (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) (x i) ≠\n                      0 →\n                    ∀ (j : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n                      |QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoScore C (x i) j| ≤ B ∧\n                        |sHat x (x i) j - QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoScore C (x i) j| ≤ η) →\n              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz).real\n                  {x |\n                    ∃ j k,\n                      ε + η * (2 * B + η) ≤\n                        |QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher (sHat x) x j k -\n                            QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisher C j k|} ≤\n                (∑ j, ∑ k, QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisherVar C j k) / (↑M * ε ^ 2) +\n                  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz).real badFit",
+        "note": "A fitted score may be a function of the same observations used to compute the empirical matrix. On the good fit event a pointwise score error enlarges the genuine physical Fisher tail threshold by the Gram error."
+      }
+    },
+    {
+      "id": "s067",
+      "note": "Fitted Born probabilities and their fitted derivatives may be computed from the observed tuple. On sampled support, a common positive probability floor translates their errors into a physical empirical Fisher tail bound.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoPluginRatio_tail",
+        "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PluginFisher",
+        "statement": "theorem mpdoPluginRatio_tail : ∀ {N : ℕ} {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (M : ℕ) (C : Fin N → K → Bool → Matrix I I ℂ),\n  0 < M →\n    ∀ (hz : 0 < (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoRaw C).trace.re)\n      (q : (Fin M → Fin N → Fin 4) → (Fin N → Fin 4) → ℝ)\n      (dHat :\n        (Fin M → Fin N → Fin 4) →\n          (Fin N → Fin 4) → Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K → ℝ)\n      (badFit : Set (Fin M → Fin N → Fin 4)) {κ B η δ ε : ℝ},\n      0 < κ →\n        0 ≤ B →\n          0 ≤ η →\n            0 ≤ δ →\n              0 < ε →\n                (∀ x ∉ badFit,\n                    ∀ (i : Fin M),\n                      QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n                            (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) (x i) ≠\n                          0 →\n                        κ ≤\n                            QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n                              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) (x i) ∧\n                          κ ≤ q x (x i) ∧\n                            |QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight\n                                      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoNorm C) (x i) -\n                                    q x (x i)| ≤\n                                δ ∧\n                              ∀ (j : Fin N × QatlibQuantumMeasurement.Papers.LocalSICTomo24.KrausAxis I K),\n                                |QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicNormInsert C j.1 j.2 (x i)| ≤ B ∧\n                                  |QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicNormInsert C j.1 j.2 (x i) -\n                                        dHat x (x i) j| ≤\n                                    η) →\n                  have γ := η / κ + B * δ / κ ^ 2;\n                  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz).real\n                      {x |\n                        ∃ j k,\n                          ε + γ * (2 * (B / κ) + γ) ≤\n                            |QatlibQuantumMeasurement.Papers.LocalSICTomo24.empFisher\n                                  (fun w j =>\n                                    QatlibQuantumMeasurement.Papers.LocalSICTomo24.supportScore (q x w) (dHat x w j))\n                                  x j k -\n                                QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisher C j k|} ≤\n                    (∑ j, ∑ k, QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoFisherVar C j k) / (↑M * ε ^ 2) +\n                      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoShotLaw M C hz).real badFit",
+        "note": "Fitted Born probabilities and their fitted derivatives may be computed from the observed tuple. On sampled support, a common positive probability floor translates their errors into a physical empirical Fisher tail bound."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48767836947 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, ordinary downstream imports and the independent axiom audit passed. Hosted joint verification is pending."
   }
 }
