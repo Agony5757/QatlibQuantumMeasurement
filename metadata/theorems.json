@@ -9807,6 +9807,182 @@
     "statement": "theorem halfspace_coverage : ∀ {Ω : Type u_1} {I : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : Fintype I] (μ : MeasureTheory.Measure Ω)\n  [MeasureTheory.IsProbabilityMeasure μ] (truth : I → ℝ) (threshold : I → Ω → ℝ),\n  (∀ (i : I), Measurable (threshold i)) →\n    ∀ (budget : I → ℝ),\n      (∀ (i : I), μ.real {ω | threshold i ω < truth i} ≤ budget i) →\n        1 - ∑ i, budget i ≤ μ.real {ω | ∀ (i : I), truth i ≤ threshold i ω}",
     "statement_sha256": "80d2c1d7762dd7a58a0ba6c3db4313d98a7a58c91552d3bf12173c2752a7c2ee"
   },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.aliceMass": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Detection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+    "note": "Alice's single count sums over Bob's two possible missed paths.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem aliceMass : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ) (i : Bool),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (some i, none) = a i * ∑ j, p (i, j) * (1 - b j)",
+    "statement_sha256": "ad9047507e41a10dc74a0216e29d3ba5c8b003e24c274c8061692c130570185b"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.bobMass": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Detection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+    "note": "Bob's single count sums over Alice's two possible missed paths.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem bobMass : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ) (j : Bool),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, some j) = b j * ∑ i, p (i, j) * (1 - a i)",
+    "statement_sha256": "bdb8b9124a78470867018e7f94902f95d57e080db870be675181c8783ae207dd"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.bothMass": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Detection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+    "note": "Both detectors register a specific pair only when both paths succeed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem bothMass : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ) (i j : Bool),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (some i, some j) = p (i, j) * (a i * b j)",
+    "statement_sha256": "e1e273c83a8de7f9493e8a2cbb68a432d4e2268ff34ec0cb1bf02f8433e65647"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.detTotal": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Detection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+    "note": "All outcomes of one detector account for its whole conditional mass.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem detTotal : ∀ (η : Bool → ℝ) (i : Bool), ∑ o, QatlibQuantumMeasurement.Papers.WilliamsLoss16.detProb η i o = 1",
+    "statement_sha256": "f639a8ecefb4d65cccbcb54d1ace2de1d935d3e88a1fe6b73a3e1705da87f39a"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownFactor": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Marginal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Marginal",
+    "note": "The factorial ratio splits into the negative-binomial coefficient\nand a factor that depends only on the visible counts.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem knownFactor : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ) (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ) (m : ℕ),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownLike p a b c m =\n    ↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c).factorial /\n            ↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenFacts c) *\n          QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenProd p a b c *\n        ↑((m + QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c).choose\n            (QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c)) *\n      QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none) ^ m",
+    "statement_sha256": "b3f4ba306fdc5fe7d220eec902e3513d355494e61ae0f1af9caff78a3cdb3771"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossLtOne": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Marginal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Marginal",
+    "note": "If at least one visible record has positive mass, the all-loss\nprobability of the actual detector law is strictly below one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem lossLtOne : ∀ {p : Bool × Bool → ℝ} {a b : Bool → ℝ},\n  (∀ (i : Bool × Bool), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      (∀ (i : Bool), a i ∈ Set.Icc 0 1) →\n        (∀ (i : Bool), b i ∈ Set.Icc 0 1) →\n          ∀ (o : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible),\n            0 < QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b ↑o →\n              QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none) < 1",
+    "statement_sha256": "6c177781b043080b173f8dea5d4e4a0782da9f830adf444aa3255cf47b584fe6"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossMarginal": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Marginal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Marginal",
+    "note": "At zero differentiation order Eq. (28) sums the fixed-emission likelihoods\nover the missing count and gives the power of the detection complement in\nEq. (30). The visible factorial constant is included.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem lossMarginal : ∀ {p : Bool × Bool → ℝ} {a b : Bool → ℝ} (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ),\n  (∀ (i : Bool × Bool), 0 ≤ p i) →\n    (∀ (i : Bool), a i ∈ Set.Icc 0 1) →\n      (∀ (i : Bool), b i ∈ Set.Icc 0 1) →\n        QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none) < 1 →\n          HasSum (QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownLike p a b c)\n            (↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c).factorial /\n                  ↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenFacts c) *\n                QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenProd p a b c /\n              (1 - QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none)) ^\n                (QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c + 1))",
+    "statement_sha256": "5919281c67131354bd69e3ed3d511f0914186e5f4f5eac609586571697752310"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.lostMass": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Detection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+    "note": "The both-missing probability is Eq. (33)'s efficiency-weighted sum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem lostMass : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none) = ∑ i, p i * ((1 - a i.1) * (1 - b i.2))",
+    "statement_sha256": "883f3b51c66afb444ea7b4e403f84c908e8109c0842b6b3ed686d01fcf0c4ecf"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMassNN": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Detection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+    "note": "Every recorded category has nonnegative mass for physical efficiencies\nand nonnegative input probabilities.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem obsMassNN : ∀ {p : Bool × Bool → ℝ} {a b : Bool → ℝ},\n  (∀ (i : Bool × Bool), 0 ≤ p i) →\n    (∀ (i : Bool), a i ∈ Set.Icc 0 1) →\n      (∀ (j : Bool), b j ∈ Set.Icc 0 1) →\n        ∀ (o : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Readout),\n          0 ≤ QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b o",
+    "statement_sha256": "17321f197b4ce99d1264b16b9111b04ef5d9bfdd96d1e17c4c16fb3fe1b365ff"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsTotal": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Detection.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
+    "note": "The eight visible categories and the both-missing category exhaust\nthe incoming probability mass.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem obsTotal : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ),\n  ∑ i, p i = 1 → ∑ o, QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b o = 1",
+    "statement_sha256": "9af98af9c776c64d803841c608adc4f26f89032630eaeed498ca7dad833a5a93"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCountEq": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Marginal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Marginal",
+    "note": "The number of visible pairs equals the raw single detections minus\nthe coincidences. This is the source's relation k = s - n.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem seenCountEq : ∀ (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ),\n  have joint := ∑ i, ∑ j, c ⟨(some i, some j), ⋯⟩;\n  have singles := ∑ i, c ⟨(some i, none), ⋯⟩ + ∑ j, c ⟨(none, some j), ⋯⟩ + 2 * joint;\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c = singles - joint",
+    "statement_sha256": "0ff61e12e610ac92f1f6d98f7ff76a57c19e33c2aca50f942d2e985af7fa8dbe"
+  },
   "QatlibQuantumMeasurement.Papers.Yamagata11.pauliFisher_diagonal": {
     "file": "QatlibQuantumMeasurement/Papers/Yamagata11/PauliFisher.lean",
     "module": "QatlibQuantumMeasurement.Papers.Yamagata11.PauliFisher",
