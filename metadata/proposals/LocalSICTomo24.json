@@ -109,11 +109,53 @@
     },
     {
       "id": "c007",
-      "locator": "Sec. II, Eqs. (5)–(7), and Sec. III sampling description",
-      "statement": "For the physical MPDO parametrization and qubit SIC POVM, complete real trace weights are nonnegative and the trace masses give the Born distribution after normalization.",
+      "locator": "Sec. II, Eqs. (3)–(7), and Sec. III sampling description",
+      "statement": "For the physical MPDO parametrization, the full density-operator Born pairing with the product qubit SIC POVM equals the normalized transfer-contracted word weight.",
       "status": "open",
-      "gap": "The sampling proof assumes nonnegative joint weights. Positivity and identification with the full density-operator Born model remain open.",
+      "gap": "Nonnegative transfer weights and sampling are proved. Identification with the product POVM pairing of the global density operator and equality of the total weight with the density trace remain open.",
       "lean": []
+    },
+    {
+      "id": "c008",
+      "locator": "Sec. II, Eqs. (5) and (7), pp. 3–4",
+      "statement": "For the local Kraus parametrization in Eq. (5), the real trace of the ordered product of the SIC-contracted site tensors in Eq. (7) is nonnegative for every complete outcome word.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicWeight_factor",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICFactor",
+          "statement": "theorem sicWeight_factor (m : Fin 4) (s t : Bool) :\n    sicWeight m s t = (sicScale m : ℂ) * (sicAmplitude m s * conj (sicAmplitude m t))",
+          "note": "The coefficients in Eq. (7) are a scaled outer product, including the three nontrivial phase choices for the off-diagonal entries."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor_mpdo_factor",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICFactor",
+          "statement": "theorem sicTensor_mpdo_factor (C : K → Bool → Matrix I I ℂ) (m : Fin 4) :\n    sicTensor m (mpdoTensor C) = (sicScale m : ℂ) •\n      ∑ k, sicKraus C m k ⊗ₖ (sicKraus C m k).map conj",
+          "note": "Substituting Eq. (5) into Eq. (7) gives a finite sum of double-layer terms at every physical SIC outcome."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_wordMass_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalBorn",
+          "statement": "theorem mpdo_wordMass_nonneg (sites : List (K → Bool → Matrix I I ℂ))\n    (w : Fin (sites.map mpdoTensor).length → Fin 4) :\n    0 ≤ wordMass 1 (sites.map mpdoTensor) w",
+          "note": "Every full outcome of the physical MPDO in Eq. (5) has nonnegative unnormalized SIC weight in Eq. (7)."
+        }
+      ]
+    },
+    {
+      "id": "c009",
+      "locator": "Sec. III, Eq. (16), p. 5",
+      "statement": "A physical MPDO with unit total outcome weight has the conditional sampling law of Eq. (16); its product equals the complete SIC word weight.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_chainMass_eq_wordMass",
+          "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalBorn",
+          "statement": "theorem mpdo_chainMass_eq_wordMass (sites : List (K → Bool → Matrix I I ℂ))\n    (htotal : prefixMass 1 (sites.map mpdoTensor) = 1)\n    (w : Fin (sites.map mpdoTensor).length → Fin 4) :\n    chainMass 1 (sites.map mpdoTensor) w = wordMass 1 (sites.map mpdoTensor) w",
+          "note": "When the physical MPDO has unit total outcome mass, its conditional sampler reproduces the full word weight."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -189,7 +231,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48708490694 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Pinned local Lean, ordinary downstream imports and the independent axiom audit passed. Hosted joint verification is pending."
   }
 }
