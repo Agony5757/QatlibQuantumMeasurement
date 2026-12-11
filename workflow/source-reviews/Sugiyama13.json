@@ -63,7 +63,7 @@
       "locator": "Theorem 1 and corrected Appendix A, Lemma 3",
       "statement": "The ENM estimate has the stated explicit finite-data confidence guarantee across the paper’s losses, via concentration under the given experimental design.",
       "status": "open",
-      "gap": "The coordinate Hilbert–Schmidt bound (A18) is proved for the independent categorical product law, supplied affine outcome probabilities, an inverse design and an ENM projection. Deriving the affine law and inverse design from informationally complete POVM matrices, identifying the operator Hilbert–Schmidt metric, and converting the result to trace distance and infidelity remain open.",
+      "gap": "The ideal one-qubit three-Pauli specialization now proves operator Hilbert–Schmidt and trace-distance bounds. General-dimensional informationally complete designs, nonunit detection efficiency, and the infidelity branch remain open.",
       "lean": []
     },
     {
@@ -155,11 +155,128 @@
           "note": "Independent categorical sampling is realized by the product of the setting laws over the actual trial indices. This yields (A18) for the least-squares estimator (9) projected onto the convex feasible set."
         }
       ]
+    },
+    {
+      "id": "c008",
+      "locator": "Sec. IV, ideal one-qubit Pauli specialization of Eq. (22); Eqs. (1), (3), and (9)",
+      "statement": "The Pauli X, Y and Z projections are complete binary measurements with signed affine Bloch probabilities. The three settings are informationally complete and have an explicit left inverse and an actual Bernoulli sampling law.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.pauliEffect_projective",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliDesign",
+          "statement": "theorem pauliEffect_projective (j : Fin 3) (b : Bool) :\n    (pauliEffect j b).PosSemidef ∧ pauliEffect j b * pauliEffect j b = pauliEffect j b",
+          "note": "Each Pauli effect is a positive semidefinite projection."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.sum_pauliEffect",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliDesign",
+          "statement": "theorem sum_pauliEffect (j : Fin 3) : (∑ b, pauliEffect j b) = 1",
+          "note": "The two outcomes of each concrete Pauli setting are complete."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.pauliBorn",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliDesign",
+          "statement": "theorem pauliBorn (s : QubitBloch) (j : Fin 3) (b : Bool) :\n    (qubitMatrix s * pauliEffect j b).trace.re = (1 + pauliSign b * s j) / 2",
+          "note": "Real Born probabilities of the Pauli outcomes are the signed affine Bloch coordinates."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.pauli_ic",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliDesign",
+          "statement": "theorem pauli_ic (ρ σ : Matrix (Fin 2) (Fin 2) ℂ) (hρ : ρ.IsHermitian) (hσ : σ.IsHermitian)\n    (htρ : ρ.trace = 1) (htσ : σ.trace = 1)\n    (h : ∀ j b, (ρ * pauliEffect j b).trace.re = (σ * pauliEffect j b).trace.re) :\n    ρ = σ",
+          "note": "The three Pauli settings distinguish all Hermitian trace-one qubit operators, so their joint measurement design is informationally complete."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.pauliLaw_singleton",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliENM",
+          "statement": "theorem pauliLaw_singleton (s : QubitBloch) (hs : ‖s‖ ≤ 1) (j : Fin 3) (b : Bool) :\n    (pauliLaw s hs j).real {b} = (qubitMatrix s * pauliEffect j b).trace.re",
+          "note": "The singletons in the sample law have the concrete operator Born probabilities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.pauli_inverse_left",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliENM",
+          "statement": "theorem pauli_inverse_left (i k : Fin 3) :\n    (∑ j, ∑ b, pauliInverse i j b * pauliDesign j b k) = if i = k then 1 else 0",
+          "note": "The concrete inverse recovers all three Bloch coordinates."
+        }
+      ]
+    },
+    {
+      "id": "c009",
+      "locator": "Eqs. (5), (9)–(12), and Appendix A, Eqs. (A16)–(A18)",
+      "statement": "For ideal Pauli measurements on a qubit, the physical projected estimator has Hilbert–Schmidt loss equal to half the unsquared Bloch distance. If n_j independent shots are taken in each setting, its operator failure probability is bounded by the sum of 2 exp(−2 n_j δ²/3) over the three axes.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix_psd_iff",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliDesign",
+          "statement": "theorem qubitMatrix_psd_iff (s : QubitBloch) : (qubitMatrix s).PosSemidef ↔ ‖s‖ ≤ 1",
+          "note": "The closed unit Bloch ball consists exactly of physical qubit states."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.exists_qubitBloch",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliDesign",
+          "statement": "theorem exists_qubitBloch (ρ : Matrix (Fin 2) (Fin 2) ℂ) (hp : ρ.PosSemidef)\n    (ht : ρ.trace = 1) : ∃ s : QubitBloch, ‖s‖ ≤ 1 ∧ qubitMatrix s = ρ",
+          "note": "Every trace-one positive semidefinite qubit state is represented in the closed Bloch ball."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.qubit_hs_eq_bloch",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.BlochDistance",
+          "statement": "theorem qubit_hs_eq_bloch (s t : QubitBloch) :\n    Real.sqrt (((qubitMatrix s - qubitMatrix t)ᴴ *\n      (qubitMatrix s - qubitMatrix t)).trace.re) / Real.sqrt 2 = ‖s - t‖ / 2",
+          "note": "The normalized Hilbert–Schmidt distance of Eq. (5) is half the unsquared Euclidean Bloch distance for a qubit."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.pauliENM_physical",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliENM",
+          "statement": "theorem pauliENM_physical (n : Fin 3 → ℕ) (data : PauliData n) :\n    (qubitMatrix (pauliENM n data)).PosSemidef ∧\n      (qubitMatrix (pauliENM n data)).trace = 1",
+          "note": "The concrete Pauli estimator has a physical qubit density matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.pauliENM_hs_bound",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliENM",
+          "statement": "theorem pauliENM_hs_bound (n : Fin 3 → ℕ) (hn : ∀ j, n j ≠ 0)\n    (s : QubitBloch) (hs : ‖s‖ ≤ 1) {δ : ℝ} (hδ : 0 ≤ δ) :\n    (Measure.pi fun t : Trial n => pauliLaw s hs t.1).real\n      {data | δ < ‖pauliENM n data - s‖ / 2} ≤\n      ∑ i : Fin 3, 2 * Real.exp (-(2 * n i * δ ^ 2) / 3)",
+          "note": "The one-qubit Pauli version of (A18), under the actual product of the Born laws of the three settings and at positive shot counts."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.pauliENM_operator_hs_bound",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliENM",
+          "statement": "theorem pauliENM_operator_hs_bound (n : Fin 3 → ℕ) (hn : ∀ j, n j ≠ 0)\n    (s : QubitBloch) (hs : ‖s‖ ≤ 1) {δ : ℝ} (hδ : 0 ≤ δ) :\n    (Measure.pi fun t : Trial n => pauliLaw s hs t.1).real\n      {data | let D := qubitMatrix (pauliENM n data) - qubitMatrix s\n              δ < Real.sqrt ((Dᴴ * D).trace.re) / Real.sqrt 2} ≤\n      ∑ i : Fin 3, 2 * Real.exp (-(2 * n i * δ ^ 2) / 3)",
+          "note": "The same bound for the normalized operator Hilbert–Schmidt distance of the estimated and true qubit states."
+        }
+      ]
+    },
+    {
+      "id": "c010",
+      "locator": "Appendix A, Eq. (A19); Sec. IV, Eq. (22), k=1 and η=1",
+      "statement": "Trace distance equals the normalized Hilbert–Schmidt distance for a qubit. The same failure bound therefore holds for trace distance, and balanced shots give the one-qubit, ideal-efficiency instance of Eq. (22).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.qubit_trace_eq_bloch",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.BlochDistance",
+          "statement": "theorem qubit_trace_eq_bloch (s t : QubitBloch) :\n    (qubitMatrix s - qubitMatrix t).traceNorm / 2 = ‖s - t‖ / 2",
+          "note": "The qubit case of (A19) is an equality: the trace distance is half the Euclidean Bloch distance as well."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.pauliENM_trace_bound",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliENM",
+          "statement": "theorem pauliENM_trace_bound (n : Fin 3 → ℕ) (hn : ∀ j, n j ≠ 0)\n    (s : QubitBloch) (hs : ‖s‖ ≤ 1) {δ : ℝ} (hδ : 0 ≤ δ) :\n    (Measure.pi fun t : Trial n => pauliLaw s hs t.1).real\n      {data | δ < (qubitMatrix (pauliENM n data) - qubitMatrix s).traceNorm / 2} ≤\n      ∑ i : Fin 3, 2 * Real.exp (-(2 * n i * δ ^ 2) / 3)",
+          "note": "The operator trace-distance error of the actual Pauli ENM estimator obeys the same one-qubit bound, by the exact metric identity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.pauliENM_balanced_trace",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliENM",
+          "statement": "theorem pauliENM_balanced_trace (n : ℕ) (hn : n ≠ 0)\n    (s : QubitBloch) (hs : ‖s‖ ≤ 1) {δ : ℝ} (hδ : 0 ≤ δ) :\n    (Measure.pi fun t : Trial (fun _ : Fin 3 => n) => pauliLaw s hs t.1).real\n      {data | δ < (qubitMatrix (pauliENM (fun _ => n) data) - qubitMatrix s).traceNorm / 2} ≤\n      6 * Real.exp (-(2 * (3 * n : ℕ) * δ ^ 2) / 9)",
+          "note": "With `n` trials per setting, the one-qubit, unit-efficiency case of Eq. (22) gives a trace-distance failure bound at total count `3 * n`."
+        }
+      ]
     }
   ],
   "evidence": {
-    "lean_commit": "c0f08206897bd1cdc79bdfc9678100680ba5ddce",
-    "scope": "The corrected unsquared Hilbert–Schmidt Bloch threshold, the affine LLS frequency fit, and the exact per-shot Hoeffding variance proxies are combined under the finite categorical product law. The A18 bound uses the constant 8 in the exponent with cPrime_i as in A13. The operator realization from an IC POVM and the trace-distance and infidelity branches of Theorem 1 remain open.",
-    "consumer_path": "verification/ENMCountC01Consumer.lean"
+    "lean_commit": "6ea4862b8ab24994267312172fd4625521202ced",
+    "scope": "The explicit three-Pauli POVM and its inverse yield the ideal one-qubit categorical law. The projected empirical fit is physical, and its matrix Hilbert–Schmidt and trace distances both equal half the unsquared Bloch norm. The operator tail bounds and ideal balanced Eq. (22) specialization are proved. General IC designs and dimensions, inefficient detection and infidelity remain open.",
+    "consumer_path": "verification/PauliENMC01Consumer.lean"
   }
 }
