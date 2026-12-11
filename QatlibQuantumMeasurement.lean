@@ -204,6 +204,8 @@ public import QatlibQuantumMeasurement.Papers.Toth10.PauliCounts
 public import QatlibQuantumMeasurement.Papers.VargasFSM24.PairedBorn
 public import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb
 public import QatlibQuantumMeasurement.Papers.WangScholz19.HalfspaceCoverage
+public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection
+public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.Marginal
 public import QatlibQuantumMeasurement.Papers.Yamagata11.PauliFisher
 public import QatlibQuantumMeasurement.Papers.YoshidaSIC22.COBTrace
 public import QatlibQuantumMeasurement.Papers.Yu21.SamePurity
