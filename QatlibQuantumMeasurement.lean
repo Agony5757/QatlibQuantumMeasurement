@@ -37,6 +37,7 @@ public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneGenericity
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneIdentifiability
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.PolynomialNullity
+public import QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram
 public import QatlibQuantumMeasurement.Papers.Innocenti23.ShadowMean
 public import QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery
 public import QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate
@@ -53,6 +54,7 @@ public import QatlibQuantumMeasurement.Papers.LocalMinimax26.RectBlock
 public import QatlibQuantumMeasurement.Papers.LocalMinimax26.TwoPoint
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornPairing
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.ChainSemantics
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.ContrastCR
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramScaling
@@ -62,7 +64,14 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDFisher
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDLaw
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDRisk
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.IIDScore
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.IndexedChain
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.MPDOAxes
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.MPDORisk
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.MeasuredDeriv
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.MultivarCR
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.OrderedDeriv
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathDeriv
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PathNormalize
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalBorn
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain
@@ -77,6 +86,7 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.Score
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.SupportScore
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TotalRisk
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TraceDeriv
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.WeightedFisher
 public import QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse
 public import QatlibQuantumMeasurement.Papers.MeleCV24.PhotonTail
@@ -140,10 +150,12 @@ public import QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorPower
 public import QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
+public import QatlibQuantumMeasurement.Papers.QinJameson23.CountNoise
 public import QatlibQuantumMeasurement.Papers.Quadeer18.Quadratic
 public import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk
+public import QatlibQuantumMeasurement.Papers.Saini25.Tangent
 public import QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.InstrumentObstruction
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.PhysicalPair
