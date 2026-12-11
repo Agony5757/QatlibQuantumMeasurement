@@ -61,6 +61,7 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalMSE
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalRank
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.EmpiricalTail
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramError
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramScaling
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramSolve
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramTrace
@@ -80,6 +81,7 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalBorn
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalFisher
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalScore
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PluginFisher
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixTrace
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PureStateLoss
@@ -87,8 +89,10 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICComplete
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICFactor
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICLaw
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.SampleSupport
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.ScalarCR
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.Score
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.ScoreError
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.SupportScore
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TotalRisk
