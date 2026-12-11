@@ -7,6 +7,7 @@ public import QatlibQuantumMeasurement.Concepts.OverlapLaws
 public import QatlibQuantumMeasurement.Concepts.ProductOverlapLaws
 public import QatlibQuantumMeasurement.Concepts.Purification
 public import QatlibQuantumMeasurement.Concepts.RectTraceNorm
+public import QatlibQuantumMeasurement.Concepts.StrictComplete
 public import QatlibQuantumMeasurement.Concepts.UnitReport
 public import QatlibQuantumMeasurement.Concepts.UnitaryOverlap
 public import QatlibQuantumMeasurement.Papers.AchariaGuta17.Hellinger
@@ -15,6 +16,7 @@ public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance
 public import QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess
 public import QatlibQuantumMeasurement.Papers.BlumeKohout10.DeterminantHedge
 public import QatlibQuantumMeasurement.Papers.BlumeKohout12.RegionCoverage
+public import QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank
 public import QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit
 public import QatlibQuantumMeasurement.Papers.ChrRenner12.PredictionAverage
 public import QatlibQuantumMeasurement.Papers.CollectQST25.Realignment
@@ -35,6 +37,8 @@ public import QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliPosterior
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.TiltedPosterior
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.TensorTrace
+public import QatlibQuantumMeasurement.Papers.FiveBases16.FiveBases
+public import QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity
 public import QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction
 public import QatlibQuantumMeasurement.Papers.Fujiwara16.Logit
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneExceptions
@@ -42,6 +46,7 @@ public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneGenericity
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneIdentifiability
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.PolynomialNullity
+public import QatlibQuantumMeasurement.Papers.GenModelQST18.ProductPOVM
 public import QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound
 public import QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram
 public import QatlibQuantumMeasurement.Papers.Innocenti23.ShadowMean
@@ -170,7 +175,9 @@ public import QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorPower
 public import QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame
+public import QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB
 public import QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet
+public import QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
 public import QatlibQuantumMeasurement.Papers.PureMinPOVM25.VitalBound
 public import QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect
@@ -195,6 +202,8 @@ public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNecessity
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNormalize
 public import QatlibQuantumMeasurement.Papers.Shang13.Superlevel
+public import QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy
+public import QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.Amplification
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.DiscretePOVM
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.ImplementationError
