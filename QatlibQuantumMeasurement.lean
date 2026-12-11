@@ -2,6 +2,7 @@ module
 
 public import QatlibQuantumMeasurement.Concepts.OverlapLaws
 public import QatlibQuantumMeasurement.Concepts.ProductOverlapLaws
+public import QatlibQuantumMeasurement.Concepts.Purification
 public import QatlibQuantumMeasurement.Concepts.RectTraceNorm
 public import QatlibQuantumMeasurement.Concepts.UnitReport
 public import QatlibQuantumMeasurement.Concepts.UnitaryOverlap
@@ -28,6 +29,7 @@ public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneIdentifiabil
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.PolynomialNullity
 public import QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate
+public import QatlibQuantumMeasurement.Papers.Li23.Purification
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Gram
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.LeastSquares
@@ -35,11 +37,15 @@ public import QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockNorm
 public import QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockWitness
 public import QatlibQuantumMeasurement.Papers.LocalMinimax26.RectAdjoint
 public import QatlibQuantumMeasurement.Papers.LocalMinimax26.RectBlock
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornPairing
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramTrace
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalBorn
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixTrace
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.PureStateLoss
+public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICComplete
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICFactor
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative
 public import QatlibQuantumMeasurement.Papers.MeleCV24.PhotonTail
@@ -78,6 +84,7 @@ public import QatlibQuantumMeasurement.Papers.MpoTomog24.TracePowerBounds
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.TwoDesignRecovery
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.VolumeCover
+public import QatlibQuantumMeasurement.Papers.Norkin24.QuadraticError
 public import QatlibQuantumMeasurement.Papers.NussCher09.ChernoffMoment
 public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalLimit
 public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk
@@ -115,6 +122,8 @@ public import QatlibQuantumMeasurement.Papers.StreamTomog24.RankMoment
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.SchurProbabilities
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.TraceAccuracy
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels
+public import QatlibQuantumMeasurement.Papers.Sugiyama13.Confidence
+public import QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.Projection
 public import QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
