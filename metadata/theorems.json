@@ -1119,6 +1119,38 @@
     "statement": "theorem regression_from_born_trace : ∀ {D : Type u_1} {K : Type u_2} [inst : Fintype D] [inst_1 : DecidableEq D] [inst_2 : Fintype K] (ρ P : Matrix D D ℂ)\n  (Ω : K → Matrix D D ℂ) (θ : K → ℝ) (f : ℝ),\n  ρ = ↑(1 / ↑(Fintype.card D)) • 1 + ∑ k, ↑(θ k) • Ω k →\n    P.trace = 1 → f - 1 / ↑(Fintype.card D) = ∑ k, (P * Ω k).trace.re * θ k + (f - (P * ρ).trace.re)",
     "statement_sha256": "bb7bba1d520ca78e8f474b26dd49fcd2cb5cd8216f3cfbc60faff0a82502f0b5"
   },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_entry_hasDerivAt": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/TensorDerivative.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative",
+    "note": "Equation (14) for a real or imaginary physical tensor parameter in\nthe actual ordered product. `before` and `after` are the fixed tensors\nat sites before and after the varied site.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem mpdo_entry_hasDerivAt : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (before after : List (Matrix (I × I) (I × I) ℂ)) (C : K → Bool → Matrix I I ℂ) (k₀ : K)\n  (s₀ : Bool) (i j : I) (imaginary s s' : Bool),\n  have E := QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausCoordinate k₀ s₀ i j imaginary;\n  HasDerivAt\n    (fun u =>\n      (before ++\n            QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor (fun k label => C k label + ↑u • E k label) s\n                s' ::\n              after).prod.trace)\n    (before.prod * QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensorDerivative C k₀ s₀ i j imaginary s s' *\n        after.prod).trace\n    0",
+    "statement_sha256": "b0c9e323d411c6fa9b79dd1ad15573280edaaded28a6183109d40e35993f52f7"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_tensor_hasDerivAt": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/TensorDerivative.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative",
+    "note": "The local tensor differentiates to both terms of the paper's real-coordinate\nformula, including at positions where the chosen physical label occurs in\nboth the original and the conjugated factor.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem mpdo_tensor_hasDerivAt : ∀ {I : Type u_1} {K : Type u_2} [inst : DecidableEq I] [inst_1 : Fintype K] [inst_2 : DecidableEq K]\n  (C : K → Bool → Matrix I I ℂ) (k₀ : K) (s₀ : Bool) (i j : I) (imaginary s s' : Bool) (a b : I × I),\n  have E := QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausCoordinate k₀ s₀ i j imaginary;\n  HasDerivAt\n    (fun u =>\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor (fun k label => C k label + ↑u • E k label) s s' a b)\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensorDerivative C k₀ s₀ i j imaginary s s' a b) 0",
+    "statement_sha256": "e194645176d42d16bd0e92594d6cce9c35852c7bd3d981fdd0fb568318b36355"
+  },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.pure_state_sq_hilbert_schmidt_eq": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PureStateLoss.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PureStateLoss",
@@ -1133,6 +1165,22 @@
     ],
     "statement": "theorem pure_state_sq_hilbert_schmidt_eq : ∀ {ι : Type u_1} [inst : Fintype ι] (x y : ι → ℂ),\n  ∑ i, Complex.normSq (x i) = 1 →\n    ∑ i, Complex.normSq (y i) = 1 →\n      ∑ i,\n          ∑ j,\n            Complex.normSq\n              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.pureDensity x i j -\n                QatlibQuantumMeasurement.Papers.LocalSICTomo24.pureDensity y i j) =\n        2 * (1 - Complex.normSq (∑ i, (starRingEnd ℂ) (x i) * y i))",
     "statement_sha256": "df4973e7815e10075d77aa59da84252b6921df50a689ed0cdcfed899a0715c8a"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sic_weight_hasDerivAt": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/TensorDerivative.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.TensorDerivative",
+    "note": "Equation (15) for the measurement weight from Eq. (7). One local SIC\ntensor is differentiated inside the existing ordered trace contraction.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem sic_weight_hasDerivAt : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (before after : List (Matrix (I × I) (I × I) ℂ)) (C : K → Bool → Matrix I I ℂ) (k₀ : K)\n  (s₀ : Bool) (i j : I) (imaginary : Bool) (m : Fin 4),\n  have E := QatlibQuantumMeasurement.Papers.LocalSICTomo24.krausCoordinate k₀ s₀ i j imaginary;\n  HasDerivAt\n    (fun u =>\n      (before ++\n            QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor m\n                (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor fun k label => C k label + ↑u • E k label) ::\n              after).prod.trace)\n    (before.prod *\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor m\n            (QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensorDerivative C k₀ s₀ i j imaginary) *\n        after.prod).trace\n    0",
+    "statement_sha256": "4c4856279e33ff629200771318549ca426534673e7c19cdb78fe2748f4a0b0dd"
   },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_normSq_pureDensity_sub": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PureStateLoss.lean",
