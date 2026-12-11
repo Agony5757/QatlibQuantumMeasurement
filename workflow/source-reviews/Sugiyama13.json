@@ -34,7 +34,7 @@
     {
       "id": "c002",
       "locator": "Appendix A, Lemma 2, Eqs. (A2)–(A4)",
-      "statement": "With the Eq. (A3) ENM fit defined as the convex projection of the LLS estimator and with the true Bloch vector feasible, the tail probability for the half-squared Euclidean loss is at most that of LLS.",
+      "statement": "For the ENM estimator projected from the LLS fit, the tail probability for half the unsquared Euclidean Bloch error is at most that of the LLS estimator. The squared-loss theorem is an intermediate statement.",
       "status": "proved",
       "gap": "",
       "lean": [
@@ -42,13 +42,19 @@
           "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_error_subset",
           "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents",
           "statement": "theorem enm_error_subset {V : Set E} (hV : Convex ℝ V) {truth : E} (ht : truth ∈ V)\n    (lls enm : Ω → E) (δ : ℝ) (hmem : ∀ ω, enm ω ∈ V)\n    (hmin : ∀ ω x, x ∈ V → ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2) :\n    {ω | δ < ‖enm ω - truth‖ ^ 2 / 2} ⊆ {ω | δ < ‖lls ω - truth‖ ^ 2 / 2}",
-          "note": "The pointwise squared-loss implication (A4). In the paper's Bloch coordinates the Hilbert–Schmidt loss is half the squared Euclidean error."
+          "note": "The squared-error form of the projection argument. Threshold conversion recovers (A4) for half the Euclidean distance."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_error_measure_le",
           "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents",
           "statement": "theorem enm_error_measure_le [MeasurableSpace Ω] (μ : Measure Ω)\n    {V : Set E} (hV : Convex ℝ V) {truth : E} (ht : truth ∈ V)\n    (lls enm : Ω → E) (δ : ℝ) (hmem : ∀ ω, enm ω ∈ V)\n    (hmin : ∀ ω x, x ∈ V → ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2) :\n    μ {ω | δ < ‖enm ω - truth‖ ^ 2 / 2} ≤ μ {ω | δ < ‖lls ω - truth‖ ^ 2 / 2}",
-          "note": "The error-event comparison (A2) for the projected estimator (A3), under the supplied sample law. Every upper bound on the LLS event transfers to ENM."
+          "note": "The squared-error event comparison for the projected estimator (A3). This is an intermediate form of (A2) under the supplied sample law."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_hs_error_measure_le",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents",
+          "statement": "theorem enm_hs_error_measure_le [MeasurableSpace Ω] (μ : Measure Ω)\n    {V : Set E} (hV : Convex ℝ V) {truth : E} (ht : truth ∈ V)\n    (lls enm : Ω → E) (δ : ℝ) (hmem : ∀ ω, enm ω ∈ V)\n    (hmin : ∀ ω x, x ∈ V → ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2) :\n    μ {ω | δ < ‖enm ω - truth‖ / 2} ≤ μ {ω | δ < ‖lls ω - truth‖ / 2}",
+          "note": "The literal threshold event in (A2) for the paper's Hilbert–Schmidt distance. In Bloch coordinates this distance is half the Euclidean norm."
         }
       ]
     },
@@ -57,13 +63,13 @@
       "locator": "Theorem 1 and corrected Appendix A, Lemma 3",
       "statement": "The ENM estimate has the stated explicit finite-data confidence guarantee across the paper’s losses, via concentration under the given experimental design.",
       "status": "open",
-      "gap": "The projected estimator consumes explicit coordinate sub-Gaussian bounds and gives a half-squared Euclidean loss tail. The paper-specific multinomial observation model, independent summands, design constants, and conversion to the other losses remain open.",
+      "gap": "The coordinate Hilbert–Schmidt bound (A18) is proved for the independent categorical product law, supplied affine outcome probabilities, an inverse design and an ENM projection. Deriving the affine law and inverse design from informationally complete POVM matrices, identifying the operator Hilbert–Schmidt metric, and converting the result to trace distance and infidelity remain open.",
       "lean": []
     },
     {
       "id": "c004",
       "locator": "Appendix A, Lemma 2 and coordinate tail argument in Lemma 4",
-      "statement": "If the centered LLS coordinates satisfy sub-Gaussian moment-generating-function bounds, the projected estimator inherits an explicit Hilbert–Schmidt tail upper bound via the sum of the two-sided coordinate bounds.",
+      "statement": "If the centered LLS coordinates satisfy sub-Gaussian moment-generating-function bounds, the projected estimator inherits explicit Hilbert–Schmidt tail bounds by the finite union of coordinate errors and conversion from a squared-norm threshold to half the unsquared norm.",
       "status": "proved",
       "gap": "",
       "lean": [
@@ -71,14 +77,89 @@
           "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_subgaussian_error_le",
           "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.Confidence",
           "statement": "theorem enm_subgaussian_error_le (μ : Measure Ω) [IsFiniteMeasure μ] {d : ℕ}\n    {V : Set (EuclideanSpace ℝ (Fin d))} (hV : Convex ℝ V)\n    {truth : EuclideanSpace ℝ (Fin d)} (ht : truth ∈ V)\n    (lls enm : Ω → EuclideanSpace ℝ (Fin d))\n    (hmem : ∀ ω, enm ω ∈ V)\n    (hmin : ∀ ω x, x ∈ V → ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2)\n    {c : Fin d → ℝ≥0}\n    (hmgf : ∀ i, HasSubgaussianMGF (fun ω => (lls ω - truth) i) (c i) μ)\n    {ε : ℝ} (hε : 0 ≤ ε) :\n    μ.real {ω | (d : ℝ) * ε ^ 2 / 2 < ‖enm ω - truth‖ ^ 2 / 2} ≤\n      ∑ i, 2 * Real.exp (-ε ^ 2 / (2 * c i))",
-          "note": "Transfer of sub-Gaussian coordinate confidence bounds to the ENM estimator. The loss is half the squared Bloch error as in Appendix A. Only the coordinate MGF bounds for the unconstrained estimator are supplied."
+          "note": "Transfer of sub-Gaussian coordinate confidence bounds to the ENM estimator for half-squared Bloch loss. For the Hilbert–Schmidt distance in Appendix A, the threshold must be rescaled to the unsquared norm."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_hs_subgaussian_error_le",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.HilbertSchmidtTail",
+          "statement": "theorem enm_hs_subgaussian_error_le (μ : Measure Ω) [IsFiniteMeasure μ] {d : ℕ}\n    (hd : 0 < d) {V : Set (EuclideanSpace ℝ (Fin d))} (hV : Convex ℝ V)\n    {truth : EuclideanSpace ℝ (Fin d)} (ht : truth ∈ V)\n    (lls enm : Ω → EuclideanSpace ℝ (Fin d))\n    (hmem : ∀ ω, enm ω ∈ V)\n    (hmin : ∀ ω x, x ∈ V → ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2)\n    {c : Fin d → ℝ≥0}\n    (hmgf : ∀ i, HasSubgaussianMGF (fun ω => (lls ω - truth) i) (c i) μ)\n    {δ : ℝ} (hδ : 0 ≤ δ) :\n    μ.real {ω | δ < ‖enm ω - truth‖ / 2} ≤\n      ∑ i, 2 * Real.exp (-(2 * δ ^ 2) / (d * c i))",
+          "note": "The exact Hilbert–Schmidt loss in the paper's Bloch coordinates is half the unsquared Euclidean distance. The previous squared-loss bound is applied at the corresponding squared threshold."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Appendix A, Eqs. (A8)–(A10)",
+      "statement": "For positive counts per setting, each inverse-design weighted empirical-frequency sum equals the sum of the scaled observed trial scores. The affine measurement model and left inverse identify the centered frequency score as the actual linear least-squares coordinate error.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.weighted_frequency_eq_trial_sum",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.Counts",
+          "statement": "theorem weighted_frequency_eq_trial_sum (n : J → ℕ) (y : (t : Trial n) → M t.1)\n    (B : (j : J) → M j → ℝ) :\n    (∑ j, ∑ k, B j k * outcomeFrequency n y j k) =\n      ∑ t : Trial n, B t.1 (y t) / n t.1",
+          "note": "The weighted-frequency expression (A9) equals the sum of the individual recorded scores (A10), with each measurement setting divided by its own number of trials."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.sum_outcomeFrequency",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.Counts",
+          "statement": "theorem sum_outcomeFrequency (n : J → ℕ) (y : (t : Trial n) → M t.1)\n    (j : J) (hn : n j ≠ 0) : (∑ m, outcomeFrequency n y j m) = 1",
+          "note": "Summing the proportional weights of one setting yields one whenever at least one trial was performed in that setting."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit_sub_truth",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.CountModel",
+          "statement": "theorem frequencyFit_sub_truth {d : ℕ} (n : J → ℕ) (y : (t : Trial n) → M t.1)\n    (A : (j : J) → M j → Fin d → ℝ) (B : Fin d → (j : J) → M j → ℝ)\n    (offset p : (j : J) → M j → ℝ) (truth : EuclideanSpace ℝ (Fin d))\n    (hprob : ∀ j a, p j a = offset j a + ∑ k, A j a k * truth k)\n    (hleft : ∀ i k, (∑ j, ∑ a, B i j a * A j a k) = if i = k then 1 else 0)\n    (i : Fin d) :\n    (frequencyFit n y B offset - truth) i = centeredFrequencyScore n y p (B i)",
+          "note": "An affine probability model and a left inverse of its design turn the actual linear least-squares error into the centered frequencies (A8)."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Appendix A, corrected Lemma 3, Eqs. (A11)–(A13)",
+      "statement": "For independent categorical shots with a setting law shared by its trials, centered inverse-design scores have a sub-Gaussian moment bound with parameter one quarter the sum of the squared per-setting score ranges divided by their shot counts.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.sum_trialProxy",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.CountConcentration",
+          "statement": "theorem sum_trialProxy (n : J → ℕ) (hn : ∀ j, n j ≠ 0) (lo hi : J → ℝ) :\n    ((∑ t : Trial n, trialProxy n lo hi t : ℝ≥0) : ℝ) =\n      ∑ j, (hi j - lo j) ^ 2 / (4 * n j)",
+          "note": "Repeating a setting `n j` times cancels one denominator in the sum of squared trial widths, giving `c′α/4` from (A13)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.centeredFrequencyScore_subgaussian",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.CountConcentration",
+          "statement": "theorem centeredFrequencyScore_subgaussian (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (n : J → ℕ) (hn : ∀ j, n j ≠ 0) (Y : (t : Trial n) → Ω → M t.1)\n    (hy : ∀ t, Measurable (Y t)) (hind : iIndepFun Y μ)\n    (p B : (j : J) → M j → ℝ)\n    (hp : ∀ t a, μ.real {ω | Y t ω = a} = p t.1 a)\n    (lo hi : J → ℝ) (hb : ∀ j a, B j a ∈ Set.Icc (lo j) (hi j)) :\n    HasSubgaussianMGF (fun ω => centeredFrequencyScore n (fun t => Y t ω) p B)\n      (∑ t : Trial n, trialProxy n lo hi t) μ",
+          "note": "For independent categorical shots, the centered coordinate score has a sub-Gaussian MGF obtained from the actual trial scores (A10). Each exact setting probability is supplied as the corresponding one-shot marginal."
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "locator": "Appendix A, Eqs. (A16)–(A18)",
+      "statement": "For the empirical linear least-squares fit under the product of the categorical setting laws and a supplied convex ENM projection, the probability of half the unsquared Euclidean Bloch error exceeding δ is bounded by the sum of 2 exp(−8δ² / (D cPrime_i)), where D is the Bloch dimension and cPrime_i sums squared inverse-design row widths divided by the respective trial counts.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_count_hs_error_le",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.HilbertSchmidtTail",
+          "statement": "theorem enm_count_hs_error_le (μ : Measure Ω) [IsProbabilityMeasure μ] {d : ℕ}\n    (hd : 0 < d) {V : Set (EuclideanSpace ℝ (Fin d))} (hV : Convex ℝ V)\n    {truth : EuclideanSpace ℝ (Fin d)} (ht : truth ∈ V)\n    (lls enm : Ω → EuclideanSpace ℝ (Fin d))\n    (hmem : ∀ ω, enm ω ∈ V)\n    (hmin : ∀ ω x, x ∈ V → ‖lls ω - enm ω‖ ^ 2 ≤ ‖lls ω - x‖ ^ 2)\n    (n : J → ℕ) (hn : ∀ j, n j ≠ 0) (Y : (t : Trial n) → Ω → M t.1)\n    (hy : ∀ t, Measurable (Y t)) (hind : iIndepFun Y μ)\n    (p : (j : J) → M j → ℝ) (B : Fin d → (j : J) → M j → ℝ)\n    (hp : ∀ t a, μ.real {ω | Y t ω = a} = p t.1 a)\n    (lo hi : Fin d → J → ℝ) (hb : ∀ i j a, B i j a ∈ Set.Icc (lo i j) (hi i j))\n    (hfit : ∀ ω i, (lls ω - truth) i = centeredFrequencyScore n (fun t => Y t ω) p (B i))\n    {δ : ℝ} (hδ : 0 ≤ δ) :\n    μ.real {ω | δ < ‖enm ω - truth‖ / 2} ≤\n      ∑ i, 2 * Real.exp (-(8 * δ ^ 2) / (d * ∑ j, (hi i j - lo i j) ^ 2 / n j))",
+          "note": "The Hilbert–Schmidt failure bound (A18) for independent categorical shots. Here the denominator uses `c′α = cα/N` from (A13), with any lower and upper coefficient endpoints that bound the given inverse-design row."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.enm_product_hs_error_le",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.CountModel",
+          "statement": "theorem enm_product_hs_error_le {d : ℕ} (hd : 0 < d)\n    (n : J → ℕ) (hn : ∀ j, n j ≠ 0) (ν : (j : J) → Measure (M j))\n    [∀ j, IsProbabilityMeasure (ν j)]\n    (A : (j : J) → M j → Fin d → ℝ) (B : Fin d → (j : J) → M j → ℝ)\n    (offset : (j : J) → M j → ℝ)\n    (truth : EuclideanSpace ℝ (Fin d))\n    (hprob : ∀ j a, (ν j).real {a} = offset j a + ∑ k, A j a k * truth k)\n    (hleft : ∀ i k, (∑ j, ∑ a, B i j a * A j a k) = if i = k then 1 else 0)\n    {V : Set (EuclideanSpace ℝ (Fin d))} (hV : Convex ℝ V) (ht : truth ∈ V)\n    (enm : ((t : Trial n) → M t.1) → EuclideanSpace ℝ (Fin d))\n    (hmem : ∀ y, enm y ∈ V)\n    (hmin : ∀ y x, x ∈ V →\n      ‖frequencyFit n y B offset - enm y‖ ^ 2 ≤ ‖frequencyFit n y B offset - x‖ ^ 2)\n    (lo hi : Fin d → J → ℝ) (hb : ∀ i j a, B i j a ∈ Set.Icc (lo i j) (hi i j))\n    {δ : ℝ} (hδ : 0 ≤ δ) :\n    (Measure.pi (fun t : Trial n => ν t.1)).real {y | δ < ‖enm y - truth‖ / 2} ≤\n      ∑ i, 2 * Real.exp (-(8 * δ ^ 2) / (d * ∑ j, (hi i j - lo i j) ^ 2 / n j))",
+          "note": "Independent categorical sampling is realized by the product of the setting laws over the actual trial indices. This yields (A18) for the least-squares estimator (9) projected onto the convex feasible set."
         }
       ]
     }
   ],
   "evidence": {
-    "lean_commit": "039cf04a68450852dde5605ae28cb2aa28b854da",
-    "scope": "The A2–A4 event comparison follows from the exact convex projection inequality. A finite-coordinate tail argument consumes sub-Gaussian moment bounds for the LLS errors and yields an explicit tail for the ENM estimator. Deriving those bounds from the paper’s observation and design and converting to the remaining losses remain open.",
-    "consumer_path": "verification/GlobalBornC01Consumer.lean"
+    "lean_commit": "c0f08206897bd1cdc79bdfc9678100680ba5ddce",
+    "scope": "The corrected unsquared Hilbert–Schmidt Bloch threshold, the affine LLS frequency fit, and the exact per-shot Hoeffding variance proxies are combined under the finite categorical product law. The A18 bound uses the constant 8 in the exponent with cPrime_i as in A13. The operator realization from an IC POVM and the trace-distance and infidelity branches of Theorem 1 remain open.",
+    "consumer_path": "verification/ENMCountC01Consumer.lean"
   }
 }
