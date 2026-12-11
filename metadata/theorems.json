@@ -589,6 +589,145 @@
     "statement": "theorem sum_tetraEffect : ∑ i, QatlibQuantumMeasurement.Papers.DeBurgh08.tetraEffect i = 1",
     "statement_sha256": "fd01b7000bb3495e62866eb4acee5d5e738472e361cc05d16b03ab380981ce8d"
   },
+  "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depol": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorNoise26/Probability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability",
+    "note": "Exact depolarized Born weight.  For arbitrary complex `d × d` matrices `ρ` and `E`,\n`Re tr (E ((1 - p) ρ + (p / d) 1)) = (1 - p) Re tr (E ρ) + (p / d) Re tr E`.\nNo positivity of `ρ` or `E` is used.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DetectorNoise26",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem bornWeight_depol : ∀ (p : ℝ) (d : ℕ) (ρ E : Matrix (Fin d) (Fin d) ℂ),\n  (E * QatlibQuantumMeasurement.Papers.DetectorNoise26.depol p d ρ).trace.re =\n    (1 - p) * (E * ρ).trace.re + p / ↑d * E.trace.re",
+    "statement_sha256": "aa859a8a85292cf5ec29a6bd86cb63bd43811453a8c1599ac4b1350100b217c0"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depolEffect": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorNoise26/Probability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability",
+    "note": "Applying depolarization to the effect gives the same Born weight as\napplying it to the normalized state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DetectorNoise26"
+      }
+    ],
+    "statement": "theorem bornWeight_depolEffect : ∀ (p : ℝ) (d : ℕ) (ρ E : Matrix (Fin d) (Fin d) ℂ),\n  ρ.trace = 1 →\n    (QatlibQuantumMeasurement.Papers.DetectorNoise26.depolEffect p d E * ρ).trace.re =\n      (E * QatlibQuantumMeasurement.Papers.DetectorNoise26.depol p d ρ).trace.re",
+    "statement_sha256": "d2b379137c1c7b7a088003e796d0c0fc65bc355aef8ba36eb8d72b35c0c86494"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depol_lower": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorNoise26/Probability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability",
+    "note": "Outcome floor.  If `p ≤ 1` and the Born weight `Re tr (E ρ)` is\nnonnegative, then the depolarized Born weight is at least `(p / d) Re tr E`.\nThis is the finite-dimensional content of Sec. IV, Eq. (22), with `Re tr E` in the\nrole of `τ_γ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DetectorNoise26",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem bornWeight_depol_lower : ∀ {p : ℝ},\n  p ≤ 1 →\n    ∀ {d : ℕ} (ρ E : Matrix (Fin d) (Fin d) ℂ),\n      0 ≤ (E * ρ).trace.re →\n        p / ↑d * E.trace.re ≤ (E * QatlibQuantumMeasurement.Papers.DetectorNoise26.depol p d ρ).trace.re",
+    "statement_sha256": "bb24df298e3561f00c9232eca2aaaf58cae5230ff62455065493f4cdc2dd61f5"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorNoise26.bornWeight_depol_lower_qubit": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorNoise26/Probability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability",
+    "note": "Qubit specialization of the outcome floor: for `d = 2^n`,\n`(p / 2^n) Re tr E ≤ Re tr (E (Edepol ρ))`, the `τ_γ p / 2^n` form of\nSec. IV, Eq. (22).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DetectorNoise26",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem bornWeight_depol_lower_qubit : ∀ {p : ℝ},\n  p ≤ 1 →\n    ∀ (n : ℕ) (ρ E : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),\n      0 ≤ (E * ρ).trace.re →\n        p / 2 ^ n * E.trace.re ≤ (E * QatlibQuantumMeasurement.Papers.DetectorNoise26.depol p (2 ^ n) ρ).trace.re",
+    "statement_sha256": "c754b21baee56111de5ac7cb74d5a5d54692cc16ae1a7bba6804a5c946fa437a"
+  },
+  "QatlibQuantumMeasurement.Papers.DetectorNoise26.noisyEffect_floor": {
+    "file": "QatlibQuantumMeasurement/Papers/DetectorNoise26/Probability.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability",
+    "note": "The detector's depolarized POVM effect obeys the probability floor\nin Eq. (22) on a normalized n-qubit state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DetectorNoise26"
+      }
+    ],
+    "statement": "theorem noisyEffect_floor : ∀ {p : ℝ},\n  p ≤ 1 →\n    ∀ (n : ℕ) (ρ E : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),\n      ρ.trace = 1 →\n        0 ≤ (E * ρ).trace.re →\n          p / 2 ^ n * E.trace.re ≤\n            (QatlibQuantumMeasurement.Papers.DetectorNoise26.depolEffect p (2 ^ n) E * ρ).trace.re",
+    "statement_sha256": "32024db79b8096d80e94f10a26cc586f701f874783a3e33dfb5277cbd17271a4"
+  },
+  "QatlibQuantumMeasurement.Papers.FerrieKueng15.converse_two": {
+    "file": "QatlibQuantumMeasurement/Papers/FerrieKueng15/Simplex.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FerrieKueng15.Simplex",
+    "note": "Exact converse of (63) in dimension two: if two reals sum to one and their\nsquared sum is at most one, then both are nonnegative.  Consequently, for\n`d = 2` the ellipsoid relaxation (62) contains no points outside the simplex\n(61); the inclusion is an equality there.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "FerrieKueng15",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem converse_two : ∀ (a b : ℝ), a + b = 1 → a ^ 2 + b ^ 2 ≤ 1 → 0 ≤ a ∧ 0 ≤ b",
+    "statement_sha256": "dbb6e7c08d98e9b3c8f89b990ce4c60cae611501b35cab24b0d14da5062f57a8"
+  },
+  "QatlibQuantumMeasurement.Papers.FerrieKueng15.converse_two_fin": {
+    "file": "QatlibQuantumMeasurement/Papers/FerrieKueng15/Simplex.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FerrieKueng15.Simplex",
+    "note": "The `d = 2` converse in vector form, matching the notation of (61)--(63):\na vector summing to one with squared sum at most one is a probability vector.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FerrieKueng15"
+      }
+    ],
+    "statement": "theorem converse_two_fin : ∀ (p : Fin 2 → ℝ), ∑ i, p i = 1 → ∑ i, p i ^ 2 ≤ 1 → ∀ (i : Fin 2), 0 ≤ p i",
+    "statement_sha256": "25ddd4c6af3ce8ce6f488eea4ead7c2d6febe2f49bb0619810b8eee0febac57e"
+  },
+  "QatlibQuantumMeasurement.Papers.FerrieKueng15.le_one_of_sum_eq_one": {
+    "file": "QatlibQuantumMeasurement/Papers/FerrieKueng15/Simplex.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FerrieKueng15.Simplex",
+    "note": "Every entry of a nonnegative real vector summing to one is at most one.\nThis is the elementary bound used to compare `p i ^ 2` with `p i`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "FerrieKueng15",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem le_one_of_sum_eq_one : ∀ {d : ℕ} (p : Fin d → ℝ), (∀ (i : Fin d), 0 ≤ p i) → ∑ i, p i = 1 → ∀ (i : Fin d), p i ≤ 1",
+    "statement_sha256": "d096016dfc1bf59b3fc1f0aec80c5bd62c9bf173747e6b8da735e967a57338c4"
+  },
+  "QatlibQuantumMeasurement.Papers.FerrieKueng15.sum_sq_le_one": {
+    "file": "QatlibQuantumMeasurement/Papers/FerrieKueng15/Simplex.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FerrieKueng15.Simplex",
+    "note": "Equation (63): a nonnegative real vector summing to one has squared sum at\nmost one.  In the notation of (61)--(62) this is the coordinate form of the\ninclusion of the standard simplex in the ellipsoid relaxation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "FerrieKueng15"
+      }
+    ],
+    "statement": "theorem sum_sq_le_one : ∀ {d : ℕ} (p : Fin d → ℝ), (∀ (i : Fin d), 0 ≤ p i) → ∑ i, p i = 1 → ∑ i, p i ^ 2 ≤ 1",
+    "statement_sha256": "6afd06b1c4ab7d313208e7f5e33a796891be825fd48f9d825c67a082d8966199"
+  },
   "QatlibQuantumMeasurement.Papers.FerrieMLE18.as_bloch": {
     "file": "QatlibQuantumMeasurement/Papers/FerrieMLE18/MatrixFidelity.lean",
     "module": "QatlibQuantumMeasurement.Papers.FerrieMLE18.MatrixFidelity",
@@ -1541,6 +1680,176 @@
     "statement": "theorem block_isolation : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : DecidableEq m]\n  [inst_3 : DecidableEq n] (H11 : Matrix m m ℂ) (B : Matrix m n ℂ) (H22 : Matrix n n ℂ),\n  (1 / 2) •\n      (Matrix.fromBlocks H11 B B.conjTranspose H22 -\n        QatlibQuantumMeasurement.Papers.LocalMinimax26.signedConjugation m n *\n            Matrix.fromBlocks H11 B B.conjTranspose H22 *\n          QatlibQuantumMeasurement.Papers.LocalMinimax26.signedConjugation m n) =\n    Matrix.fromBlocks 0 B B.conjTranspose 0",
     "statement_sha256": "a7b2d9cfb33db2ca2480fb0b07fb64ba1f27da8d4f327deba68bcd6d41a8a1ff"
   },
+  "QatlibQuantumMeasurement.Papers.LocalMinimax26.cutoffBound_eq_radius": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/Cutoff.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.Cutoff",
+    "note": "In the low-count regime the envelope equals the radius term `R`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalMinimax26",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem cutoffBound_eq_radius : ∀ {Γ R n : ℝ},\n  0 < Γ → 0 < R → 0 < n → n ≤ Γ / R ^ 2 → QatlibQuantumMeasurement.Papers.LocalMinimax26.cutoffBound Γ R n = R",
+    "statement_sha256": "60e9588f1227b3c584102a6ab6cfb652952bdff5aefa12e698a6431358b36077"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalMinimax26.cutoffBound_eq_rate": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/Cutoff.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.Cutoff",
+    "note": "In the high-count regime the envelope equals the rate term\n`sqrt (Γ / n)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalMinimax26",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem cutoffBound_eq_rate : ∀ {Γ R n : ℝ},\n  0 < Γ → 0 < R → 0 < n → ¬n ≤ Γ / R ^ 2 → QatlibQuantumMeasurement.Papers.LocalMinimax26.cutoffBound Γ R n = √(Γ / n)",
+    "statement_sha256": "a2ed7a9b9311e0c5dc4340a9b2fab343ef4617853c4e8c2b824d2fa1651bb95d"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalMinimax26.cutoff_iff_sqrt": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/Cutoff.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.Cutoff",
+    "note": "The cutoff equivalence: for positive `Γ`, `R`, and `n`, the condition\n`n ≤ Γ / R²` is equivalent to the radius condition `R ≤ sqrt (Γ / n)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "LocalMinimax26"
+      }
+    ],
+    "statement": "theorem cutoff_iff_sqrt : ∀ {Γ R n : ℝ}, 0 < Γ → 0 < R → 0 < n → (n ≤ Γ / R ^ 2 ↔ R ≤ √(Γ / n))",
+    "statement_sha256": "677a7507db8b05cae87f46e07525f21c416f5f0e01f167dbb33d3d964b093c7f"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalMinimax26.dist_lt_dist_of_close_left": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/TwoPoint.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.TwoPoint",
+    "note": "If `a` and `b` are separated by more than `2 * δ`, then every point within\n`δ` of `a` is strictly closer to `a` than to `b`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalMinimax26",
+        "supplemental": "s009"
+      }
+    ],
+    "statement": "theorem dist_lt_dist_of_close_left : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] {a b x : X} {δ : ℝ}, 2 * δ < dist a b → dist x a ≤ δ → dist x a < dist x b",
+    "statement_sha256": "e92eecfc1f9106ccc879852fa0ff4bd3a6f375e9afe8c3471b17acb913812ff6"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalMinimax26.dist_lt_dist_of_close_right": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/TwoPoint.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.TwoPoint",
+    "note": "If `a` and `b` are separated by more than `2 * δ`, then every point within\n`δ` of `b` is strictly closer to `b` than to `a`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalMinimax26",
+        "supplemental": "s010"
+      }
+    ],
+    "statement": "theorem dist_lt_dist_of_close_right : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] {a b x : X} {δ : ℝ}, 2 * δ < dist a b → dist x b ≤ δ → dist x b < dist x a",
+    "statement_sha256": "0a137d67041016bd0f59c3bd56d0c2e1b63502ac6245af45db51a32b19f1906f"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalMinimax26.nearestAlternative_eq_left": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/TwoPoint.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.TwoPoint",
+    "note": "Under the same separation, the nearest-alternative decoder assigns every\npoint in the `δ`-ball around `a` to `a`.  The tie rule is not needed in this\ncase, because the point is strictly closer to `a`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "LocalMinimax26"
+      }
+    ],
+    "statement": "theorem nearestAlternative_eq_left : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] {a b x : X} {δ : ℝ},\n  2 * δ < dist a b → dist x a ≤ δ → QatlibQuantumMeasurement.Papers.LocalMinimax26.nearestAlternative a b x = a",
+    "statement_sha256": "128a9c74a2bc08cf383dae896566ceda3c94c7556867ca9919d8578f1349be1a"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalMinimax26.nearestAlternative_eq_right": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/TwoPoint.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.TwoPoint",
+    "note": "Under the same separation, the nearest-alternative decoder assigns every\npoint in the `δ`-ball around `b` to `b`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "LocalMinimax26"
+      }
+    ],
+    "statement": "theorem nearestAlternative_eq_right : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] {a b x : X} {δ : ℝ},\n  2 * δ < dist a b → dist x b ≤ δ → QatlibQuantumMeasurement.Papers.LocalMinimax26.nearestAlternative a b x = b",
+    "statement_sha256": "f57e1f79a0ecce670272bbf2f3fc0fa451b4d5384185d97fd108cca8e20cfab0"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalMinimax26.piecewiseRisk_eq_center": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/Cutoff.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.Cutoff",
+    "note": "The pointwise rule takes the center branch exactly in the low-count\nregime.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalMinimax26",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem piecewiseRisk_eq_center : ∀ {Γ R n rCenter rHigh : ℝ},\n  n ≤ Γ / R ^ 2 → QatlibQuantumMeasurement.Papers.LocalMinimax26.piecewiseRisk rCenter rHigh Γ R n = rCenter",
+    "statement_sha256": "db66563b9386b61f6c5f85729bbebe13bd3e4021797891d1c921658b91224ea8"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalMinimax26.piecewiseRisk_eq_high": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/Cutoff.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.Cutoff",
+    "note": "The pointwise rule takes the high-count branch outside the low-count\nregime.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalMinimax26",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem piecewiseRisk_eq_high : ∀ {Γ R n rCenter rHigh : ℝ},\n  ¬n ≤ Γ / R ^ 2 → QatlibQuantumMeasurement.Papers.LocalMinimax26.piecewiseRisk rCenter rHigh Γ R n = rHigh",
+    "statement_sha256": "c119950157f32857eafc643ae5359f64989a72556ee7871b87b29d36cce51d36"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalMinimax26.piecewiseRisk_le_confidenceBound": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/Cutoff.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.Cutoff",
+    "note": "The confidence-radius cutoff uses Γ plus log(1/δ) and preserves the\nconstant in the large-sample confidence bound, including the constant 16\nof (56) when the corresponding large-sample hypothesis is available.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "LocalMinimax26"
+      }
+    ],
+    "statement": "theorem piecewiseRisk_le_confidenceBound : ∀ {Γ R n δ rCenter rHigh C : ℝ},\n  0 < Γ →\n    0 < R →\n      0 < n →\n        1 ≤ C →\n          0 < δ →\n            δ ≤ 1 / 3 →\n              rCenter ≤ R →\n                (QatlibQuantumMeasurement.Papers.LocalMinimax26.gammaDelta Γ δ / R ^ 2 < n →\n                    rHigh ≤ C * √(QatlibQuantumMeasurement.Papers.LocalMinimax26.gammaDelta Γ δ / n)) →\n                  QatlibQuantumMeasurement.Papers.LocalMinimax26.piecewiseRisk rCenter rHigh\n                      (QatlibQuantumMeasurement.Papers.LocalMinimax26.gammaDelta Γ δ) R n ≤\n                    C *\n                      QatlibQuantumMeasurement.Papers.LocalMinimax26.cutoffBound\n                        (QatlibQuantumMeasurement.Papers.LocalMinimax26.gammaDelta Γ δ) R n",
+    "statement_sha256": "6294ae1697b1fec075d76a03b24621a9fe277a3b8847ee9710685c3fb4bc225d"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalMinimax26.piecewiseRisk_le_cutoffBound": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/Cutoff.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.Cutoff",
+    "note": "The cutoff rule combines the center risk and the large-sample risk.\nThe large-sample estimate is used only where that procedure is selected.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "LocalMinimax26"
+      }
+    ],
+    "statement": "theorem piecewiseRisk_le_cutoffBound : ∀ {Γ R n rCenter rHigh C : ℝ},\n  0 < Γ →\n    0 < R →\n      0 < n →\n        1 ≤ C →\n          rCenter ≤ R →\n            (Γ / R ^ 2 < n → rHigh ≤ C * √(Γ / n)) →\n              QatlibQuantumMeasurement.Papers.LocalMinimax26.piecewiseRisk rCenter rHigh Γ R n ≤\n                C * QatlibQuantumMeasurement.Papers.LocalMinimax26.cutoffBound Γ R n",
+    "statement_sha256": "5114278e1ad3157c38f845d61fbd617c047e8a74508499b27dde51f2a0f2c440"
+  },
   "QatlibQuantumMeasurement.Papers.LocalMinimax26.signedConjugation_conjTranspose": {
     "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/BlockNorm.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockNorm",
@@ -1649,6 +1958,38 @@
     "statement": "theorem traceNorm_square_block_le_half : ∀ {I : Type u_1} [inst : Fintype I] (P B Q : Matrix I I ℂ),\n  B.traceNorm ≤ (Matrix.fromBlocks P B B.conjTranspose Q).traceNorm / 2",
     "statement_sha256": "32d51f6cb3318d0a8855821f0ada414a317d7d4e84d238a14cadbdc0c2117161"
   },
+  "QatlibQuantumMeasurement.Papers.LocalMinimax26.wrong_side_left_implies_dist_gt": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/TwoPoint.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.TwoPoint",
+    "note": "Wrong-side error: if the decoder chooses `b` while `a` is the left\nalternative, then the estimate is farther than `δ` from `a`.  Equivalently, a\nwrong nearest-alternative decision forces distance error greater than `δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "LocalMinimax26"
+      }
+    ],
+    "statement": "theorem wrong_side_left_implies_dist_gt : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] {a b x : X} {δ : ℝ},\n  0 ≤ δ → 2 * δ < dist a b → QatlibQuantumMeasurement.Papers.LocalMinimax26.nearestAlternative a b x = b → δ < dist x a",
+    "statement_sha256": "f0f8e2a3bfd2479fe1e4ca6e745c640621caf295a4fa8ce9beebfb6fdd651096"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalMinimax26.wrong_side_right_implies_dist_gt": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalMinimax26/TwoPoint.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalMinimax26.TwoPoint",
+    "note": "Symmetric wrong-side error: if the decoder chooses `a` while `b` is the\nright alternative, then the estimate is farther than `δ` from `b`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "LocalMinimax26"
+      }
+    ],
+    "statement": "theorem wrong_side_right_implies_dist_gt : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] {a b x : X} {δ : ℝ},\n  0 ≤ δ → 2 * δ < dist a b → QatlibQuantumMeasurement.Papers.LocalMinimax26.nearestAlternative a b x = a → δ < dist x b",
+    "statement_sha256": "11ede3561737b601b0a961fc4b0fdc7c66e49ae0515ebee6fee8243a0da97e86"
+  },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.born_eq_outcomeTrace": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/BornPairing.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornPairing",
@@ -1696,6 +2037,54 @@
     "statement": "theorem chainMass_mul_prefixMass : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (L : Matrix (I × I) (I × I) ℂ)\n  (sites : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)) (w : Fin sites.length → Fin 4),\n  (∀ (z : Fin sites.length → Fin 4), 0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordMass L sites z) →\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainMass L sites w *\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass L sites =\n      QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordMass L sites w",
     "statement_sha256": "d108464245fd2f70a8ed231f30a7c06b7f5a17984df3ea410fc740409e807c24"
   },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainPMF_apply": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/SICLaw.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICLaw",
+    "note": "The PMF assigns each outcome word its normalized product SIC probability.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem chainPMF_apply : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ))\n  (hpos :\n    0 <\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re)\n  (w : Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length → Fin 4),\n  ((QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainPMF C hpos) w).toReal =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C w",
+    "statement_sha256": "fac70e625595cfd5ab5f758a84b7f7f28a57a61e46770f943e0d1d69f1e2dc44"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/SICLaw.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICLaw",
+    "note": "Each chain weight is nonnegative when the total density trace is strictly\npositive.  Strict positivity, not mere nonvanishing, is required because the\nweights are word masses divided by the prefix mass.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem chainWeight_nonneg : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ)),\n  0 <\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re →\n    ∀ (w : Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length → Fin 4),\n      0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C w",
+    "statement_sha256": "38d37eb5125d8f53433c02c496e58a6f46f8ab9c86001618cf90702f7e81853c"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight_sum_eq_one": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/SICLaw.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICLaw",
+    "note": "The local SIC chain weights sum to one whenever the total density trace is\nnonzero.  This is the normalization used by the sampling procedure of the\npaper (lines 337-371): the word mass is divided by the total prefix mass.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem chainWeight_sum_eq_one : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  (C : List (K → Bool → Matrix I I ℂ)),\n  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re ≠\n      0 →\n    ∑ w, QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C w = 1",
+    "statement_sha256": "b8257aa86692df53ea44049674af0919ce4df7ab89f72289b2e2852ca5c61369"
+  },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.conditionalMass_distribution": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PrefixChain.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PrefixChain",
@@ -1712,6 +2101,68 @@
     "statement": "theorem conditionalMass_distribution : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (L : Matrix (I × I) (I × I) ℂ)\n  (A : QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)\n  (sites : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)),\n  0 < QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass L (A :: sites) →\n    (∀ (w : Fin (sites.length + 1) → Fin 4),\n        0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordMass L (A :: sites) w) →\n      (∀ (m : Fin 4),\n          0 ≤\n            QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass\n                (L * QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor m A) sites /\n              QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass L (A :: sites)) ∧\n        ∑ m,\n            QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass\n                (L * QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor m A) sites /\n              QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass L (A :: sites) =\n          1",
     "statement_sha256": "98d19e72e304d8865d06cf3713647ea0c37979ea88472f3bc9670f52654ebdaf"
   },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry_quadratic_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/FisherGram.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram",
+    "note": "The quadratic form of the finite Fisher matrix is the weighted sum of\nsquared score projections. This identity is the algebraic source of positive\nsemidefiniteness; the Fisher information is evaluated at the fixed parameter point.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem fisherEntry_quadratic_eq : ∀ {M : Type u_1} {ι : Type u_2} [inst : Fintype M] [inst_1 : Fintype ι] (P : M → ℝ) (score : M → ι → ℝ) (x : ι → ℝ),\n  ∑ α, ∑ β, x α * QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry P score α β * x β =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherQuadratic P score x",
+    "statement_sha256": "b00ec0908a5b3b5debd2c04cb39bd75b21077432d45c516e385e08fe2d952183"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry_quadratic_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/FisherGram.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram",
+    "note": "The finite Fisher matrix is positive semidefinite on real parameter\nvectors when all probabilities are nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s009"
+      }
+    ],
+    "statement": "theorem fisherEntry_quadratic_nonneg : ∀ {M : Type u_1} {ι : Type u_2} [inst : Fintype M] [inst_1 : Fintype ι] (P : M → ℝ) (score : M → ι → ℝ),\n  (∀ (m : M), 0 ≤ P m) →\n    ∀ (x : ι → ℝ), 0 ≤ ∑ α, ∑ β, x α * QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry P score α β * x β",
+    "statement_sha256": "c6e90ee09339dff803268b8cebe10478af6026b5344e38c66ebfc41883181283"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry_symm": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/FisherGram.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram",
+    "note": "Eq. (11) is symmetric in the two parameter indices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem fisherEntry_symm : ∀ {M : Type u_1} {ι : Type u_2} [inst : Fintype M] (P : M → ℝ) (score : M → ι → ℝ) (α β : ι),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry P score α β =\n    QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry P score β α",
+    "statement_sha256": "4f591953e71072072747bf68217970e5066abf30e3467a7b58fe80be77846ab5"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherQuadratic_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/FisherGram.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.FisherGram",
+    "note": "Each term of the weighted-square representation is nonnegative when the\ncorresponding probability is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s010"
+      }
+    ],
+    "statement": "theorem fisherQuadratic_nonneg : ∀ {M : Type u_1} {ι : Type u_2} [inst : Fintype M] [inst_1 : Fintype ι] (P : M → ℝ) (score : M → ι → ℝ),\n  (∀ (m : M), 0 ≤ P m) → ∀ (x : ι → ℝ), 0 ≤ QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherQuadratic P score x",
+    "statement_sha256": "bbc6d86c1386a1ce53701de59042c97b361efe9525c692ed2fd94532bb45b3e8"
+  },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramTrace_eq_transfer": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/GramTrace.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.GramTrace",
@@ -1727,6 +2178,38 @@
     ],
     "statement": "theorem gramTrace_eq_transfer : ∀ {I : Type u_1} {J : Type u_2} {A : Type u_3} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : Fintype A]\n  [inst_3 : DecidableEq I] [inst_4 : DecidableEq J]\n  (sites : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.PairedSite A I J)),\n  (∑ w,\n      have p := QatlibQuantumMeasurement.Papers.LocalSICTomo24.pairedWord 1 1 sites w;\n      p.1.trace * (starRingEnd ℂ) p.2.trace) =\n    (QatlibQuantumMeasurement.Papers.LocalSICTomo24.gramTransfer sites).trace",
     "statement_sha256": "286eb6ed1ff45bd4651720aba2f53f32bbf08b8c6987b72461196ec8767a6c01"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.hasDerivAt_log_div": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/Score.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.Score",
+    "note": "If `M` and `Z` are differentiable at `θ` and positive there, then the\nlog-ratio `fun t => Real.log (M t / Z t)` has derivative\n`M' / M θ - Z' / Z θ` at `θ`. Positivity is assumed only at the base point;\nno global positivity, continuity, or smoothness is assumed beyond the two\n`HasDerivAt` hypotheses.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem hasDerivAt_log_div : ∀ {M Z : ℝ → ℝ} {M' Z' θ : ℝ},\n  HasDerivAt M M' θ →\n    HasDerivAt Z Z' θ → 0 < M θ → 0 < Z θ → HasDerivAt (fun t => Real.log (M t / Z t)) (M' / M θ - Z' / Z θ) θ",
+    "statement_sha256": "5d744624055217ba7c34658b9ba821a58fcd9d8626604558d9b98c894a6cc629"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.hasDerivAt_log_div_traceOne": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/Score.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.Score",
+    "note": "Trace-one specialization: when the normalizing mass is identically one,\nthe derivative of `Real.log (M t / 1)` is `M' / M θ`. This is the\n`Z ≡ 1`, `Z' = 0` case of `hasDerivAt_log_div`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem hasDerivAt_log_div_traceOne : ∀ {M : ℝ → ℝ} {M' θ : ℝ}, HasDerivAt M M' θ → 0 < M θ → HasDerivAt (fun t => Real.log (M t / 1)) (M' / M θ) θ",
+    "statement_sha256": "a64d89ecf017335c987d855340da56fa7359c953d51ce568f46bc92b308027fd"
   },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdo_born_im_zero": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalDensity.lean",
@@ -1934,6 +2417,100 @@
     "statement": "theorem pure_state_sq_hilbert_schmidt_eq : ∀ {ι : Type u_1} [inst : Fintype ι] (x y : ι → ℂ),\n  ∑ i, Complex.normSq (x i) = 1 →\n    ∑ i, Complex.normSq (y i) = 1 →\n      ∑ i,\n          ∑ j,\n            Complex.normSq\n              (QatlibQuantumMeasurement.Papers.LocalSICTomo24.pureDensity x i j -\n                QatlibQuantumMeasurement.Papers.LocalSICTomo24.pureDensity y i j) =\n        2 * (1 - Complex.normSq (∑ i, (starRingEnd ℂ) (x i) * y i))",
     "statement_sha256": "df4973e7815e10075d77aa59da84252b6921df50a689ed0cdcfed899a0715c8a"
   },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.scalarCR_local_unbiased": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/SICStatistics.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+    "note": "The finite scalar Cramér–Rao inequality for a differentiable positive\nmodel and a locally unbiased estimate, with no score-moment premise.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c015"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem scalarCR_local_unbiased : ∀ {W : Type u_1} [inst : Fintype W] (p : W → ℝ → ℝ) (p' v : W → ℝ) (θ : ℝ),\n  (∀ (w : W), HasDerivAt (p w) (p' w) θ) →\n    (∀ (w : W), 0 < p w θ) →\n      ((fun t => ∑ w, p w t) =ᶠ[nhds θ] fun x => 1) →\n        ((fun t => ∑ w, v w * p w t) =ᶠ[nhds θ] fun t => t) →\n          0 < ∑ w, p w θ * deriv (fun t => Real.log (p w t)) θ ^ 2 →\n            1 / ∑ w, p w θ * deriv (fun t => Real.log (p w t)) θ ^ 2 ≤ ∑ w, p w θ * (v w - θ) ^ 2",
+    "statement_sha256": "a87829a981a248123be4d24fdcaebe845d46dc7b677ca296c48a949cf36b0369"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.scalarScore_moment": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/SICStatistics.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+    "note": "At an interior parameter of a differentiable finite probability model,\nlocal unbiasedness and normalization give the scalar score moment required\nby the Cramér–Rao inequality.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c015"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem scalarScore_moment : ∀ {W : Type u_1} [inst : Fintype W] (p : W → ℝ → ℝ) (p' v : W → ℝ) (θ : ℝ),\n  (∀ (w : W), HasDerivAt (p w) (p' w) θ) →\n    (∀ (w : W), 0 < p w θ) →\n      ((fun t => ∑ w, p w t) =ᶠ[nhds θ] fun x => 1) →\n        ((fun t => ∑ w, v w * p w t) =ᶠ[nhds θ] fun t => t) →\n          ∑ w, p w θ * (v w - θ) * deriv (fun t => Real.log (p w t)) θ = 1",
+    "statement_sha256": "71cd5ed892bd4dafc03d0861453ebd67d6784ed3f8dd4c44f8b15af53e9ad713"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.scalar_cramer_rao": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/ScalarCR.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ScalarCR",
+    "note": "**Scalar finite Cramér–Rao bound.** With strictly positive Fisher\ninformation `I = ∑ i, p i * (score i) ^ 2`, the undivided bound of\n`scalar_cramer_rao_undivided` gives `1 / I ≤ ∑ i, p i * (v i - θ) ^ 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s011"
+      }
+    ],
+    "statement": "theorem scalar_cramer_rao : ∀ {ι : Type u_1} [inst : Fintype ι] (p v score : ι → ℝ) (θ : ℝ),\n  (∀ (i : ι), 0 ≤ p i) →\n    ∑ i, p i * (v i - θ) * score i = 1 →\n      0 < ∑ i, p i * score i ^ 2 → 1 / ∑ i, p i * score i ^ 2 ≤ ∑ i, p i * (v i - θ) ^ 2",
+    "statement_sha256": "7cbd4b56ed2929f5da4ad82588d5edf23a7b218496d951a88184b529dc769035"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.scalar_cramer_rao_undivided": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/ScalarCR.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ScalarCR",
+    "note": "**Scalar finite Cramér–Rao bound, undivided form.** If `p` is a\nnonnegative weight family, `v` an estimator of the real parameter `θ`, `score`\nthe score `∂_θ log p` at `θ`, and the differentiated unbiasedness (moment)\nidentity `∑ i, p i * (v i - θ) * score i = 1` holds, then the mean squared\nerror `∑ i, p i * (v i - θ) ^ 2` and the Fisher information\n`∑ i, p i * (score i) ^ 2` satisfy `1 ≤ MSE * I`. No division is performed,\nso positivity of the Fisher information is not needed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s012"
+      }
+    ],
+    "statement": "theorem scalar_cramer_rao_undivided : ∀ {ι : Type u_1} [inst : Fintype ι] (p v score : ι → ℝ) (θ : ℝ),\n  (∀ (i : ι), 0 ≤ p i) → ∑ i, p i * (v i - θ) * score i = 1 → 1 ≤ (∑ i, p i * (v i - θ) ^ 2) * ∑ i, p i * score i ^ 2",
+    "statement_sha256": "d02a27742fef4333ff8e265f398a05ac53ab4f871bf1ea74129ae046544fac3d"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBorn_scalarCR": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/SICStatistics.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+    "note": "Scalar Cramér–Rao for a differentiable one-parameter family measured by\nthe concrete product SIC POVM, under local unbiasedness and strict positivity\nof the word probabilities at the parameter being estimated.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c015"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem sicBorn_scalarCR : ∀ {N : ℕ} (ρ : ℝ → Matrix (Fin N → Bool) (Fin N → Bool) ℂ) (p' v : (Fin N → Fin 4) → ℝ) (θ : ℝ),\n  (∀ᶠ (t : ℝ) in nhds θ, (ρ t).trace.re ≠ 0) →\n    (∀ (w : Fin N → Fin 4),\n        HasDerivAt (fun t => QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ t) w) (p' w) θ) →\n      (∀ (w : Fin N → Fin 4), 0 < QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w) →\n        ((fun t => ∑ w, v w * QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ t) w) =ᶠ[nhds θ] fun t =>\n            t) →\n          0 <\n              ∑ w,\n                QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w *\n                  deriv (fun t => Real.log (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ t) w)) θ ^\n                    2 →\n            1 /\n                ∑ w,\n                  QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w *\n                    deriv (fun t => Real.log (QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ t) w)) θ ^\n                      2 ≤\n              ∑ w, QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight (ρ θ) w * (v w - θ) ^ 2",
+    "statement_sha256": "382600372355d9ad425d65181fa86572eabac7b58be31c1f2cb4544bfe02f2ee"
+  },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicFisher_quadratic_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/SICStatistics.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+    "note": "The finite Eq. (11) Fisher form is nonnegative for the actual normalized\nproduct-SIC law of a physical MPDO. The scores specify the chosen parameters.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem sicFisher_quadratic_nonneg : ∀ {I : Type u_1} {K : Type u_2} {J : Type u_3} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : Fintype J] (C : List (K → Bool → Matrix I I ℂ)),\n  0 <\n      (QatlibQuantumMeasurement.Papers.LocalSICTomo24.densityOperator\n            (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C)).trace.re →\n    ∀ (score : (Fin (List.map QatlibQuantumMeasurement.Papers.LocalSICTomo24.mpdoTensor C).length → Fin 4) → J → ℝ)\n      (x : J → ℝ),\n      0 ≤\n        ∑ α,\n          ∑ β,\n            x α *\n                QatlibQuantumMeasurement.Papers.LocalSICTomo24.fisherEntry\n                  (QatlibQuantumMeasurement.Papers.LocalSICTomo24.chainWeight C) score α β *\n              x β",
+    "statement_sha256": "9ac898a7d6956713d8c2d4774408caa3f3f88c207ab21b37f605b48af428fdba"
+  },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor_mpdo_factor": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/SICFactor.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICFactor",
@@ -2044,6 +2621,22 @@
     "statement": "theorem sum_normalized_wordMass : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (L : Matrix (I × I) (I × I) ℂ)\n  (sites : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass L sites ≠ 0 →\n    ∑ w,\n        QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordMass L sites w /\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.prefixMass L sites =\n      1",
     "statement_sha256": "8ad6b6b0e79a5fc237c2a7a4466decd151eb9f90d3f73e8a45766795e68164ed"
   },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_sicBornWeight": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/SICStatistics.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICStatistics",
+    "note": "The word weights sum to one whenever the real state trace is nonzero,\nby completeness of the product SIC effects.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "LocalSICTomo24"
+      }
+    ],
+    "statement": "theorem sum_sicBornWeight : ∀ {N : ℕ} (ρ : Matrix (Fin N → Bool) (Fin N → Bool) ℂ),\n  ρ.trace.re ≠ 0 → ∑ w, QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicBornWeight ρ w = 1",
+    "statement_sha256": "ff97852ff128a2afe8c3c679eb1c5498244d43d5b134826e0a27976baff0de00"
+  },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.sum_sicWeight": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/SICComplete.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.SICComplete",
@@ -2122,6 +2715,21 @@
     "statement": "theorem trace_mul_sum_sicTensor : ∀ {I : Type u_1} [inst : Fintype I] (L R : Matrix (I × I) (I × I) ℂ) (A : Bool → Bool → Matrix (I × I) (I × I) ℂ),\n  ((L * ∑ m, QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor m A) * R).trace =\n    ∑ m, (L * QatlibQuantumMeasurement.Papers.LocalSICTomo24.sicTensor m A * R).trace",
     "statement_sha256": "9fcfeb67bc4d41efceb6222e6ffd14fdfe085de2e548e9296bc830431cbe9738"
   },
+  "QatlibQuantumMeasurement.Papers.LocalSICTomo24.weighted_cauchy_schwarz": {
+    "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/ScalarCR.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.ScalarCR",
+    "note": "Weighted Cauchy–Schwarz inequality for a finite family with nonnegative\nweights. This is Cauchy–Schwarz for the semi-inner product\n`⟨a, b⟩ = ∑ i, p i * a i * b i`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalSICTomo24",
+        "supplemental": "s013"
+      }
+    ],
+    "statement": "theorem weighted_cauchy_schwarz : ∀ {ι : Type u_1} [inst : Fintype ι] (p a b : ι → ℝ),\n  (∀ (i : ι), 0 ≤ p i) → (∑ i, p i * a i * b i) ^ 2 ≤ (∑ i, p i * a i ^ 2) * ∑ i, p i * b i ^ 2",
+    "statement_sha256": "35ce1301fe132c21f09de7c6f6d6ec8848c0f68aa12e94d5666283877a86fdbe"
+  },
   "QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordEffect_posSemidef": {
     "file": "QatlibQuantumMeasurement/Papers/LocalSICTomo24/PhysicalDensity.lean",
     "module": "QatlibQuantumMeasurement.Papers.LocalSICTomo24.PhysicalDensity",
@@ -2152,6 +2760,98 @@
     ],
     "statement": "theorem wordMass_eq_outcomeTrace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (L : Matrix (I × I) (I × I) ℂ)\n  (sites : List (QatlibQuantumMeasurement.Papers.LocalSICTomo24.SiteTensor I)) (w : Fin sites.length → Fin 4),\n  QatlibQuantumMeasurement.Papers.LocalSICTomo24.wordMass L sites w =\n    (L * QatlibQuantumMeasurement.Papers.LocalSICTomo24.outcomeTransfer sites w).trace.re",
     "statement_sha256": "a2f74655024d0145b91891be417c9a09ce6e5bf4d5c2a0a234f30091bc99b8e3"
+  },
+  "QatlibQuantumMeasurement.Papers.Medlock20.analysis_injective_of_dual": {
+    "file": "QatlibQuantumMeasurement/Papers/Medlock20/FrameInverse.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse",
+    "note": "Frame form of injectivity: if `g` is dual to `f` in the sense of\nEq. (2.7), then the analysis operator of `f` is injective.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Medlock20"
+      }
+    ],
+    "statement": "theorem analysis_injective_of_dual : ∀ {ι : Type u_1} {V : Type u_2} [inst : Fintype ι] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  {f g : ι → V},\n  (∀ (v : V),\n      QatlibQuantumMeasurement.Papers.Medlock20.synthesis g (QatlibQuantumMeasurement.Papers.Medlock20.analysis f v) =\n        v) →\n    Function.Injective (QatlibQuantumMeasurement.Papers.Medlock20.analysis f)",
+    "statement_sha256": "02b18fa8a1ae74d5d2d0f2910be892dae308957c9a6f6c03f59b54b24821bb38"
+  },
+  "QatlibQuantumMeasurement.Papers.Medlock20.analysis_injective_of_leftInverse": {
+    "file": "QatlibQuantumMeasurement/Papers/Medlock20/FrameInverse.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse",
+    "note": "If a map `L` is a left inverse of the analysis operator `A_f`, then `A_f`\nis injective.  The left inverse is assumed, not constructed: existence of\nsuch an `L` is exactly the rank hypothesis that `A_f` have full rank.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Medlock20",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem analysis_injective_of_leftInverse : ∀ {ι : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] {f : ι → V}\n  {L : (ι → ℝ) → V},\n  (∀ (v : V), L (QatlibQuantumMeasurement.Papers.Medlock20.analysis f v) = v) →\n    Function.Injective (QatlibQuantumMeasurement.Papers.Medlock20.analysis f)",
+    "statement_sha256": "2b493ff0c4fae8159a5089a892250e1255f7012f933ee7021876df97c2936718"
+  },
+  "QatlibQuantumMeasurement.Papers.Medlock20.dual_frame_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/Medlock20/FrameInverse.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse",
+    "note": "Pointwise form of `dual_frame_symmetry`, matching Eq. (2.7) directly:\nif `F_g (A_f v) = v` for all `v`, then `F_f (A_g v) = v` for all `v`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Medlock20"
+      }
+    ],
+    "statement": "theorem dual_frame_reconstruction : ∀ {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] {W : Type u_3}\n  [inst_2 : NormedAddCommGroup W] [inst_3 : InnerProductSpace ℝ W] [inst_4 : CompleteSpace V] [inst_5 : CompleteSpace W]\n  (Af Ag : V →L[ℝ] W) (Ff Fg : W →L[ℝ] V),\n  Ff = ContinuousLinearMap.adjoint Af →\n    Fg = ContinuousLinearMap.adjoint Ag → (∀ (v : V), Fg (Af v) = v) → ∀ (v : V), Ff (Ag v) = v",
+    "statement_sha256": "d10e11db2e8047b8fac6577482c1e00bcd9d4a0fde7bd7a6f827aa91dd805524"
+  },
+  "QatlibQuantumMeasurement.Papers.Medlock20.dual_frame_symmetry": {
+    "file": "QatlibQuantumMeasurement/Papers/Medlock20/FrameInverse.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse",
+    "note": "Abstract adjoint form of the symmetry stated after Eq. (2.7).  If `F_g` is\na left inverse of `A_f`, and `F_f`, `F_g` are the Hilbert adjoints of `A_f`,\n`A_g`, then `F_f` is a left inverse of `A_g`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Medlock20",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem dual_frame_symmetry : ∀ {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] {W : Type u_3}\n  [inst_2 : NormedAddCommGroup W] [inst_3 : InnerProductSpace ℝ W] [inst_4 : CompleteSpace V] [inst_5 : CompleteSpace W]\n  (Af Ag : V →L[ℝ] W) (Ff Fg : W →L[ℝ] V),\n  Ff = ContinuousLinearMap.adjoint Af →\n    Fg = ContinuousLinearMap.adjoint Ag →\n      Fg ∘SL Af = ContinuousLinearMap.id ℝ V → Ff ∘SL Ag = ContinuousLinearMap.id ℝ V",
+    "statement_sha256": "126a179fc0013ecc3ab762d264ac7489d13af8b35c1ca2d6143e17dcc82b694f"
+  },
+  "QatlibQuantumMeasurement.Papers.Medlock20.inner_synthesis_eq_analysis_pairing": {
+    "file": "QatlibQuantumMeasurement/Papers/Medlock20/FrameInverse.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse",
+    "note": "The same adjoint identity written directly against the analysis operator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Medlock20",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem inner_synthesis_eq_analysis_pairing : ∀ {ι : Type u_1} {V : Type u_2} [inst : Fintype ι] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  (f : ι → V) (c : ι → ℝ) (v : V),\n  inner ℝ (QatlibQuantumMeasurement.Papers.Medlock20.synthesis f c) v =\n    ∑ k, c k * QatlibQuantumMeasurement.Papers.Medlock20.analysis f v k",
+    "statement_sha256": "b1d844845697e9fa4ed9ffb5932ae366cafff008c7caf346d56dabb3b4a09cbc"
+  },
+  "QatlibQuantumMeasurement.Papers.Medlock20.inner_synthesis_eq_sum": {
+    "file": "QatlibQuantumMeasurement/Papers/Medlock20/FrameInverse.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse",
+    "note": "Coordinate form of the adjoint identity for the synthesis operator:\n`⟪F_f c, v⟫ = ∑ k, c k * ⟪f k, v⟫`.  For real scalars the right-hand side is\nthe pairing of `c` with the analysis output `A_f v`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Medlock20",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem inner_synthesis_eq_sum : ∀ {ι : Type u_1} {V : Type u_2} [inst : Fintype ι] [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace ℝ V]\n  (f : ι → V) (c : ι → ℝ) (v : V),\n  inner ℝ (QatlibQuantumMeasurement.Papers.Medlock20.synthesis f c) v = ∑ k, c k * inner ℝ (f k) v",
+    "statement_sha256": "f43088486903cd0c075aa14d043d26c6a2225d1a2df145afab142f157d0f8450"
   },
   "QatlibQuantumMeasurement.Papers.MeleCV24.fock_cutoff_le": {
     "file": "QatlibQuantumMeasurement/Papers/MeleCV24/PhotonTail.lean",
@@ -4076,6 +4776,101 @@
     "statement": "theorem weighted_counts_eq_scores : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (a : I → ℝ) {n : ℕ} (x : Fin n → I),\n  (∑ i, a i * ∑ j, if x j = i then 1 else 0) = ∑ j, a (x j)",
     "statement_sha256": "5d09764a2700d0c6968b2b3c1714c8c4e0b22a3923dbdbadfbf51e1442cbaa37"
   },
+  "QatlibQuantumMeasurement.Papers.Mu19.real_trace_born_eq_sum": {
+    "file": "QatlibQuantumMeasurement/Papers/Mu19/TraceRegression.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Mu19.TraceRegression",
+    "note": "If `ρ = ∑ i, θ i • B i` with real `θ i`, then the real trace of the Born\nweight `E * ρ` is the corresponding real linear combination of the weights\n`E * B i`. This establishes only the directly derived linear Born map, not a\nstate-fitting or tomography theorem.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Mu19"
+      }
+    ],
+    "statement": "theorem real_trace_born_eq_sum : ∀ {d : Type u_1} [inst : Fintype d] {ι : Type u_2} [inst_1 : Fintype ι] {ρ E : Matrix d d ℂ} {B : ι → Matrix d d ℂ}\n  {θ : ι → ℝ},\n  QatlibQuantumMeasurement.Papers.Mu19.HasRealCoordinates ρ B θ → (E * ρ).trace.re = ∑ i, θ i * (E * B i).trace.re",
+    "statement_sha256": "a3ca669fe03ba6fda9208019c41588b7d29dfaf0c6658aff29d507c0e82c20ba"
+  },
+  "QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean_centered": {
+    "file": "QatlibQuantumMeasurement/Papers/NgEnglert12/MeanRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MeanRisk",
+    "note": "The posterior mean is a fixed point of the weighted first moment:\nthe weighted sum of deviations from the posterior mean vanishes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NgEnglert12",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem posteriorMean_centered : ∀ {ι : Type u_1} [inst : Fintype ι] (w x : ι → ℝ),\n  ∑ i, w i = 1 → ∑ i, w i * (x i - QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean w x) = 0",
+    "statement_sha256": "b02f11fe8a0283654579b3195dba07aa6a50e546910c01171799133cf954667b"
+  },
+  "QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean_minimizes_posteriorRisk": {
+    "file": "QatlibQuantumMeasurement/Papers/NgEnglert12/MeanRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MeanRisk",
+    "note": "The posterior mean minimizes posterior weighted squared error among all\nscalar estimates `a`.  This proves attainment of the minimum; uniqueness is\nnot asserted here.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NgEnglert12"
+      }
+    ],
+    "statement": "theorem posteriorMean_minimizes_posteriorRisk : ∀ {ι : Type u_1} [inst : Fintype ι] (w x : ι → ℝ) (a : ℝ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights w →\n    QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk w x\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean w x) ≤\n      QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk w x a",
+    "statement_sha256": "abbec8c99e155386387848bd8b7d3c724efd23c25ca87b99a46025ac6eafcc33"
+  },
+  "QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk_decomposition": {
+    "file": "QatlibQuantumMeasurement/Papers/NgEnglert12/MeanRisk.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MeanRisk",
+    "note": "Weighted squared-error decomposition around the posterior mean:\nfor any scalar estimate `a`, the posterior risk at `a` equals the posterior\nrisk at the posterior mean plus the squared distance from the mean to `a`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NgEnglert12"
+      }
+    ],
+    "statement": "theorem posteriorRisk_decomposition : ∀ {ι : Type u_1} [inst : Fintype ι] (w x : ι → ℝ) (a : ℝ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights w →\n    QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk w x a =\n      QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk w x\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean w x) +\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean w x - a) ^ 2",
+    "statement_sha256": "cc719611bb1e41ecaa8bffb688db2e6df286daea8cd5073d1e5a53896cd8ba0a"
+  },
+  "QatlibQuantumMeasurement.Papers.NgTrine12.sum_sq_p": {
+    "file": "QatlibQuantumMeasurement/Papers/NgTrine12/Radius.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NgTrine12.Radius",
+    "note": "The sum of the squared Cartesian trine probabilities is\n`1 / 3 + (x ^ 2 + z ^ 2) / 6`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NgTrine12"
+      }
+    ],
+    "statement": "theorem sum_sq_p : ∀ (x z : ℝ),\n  QatlibQuantumMeasurement.Papers.NgTrine12.p0 x ^ 2 + QatlibQuantumMeasurement.Papers.NgTrine12.p1 x z ^ 2 +\n      QatlibQuantumMeasurement.Papers.NgTrine12.p2 x z ^ 2 =\n    1 / 3 + (x ^ 2 + z ^ 2) / 6",
+    "statement_sha256": "1269f044572882bd4f4f1cabb6dbd196d8420d5d617f35c319148b410f80d218"
+  },
+  "QatlibQuantumMeasurement.Papers.NgTrine12.sum_sq_p_le_half": {
+    "file": "QatlibQuantumMeasurement/Papers/NgTrine12/Radius.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NgTrine12.Radius",
+    "note": "On the unit disk `x ^ 2 + z ^ 2 ≤ 1`, the sum of the squared Cartesian\ntrine probabilities is at most `1 / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NgTrine12"
+      }
+    ],
+    "statement": "theorem sum_sq_p_le_half : ∀ (x z : ℝ),\n  x ^ 2 + z ^ 2 ≤ 1 →\n    QatlibQuantumMeasurement.Papers.NgTrine12.p0 x ^ 2 + QatlibQuantumMeasurement.Papers.NgTrine12.p1 x z ^ 2 +\n        QatlibQuantumMeasurement.Papers.NgTrine12.p2 x z ^ 2 ≤\n      1 / 2",
+    "statement_sha256": "39d13c49064ff182be003dc2dea859a579120eedb845ba307eae9c455a89d4e7"
+  },
   "QatlibQuantumMeasurement.Papers.Norkin24.centered_quadratic_expansion": {
     "file": "QatlibQuantumMeasurement/Papers/Norkin24/QuadraticError.lean",
     "module": "QatlibQuantumMeasurement.Papers.Norkin24.QuadraticError",
@@ -5107,6 +5902,53 @@
     "statement": "theorem normalizedProjection_isState : ∀ {n : Type u_1} [inst : Fintype n] (P : Matrix n n ℂ),\n  P.conjTranspose = P →\n    P * P = P →\n      ∀ {r : ℝ},\n        0 < r →\n          P.trace = ↑r →\n            (QatlibQuantumMeasurement.Papers.ProjTomog25.normalizedProjection P r).PosSemidef ∧\n              (QatlibQuantumMeasurement.Papers.ProjTomog25.normalizedProjection P r).trace = 1",
     "statement_sha256": "286591a32f84fb46df01407fffb8cb824a5fcb2149ddc9e358268bc2729560e7"
   },
+  "QatlibQuantumMeasurement.Papers.Quadeer18.quadraticBregman_eq_sq_distance": {
+    "file": "QatlibQuantumMeasurement/Papers/Quadeer18/Quadratic.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Quadeer18.Quadratic",
+    "note": "For `f(t) = t^2`, the Bregman divergence is the squared Euclidean\ndistance in coordinates:\n`d_f(x,y) = ∑ i, (x i - y i)^2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Quadeer18"
+      }
+    ],
+    "statement": "theorem quadraticBregman_eq_sq_distance : ∀ {ι : Type u_1} [inst : Fintype ι] (x y : ι → ℝ),\n  QatlibQuantumMeasurement.Papers.Quadeer18.quadraticBregman x y = ∑ i, (x i - y i) ^ 2",
+    "statement_sha256": "2e53634ccbc1c40b3acd629a902cfb07cb66aba87cec10273d2146dae85405aa"
+  },
+  "QatlibQuantumMeasurement.Papers.Quadeer18.quadraticBregman_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/Quadeer18/Quadratic.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Quadeer18.Quadratic",
+    "note": "The quadratic Bregman divergence is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Quadeer18",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem quadraticBregman_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] (x y : ι → ℝ), 0 ≤ QatlibQuantumMeasurement.Papers.Quadeer18.quadraticBregman x y",
+    "statement_sha256": "0c5c174b88dfea144734e8d92afac83b7a37f0ceb3fd7435ea1314b850b83d15"
+  },
+  "QatlibQuantumMeasurement.Papers.Quadeer18.quadraticTraceBregman_eq_trace_sq": {
+    "file": "QatlibQuantumMeasurement/Papers/Quadeer18/Quadratic.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Quadeer18.Quadratic",
+    "note": "If `τ` is cyclic, `τ (x * y) = τ (y * x)`, then the quadratic Bregman\ntrace equals `τ ((ρ - σ) * (ρ - σ))`.  Cyclicity is exactly the step that\nhandles noncommutativity of the operator product.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Quadeer18"
+      }
+    ],
+    "statement": "theorem quadraticTraceBregman_eq_trace_sq : ∀ {A : Type u_2} [inst : Ring A] [inst_1 : Module ℝ A] (τ : A →ₗ[ℝ] ℝ),\n  (∀ (x y : A), τ (x * y) = τ (y * x)) →\n    ∀ (ρ σ : A), QatlibQuantumMeasurement.Papers.Quadeer18.quadraticTraceBregman τ ρ σ = τ ((ρ - σ) * (ρ - σ))",
+    "statement_sha256": "cbf23fa89d6e05f646e1c5f9ee65b26f81e1afa8cc480be0d417fbff4f860c42"
+  },
   "QatlibQuantumMeasurement.Papers.QuantumChernoff.min_le_rpow_mul_rpow": {
     "file": "QatlibQuantumMeasurement/Papers/QuantumChernoff/Scalar.lean",
     "module": "QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar",
@@ -5604,6 +6446,22 @@
     ],
     "statement": "theorem trace_zero_density_difference : ∀ {d : ℕ} (A : Qatlib.Foundations.PureStateMath.Operator d),\n  Matrix.IsHermitian A →\n    Matrix.trace A = 0 →\n      A ≠ 0 →\n        ∃ x y t,\n          Qatlib.Foundations.PureStateMath.IsDensityOperator x ∧\n            Qatlib.Foundations.PureStateMath.IsDensityOperator y ∧ 0 < t ∧ A = ↑t • (x - y)",
     "statement_sha256": "a7f288521ad2bb4268b2eae78a45c1a1fcd9121e1793213516132f6a4b4dc1e3"
+  },
+  "QatlibQuantumMeasurement.Papers.Shang13.superlevel_maximizes_joint_mass": {
+    "file": "QatlibQuantumMeasurement/Papers/Shang13/Superlevel.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Shang13.Superlevel",
+    "note": "In a finite sample space, a likelihood superlevel set has at least the joint mass of any\nregion with the same prior mass.  Here `p` is a nonnegative prior weight, `L` is the\nlikelihood, and the threshold `t` defines the superlevel set `{x | t ≤ L x}`.  Ties at the\nthreshold are included in the superlevel set.  The statement is the finite fixed-mass\nselection form of the maximum-likelihood-region property; it does not assert existence of a\nregion of arbitrary prescribed mass or any geometric regularity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Shang13"
+      }
+    ],
+    "statement": "theorem superlevel_maximizes_joint_mass : ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] (p L : Ω → ℝ) (t : ℝ) (R : Finset Ω),\n  (∀ (x : Ω), 0 ≤ p x) → ∑ x ∈ R, p x = ∑ x with t ≤ L x, p x → ∑ x ∈ R, p x * L x ≤ ∑ x with t ≤ L x, p x * L x",
+    "statement_sha256": "ca6a9b9fce0540318d2fe95f0ecb63f0a369cdb001c16b6fa27324ba3b126e0e"
   },
   "QatlibQuantumMeasurement.Papers.StreamTomog24.approximate_failure_probability_le": {
     "file": "QatlibQuantumMeasurement/Papers/StreamTomog24/ImplementationError.lean",
@@ -6136,6 +6994,226 @@
     "statement": "theorem frequencyFit_sub_truth : ∀ {J : Type u_1} {M : J → Type u_2} [inst : Fintype J] [inst_1 : (j : J) → Fintype (M j)]\n  [inst_2 : (j : J) → DecidableEq (M j)] {d : ℕ} (n : J → ℕ)\n  (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst) (A : (j : J) → M j → Fin d → ℝ)\n  (B : Fin d → (j : J) → M j → ℝ) (offset p : (j : J) → M j → ℝ) (truth : EuclideanSpace ℝ (Fin d)),\n  (∀ (j : J) (a : M j), p j a = offset j a + ∑ k, A j a k * truth.ofLp k) →\n    (∀ (i k : Fin d), ∑ j, ∑ a, B i j a * A j a k = if i = k then 1 else 0) →\n      ∀ (i : Fin d),\n        (QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit n y B offset - truth).ofLp i =\n          QatlibQuantumMeasurement.Papers.Sugiyama13.centeredFrequencyScore n y p (B i)",
     "statement_sha256": "f54c66829c4357194a8ab1e760326271e0333af43a254646302b0ee27061a6a6"
   },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossBorn": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyEffects.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+    "note": "The three exact real Born probabilities of the lossy Pauli POVM.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem lossBorn : ∀ (η : ℝ) (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (j : Fin 3),\n  (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n            QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j 0).trace.re =\n      η * (1 + s.ofLp j) / 2 ∧\n    (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n              QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j 1).trace.re =\n        η * (1 - s.ofLp j) / 2 ∧\n      (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n              QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j 2).trace.re =\n        1 - η",
+    "statement_sha256": "54809cf1f6fcd054590ac28869d7f7c41a75268a2b2eb5ac72469adb8b05122b"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossBorn_loss": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyEffects.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+    "note": "Exact real Born probability of the no-detection outcome, assuming the\nstate has unit real trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Sugiyama13",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem lossBorn_loss : ∀ (η : ℝ) (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (j : Fin 3),\n  (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n          QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j 2).trace.re =\n    1 - η",
+    "statement_sha256": "226e1e94a4d139dc6aa3ff0cca1cad780c9484c77678e5dd295ae3a7cc12f772"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossBorn_minus": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyEffects.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+    "note": "Exact real Born probability of the `-1` outcome under detection loss.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Sugiyama13",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem lossBorn_minus : ∀ (η : ℝ) (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (j : Fin 3),\n  (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n          QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j 1).trace.re =\n    η * (1 - s.ofLp j) / 2",
+    "statement_sha256": "58435414bc31da12422e1bdac64bba6cc2c857fba502761945d1f378f23bdae3"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossBorn_plus": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyEffects.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+    "note": "Exact real Born probability of the `+1` outcome under detection loss.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Sugiyama13",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem lossBorn_plus : ∀ (η : ℝ) (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (j : Fin 3),\n  (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n          QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j 0).trace.re =\n    η * (1 + s.ofLp j) / 2",
+    "statement_sha256": "f0079b297e3b62e763b3d53b82cd5f47f919442a64d7258732459176edb78a12"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect_isPOVM": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyEffects.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+    "note": "The lossy effects form a POVM: they are positive semidefinite and sum to\nthe identity for `0 ≤ η ≤ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem lossEffect_isPOVM : ∀ {η : ℝ},\n  0 ≤ η →\n    η ≤ 1 →\n      ∀ (j : Fin 3),\n        (∀ (k : Fin 3), (QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j k).PosSemidef) ∧\n          ∑ k, QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j k = 1",
+    "statement_sha256": "f3a8c9cfc07197104ef7ea0e298a2f32713e5678613fe8f7e7ea44b8700d5c79"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect_posSemidef": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyEffects.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+    "note": "Each lossy Pauli effect is positive semidefinite for `0 ≤ η ≤ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Sugiyama13",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem lossEffect_posSemidef : ∀ {η : ℝ}, 0 ≤ η → η ≤ 1 → ∀ (j k : Fin 3), (QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j k).PosSemidef",
+    "statement_sha256": "6789a866e8fa41622f8baa2e324317f056405d22b630874c2faedbec09ebf27c"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM_balanced": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyENM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyENM",
+    "note": "The balanced one-qubit and nonunit-efficiency instance of Eq. (22),\nwhere the total trial count is 3n.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem lossyPauliENM_balanced : ∀ (η : ℝ) (hη : 0 < η) (hη1 : η ≤ 1) (n : ℕ),\n  n ≠ 0 →\n    ∀ (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (hs : ‖s‖ ≤ 1) {δ : ℝ},\n      0 ≤ δ →\n        (MeasureTheory.Measure.pi fun t =>\n                QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliLaw η ⋯ hη1 s hs t.fst).real\n            {data |\n              δ <\n                (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix\n                        (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM η (fun x => n) data) -\n                      QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s).traceNorm /\n                  2} ≤\n          6 * Real.exp (-(2 * η ^ 2 * ↑(3 * n) * δ ^ 2) / 9)",
+    "statement_sha256": "ac1fd5fa8850ad9ff0196eabb15c26586f05806b8f34a39f43162f69494a6aa0"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM_physical": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyENM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyENM",
+    "note": "The projected lossy estimate is a positive semidefinite trace-one qubit\noperator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem lossyPauliENM_physical : ∀ (η : ℝ) (n : Fin 3 → ℕ) (data : QatlibQuantumMeasurement.Papers.Sugiyama13.LossyPauliData n),\n  (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix\n        (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM η n data)).PosSemidef ∧\n    (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix\n          (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM η n data)).trace =\n      1",
+    "statement_sha256": "b03f64c7ec27f2a9087d3b7ec987d9786443c0c74ab9c4fcb0f76ce096eef019"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM_trace_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyENM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyENM",
+    "note": "For ideal axes with efficiency η, the actual trace-distance error law\nobeys the A18 Hoeffding bound with η² times the shot count in each setting.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem lossyPauliENM_trace_bound : ∀ (η : ℝ) (hη : 0 < η) (hη1 : η ≤ 1) (n : Fin 3 → ℕ),\n  (∀ (j : Fin 3), n j ≠ 0) →\n    ∀ (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (hs : ‖s‖ ≤ 1) {δ : ℝ},\n      0 ≤ δ →\n        (MeasureTheory.Measure.pi fun t =>\n                QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliLaw η ⋯ hη1 s hs t.fst).real\n            {data |\n              δ <\n                (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix\n                        (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliENM η n data) -\n                      QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s).traceNorm /\n                  2} ≤\n          ∑ i, 2 * Real.exp (-(2 * η ^ 2 * ↑(n i) * δ ^ 2) / 3)",
+    "statement_sha256": "1b3f7cbfc266bbcd15852b4acf20654461cdd6c1e35a960692056243646d4d49"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliLaw_probability": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyENM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyENM",
+    "note": "Each lossy Pauli law is a probability measure.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem lossyPauliLaw_probability : ∀ (η : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (hs : ‖s‖ ≤ 1)\n  (j : Fin 3),\n  MeasureTheory.IsProbabilityMeasure (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliLaw η hη0 hη1 s hs j)",
+    "statement_sha256": "941595f34b0d80c06dd2c247c71105ded4b3a1a8b7e65d8630dc3e6a25ab7e84"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliLaw_singleton": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyENM.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyENM",
+    "note": "The categorical law has exactly the operator Born probability of each\nlossy Pauli effect (B5)–(B6).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem lossyPauliLaw_singleton : ∀ (η : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (s : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch) (hs : ‖s‖ ≤ 1)\n  (j a : Fin 3),\n  (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyPauliLaw η hη0 hη1 s hs j).real {a} =\n    (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s *\n          QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j a).trace.re",
+    "statement_sha256": "638b8121bc6ac7ec174f4df1248eb4552a037b1c8c969b61f67c188a381a9137"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossy_coeff_range": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyInverse.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyInverse",
+    "note": "Each coefficient lies in the interval used by the Hoeffding bound.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem lossy_coeff_range : ∀ (η : ℝ),\n  0 < η →\n    ∀ (i j a : Fin 3),\n      QatlibQuantumMeasurement.Papers.Sugiyama13.lossyInverse η i j a ∈\n        Set.Icc (-QatlibQuantumMeasurement.Papers.Sugiyama13.lossyRadius η i j)\n          (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyRadius η i j)",
+    "statement_sha256": "0e555f01a1868852a1947874dcf76bc7043fe29ed14cf20b4239b0ae937bfe98"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossy_coeff_width": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyInverse.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyInverse",
+    "note": "The squared coefficient width divided by the shot count, summed over\nsettings, is 4/(η² nᵢ).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem lossy_coeff_width : ∀ (η : ℝ) (n : Fin 3 → ℕ) (i : Fin 3),\n  ∑ j,\n      (QatlibQuantumMeasurement.Papers.Sugiyama13.lossyRadius η i j -\n            -QatlibQuantumMeasurement.Papers.Sugiyama13.lossyRadius η i j) ^\n          2 /\n        ↑(n j) =\n    4 / (η ^ 2 * ↑(n i))",
+    "statement_sha256": "915f0639c671b22d55b6d6e0a985b1f3ae17511cdc331e517318f6cd257c104a"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.lossy_inverse_left": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyInverse.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyInverse",
+    "note": "The actual left inverse in (B12) for one qubit with positive efficiency.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "Sugiyama13"
+      }
+    ],
+    "statement": "theorem lossy_inverse_left : ∀ (η : ℝ),\n  η ≠ 0 →\n    ∀ (i k : Fin 3),\n      ∑ j,\n          ∑ a,\n            QatlibQuantumMeasurement.Papers.Sugiyama13.lossyInverse η i j a *\n              QatlibQuantumMeasurement.Papers.Sugiyama13.lossyDesign η j a k =\n        if i = k then 1 else 0",
+    "statement_sha256": "a72778a865a38c46eff304a9b0b080224356508df488effac64e590eec9e26bb"
+  },
   "QatlibQuantumMeasurement.Papers.Sugiyama13.pauliBorn": {
     "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/PauliDesign.lean",
     "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.PauliDesign",
@@ -6375,6 +7453,21 @@
     ],
     "statement": "theorem qubit_trace_eq_bloch : ∀ (s t : QatlibQuantumMeasurement.Papers.Sugiyama13.QubitBloch),\n  (QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix s -\n          QatlibQuantumMeasurement.Papers.Sugiyama13.qubitMatrix t).traceNorm /\n      2 =\n    ‖s - t‖ / 2",
     "statement_sha256": "66843fc09dd1cfaf337f9b9e964c7a61950c3772f439d0f983b80ee05e1a0914"
+  },
+  "QatlibQuantumMeasurement.Papers.Sugiyama13.sum_lossEffect": {
+    "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/LossyEffects.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects",
+    "note": "The three lossy effects sum to the identity matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Sugiyama13",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem sum_lossEffect : ∀ (η : ℝ) (j : Fin 3), ∑ k, QatlibQuantumMeasurement.Papers.Sugiyama13.lossEffect η j k = 1",
+    "statement_sha256": "7a112646472787a0f57caff2b8db4a7ae625afcbbe04b20401a1a03d8c908e14"
   },
   "QatlibQuantumMeasurement.Papers.Sugiyama13.sum_outcomeFrequency": {
     "file": "QatlibQuantumMeasurement/Papers/Sugiyama13/Counts.lean",
