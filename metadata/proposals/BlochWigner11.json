@@ -1,0 +1,324 @@
+{
+  "paper_id": "1101.4131v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1101.4131v1",
+    "sha256": "b66826489ee5965ea3904abe637a207b363a42e847912777c030f3e68c842c53"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 3–4, Sec. 2, Eqs. (4)–(8), finite orthogonality reduction",
+      "statement": "For a real finite transform whose rows are orthonormal, applying its coefficient transform to the backprojection recovers the coefficient vector. The scalar filter prefactor cancels the factor 2π/(2k+1).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.cgcBackproject_cgcTransform",
+          "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+          "statement": "theorem cgcBackproject_cgcTransform : ∀ {J K : ℕ} (t : Fin K → Fin J → ℝ),\n  (∀ (a b : Fin K), ∑ m, t a m * t b m = if a = b then 1 else 0) →\n    ∀ (c : Fin K → ℝ),\n      QatlibQuantumMeasurement.Papers.BlochWigner11.cgcTransform t\n          (QatlibQuantumMeasurement.Papers.BlochWigner11.cgcBackproject t c) =\n        c",
+          "note": "cgcBackproject_cgcTransform is a proved component of the stated finite-model result."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.filter_cancels_overlap",
+          "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+          "statement": "theorem filter_cancels_overlap : ∀ (k : ℕ), (2 * ↑k + 1) / (2 * Real.pi) * (2 * Real.pi / (2 * ↑k + 1)) = 1",
+          "note": "filter_cancels_overlap is a proved component of the stated finite-model result."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "p. 3-4, Sec. 2, eqs. (4)-(8)",
+      "statement": "Take fixed j, Dicke matrix rho_mm' and Wigner coefficients rho_kq = sum_{m,m'} rho_mm' t^{jmm'}_{kq} with t^{jmm'}_{kq} = (-1)^{j-m-q} <j,m;j,-m'|k,q>, and exact Stern-Gerlach probabilities p_m(theta,phi) = sum_{k,q} [D^k_{q0}(phi,theta,0)]^* rho_kq t^{jmm}_{k0}. Then the estimator rho^(fbp)_kq = (2k+1) sum_n c_n D^k_{q0}(phi_n,theta_n,0) t^{j m_n m_n}_{k0} reproduces rho_kq exactly for every 0 <= k <= 2j and |q| <= k once the axes are uniformly spread over the hemisphere (sum_n c_n replaced by the normalized integral) and p_m is known exactly. Scope: j is fixed and known across the ensemble; the fluctuating-j modification (9) is a separate smoothness argument and is not covered by this target; the Stern-Gerlach probabilities are the exact p_m of eq. (6), with no finite-sample, detector or imaging noise; quantization axes are homogeneously distributed over the hemisphere up to the positive weights c_n; basis conventions of eqs. (2)-(3) and the orthogonality relations (7)-(8) hold, with 0 <= k <= 2j; measurements are ideal projective Stern-Gerlach measurements along each axis",
+      "status": "open",
+      "gap": "Physical Clebsch–Gordan and Wigner-D orthogonality, uniform hemisphere quadrature, and the source angular-error bound still require proof.",
+      "lean": []
+    },
+    {
+      "id": "c003",
+      "locator": "p. 8, Sec. 3, eqs. (15)-(17)",
+      "statement": "With all quantization axes in the xy-plane and uniform azimuth, the in-plane estimator rho^(fbp,P)_kq = ((k-q+1)/2)_{1/2} ((k+q+1)/2)_{1/2} integral_0^pi dphi p_m(pi/2,phi) D^k_{q0}(phi,pi/2,0) t^{j m_n m_n}_{k0}, with (a)_n Pochhammer symbols, equals rho_kq when k+q is even and 0 when k+q is odd; hence the reflection-even part W^+ with W^+(pi-theta,phi) = +W^+(theta,phi) is exactly determined while the odd-parity part is left unconstrained. Scope: fixed j and ideal projective Stern-Gerlach measurements; 0 <= k <= 2j and the parity structure of Y_kq; axes lie exactly in the equatorial plane; for A equally spaced azimuths the discrete identity is exact only for k < A; exact (infinite-data) probabilities p_m(pi/2,phi); recovering the full Wigner function, not just W^+, additionally requires the state to be localized on the northern hemisphere (z > 0) and the hemispherical overlap integrals Upsilon_q^{kk'} of eq. (19) and Appendix B",
+      "status": "open",
+      "gap": "Physical Clebsch–Gordan and Wigner-D orthogonality, uniform hemisphere quadrature, and the source angular-error bound still require proof.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Supporting result in the formal model: wignerFun_add.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.wignerFun_add",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem wignerFun_add : ∀ {j : ℕ} (Y : Fin (2 * j + 1) → Fin (2 * j + 1) → ℝ → ℝ → ℝ) (rho rho' : Fin (2 * j + 1) → Fin (2 * j + 1) → ℝ)\n  (theta phi : ℝ),\n  QatlibQuantumMeasurement.Papers.BlochWigner11.wignerFun Y (fun k q => rho k q + rho' k q) theta phi =\n    QatlibQuantumMeasurement.Papers.BlochWigner11.wignerFun Y rho theta phi +\n      QatlibQuantumMeasurement.Papers.BlochWigner11.wignerFun Y rho' theta phi",
+        "note": "Supporting result in the formal model: wignerFun_add."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Supporting result in the formal model: wignerFun_smul.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.wignerFun_smul",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem wignerFun_smul : ∀ {j : ℕ} (Y : Fin (2 * j + 1) → Fin (2 * j + 1) → ℝ → ℝ → ℝ) (c : ℝ) (rho : Fin (2 * j + 1) → Fin (2 * j + 1) → ℝ)\n  (theta phi : ℝ),\n  QatlibQuantumMeasurement.Papers.BlochWigner11.wignerFun Y (fun k q => c * rho k q) theta phi =\n    c * QatlibQuantumMeasurement.Papers.BlochWigner11.wignerFun Y rho theta phi",
+        "note": "Supporting result in the formal model: wignerFun_smul."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Supporting result in the formal model: wignerFun_zero.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.wignerFun_zero",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem wignerFun_zero : ∀ {j : ℕ} (Y : Fin (2 * j + 1) → Fin (2 * j + 1) → ℝ → ℝ → ℝ) (theta phi : ℝ),\n  QatlibQuantumMeasurement.Papers.BlochWigner11.wignerFun Y (fun x x_1 => 0) theta phi = 0",
+        "note": "Supporting result in the formal model: wignerFun_zero."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Supporting result in the formal model: selection_sum.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.selection_sum",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem selection_sum : ∀ (t : ℤ → ℤ → ℤ → ℤ → ℝ),\n  QatlibQuantumMeasurement.Papers.BlochWigner11.SelectionRule t →\n    ∀ (s : Finset ℤ) (m m' k : ℤ),\n      m - m' ∈ s → ∀ (g : ℤ → ℝ), ∑ q ∈ s, t m m' k q * g q = t m m' k (m - m') * g (m - m')",
+        "note": "Supporting result in the formal model: selection_sum."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "Supporting result in the formal model: sum_mul_ite_eq.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.sum_mul_ite_eq",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem sum_mul_ite_eq : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (g : ι → ℝ) (a : ι),\n  (∑ x, g x * if x = a then 1 else 0) = g a",
+        "note": "Supporting result in the formal model: sum_mul_ite_eq."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "Supporting result in the formal model: cgcTransform_add.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.cgcTransform_add",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem cgcTransform_add : ∀ {J K : ℕ} (t : Fin K → Fin J → ℝ) (rho rho' : Fin J → ℝ),\n  (QatlibQuantumMeasurement.Papers.BlochWigner11.cgcTransform t fun m => rho m + rho' m) =\n    QatlibQuantumMeasurement.Papers.BlochWigner11.cgcTransform t rho +\n      QatlibQuantumMeasurement.Papers.BlochWigner11.cgcTransform t rho'",
+        "note": "Supporting result in the formal model: cgcTransform_add."
+      }
+    },
+    {
+      "id": "s007",
+      "note": "Supporting result in the formal model: cgcTransform_smul.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.cgcTransform_smul",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem cgcTransform_smul : ∀ {J K : ℕ} (t : Fin K → Fin J → ℝ) (c : ℝ) (rho : Fin J → ℝ),\n  (QatlibQuantumMeasurement.Papers.BlochWigner11.cgcTransform t fun m => c * rho m) = fun k =>\n    c * QatlibQuantumMeasurement.Papers.BlochWigner11.cgcTransform t rho k",
+        "note": "Supporting result in the formal model: cgcTransform_smul."
+      }
+    },
+    {
+      "id": "s008",
+      "note": "Supporting result in the formal model: cgcTransform_cgcBackproject.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.cgcTransform_cgcBackproject",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem cgcTransform_cgcBackproject : ∀ {J K : ℕ} (t : Fin K → Fin J → ℝ),\n  (∀ (a b : Fin J), ∑ k, t k a * t k b = if a = b then 1 else 0) →\n    ∀ (rho : Fin J → ℝ),\n      QatlibQuantumMeasurement.Papers.BlochWigner11.cgcBackproject t\n          (QatlibQuantumMeasurement.Papers.BlochWigner11.cgcTransform t rho) =\n        rho",
+        "note": "Supporting result in the formal model: cgcTransform_cgcBackproject."
+      }
+    },
+    {
+      "id": "s009",
+      "note": "Supporting result in the formal model: cgc_reconstruction_idem.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.cgc_reconstruction_idem",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem cgc_reconstruction_idem : ∀ {J K : ℕ} (t : Fin K → Fin J → ℝ),\n  (∀ (a b : Fin K), ∑ m, t a m * t b m = if a = b then 1 else 0) →\n    ∀ (c : Fin K → ℝ),\n      QatlibQuantumMeasurement.Papers.BlochWigner11.cgcTransform t\n          (QatlibQuantumMeasurement.Papers.BlochWigner11.cgcBackproject t\n            (QatlibQuantumMeasurement.Papers.BlochWigner11.cgcTransform t\n              (QatlibQuantumMeasurement.Papers.BlochWigner11.cgcBackproject t c))) =\n        QatlibQuantumMeasurement.Papers.BlochWigner11.cgcTransform t\n          (QatlibQuantumMeasurement.Papers.BlochWigner11.cgcBackproject t c)",
+        "note": "Supporting result in the formal model: cgc_reconstruction_idem."
+      }
+    },
+    {
+      "id": "s010",
+      "note": "Supporting result in the formal model: cgc_trace.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.cgc_trace",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem cgc_trace : ∀ {J K : ℕ} (t : Fin K → Fin J → ℝ) (c : Fin K → ℝ),\n  ∑ m, QatlibQuantumMeasurement.Papers.BlochWigner11.cgcBackproject t c m = ∑ k, c k * ∑ m, t k m",
+        "note": "Supporting result in the formal model: cgc_trace."
+      }
+    },
+    {
+      "id": "s011",
+      "note": "Supporting result in the formal model: swExpand_add.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.swExpand_add",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem swExpand_add : ∀ {N I : ℕ} (W : Fin I → Fin N × Fin N → ℝ) (rho rho' : Fin I → ℝ),\n  (QatlibQuantumMeasurement.Papers.BlochWigner11.swExpand W fun a => rho a + rho' a) =\n    QatlibQuantumMeasurement.Papers.BlochWigner11.swExpand W rho +\n      QatlibQuantumMeasurement.Papers.BlochWigner11.swExpand W rho'",
+        "note": "Supporting result in the formal model: swExpand_add."
+      }
+    },
+    {
+      "id": "s012",
+      "note": "Supporting result in the formal model: sw_expectation_recovery.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.sw_expectation_recovery",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem sw_expectation_recovery : ∀ {N I : ℕ} (W : Fin I → Fin N × Fin N → ℝ),\n  (∀ (a b : Fin I), QatlibQuantumMeasurement.Papers.BlochWigner11.hsPair (W a) (W b) = if a = b then 1 else 0) →\n    ∀ (rho : Fin I → ℝ) (b : Fin I),\n      QatlibQuantumMeasurement.Papers.BlochWigner11.hsPair\n          (QatlibQuantumMeasurement.Papers.BlochWigner11.swExpand W rho) (W b) =\n        rho b",
+        "note": "Supporting result in the formal model: sw_expectation_recovery."
+      }
+    },
+    {
+      "id": "s013",
+      "note": "Supporting result in the formal model: powerSpectrum_nonneg.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.powerSpectrum_nonneg",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem powerSpectrum_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] {w : ℝ},\n  0 < w → ∀ (rho : ι → ℝ), 0 ≤ QatlibQuantumMeasurement.Papers.BlochWigner11.powerSpectrum w rho",
+        "note": "Supporting result in the formal model: powerSpectrum_nonneg."
+      }
+    },
+    {
+      "id": "s014",
+      "note": "Supporting result in the formal model: powerSpectrum_zero.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.powerSpectrum_zero",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem powerSpectrum_zero : ∀ {ι : Type u_1} [inst : Fintype ι] (w : ℝ),\n  (QatlibQuantumMeasurement.Papers.BlochWigner11.powerSpectrum w fun x => 0) = 0",
+        "note": "Supporting result in the formal model: powerSpectrum_zero."
+      }
+    },
+    {
+      "id": "s015",
+      "note": "Supporting result in the formal model: damp_zero_alpha.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.damp_zero_alpha",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem damp_zero_alpha : ∀ (k : ℕ), QatlibQuantumMeasurement.Papers.BlochWigner11.damp 0 k = 1",
+        "note": "Supporting result in the formal model: damp_zero_alpha."
+      }
+    },
+    {
+      "id": "s016",
+      "note": "Supporting result in the formal model: damp_zero_mode.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.damp_zero_mode",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem damp_zero_mode : ∀ (alpha : ℝ), QatlibQuantumMeasurement.Papers.BlochWigner11.damp alpha 0 = 1",
+        "note": "Supporting result in the formal model: damp_zero_mode."
+      }
+    },
+    {
+      "id": "s017",
+      "note": "Supporting result in the formal model: damp_mul.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.damp_mul",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem damp_mul : ∀ (alpha beta : ℝ) (k : ℕ),\n  QatlibQuantumMeasurement.Papers.BlochWigner11.damp alpha k *\n      QatlibQuantumMeasurement.Papers.BlochWigner11.damp beta k =\n    QatlibQuantumMeasurement.Papers.BlochWigner11.damp (alpha + beta) k",
+        "note": "Supporting result in the formal model: damp_mul."
+      }
+    },
+    {
+      "id": "s018",
+      "note": "Supporting result in the formal model: damp_pos.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.damp_pos",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem damp_pos : ∀ (alpha : ℝ) (k : ℕ), 0 < QatlibQuantumMeasurement.Papers.BlochWigner11.damp alpha k",
+        "note": "Supporting result in the formal model: damp_pos."
+      }
+    },
+    {
+      "id": "s019",
+      "note": "Supporting result in the formal model: damp_le_one.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.damp_le_one",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem damp_le_one : ∀ {alpha : ℝ}, 0 ≤ alpha → ∀ (k : ℕ), QatlibQuantumMeasurement.Papers.BlochWigner11.damp alpha k ≤ 1",
+        "note": "Supporting result in the formal model: damp_le_one."
+      }
+    },
+    {
+      "id": "s020",
+      "note": "Supporting result in the formal model: damp_dampingExponent.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.damp_dampingExponent",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem damp_dampingExponent : ∀ (sigmaN sigmaOmega : ℝ) (j k : ℕ),\n  QatlibQuantumMeasurement.Papers.BlochWigner11.damp\n      (QatlibQuantumMeasurement.Papers.BlochWigner11.dampingExponent sigmaN sigmaOmega j) k =\n    QatlibQuantumMeasurement.Papers.BlochWigner11.damp (sigmaN ^ 2 / (2 * ↑j * (2 * ↑j - 1))) k *\n      QatlibQuantumMeasurement.Papers.BlochWigner11.damp (sigmaOmega ^ 2 / 4) k",
+        "note": "Supporting result in the formal model: damp_dampingExponent."
+      }
+    },
+    {
+      "id": "s021",
+      "note": "Supporting result in the formal model: assembledWigner_one.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.assembledWigner_one",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem assembledWigner_one : ∀ {M : ℕ} (c : Fin M → ℝ),\n  ∑ n, c n = 1 → (QatlibQuantumMeasurement.Papers.BlochWigner11.assembledWigner c fun x => 1) = 1",
+        "note": "Supporting result in the formal model: assembledWigner_one."
+      }
+    },
+    {
+      "id": "s022",
+      "note": "Supporting result in the formal model: assembledWigner_add.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.assembledWigner_add",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem assembledWigner_add : ∀ {M : ℕ} (c Xi Xi' : Fin M → ℝ),\n  (QatlibQuantumMeasurement.Papers.BlochWigner11.assembledWigner c fun n => Xi n + Xi' n) =\n    QatlibQuantumMeasurement.Papers.BlochWigner11.assembledWigner c Xi +\n      QatlibQuantumMeasurement.Papers.BlochWigner11.assembledWigner c Xi'",
+        "note": "Supporting result in the formal model: assembledWigner_add."
+      }
+    },
+    {
+      "id": "s023",
+      "note": "Supporting result in the formal model: cosEta_comm.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.cosEta_comm",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem cosEta_comm : ∀ (theta phi thetan phin : ℝ),\n  QatlibQuantumMeasurement.Papers.BlochWigner11.cosEta theta phi thetan phin =\n    QatlibQuantumMeasurement.Papers.BlochWigner11.cosEta thetan phin theta phi",
+        "note": "Supporting result in the formal model: cosEta_comm."
+      }
+    },
+    {
+      "id": "s024",
+      "note": "Supporting result in the formal model: cosEta_self.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.cosEta_self",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem cosEta_self : ∀ (theta phi : ℝ), QatlibQuantumMeasurement.Papers.BlochWigner11.cosEta theta phi theta phi = 1",
+        "note": "Supporting result in the formal model: cosEta_self."
+      }
+    },
+    {
+      "id": "s025",
+      "note": "Supporting result in the formal model: xiContribution_add.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.xiContribution_add",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem xiContribution_add : ∀ (j : ℕ) (t t' : ℕ → ℝ) (P : ℕ → ℝ → ℝ) (x : ℝ),\n  QatlibQuantumMeasurement.Papers.BlochWigner11.xiContribution j (fun k => t k + t' k) P x =\n    QatlibQuantumMeasurement.Papers.BlochWigner11.xiContribution j t P x +\n      QatlibQuantumMeasurement.Papers.BlochWigner11.xiContribution j t' P x",
+        "note": "Supporting result in the formal model: xiContribution_add."
+      }
+    },
+    {
+      "id": "s026",
+      "note": "Supporting result in the formal model: xiContribution_zero.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.xiContribution_zero",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem xiContribution_zero : ∀ (j : ℕ) (P : ℕ → ℝ → ℝ) (x : ℝ), QatlibQuantumMeasurement.Papers.BlochWigner11.xiContribution j (fun x => 0) P x = 0",
+        "note": "Supporting result in the formal model: xiContribution_zero."
+      }
+    },
+    {
+      "id": "s027",
+      "note": "Supporting result in the formal model: xiContribution_normalization.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BlochWigner11.xiContribution_normalization",
+        "module": "QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner",
+        "statement": "theorem xiContribution_normalization : √(4 * Real.pi) * (√(4 * Real.pi))⁻¹ = 1",
+        "note": "Supporting result in the formal model: xiContribution_normalization."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed-source identity, claim boundaries, FQNs, modules and compiled signatures were reviewed. Wave09C01Consumer with proof applications for all 24 papers passed locally at Lean commit 8108a738c083daaec85b5e35c8c63d1f7e0e09d1. The full joint candidate Verify is pending."
+  }
+}
