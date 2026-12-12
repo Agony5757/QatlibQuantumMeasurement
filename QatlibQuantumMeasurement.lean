@@ -58,6 +58,8 @@ public import QatlibQuantumMeasurement.Papers.DeBurgh08.TetraEffects
 public import QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti
 public import QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer
 public import QatlibQuantumMeasurement.Papers.DeltaQuench19.Postselection
+public import QatlibQuantumMeasurement.Papers.DerkaFinite97.AngularDesign
+public import QatlibQuantumMeasurement.Papers.DerkaFinite97.MeanFidelity
 public import QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability
 public import QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle
 public import QatlibQuantumMeasurement.Papers.DispPhoton09.DisplacedPhoton
