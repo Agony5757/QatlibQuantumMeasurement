@@ -1,0 +1,196 @@
+"""List the selected C01 originals or retrieve their exact PDFs."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from urllib.request import Request, urlopen
+
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = ROOT / "workflow"
+MANIFEST = WORKFLOW / "c01-wave13-paper-sources.json"
+CLI_VERSION = "0.34.0"
+ARXIV_WORK = r"(?:[0-9]{4}\.[0-9]{4,5}|[A-Za-z][A-Za-z0-9.-]*/[0-9]{7})"
+SHA256 = r"[0-9a-f]{64}"
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def check_paper_record(paper, published):
+    paper_id = paper["paper_id"]
+    path = ROOT / "metadata" / "papers" / f"{paper_id}.json"
+    if not path.is_file() and paper_id not in published:
+        return
+    record = load(path)
+    source = paper["source"]
+    original = record["source"]
+    edition = source["versioned_arxiv_id"]
+    if (
+        record["id"] != paper_id
+        or record["title"] != paper["title"]
+        or record["arxiv_id"] != paper["arxiv_id"]
+        or record["arxiv_id"] + original["version"] != edition
+        or original["url"] not in {source["url"], f"https://arxiv.org/abs/{edition}"}
+        or original["sha256"] != source["sha256"]
+    ):
+        raise ValueError(f"{paper_id}: selected source disagrees with the Metadata Paper")
+
+
+def roster():
+    manifest = load(MANIFEST)
+    if manifest["schema_version"] != 1 or manifest["track"] != "C01" or manifest["wave"] != 13:
+        raise ValueError(f"{MANIFEST.name}: expected schema version 1 and C01 Wave 13")
+    papers = manifest["papers"]
+    if not isinstance(papers, list) or not papers:
+        raise ValueError(f"{MANIFEST.name}: expected a nonempty selected paper list")
+
+    admitted = load(WORKFLOW / "c01-frozen-roster.json")["admitted"]
+    index = ROOT / "metadata" / "papers.json"
+    published = set(load(index)) if index.is_file() else set()
+    score_paths = (WORKFLOW / "source-reviews").glob("C01-Wave13-*-score.json")
+    scores = {row["paper_id"]: row["source_sha256"] for row in map(load, score_paths)}
+    ids, works, registry_ids = set(), set(), set()
+    for paper in papers:
+        paper_id = paper["paper_id"]
+        work = paper["arxiv_id"]
+        registry_id = paper["qatlas_id"]
+        source = paper["source"]
+        edition = source["versioned_arxiv_id"]
+        digest = source["sha256"]
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", paper_id) or not re.fullmatch(ARXIV_WORK, work):
+            raise ValueError(f"invalid Paper or arXiv ID: {paper_id}, {work}")
+        if not re.fullmatch(r"qa_[a-z0-9]+", registry_id):
+            raise ValueError(f"{paper_id}: invalid QAtlas work ID")
+        if not paper["title"].strip() or not paper["source_target"].strip():
+            raise ValueError(f"{paper_id}: missing title or source locator")
+        if not re.fullmatch(re.escape(work) + r"v[1-9][0-9]*", edition):
+            raise ValueError(f"{paper_id}: expected an explicit arXiv edition of {work}")
+        if source["url"] != f"https://arxiv.org/pdf/{edition}" or not re.fullmatch(SHA256, digest):
+            raise ValueError(f"{paper_id}: invalid fixed PDF URL or SHA-256")
+        if paper_id in ids or work in works or registry_id in registry_ids:
+            raise ValueError(f"{paper_id}: duplicate Paper, arXiv work or QAtlas ID")
+        ids.add(paper_id)
+        works.add(work)
+        registry_ids.add(registry_id)
+        frozen = admitted.get(work)
+        if frozen is None or (
+            frozen["arxiv_work_id"], frozen["title"], frozen["version"], frozen["source_sha256"]
+        ) != (work, paper["title"], edition, digest):
+            raise ValueError(f"{paper_id}: source does not match the admitted C01 work")
+        if paper_id in scores and scores[paper_id] != digest:
+            raise ValueError(f"{paper_id}: source disagrees with the Wave 13 review digest")
+        check_paper_record(paper, published)
+
+    if scores and set(scores) != ids:
+        difference = sorted(ids ^ scores.keys())
+        raise ValueError(f"selected Paper IDs differ from Wave 13 source reviews: {difference}")
+    return papers
+
+
+def pdf_digest(path):
+    with path.open("rb") as stream:
+        if stream.read(5) != b"%PDF-":
+            raise ValueError(f"{path.name}: invalid PDF header")
+        stream.seek(0)
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def verify_pdf(path, expected):
+    received = pdf_digest(path)
+    if received != expected:
+        raise ValueError(f"PDF SHA-256 mismatch: expected {expected}, received {received}")
+
+
+def fetch(paper, directory):
+    source = paper["source"]
+    edition, expected = source["versioned_arxiv_id"], source["sha256"]
+    filename = edition.replace("/", "__") + ".pdf"
+    target = directory / filename
+    if target.is_file():
+        try:
+            if pdf_digest(target) == expected:
+                print(f"verified existing {edition} PDF {expected}", flush=True)
+                return
+        except ValueError:
+            pass
+
+    method = "qatlas parser"
+    with TemporaryDirectory(dir=directory) as tmp:
+        candidate = Path(tmp) / filename
+        try:
+            subprocess.run(["qatlas", "parser", edition, "-o", tmp], check=True, timeout=120)
+            verify_pdf(candidate, expected)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f"{edition}: qatlas parser verification failed ({exc}); trying {source['url']}",
+                  file=sys.stderr, flush=True)
+            method = "fixed arXiv URL"
+            request = Request(source["url"], headers={"User-Agent": "QatlibQuantumMeasurement-paper-sources/1.0"})
+            with urlopen(request, timeout=60) as response, candidate.open("wb") as output:
+                shutil.copyfileobj(response, output)
+            verify_pdf(candidate, expected)
+        candidate.replace(target)
+    print(f"verified downloaded {edition} PDF {expected} via {method}", flush=True)
+
+
+def download(papers, directory):
+    version = subprocess.check_output(["qatlas", "--version"], text=True, timeout=15).strip()
+    if version != f"qatlas {CLI_VERSION}":
+        raise ValueError(f"expected qatlas-cli=={CLI_VERSION}, found {version}")
+    directory.mkdir(parents=True, exist_ok=True)
+    failures = []
+    for paper in papers:
+        edition = paper["source"]["versioned_arxiv_id"]
+        try:
+            fetch(paper, directory)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            failures.append(edition)
+            print(f"failed {edition}: {exc}", file=sys.stderr, flush=True)
+    if failures:
+        raise ValueError(f"{len(failures)}/{len(papers)} editions failed: {', '.join(failures)}")
+
+
+def check_registry(papers):
+    for paper in papers:
+        registry_id = paper["qatlas_id"]
+        command = ["qatlas", "paper", "get", "metadata", registry_id, "--quiet-notes"]
+        entry = json.loads(subprocess.check_output(command, timeout=45))
+        if (entry["paper_id"], entry["arxiv_id"]) != (registry_id, paper["arxiv_id"]):
+            raise ValueError(f"{paper['paper_id']}: QAtlas registry identity mismatch")
+        print(paper["paper_id"], entry["paper_id"], entry["arxiv_id"], entry["title"], sep="\t")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--list", action="store_true", help="check and list the selected originals")
+    modes.add_argument("--download", metavar="DIR", type=Path, help="retrieve the frozen PDFs into DIR")
+    modes.add_argument("--check-registry", action="store_true", help="check work IDs with a QAtlas login")
+    args = parser.parse_args()
+    try:
+        papers = roster()
+        if args.list:
+            print("Paper ID\tQAtlas ID\tarXiv edition\tSHA-256\tTitle\tPDF URL\tReading locator")
+            for paper in papers:
+                source = paper["source"]
+                print(
+                    paper["paper_id"], paper["qatlas_id"], source["versioned_arxiv_id"],
+                    source["sha256"], paper["title"], source["url"], paper["source_target"], sep="\t",
+                )
+        elif args.check_registry:
+            check_registry(papers)
+        else:
+            download(papers, args.download)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+        parser.exit(1, f"Paper source check failed: {exc}\n")
+
+
+if __name__ == "__main__":
+    main()
