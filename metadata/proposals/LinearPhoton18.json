@@ -1,0 +1,138 @@
+{
+  "paper_id": "1806.02436v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1806.02436v1",
+    "sha256": "b9b7c96e63a96b49214671a316a71684b6848d706753f8d6049c30fe7bdcd0c3"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 3, Eq. (3), and pp. 9–11, Appendices B.3 and C.1, two-mode highest-rank phase map",
+      "statement": "In the two-mode phase-coefficient system from Appendix C.1, the polar-response-weighted phase rows encode the centered frequencies from −N to N. Full column rank of this map requires at least 2N+1 phase configurations.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LinearPhoton18.phase_row_bound",
+          "module": "QatlibQuantumMeasurement.Papers.LinearPhoton18.TwoModePhases",
+          "statement": "theorem phase_row_bound : ∀ {N R : ℕ} (nodes : Fin R → ℂ) (response : QatlibQuantumMeasurement.Papers.LinearPhoton18.Band N → ℂ),\n  Function.Injective ⇑(QatlibQuantumMeasurement.Papers.LinearPhoton18.phaseMatrix nodes response).mulVecLin →\n    2 * N + 1 ≤ R",
+          "note": "In the two-mode phase-coefficient system from Appendix C.1, the polar-response-weighted phase rows encode the centered frequencies from −N to N. Full column rank of this map requires at least 2N+1 phase configurations."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 9–11, Eqs. (B26)–(B28) and the phase inversion in Appendix C.1",
+      "statement": "The source's equally spaced 2N+1 phases yield an invertible centered coefficient matrix at each fixed polar setting with nonzero column responses. Applying its inverse recovers the coefficients exactly.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LinearPhoton18.sourceNodes_eq_exp",
+          "module": "QatlibQuantumMeasurement.Papers.LinearPhoton18.TwoModePhases",
+          "statement": "theorem sourceNodes_eq_exp : ∀ (N : ℕ) (i : QatlibQuantumMeasurement.Papers.LinearPhoton18.Band N),\n  QatlibQuantumMeasurement.Papers.LinearPhoton18.sourceNodes N i =\n    Complex.exp (↑(2 * Real.pi * ↑↑i / (2 * ↑N + 1)) * Complex.I)",
+          "note": "The phase nodes are `exp(i φⱼ)` at the actual angles of Eq. (B28)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LinearPhoton18.phaseMatrix_det_ne_zero",
+          "module": "QatlibQuantumMeasurement.Papers.LinearPhoton18.TwoModePhases",
+          "statement": "theorem phaseMatrix_det_ne_zero : ∀ (N : ℕ) (response : QatlibQuantumMeasurement.Papers.LinearPhoton18.Band N → ℂ),\n  (∀ (i : QatlibQuantumMeasurement.Papers.LinearPhoton18.Band N), response i ≠ 0) →\n    (QatlibQuantumMeasurement.Papers.LinearPhoton18.phaseMatrix\n          (QatlibQuantumMeasurement.Papers.LinearPhoton18.sourceNodes N) response).det ≠\n      0",
+          "note": "The Eq. (B28) phase grid gives full column rank for each collection of nonzero\nangular column responses. This proves the finite inversion step at a fixed admissible tilt."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LinearPhoton18.reconstruct_phase_coefficients",
+          "module": "QatlibQuantumMeasurement.Papers.LinearPhoton18.TwoModePhases",
+          "statement": "theorem reconstruct_phase_coefficients : ∀ (N : ℕ) (response coeff : QatlibQuantumMeasurement.Papers.LinearPhoton18.Band N → ℂ),\n  (∀ (i : QatlibQuantumMeasurement.Papers.LinearPhoton18.Band N), response i ≠ 0) →\n    have A :=\n      QatlibQuantumMeasurement.Papers.LinearPhoton18.phaseMatrix\n        (QatlibQuantumMeasurement.Papers.LinearPhoton18.sourceNodes N) response;\n    A⁻¹.mulVec (A.mulVec coeff) = coeff",
+          "note": "Applying the inverse of the actual phase matrix recovers every centered coefficient."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 3, Eq. (5), and p. 4, Fig. 2, lower-bound curve for two input modes",
+      "statement": "For two occupied modes and positive photon number, the stated one-configuration dimension inequality of Eq. (5) is equivalent to having at least four output modes.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LinearPhoton18.ancillary_row_count_iff",
+          "module": "QatlibQuantumMeasurement.Papers.LinearPhoton18.TwoModePhases",
+          "statement": "theorem ancillary_row_count_iff : ∀ {N P : ℕ}, 0 < N → 2 ≤ P → (2 * N + 1 ≤ (N + P - 2).choose N ↔ 4 ≤ P)",
+          "note": "For two occupied modes and positive photon number, the stated one-configuration dimension inequality of Eq. (5) is equivalent to having at least four output modes."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF p. 2, Eq. (2) and Fig. 1, p. 3, Eq. (5), and p. 4, Fig. 2, one-photon two-input-mode instance",
+      "statement": "A single four-mode linear-optical configuration with two ancillary vacuum inputs can reconstruct a one-photon state on two occupied modes from its photon-count probabilities.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LinearPhoton18.interferometer_unitary",
+          "module": "QatlibQuantumMeasurement.Papers.LinearPhoton18.VacuumInterferometer",
+          "statement": "theorem interferometer_unitary : QatlibQuantumMeasurement.Papers.LinearPhoton18.interferometer *\n    Matrix.conjTranspose QatlibQuantumMeasurement.Papers.LinearPhoton18.interferometer =\n  1",
+          "note": "The completed four-mode transfer is unitary on the full one-photon space."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LinearPhoton18.photonCount_coordinates",
+          "module": "QatlibQuantumMeasurement.Papers.LinearPhoton18.VacuumInterferometer",
+          "statement": "theorem photonCount_coordinates : ∀ (p x y : ℝ),\n  QatlibQuantumMeasurement.Papers.LinearPhoton18.photonCount\n        (QatlibQuantumMeasurement.Papers.LinearPhoton18.qubitState p x y) 0 =\n      1 / 4 + x / 2 ∧\n    QatlibQuantumMeasurement.Papers.LinearPhoton18.photonCount\n          (QatlibQuantumMeasurement.Papers.LinearPhoton18.qubitState p x y) 1 =\n        1 / 4 - y / 2 ∧\n      QatlibQuantumMeasurement.Papers.LinearPhoton18.photonCount\n          (QatlibQuantumMeasurement.Papers.LinearPhoton18.qubitState p x y) 3 =\n        p / 4",
+          "note": "Three actual photon-counting outputs determine the three independent state coordinates."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LinearPhoton18.reconstructQubit_photonCount",
+          "module": "QatlibQuantumMeasurement.Papers.LinearPhoton18.VacuumInterferometer",
+          "statement": "theorem reconstructQubit_photonCount : ∀ (p x y : ℝ),\n  QatlibQuantumMeasurement.Papers.LinearPhoton18.reconstructQubit\n      (QatlibQuantumMeasurement.Papers.LinearPhoton18.photonCount\n        (QatlibQuantumMeasurement.Papers.LinearPhoton18.qubitState p x y)) =\n    QatlibQuantumMeasurement.Papers.LinearPhoton18.qubitState p x y",
+          "note": "One configuration with two ancillary vacuum modes gives exact reconstruction."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LinearPhoton18.reconstructQubit_of_hermitian",
+          "module": "QatlibQuantumMeasurement.Papers.LinearPhoton18.VacuumInterferometer",
+          "statement": "theorem reconstructQubit_of_hermitian : ∀ (ρ : QatlibQuantumMeasurement.Papers.LinearPhoton18.Qubit),\n  Matrix.IsHermitian ρ →\n    Matrix.trace ρ = 1 →\n      QatlibQuantumMeasurement.Papers.LinearPhoton18.reconstructQubit\n          (QatlibQuantumMeasurement.Papers.LinearPhoton18.photonCount ρ) =\n        ρ",
+          "note": "The fixed interferometer reconstructs every trace-one Hermitian input, including every\none-photon density operator on the two occupied modes."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 2–3, Theorem 1 and Eqs. (1)–(2), and p. 9, Appendix B.1",
+      "statement": "Verify the general multiphoton representation, permanent and Born coefficients, the weighted unitary 2N-design recovery, and the finite design-size bound.",
+      "status": "open",
+      "gap": "The checked probability model is for one photon and the direct phase inversion is a finite coefficient calculation. The higher-photon representations and design-based recovery remain open.",
+      "lean": []
+    },
+    {
+      "id": "c006",
+      "locator": "PDF p. 3, Theorem 2, Eqs. (3)–(4), and pp. 9–10, Appendices B.2 and C",
+      "statement": "Verify the general representation and tensor-restriction arguments giving the minimum setting bounds for an arbitrary number of modes and photons, and full two-mode optical reconstruction at the stated phase settings.",
+      "status": "open",
+      "gap": "The phase inversion assumes nonzero polar responses and given centered coefficients. The general tensor decomposition, projection multiplicities, and link from those coefficients to the full optical data remain open.",
+      "lean": []
+    },
+    {
+      "id": "c007",
+      "locator": "PDF pp. 3–4, Eqs. (5)–(7) and Fig. 2, general vacuum-ancilla and asymptotic comparisons",
+      "statement": "Verify general single-setting reconstruction with extra vacuum modes and the stated asymptotic number of outputs in the different photon-to-mode regimes.",
+      "status": "open",
+      "gap": "The two-mode row-count threshold and one-photon four-output demonstration are checked. Higher-photon physical saturation, general settings and asymptotic scaling remain open.",
+      "lean": []
+    },
+    {
+      "id": "c008",
+      "locator": "PDF pp. 3–4, Implementation using random interferometers, Fig. 2 and Conclusion",
+      "statement": "Verify typicality and setting-count saturation for Haar-random optical configurations, including the empirical comparisons with extra vacuum modes.",
+      "status": "open",
+      "gap": "The fixed finite phase grid and the explicit four-mode unitary are deterministic constructions. Haar sampling, its rank guarantees, and quantitative comparisons remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48928029365 at candidate db762986fcd470343c6bce0531febcc1990468cc passed Lean build, lint, axiom audit, ordinary consumers, proposal schema and compiled FQN/module checks, and Metadata publication artifact 16597397656. The fixed-source and exact signature comparison uses Lean commit e4b741a16742a7ffe5f02e84c9ef2d47e4222b22."
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "paper_id": "1707.08465v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1707.08465v1",
+    "sha256": "43c5bba66855dd8299678837b44747ec57b6dade550df1f7bfe6dede64a16342"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 3, Result 1 Eq. (4), and p. 11, Appendix A",
+      "statement": "Recover each rank-j spherical component from its surface inner product with the normalized rotated axial harmonic at the sample direction.",
+      "status": "open",
+      "gap": "The checked statements give the finite matrix part of the sampling method. Spherical harmonics, their weighted integral, and the rotation covariance used in Result 1 remain open.",
+      "lean": []
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 3, Result 2 Eqs. (5)–(6), p. 7, Table III, and p. 12, Appendix B",
+      "statement": "For the three bilinear axial tensors of two spin-half particles in Table III, the rotated Hilbert–Schmidt sample and its state-expectation form give the same value with the source rank normalization.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WignerMulti17.axial_adjoint",
+          "module": "QatlibQuantumMeasurement.Papers.WignerMulti17.BilinearSampling",
+          "statement": "theorem axial_adjoint : ∀ (j : Fin 3),\n  Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.WignerMulti17.axial j) =\n    QatlibQuantumMeasurement.Papers.WignerMulti17.axial j",
+          "note": "The two-spin axial tensors are Hermitian, as required for Result 2's expectation form."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WignerMulti17.axialSample_eq_hilbertSchmidt",
+          "module": "QatlibQuantumMeasurement.Papers.WignerMulti17.BilinearSampling",
+          "statement": "theorem axialSample_eq_hilbertSchmidt : ∀ (j : Fin 3) (β α : ℝ) (A : QatlibQuantumMeasurement.Papers.WignerMulti17.TwoSpin),\n  QatlibQuantumMeasurement.Papers.WignerMulti17.axialSample j β α A =\n    ↑(QatlibQuantumMeasurement.Papers.WignerMulti17.sphericalScale j) *\n      ((QatlibQuantumMeasurement.Papers.WignerMulti17.conjugate\n              (QatlibQuantumMeasurement.Papers.WignerMulti17.commonRotation β α)\n              (QatlibQuantumMeasurement.Papers.WignerMulti17.axial j)).conjTranspose *\n          A).trace",
+          "note": "For the axial operators of Table III, Eqs. (5) and (6) have the same trace value."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 7, Eq. (11), p. 11, Table V, and p. 12, Appendix D",
+      "statement": "The five distinct source Cartesian detector pairs for two spins are realized by the stated local quarter-turns. Each pulse takes the listed Cartesian term to the corresponding operator with a single transverse factor.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WignerMulti17.readoutPulse_unitary",
+          "module": "QatlibQuantumMeasurement.Papers.WignerMulti17.SpinRotation",
+          "statement": "theorem readoutPulse_unitary : ∀ (k : Fin 5),\n  Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.WignerMulti17.readoutPulse k) *\n      QatlibQuantumMeasurement.Papers.WignerMulti17.readoutPulse k =\n    1",
+          "note": "The detector pulses are unitary on the full two-spin space."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WignerMulti17.conjugate_readout",
+          "module": "QatlibQuantumMeasurement.Papers.WignerMulti17.SpinRotation",
+          "statement": "theorem conjugate_readout : ∀ (k : Fin 5),\n  QatlibQuantumMeasurement.Papers.WignerMulti17.conjugate (QatlibQuantumMeasurement.Papers.WignerMulti17.readoutPulse k)\n      (QatlibQuantumMeasurement.Papers.WignerMulti17.cartesianTerm k) =\n    QatlibQuantumMeasurement.Papers.WignerMulti17.measurableTerm k",
+          "note": "Eq. (11) holds for the five displayed two-spin Cartesian detection pairs in Table V."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 7–8, Result 3 Eqs. (10)–(14), p. 7, Table III, and pp. 11–12, Table V and Appendix C",
+      "statement": "For each of the two-spin bilinear axial ranks 0, 1 and 2 and all sample angles, the source-normalized axial trace equals the Table III weighted sum of Table V transverse expectation values in the common inverse-rotated and individually detector-rotated state.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WignerMulti17.trace_detectorState",
+          "module": "QatlibQuantumMeasurement.Papers.WignerMulti17.BilinearSampling",
+          "statement": "theorem trace_detectorState : ∀ (β α : ℝ) (ρ : QatlibQuantumMeasurement.Papers.WignerMulti17.TwoSpin) (k : Fin 5),\n  (QatlibQuantumMeasurement.Papers.WignerMulti17.detectorState β α ρ k *\n        QatlibQuantumMeasurement.Papers.WignerMulti17.measurableTerm k).trace =\n    (QatlibQuantumMeasurement.Papers.WignerMulti17.inverseRotatedState β α ρ *\n        QatlibQuantumMeasurement.Papers.WignerMulti17.cartesianTerm k).trace",
+          "note": "A Table V readout on its post-pulse state yields the corresponding Cartesian\nexpectation on the state after the common inverse rotation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WignerMulti17.axialSample_eq_detectedSample",
+          "module": "QatlibQuantumMeasurement.Papers.WignerMulti17.BilinearSampling",
+          "statement": "theorem axialSample_eq_detectedSample : ∀ (j : Fin 3) (β α : ℝ) (ρ : QatlibQuantumMeasurement.Papers.WignerMulti17.TwoSpin),\n  QatlibQuantumMeasurement.Papers.WignerMulti17.axialSample j β α ρ =\n    QatlibQuantumMeasurement.Papers.WignerMulti17.detectedSample j β α ρ",
+          "note": "For every pair of angles, Result 3 gives the same sample as the rotated axial\nmeasurement of Result 2 on each actual two-spin bilinear tensor in Table III."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 2–3, Eqs. (2)–(6), and p. 12, Appendix B",
+      "statement": "Verify the general rank-resolved DROPS correspondence between arbitrary multi-spin operators and spherical harmonics, including rotational covariance and isolation of the selected label by the inner product.",
+      "status": "open",
+      "gap": "The present source binding establishes trace identities for the concrete two-spin bilinear operators. The general covariant tensor–harmonic mapping and arbitrary labels remain open.",
+      "lean": []
+    },
+    {
+      "id": "c006",
+      "locator": "PDF pp. 7–9, Result 3 and Fig. 9, and pp. 11–12, Tables IV–V and Appendix D",
+      "statement": "Verify the remaining pulse preparation and readout sequences for the linear and trilinear sectors and the stated common pulse implementation.",
+      "status": "open",
+      "gap": "The checked local quarter-turns implement the five bilinear detection pairs. The initial NMR preparation sequences, the other sectors, and the pulse-level implementation of the entire acquisition protocol remain open.",
+      "lean": []
+    },
+    {
+      "id": "c007",
+      "locator": "PDF p. 8, Eq. (15), and pp. 9–10, Figs. 9–10 and experimental errors",
+      "statement": "Verify temporal averaging for non-Hermitian operators and reconstruction of the displayed experimental droplet plots from the acquired data.",
+      "status": "open",
+      "gap": "Scope is limited to exact operator expectations. Experimental readouts, temporal averaging and error data remain open.",
+      "lean": []
+    },
+    {
+      "id": "c008",
+      "locator": "PDF pp. 9–11, Fig. 9 and Sections VIII B and IX",
+      "statement": "Verify the angular-grid acquisition budget with its nested labels, ranks, detection settings and temporal repeats, and its stated acquisition and relaxation times.",
+      "status": "open",
+      "gap": "The checked Eq. (12) fixes the algebraic readouts at a given angle. The grid-level measurement budget, timing and optimization remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "The five Cartesian terms used in the two-spin detector scheme are Hermitian.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.WignerMulti17.cartesianTerm_adjoint",
+        "module": "QatlibQuantumMeasurement.Papers.WignerMulti17.SpinRotation",
+        "statement": "theorem cartesianTerm_adjoint : ∀ (k : Fin 5),\n  Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.WignerMulti17.cartesianTerm k) =\n    QatlibQuantumMeasurement.Papers.WignerMulti17.cartesianTerm k",
+        "note": "The five Cartesian terms used in the two-spin detector scheme are Hermitian."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "The simultaneous angular rotation on the actual two-qubit space is unitary.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.WignerMulti17.commonRotation_unitary",
+        "module": "QatlibQuantumMeasurement.Papers.WignerMulti17.SpinRotation",
+        "statement": "theorem commonRotation_unitary : ∀ (β α : ℝ),\n  Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.WignerMulti17.commonRotation β α) *\n      QatlibQuantumMeasurement.Papers.WignerMulti17.commonRotation β α =\n    1",
+        "note": "The simultaneous angular rotation on the actual two-qubit space is unitary."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Each closed-form local pulse is unitary.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.WignerMulti17.rotation_unitary",
+        "module": "QatlibQuantumMeasurement.Papers.WignerMulti17.SpinRotation",
+        "statement": "theorem rotation_unitary : ∀ (a : QatlibQuantumMeasurement.Papers.WignerMulti17.Axis) (θ : ℝ),\n  Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.WignerMulti17.rotation a θ) *\n      QatlibQuantumMeasurement.Papers.WignerMulti17.rotation a θ =\n    1",
+        "note": "Each closed-form local pulse is unitary."
+      }
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48928029365 at candidate db762986fcd470343c6bce0531febcc1990468cc passed Lean build, lint, axiom audit, ordinary consumers, proposal schema and compiled FQN/module checks, and Metadata publication artifact 16597397656. The fixed-source and exact signature comparison uses Lean commit e4b741a16742a7ffe5f02e84c9ef2d47e4222b22."
+  }
+}

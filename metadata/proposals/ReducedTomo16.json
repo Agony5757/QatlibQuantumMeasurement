@@ -1,0 +1,72 @@
+{
+  "paper_id": "1604.02046v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1604.02046v1",
+    "sha256": "071b28b49d147fceaf3e39a4a0936621418a906e7a7d0042ecb5587ee54bfe9c"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Three classes, Class A, Eq. (1), four-qubit GHZ-type states",
+      "statement": "The two coherent GHZ branches form an actual rank-one outer product. A partial trace loses both cross-branch terms whenever the discarded labels differ. In particular opposite relative signs retain the same reduced matrix.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReducedTomo16.ghz_outer",
+          "module": "QatlibQuantumMeasurement.Papers.ReducedTomo16.MarginalAmbiguity",
+          "statement": "theorem ghz_outer : ∀ {L : Type u_1} {R : Type u_2} [inst : DecidableEq L] [inst_1 : DecidableEq R] (l₀ l₁ : L) (r₀ r₁ : R) (a b : ℂ),\n  QatlibQuantumMeasurement.Papers.ReducedTomo16.ghz l₀ l₁ r₀ r₁ a b =\n    have ψ := fun z => (if (l₀, r₀) = z then a else 0) + if (l₁, r₁) = z then b else 0;\n    Matrix.of fun i j => ψ i * star (ψ j)",
+          "note": "Class A's matrix is the coherent rank-one branch outer product."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReducedTomo16.ghz_right",
+          "module": "QatlibQuantumMeasurement.Papers.ReducedTomo16.MarginalAmbiguity",
+          "statement": "theorem ghz_right : ∀ {L : Type u_1} {R : Type u_2} [inst : Fintype R] [inst_1 : DecidableEq L] [inst_2 : DecidableEq R] (l₀ l₁ : L)\n  {r₀ r₁ : R},\n  r₀ ≠ r₁ →\n    ∀ (a b : ℂ),\n      (QatlibQuantumMeasurement.Papers.ReducedTomo16.ghz l₀ l₁ r₀ r₁ a b).traceRight =\n        (a * star a) • Matrix.single l₀ l₀ 1 + (b * star b) • Matrix.single l₁ l₁ 1",
+          "note": "The reduced state is exactly the diagonal two-branch mixture of Eq. (1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReducedTomo16.ghz_sign_hidden",
+          "module": "QatlibQuantumMeasurement.Papers.ReducedTomo16.MarginalAmbiguity",
+          "statement": "theorem ghz_sign_hidden : ∀ {L : Type u_1} {R : Type u_2} [inst : Fintype R] [inst_1 : DecidableEq L] [inst_2 : DecidableEq R] (l₀ l₁ : L)\n  {r₀ r₁ : R},\n  r₀ ≠ r₁ →\n    ∀ (a b : ℂ),\n      (QatlibQuantumMeasurement.Papers.ReducedTomo16.ghz l₀ l₁ r₀ r₁ a b).traceRight =\n        (QatlibQuantumMeasurement.Papers.ReducedTomo16.ghz l₀ l₁ r₀ r₁ a (-b)).traceRight",
+          "note": "Opposite relative signs produce identical reduced states."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Appendix C, finite separable two-particle extension",
+      "statement": "Given a finite convex decomposition into two identical density factors, the printed fourfold repeated-factor mixture is itself positive semidefinite with unit trace and recovers that two-particle reduction on the retained pair.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReducedTomo16.product_extension_marginal",
+          "module": "QatlibQuantumMeasurement.Papers.ReducedTomo16.MarginalAmbiguity",
+          "statement": "theorem product_extension_marginal : ∀ {Q : Type u_3} {S : Type u_4} [inst : Fintype Q] [inst_1 : Fintype S] (w : S → ℂ) (α : S → Matrix Q Q ℂ),\n  (∀ (k : S), (α k).trace = 1) →\n    (∑ k,\n          w k •\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (α k) (α k))\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (α k) (α k))).traceRight =\n      ∑ k, w k • Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (α k) (α k)",
+          "note": "The actual finite marginal of the four-copy separable extension in Appendix C.\nThe two-spin tensor factors in the mixture have trace one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReducedTomo16.product_extension_density",
+          "module": "QatlibQuantumMeasurement.Papers.ReducedTomo16.MarginalAmbiguity",
+          "statement": "theorem product_extension_density : ∀ {Q : Type u_3} {S : Type u_4} [inst : Fintype Q] [DecidableEq Q] [inst_2 : Fintype S] (w : S → ℝ)\n  (α : S → Matrix Q Q ℂ),\n  (∀ (k : S), (α k).PosSemidef) →\n    (∀ (k : S), (α k).trace = 1) →\n      (∀ (k : S), 0 ≤ w k) →\n        ∑ k, w k = 1 →\n          have extension :=\n            ∑ k,\n              ↑(w k) •\n                Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (α k) (α k))\n                  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (α k) (α k));\n          extension.PosSemidef ∧ extension.trace = 1",
+          "note": "The proposed four-copy extension is a density matrix for a finite\nconvex decomposition of one-spin density matrices."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Class B/C and Appendices B–C and E–F",
+      "statement": "Establish the W-family all-state uniqueness, the full UDP-but-not-UDA parameter region for four-qubit symmetric states, and the associated noise sensitivity and experimental reconstruction.",
+      "status": "open",
+      "gap": "The GHZ theorem concerns exact finite labels and the separable extension assumes a supplied finite identical-factor decomposition. The full uniqueness and separability criteria, mixedness of the reconstructed witness for all admissible parameters, and experiment are open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48928029365 at candidate db762986fcd470343c6bce0531febcc1990468cc passed Lean build, lint, axiom audit, ordinary consumers, proposal schema and compiled FQN/module checks, and Metadata publication artifact 16597397656. The fixed-source and exact signature comparison uses Lean commit e4b741a16742a7ffe5f02e84c9ef2d47e4222b22."
+  }
+}

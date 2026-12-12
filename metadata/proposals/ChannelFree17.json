@@ -1,0 +1,86 @@
+{
+  "paper_id": "1710.02296v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1710.02296v1",
+    "sha256": "64a3ed7cd0feeb13c010fb2d01b8c344eb7b7760ea57869341369a5bce00bdc7"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 2–3, Eq. (4) and Theorem after Eq. (7); pp. 9–10, Eqs. (26)–(39), restricted to M=1 and d=2",
+      "statement": "For the finite matched measure-and-prepare qubit protocol with normalized guess weights, constant fidelity 2/3 on pure single-qubit inputs forces the two-copy moment to be the symmetric projector divided by three. The necessity follows from testing only scalar input fidelities.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.fidelity_polynomial",
+          "module": "QatlibQuantumMeasurement.Papers.ChannelFree17.QubitFidelity",
+          "statement": "theorem fidelity_polynomial : ∀ {J : Type u_1} [inst : Fintype J] (w : J → ℝ) (v : J → Fin 3 → ℝ) (x : Fin 3 → ℝ),\n  QatlibQuantumMeasurement.Papers.ChannelFree17.fidelity w v x = ∑ j, w j * (1 + x ⬝ᵥ v j) ^ 2 / 2",
+          "note": "For the actual source measure-and-prepare protocol with one qubit,\nthe fidelity is the squared-overlap polynomial in the input Bloch vector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.universal_qubit_moments",
+          "module": "QatlibQuantumMeasurement.Papers.ChannelFree17.QubitFidelity",
+          "statement": "theorem universal_qubit_moments : ∀ {J : Type u_1} [inst : Fintype J] (w : J → ℝ) (v : J → Fin 3 → ℝ),\n  ∑ j, w j = 1 →\n    (∀ (x : Fin 3 → ℝ), x ⬝ᵥ x = 1 → QatlibQuantumMeasurement.Papers.ChannelFree17.fidelity w v x = 2 / 3) →\n      (∀ (i : Fin 3), QatlibQuantumMeasurement.Papers.ChannelFree17.meanCoordinate w v i = 0) ∧\n        ∀ (i k : Fin 3),\n          QatlibQuantumMeasurement.Papers.ChannelFree17.secondCoordinate w v i k = if i = k then 1 / 3 else 0",
+          "note": "In the one-input-qubit case of the source theorem, input-independent\nfidelity 2/3 fixes the first Bloch moment and every entry of the second moment.\nOnly scalar fidelities of normalized pure probes enter this proof."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.universal_qubit_css",
+          "module": "QatlibQuantumMeasurement.Papers.ChannelFree17.TwoCopyMoment",
+          "statement": "theorem universal_qubit_css : ∀ {J : Type u_1} [inst : Fintype J] (w : J → ℝ) (v : J → Fin 3 → ℝ),\n  ∑ r, w r = 1 →\n    (∀ (x : Fin 3 → ℝ), x ⬝ᵥ x = 1 → QatlibQuantumMeasurement.Papers.ChannelFree17.fidelity w v x = 2 / 3) →\n      QatlibQuantumMeasurement.Papers.ChannelFree17.twoCopyMoment w v =\n        QatlibQuantumMeasurement.Papers.ChannelFree17.symmetricTwoMoment",
+          "note": "In the source's one-input-qubit product-guess setting, the actual\ntwo-copy moment is forced to be the normalized symmetric projector."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 3, Example A, Eqs. (13)–(14), restricted to d=2; the six qubit states listed in Example B",
+      "statement": "For the uniform six Pauli eigenstate guesses, the matched one-qubit measurement is complete, the actual measure-and-prepare fidelity is 2/3 at every pure input, and the ensemble is a two-copy CSS.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.sixPauliEffectsComplete",
+          "module": "QatlibQuantumMeasurement.Papers.ChannelFree17.PauliProtocol",
+          "statement": "theorem sixPauliEffectsComplete : ∑ j,\n    (1 / 3) •\n      QatlibQuantumMeasurement.Papers.ChannelFree17.qubit (QatlibQuantumMeasurement.Papers.ChannelFree17.sixGuesses j) =\n  1",
+          "note": "The source's three qubit Pauli bases, mixed uniformly, define a\ncomplete physical one-copy measurement."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.sixPauliUniversal",
+          "module": "QatlibQuantumMeasurement.Papers.ChannelFree17.PauliProtocol",
+          "statement": "theorem sixPauliUniversal : ∀ (x : Fin 3 → ℝ),\n  x ⬝ᵥ x = 1 →\n    QatlibQuantumMeasurement.Papers.ChannelFree17.fidelity QatlibQuantumMeasurement.Papers.ChannelFree17.sixWeights\n        QatlibQuantumMeasurement.Papers.ChannelFree17.sixGuesses x =\n      2 / 3",
+          "note": "Actual measure-and-prepare fidelity on every pure input for the\nuniform six-state qubit ensemble used in the source examples."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ChannelFree17.sixPauliTwoCopyMoment",
+          "module": "QatlibQuantumMeasurement.Papers.ChannelFree17.PauliProtocol",
+          "statement": "theorem sixPauliTwoCopyMoment : QatlibQuantumMeasurement.Papers.ChannelFree17.twoCopyMoment QatlibQuantumMeasurement.Papers.ChannelFree17.sixWeights\n    QatlibQuantumMeasurement.Papers.ChannelFree17.sixGuesses =\n  QatlibQuantumMeasurement.Papers.ChannelFree17.symmetricTwoMoment",
+          "note": "The explicit Pauli ensemble has precisely the required two-copy\nsymmetric moment, using the scalar-fidelity necessity direction."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 2–3, Theorem after Eq. (7) and Eqs. (8)–(12); pp. 9–10, Eqs. (26)–(39)",
+      "statement": "Extend the optimal average and universal fidelity characterizations and the symmetric moment necessity to general pure-copy count M and dimension d, including the full class of measurements.",
+      "status": "open",
+      "lean": [],
+      "gap": "The scalar-fidelity proof applies to one identical input qubit in the matched product-guess class. Arbitrary dimension, copy count and POVM optimality remain open."
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 3–4, Examples A–B, Eqs. (13)–(17), and final discussion of finite CSS construction",
+      "statement": "Establish the prime-dimensional MUB and two-input-qubit three-copy constructions and the general finite resource and reconstruction claims for the measure-broadcast-prepare protocol.",
+      "status": "open",
+      "lean": [],
+      "gap": "The one-qubit six-state ensemble is verified. Generic prime-dimensional constructions, Example B at M=2, and general finite-design resources remain open."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48928029365 at candidate db762986fcd470343c6bce0531febcc1990468cc passed Lean build, lint, axiom audit, ordinary consumers, proposal schema and compiled FQN/module checks, and Metadata publication artifact 16597397656. The fixed-source and exact signature comparison uses Lean commit e4b741a16742a7ffe5f02e84c9ef2d47e4222b22."
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "paper_id": "1412.0686v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1412.0686v1",
+    "sha256": "ae2d8b7bed422ac9129b22c8663ba45be71704e5993009755f58210830a2ef02"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 4, Sec. II, Eq. (4) and following SVD update paragraph",
+      "statement": "For a stationary environment Γ equal to N S M†, where N and M are unitary and S is diagonal with nonnegative singular values, the updated disentangler U = M N† maximizes Re tr(UΓ). The optimal value is the sum of the singular values.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CriticalMERA14.frozenObjective_update",
+          "module": "QatlibQuantumMeasurement.Papers.CriticalMERA14.FrozenEnvironment",
+          "statement": "theorem frozenObjective_update : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (Γ : Matrix n n ℂ) (N M : ↥𝐔[n]) (s : n → ℝ),\n  Γ = (↑N * Matrix.diagonal fun i => ↑(s i)) * (↑M).conjTranspose →\n    QatlibQuantumMeasurement.Papers.CriticalMERA14.frozenObjective Γ\n        (QatlibQuantumMeasurement.Papers.CriticalMERA14.svdUpdate N M) =\n      ∑ i, s i",
+          "note": "For a frozen environment with a supplied SVD, the update achieves the\nsum of the singular values in the source's linearized objective."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CriticalMERA14.frozenObjective_le_update",
+          "module": "QatlibQuantumMeasurement.Papers.CriticalMERA14.FrozenEnvironment",
+          "statement": "theorem frozenObjective_le_update : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (Γ : Matrix n n ℂ) (N M : ↥𝐔[n]) (s : n → ℝ),\n  Γ = (↑N * Matrix.diagonal fun i => ↑(s i)) * (↑M).conjTranspose →\n    (∀ (i : n), 0 ≤ s i) →\n      ∀ (U : ↥𝐔[n]),\n        QatlibQuantumMeasurement.Papers.CriticalMERA14.frozenObjective Γ U ≤\n          QatlibQuantumMeasurement.Papers.CriticalMERA14.frozenObjective Γ\n            (QatlibQuantumMeasurement.Papers.CriticalMERA14.svdUpdate N M)",
+          "note": "The Eq. (4) frozen-environment SVD step is optimal over every unitary\ngate. The environment is held fixed on both sides of this inequality."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 12, Sec. V, Eq. (39); p. 15, Appendix A.1, Lemma A.1 and Eq. (A17)",
+      "statement": "For sequential unitary layers and normalized states retained by truncation, reconstruct by the reverse unitary circuit from the final retained state. Any unitary-invariant distance satisfying the triangle inequality is bounded by the sum of its per-layer truncation distances. The same result holds for the source trace distance, half the matrix trace norm of the state difference.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CriticalMERA14.layer_distance_certificate",
+          "module": "QatlibQuantumMeasurement.Papers.CriticalMERA14.LayerCertificate",
+          "statement": "theorem layer_distance_certificate : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (d : Matrix n n ℂ → Matrix n n ℂ → ℝ),\n  (∀ (A : Matrix n n ℂ), d A A = 0) →\n    (∀ (A B C : Matrix n n ℂ), d A C ≤ d A B + d B C) →\n      (∀ (U : ↥𝐔[n]) (A B : Matrix n n ℂ),\n          d ((QatlibQuantumMeasurement.Papers.CriticalMERA14.layerConjugation U) A)\n              ((QatlibQuantumMeasurement.Papers.CriticalMERA14.layerConjugation U) B) =\n            d A B) →\n        ∀ (initial : Matrix n n ℂ) (layers : List (↥𝐔[n] × Matrix n n ℂ)),\n          d initial (QatlibQuantumMeasurement.Papers.CriticalMERA14.reconstructed initial layers) ≤\n            QatlibQuantumMeasurement.Papers.CriticalMERA14.errorBudget d initial layers",
+          "note": "Lemma A.1 / Eq. (A17). The actual unitary-layer reconstruction is bounded\nby the sum of its local state changes for any unitary-invariant distance."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CriticalMERA14.trace_distance_certificate",
+          "module": "QatlibQuantumMeasurement.Papers.CriticalMERA14.LayerCertificate",
+          "statement": "theorem trace_distance_certificate : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (initial : Matrix n n ℂ)\n  (layers : List (↥𝐔[n] × Matrix n n ℂ)),\n  QatlibQuantumMeasurement.Papers.CriticalMERA14.stateDistance initial\n      (QatlibQuantumMeasurement.Papers.CriticalMERA14.reconstructed initial layers) ≤\n    QatlibQuantumMeasurement.Papers.CriticalMERA14.errorBudget\n      QatlibQuantumMeasurement.Papers.CriticalMERA14.stateDistance initial layers",
+          "note": "Trace distance itself gives the a posteriori MERA reconstruction bound\nin Eq. (39), for any finite list of the actual unitary and truncation layers."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 5–6, Sec. III, Eqs. (9)–(12) and (16)–(22)",
+      "statement": "On exact kept-subspace support, the ascending rectangular compression is dual to the embedded state for expectation values. An ascending eigen-observable with coefficient 1/a has gain a in its reconstructed expectation. A factor a² in the positive measurement count exactly restores precision when the standard error is proportional to the inverse square root of that count.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CriticalMERA14.ascending_expectation",
+          "module": "QatlibQuantumMeasurement.Papers.CriticalMERA14.AscendingOverhead",
+          "statement": "theorem ascending_expectation : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] (K : Matrix m n ℂ) (ρ : Matrix m m ℂ)\n  (O : Matrix n n ℂ),\n  (QatlibQuantumMeasurement.Papers.CriticalMERA14.stateOnSupport K ρ * O).trace =\n    (ρ * QatlibQuantumMeasurement.Papers.CriticalMERA14.ascend K O).trace",
+          "note": "Cyclicity gives the ascending expectation-value rule of Eqs. (9)–(12)\nfor an actually supported state."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CriticalMERA14.ascending_eigen_expectation",
+          "module": "QatlibQuantumMeasurement.Papers.CriticalMERA14.AscendingOverhead",
+          "statement": "theorem ascending_eigen_expectation : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] (K : Matrix m n ℂ) (ρ : Matrix m m ℂ)\n  (O : Matrix n n ℂ) (O' : Matrix m m ℂ) (a : ℝ),\n  a ≠ 0 →\n    QatlibQuantumMeasurement.Papers.CriticalMERA14.ascend K O = (↑a)⁻¹ • O' →\n      (ρ * O').trace.re = a * (QatlibQuantumMeasurement.Papers.CriticalMERA14.stateOnSupport K ρ * O).trace.re",
+          "note": "On an ascending eigen-observable with coefficient 1/a, Eq. (17)\nmultiplies the original expectation by a, which is √λ in the source."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CriticalMERA14.shot_multiplier",
+          "module": "QatlibQuantumMeasurement.Papers.CriticalMERA14.AscendingOverhead",
+          "statement": "theorem shot_multiplier : ∀ (scale a shots : ℝ),\n  0 < a →\n    0 < shots →\n      a * QatlibQuantumMeasurement.Papers.CriticalMERA14.shotError scale (a ^ 2 * shots) =\n        QatlibQuantumMeasurement.Papers.CriticalMERA14.shotError scale shots",
+          "note": "The exact increase prescribed by Eq. (22) restores precision for\na positive gain a and positive original sample size under that error law."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "PDF p. 12, Sec. V, Eqs. (40)–(42), including the appendix derivations of the two terms",
+      "statement": "Bound the two contributions due to discarded spectral weight and deviations between reconstructed and ideal layer states, and obtain the full a posteriori certificate from observed inputs.",
+      "status": "open",
+      "lean": [],
+      "gap": "The layerwise trace-distance certificate does not evaluate its local summands from measured data. The discarded-eigenvalue and reconstruction-deviation bounds of Eqs. (41)–(42) remain open."
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 6–7, Sec. III B, paragraphs after Eq. (22), and pp. 9–12, Sec. IV",
+      "statement": "Establish covariance and resource accounting for non-eigenvector and multisite observables, including the claimed polynomial overhead across layers and the critical Ising and XX estimates.",
+      "status": "open",
+      "lean": [],
+      "gap": "The eigen-observable gain is verified under exact support and the error law is a model premise. Covariance, multisite and size scaling and the 16/24-qubit estimates remain open."
+    },
+    {
+      "id": "c006",
+      "locator": "PDF pp. 3–5, Secs. I B and II, Eqs. (1)–(6) and Fig. 5",
+      "statement": "Connect the finite disentangler updates to the full nonlinear objective and the actual sweep procedure, and reproduce the numerical results for random representable and perturbed MERA states.",
+      "status": "open",
+      "lean": [],
+      "gap": "The linear frozen environment is optimized exactly. A new environment depends on the previous gate; this theorem leaves its nonlinear sweep behavior and reported numerical convergence open."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48928029365 at candidate db762986fcd470343c6bce0531febcc1990468cc passed Lean build, lint, axiom audit, ordinary consumers, proposal schema and compiled FQN/module checks, and Metadata publication artifact 16597397656. The fixed-source and exact signature comparison uses Lean commit e4b741a16742a7ffe5f02e84c9ef2d47e4222b22."
+  }
+}
