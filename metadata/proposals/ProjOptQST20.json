@@ -1,0 +1,97 @@
+{
+  "paper_id": "2012.14494v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2012.14494v1",
+    "sha256": "3b349fcf32431885fe699b2d8824b1ea618aa3c87be5c1587d321bd53b6b43fa"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 5, Eq. (1) and centered-projector definition",
+      "statement": "Let P be a rank-l orthogonal projector on C^n for n > 0 and let Q = P − (l/n)I. Then Q has trace zero and Tr(Q†Q) = l − l²/n.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.trace_center",
+          "module": "QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap",
+          "statement": "theorem trace_center : ∀ {n : ℕ} [NeZero n] (P : Matrix (Fin n) (Fin n) ℂ) (l : ℕ),\n  P.IsHermitian → P * P = P → P.rank = l → (QatlibQuantumMeasurement.Papers.ProjOptQST20.centered P l).trace = 0",
+          "note": "Subtracting the trace component gives a trace-zero operator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.center_norm_sq",
+          "module": "QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap",
+          "statement": "theorem center_norm_sq : ∀ {n : ℕ} [NeZero n] (P : Matrix (Fin n) (Fin n) ℂ) (l : ℕ),\n  P.IsHermitian →\n    P * P = P →\n      P.rank = l →\n        ((QatlibQuantumMeasurement.Papers.ProjOptQST20.centered P l).conjTranspose *\n              QatlibQuantumMeasurement.Papers.ProjOptQST20.centered P l).trace =\n          ↑l - ↑l ^ 2 / ↑n",
+          "note": "The squared Hilbert–Schmidt norm of a centered rank-`l` projector is\n`l - l^2/n`, the diagonal Gram entry used in Eq. (1)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 5, Eqs. (3)–(4) and mutually unbiased subspaces paragraph",
+      "statement": "For rank-l orthogonal projectors P and P′ on C^n for n > 0, the trace pairing of their centered matrices vanishes exactly when Tr(PP′) = l²/n. In that case the squared chordal distance l − Re Tr(P†P′) equals l(n−l)/n and specializes to n/4 when 2l = n.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.center_overlap",
+          "module": "QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap",
+          "statement": "theorem center_overlap : ∀ {n : ℕ} [NeZero n] (P Q : Matrix (Fin n) (Fin n) ℂ) (l : ℕ),\n  P.IsHermitian →\n    P * P = P →\n      P.rank = l →\n        Q.IsHermitian →\n          Q * Q = Q →\n            Q.rank = l →\n              ((QatlibQuantumMeasurement.Papers.ProjOptQST20.centered P l).conjTranspose *\n                    QatlibQuantumMeasurement.Papers.ProjOptQST20.centered Q l).trace =\n                (P * Q).trace - ↑l ^ 2 / ↑n",
+          "note": "Centering two projectors of the same rank subtracts `l^2/n` from their\nHilbert–Schmidt trace pairing."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.orth_iff",
+          "module": "QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap",
+          "statement": "theorem orth_iff : ∀ {n : ℕ} [NeZero n] (P Q : Matrix (Fin n) (Fin n) ℂ) (l : ℕ),\n  P.IsHermitian →\n    P * P = P →\n      P.rank = l →\n        Q.IsHermitian →\n          Q * Q = Q →\n            Q.rank = l →\n              (((QatlibQuantumMeasurement.Papers.ProjOptQST20.centered P l).conjTranspose *\n                      QatlibQuantumMeasurement.Papers.ProjOptQST20.centered Q l).trace =\n                  0 ↔\n                (P * Q).trace = ↑l ^ 2 / ↑n)",
+          "note": "Centered projectors are Hilbert–Schmidt orthogonal exactly when their\nuncentered trace overlap is the mutual-unbiasedness value used in Eq. (3)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.chordal_eq",
+          "module": "QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap",
+          "statement": "theorem chordal_eq : ∀ {n : ℕ} [NeZero n] (P Q : Matrix (Fin n) (Fin n) ℂ) (l : ℕ),\n  P.IsHermitian →\n    P * P = P →\n      P.rank = l →\n        Q.IsHermitian →\n          Q * Q = Q →\n            Q.rank = l →\n              ((QatlibQuantumMeasurement.Papers.ProjOptQST20.centered P l).conjTranspose *\n                      QatlibQuantumMeasurement.Papers.ProjOptQST20.centered Q l).trace =\n                  0 →\n                QatlibQuantumMeasurement.Papers.ProjOptQST20.chordalSq P Q l = ↑l * (↑n - ↑l) / ↑n",
+          "note": "For centered orthogonal projectors the chordal distance has the value in\nEq. (3). This is the pairwise identity used for the subspace construction."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.chordal_half",
+          "module": "QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap",
+          "statement": "theorem chordal_half : ∀ {n : ℕ} [NeZero n] (P Q : Matrix (Fin n) (Fin n) ℂ) (l : ℕ),\n  P.IsHermitian →\n    P * P = P →\n      P.rank = l →\n        Q.IsHermitian →\n          Q * Q = Q →\n            Q.rank = l →\n              ((QatlibQuantumMeasurement.Papers.ProjOptQST20.centered P l).conjTranspose *\n                      QatlibQuantumMeasurement.Papers.ProjOptQST20.centered Q l).trace =\n                  0 →\n                2 * l = n → QatlibQuantumMeasurement.Papers.ProjOptQST20.chordalSq P Q l = ↑n / 4",
+          "note": "At half dimension the pairwise value in Eq. (3) reduces to Eq. (4)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 3 and 5, quality as volume and Eq. (2)",
+      "statement": "For a quorum of n²−1 same-rank projectors, the volume of the centered Gram parallelepiped is at most (l(1−l/n))^((n²−1)/2), with equality precisely for pairwise Hilbert–Schmidt orthogonality.",
+      "status": "open",
+      "lean": [],
+      "gap": "The Gram determinant volume bound and its equality criterion still require formalization."
+    },
+    {
+      "id": "c004",
+      "locator": "PDF p. 5, half-dimensional packing, imported constructions, and Section E",
+      "statement": "Determine when a half-dimensional measurement quorum attaining the orthoplex value exists and relate it to a maximal packing and higher-rank designs. The article also reports numerical optimized quorums.",
+      "status": "open",
+      "lean": [],
+      "gap": "Packing existence, the imported design constructions, and numerical optimization results remain outside the proved pairwise identities."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Hermitian idempotence implies trace equals rank via the spectrum in {0,1}. This supplies the trace property used by Eq. (1).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.ProjOptQST20.trace_rank",
+        "module": "QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap",
+        "statement": "theorem trace_rank : ∀ {n : ℕ} (P : Matrix (Fin n) (Fin n) ℂ), P.IsHermitian → P * P = P → P.trace = ↑P.rank",
+        "note": "A Hermitian idempotent has trace equal to its rank, because its eigenvalues\nare the indicators of its nonzero eigenspaces."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Local scoped build, mathematical consumer, lint and axiom audit passed on Lean commit 8e19d29d1a216bf48bb16e244cdbd90d24840d26. Candidate and main GitHub Actions Verify remain pending."
+  }
+}
