@@ -1,0 +1,150 @@
+{
+  "paper_id": "2101.01442v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2101.01442v1",
+    "sha256": "578aa69dcac14f2e9b07df818644bc2bf2d626c62786dab2b885aa2ccc68aaa5"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 21–22, Appendix B, Eqs. (B1)–(B13)",
+      "statement": "Pooling L = NK single-copy (K = 1) projective measurement indicators X = (1/L) ∑_{ℓ=1}^L X_ℓ gives an unbiased and asymptotically unbiased estimator of the mean outcome probability in both deterministic-state (Scenario 1) and stochastic-state (Scenario 2) settings, with exact variances var₁{X} = (1/L²) ∑ (p_ℓ - p_ℓ²) and var₂{X} = (μ - μ²)/L, uniform upper bound 0 ≤ var{X} ≤ 1/(4L), asymptotic variance limit 0 as L → ∞, and finite-sample Chebyshev tail bound P(|X - E[X]| ≥ ε) ≤ 1/(4 L ε²).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliSeqProb_nonneg",
+          "statement": "theorem bernoulliSeqProb_nonneg : ∀ {L : ℕ} {p : Fin L → ℝ},\n  (∀ (ℓ : Fin L), 0 ≤ p ℓ ∧ p ℓ ≤ 1) →\n    ∀ (ω : Fin L → Bool), 0 ≤ QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliSeqProb p ω",
+          "note": "Appendix B Scenario 1: product Bernoulli sequence probability is nonnegative."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.sum_bernoulliSeqProb",
+          "statement": "theorem sum_bernoulliSeqProb : ∀ {L : ℕ} (p : Fin L → ℝ), ∑ ω, QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliSeqProb p ω = 1",
+          "note": "Appendix B Scenario 1: product Bernoulli sequence distribution sums to 1."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliExp_indicator",
+          "statement": "theorem bernoulliExp_indicator : ∀ {L : ℕ} (p : Fin L → ℝ) (k : Fin L),\n  (QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliExp p fun ω => if ω k = true then 1 else 0) = p k",
+          "note": "Eq. (B2): single-trial expectation E₁{X_ℓ} = P(A_k, ℓ)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliExp_indicator_mul",
+          "statement": "theorem bernoulliExp_indicator_mul : ∀ {L : ℕ} (p : Fin L → ℝ) (j k : Fin L),\n  (QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliExp p fun ω =>\n      (if ω j = true then 1 else 0) * if ω k = true then 1 else 0) =\n    if j = k then p j else p j * p k",
+          "note": "Appendix B Sec. 3: independence cross-moment E₁{X_j X_k} = p_j p_k for j ≠ k and p_j for j = k."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliExp_pooledEst",
+          "statement": "theorem bernoulliExp_pooledEst : ∀ {L : ℕ} (p : Fin L → ℝ),\n  QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliExp p QatlibQuantumMeasurement.Papers.SinglePrep21.pooledEst =\n    (∑ ℓ, p ℓ) / ↑L",
+          "note": "Eq. (B3): exact finite-L pooled expectation E₁{X} = (1/L) ∑ P(A_k, ℓ)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario1_asymptotic_unbiased",
+          "statement": "theorem scenario1_asymptotic_unbiased : ∀ (p : ℕ → ℝ) (pbar : ℝ),\n  Filter.Tendsto (fun L => (∑ ℓ, p ↑ℓ) / ↑L) Filter.atTop (nhds pbar) →\n    Filter.Tendsto\n      (fun L =>\n        QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliExp (fun ℓ => p ↑ℓ)\n          QatlibQuantumMeasurement.Papers.SinglePrep21.pooledEst)\n      Filter.atTop (nhds pbar)",
+          "note": "Eq. (B6): asymptotic unbiasedness lim_{L→∞} E₁{X} = lim (1/L) ∑ P(A_k, ℓ)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario1_variance_eq",
+          "statement": "theorem scenario1_variance_eq : ∀ {L : ℕ},\n  0 < L →\n    ∀ (p : Fin L → ℝ),\n      (QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliExp p fun ω =>\n          (QatlibQuantumMeasurement.Papers.SinglePrep21.pooledEst ω - (∑ ℓ, p ℓ) / ↑L) ^ 2) =\n        (∑ ℓ, (p ℓ - p ℓ ^ 2)) / ↑L ^ 2",
+          "note": "Eqs. (B7)–(B8): exact Scenario 1 variance var₁{X} = (1/L²) ∑ (p_ℓ - p_ℓ²)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario1_variance_bounds",
+          "statement": "theorem scenario1_variance_bounds : ∀ {L : ℕ},\n  0 < L →\n    ∀ {p : Fin L → ℝ},\n      (∀ (ℓ : Fin L), 0 ≤ p ℓ ∧ p ℓ ≤ 1) →\n        (0 ≤\n            QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliExp p fun ω =>\n              (QatlibQuantumMeasurement.Papers.SinglePrep21.pooledEst ω - (∑ ℓ, p ℓ) / ↑L) ^ 2) ∧\n          (QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliExp p fun ω =>\n              (QatlibQuantumMeasurement.Papers.SinglePrep21.pooledEst ω - (∑ ℓ, p ℓ) / ↑L) ^ 2) ≤\n            1 / (4 * ↑L)",
+          "note": "Eq. (B9): uniform finite-L variance bound 0 ≤ var₁{X} ≤ 1/(4L)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario1_variance_tendsto_zero",
+          "statement": "theorem scenario1_variance_tendsto_zero : ∀ (p : ℕ → ℝ),\n  (∀ (n : ℕ), 0 ≤ p n ∧ p n ≤ 1) →\n    Filter.Tendsto\n      (fun L =>\n        QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliExp (fun ℓ => p ↑ℓ) fun ω =>\n          (QatlibQuantumMeasurement.Papers.SinglePrep21.pooledEst ω - (∑ ℓ, p ↑ℓ) / ↑L) ^ 2)\n      Filter.atTop (nhds 0)",
+          "note": "Eq. (B12): asymptotic variance convergence lim_{L→∞} var₁{X} = 0."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario1_chebyshev_sample_bound",
+          "statement": "theorem scenario1_chebyshev_sample_bound : ∀ {L : ℕ},\n  0 < L →\n    ∀ {p : Fin L → ℝ},\n      (∀ (ℓ : Fin L), 0 ≤ p ℓ ∧ p ℓ ≤ 1) →\n        ∀ {ε : ℝ},\n          0 < ε →\n            (∑ ω,\n                if ε ≤ |QatlibQuantumMeasurement.Papers.SinglePrep21.pooledEst ω - (∑ ℓ, p ℓ) / ↑L| then\n                  QatlibQuantumMeasurement.Papers.SinglePrep21.bernoulliSeqProb p ω\n                else 0) ≤\n              1 / (4 * ↑L * ε ^ 2)",
+          "note": "Finite-sample Chebyshev concentration P(|X - E₁{X}| ≥ ε) ≤ 1/(4 L ε²) giving L = O(1/(ε² δ)) sample complexity."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario2_unbiased",
+          "statement": "theorem scenario2_unbiased : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) {L : ℕ},\n  0 < L →\n    ∀ (X : Fin L → Ω → ℝ) (μ : ℝ),\n      (∀ (ℓ : Fin L), MeasureTheory.Integrable (X ℓ) P) →\n        (∀ (ℓ : Fin L), ∫ (ω : Ω), X ℓ ω ∂P = μ) → ∫ (ω : Ω), (∑ ℓ, X ℓ ω) / ↑L ∂P = μ",
+          "note": "Eqs. (B4)–(B5): exact finite-L unbiasedness E₂{X} = E{P(A_k)} on general probability spaces."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario2_variance_eq",
+          "statement": "theorem scenario2_variance_eq : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]\n  {L : ℕ},\n  0 < L →\n    ∀ (X : Fin L → Ω → ℝ) (μ : ℝ),\n      (∀ (ℓ : Fin L) (ω : Ω), X ℓ ω = 0 ∨ X ℓ ω = 1) →\n        (∀ (ℓ : Fin L), MeasureTheory.Integrable (X ℓ) P) →\n          (∀ (j k : Fin L), MeasureTheory.Integrable (fun ω => X j ω * X k ω) P) →\n            (∀ (ℓ : Fin L), ∫ (ω : Ω), X ℓ ω ∂P = μ) →\n              (∀ (j k : Fin L), j ≠ k → ∫ (ω : Ω), X j ω * X k ω ∂P = μ * μ) →\n                ∫ (ω : Ω), ((∑ ℓ, X ℓ ω) / ↑L - μ) ^ 2 ∂P = (μ - μ ^ 2) / ↑L",
+          "note": "Eqs. (B7), (B10): exact Scenario 2 variance var₂{X} = (μ - μ²)/L for uncorrelated 0/1 indicators."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario2_variance_bounds",
+          "statement": "theorem scenario2_variance_bounds : ∀ {L : ℕ}, 0 < L → ∀ {μ : ℝ}, 0 ≤ μ → μ ≤ 1 → 0 ≤ (μ - μ ^ 2) / ↑L ∧ (μ - μ ^ 2) / ↑L ≤ 1 / (4 * ↑L)",
+          "note": "Eq. (B11): uniform finite-L variance bound 0 ≤ var₂{X} ≤ 1/(4L)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.scenario2_variance_tendsto_zero",
+          "statement": "theorem scenario2_variance_tendsto_zero : ∀ {μ : ℝ}, Filter.Tendsto (fun L => (μ - μ ^ 2) / ↑L) Filter.atTop (nhds 0)",
+          "note": "Eq. (B13): asymptotic variance convergence lim_{L→∞} var₂{X} = 0."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 10–11, Sec. IV B 1, Eqs. (24)–(28), and pp. 24–25, Appendix D, Eqs. (D2)–(D7)",
+      "statement": "Under ideal error-free phase determinations, the two J_xy arithmetic estimate grids with steps ħ π / τ₁₁ and ħ π / τ₁₂ intersect uniquely at J_xy iff τ₁₂/τ₁₁ is irrational (and admit infinitely many aliases for rational ratios); on bounded parameter intervals, choosing τ₁₂/τ₁₁ = (2M+1)/(2M) (respectively τ₂₂/τ₂₁ = (2M+1)/(2M)) enforces a strict minimum desynchronization gap ≥ ħ π / ((2M+1) τ₁₁) for J_xy and ≥ 2 ħ π / ((2M+1) τ₂₁) for J_z across all nonzero offsets with |Δk₁| ≤ M.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.jxy_irrational_grid_unique",
+          "statement": "theorem jxy_irrational_grid_unique : ∀ {Jxy ħ τ₁₁ τ₁₂ : ℝ},\n  0 < ħ →\n    0 < τ₁₁ →\n      0 < τ₁₂ →\n        Irrational (τ₁₂ / τ₁₁) →\n          ∀ (Δk₁ Δk₂ : ℤ),\n            QatlibQuantumMeasurement.Papers.SinglePrep21.jxyGrid Jxy ħ τ₁₁ 0 Δk₁ =\n                QatlibQuantumMeasurement.Papers.SinglePrep21.jxyGrid Jxy ħ τ₁₂ 0 Δk₂ ↔\n              Δk₁ = 0 ∧ Δk₂ = 0",
+          "note": "Sec. IV B 1, Eqs. (24)–(28): irrational measurement-time ratio τ₁₂/τ₁₁ uniquely identifies J_xy as the sole common grid point."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.jxy_rational_grid_nonunique",
+          "statement": "theorem jxy_rational_grid_nonunique : ∀ {Jxy ħ τ₁₁ τ₁₂ : ℝ},\n  τ₁₁ ≠ 0 →\n    τ₁₂ ≠ 0 →\n      ∀ {a b : ℤ},\n        b ≠ 0 →\n          τ₁₂ / τ₁₁ = ↑a / ↑b →\n            ∀ (m : ℤ),\n              QatlibQuantumMeasurement.Papers.SinglePrep21.jxyGrid Jxy ħ τ₁₁ 0 (m * b) =\n                QatlibQuantumMeasurement.Papers.SinglePrep21.jxyGrid Jxy ħ τ₁₂ 0 (m * a)",
+          "note": "Sec. IV B 1, Eqs. (24)–(28): rational time ratio τ₁₂/τ₁₁ = a/b produces infinitely many colliding grid aliases."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.jxy_bounded_desync_gap",
+          "statement": "theorem jxy_bounded_desync_gap : ∀ {Jxy ħ τ₁₁ τ₁₂ : ℝ} {M : ℕ},\n  1 ≤ M →\n    0 < ħ →\n      0 < τ₁₁ →\n        τ₁₂ = ↑(2 * M + 1) / ↑(2 * M) * τ₁₁ →\n          ∀ {Δk₁ Δk₂ : ℤ},\n            |Δk₁| ≤ ↑M →\n              Δk₁ ≠ 0 ∨ Δk₂ ≠ 0 →\n                ħ * Real.pi / (↑(2 * M + 1) * τ₁₁) ≤\n                  |QatlibQuantumMeasurement.Papers.SinglePrep21.jxyGrid Jxy ħ τ₁₁ 0 Δk₁ -\n                      QatlibQuantumMeasurement.Papers.SinglePrep21.jxyGrid Jxy ħ τ₁₂ 0 Δk₂|",
+          "note": "Appendix D, Eqs. (D2)–(D3): bounded-interval rational ratio (2M+1)/(2M) guarantees minimum non-zero grid spacing ≥ ħ π / ((2M+1) τ₁₁) for J_xy."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation",
+          "fqn": "QatlibQuantumMeasurement.Papers.SinglePrep21.jz_bounded_desync_gap",
+          "statement": "theorem jz_bounded_desync_gap : ∀ {Jz ħ τ₂₁ τ₂₂ : ℝ} {M : ℕ},\n  1 ≤ M →\n    0 < ħ →\n      0 < τ₂₁ →\n        τ₂₂ = ↑(2 * M + 1) / ↑(2 * M) * τ₂₁ →\n          ∀ {Δk₁ Δk₂ : ℤ},\n            |Δk₁| ≤ ↑M →\n              Δk₁ ≠ 0 ∨ Δk₂ ≠ 0 →\n                2 * ħ * Real.pi / (↑(2 * M + 1) * τ₂₁) ≤\n                  |QatlibQuantumMeasurement.Papers.SinglePrep21.jzGrid Jz ħ τ₂₁ 0 0 Δk₁ -\n                      QatlibQuantumMeasurement.Papers.SinglePrep21.jzGrid Jz ħ τ₂₂ 0 0 Δk₂|",
+          "note": "Appendix D, Eqs. (D4)–(D7): bounded-interval rational ratio (2M+1)/(2M) guarantees minimum non-zero grid spacing ≥ 2 ħ π / ((2M+1) τ₂₁) for J_z."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 7–15 and 22–26, Secs. III–V and Appendices C & E",
+      "statement": "Explicit two-spin cylindrical-symmetry Heisenberg unitary matrix derivation (Appendix C, Eqs. C1–C9 summarizing prior work), finite-sample noisy phase-inversion error analysis for BHPE/BQPT/BQSS/BQSR, and numerical single-preparation vs. multi-preparation accuracy comparisons (Sec. IV B 2 and Sec. V).",
+      "status": "open",
+      "gap": "Two-spin Heisenberg unitary matrix derivations summarized from prior work (Appendix C), noisy finite-sample phase-inversion error bounds, and numerical single- vs. multi-preparation accuracy experiments (Sec. IV B 2 & Sec. V) remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "Candidate Verify run 49003894485 (artifact 16630835441) and inventory-receipt run 49003894479 passed on candidate commit f54b9d7ddce71fe172b5ae8f6e98ae00afe9a8b7 (Lean evidence snapshot 649accc777cf620c544afdf313a501fc71f8dcad)."
+  }
+}

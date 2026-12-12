@@ -1,0 +1,237 @@
+{
+  "paper_id": "1710.05779v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1710.05779v1",
+    "sha256": "1b65ce125de942d787ee2d7f705f2fa0153a8fb75e34c871151bdc4ce02ab07d"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 1–2 and 6, Main Eqs. (1)–(3) and Supplemental Material Eqs. (1)–(4)",
+      "statement": "Within the first-order weak-interaction expansion ρ_tw = ρ_I ⊗ ρ_AB + i g [(Π_I ⊗ A ⊗ I), (ρ_I ⊗ ρ_AB)], pure-state amplitudes are proportional to projector weak values ψ_k = √d ⟨b₀|ψ⟩ ⟨Π_k⟩_w (Eq. 1 up to scalar normalization), and post-selection on π_I^v alone (Set 1) yields Bob's normalized first-order state and exact expectation ⟨B⟩_f^{Im} = ⟨B⟩_in + 2 g Im⟨Π_I⟩_w (Tr((A ⊗ I)ρ_AB)⟨B⟩_in - Tr((A ⊗ B)ρ_AB)) (Main Eq. 3, SM Eqs. 1–4), recovering Im⟨Π_I⟩_w whenever the denominator is nonzero.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.pureAmp_eq_sqrt_mul_weakValue",
+          "statement": "theorem pureAmp_eq_sqrt_mul_weakValue : ∀ {d : ℕ},\n  0 < d →\n    ∀ (ψ b₀ : Fin d → ℂ),\n      (∀ (k : Fin d), b₀ k = (↑√↑d)⁻¹) →\n        ∑ j, star (b₀ j) * ψ j ≠ 0 →\n          ∀ (k : Fin d),\n            ψ k = (↑√↑d * ∑ j, star (b₀ j) * ψ j) * QatlibQuantumMeasurement.Papers.WeakTrans17.pureProjWeakValue b₀ ψ k",
+          "note": "Eq. (1): exact pure-state amplitude recovery ψ_k = √d ⟨b₀|ψ⟩ ⟨Π_k⟩_w."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.weakInteractFirstOrder_eq_commutator",
+          "statement": "theorem weakInteractFirstOrder_eq_commutator : ∀ {ιI : Type u_1} {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιI] [inst_1 : Fintype ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (g : ℝ) (PI ρI : Matrix ιI ιI ℂ) (A : Matrix ιA ιA ℂ) (ρAB : Matrix (ιA × ιB) (ιA × ιB) ℂ),\n  QatlibQuantumMeasurement.Papers.WeakTrans17.weakInteractFirstOrder g PI ρI A ρAB =\n    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρI ρAB +\n      (Complex.I * ↑g) •\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) PI (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1) *\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρI ρAB -\n          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρI ρAB *\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) PI (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1))",
+          "note": "p. 2: exact commutator identity ρ_tw = ρ_I ⊗ ρ_AB + i g [(Π_I ⊗ A ⊗ I), (ρ_I ⊗ ρ_AB)]."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceIA_kronecker",
+          "statement": "theorem ptraceIA_kronecker : ∀ {ιI : Type u_1} {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιI] [inst_1 : Fintype ιA] (X : Matrix ιI ιI ℂ)\n  (Y : Matrix (ιA × ιB) (ιA × ιB) ℂ),\n  QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceIA (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X Y) =\n    X.trace • QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA Y",
+          "note": "Partial trace over (I, A) of X ⊗ Y equals Tr(X) • Tr_A(Y)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA_kronecker",
+          "statement": "theorem ptraceA_kronecker : ∀ {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιA] (X : Matrix ιA ιA ℂ) (Y : Matrix ιB ιB ℂ),\n  QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X Y) = X.trace • Y",
+          "note": "Partial trace over A of X ⊗ Y equals Tr(X) • Y."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.trace_ptraceA",
+          "statement": "theorem trace_ptraceA : ∀ {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιA] [inst_1 : Fintype ιB] (M : Matrix (ιA × ιB) (ιA × ιB) ℂ),\n  (QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA M).trace = M.trace",
+          "note": "Trace preservation Tr(Tr_A(M)) = Tr(M)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.trace_mul_ptraceA",
+          "statement": "theorem trace_mul_ptraceA : ∀ {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιA] [inst_1 : Fintype ιB] [inst_2 : DecidableEq ιA]\n  (B : Matrix ιB ιB ℂ) (M : Matrix (ιA × ιB) (ιA × ιB) ℂ),\n  (B * QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA M).trace =\n    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 B * M).trace",
+          "note": "Trace duality Tr(B Tr_A(M)) = Tr((I ⊗ B) M)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA_mul_kron_one",
+          "statement": "theorem ptraceA_mul_kron_one : ∀ {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιA] [inst_1 : Fintype ιB] [inst_2 : DecidableEq ιB]\n  (A : Matrix ιA ιA ℂ) (ρAB : Matrix (ιA × ιB) (ιA × ιB) ℂ),\n  QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA (ρAB * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1) =\n    QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB)",
+          "note": "SM p. 6: cyclic partial-trace identity Tr_A(ρ_AB (A ⊗ I)) = Tr_A((A ⊗ I) ρ_AB)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.star_trace_three_hermitian",
+          "statement": "theorem star_trace_three_hermitian : ∀ {ιI : Type u_1} [inst : Fintype ιI] {X Y Z : Matrix ιI ιI ℂ},\n  X.IsHermitian → Y.IsHermitian → Z.IsHermitian → star (X * Y * Z).trace = (X * Z * Y).trace",
+          "note": "Hermitian trace conjugation (Tr(X Y Z))* = Tr(X Z Y)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.star_trace_two_hermitian",
+          "statement": "theorem star_trace_two_hermitian : ∀ {ιI : Type u_1} [inst : Fintype ιI] {X Y : Matrix ιI ιI ℂ},\n  X.IsHermitian → Y.IsHermitian → star (X * Y).trace = (X * Y).trace",
+          "note": "Hermitian trace reality (Tr(X Y))* = Tr(X Y)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.set1_unnormalized_bob_state",
+          "statement": "theorem set1_unnormalized_bob_state : ∀ {ιI : Type u_1} {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιI] [inst_1 : Fintype ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιA] [inst_4 : DecidableEq ιB] (g : ℝ) {πI PI ρI : Matrix ιI ιI ℂ},\n  πI.IsHermitian →\n    PI.IsHermitian →\n      ρI.IsHermitian →\n        (πI * ρI).trace ≠ 0 →\n          ∀ (A : Matrix ιA ιA ℂ) (ρAB : Matrix (ιA × ιB) (ιA × ιB) ℂ),\n            QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceIA\n                (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πI 1 *\n                  QatlibQuantumMeasurement.Papers.WeakTrans17.weakInteractFirstOrder g PI ρI A ρAB) =\n              (πI * ρI).trace •\n                (QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA ρAB -\n                  ↑(2 * g * (QatlibQuantumMeasurement.Papers.WeakTrans17.weakValue πI PI ρI).im) •\n                    QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA\n                      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB))",
+          "note": "SM Eq. (1): exact unnormalized Set 1 Bob state ρ_B^{un,1}."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.set1BobStateFirstOrder_norm_remainder",
+          "statement": "theorem set1BobStateFirstOrder_norm_remainder : ∀ {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιA] [inst_1 : Fintype ιB] [inst_2 : DecidableEq ιB] (g wIm : ℝ)\n  (A : Matrix ιA ιA ℂ) (ρAB : Matrix (ιA × ιB) (ιA × ιB) ℂ),\n  (1 - ↑(2 * g * wIm) * (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB).trace) •\n      QatlibQuantumMeasurement.Papers.WeakTrans17.set1BobStateFirstOrder g wIm A ρAB =\n    QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA ρAB -\n        ↑(2 * g * wIm) •\n          QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB) -\n      (↑(2 * g * wIm) ^ 2 * (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB).trace) •\n        ((Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB).trace •\n            QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA ρAB -\n          QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB))",
+          "note": "SM Eq. (3): exact O(g²) remainder of first-order Set 1 normalization."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.set1_bob_expectation_and_eq3",
+          "statement": "theorem set1_bob_expectation_and_eq3 : ∀ {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιA] [inst_1 : Fintype ιB] [DecidableEq ιA] [inst_3 : DecidableEq ιB]\n  (g wIm : ℝ) (A : Matrix ιA ιA ℂ) (B : Matrix ιB ιB ℂ) (ρAB : Matrix (ιA × ιB) (ιA × ιB) ℂ),\n  (B * QatlibQuantumMeasurement.Papers.WeakTrans17.set1BobStateFirstOrder g wIm A ρAB).trace =\n    (B * QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA ρAB).trace +\n      ↑(2 * g * wIm) *\n        ((Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB).trace *\n            (B * QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA ρAB).trace -\n          (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B * ρAB).trace)",
+          "note": "Main Eq. (3) & SM Eq. (4): exact first-order Set 1 expectation ⟨B⟩_f^{Im}."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.eq3_im_weakValue_recovery",
+          "statement": "theorem eq3_im_weakValue_recovery : ∀ {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιA] [inst_1 : Fintype ιB] [DecidableEq ιA] [inst_3 : DecidableEq ιB]\n  {g wIm : ℝ} (A : Matrix ιA ιA ℂ) (B : Matrix ιB ιB ℂ) (ρAB : Matrix (ιA × ιB) (ιA × ιB) ℂ),\n  2 * ↑g *\n        ((Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB).trace *\n            (B * QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA ρAB).trace -\n          (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B * ρAB).trace) ≠\n      0 →\n    ↑wIm =\n      ((B * QatlibQuantumMeasurement.Papers.WeakTrans17.set1BobStateFirstOrder g wIm A ρAB).trace -\n          (B * QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA ρAB).trace) /\n        (2 * ↑g *\n          ((Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB).trace *\n              (B * QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA ρAB).trace -\n            (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B * ρAB).trace))",
+          "note": "Main Eq. (3): explicit inversion recovering Im⟨Π_I⟩_w whenever the denominator is nonzero."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 2–4 and 6–8, Main Eqs. (4)–(6) and Supplemental Material Eqs. (5)–(15)",
+      "statement": "Joint post-selection on π_I^v ⊗ π_A^l (Set 2) determines Bob's unnormalized state, trace, and first-order expectation in terms of weak value ⟨Π_I⟩_w and weak-partial-value ⟨A⟩_{w0} (SM Eqs. 5–9, Main Eqs. 4–5 with corrected anticommutator sign -{(A ⊗ I), ρ_AB}), enabling recovery of Re⟨Π_I⟩_w; any product resource ρ_A ⊗ ρ_B leaves Bob's normalized state equal to ρ_B in both sets (SM Eqs. 12–13) whereas classically correlated separable states suffice; the Bell-diagonal resource yields closed-form purity and Set 1/Set 2 expectations (p. 4, SM Eqs. 14–15) together with exact first-order Born post-selection probabilities.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.set2_unnormalized_bob_state",
+          "statement": "theorem set2_unnormalized_bob_state : ∀ {ιI : Type u_1} {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιI] [inst_1 : Fintype ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (g : ℝ) {πI PI ρI : Matrix ιI ιI ℂ},\n  πI.IsHermitian →\n    PI.IsHermitian →\n      ρI.IsHermitian →\n        (πI * ρI).trace ≠ 0 →\n          ∀ (πA A : Matrix ιA ιA ℂ) (ρAB : Matrix (ιA × ιB) (ιA × ιB) ℂ),\n            QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceIA\n                (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πI (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA 1) *\n                  QatlibQuantumMeasurement.Papers.WeakTrans17.weakInteractFirstOrder g PI ρI A ρAB) =\n              (πI * ρI).trace •\n                (QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA\n                      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA 1 * ρAB) -\n                    (Complex.I * ↑g * star (QatlibQuantumMeasurement.Papers.WeakTrans17.weakValue πI PI ρI)) •\n                      QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA\n                        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA 1 * ρAB *\n                          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1) +\n                  (Complex.I * ↑g * QatlibQuantumMeasurement.Papers.WeakTrans17.weakValue πI PI ρI) •\n                    QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA\n                      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (πA * A) 1 * ρAB))",
+          "note": "SM Eq. (5): exact unnormalized Set 2 Bob state under joint post-selection π_I^v ⊗ π_A^l."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.set2_unnormalized_trace",
+          "statement": "theorem set2_unnormalized_trace : ∀ {ιI : Type u_1} {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιI] [inst_1 : Fintype ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (g : ℝ) {πI PI ρI : Matrix ιI ιI ℂ},\n  πI.IsHermitian →\n    PI.IsHermitian →\n      ρI.IsHermitian →\n        (πI * ρI).trace ≠ 0 →\n          ∀ {πA A : Matrix ιA ιA ℂ},\n            πA.IsHermitian →\n              A.IsHermitian →\n                ∀ {ρAB : Matrix (ιA × ιB) (ιA × ιB) ℂ},\n                  ρAB.IsHermitian →\n                    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA 1 * ρAB).trace ≠ 0 →\n                      (QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceIA\n                            (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πI\n                                (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA 1) *\n                              QatlibQuantumMeasurement.Papers.WeakTrans17.weakInteractFirstOrder g PI ρI A ρAB)).trace =\n                        (πI * ρI).trace * (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA 1 * ρAB).trace *\n                          (1 -\n                              Complex.I * ↑g * star (QatlibQuantumMeasurement.Papers.WeakTrans17.weakValue πI PI ρI) *\n                                star (QatlibQuantumMeasurement.Papers.WeakTrans17.weakPartialValue πA A ρAB) +\n                            Complex.I * ↑g * QatlibQuantumMeasurement.Papers.WeakTrans17.weakValue πI PI ρI *\n                              QatlibQuantumMeasurement.Papers.WeakTrans17.weakPartialValue πA A ρAB)",
+          "note": "SM Eq. (6): exact trace of the unnormalized Set 2 Bob state in terms of weak value and weak-partial-value."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.set2_bob_expectation_corrected",
+          "statement": "theorem set2_bob_expectation_corrected : ∀ {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιA] [inst_1 : Fintype ιB] [DecidableEq ιA] [inst_3 : DecidableEq ιB]\n  (g : ℝ) (wI wA : ℂ) (πA A : Matrix ιA ιA ℂ) (B : Matrix ιB ιB ℂ) (ρAB : Matrix (ιA × ιB) (ιA × ιB) ℂ),\n  (B * QatlibQuantumMeasurement.Papers.WeakTrans17.set2BobStateFirstOrder g wI wA πA A ρAB).trace =\n    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA 1 * ρAB).trace⁻¹ *\n      ((Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA B * ρAB).trace +\n          ↑wI.re *\n            (↑(2 * g * wA.im) * (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA B * ρAB).trace +\n              Complex.I * ↑g *\n                (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA B *\n                    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB -\n                      ρAB * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1)).trace) +\n        ↑wI.im *\n          (↑(2 * g * wA.re) * (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA B * ρAB).trace -\n            ↑g *\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA B *\n                  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB +\n                    ρAB * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1)).trace))",
+          "note": "Corrected Main Eq. (5) & SM Eq. (9): exact first-order Set 2 expectation with exact minus sign -{(A ⊗ I), ρ_AB}."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.eq5_re_weakValue_recovery_corrected",
+          "statement": "theorem eq5_re_weakValue_recovery_corrected : ∀ {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιA] [inst_1 : Fintype ιB] [DecidableEq ιA] [inst_3 : DecidableEq ιB]\n  {g : ℝ} {wI wA : ℂ} (πA A : Matrix ιA ιA ℂ) (B : Matrix ιB ιB ℂ) (ρAB : Matrix (ιA × ιB) (ιA × ιB) ℂ),\n  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA 1 * ρAB).trace ≠ 0 →\n    ↑(2 * g * wA.im) * (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA B * ρAB).trace +\n          Complex.I * ↑g *\n            (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA B *\n                (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB -\n                  ρAB * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1)).trace ≠\n        0 →\n      ↑wI.re =\n        ((B * QatlibQuantumMeasurement.Papers.WeakTrans17.set2BobStateFirstOrder g wI wA πA A ρAB).trace *\n                (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA 1 * ρAB).trace -\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA B * ρAB).trace -\n            ↑g * ↑wI.im *\n              (2 * ↑wA.re * (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA B * ρAB).trace -\n                (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA B *\n                    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB +\n                      ρAB * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1)).trace)) /\n          (↑(2 * g * wA.im) * (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA B * ρAB).trace +\n            Complex.I * ↑g *\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA B *\n                  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB -\n                    ρAB * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1)).trace)",
+          "note": "Corrected Main Eq. (5): explicit inversion recovering Re⟨Π_I⟩_w from Set 2 statistics."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.product_resource_set1_useless",
+          "statement": "theorem product_resource_set1_useless : ∀ {ιI : Type u_1} {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιI] [inst_1 : Fintype ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιA] [inst_4 : DecidableEq ιB] (g : ℝ) {πI PI ρI : Matrix ιI ιI ℂ},\n  πI.IsHermitian →\n    PI.IsHermitian →\n      ρI.IsHermitian →\n        (πI * ρI).trace ≠ 0 →\n          ∀ (A ρA : Matrix ιA ιA ℂ) (B ρB : Matrix ιB ιB ℂ),\n            ρA.trace = 1 →\n              ρB.trace = 1 →\n                have ρAB := Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρA ρB;\n                have ρun :=\n                  QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceIA\n                    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πI 1 *\n                      QatlibQuantumMeasurement.Papers.WeakTrans17.weakInteractFirstOrder g PI ρI A ρAB);\n                ρun =\n                    ((πI * ρI).trace *\n                        (1 -\n                          ↑(2 * g * (QatlibQuantumMeasurement.Papers.WeakTrans17.weakValue πI PI ρI).im) *\n                            (A * ρA).trace)) •\n                      ρB ∧\n                  (ρun.trace ≠ 0 → ρun.trace⁻¹ • ρun = ρB) ∧\n                    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB).trace *\n                          (B * QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceA ρAB).trace -\n                        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B * ρAB).trace =\n                      0",
+          "note": "SM Eq. (12): any product resource ρ_A ⊗ ρ_B leaves Bob's Set 1 state equal to ρ_B with zero Eq. (3) denominator."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.product_resource_set2_useless",
+          "statement": "theorem product_resource_set2_useless : ∀ {ιI : Type u_1} {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιI] [inst_1 : Fintype ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (g : ℝ) {πI PI ρI : Matrix ιI ιI ℂ},\n  πI.IsHermitian →\n    PI.IsHermitian →\n      ρI.IsHermitian →\n        (πI * ρI).trace ≠ 0 →\n          ∀ (πA A ρA : Matrix ιA ιA ℂ) (ρB : Matrix ιB ιB ℂ),\n            ρB.trace = 1 →\n              have ρAB := Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρA ρB;\n              have ρun :=\n                QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceIA\n                  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πI (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πA 1) *\n                    QatlibQuantumMeasurement.Papers.WeakTrans17.weakInteractFirstOrder g PI ρI A ρAB);\n              ρun =\n                  ((πI * ρI).trace *\n                      ((πA * ρA).trace -\n                          Complex.I * ↑g * star (QatlibQuantumMeasurement.Papers.WeakTrans17.weakValue πI PI ρI) *\n                            (πA * ρA * A).trace +\n                        Complex.I * ↑g * QatlibQuantumMeasurement.Papers.WeakTrans17.weakValue πI PI ρI *\n                          (πA * A * ρA).trace)) •\n                    ρB ∧\n                (ρun.trace ≠ 0 → ρun.trace⁻¹ • ρun = ρB)",
+          "note": "SM Eq. (13): any product resource ρ_A ⊗ ρ_B leaves Bob's normalized Set 2 state equal to ρ_B."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.bellDiagState_purity",
+          "statement": "theorem bellDiagState_purity : ∀ (c : Fin 3 → ℝ),\n  (QatlibQuantumMeasurement.Papers.WeakTrans17.bellDiagState c *\n        QatlibQuantumMeasurement.Papers.WeakTrans17.bellDiagState c).trace =\n    1 / 4 * (1 + ↑(c 0) ^ 2 + ↑(c 1) ^ 2 + ↑(c 2) ^ 2)",
+          "note": "p. 4: exact purity Tr(ρ_AB²) = (1 + c₁² + c₂² + c₃²)/4 of the Bell-diagonal resource."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.bellDiag_set1_eq14",
+          "statement": "theorem bellDiag_set1_eq14 : ∀ (g wIm : ℝ) (c n m : Fin 3 → ℝ),\n  (QatlibQuantumMeasurement.Papers.WeakTrans17.blochObs m *\n        QatlibQuantumMeasurement.Papers.WeakTrans17.set1BobStateFirstOrder g wIm\n          (QatlibQuantumMeasurement.Papers.WeakTrans17.blochObs n)\n          (QatlibQuantumMeasurement.Papers.WeakTrans17.bellDiagState c)).trace =\n    -↑(2 * g * wIm) * (↑(m 0) * ↑(n 0) * ↑(c 0) + ↑(m 1) * ↑(n 1) * ↑(c 1) + ↑(m 2) * ↑(n 2) * ↑(c 2))",
+          "note": "SM Eq. (14): exact Set 1 Bob expectation -2 g Im(w_I)(m₁n₁c₁ + m₂n₂c₂ + m₃n₃c₃) on a Bell-diagonal resource."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.bellDiag_set2_eq15_corrected",
+          "statement": "theorem bellDiag_set2_eq15_corrected : ∀ (g : ℝ) (wI : ℂ) (c n m : Fin 3 → ℝ),\n  QatlibQuantumMeasurement.Papers.WeakTrans17.weakPartialValue QatlibQuantumMeasurement.Papers.WeakTrans17.projZMinus\n        (QatlibQuantumMeasurement.Papers.WeakTrans17.blochObs n)\n        (QatlibQuantumMeasurement.Papers.WeakTrans17.bellDiagState c) =\n      -↑(n 2) ∧\n    (QatlibQuantumMeasurement.Papers.WeakTrans17.blochObs m *\n          QatlibQuantumMeasurement.Papers.WeakTrans17.set2BobStateFirstOrder g wI\n            (QatlibQuantumMeasurement.Papers.WeakTrans17.weakPartialValue\n              QatlibQuantumMeasurement.Papers.WeakTrans17.projZMinus\n              (QatlibQuantumMeasurement.Papers.WeakTrans17.blochObs n)\n              (QatlibQuantumMeasurement.Papers.WeakTrans17.bellDiagState c))\n            QatlibQuantumMeasurement.Papers.WeakTrans17.projZMinus\n            (QatlibQuantumMeasurement.Papers.WeakTrans17.blochObs n)\n            (QatlibQuantumMeasurement.Papers.WeakTrans17.bellDiagState c)).trace =\n      -(↑(m 2) * ↑(c 2)) - 2 * ↑g * ↑wI.re * (↑(m 0) * ↑(n 1) * ↑(c 0) - ↑(m 1) * ↑(n 0) * ↑(c 1)) -\n        2 * ↑g * ↑wI.im * (↑(m 0) * ↑(n 0) * ↑(c 0) + ↑(m 1) * ↑(n 1) * ↑(c 1))",
+          "note": "Corrected SM Eq. (15): exact weak-partial-value -n₃ and Set 2 Bob expectation on a Bell-diagonal resource."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.classical_correlated_separable_state_works",
+          "statement": "theorem classical_correlated_separable_state_works : ∀ (g wIm : ℝ),\n  have c := ![0, 0, 1];\n  have n := ![0, 0, 1];\n  (QatlibQuantumMeasurement.Papers.WeakTrans17.blochObs n *\n        QatlibQuantumMeasurement.Papers.WeakTrans17.set1BobStateFirstOrder g wIm\n          (QatlibQuantumMeasurement.Papers.WeakTrans17.blochObs n)\n          (QatlibQuantumMeasurement.Papers.WeakTrans17.bellDiagState c)).trace =\n    -↑(2 * g * wIm)",
+          "note": "Clarifies p. 8 'separable' wording: classically correlated separable Bell-diagonal state c = (0, 0, 1) yields nonzero Set 1 extraction."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.set1_postselection_prob_eq",
+          "statement": "theorem set1_postselection_prob_eq : ∀ {ιI : Type u_1} {ιA : Type u_2} {ιB : Type u_3} [inst : Fintype ιI] [inst_1 : Fintype ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιA] [inst_4 : DecidableEq ιB] (g : ℝ) {πI PI ρI : Matrix ιI ιI ℂ},\n  πI.IsHermitian →\n    PI.IsHermitian →\n      ρI.IsHermitian →\n        (πI * ρI).trace ≠ 0 →\n          ∀ (A : Matrix ιA ιA ℂ) (ρAB : Matrix (ιA × ιB) (ιA × ιB) ℂ),\n            ρAB.trace = 1 →\n              (QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceIA\n                    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πI 1 *\n                      QatlibQuantumMeasurement.Papers.WeakTrans17.weakInteractFirstOrder g PI ρI A ρAB)).trace =\n                (πI * ρI).trace *\n                  (1 -\n                    ↑(2 * g * (QatlibQuantumMeasurement.Papers.WeakTrans17.weakValue πI PI ρI).im) *\n                      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 * ρAB).trace)",
+          "note": "Corrected Set 1 Born post-selection probability Tr((π_I ⊗ I) ρ_tw) = Tr(π_I ρ_I)(1 - 2 g Im(w_I) Tr((A ⊗ I) ρ_AB))."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 2–4, Weak-interaction O(g²) approximation, Eq. (6) classical communication count, and 1/√C error scaling",
+      "statement": "Quantitative O(g²) truncation error bounds for U = exp(i g Π_I ⊗ A ⊗ I), finite-sample 1/√C estimation accuracy scaling with 2 N d shared resource copies and reverse classical communication, and a corrected classical-bit count replacing the erroneous Eq. (6) purity-ratio expression.",
+      "status": "open",
+      "gap": "Quantitative O(g²) unitary-exponential truncation bounds, finite-sample 1/√C statistical error scaling with 2 N d copies, and a corrected classical-bit count replacing Eq. (6) remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Counterexample proving that unscaled projector weak values in Eq. (1) omit the scalar √d ⟨b₀|ψ⟩ and do not satisfy ∑_k |⟨Π_k⟩_w|² = 1 in general.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+        "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.weakValue_sum_not_normalized_in_general",
+        "statement": "theorem weakValue_sum_not_normalized_in_general : ∃ b₀ ψ,\n  (∀ (k : Fin 2), b₀ k = (↑√2)⁻¹) ∧\n    ∑ k, ‖ψ k‖ ^ 2 = 1 ∧\n      ∑ j, star (b₀ j) * ψ j ≠ 0 ∧ ∑ k, ‖QatlibQuantumMeasurement.Papers.WeakTrans17.pureProjWeakValue b₀ ψ k‖ ^ 2 ≠ 1",
+        "note": "Counterexample proving that unscaled projector weak values in Eq. (1) omit the scalar √d ⟨b₀|ψ⟩ and do not satisfy ∑_k |⟨Π_k⟩_w|² = 1 in general."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Concrete Bell-diagonal evaluation giving -2 rather than the +2 produced by the printed +{(A ⊗ I), ρ_AB} anticommutator sign.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+        "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.eq5_and_eq15_printed_sign_fails",
+        "statement": "theorem eq5_and_eq15_printed_sign_fails : have c := ![1, 1, 1];\nhave n := ![1, 0, 0];\nhave m := ![1, 0, 0];\nhave wI := Complex.I;\nhave wA :=\n  QatlibQuantumMeasurement.Papers.WeakTrans17.weakPartialValue QatlibQuantumMeasurement.Papers.WeakTrans17.projZMinus\n    (QatlibQuantumMeasurement.Papers.WeakTrans17.blochObs n)\n    (QatlibQuantumMeasurement.Papers.WeakTrans17.bellDiagState c);\n(QatlibQuantumMeasurement.Papers.WeakTrans17.blochObs m *\n      QatlibQuantumMeasurement.Papers.WeakTrans17.set2BobStateFirstOrder 1 wI wA\n        QatlibQuantumMeasurement.Papers.WeakTrans17.projZMinus (QatlibQuantumMeasurement.Papers.WeakTrans17.blochObs n)\n        (QatlibQuantumMeasurement.Papers.WeakTrans17.bellDiagState c)).trace =\n  -2",
+        "note": "Concrete Bell-diagonal evaluation giving -2 rather than the +2 produced by the printed +{(A ⊗ I), ρ_AB} anticommutator sign."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Concrete qubit counterexample disproving the tensor-commutator identity [(Π_I ⊗ A ⊗ I), (ρ_I ⊗ ρ_AB)] = [Π_I, ρ_I] ⊗ [A ⊗ I, ρ_AB].",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+        "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.tensor_commutator_ne_commutator_tensor",
+        "statement": "theorem tensor_commutator_ne_commutator_tensor : Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.WeakTrans17.σZ\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.WeakTrans17.σX 1) *\n      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.WeakTrans17.σZ\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.WeakTrans17.σZ 1) -\n    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.WeakTrans17.σZ\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.WeakTrans17.σZ 1) *\n      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.WeakTrans17.σZ\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.WeakTrans17.σX 1) ≠\n  Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n    (QatlibQuantumMeasurement.Papers.WeakTrans17.σZ * QatlibQuantumMeasurement.Papers.WeakTrans17.σZ -\n      QatlibQuantumMeasurement.Papers.WeakTrans17.σZ * QatlibQuantumMeasurement.Papers.WeakTrans17.σZ)\n    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.WeakTrans17.σX 1 *\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.WeakTrans17.σZ 1 -\n      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.WeakTrans17.σZ 1 *\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.WeakTrans17.σX 1)",
+        "note": "Concrete qubit counterexample disproving the tensor-commutator identity [(Π_I ⊗ A ⊗ I), (ρ_I ⊗ ρ_AB)] = [Π_I, ρ_I] ⊗ [A ⊗ I, ρ_AB]."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Counterexample proving that for |ψ⟩ = |−⟩ orthogonal to |b₀⟩ = |+⟩, the exact first-order Set 1 Born post-selection probability vanishes identically.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+        "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.set1_postselection_prob_vanishes_orthogonal",
+        "statement": "theorem set1_postselection_prob_vanishes_orthogonal : ∀ (g : ℝ) (PI A : Matrix (Fin 2) (Fin 2) ℂ) (ρAB : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n  have πPlus := (1 / 2) • (1 + QatlibQuantumMeasurement.Papers.WeakTrans17.σX);\n  have ρMinus := (1 / 2) • (1 - QatlibQuantumMeasurement.Papers.WeakTrans17.σX);\n  (QatlibQuantumMeasurement.Papers.WeakTrans17.ptraceIA\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πPlus 1 *\n          QatlibQuantumMeasurement.Papers.WeakTrans17.weakInteractFirstOrder g PI ρMinus A ρAB)).trace =\n    0",
+        "note": "Counterexample proving that for |ψ⟩ = |−⟩ orthogonal to |b₀⟩ = |+⟩, the exact first-order Set 1 Born post-selection probability vanishes identically."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "Counterexample proving that the true Born post-selection probability Tr((π_I ⊗ I)ρ) = 1/2 differs from the printed purity ratio Tr((π_I ⊗ I)ρ²)/Tr((π_I ⊗ I)ρ) = 1/4.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue",
+        "fqn": "QatlibQuantumMeasurement.Papers.WeakTrans17.born_prob_ne_purity_ratio",
+        "statement": "theorem born_prob_ne_purity_ratio : have πPlus := (1 / 2) • (1 + QatlibQuantumMeasurement.Papers.WeakTrans17.σX);\nhave ρZero := (1 / 2) • (1 + QatlibQuantumMeasurement.Papers.WeakTrans17.σZ);\nhave ρAB := (1 / 4) • 1;\nhave ρ := Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρZero ρAB;\nhave P := Matrix.kroneckerMap (fun x1 x2 => x1 * x2) πPlus 1;\n(P * ρ).trace = 1 / 2 ∧\n  (P * (ρ * ρ)).trace / (P * ρ).trace = 1 / 4 ∧ (P * ρ).trace ≠ (P * (ρ * ρ)).trace / (P * ρ).trace",
+        "note": "Counterexample proving that the true Born post-selection probability Tr((π_I ⊗ I)ρ) = 1/2 differs from the printed purity ratio Tr((π_I ⊗ I)ρ²)/Tr((π_I ⊗ I)ρ) = 1/4."
+      }
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "evidence": "Candidate Verify run 49003894485 (artifact 16630835441) and inventory-receipt run 49003894479 passed on candidate commit f54b9d7ddce71fe172b5ae8f6e98ae00afe9a8b7 (Lean evidence snapshot 649accc777cf620c544afdf313a501fc71f8dcad)."
+  }
+}
