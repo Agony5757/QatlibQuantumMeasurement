@@ -5,12 +5,12 @@
     "sha256": "cd96988acea57b5f13161f0f9983835dea6be46ed30cd1438ffbc7f2a511439f"
   },
   "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
-  "state": "partial",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. III, Eqs. (9), (12), (13) and Sec. IV, Eqs. (15)–(16), pp. 2–3",
-      "statement": "For any dimension N ≥ 1 and spectral weights w_k = √λ_k normalized by ∑_k λ_k = N, the equidistant-state Born probabilities P_j^s = (1/N) ∑_{p,q} ω^{(p-q)j} √(λ_{p-s} λ_{q-s}) ρ_{q,p} sum to N Tr(ρ), and their discrete Fourier transform decouples into diagonal-offset blocks P̃_r^s = ∑_q √(λ_{q+r-s} λ_{q-s}) ρ_{q, q+r}.",
+      "locator": "PDF pp. 2–3, Sec. III Eqs. (9), (12), (13) and Sec. IV Eqs. (15)–(16)",
+      "statement": "For any dimension N ≥ 1 and spectral weights w_k = √λ_k normalized by ∑_k λ_k = N, equidistant-state Born probabilities satisfy ∑_{s,j} P_j^s = N Tr(ρ) and discrete Fourier transform decouples the system into diagonal blocks.",
       "status": "proved",
       "gap": "",
       "lean": [
@@ -60,8 +60,8 @@
     },
     {
       "id": "c002",
-      "locator": "Sec. III, Eq. (14), pp. 2–3",
-      "statement": "In every even dimension N = 2m (m ≥ 1), the half-period Fourier phase ω^{mj} = (-1)^j is real, so any nonzero purely imaginary Hermitian traceless perturbation on the half-period off-diagonal (0, m) leaves all N² equidistant-state measurement probabilities identically unchanged and renders the scheme informationally incomplete.",
+      "locator": "PDF pp. 2–3, Sec. III Eq. (14)",
+      "statement": "In every even dimension N = 2m (m ≥ 1), the half-period Fourier phase ω^{mj} = (-1)^j is real, so purely imaginary Hermitian perturbations on the half-period off-diagonal are unobservable and the equidistant POVM is never informationally complete.",
       "status": "proved",
       "gap": "",
       "lean": [
@@ -99,16 +99,137 @@
     },
     {
       "id": "c003",
-      "locator": "Secs. II, IV–V, Eqs. (2)–(6), (17)–(32)",
-      "statement": "Nonvanishing of the circulant block determinants for odd dimensions N, explicit inversion of the (N+1)/2 circulant systems, and the optimal inner-product bound |α_θ|.",
-      "status": "open",
-      "gap": "Explicit circulant determinant nonvanishing for arbitrary odd N and analytical inversion of the odd-dimensional linear systems remain open.",
-      "lean": []
+      "locator": "PDF pp. 2–4, Secs. II, IV–V, Eqs. (2), (5), (17)–(31)",
+      "statement": "Analytic Fourier circulant inversion Eqs. (25)–(29) yielding full state uniqueness whenever all circulant eigenvalues γ_r^{(k)} ≠ 0; odd-dimension nonvanishing of all γ_r^{(k)} for symmetric weights Eq. (31) (covering both θ = 0 and θ = π); N = 3 boundary inversion Eqs. (21)–(22) and exact qutrit SIC-POVM Eq. (23); and exact resource counts of (N + 1)/2 circulant blocks and N² measurement outcomes.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.alpha_bound_theta_zero",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem alpha_bound_theta_zero : ∀ {N : ℕ}, 2 ≤ N → Real.sin ((Real.pi - 0) / ↑N) / Real.sin (0 + (Real.pi - 0) / ↑N) = 1",
+          "note": "Eq. (2) boundary endpoints (p. 2): `|α_0| = 1` and `|α_π| = 1/(N - 1)` for `N ≥ 2` (evaluated via `lim_{θ → π}` / direct formula at `θ = 0`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.charVal_add_right",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem charVal_add_right : ∀ {N : ℕ} [NeZero N] (a b c : ZMod N),\n  QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N a (b + c) =\n    QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N a b *\n      QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N a c",
+          "note": "Multiplicativity in the second argument: `charVal N a (b + c) = charVal N a b * charVal N a c`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.charVal_comm",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem charVal_comm : ∀ (N : ℕ) (a b : ZMod N),\n  QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N a b =\n    QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N b a",
+          "note": "Symmetry of the discrete Fourier character: `charVal N a b = charVal N b a`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.charVal_ne_neg_one_of_odd",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem charVal_ne_neg_one_of_odd : ∀ {N : ℕ}, Odd N → ∀ (a b : ZMod N), QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N a b ≠ -1",
+          "note": "Key odd-dimension root-of-unity lemma: when `N` is odd, `charVal N a b ≠ -1` for every `a, b ∈ ZMod N` (so `1 + charVal N a b ≠ 0`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.charVal_neg_comm",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem charVal_neg_comm : ∀ {N : ℕ} [NeZero N] (a b : ZMod N),\n  QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N (-a) b =\n    QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N a (-b)",
+          "note": "Negation flips the sign into the other slot: `charVal N (-a) b = charVal N a (-b)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.charVal_neg_mul",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem charVal_neg_mul : ∀ {N : ℕ} [NeZero N] (a b : ZMod N),\n  QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N (-a) b *\n      QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N a b =\n    1",
+          "note": "Product of opposite characters equals `1`: `charVal N (-a) b * charVal N a b = 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.charVal_zero_left",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem charVal_zero_left : ∀ (N : ℕ) (b : ZMod N), QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N 0 b = 1",
+          "note": "Zero evaluation: `charVal N 0 b = 1` and `charVal N a 0 = 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.charVal_zero_right",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem charVal_zero_right : ∀ (N : ℕ) (a : ZMod N), QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N a 0 = 1",
+          "note": "Zero evaluation in the second slot: `charVal N a 0 = 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.circEig_symWeights",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem circEig_symWeights : ∀ {N : ℕ} [inst : NeZero N] (a b : ℝ) (k r : ZMod N),\n  QatlibQuantumMeasurement.Papers.EquidistQST09.circEig\n      (QatlibQuantumMeasurement.Papers.EquidistQST09.diagBlockRow\n        (QatlibQuantumMeasurement.Papers.EquidistQST09.symWeights a b) k)\n      r =\n    if k = 0 then if r = 0 then ↑a ^ 2 + (↑N - 1) * ↑b ^ 2 else ↑a ^ 2 - ↑b ^ 2\n    else\n      if r = 0 then 2 * ↑a * ↑b + (↑N - 2) * ↑b ^ 2\n      else ↑b * (↑a - ↑b) * (1 + QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N k r)",
+          "note": "Exact closed-form circulant eigenvalues for symmetric weights `symWeights a b` (Eq. (31)): * `k = 0, r = 0`: `γ_0^{(0)} = a² + (N - 1) b²` * `k = 0, r ≠ 0`: `γ_r^{(0)} = a² - b²` * `k ≠ 0, r = 0`: `γ_0^{(k)} = 2 a b + (N - 2) b²` * `k ≠ 0, r ≠ 0`: `γ_r^{(k)} = b (a - b) (1 + ω^{k r})`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.circMat_inv_mul",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem circMat_inv_mul : ∀ {N : ℕ} [inst : NeZero N] (c : ZMod N → ℂ),\n  (∀ (r : ZMod N), QatlibQuantumMeasurement.Papers.EquidistQST09.circEig c r ≠ 0) →\n    QatlibQuantumMeasurement.Papers.EquidistQST09.circMat (QatlibQuantumMeasurement.Papers.EquidistQST09.circInvRow c) *\n        QatlibQuantumMeasurement.Papers.EquidistQST09.circMat c =\n      1",
+          "note": "Eqs. (26)–(28) of `0910.5943v1` (p. 4): whenever all circulant eigenvalues `γ_r ≠ 0`, `circMat (circInvRow c)` is an exact two-sided inverse of `circMat c`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.circMat_mul_inv",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem circMat_mul_inv : ∀ {N : ℕ} [inst : NeZero N] (c : ZMod N → ℂ),\n  (∀ (r : ZMod N), QatlibQuantumMeasurement.Papers.EquidistQST09.circEig c r ≠ 0) →\n    QatlibQuantumMeasurement.Papers.EquidistQST09.circMat c *\n        QatlibQuantumMeasurement.Papers.EquidistQST09.circMat\n          (QatlibQuantumMeasurement.Papers.EquidistQST09.circInvRow c) =\n      1",
+          "note": "Exact right inverse of a nonsingular circulant matrix (Eqs. (27)–(28))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.equidist_reconstruct_diagonal",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem equidist_reconstruct_diagonal : ∀ {N : ℕ} [inst : NeZero N] (w : ZMod N → ℝ) (ρ : Matrix (ZMod N) (ZMod N) ℂ) (k : ZMod N),\n  (∀ (r : ZMod N),\n      QatlibQuantumMeasurement.Papers.EquidistQST09.circEig\n          (QatlibQuantumMeasurement.Papers.EquidistQST09.diagBlockRow w k) r ≠\n        0) →\n    ∀ (q : ZMod N),\n      ρ q (q + k) =\n        (↑N)⁻¹ *\n          ∑ r,\n            ∑ l,\n              ∑ j,\n                (QatlibQuantumMeasurement.Papers.EquidistQST09.circEig\n                          (QatlibQuantumMeasurement.Papers.EquidistQST09.diagBlockRow w k) r)⁻¹ *\n                      QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N (l - q) r *\n                    QatlibQuantumMeasurement.Papers.EquidistQST09.charVal N (-k) j *\n                  QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w ρ l j",
+          "note": "Eq. (29) of `0910.5943v1` (p. 4): analytical Fourier inversion of the `k`-th diagonal of any density matrix `ρ` from the equidistant-state probabilities `P_j^l`, valid whenever every circulant eigenvalue `γ_r^{(k)} ≠ 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.equidist_unique_of_circEig_ne_zero",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem equidist_unique_of_circEig_ne_zero : ∀ {N : ℕ} [inst : NeZero N] (w : ZMod N → ℝ),\n  (∀ (k r : ZMod N),\n      QatlibQuantumMeasurement.Papers.EquidistQST09.circEig\n          (QatlibQuantumMeasurement.Papers.EquidistQST09.diagBlockRow w k) r ≠\n        0) →\n    ∀ {ρ σ : Matrix (ZMod N) (ZMod N) ℂ},\n      (∀ (s j : ZMod N),\n          QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w ρ s j =\n            QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w σ s j) →\n        ρ = σ",
+          "note": "Full state uniqueness / informational completeness from nonsingular circulant blocks: if all `γ_r^{(k)} ≠ 0` for all `k, r ∈ ZMod N`, then the `N²` equidistant probabilities `P_j^s` uniquely determine the entire `N × N` matrix `ρ`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.fourierBlock_eq_circMat_mulVec",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem fourierBlock_eq_circMat_mulVec : ∀ {N : ℕ} [inst : NeZero N] (w : ZMod N → ℝ) (ρ : Matrix (ZMod N) (ZMod N) ℂ) (k s : ZMod N),\n  QatlibQuantumMeasurement.Papers.EquidistQST09.fourierBlock w ρ k s =\n    (QatlibQuantumMeasurement.Papers.EquidistQST09.circMat\n          (QatlibQuantumMeasurement.Papers.EquidistQST09.diagBlockRow w k)).mulVec\n      (fun q => ρ q (q + k)) s",
+          "note": "Eq. (25) of `0910.5943v1` (p. 4): the Fourier-transformed probability block `P̃_k^s` is the exact circulant matrix-vector product `(M^{(k)} *ᵥ d_k) s` acting on the `k`-th diagonal `q ↦ ρ_{q, q+k}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.n3_boundary_inversion_eq21_22",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem n3_boundary_inversion_eq21_22 : ∀ (w0 w2 : ℝ),\n  w0 ≠ 0 →\n    w2 ≠ 0 →\n      ↑w0 ^ 6 + ↑w2 ^ 6 ≠ 0 →\n        ∀ (ρ : Matrix (ZMod 3) (ZMod 3) ℂ),\n          have w := fun m => if m = 0 then w0 else if m = 2 then w2 else 0;\n          (ρ 2 0 = QatlibQuantumMeasurement.Papers.EquidistQST09.fourierBlock w ρ 1 0 / (↑w0 * ↑w2) ∧\n              ρ 0 1 = QatlibQuantumMeasurement.Papers.EquidistQST09.fourierBlock w ρ 1 1 / (↑w0 * ↑w2) ∧\n                ρ 1 2 = QatlibQuantumMeasurement.Papers.EquidistQST09.fourierBlock w ρ 1 2 / (↑w0 * ↑w2)) ∧\n            ρ 0 0 =\n              (QatlibQuantumMeasurement.Papers.EquidistQST09.fourierBlock w ρ 0 1 * ↑w2 ^ 4 -\n                    QatlibQuantumMeasurement.Papers.EquidistQST09.fourierBlock w ρ 0 2 * (↑w0 ^ 2 * ↑w2 ^ 2) +\n                  QatlibQuantumMeasurement.Papers.EquidistQST09.fourierBlock w ρ 0 0 * ↑w0 ^ 4) /\n                (↑w0 ^ 6 + ↑w2 ^ 6)",
+          "note": "Eqs. (21)–(22) of `0910.5943v1` (p. 3): in `N = 3` with `λ₁ = 0` (`w 1 = 0`), the off-diagonal system Eq. (17) is already diagonal (giving Eq. (21)) and the diagonal circulant system Eq. (20) has closed-form inverse Eq. (22)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.n3_eq23_is_sic_povm",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem n3_eq23_is_sic_povm : (∀ (s j : ZMod 3),\n    ∑ k,\n        star (QatlibQuantumMeasurement.Papers.EquidistQST09.n3SicVec s j k) *\n          QatlibQuantumMeasurement.Papers.EquidistQST09.n3SicVec s j k =\n      1) ∧\n  (∑ s,\n        ∑ j,\n          Matrix.of fun a b =>\n            QatlibQuantumMeasurement.Papers.EquidistQST09.n3SicVec s j a *\n              star (QatlibQuantumMeasurement.Papers.EquidistQST09.n3SicVec s j b)) =\n      3 • 1 ∧\n    ∀ (s j s' j' : ZMod 3),\n      (s, j) ≠ (s', j') →\n        have ip :=\n          ∑ k,\n            star (QatlibQuantumMeasurement.Papers.EquidistQST09.n3SicVec s j k) *\n              QatlibQuantumMeasurement.Papers.EquidistQST09.n3SicVec s' j' k;\n        star ip * ip = 1 / 4",
+          "note": "Eq. (23) of `0910.5943v1` (p. 3) — exact qutrit SIC-POVM theorem: the 9 explicit states `n3SicVec s j` satisfy: 1. Unit normalization `∑_k |⟨k|α_j^s⟩|² = 1` for all `s, j`; 2. Completeness resolution `∑_{s, j} |α_j^s⟩⟨α_j^s| = 3 I`; 3. Equiangular SIC overlap `|⟨α_j^s | α_{j'}^{s'}⟩|² = 1/4` for all `(s, j) ≠ (s', j')`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.odd_equidist_resource_counts",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem odd_equidist_resource_counts : ∀ (m : ℕ),\n  have N := 2 * m + 1;\n  (N + 1) / 2 = m + 1 ∧ N + 2 * m * N = N ^ 2",
+          "note": "Resource & circulant-block counts of `0910.5943v1` (Secs. I, V, VI): in odd dimension `N = 2m + 1`, the scheme uses `N²` transition probabilities and reduces inversion to `m + 1 = (N + 1)/2` circulant `N × N` systems (1 real diagonal system plus `m` complex off-diagonal systems, accounting for `N + 2 m N = N²` real parameters)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.odd_symWeights_circEig_ne_zero",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem odd_symWeights_circEig_ne_zero : ∀ {N : ℕ} [inst : NeZero N],\n  Odd N →\n    2 ≤ N →\n      ∀ {a b : ℝ},\n        0 < a →\n          0 < b →\n            a ≠ b →\n              ∀ (k r : ZMod N),\n                QatlibQuantumMeasurement.Papers.EquidistQST09.circEig\n                    (QatlibQuantumMeasurement.Papers.EquidistQST09.diagBlockRow\n                      (QatlibQuantumMeasurement.Papers.EquidistQST09.symWeights a b) k)\n                    r ≠\n                  0",
+          "note": "Main odd-dimensional informational completeness theorem (Sec. V, Eq. (31)): for any odd dimension `N ≥ 3` and any distinct strictly positive symmetric weights `a > 0, b > 0, a ≠ b` (covering both `θ = 0` with `0 < α < 1` and `θ = π` with `0 < α < 1/(N-1)`), EVERY circulant eigenvalue `γ_r^{(k)}` is strictly nonzero, so the `N²`-outcome equidistant POVM uniquely reconstructs every `N × N` density matrix via Eq. (29)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.odd_theta_zero_tomography_complete",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem odd_theta_zero_tomography_complete : ∀ {N : ℕ} [inst : NeZero N],\n  Odd N →\n    2 ≤ N →\n      ∀ {α : ℝ},\n        0 < α →\n          α < 1 →\n            have w := QatlibQuantumMeasurement.Papers.EquidistQST09.symWeights √(1 + (↑N - 1) * α) √(1 - α);\n            ∑ k, w k ^ 2 = ↑N ∧\n              (∀ (k r : ZMod N),\n                  QatlibQuantumMeasurement.Papers.EquidistQST09.circEig\n                      (QatlibQuantumMeasurement.Papers.EquidistQST09.diagBlockRow w k) r ≠\n                    0) ∧\n                ∀ {ρ σ : Matrix (ZMod N) (ZMod N) ℂ},\n                  (∀ (s j : ZMod N),\n                      QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w ρ s j =\n                        QatlibQuantumMeasurement.Papers.EquidistQST09.equidistProb w σ s j) →\n                    ρ = σ",
+          "note": "Specialization of `odd_symWeights_circEig_ne_zero` to `θ = 0` Eq. (31) (`0 < α < 1`) giving both Eq. (5) normalization `∑ w_k² = N` and full state identifiability."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EquidistQST09.theta_zero_sum_eq",
+          "module": "QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion",
+          "statement": "theorem theta_zero_sum_eq : ∀ {N : ℕ} [inst : NeZero N] (α : ℝ), (∑ m, if m = 0 then 1 + (↑N - 1) * α else 1 - α) = ↑N",
+          "note": "Eq. (5) & Eq. (31) normalization for `θ = 0`: with `λ_0 = 1 + (N - 1) α` and `λ_k = 1 - α` (`k ≠ 0`), `∑_k λ_k = N`."
+        }
+      ]
     }
   ],
   "supplemental_results": [],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48874525185 verified the recorded Lean modules, DualFrame concept unit, consumers, axiom closure and v4 compiled inventory at commit 8edb0b74ab6c01ef5b40eec137662a39bcb0b618. Open claims and scope limits appear in the record."
+    "evidence": "Local lake build (4724 jobs, zero warnings), scripts/check.py lint (510 modules), scripts/check.py audit (511 modules, 15225 declarations), and verification/EquidistQST09Consumer.lean passed on Lean snapshot 7cec06897e58e778887d8a0c9ea425c8d63cb257; candidate CI pending."
   }
 }

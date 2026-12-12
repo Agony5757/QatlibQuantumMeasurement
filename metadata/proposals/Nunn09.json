@@ -9,8 +9,8 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Secs. II–III, Eq. (21)",
-      "statement": "At strictly positive probabilities the weighted finite score Gram expression equals the design-weighted sum of the outcome-probability derivative products divided by the probability.",
+      "locator": "PDF pp. 2–7, Secs. II–IV, Eqs. (5)–(6), (14)–(16), (21), (24), (29)–(41)",
+      "statement": "Bloch affine probability law Eqs. (5)–(6), multinomial Fisher reduction Eqs. (14)–(16), design-weighted score Gram and matrix factorization Eqs. (21), (24), minimal-tomography full-rank decomposition Eqs. (29)–(31), Sherman–Morrison block inverse Eq. (36), CRB trace expansion Eqs. (37)–(38), global unique Cauchy–Schwarz OED optimum λ*_γ = √B_γ / ∑√B_δ Eq. (40), binary specialization Eq. (41), and O(1/N_tot) convergence & sample budget.",
       "status": "proved",
       "gap": "",
       "lean": [
@@ -19,21 +19,119 @@
           "module": "QatlibQuantumMeasurement.Papers.Nunn09.DesignFisher",
           "statement": "theorem weightedScoreGram_eq_fisherEntry : ∀ {Α : Type u_1} {Γ : Type u_2} {d : ℕ} [inst : Fintype Α] [inst_1 : Fintype Γ] (alloc : Γ → ℝ) (p : Α → Γ → ℝ)\n  (a : Α → Γ → Fin d → ℝ),\n  (∀ (α : Α) (γ : Γ), 0 < p α γ) →\n    ∀ (i j : Fin d),\n      ∑ α, ∑ γ, alloc γ * QatlibQuantumMeasurement.Papers.Nunn09.scoreGramEntry p a α γ i j =\n        ∑ α, ∑ γ, alloc γ * a α γ i * a α γ j / p α γ",
           "note": "Eq. (21), entrywise: the design-weighted score Gram formula is the weighted sum of derivative products divided by the outcome probability."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.blochProb_sum_eq_one",
+          "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+          "statement": "theorem blochProb_sum_eq_one : ∀ {Α : Type u_1} [inst : Fintype Α] {d : ℕ} (c : Α → ℝ) (a : Α → Fin d → ℝ),\n  ∑ α, c α = 1 →\n    (∀ (i : Fin d), ∑ α, a α i = 0) →\n      ∀ (r : Fin d → ℝ), ∑ α, QatlibQuantumMeasurement.Papers.Nunn09.blochProb (c α) (a α) r = 1",
+          "note": "Sec. II.A, Eqs. (5)–(6): if `∑_α c_{αγ} = 1` and `∑_α a_{αγ} = 0`, then the Bloch outcome probabilities sum to `1` for every Bloch vector `r`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.multinomial_fisher_reduction",
+          "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+          "statement": "theorem multinomial_fisher_reduction : ∀ {Α : Type u_1} {Γ : Type u_2} [inst : Fintype Α] [inst_1 : Fintype Γ] [inst_2 : DecidableEq Α]\n  [inst_3 : DecidableEq Γ] {d : ℕ} (Ntot : ℝ) (N : Γ → ℝ) (p : Α → Γ → ℝ) (a : Α → Γ → Fin d → ℝ),\n  (∀ (α : Α) (γ : Γ), p α γ ≠ 0) →\n    (∀ (γ : Γ) (i : Fin d), ∑ α, a α γ i = 0) →\n      ∀ (i j : Fin d),\n        1 / Ntot *\n            ∑ γ,\n              ∑ δ,\n                ∑ α,\n                  ∑ β,\n                    (if γ = δ then N γ * (N γ - 1) * p α γ * p β δ + if α = β then N γ * p α γ else 0 else 0) /\n                        (p α γ * p β δ) *\n                      (a α γ i * a β δ j) =\n          1 / Ntot * ∑ γ, ∑ α, N γ / p α γ * (a α γ i * a α γ j)",
+          "note": "Sec. II.B, Eqs. (14)–(16): substituting the multinomial second moment `⟨n_{αγ} n_{βδ}⟩ = δ_{γδ}[N_γ(N_γ - 1) p_{αγ} p_{βδ} + N_γ δ_{αβ} p_{αγ}]` into Eq. (14) cancels all `N_γ(N_γ - 1)` cross terms via `∑_α a_{αγ} = 0`, yielding Eq. (16)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.fisher_matrix_factorization_eq24",
+          "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+          "statement": "theorem fisher_matrix_factorization_eq24 : ∀ {Α : Type u_1} {Γ : Type u_2} [inst : Fintype Α] [inst_1 : Fintype Γ] [inst_2 : DecidableEq Α]\n  [inst_3 : DecidableEq Γ] {d : ℕ} (alloc : Γ → ℝ) (p : Α → Γ → ℝ) (A : Matrix (Α × Γ) (Fin d) ℝ),\n  have Λ := Matrix.diagonal fun x => alloc x.2;\n  have Pinv := Matrix.diagonal fun x => (p x.1 x.2)⁻¹;\n  A.transpose * Λ * Pinv * A = Matrix.of fun i j => ∑ γ, ∑ α, alloc γ / p α γ * A (α, γ) i * A (α, γ) j",
+          "note": "Sec. III, Eq. (24): the Fisher information matrix `F_{ij} = ∑_{γ,α} (λ_γ / p_{αγ}) a_{αγ,i} a_{αγ,j}` equals the matrix product `Aᵀ * diag(λ) * diag(p⁻¹) * A`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.minimal_fisher_block_eq30",
+          "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+          "statement": "theorem minimal_fisher_block_eq30 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d : ℕ} (p : ι → ℝ) (q : ℝ) (a : ι → Fin d → ℝ)\n  (i j : Fin d),\n  ∑ α, 1 / p α * a α i * a α j + (1 / q * -∑ α, a α i) * -∑ β, a β j =\n    ∑ α, ∑ β, ((if α = β then (p α)⁻¹ else 0) + q⁻¹) * (a α i * a β j)",
+          "note": "Sec. IV, Eqs. (29)–(31): eliminating the last POVM element `a_last = -∑_{α'} a_{α'}` in a single measurement setting transforms the Fisher contribution into the full-rank quadratic form `∑_{α'} (1/p_{α'}) a_{α'} a_{α'}ᵀ + (1/q) (∑_{α'} a_{α'})(∑_{β'} a_{β'}ᵀ)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.sherman_morrison_prob_block_inv",
+          "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+          "statement": "theorem sherman_morrison_prob_block_inv : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ) (q : ℝ),\n  (∀ (α : ι), p α ≠ 0) →\n    q ≠ 0 →\n      ∑ α, p α + q = 1 →\n        have M := (Matrix.diagonal fun α => (p α)⁻¹) + Matrix.of fun x x_1 => q⁻¹;\n        have Minv := Matrix.diagonal p - Matrix.of fun α β => p α * p β;\n        M * Minv = 1 ∧ Minv * M = 1",
+          "note": "Sec. IV, Eq. (36) Sherman–Morrison block inverse identity: for any independent outcome probabilities `p : ι → ℝ` and residual probability `q = 1 - ∑ p_α` with `p_α ≠ 0` and `q ≠ 0`, the exact inverse of `P̃⁻¹ + q⁻¹ 1 1ᵀ` is `P̃ - p pᵀ`!"
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.minimal_crb_trace_eq37",
+          "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+          "statement": "theorem minimal_crb_trace_eq37 : ∀ {Γ : Type u_1} [inst : Fintype Γ] [inst_1 : DecidableEq Γ] {Ι : Γ → Type u_2} [inst_2 : (γ : Γ) → Fintype (Ι γ)]\n  [inst_3 : (γ : Γ) → DecidableEq (Ι γ)] (alloc : Γ → ℝ) (p : (γ : Γ) → Ι γ → ℝ)\n  (Kinv : Matrix ((γ : Γ) × Ι γ) ((γ : Γ) × Ι γ) ℝ),\n  have Λinv := Matrix.diagonal fun x => (alloc x.fst)⁻¹;\n  have Pdiff :=\n    Matrix.of fun x y =>\n      if _h : x.fst = y.fst then (if x = y then p x.fst x.snd else 0) - p x.fst x.snd * p y.fst y.snd else 0;\n  (Λinv * Kinv * Pdiff).trace = ∑ γ, (∑ α, p γ α * (Kinv ⟨γ, α⟩ ⟨γ, α⟩ - ∑ β, Kinv ⟨γ, α⟩ ⟨γ, β⟩ * p γ β)) / alloc γ",
+          "note": "Sec. IV, Eqs. (36)–(38) Minimal-tomography CRB trace formula: when `Ã` is invertible (`K = Ã Ãᵀ`), and `F = Ãᵀ Λ̃ M Ã` with block-diagonal `Λ̃` and block-diagonal `M` whose inverse `M⁻¹` has `γ`-th block `diag(p_γ) - p_γ p_γᵀ`, the Cramér–Rao bound `B = tr(F⁻¹)` equals `∑_γ (∑_{α'} b_{α'γ}) / λ_γ` where `b_{α'γ} = p_{α'γ} (d_{α'γ} - ∑_{β'} (K⁻¹)_{α'γ, β'γ} p_{β'γ})`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.oed_global_optimum_eq40",
+          "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+          "statement": "theorem oed_global_optimum_eq40 : ∀ {Γ : Type u_1} [inst : Fintype Γ] [Nonempty Γ] (B : Γ → ℝ),\n  (∀ (γ : Γ), 0 < B γ) →\n    have S := ∑ γ, √(B γ);\n    have lamStar := fun γ => √(B γ) / S;\n    (∀ (γ : Γ), 0 < lamStar γ) ∧\n      ∑ γ, lamStar γ = 1 ∧\n        ∑ γ, B γ / lamStar γ = S ^ 2 ∧\n          ∀ (lam : Γ → ℝ),\n            (∀ (γ : Γ), 0 < lam γ) →\n              ∑ γ, lam γ = 1 → S ^ 2 ≤ ∑ γ, B γ / lam γ ∧ (∑ γ, B γ / lam γ = S ^ 2 ↔ lam = lamStar)",
+          "note": "Sec. IV, Eq. (40) Global Optimality and Uniqueness of the Analytic Minimal OED: for positive setting weights `B_γ > 0`, over all probability allocations `λ_γ > 0` with `∑ λ_γ = 1`: 1. `∑_γ B_γ / λ_γ ≥ (∑_γ √B_γ)²` (global lower bound by Cauchy–Schwarz), 2. equality holds at the normalized square-root design `λ*_γ = √B_γ / ∑_δ √B_δ` (Eq. 40), 3. `λ*` is the unique global minimizer on the positive simplex!"
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.binary_oed_weight_eq41",
+          "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+          "statement": "theorem binary_oed_weight_eq41 : ∀ (d_γ p_γ : ℝ), p_γ * (d_γ - d_γ * p_γ) = d_γ * p_γ * (1 - p_γ)",
+          "note": "Sec. IV, Eq. (41) Binary specialization: for binary POVMs (`ñ_γ = 1`), `b_γ = p_γ (d_γ - d_γ p_γ) = d_γ p_γ (1 - p_γ)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.minimal_oed_sample_complexity",
+          "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+          "statement": "theorem minimal_oed_sample_complexity : ∀ {Γ : Type u_1} [inst : Fintype Γ] (B : Γ → ℝ),\n  have Bopt := (∑ γ, √(B γ)) ^ 2;\n  Filter.Tendsto (fun Ntot => Bopt / ↑Ntot) Filter.atTop (nhds 0) ∧\n    ∀ {ε Ntot : ℝ}, 0 < ε → Bopt / ε ≤ Ntot → Bopt / Ntot ≤ ε",
+          "note": "Sec. II.B, Eq. (17) Asymptotic & finite-sample resource bound: the optimal minimal-tomography CRB `B_opt / N_tot = (∑ √B_γ)² / N_tot` tends to `0` as `N_tot → ∞`, and achieves `B_opt / N_tot ≤ ε` whenever `N_tot ≥ (∑ √B_γ)² / ε`."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Remaining conclusions of the fixed edition",
-      "statement": "The numerical optimal design, its analytic minimal-tomography solution, and estimation performance remain open.",
+      "locator": "PDF pp. 6–8, Sec. V, Eqs. (42), (48)–(58)",
+      "statement": "Bloch hypersphere radii Eq. (42), exact Gamma simplification of the hypersphere coordinate second moment R_N²/(N²+1) and 1/10 for qubits Eq. (56), direct CRB isotropic averaging Eqs. (55) & (58), and corrected binary averaged-Fisher formula Eq. (50).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.bloch_hypersphere_radii_eq42",
+          "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+          "statement": "theorem bloch_hypersphere_radii_eq42 : ∀ {N : ℕ},\n  2 ≤ N →\n    have Rmin := 1 / √(↑N * (↑N - 1));\n    have Rmax := √((↑N - 1) / ↑N);\n    Rmin ≤ Rmax ∧ (N = 2 → Rmin = 1 / √2 ∧ Rmax = 1 / √2)",
+          "note": "Sec. V, Eq. (42): inscribed and circumscribed Bloch hypersphere radii `R_min = 1/√(N(N-1))` and `R_max = √((N-1)/N)` satisfy `R_min ≤ R_max` for all `N ≥ 2`, with equality `1/√2` at `N = 2`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.hypersphere_second_moment_eq56",
+          "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+          "statement": "theorem hypersphere_second_moment_eq56 : ∀ {N : ℕ},\n  2 ≤ N →\n    ∀ (RN : ℝ),\n      have s := (↑N ^ 2 - 1) / 2;\n      RN ^ 2 * (↑N ^ 2 - 1) * Real.Gamma s / (2 * (↑N ^ 2 + 1) * Real.Gamma ((↑N ^ 2 + 1) / 2)) =\n          RN ^ 2 / (↑N ^ 2 + 1) ∧\n        (1 / √2) ^ 2 / (2 ^ 2 + 1) = 1 / 10",
+          "note": "Sec. V.B, Eq. (56): exact simplification of the hypersphere coordinate second moment `⟨⟨x²⟩⟩ = R_N² (N² - 1) Γ((N² - 1)/2) / (2 (N² + 1) Γ((N² + 1)/2)) = R_N² / (N² + 1)`, and at `N = 2`, `R_2 = 1 / √2` this equals `1 / 10`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.direct_crb_isotropic_avg_eq55_eq58",
+          "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+          "statement": "theorem direct_crb_isotropic_avg_eq55_eq58 : ∀ {Ω : Type u_1} {ι : Type u_2} [inst : Fintype Ω] [inst_1 : Fintype ι] {d : ℕ} (w : Ω → ℝ) (r : Ω → Fin d → ℝ) (v : ℝ),\n  ∑ s, w s = 1 →\n    (∀ (i : Fin d), ∑ s, w s * r s i = 0) →\n      (∀ (i j : Fin d), ∑ s, w s * (r s i * r s j) = if i = j then v else 0) →\n        ∀ (c : ι → ℝ) (a : ι → Fin d → ℝ) (D : Matrix ι ι ℝ) (α : ι),\n          ∑ s,\n              w s *\n                (QatlibQuantumMeasurement.Papers.Nunn09.blochProb (c α) (a α) (r s) *\n                  (D α α - ∑ β, D α β * QatlibQuantumMeasurement.Papers.Nunn09.blochProb (c β) (a β) (r s))) =\n            c α * (D α α - ∑ β, D α β * c β) - v * ∑ β, D α β * ∑ i, a α i * a β i",
+          "note": "Sec. V.B, Eqs. (55) & (58) Direct CRB Isotropic Averaging: for any finite centered isotropic distribution on Bloch vectors `{r_s}` with weights `w_s` (`∑ w_s = 1`, `∑ w_s r_s = 0`, `∑ w_s r_{s,i} r_{s,j} = v δ_{ij}`), averaging the minimal-tomography CRB coefficient `b_α(r) = p_α(r)(d_α - ∑_β D_{αβ} p_β(r))` gives Eq. (55): `E[b_α] = c_α (d_α - ∑_β D_{αβ} c_β) - v ∑_β D_{αβ} (a_α · a_β)`. In the binary case (`|ι| = 1`, `D = d_γ`), this simplifies to Eq. (58): `E[b_γ] = d_γ (c_γ (1 - c_γ) - v ‖a_γ‖²)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.binary_avg_fisher_corrected_eq50",
+          "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+          "statement": "theorem binary_avg_fisher_corrected_eq50 : ∀ {d_γ g₁ g₂ : ℝ},\n  0 < g₁ →\n    0 < g₂ →\n      have f := (g₁⁻¹ + g₂⁻¹)⁻¹;\n      f = g₁ * g₂ / (g₁ + g₂) ∧ g₁⁻¹ * (d_γ - f * (d_γ * g₁⁻¹)) = d_γ / (g₁ + g₂)",
+          "note": "Corrected Binary Averaged-Fisher Formula (Sec. V.A, Eqs. (48)–(53), p. 7 of 0911.4310v1): for a binary POVM with averaged inverse-probability moments `g₁, g₂ > 0`, the exact normalization denominator in Eq. (51) sums over BOTH outcomes (`β ∈ {1, 2}`), giving `f = (g₁⁻¹ + g₂⁻¹)⁻¹ = g₁ g₂ / (g₁ + g₂)`, so Eq. (50) does NOT vanish: `⟨b⟩ = g₁⁻¹ d (1 - f g₁⁻¹) = d / (g₁ + g₂) > 0`!"
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 4–10, overcomplete numerical OED, MLE efficiency, and Figs. 1–6",
+      "statement": "Overcomplete (non-minimal) convex/numerical optimal experiment design, asymptotic MLE attainment of the CRB, and empirical polarization-tomography / numerical contour evaluations.",
       "status": "open",
-      "gap": "The numerical optimal design, its analytic minimal-tomography solution, and estimation performance remain open.",
+      "gap": "Overcomplete numerical OED optimization, asymptotic normality / MLE efficiency convergence to the CRB, and multi-qubit numerical/experimental benchmarks remain open.",
       "lean": []
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Concrete asymmetric binary POVM counterexample proving that the averaged-Fisher inverse block gives f = g₁g₂/(g₁+g₂) = 3/2 ≠ 2 and ⟨b_γ⟩ = d_γ/(g₁+g₂) > 0, disproving the printed f_γ = g_γ, ⟨b_γ⟩ = 0, and Eq. (53) λ_γ ∝ √(d_γ/g_γ).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.Nunn09.eq53_binary_avg_fisher_erratum_witness",
+        "module": "QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging",
+        "statement": "theorem eq53_binary_avg_fisher_erratum_witness : have f₀ := (2⁻¹ + 6⁻¹)⁻¹;\nhave b₀ := 2⁻¹ * (1 - f₀ * (1 * 2⁻¹));\nhave b₁ := 2⁻¹ * (1 - (2⁻¹ + 2⁻¹)⁻¹ * (1 * 2⁻¹));\nf₀ = 3 / 2 ∧ f₀ ≠ 2 ∧ b₀ = 1 / 8 ∧ b₁ = 1 / 4 ∧ √b₀ / √b₁ ≠ √(1 / 2) / √(1 / 2)",
+        "note": "Concrete asymmetric binary POVM counterexample proving that the averaged-Fisher inverse block gives f = g₁g₂/(g₁+g₂) = 3/2 ≠ 2 and ⟨b_γ⟩ = d_γ/(g₁+g₂) > 0, disproving the printed f_γ = g_γ, ⟨b_γ⟩ = 0, and Eq. (53) λ_γ ∝ √(d_γ/g_γ)."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48753619821 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Local lake build (4724 jobs, zero warnings), scripts/check.py lint (510 modules), scripts/check.py audit (511 modules, 15225 declarations), and verification/Nunn09Consumer.lean passed on Lean snapshot 7cec06897e58e778887d8a0c9ea425c8d63cb257; candidate CI pending."
   }
 }

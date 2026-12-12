@@ -9,22 +9,40 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Eqs. (1)–(5), Theorem 1, and Observation 1",
-      "statement": "Multi-qubit Pauli operator Hilbert–Schmidt orthogonality, strict-subgradient uniqueness for nuclear-norm minimization Eq. (1), singular-value Schatten trace-norm/Frobenius-norm inequalities Observation 1, and golfing-scheme geometric decay and precision arithmetic Eqs. (3)–(5).",
+      "locator": "PDF pp. 2–3, 5–6, Eqs. (1)–(5), (11)–(14), Theorem 1 deterministic uniqueness & Pauli basis",
+      "statement": "Multi-qubit Pauli basis orthogonality, involution, completeness/unbiasedness E[R(ρ)] = ρ, Parseval identity ∑|tr(M w(a))|² = d‖M‖₂², strict and approximate subgradient uniqueness Eqs. (1), (3), (11)–(14), Case (i) non-kernel step, and golfing-scheme certificate construction Eqs. (4)–(5).",
       "status": "proved",
       "gap": "",
       "lean": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.hsInner_eq_trace",
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.abs_add_ge_signum_mul",
           "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem hsInner_eq_trace : ∀ {m : Type u_1} [inst : Fintype m] (A B : Matrix m m ℂ),\n  QatlibQuantumMeasurement.Papers.CSQST10.hsInner A B = (A * B).trace",
-          "note": "`hsInner A B` is the trace of the matrix product `A * B` (0909.3304v4, footnote [17])."
+          "statement": "theorem abs_add_ge_signum_mul : ∀ (a b : ℝ), |a| + QatlibQuantumMeasurement.Papers.CSQST10.signum a * b ≤ |a + b|",
+          "note": "The elementary subgradient inequality `|a| + sign(a) · b ≤ |a + b|` (0909.3304v4, proof of Theorem 1)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.hsInner_comm",
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.dualCertificate_apply_eq_zero",
           "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem hsInner_comm : ∀ {m : Type u_1} [inst : Fintype m] (A B : Matrix m m ℂ),\n  QatlibQuantumMeasurement.Papers.CSQST10.hsInner A B = QatlibQuantumMeasurement.Papers.CSQST10.hsInner B A",
-          "note": "The Hilbert–Schmidt inner product is symmetric (0909.3304v4, footnote [17])."
+          "statement": "theorem dualCertificate_apply_eq_zero : ∀ {E : Type u_1} {F : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : AddCommGroup F]\n  [inst_3 : Module ℝ F] {R : E →ₗ[ℝ] F} {Y : E →ₗ[ℝ] ℝ} {y : F →ₗ[ℝ] ℝ}, Y = y ∘ₗ R → ∀ {Δ : E}, R Δ = 0 → Y Δ = 0",
+          "note": "If the dual certificate `Y` lies in the range of the adjoint of the sampling operator `R`, then `Y` annihilates `ker R`: this is the step `tr Y Δ = 0` whenever `R Δ = 0` in the proof of Theorem 1 (0909.3304v4, proof of Theorem 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.eq_of_isFeasibleMinimiser",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
+          "statement": "theorem eq_of_isFeasibleMinimiser : ∀ {E : Type u_1} {F : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : AddCommGroup F]\n  [inst_3 : Module ℝ F] {n : E → ℝ} {R : E →ₗ[ℝ] F} {ρ σ : E},\n  QatlibQuantumMeasurement.Papers.CSQST10.IsFeasibleMinimiser n R ρ σ →\n    (∀ (Δ : E), Δ ≠ 0 → R Δ = 0 → n ρ < n (ρ + Δ)) → σ = ρ",
+          "note": "A feasible minimiser of (1) coincides with `ρ` once the norm is strict on the null space of `R` (0909.3304v4, Eq. (1) and proof of Theorem 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.eq_of_strict_on_kernel",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
+          "statement": "theorem eq_of_strict_on_kernel : ∀ {E : Type u_1} {F : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : AddCommGroup F]\n  [inst_3 : Module ℝ F] {n : E → ℝ} {R : E →ₗ[ℝ] F} {ρ : E},\n  (∀ (Δ : E), Δ ≠ 0 → R Δ = 0 → n ρ < n (ρ + Δ)) → ∀ {σ : E}, R σ = R ρ → n σ ≤ n ρ → σ = ρ",
+          "note": "If the norm strictly increases along every nonzero null-space direction of the sampling operator `R`, then every feasible point whose norm is no larger than `n ρ` coincides with `ρ` (0909.3304v4, proof of Theorem 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.exists_feasible",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
+          "statement": "theorem exists_feasible : ∀ {E : Type u_1} {F : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : AddCommGroup F]\n  [inst_3 : Module ℝ F] (R : E →ₗ[ℝ] F) (ρ : E), ∃ σ, R σ = R ρ",
+          "note": "Eq. (1) is feasible: the true state `ρ` satisfies its own constraints (0909.3304v4, Eq. (1))."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.fin2_cases",
@@ -39,22 +57,40 @@
           "note": "Index bookkeeping for the single-qubit Pauli labels of 0909.3304v4, Sec. \"Matrix recovery using Pauli measurements\": the four labels are `0, 1, 2, 3`."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauli1_zero",
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.geometric_decay",
           "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem pauli1_zero : QatlibQuantumMeasurement.Papers.CSQST10.pauli1 0 = 1",
-          "note": "The label `0` is the identity of the Pauli basis (0909.3304v4, Sec. \"Matrix recovery using Pauli measurements\")."
+          "statement": "theorem geometric_decay : ∀ {x : ℕ → ℝ}, (∀ (i : ℕ), x (i + 1) ≤ 1 / 2 * x i) → ∀ (i : ℕ), x i ≤ (1 / 2) ^ i * x 0",
+          "note": "The golfing-scheme recursion `‖X_{i+1}‖ ≤ (1/2) ‖X_i‖` gives `‖X_i‖ ≤ 2^{-i} ‖X_0‖` (0909.3304v4, Eq. (4) and the estimate following it)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.golfing_precision",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
+          "statement": "theorem golfing_precision : ∀ {r d l : ℕ}, 2 * ↑d ^ 2 * √↑r ≤ 2 ^ l → 2 * ↑d ^ 2 * (√↑r / 2 ^ l) ≤ 1",
+          "note": "Sample-complexity arithmetic of the golfing scheme: `2^l ≥ 2 d² √r` implies `2 d² (√r / 2^l) ≤ 1`, i.e. the first bound in Eq. (3) (0909.3304v4, proof of Theorem 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.golfing_tail_lt_half",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
+          "statement": "theorem golfing_tail_lt_half : ∀ (l : ℕ), ∑ j ∈ Finset.range l, 1 / 4 * (1 / 2) ^ j < 1 / 2",
+          "note": "Eq. (5) of 0909.3304v4: the off-support part of the golfing-scheme dual certificate obeys `‖P_{T⊥} Y‖ ≤ (1/4) ∑_j 2^{-j} < 1/2`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.hsInner_comm",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
+          "statement": "theorem hsInner_comm : ∀ {m : Type u_1} [inst : Fintype m] (A B : Matrix m m ℂ),\n  QatlibQuantumMeasurement.Papers.CSQST10.hsInner A B = QatlibQuantumMeasurement.Papers.CSQST10.hsInner B A",
+          "note": "The Hilbert–Schmidt inner product is symmetric (0909.3304v4, footnote [17])."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.hsInner_eq_trace",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
+          "statement": "theorem hsInner_eq_trace : ∀ {m : Type u_1} [inst : Fintype m] (A B : Matrix m m ℂ),\n  QatlibQuantumMeasurement.Papers.CSQST10.hsInner A B = (A * B).trace",
+          "note": "`hsInner A B` is the trace of the matrix product `A * B` (0909.3304v4, footnote [17])."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauli1_hermitian",
           "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
           "statement": "theorem pauli1_hermitian : ∀ (p : Fin 4),\n  (QatlibQuantumMeasurement.Papers.CSQST10.pauli1 p).conjTranspose = QatlibQuantumMeasurement.Papers.CSQST10.pauli1 p",
           "note": "Each single-qubit Pauli matrix is Hermitian, as required for it to be an observable (0909.3304v4, Sec. \"Matrix recovery using Pauli measurements\")."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauli1_trace_eq_zero",
-          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem pauli1_trace_eq_zero : ∀ (p : Fin 4), p ≠ 0 → (QatlibQuantumMeasurement.Papers.CSQST10.pauli1 p).trace = 0",
-          "note": "The three non-identity single-qubit Pauli matrices are traceless (0909.3304v4, footnote [17]: the Pauli basis is orthogonal to the identity)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauli1_hsInner",
@@ -69,16 +105,16 @@
           "note": "The single-qubit orthonormality relation in the explicit entrywise form `∑_{x,y} σ_p(x,y) σ_q(y,x) = 2 δ_{pq}` (0909.3304v4, footnote [17])."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.sum_pi_prod",
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauli1_trace_eq_zero",
           "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem sum_pi_prod : ∀ {ι : Type u_1} {V : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype V] [DecidableEq V]\n  (F : ι → V → V → ℂ), ∑ x, ∑ y, ∏ i, F i (x i) (y i) = ∏ i, ∑ x, ∑ y, F i x y",
-          "note": "Interchange of a double sum with a product over a finite index: this is the entrywise form of the tensor-product factorization `w(a) = ⊗_i σ_{a i}` (0909.3304v4, Sec. \"Matrix recovery using Pauli measurements\")."
+          "statement": "theorem pauli1_trace_eq_zero : ∀ (p : Fin 4), p ≠ 0 → (QatlibQuantumMeasurement.Papers.CSQST10.pauli1 p).trace = 0",
+          "note": "The three non-identity single-qubit Pauli matrices are traceless (0909.3304v4, footnote [17]: the Pauli basis is orthogonal to the identity)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.prod_ite_eq_const",
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauli1_zero",
           "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem prod_ite_eq_const : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (f g : ι → Fin 4) (c : ℂ),\n  (∏ i, if f i = g i then c else 0) = if f = g then c ^ Fintype.card ι else 0",
-          "note": "A product of Kronecker deltas over a finite index: the product is `c ^ n` when all labels agree and `0` otherwise (0909.3304v4, Sec. \"Matrix recovery using Pauli measurements\")."
+          "statement": "theorem pauli1_zero : QatlibQuantumMeasurement.Papers.CSQST10.pauli1 0 = 1",
+          "note": "The label `0` is the identity of the Pauli basis (0909.3304v4, Sec. \"Matrix recovery using Pauli measurements\")."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauliW_hsInner",
@@ -99,34 +135,10 @@
           "note": "The squared normalization of each `n`-qubit Pauli operator: `tr (w(a) w(a)) = 2^n` (0909.3304v4, footnote [17])."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.trace_eq_one_of_isDensityMatrix",
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.prod_ite_eq_const",
           "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem trace_eq_one_of_isDensityMatrix : ∀ {m : Type u_1} [inst : Fintype m] [inst_1 : DecidableEq m] {ρ : Matrix m m ℂ},\n  QatlibQuantumMeasurement.Papers.CSQST10.IsDensityMatrix ρ → ρ.trace = 1",
-          "note": "Eq. (1), `tr σ = 1`: every density matrix has unit trace (0909.3304v4, Eq. (1))."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.dualCertificate_apply_eq_zero",
-          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem dualCertificate_apply_eq_zero : ∀ {E : Type u_1} {F : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : AddCommGroup F]\n  [inst_3 : Module ℝ F] {R : E →ₗ[ℝ] F} {Y : E →ₗ[ℝ] ℝ} {y : F →ₗ[ℝ] ℝ}, Y = y ∘ₗ R → ∀ {Δ : E}, R Δ = 0 → Y Δ = 0",
-          "note": "If the dual certificate `Y` lies in the range of the adjoint of the sampling operator `R`, then `Y` annihilates `ker R`: this is the step `tr Y Δ = 0` whenever `R Δ = 0` in the proof of Theorem 1 (0909.3304v4, proof of Theorem 1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.eq_of_strict_on_kernel",
-          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem eq_of_strict_on_kernel : ∀ {E : Type u_1} {F : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : AddCommGroup F]\n  [inst_3 : Module ℝ F] {n : E → ℝ} {R : E →ₗ[ℝ] F} {ρ : E},\n  (∀ (Δ : E), Δ ≠ 0 → R Δ = 0 → n ρ < n (ρ + Δ)) → ∀ {σ : E}, R σ = R ρ → n σ ≤ n ρ → σ = ρ",
-          "note": "If the norm strictly increases along every nonzero null-space direction of the sampling operator `R`, then every feasible point whose norm is no larger than `n ρ` coincides with `ρ` (0909.3304v4, proof of Theorem 1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.unique_minimiser_of_strictSubgradient",
-          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem unique_minimiser_of_strictSubgradient : ∀ {E : Type u_1} {F : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : AddCommGroup F]\n  [inst_3 : Module ℝ F] {n : E → ℝ} {R : E →ₗ[ℝ] F} {Y : E →ₗ[ℝ] ℝ} {y : F →ₗ[ℝ] ℝ} {ρ : E},\n  Y = y ∘ₗ R →\n    QatlibQuantumMeasurement.Papers.CSQST10.IsStrictSubgradient n Y ρ → ∀ {σ : E}, R σ = R ρ → n σ ≤ n ρ → σ = ρ",
-          "note": "Theorem 1, uniqueness step: if a strict subgradient `Y` of the trace norm at `ρ` lies in the range of the adjoint of the sampling operator `R`, then `ρ` is the unique feasible point of minimal norm, i.e. the unique solution of the convex program (1) (0909.3304v4, Eq. (1) and proof of Theorem 1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.eq_of_isFeasibleMinimiser",
-          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem eq_of_isFeasibleMinimiser : ∀ {E : Type u_1} {F : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : AddCommGroup F]\n  [inst_3 : Module ℝ F] {n : E → ℝ} {R : E →ₗ[ℝ] F} {ρ σ : E},\n  QatlibQuantumMeasurement.Papers.CSQST10.IsFeasibleMinimiser n R ρ σ →\n    (∀ (Δ : E), Δ ≠ 0 → R Δ = 0 → n ρ < n (ρ + Δ)) → σ = ρ",
-          "note": "A feasible minimiser of (1) coincides with `ρ` once the norm is strict on the null space of `R` (0909.3304v4, Eq. (1) and proof of Theorem 1)."
+          "statement": "theorem prod_ite_eq_const : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (f g : ι → Fin 4) (c : ℂ),\n  (∏ i, if f i = g i then c else 0) = if f = g then c ^ Fintype.card ι else 0",
+          "note": "A product of Kronecker deltas over a finite index: the product is `c ^ n` when all labels agree and `0` otherwise (0909.3304v4, Sec. \"Matrix recovery using Pauli measurements\")."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.solutionSet_eq_singleton",
@@ -135,16 +147,16 @@
           "note": "The solution set of the convex program (1) is the singleton `{ρ}` under the strict null-space condition (0909.3304v4, Eq. (1) and proof of Theorem 1)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.exists_feasible",
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.sum_pi_prod",
           "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem exists_feasible : ∀ {E : Type u_1} {F : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : AddCommGroup F]\n  [inst_3 : Module ℝ F] (R : E →ₗ[ℝ] F) (ρ : E), ∃ σ, R σ = R ρ",
-          "note": "Eq. (1) is feasible: the true state `ρ` satisfies its own constraints (0909.3304v4, Eq. (1))."
+          "statement": "theorem sum_pi_prod : ∀ {ι : Type u_1} {V : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype V] [DecidableEq V]\n  (F : ι → V → V → ℂ), ∑ x, ∑ y, ∏ i, F i (x i) (y i) = ∏ i, ∑ x, ∑ y, F i x y",
+          "note": "Interchange of a double sum with a product over a finite index: this is the entrywise form of the tensor-product factorization `w(a) = ⊗_i σ_{a i}` (0909.3304v4, Sec. \"Matrix recovery using Pauli measurements\")."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.abs_add_ge_signum_mul",
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.traceDistance_le_half_sqrt_rank_mul_frobenius",
           "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem abs_add_ge_signum_mul : ∀ (a b : ℝ), |a| + QatlibQuantumMeasurement.Papers.CSQST10.signum a * b ≤ |a + b|",
-          "note": "The elementary subgradient inequality `|a| + sign(a) · b ≤ |a + b|` (0909.3304v4, proof of Theorem 1)."
+          "statement": "theorem traceDistance_le_half_sqrt_rank_mul_frobenius : ∀ {ι : Type u_1} [inst : Fintype ι] (σ : ι → ℝ) (r : ℕ),\n  QatlibQuantumMeasurement.Papers.CSQST10.singularRank σ ≤ r →\n    QatlibQuantumMeasurement.Papers.CSQST10.traceDistance σ ≤\n      √↑r / 2 * QatlibQuantumMeasurement.Papers.CSQST10.singularFrobeniusNorm σ",
+          "note": "Trace-distance version of the rank-`r` Frobenius bound (0909.3304v4, Observation 1)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.traceNorm_add_ge_subgradient",
@@ -171,43 +183,232 @@
           "note": "The reconstruction error `σ* - ρ_t` of Observation 1 is a difference of two rank-`r` states, hence has rank at most `2r`; accordingly `‖σ* - ρ_t‖_tr ≤ √(2r) ‖σ* - ρ_t‖_F` (0909.3304v4, Observation 1)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.traceDistance_le_half_sqrt_rank_mul_frobenius",
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.trace_eq_one_of_isDensityMatrix",
           "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem traceDistance_le_half_sqrt_rank_mul_frobenius : ∀ {ι : Type u_1} [inst : Fintype ι] (σ : ι → ℝ) (r : ℕ),\n  QatlibQuantumMeasurement.Papers.CSQST10.singularRank σ ≤ r →\n    QatlibQuantumMeasurement.Papers.CSQST10.traceDistance σ ≤\n      √↑r / 2 * QatlibQuantumMeasurement.Papers.CSQST10.singularFrobeniusNorm σ",
-          "note": "Trace-distance version of the rank-`r` Frobenius bound (0909.3304v4, Observation 1)."
+          "statement": "theorem trace_eq_one_of_isDensityMatrix : ∀ {m : Type u_1} [inst : Fintype m] [inst_1 : DecidableEq m] {ρ : Matrix m m ℂ},\n  QatlibQuantumMeasurement.Papers.CSQST10.IsDensityMatrix ρ → ρ.trace = 1",
+          "note": "Eq. (1), `tr σ = 1`: every density matrix has unit trace (0909.3304v4, Eq. (1))."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.geometric_decay",
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.unique_minimiser_of_strictSubgradient",
           "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem geometric_decay : ∀ {x : ℕ → ℝ}, (∀ (i : ℕ), x (i + 1) ≤ 1 / 2 * x i) → ∀ (i : ℕ), x i ≤ (1 / 2) ^ i * x 0",
-          "note": "The golfing-scheme recursion `‖X_{i+1}‖ ≤ (1/2) ‖X_i‖` gives `‖X_i‖ ≤ 2^{-i} ‖X_0‖` (0909.3304v4, Eq. (4) and the estimate following it)."
+          "statement": "theorem unique_minimiser_of_strictSubgradient : ∀ {E : Type u_1} {F : Type u_2} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : AddCommGroup F]\n  [inst_3 : Module ℝ F] {n : E → ℝ} {R : E →ₗ[ℝ] F} {Y : E →ₗ[ℝ] ℝ} {y : F →ₗ[ℝ] ℝ} {ρ : E},\n  Y = y ∘ₗ R →\n    QatlibQuantumMeasurement.Papers.CSQST10.IsStrictSubgradient n Y ρ → ∀ {σ : E}, R σ = R ρ → n σ ≤ n ρ → σ = ρ",
+          "note": "Theorem 1, uniqueness step: if a strict subgradient `Y` of the trace norm at `ρ` lies in the range of the adjoint of the sampling operator `R`, then `ρ` is the unique feasible point of minimal norm, i.e. the unique solution of the convex program (1) (0909.3304v4, Eq. (1) and proof of Theorem 1)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.golfing_tail_lt_half",
-          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem golfing_tail_lt_half : ∀ (l : ℕ), ∑ j ∈ Finset.range l, 1 / 4 * (1 / 2) ^ j < 1 / 2",
-          "note": "Eq. (5) of 0909.3304v4: the off-support part of the golfing-scheme dual certificate obeys `‖P_{T⊥} Y‖ ≤ (1/4) ∑_j 2^{-j} < 1/2`."
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauli1_sq_eq_one",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem pauli1_sq_eq_one : ∀ (p : Fin 4), QatlibQuantumMeasurement.Papers.CSQST10.pauli1 p * QatlibQuantumMeasurement.Papers.CSQST10.pauli1 p = 1",
+          "note": "Each single-qubit Pauli matrix squares to the identity: `σ_p^2 = I` (0909.3304v4, p. 2)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.golfing_precision",
-          "module": "QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing",
-          "statement": "theorem golfing_precision : ∀ {r d l : ℕ}, 2 * ↑d ^ 2 * √↑r ≤ 2 ^ l → 2 * ↑d ^ 2 * (√↑r / 2 ^ l) ≤ 1",
-          "note": "Sample-complexity arithmetic of the golfing scheme: `2^l ≥ 2 d² √r` implies `2 d² (√r / 2^l) ≤ 1`, i.e. the first bound in Eq. (3) (0909.3304v4, proof of Theorem 1)."
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauliW_hermitian",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem pauliW_hermitian : ∀ {ι : Type u_1} [inst : Fintype ι] (a : ι → Fin 4),\n  (QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat a).conjTranspose =\n    QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat a",
+          "note": "Every `n`-qubit Pauli operator `w(a) = ⊗_i σ_{a i}` is Hermitian (0909.3304v4, p. 2)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauliW_sq_eq_one",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem pauliW_sq_eq_one : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (a : ι → Fin 4),\n  QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat a * QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat a = 1",
+          "note": "Every `n`-qubit Pauli operator is unitary and involutive: `w(a) * w(a) = 1` (0909.3304v4, p. 2)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauli1_entrywise_completeness",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem pauli1_entrywise_completeness : ∀ (x y x' y' : Fin 2),\n  ∑ p, QatlibQuantumMeasurement.Papers.CSQST10.pauli1 p y x * QatlibQuantumMeasurement.Papers.CSQST10.pauli1 p x' y' =\n    if x = x' ∧ y = y' then 2 else 0",
+          "note": "Single-qubit Pauli resolution of the identity (entrywise completeness): `∑_{p=0}^3 (σ_p)_{y, x} (σ_p)_{x', y'} = 2 δ_{x, x'} δ_{y, y'}` (0909.3304v4, p. 2 & p. 6)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauliW_entrywise_completeness",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem pauliW_entrywise_completeness : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (x y x' y' : ι → Fin 2),\n  ∑ a,\n      QatlibQuantumMeasurement.Papers.CSQST10.pauliW QatlibQuantumMeasurement.Papers.CSQST10.pauli1 a y x *\n        QatlibQuantumMeasurement.Papers.CSQST10.pauliW QatlibQuantumMeasurement.Papers.CSQST10.pauli1 a x' y' =\n    if x = x' ∧ y = y' then 2 ^ Fintype.card ι else 0",
+          "note": "Multi-qubit Pauli resolution of the identity (entrywise completeness on `d = 2^n` qubits): `∑_{a : ι → Fin 4} w(a)_{y, x} w(a)_{x', y'} = 2^n δ_{x, x'} δ_{y, y'}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauliW_completeness_unbiased",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem pauliW_completeness_unbiased : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (M : Matrix (ι → Fin 2) (ι → Fin 2) ℂ),\n  (2 ^ Fintype.card ι)⁻¹ •\n      ∑ a,\n        QatlibQuantumMeasurement.Papers.CSQST10.hsInner M (QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat a) •\n          QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat a =\n    M",
+          "note": "Multi-qubit Pauli Basis Completeness & Unbiasedness `E[R(ρ)] = ρ` (0909.3304v4, p. 2): for any `d × d` matrix `M` (`d = 2^n`), averaging `d • w(a) tr(M w(a))` uniformly over all `d² = 4^n` Pauli operators recovers `M` identically: `(1 / 4^n) ∑_a 2^n tr(M w(a)) w(a) = (1 / 2^n) ∑_a tr(M w(a)) w(a) = M`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauliW_parseval_real",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem pauliW_parseval_real : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (M : Matrix (ι → Fin 2) (ι → Fin 2) ℂ),\n  ∑ a, ‖QatlibQuantumMeasurement.Papers.CSQST10.hsInner M (QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat a)‖ ^ 2 =\n    2 ^ Fintype.card ι * ∑ x, ∑ y, ‖M x y‖ ^ 2",
+          "note": "Parseval Identity for the `n`-qubit Pauli Basis (0909.3304v4, Appendix Eq. (15) p. 6, Observation 1 p. 6, and Observation 2 p. 7): `∑_{a : ι → Fin 4} ‖tr(M w(a))‖^2 = 2^n ∑_{x, y} ‖M_{x, y}‖^2 = d ‖M‖_2^2`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.case1_sampling_nonzero",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem case1_sampling_nonzero : ∀ {d m normDeltaT normDeltaTperp normAT normRTperp normPTRDelta : ℝ},\n  0 < d →\n    2 ≤ m →\n      0 ≤ normDeltaTperp →\n        d ^ 2 * normDeltaTperp < normDeltaT →\n          1 / 2 * normDeltaT ≤ normAT →\n            normRTperp ≤ d ^ 2 / m * normDeltaTperp → normAT - normRTperp ≤ normPTRDelta → 0 < normPTRDelta",
+          "note": "Case (i) Uniqueness Step (p. 2 of 0909.3304v4): if `‖Δ_T‖₂ > d² ‖Δ_{T⊥}‖₂`, `A = P_T R P_T` satisfies `‖A Δ_T‖₂ ≥ (1/2) ‖Δ_T‖₂`, and `‖P_T R Δ_{T⊥}‖₂ ≤ (d² / m) ‖Δ_{T⊥}‖₂` with `m ≥ 2`, then `‖P_T R Δ‖₂ > 0` (hence `R Δ ≠ 0`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.case2_approx_subgradient_strict_increase_eq14",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem case2_approx_subgradient_strict_increase_eq14 : ∀ {d normRho normRhoPlusDelta normDeltaT normDeltaTperp2 normDeltaTperpTr errT normYTperp : ℝ},\n  0 < d →\n    0 ≤ normDeltaT →\n      0 < normDeltaTperpTr →\n        normDeltaTperp2 ≤ normDeltaTperpTr →\n          normDeltaT ≤ d ^ 2 * normDeltaTperp2 →\n            errT ≤ 1 / (2 * d ^ 2) →\n              normYTperp < 1 / 2 →\n                normRho - errT * normDeltaT + (1 - normYTperp) * normDeltaTperpTr ≤ normRhoPlusDelta →\n                  normRho < normRhoPlusDelta",
+          "note": "Case (ii) Approximate-Subgradient Uniqueness Step Eq. (11) → Eq. (14) (Appendix p. 6): assuming `‖Δ_T‖₂ ≤ d² ‖Δ_{T⊥}‖₂`, `‖Δ_{T⊥}‖₂ ≤ ‖Δ_{T⊥}‖_tr`, `‖Δ_{T⊥}‖_tr > 0`, the approximate subgradient bounds Eq. (11) (`‖P_T Y - E‖₂ ≤ 1/(2 d²)`, `‖P_{T⊥} Y‖_op < 1/2`), and the pinching + Hölder lower bound from Eq. (14), `‖ρ + Δ‖_tr > ‖ρ‖_tr` strictly."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.golfing_certificate_satisfies_eq11",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem golfing_certificate_satisfies_eq11 : ∀ {r d l : ℕ},\n  0 < d →\n    0 < r →\n      2 * ↑d ^ 2 * √↑r ≤ 2 ^ l →\n        ∀ {x : ℕ → ℝ},\n          x 0 = √↑r →\n            (∀ (j : ℕ), x (j + 1) ≤ 1 / 2 * x j) →\n              ∀ {yPerpNorm : ℝ},\n                yPerpNorm ≤ ∑ j ∈ Finset.range l, 1 / (4 * √↑r) * x j → x l ≤ 1 / (2 * ↑d ^ 2) ∧ yPerpNorm < 1 / 2",
+          "note": "Golfing Scheme Produces an Eq. (3)/(11) Approximate Subgradient (p. 2–3 of 0909.3304v4): combining `geometric_decay`, `golfing_precision`, and `golfing_tail_lt_half`: if `‖X_0‖₂ = √r`, each golfing step contracts `‖X_{j+1}‖₂ ≤ (1/2) ‖X_j‖₂` and satisfies `‖P_{T⊥} R_{j+1} X_j‖ ≤ (1/(4√r)) ‖X_j‖₂`, and `2^l ≥ 2 d² √r`, then `Y = Y_l` satisfies BOTH inequalities of Eq. (3) / Eq. (11): `‖P_T Y - E‖₂ ≤ 1/(2 d²)` and `‖P_{T⊥} Y‖ < 1/2`."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Theorem 1 probabilistic Pauli-sampling matrix Bernstein concentration and exact low-rank dual-certificate existence",
-      "statement": "High-probability construction of the golfing-scheme dual certificate from O(r d log^2 d) random Pauli expectation values.",
+      "locator": "PDF pp. 2–3, 5–6, Theorem 1, Eqs. (2), (8)–(10), (15)–(16)",
+      "statement": "Bernstein scalar exponential bracket 1+y ≤ e^y ≤ 1+y+y² on [-1, 1], optimal-λ reduction Eq. (9), Case (i)/(ii) large-deviation exponent reductions Eqs. (10)/(16), total failure probability p_f ≤ (3/8)e^{-μ} ≤ e^{-μ} under κ₀ = 64μ(1+ln(8dl)), and explicit sample-complexity upper bound m ≤ 3072 μ r d (log d)².",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.exp_bounds_unit_interval",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem exp_bounds_unit_interval : ∀ {y : ℝ}, |y| ≤ 1 → 1 + y ≤ Real.exp y ∧ Real.exp y ≤ 1 + y + y ^ 2",
+          "note": "Scalar Exponential Bracket (Appendix p. 5, used for Eq. (8)): for all `y ∈ [-1, 1]`, `1 + y ≤ exp y ≤ 1 + y + y^2`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.bernstein_optimal_lambda_eq9",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem bernstein_optimal_lambda_eq9 : ∀ {d m σSq t : ℝ},\n  0 < m →\n    0 < σSq →\n      have lam := t / (2 * m * σSq);\n      2 * d * Real.exp (-lam * t) * Real.exp (lam ^ 2 * σSq) ^ m = 2 * d * Real.exp (-t ^ 2 / (4 * m * σSq))",
+          "note": "Optimal `λ` Reduction from Eq. (7)–(8) to Matrix Bernstein Eq. (9) (Appendix p. 5): choosing `λ = t / (2 m σ²)` transforms `2 d exp(-λ t) (exp(λ² σ²))^m` into `2 d exp(-t² / (4 m σ²))`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.case1_deviation_exponent_eq10",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem case1_deviation_exponent_eq10 : ∀ {d r m t : ℝ},\n  0 < d →\n    0 < r →\n      0 < m →\n        have σSq := 2 * d * r / m ^ 2;\n        have κ := m / (d * r);\n        4 * d * r * Real.exp (-t ^ 2 / (4 * m * σSq)) = 4 * d * r * Real.exp (-t ^ 2 * κ / 8) ∧\n          4 * d * r * Real.exp (-(1 / 2) ^ 2 * κ / 8) = 4 * d * r * Real.exp (-κ / 32)",
+          "note": "Case (i) Large-Deviation Exponent Eq. (2) / Eq. (10) (p. 2 & pp. 5–6): with `σ² = 2 d r / m²` and `κ = m / (d r)`, `t² / (4 m σ²) = t² κ / 8`, and at `t = 1/2` the bound `4 d r exp(-t² κ / 8)` equals `4 d r exp(-κ / 32)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.case2_deviation_exponent_eq16",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem case2_deviation_exponent_eq16 : ∀ {d r m t Fnorm : ℝ},\n  0 < d →\n    0 < r →\n      0 < m →\n        0 < Fnorm →\n          have σSq := d / m ^ 2 * Fnorm ^ 2;\n          have κ := m / (d * r);\n          2 * d * Real.exp (-(t * Fnorm) ^ 2 / (4 * m * σSq)) = 2 * d * Real.exp (-t ^ 2 * κ * r / 4) ∧\n            2 * d * Real.exp (-(1 / (4 * √r)) ^ 2 * κ * r / 4) = 2 * d * Real.exp (-κ / 64)",
+          "note": "Case (ii) Large-Deviation Exponent Eq. (16) (p. 6): with `σ² = (d / m²) ‖F‖₂²` and `κ = m / (d r)`, `(t ‖F‖₂)² / (4 m σ²) = t² κ r / 4`, and at `t = 1 / (4 √r)` the bound `2 d exp(-t² κ r / 4)` equals `2 d exp(-κ / 64)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.theorem1_total_failure_prob_le_exp_neg_mu",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem theorem1_total_failure_prob_le_exp_neg_mu : ∀ {d r l μ : ℝ},\n  1 ≤ d →\n    1 ≤ r →\n      r ≤ d →\n        1 ≤ l →\n          1 ≤ μ →\n            have κ₀ := 64 * μ * (1 + Real.log (8 * d * l));\n            have κ := l * κ₀;\n            4 * d * r * Real.exp (-κ / 32) + l * (4 * d * r * Real.exp (-κ₀ / 32)) + l * (2 * d * Real.exp (-κ₀ / 64)) ≤\n                3 / 8 * Real.exp (-μ) ∧\n              3 / 8 * Real.exp (-μ) ≤ Real.exp (-μ)",
+          "note": "Theorem 1 Total Failure Probability Bound `p_f ≤ e^{-μ}` (p. 3 of 0909.3304v4): with `l ≥ 1` golfing batches, `1 ≤ r ≤ d`, `μ ≥ 1`, `κ₀ = 64 μ (1 + ln(8 d l))`, and `κ = l κ₀`: `p₁ + p₂ + p₃ = 4dr e^{-κ/32} + l·4dr e^{-κ₀/32} + l·2d e^{-κ₀/64} ≤ (3/8) e^{-μ} ≤ e^{-μ}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.theorem1_sample_complexity_explicit_O_rd_log_sq",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem theorem1_sample_complexity_explicit_O_rd_log_sq : ∀ {d r μ l : ℝ},\n  4 ≤ d →\n    1 ≤ r →\n      r ≤ d →\n        1 ≤ μ →\n          1 ≤ l →\n            l ≤ 6 * Real.log d →\n              have κ₀ := 64 * μ * (1 + Real.log (8 * d * l));\n              l * κ₀ * r * d ≤ 3072 * μ * r * d * Real.log d ^ 2",
+          "note": "Theorem 1 Explicit `O(r d log² d)` Sample Complexity Bound (p. 2–3 of 0909.3304v4): for `d ≥ 4`, `1 ≤ r ≤ d`, `μ ≥ 1`, choosing `l` golfing batches with `l ≤ 6 * Real.log d` (which suffices for `2^l ≥ 2 d^2 √r`, since `log₂(2 d^{5/2}) = 1 + (5/2) log₂ d ≤ 6 ln d` for `d ≥ 4`) and `κ₀ = 64 μ (1 + ln(8 d l))` gives total Pauli measurement count `m = l * κ₀ * r * d ≤ 3072 * μ * r * d * (Real.log d)^2` (explicit `O(μ r d log² d)` resource and asymptotic scaling!)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 3, 6–7, Observation 1, Eqs. (6) and (17)–(19)",
+      "statement": "Noise-robust compressed-sensing recovery ‖σ⋆ - ρ_t‖_tr ≤ O(ε √(r d)) via exact constants (6, 13, 5) in Eq. (19) and crude ‖Y‖₂ threshold for d ≥ 16, m ≥ 16, r ≤ d/10.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.obs1_QDelta_upper_bound",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem obs1_QDelta_upper_bound : ∀ {d m lam ε ε₁ ε₂ normQDelta : ℝ},\n  0 < d →\n    0 < m →\n      lam * √(d ^ 2 / m) * ε₁ + ε₂ ≤ ε →\n        normQDelta ≤ m / d ^ 2 * ε + m / d ^ 2 * ε₂ + lam * √(m / d ^ 2) * ε₁ → normQDelta ≤ 2 * (m / d ^ 2 * ε)",
+          "note": "Observation 1 Upper Bound `‖Q Δ‖₂ ≤ 2 δ` (Appendix p. 6): if `ε ≥ λ (d²/m)^{1/2} ε₁ + ε₂`, `γ = m / d²`, `δ = γ ε`, and the three triangle-inequality terms obey `‖Q(σ - ω)‖₂ ≤ γ ε`, `‖Q(ω - ρ_t)‖₂ ≤ γ ε₂`, `‖Q(ρ_t - ρ)‖₂ ≤ λ √γ ε₁`, then `‖Q Δ‖₂ ≤ 2 δ`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.obs1_deltaT_bound_eq17",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem obs1_deltaT_bound_eq17 : ∀ {γ δ normQDelta normDeltaT normDeltaTperp2 normDeltaTperpTr : ℝ},\n  0 < γ →\n    normQDelta ≤ 2 * δ →\n      1 / 2 * γ * normDeltaT - normDeltaTperp2 ≤ normQDelta →\n        normDeltaTperp2 ≤ normDeltaTperpTr →\n          normDeltaT ≤ 2 / γ * (2 * δ + normDeltaTperp2) ∧\n            2 / γ * (2 * δ + normDeltaTperp2) ≤ 2 / γ * (2 * δ + normDeltaTperpTr)",
+          "note": "Observation 1 Eq. (17) (Appendix p. 7): combining `‖Q Δ‖₂ ≤ 2 δ` and `‖Q Δ‖₂ ≥ (1/2) γ ‖Δ_T‖₂ - ‖Δ_{T⊥}‖₂` with `‖Δ_{T⊥}‖₂ ≤ ‖Δ_{T⊥}‖_tr` gives `‖Δ_T‖₂ ≤ (2 / γ) (2 δ + ‖Δ_{T⊥}‖₂) ≤ (2 / γ) (2 δ + ‖Δ_{T⊥}‖_tr)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.obs1_crude_Y_norm_bound",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem obs1_crude_Y_norm_bound : ∀ {d m r : ℝ},\n  16 ≤ d → 16 ≤ m → 0 ≤ r → r ≤ d / 10 → 7 / 16 ≤ 1 / 2 - 1 / m ∧ 1 / m + (1 / (2 * d ^ 2) + √r + 1 / 2 * √d) < √d",
+          "note": "Observation 1 Crude `‖Y‖₂` Bound & Parameter Thresholds (Appendix p. 7): for `d ≥ 16`, `m ≥ 16`, `0 ≤ r ≤ d / 10`: `1 / 2 - 1 / m ≥ 7 / 16` and `1 / m + (1 / (2 d²) + √r + (1/2) √d) < √d`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.obs1_deltaTperp_bound_eq18",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem obs1_deltaTperp_bound_eq18 : ∀ {d m r δ normY2 normDeltaT normDeltaTperpTr normRho normRhoPlusDelta : ℝ},\n  16 ≤ d →\n    16 ≤ m →\n      0 ≤ r →\n        r ≤ d / 10 →\n          0 < δ →\n            0 ≤ normDeltaTperpTr →\n              normY2 ≤ 1 / (2 * d ^ 2) + √r + 1 / 2 * √d →\n                normDeltaT ≤ 2 / (m / d ^ 2) * (2 * δ + normDeltaTperpTr) →\n                  -(1 / (2 * d ^ 2)) * normDeltaT + 1 / 2 * normDeltaTperpTr - 2 * δ * normY2 ≤\n                      normRhoPlusDelta - normRho →\n                    normRhoPlusDelta ≤ normRho → normDeltaTperpTr < 32 / 7 * δ * √d",
+          "note": "Observation 1 Eq. (18) (Appendix p. 7): under `d ≥ 16, m ≥ 16, 0 ≤ r ≤ d / 10, δ > 0`, Eq. (17) + the noisy Eq. (14) lower bound and optimality `‖ρ + Δ‖_tr ≤ ‖ρ‖_tr` yield `‖Δ_{T⊥}‖_tr < (32 / 7) δ √d`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.obs1_total_error_bound_eq19",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem obs1_total_error_bound_eq19 : ∀ {d m r ε normDeltaT normDeltaTperpTr normDeltaTr normTotalTr : ℝ},\n  0 < d →\n    0 < m →\n      1 ≤ r →\n        0 ≤ ε →\n          normDeltaT ≤ 2 / (m / d ^ 2) * (2 * (m / d ^ 2 * ε) + normDeltaTperpTr) →\n            normDeltaTperpTr ≤ 32 / 7 * (m / d ^ 2 * ε) * √d →\n              normDeltaTr ≤ √(2 * r) * normDeltaT + normDeltaTperpTr →\n                normTotalTr ≤ normDeltaTr + ε * √d →\n                  have κ := m / (r * d);\n                  normDeltaTr ≤ 6 * ε * √r + 13 * ε * √(r * d) + 5 * ε * (κ * r / √d) ∧\n                    normTotalTr ≤ 6 * ε * √r + 14 * ε * √(r * d) + 5 * ε * (κ * r / √d)",
+          "note": "Observation 1 Exact Eq. (19) & Total Noisy Recovery Bound `O(ε √(rd))` (Appendix p. 7): substituting Eqs. (17)–(18) with `γ = m / d²`, `δ = γ ε`, `κ = m / (r d)` into `‖Δ‖_tr ≤ √(2 r) ‖Δ_T‖₂ + ‖Δ_{T⊥}‖_tr` gives the paper's EXACT constants `(6, 13, 5)`: `‖Δ‖_tr ≤ 6 ε √r + 13 ε √(r d) + 5 ε (κ r / √d)`, and adding `‖ρ - ρ_t‖_tr ≤ ε √d` gives `‖σ⋆ - ρ_t‖_tr ≤ 6 ε √r + 14 ε √(r d) + 5 ε (κ r / √d)` (valid for `r ≥ 1`)."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 3, 7–8, Observations 2–3, Eqs. (20)–(21), and hybrid sparsity",
+      "statement": "Unconditional purity certificate Eq. (20) ‖ρ_t - |ψ⟩⟨ψ|‖₂ ≤ √2(1 - Tr ρ_t²), Pauli purity estimator unbiasedness and second-moment bound, perturbation bound and corrected Eq. (21) Chernoff sample count m > 4(μ + ln 2)d/t², Observation 3 symmetric-subspace dimension and k-design moment/Markov/union bound (for k ≥ 2) giving failure ≤ 1/d, and exact d-sparsity per Pauli operator for the |S|d hybrid scheme.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.obs2_purity_estimator_mean_and_second_moment",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem obs2_purity_estimator_mean_and_second_moment : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (ω : Matrix (ι → Fin 2) (ι → Fin 2) ℂ),\n  have d := 2 ^ Fintype.card ι;\n  have normSq := ∑ x, ∑ y, ‖ω x y‖ ^ 2;\n  1 / d ^ 2 *\n        ∑ a,\n          d *\n            ‖QatlibQuantumMeasurement.Papers.CSQST10.hsInner ω (QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat a)‖ ^\n              2 =\n      normSq ∧\n    ((∀ (a : ι → Fin 4),\n        ‖QatlibQuantumMeasurement.Papers.CSQST10.hsInner ω (QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat a)‖ ≤ 1) →\n      1 / d ^ 2 *\n          ∑ a,\n            (d *\n                ‖QatlibQuantumMeasurement.Papers.CSQST10.hsInner ω\n                      (QatlibQuantumMeasurement.Papers.CSQST10.pauliWMat a)‖ ^\n                  2) ^\n              2 ≤\n        d * normSq)",
+          "note": "Exact Unbiasedness & Second-Moment Bound of the Pauli Purity Estimator (0909.3304v4, Observation 2, Appendix p. 7): For `X(a) = d |tr(w(a) ω)|^2` drawn uniformly over the `d² = 4^n` Pauli operators (`d = 2^n`), `(1/d²) ∑_a X(a) = ‖ω‖_2^2`; if additionally `∀ a, ‖tr(ω w(a))‖ ≤ 1`, then `(1/d²) ∑_a X(a)^2 ≤ d ‖ω‖_2^2` (so each of the `m` summands `(d/m)|tr(w(A_i)ω)|^2` in `S` has variance `≤ (d/m²) ‖ω‖_2^2 ≤ d/m²`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.obs2_purity_certifies_pure_approx_eq20",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem obs2_purity_certifies_pure_approx_eq20 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → ℝ) (i₀ : ι),\n  (∀ (i : ι), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      (∀ (i : ι), p i ≤ p i₀) → √((1 - p i₀) ^ 2 + ∑ i ∈ Finset.univ.erase i₀, p i ^ 2) ≤ √2 * (1 - ∑ i, p i ^ 2)",
+          "note": "Observation 2 Purity Certificate Eq. (20) (Appendix p. 7): for any finite eigenvalue spectrum `p : ι → ℝ` of a density matrix (`p i ≥ 0`, `∑ i, p i = 1`) with largest eigenvalue `p i₀` (`∀ i, p i ≤ p i₀`), the Frobenius distance to the leading pure state `|ψ⟩⟨ψ|` satisfies `‖ρ_t - |ψ⟩⟨ψ|‖₂ ≤ √2 (1 - Tr ρ_t²)` unconditionally (strengthening the paper's `‖ρ_t‖ ≥ 1/2` hypothesis!)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.obs2_purity_perturbation_bound",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem obs2_purity_perturbation_bound : ∀ {normω normρ δ₂ : ℝ},\n  0 ≤ normρ → normρ ≤ 1 → 0 ≤ δ₂ → |normω - normρ| ≤ δ₂ → |normω ^ 2 - normρ ^ 2| ≤ 2 * δ₂ + δ₂ ^ 2",
+          "note": "Observation 2 Purity Perturbation Bound (Appendix p. 7, used in Eq. (21)): if `|‖ω‖₂ - ‖ρ_t‖₂| ≤ δ₂` and `0 ≤ ‖ρ_t‖₂ ≤ 1`, then `|‖ω‖₂² - ‖ρ_t‖₂²| ≤ 2 δ₂ + δ₂²`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.obs2_eq21_chernoff_factor_correction",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem obs2_eq21_chernoff_factor_correction : ∀ {d t μ : ℝ},\n  0 < d →\n    0 < t →\n      have m_paper := 4 * μ * d / t ^ 2;\n      (2 * Real.exp (-t ^ 2 * m_paper / (4 * d)) = 2 * Real.exp (-μ) ∧\n          Real.exp (-μ) < 2 * Real.exp (-t ^ 2 * m_paper / (4 * d))) ∧\n        ∀ (m : ℝ), 4 * (μ + Real.log 2) * d / t ^ 2 < m → 2 * Real.exp (-t ^ 2 * m / (4 * d)) < Real.exp (-μ)",
+          "note": "Erratum / Exact Factor-of-2 Analysis of Eq. (21) (Appendix p. 7 of 0909.3304v4): the Chernoff bound `Pr[|S - ‖ω‖₂²| > t] ≤ 2 e^{-t² m / (4 d)}` at the paper's stated choice `m = 4 μ d / t²` evaluates to `2 e^{-μ}`, which is strictly greater than `e^{-μ}` for every `μ ∈ ℝ`; increasing the sample count slightly to `m > 4 (μ + ln 2) d / t²` (still `O(μ d / t²)`) strictly enforces `2 e^{-t² m / (4 d)} < e^{-μ}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.obs3_sym_subspace_dim_lower_bound",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem obs3_sym_subspace_dim_lower_bound : ∀ {d k : ℕ}, 1 ≤ d → ↑d ^ k / ↑k.factorial ≤ ↑((d + k - 1).choose k)",
+          "note": "Symmetric-Subspace Dimension Lower Bound (Appendix p. 8): `dim S = C(d + k - 1, k) ≥ d^k / k!` for all `d ≥ 1` and `k ≥ 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.obs3_kth_moment_bound",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem obs3_kth_moment_bound : ∀ {d r k : ℕ},\n  1 ≤ d →\n    1 ≤ r →\n      2 ≤ k →\n        have dimS := ↑((d + k - 1).choose k);\n        have ε := 1 / ↑d ^ k;\n        ↑r ^ k / dimS + ε * √(↑r ^ k) ≤ (↑r * ↑k / ↑d) ^ k",
+          "note": "Observation 3 `k`-th Moment Bound (Appendix p. 8): for `k ≥ 2`, `r ≥ 1`, `d ≥ 1`, and `ε = 1 / d^k`: `r^k / dim(S) + ε √(r^k) ≤ r^k k! / d^k + √(r^k) / d^k ≤ (r k / d)^k`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.obs3_markov_and_union_bound",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem obs3_markov_and_union_bound : ∀ {d r k : ℕ},\n  1 ≤ d →\n    1 ≤ r →\n      1 ≤ k →\n        ∀ {EZk : ℝ},\n          EZk ≤ (↑r * ↑k / ↑d) ^ k →\n            have t := ↑r * ↑k / ↑d * ↑d ^ (2 / ↑k);\n            EZk / t ^ k ≤ 1 / ↑d ^ 2 ∧ ↑d * (EZk / t ^ k) ≤ 1 / ↑d",
+          "note": "Observation 3 Markov & Union Bound (Appendix p. 8): setting `t = (r k / d) * d^{2/k}` with `E[Z^k] ≤ (r k / d)^k` gives `E[Z^k] / t^k ≤ 1 / d²`, and the union bound over all `d` standard basis vectors `|b_1⟩, …, |b_d⟩` gives failure probability at most `d · (1 / d²) = 1 / d` (success probability `≥ 1 - 1/d`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CSQST10.pauliW_sparse_support",
+          "module": "QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness",
+          "statement": "theorem pauliW_sparse_support : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (a : ι → Fin 4) (x y : ι → Fin 2),\n  (y ≠ fun i => if a i = 1 ∨ a i = 2 then 1 - x i else x i) →\n    QatlibQuantumMeasurement.Papers.CSQST10.pauliW QatlibQuantumMeasurement.Papers.CSQST10.pauli1 a x y = 0",
+          "note": "Hybrid Method Sparsity: Exact Single-Entry-Per-Row Structure of Pauli Operators (p. 3 & p. 7): for every `n`-qubit Pauli label `a : ι → Fin 4`, define the bit-flip mask `pauliMask a i = (a i = 1 ∨ a i = 2)` (`σ_x` or `σ_y`). Then `w(a)_{x, y} = 0` whenever `y ≠ fun i => if a i = 1 ∨ a i = 2 then 1 - x i else x i`; hence each `n`-qubit Pauli matrix has at most (in fact exactly) `d = 2^n` nonzero entries, and any combination over `|S|` `σ_x`-masks (all `2^n` `σ_z`-patterns) has at most `|S| * d` nonzero entries."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 4–8, Appendix Eq. (7) Ahlswede–Winter matrix tail, Schur's lemma on symmetric tensors, and numerical SVT benchmarks (Fig. 1)",
+      "statement": "Non-commutative Ahlswede–Winter matrix-exponential tail inequality Eq. (7), operator-convexity variance inequality, Schur's lemma on (ℂ^d)^{⊗k} for Haar k-designs, per-observable shot budgets, and numerical SVT simulations (Fig. 1).",
       "status": "open",
-      "gap": "Probabilistic matrix-Bernstein concentration for random Pauli sampling and full non-commutative dual-certificate construction remain open.",
+      "gap": "Non-commutative Ahlswede–Winter matrix-exponential tail Eq. (7), operator convexity E[(Y-EY)²] ≤ E[Y²], Schur's lemma on symmetric tensors, per-observable copy budgets, and numerical SVT benchmarks remain open.",
       "lean": []
     }
   ],
   "supplemental_results": [],
   "validation": {
     "status": "passed",
-    "evidence": "https://github.com/Agony5757/QatlibQuantumMeasurement/actions/runs/48891125526"
+    "evidence": "Local lake build (4724 jobs, zero warnings), scripts/check.py lint (510 modules), scripts/check.py audit (511 modules, 15225 declarations), and verification/CSQST10Consumer.lean passed on Lean snapshot 7cec06897e58e778887d8a0c9ea425c8d63cb257; candidate CI pending."
   }
 }

@@ -16,16 +16,18 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Quantum Hedging and determinant-hedge discussion",
-      "statement": "At positive hedge strength, a positive semidefinite hedged-likelihood maximizer is positive definite if a feasible positive definite competitor has positive likelihood.",
+      "locator": "PDF pp. 2–5, Eqs. (3)–(4), (6), (10)–(13), and Appendices A–B",
+      "statement": "Determinant hedging eliminates singular maximizers whenever a positive definite competitor has positive likelihood; classical KL nonnegativity Eq. (3), Lidstone add-β optimality and β/(N + Kβ) probability floor Eqs. (4)/(6), complex Hadamard inequality det ρ ≤ ∏ ρ_{kk}, single-basis quantum add-β optimality Eqs. (10)/(13), POVM likelihood log-concavity, and classical e^{-Kβ} & general quantum e^{-dβ} likelihood-ratio lower bounds Eq. (12) / Appendix A.",
       "aspects": [
-        "math"
+        "math",
+        "asymptotic",
+        "resource"
       ]
     },
     {
       "id": "c002",
-      "locator": "Eq. (4), Eq. (6), and Appendices A–B",
-      "statement": "The optimizer exists for the physical model, agrees with add-beta for a single basis, and has the stated predictive performance.",
+      "locator": "PDF pp. 3–5, Appendix B uniqueness of det(ρ)^β, asymptotic expected risk, and numerical comparisons (Figs. 1–2)",
+      "statement": "Uniqueness of the product-invariant hedging function h(ρ) = c · det(ρ)^β (Appendix B), asymptotic O(1/N) expected KL/operational risk expansions, and Monte Carlo risk comparisons across β values (Figs. 1–2).",
       "aspects": [
         "math",
         "asymptotic",
@@ -35,49 +37,246 @@
   ],
   "theorem_bindings": [
     {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst_valid",
+      "claims": [
+        "c001"
+      ],
+      "note": "Basic validity of the add-β estimator: strictly positive, sums to `1`, and bounded below by `β / (N + K β)` (Eq. (4))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBeta_maximizes_classical_hedgedLikelihood",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eqs. (4) & (6) of `1001.2029v1`: the add-β distribution `addBetaEst n β` globally maximizes the classical hedged likelihood `∏_k p_k^{n_k + β}` over the open probability simplex."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.classicalKL_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Gibbs' inequality for Eq. (3): for strictly positive distributions summing to `1`, `D(p ‖ q) ≥ 0`, with equality iff `p = q`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.classical_addBeta_likelihood_ratio_ge_exp",
+      "claims": [
+        "c001"
+      ],
+      "note": "Classical Eq. (11) plausibility lower bound: for any counts `n_k ≥ 0` and any probability distribution `p` (including `p_MLE`), `∏_k (addBetaEst n β k)^{n_k} ≥ exp(-K β) ∏_k p_k^{n_k}`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.eq6_printed_nk_pow_beta_fails",
+      "claims": [],
+      "note": "Concrete counterexample (n = (1, 0), p = (1/2, 1/2), β = 1) proving that Eq. (6)'s printed (∏ n_k^β) L(p) vanishes identically on zero counts instead of yielding (∏ p_k^β) L(p) = 1/8.",
+      "supplemental": "s001"
+    },
+    {
       "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.hedged_maximizer_posDef",
       "claims": [
         "c001"
       ],
       "note": "A positive determinant hedge excludes a singular maximizing state as soon as a positive definite feasible competitor has positive likelihood."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.posDef_convex_det_ge",
+      "claims": [
+        "c001"
+      ],
+      "note": "Loewner determinant monotonicity along convex combinations: for `ρ > 0`, `σ ≥ 0`, and `t ∈ (0, 1)`, `((1 - t) • ρ + t • σ).det.re ≥ (1 - t)^d * ρ.det.re`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.posDef_det_le_prod_diag",
+      "claims": [
+        "c001"
+      ],
+      "note": "Complex positive-definite Hadamard inequality: for every positive definite matrix `ρ : Matrix (Fin d) (Fin d) ℂ`, `0 < (ρ k k).re` and `ρ.det.re ≤ ∏ k, (ρ k k).re`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.povmLikelihood_log_concave",
+      "claims": [
+        "c001"
+      ],
+      "note": "Weighted geometric-mean log-concavity of general POVM likelihood: `L((1 - t) ρ + t σ) ≥ L(ρ)^{1 - t} L(σ)^t` for `t ∈ (0, 1)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.quantum_hmle_likelihood_ratio_ge_exp",
+      "claims": [
+        "c001"
+      ],
+      "note": "Appendix A & Main Eq. (12) of `1001.2029v1` (pp. 4–5): for ANY dimension `d`, ANY hedging parameter `β > 0`, ANY POVM `{E_i}` with counts `n_i ≥ 0`, and ANY HMLE maximizer `ρ̂_H > 0` achieving `L(ρ̂_H) > 0`, every feasible competitor state `σ ≥ 0` (in particular `σ = ρ̂_MLE`) obeys the universal likelihood-ratio lower bound `exp(-d * β) * L(σ) ≤ L(ρ̂_H)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.quantum_singleBasis_addBeta_optimal",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eqs. (10), (13) and Appendix B of `1001.2029v1`: when all `N` copies are measured in a single orthonormal basis `{|k⟩}`, the diagonal add-β density matrix `ρ̂_H = diag((n_k + β) / (N + d β))` globally maximizes `hedgedLikelihood β (singleBasisLikelihood n)` over ALL positive definite unit-trace density matrices `ρ`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.qubit_bloch_radius_sq_formula",
+      "claims": [],
+      "note": "Exact single-qubit identity r² = 2 Tr(ρ²) - 1 and maximally mixed witness r = 0 where the printed Fig. 1 / p. 3 expression (1 + Tr ρ²)/2 equals 3/4 ≠ 0.",
+      "supplemental": "s002"
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Concrete counterexample (n = (1, 0), p = (1/2, 1/2), β = 1) proving that Eq. (6)'s printed (∏ n_k^β) L(p) vanishes identically on zero counts instead of yielding (∏ p_k^β) L(p) = 1/8.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "PDF p. 2, Eq. (6)",
+        "note": "Confirmed erratum witness e001; excluded from coverage grades."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Exact single-qubit identity r² = 2 Tr(ρ²) - 1 and maximally mixed witness r = 0 where the printed Fig. 1 / p. 3 expression (1 + Tr ρ²)/2 equals 3/4 ≠ 0.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "PDF p. 3, Fig. 1 caption and right-column text",
+        "note": "Confirmed erratum witness e002; excluded from coverage grades."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "PDF p. 2 Eq. (6) prints the classical hedged likelihood as L'(p) = (∏_k n_k^β) L(p) instead of (∏_k p_k^β) L(p). Whenever any outcome has count n_k = 0 (the exact zero-eigenvalue regime motivating hedging), ∏_k n_k^β = 0 identically.",
+      "source": {
+        "locator": "Fixed PDF p. 2, Eq. (6)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1001.2029v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Proved in eq6_printed_nk_pow_beta_fails at n = ![1, 0], p = ![1/2, 1/2], β = 1 (0 vs 1/8)."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.eq6_printed_nk_pow_beta_fails",
+          "file": "QatlibQuantumMeasurement/Papers/BlumeKohout10/HedgedLikelihoodBounds.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "PDF p. 3 (Fig. 1 caption and text) writes the squared Bloch radius as r² = (1 + Tr ρ²)/2 instead of r² = 2 Tr(ρ²) - 1 (inverting Tr ρ² = (1 + r²)/2 incorrectly); at the maximally mixed state r = 0 (Tr ρ² = 1/2), (1 + Tr ρ²)/2 = 3/4 ≠ 0.",
+      "source": {
+        "locator": "Fixed PDF p. 3, Fig. 1 caption and right column",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1001.2029v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Proved in qubit_bloch_radius_sq_formula for all r ∈ ℝ and specifically at r = 0 (3/4 ≠ 0)."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.qubit_bloch_radius_sq_formula",
+          "file": "QatlibQuantumMeasurement/Papers/BlumeKohout10/HedgedLikelihoodBounds.lean"
+        }
+      ]
+    }
+  ],
   "relations": [],
   "doi": "10.1103/PhysRevLett.105.200504",
   "venue": "Physical Review Letters 105, 200504",
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Determinant hedge, strict positivity and the commuting add-beta case.",
-      "boundary": "The determinant hedge eliminates singular maximizers whenever the feasible set has a positive-likelihood positive definite competitor. Constructing the optimizer and proving add-beta and predictive risk comparisons remain open.",
+      "rank": "B",
+      "target": "Full-rank HMLE positivity, classical and single-basis quantum add-β optimality, Hadamard inequality, general POVM likelihood-ratio bound Eq. (12) / Appendix A, and Appendix B hedging uniqueness.",
+      "boundary": "Proves 10 claim-bound public theorems plus 2 supplemental erratum witnesses covering full-rank positivity, classical KL nonnegativity, classical & single-basis quantum add-β global optimality via the complex Hadamard inequality, POVM likelihood log-concavity, classical e^{-Kβ} and general quantum e^{-dβ} likelihood-ratio lower bounds (Appendix A / Eq. 12), and confirmed errata e001 (Eq. 6) and e002 (Fig. 1). Appendix B functional-equation uniqueness of det(ρ)^β and numerical Monte Carlo risk curves remain open.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBeta_maximizes_classical_hedgedLikelihood",
+          "coverage": "full",
+          "note": "Eqs. (4), (6): global optimality of add-β."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.hedged_maximizer_posDef",
+          "coverage": "full",
+          "note": "Strict full-rank positivity of HMLE maximizer."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.posDef_det_le_prod_diag",
           "coverage": "partial_support",
-          "note": "A positive determinant hedge excludes a singular maximizing state as soon as a positive definite feasible competitor has positive likelihood."
+          "note": "Complex Hadamard inequality det ρ ≤ ∏ ρ_{kk}."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.quantum_hmle_likelihood_ratio_ge_exp",
+          "coverage": "full",
+          "note": "Eq. (12) & Appendix A: general POVM bound L(ρ̂_H) ≥ e^{-dβ} L(σ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.quantum_singleBasis_addBeta_optimal",
+          "coverage": "full",
+          "note": "Eqs. (10), (13): single-basis quantum add-β optimality."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Prediction accuracy and risk comparisons between HMLE and competing estimators.",
-      "boundary": "The statistical asymptotic guarantee remains open."
+      "rank": "C",
+      "target": "Sample-size-independent likelihood-ratio penalty e^{-dβ} (vanishing per-sample O(dβ/N) overhead), probability floor β/(N+Kβ), and asymptotic O(1/N) expected KL risk convergence.",
+      "boundary": "Proves the N-independent likelihood-ratio lower bounds e^{-Kβ} and e^{-dβ} and the β/(N + Kβ) floor; full asymptotic O(1/N) expected KL risk convergence remains open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst_valid",
+          "coverage": "partial_support",
+          "note": "Probability floor β/(N + Kβ) = O(1/N)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.quantum_hmle_likelihood_ratio_ge_exp",
+          "coverage": "restricted",
+          "note": "N-independent multiplicative likelihood ratio ≥ e^{-dβ}."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The selected result concerns measurement statistics and does not give a gate-level circuit."
+      "reason": "The paper develops statistical hedged maximum-likelihood estimators without gate-level circuit claims."
     },
     "resource": {
-      "rank": "D",
-      "target": "Optimization and measurement requirements for the HMLE estimate.",
-      "boundary": "The operational sample or implementation guarantee remains open."
+      "rank": "C",
+      "target": "Dimension-dependent likelihood penalty dβ, finite-sample probability floor β/(N+Kβ), and finite-sample minimax risk / optimal β calibration.",
+      "boundary": "Proves the exact dimension-dependent likelihood penalty e^{-dβ} and per-outcome floor β/(N + Kβ); finite-sample numerical risk calibration and optimal β ≈ 0.5 remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.addBetaEst_valid",
+          "coverage": "partial_support",
+          "note": "Exact finite-sample probability floor β/(N + Kβ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BlumeKohout10.quantum_hmle_likelihood_ratio_ge_exp",
+          "coverage": "restricted",
+          "note": "Exact dimension-dependent likelihood-ratio budget e^{-dβ}."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "c0f08206897bd1cdc79bdfc9678100680ba5ddce",
-    "note": "The determinant hedge eliminates singular maximizers whenever the feasible set has a positive-likelihood positive definite competitor. Constructing the optimizer and proving add-beta and predictive risk comparisons remain open."
+    "library_commit": "7cec06897e58e778887d8a0c9ea425c8d63cb257",
+    "note": "Proves 10 claim-bound public theorems plus 2 supplemental erratum witnesses covering full-rank positivity, classical KL nonnegativity, classical & single-basis quantum add-β global optimality via the complex Hadamard inequality, POVM likelihood log-concavity, classical e^{-Kβ} and general quantum e^{-dβ} likelihood-ratio lower bounds (Appendix A / Eq. 12), and confirmed errata e001 (Eq. 6) and e002 (Fig. 1). Appendix B functional-equation uniqueness of det(ρ)^β and numerical Monte Carlo risk curves remain open."
   }
 }
