@@ -1,0 +1,84 @@
+{
+  "paper_id": "2003.11981v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2003.11981v1",
+    "sha256": "41773a0c51bec3284c5658709268a85f35fab4f39e17f64ff73a2622a5e8b430"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 2, Sec. II-A, Eqs. (11)–(12), ideal pointwise measurement",
+      "statement": "For the complex pulse envelope u_L and real time t and separation τ, let v = (u_L(t+τ/2), u_L(t−τ/2)). The ideal density vv† is positive semidefinite, has rank at most one, and has trace |u_L(t+τ/2)|² + |u_L(t−τ/2)|².",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TimeBin20.pointwise_density",
+          "module": "QatlibQuantumMeasurement.Papers.TimeBin20.PointwiseDensity",
+          "statement": "theorem pointwise_density : ∀ (pulse : ℝ → ℂ) (τ t : ℝ),\n  (QatlibQuantumMeasurement.Papers.TimeBin20.detectionDensity pulse τ t).PosSemidef ∧\n    (QatlibQuantumMeasurement.Papers.TimeBin20.detectionDensity pulse τ t).rank ≤ 1 ∧\n      (QatlibQuantumMeasurement.Papers.TimeBin20.detectionDensity pulse τ t).trace =\n        ↑(QatlibQuantumMeasurement.Papers.TimeBin20.detectorWeight pulse τ t)",
+          "note": "The finite matrix theorem uses the two shifted samples of the supplied propagated envelope and includes zero weight."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 2, Sec. II-A, Eqs. (11) and (13), positive detector weight",
+      "statement": "When the weight μ is positive, the two shifted amplitudes divided by √μ have squared norm one. The ideal density equals μ times their normalized outer product.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TimeBin20.detectorKet_normSq",
+          "module": "QatlibQuantumMeasurement.Papers.TimeBin20.PointwiseDensity",
+          "statement": "theorem detectorKet_normSq : ∀ (pulse : ℝ → ℂ) (τ t : ℝ),\n  0 < QatlibQuantumMeasurement.Papers.TimeBin20.detectorWeight pulse τ t →\n    ∑ i, Complex.normSq (QatlibQuantumMeasurement.Papers.TimeBin20.detectorKet pulse τ t i) = 1",
+          "note": "Computes the squared norm of the Eq. (13) ket using the sum-of-squares weight."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TimeBin20.density_eq_weighted_ket",
+          "module": "QatlibQuantumMeasurement.Papers.TimeBin20.PointwiseDensity",
+          "statement": "theorem density_eq_weighted_ket : ∀ (pulse : ℝ → ℂ) (τ t : ℝ),\n  0 < QatlibQuantumMeasurement.Papers.TimeBin20.detectorWeight pulse τ t →\n    QatlibQuantumMeasurement.Papers.TimeBin20.detectionDensity pulse τ t =\n      ↑(QatlibQuantumMeasurement.Papers.TimeBin20.detectorWeight pulse τ t) •\n        Matrix.vecMulVec (QatlibQuantumMeasurement.Papers.TimeBin20.detectorKet pulse τ t)\n          (star (QatlibQuantumMeasurement.Papers.TimeBin20.detectorKet pulse τ t))",
+          "note": "Recovers the Eq. (11) weighted outer product at positive weight."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 2, Sec. II-A, Eqs. (8) and (12), propagated Gaussian intensity",
+      "statement": "For the specified propagated Gaussian envelope, evaluating the squared magnitudes of the two shifted samples produces the closed-form Gaussian weight of Eq. (12).",
+      "status": "open",
+      "lean": [],
+      "gap": "The Lean model takes the propagated envelope as input. Its Eq. (8) closed form and resulting Gaussian intensity remain to be instantiated."
+    },
+    {
+      "id": "c004",
+      "locator": "PDF p. 2, Sec. II-A, Eqs. (5) and (14), integrated density",
+      "statement": "Integrating the ideal density over time gives the two-mode Gram matrix, with diagonal entries one and off-diagonal Gaussian overlap. The identity approximation applies when that overlap is negligible.",
+      "status": "open",
+      "lean": [],
+      "gap": "The matrix-valued time integral and overlap evaluation are separate from pointwise trace and positivity."
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 2–3, Sec. II-A, Eqs. (15)–(16), timing jitter",
+      "statement": "The time-jitter model convolves the ideal density with the Gaussian detector timing response to obtain the smeared density.",
+      "status": "open",
+      "lean": [],
+      "gap": "Matrix-valued convolution and its normalization and positivity properties remain to be formalized."
+    },
+    {
+      "id": "c006",
+      "locator": "PDF p. 2, Sec. II-A, Eqs. (9)–(11) and (13), detection probability",
+      "statement": "The trace measurement expression recovers the arrival-time density from the complex input coefficients and propagated pulse samples.",
+      "status": "open",
+      "lean": [],
+      "gap": "The Born identity still needs a proof using consistent complex-conjugation conventions for the detector ket and the amplitude sum."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed-source SHA-256 and all declaration signatures verified using the pinned Metadata v4.0.4 registry exporter at Lean commit 68cf5dadb88c5c17fe18a3c7d0b1856eb96e5d89. Local module compilation, lint, ordinary consumer verification/TimeBinPointwiseConsumer.lean, and targeted axiom checks passed. Joint candidate Verify is pending."
+  }
+}
