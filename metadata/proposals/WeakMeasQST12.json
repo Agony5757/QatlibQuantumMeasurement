@@ -24,11 +24,72 @@
     },
     {
       "id": "c002",
-      "locator": "p. 2, Results, Eqs. (3)-(6); prior single-postselection scheme at Eq. (2)",
-      "statement": "With postselection replaced by a projective measurement in the basis {|b_j>}, each run is labelled by its outcome j and the weak value of A_i = |a_i><a_i| becomes W_ji = (beta_ji / <b_j|psi>) psi_i with beta_ji = <b_j|a_i>, so psi_i is fixed up to the common factor <b_j|psi> = e^(i phi_j)|<b_j|psi>| and follows from normalization as psi_i^(j) = e^(i phi_j)(W_ji/beta_ji)/sqrt(sum_i' |W_ji'/beta_ji'|^2); for mutually unbiased bases this reduces to psi_i^(j) = e^(i phi_j) e^(-i phi_ji) W_ji / sqrt(sum_i' |W_ji'|^2). Scope: d-dimensional Hilbert space with two complete orthonormal bases; all beta_ji = <b_j|a_i> nonzero and all outcome probabilities |<b_j|psi>|^2 strictly positive, since a vanishing overlap makes both the weak value and the division singular; first-order (weak) system-pointer coupling with an ideal pointer so the state is unchanged and the shift is linear in the weak value; global phase fixed by convention (psi_0 > 0 or largest coefficient positive).",
-      "status": "open",
-      "gap": "Recovering the common amplitude from row normalization modulo phase and deriving the pure-state weak measurement readout from the complete basis model remain open.",
-      "lean": []
+      "locator": "PDF p. 2, Results, Eqs. (3)–(6)",
+      "statement": "For a unit pure state ψ and a projective postselection basis, the ideal projector trace ratio on the measured basis projector |aᵢ⟩⟨aᵢ| gives Wⱼᵢ = βⱼᵢ ψᵢ / αⱼ, where βⱼᵢ = ⟨bⱼ|aᵢ⟩, ψᵢ = ⟨aᵢ|ψ⟩ and αⱼ = ⟨bⱼ|ψ⟩. The postselection weight is |αⱼ|². In a row with nonzero weight and all βⱼᵢ nonzero, Eq. (4) recovers each coefficient using αⱼ, and Eq. (5) replaces its magnitude by the norm of the overlap-corrected row. The coefficient vector is the normalized corrected row times αⱼ/|αⱼ|. If βⱼᵢ = ζⱼᵢ/√d with |ζⱼᵢ| = 1, Eq. (6) gives ψᵢ = (αⱼ/|αⱼ|) conj(ζⱼᵢ) Wⱼᵢ / √(Σₖ |Wⱼₖ|²). Summing in the measured basis recovers the ket up to this common phase and recovers its density operator directly.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.pure_postselection_weight",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable",
+          "statement": "theorem pure_postselection_weight : ∀ {d : ℕ} (ψ b : Fin d → ℂ),\n  (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector b *\n        QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector ψ).trace =\n    ↑(Complex.normSq (star b ⬝ᵥ ψ))",
+          "note": "Evaluates the pure-state projector trace denominator as |αⱼ|²."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.pure_projector_weak_value",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable",
+          "statement": "theorem pure_projector_weak_value : ∀ {d : ℕ} (ψ a b : Fin d → ℂ),\n  star b ⬝ᵥ ψ ≠ 0 →\n    QatlibQuantumMeasurement.Papers.WeakMeasQST12.weakValue\n        (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector b)\n        (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector a)\n        (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector ψ) =\n      star b ⬝ᵥ a * star a ⬝ᵥ ψ / star b ⬝ᵥ ψ",
+          "note": "Derives Eq. (3) from the pure density operator and the two rank-one projectors."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.basisCoefficients_norm",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable",
+          "statement": "theorem basisCoefficients_norm : ∀ {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ),\n  A.conjTranspose * A = 1 →\n    ∀ (ψ : Fin d → ℂ),\n      QatlibQuantumMeasurement.Papers.WeakMeasQST12.squaredNorm\n          (QatlibQuantumMeasurement.Papers.WeakMeasQST12.basisCoefficients A ψ) =\n        QatlibQuantumMeasurement.Papers.WeakMeasQST12.squaredNorm ψ",
+          "note": "A complete orthonormal column basis preserves the norm used in Eq. (5)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.pure_coefficient_from_trace",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable",
+          "statement": "theorem pure_coefficient_from_trace : ∀ {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) (ψ b : Fin d → ℂ),\n  star b ⬝ᵥ ψ ≠ 0 →\n    ∀ (i : Fin d),\n      star b ⬝ᵥ A.col i ≠ 0 →\n        QatlibQuantumMeasurement.Papers.WeakMeasQST12.basisCoefficients A ψ i =\n          QatlibQuantumMeasurement.Papers.WeakMeasQST12.pureWeakRow A ψ b i / star b ⬝ᵥ A.col i * star b ⬝ᵥ ψ",
+          "note": "Derives Eq. (4) using actual projector trace weak values."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.amplitudePhase_unit",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable",
+          "statement": "theorem amplitudePhase_unit : ∀ {c : ℂ}, c ≠ 0 → Complex.normSq (QatlibQuantumMeasurement.Papers.WeakMeasQST12.amplitudePhase c) = 1",
+          "note": "The factor αⱼ/|αⱼ| in Eqs. (5)–(6) has unit modulus."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.reconstruct_normalized_row",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable",
+          "statement": "theorem reconstruct_normalized_row : ∀ {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ),\n  A.conjTranspose * A = 1 →\n    ∀ (ψ b : Fin d → ℂ),\n      QatlibQuantumMeasurement.Papers.WeakMeasQST12.squaredNorm ψ = 1 →\n        star b ⬝ᵥ ψ ≠ 0 →\n          (∀ (i : Fin d), star b ⬝ᵥ A.col i ≠ 0) →\n            ∀ (i : Fin d),\n              QatlibQuantumMeasurement.Papers.WeakMeasQST12.basisCoefficients A ψ i =\n                QatlibQuantumMeasurement.Papers.WeakMeasQST12.amplitudePhase (star b ⬝ᵥ ψ) *\n                  QatlibQuantumMeasurement.Papers.WeakMeasQST12.normalizedRow\n                    (QatlibQuantumMeasurement.Papers.WeakMeasQST12.overlapCorrectedRow A ψ b) i",
+          "note": "Derives Eq. (5) with the exact row norm and common phase."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.reconstruct_pure_state",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable",
+          "statement": "theorem reconstruct_pure_state : ∀ {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ),\n  A.conjTranspose * A = 1 →\n    ∀ (ψ b : Fin d → ℂ),\n      QatlibQuantumMeasurement.Papers.WeakMeasQST12.squaredNorm ψ = 1 →\n        star b ⬝ᵥ ψ ≠ 0 →\n          (∀ (i : Fin d), star b ⬝ᵥ A.col i ≠ 0) →\n            ψ =\n              A.mulVec fun i =>\n                QatlibQuantumMeasurement.Papers.WeakMeasQST12.amplitudePhase (star b ⬝ᵥ ψ) *\n                  QatlibQuantumMeasurement.Papers.WeakMeasQST12.normalizedRow\n                    (QatlibQuantumMeasurement.Papers.WeakMeasQST12.overlapCorrectedRow A ψ b) i",
+          "note": "Expands the reconstructed coefficients in the measured basis."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.reconstruct_pure_projector",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable",
+          "statement": "theorem reconstruct_pure_projector : ∀ {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ),\n  A.conjTranspose * A = 1 →\n    ∀ (ψ b : Fin d → ℂ),\n      QatlibQuantumMeasurement.Papers.WeakMeasQST12.squaredNorm ψ = 1 →\n        star b ⬝ᵥ ψ ≠ 0 →\n          (∀ (i : Fin d), star b ⬝ᵥ A.col i ≠ 0) →\n            QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector ψ =\n              QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector\n                (A.mulVec\n                  (QatlibQuantumMeasurement.Papers.WeakMeasQST12.normalizedRow\n                    (QatlibQuantumMeasurement.Papers.WeakMeasQST12.overlapCorrectedRow A ψ b)))",
+          "note": "Cancels the common phase to reconstruct the pure density operator from one valid row."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.postselection_weights_sum_one",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable",
+          "statement": "theorem postselection_weights_sum_one : ∀ {d : ℕ} (B : Matrix (Fin d) (Fin d) ℂ),\n  B.conjTranspose * B = 1 →\n    ∀ (ψ : Fin d → ℂ),\n      QatlibQuantumMeasurement.Papers.WeakMeasQST12.squaredNorm ψ = 1 →\n        ∑ j,\n            (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector (B.col j) *\n                QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector ψ).trace =\n          1",
+          "note": "The projector trace weights sum to one for a complete orthonormal postselection basis."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.reconstruct_mutually_unbiased_row",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable",
+          "statement": "theorem reconstruct_mutually_unbiased_row : ∀ {d : ℕ},\n  0 < d →\n    ∀ (A : Matrix (Fin d) (Fin d) ℂ),\n      A.conjTranspose * A = 1 →\n        ∀ (ψ b : Fin d → ℂ),\n          QatlibQuantumMeasurement.Papers.WeakMeasQST12.squaredNorm ψ = 1 →\n            star b ⬝ᵥ ψ ≠ 0 →\n              ∀ (ζ : Fin d → ℂ),\n                (∀ (j : Fin d), Complex.normSq (ζ j) = 1) →\n                  (∀ (j : Fin d), star b ⬝ᵥ A.col j = ζ j / ↑√↑d) →\n                    ∀ (i : Fin d),\n                      QatlibQuantumMeasurement.Papers.WeakMeasQST12.basisCoefficients A ψ i =\n                        QatlibQuantumMeasurement.Papers.WeakMeasQST12.amplitudePhase (star b ⬝ᵥ ψ) * star (ζ i) *\n                          QatlibQuantumMeasurement.Papers.WeakMeasQST12.normalizedRow\n                            (QatlibQuantumMeasurement.Papers.WeakMeasQST12.pureWeakRow A ψ b) i",
+          "note": "Derives Eq. (6), including the conjugate overlap phase and the uncorrected row norm."
+        }
+      ]
     },
     {
       "id": "c003",
@@ -268,6 +329,6 @@
   ],
   "validation": {
     "status": "not_run",
-    "evidence": "Fixed-source PDF and all 25 exact theorem signatures were checked against the pinned v4.0.4 exporter at Lean commit 035075a28f42fa57fa10038daadad4f20288fc76. Local module compilation, lint, WeakMixedReadoutConsumer and targeted axiom checks passed. Joint candidate Verify is pending."
+    "evidence": "Fixed-source PDF and the 35 exact theorem signatures were checked against the v4.0.4 exporter at Lean commit 6a9bfe72bb87bbf49bed8681f9901f5aad2224b1. Local module compilation, lint, WeakPureTableConsumer, inherited WeakMixedReadoutConsumer and targeted axiom verification passed. Joint candidate Verify is pending."
   }
 }
