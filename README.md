@@ -21,6 +21,7 @@ python3 scripts/fetch_papers.py --wave 16 --list
 python3 scripts/fetch_papers.py --wave 17 --list
 python3 scripts/fetch_papers.py --wave 18 --list
 python3 scripts/fetch_papers.py --wave 19 --list
+python3 scripts/fetch_papers.py --wave 20 --list
 python3 -m venv .paper-tools
 . .paper-tools/bin/activate
 python -m pip install 'qatlas-cli==0.34.0'
