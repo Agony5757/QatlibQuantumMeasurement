@@ -144,6 +144,7 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TotalRisk
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TraceDeriv
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.WeightedFisher
 public import QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace
+public import QatlibQuantumMeasurement.Papers.MaxEntVar13.EigenbasisVQT
 public import QatlibQuantumMeasurement.Papers.MaxEntVar13.MaxEntVariational
 public import QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign
 public import QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse
