@@ -12,7 +12,6 @@ public import QatlibQuantumMeasurement.Concepts.SchattenBounds
 public import QatlibQuantumMeasurement.Concepts.StrictComplete
 public import QatlibQuantumMeasurement.Concepts.UnitReport
 public import QatlibQuantumMeasurement.Concepts.UnitaryOverlap
-
 public import QatlibQuantumMeasurement.Papers.AbstainQST12.AbstentionEstimation
 public import QatlibQuantumMeasurement.Papers.AchariaGuta17.Hellinger
 public import QatlibQuantumMeasurement.Papers.Acharya25.MICTrace
@@ -303,6 +302,7 @@ public import QatlibQuantumMeasurement.Papers.TasksPrem13.TasksAndPremises
 public import QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean
 public import QatlibQuantumMeasurement.Papers.TelepBench10.TeleportationBenchmark
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
+public import QatlibQuantumMeasurement.Papers.TimeBin20.PointwiseDensity
 public import QatlibQuantumMeasurement.Papers.TimeDomain20.TimeDomainQST
 public import QatlibQuantumMeasurement.Papers.TomoPicture10.TomographicPicture
 public import QatlibQuantumMeasurement.Papers.Toth10.PauliCounts
