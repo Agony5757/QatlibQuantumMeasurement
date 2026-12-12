@@ -186,6 +186,7 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TraceDeriv
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.WeightedFisher
 public import QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace
 public import QatlibQuantumMeasurement.Papers.MSEAdaptPure20.AdaptiveMeanSquareError
+public import QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition
 public import QatlibQuantumMeasurement.Papers.MaxEntVar13.EigenbasisVQT
 public import QatlibQuantumMeasurement.Papers.MaxEntVar13.MaxEntVariational
 public import QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign
