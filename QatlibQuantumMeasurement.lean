@@ -307,6 +307,7 @@ public import QatlibQuantumMeasurement.Papers.SingleParty17.SinglePartyTomograph
 public import QatlibQuantumMeasurement.Papers.SingleShotQST14.SingleShotContinuous
 public import QatlibQuantumMeasurement.Papers.SketchTomo25.SketchTomography
 public import QatlibQuantumMeasurement.Papers.SmoothMeas19.SmoothedEstimation
+public import QatlibQuantumMeasurement.Papers.SpinQudit20.AxisLowerBound
 public import QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC
 public import QatlibQuantumMeasurement.Papers.StokesQST14.StokesTomography
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.Amplification
