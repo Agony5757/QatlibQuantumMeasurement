@@ -302,6 +302,7 @@ public import QatlibQuantumMeasurement.Papers.TomoPicture10.TomographicPicture
 public import QatlibQuantumMeasurement.Papers.Toth10.PauliCounts
 public import QatlibQuantumMeasurement.Papers.TransportQST25.Inversion
 public import QatlibQuantumMeasurement.Papers.TwoModeGauss08.TwoModeGaussian
+public import QatlibQuantumMeasurement.Papers.VarQST10.RelaxedSDP
 public import QatlibQuantumMeasurement.Papers.VarQST10.VariationalQST
 public import QatlibQuantumMeasurement.Papers.VargasFSM24.PairedBorn
 public import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb
