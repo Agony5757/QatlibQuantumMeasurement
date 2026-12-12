@@ -199,6 +199,7 @@ public import QatlibQuantumMeasurement.Papers.MinRelEnt13.MinimumRelativeEntropy
 public import QatlibQuantumMeasurement.Papers.MinimalONB23.MinimalPureBases
 public import QatlibQuantumMeasurement.Papers.MinimaxQST15.MinimaxBounds
 public import QatlibQuantumMeasurement.Papers.MixedToPure25.MixedToPureReduction
+public import QatlibQuantumMeasurement.Papers.MolFourier21.Azimuthal
 public import QatlibQuantumMeasurement.Papers.MotkaWillful21.RankCounterexample
 public import QatlibQuantumMeasurement.Papers.MotkaWillful21.ReverseOrder
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.BlockFactors
