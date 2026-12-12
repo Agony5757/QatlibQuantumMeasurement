@@ -1,0 +1,123 @@
+{
+  "paper_id": "BiasedTomog06",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/0606042v1",
+    "sha256": "2a3f2983506af3fab668e207b296e2bd08a5447bbcd0ccda00c7ab35c08707ca"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 2, col. 1, Eqs. (3)–(5), with measured effects and total effect defined in p. 1, Eqs. (1)–(2)",
+      "statement": "For finitely many Hermitian effects, write pⱼ=Re Tr(Aⱼρ), P=Σⱼpⱼ, G=ΣⱼAⱼ and R=Σⱼ (P/ΣᵢNᵢ)(Nⱼ/pⱼ) Aⱼ. At a local maximum of the normalized log likelihood along every positive factor path (σ+tV)†(σ+tV) through ρ=σ†σ, with nonzero total counts, total detection weight and registered Born weights, the extremal equation gives Rρ=Gρ. In the eigenbasis of G with ρ supported on its positive eigenvalues, the equation becomes R_G ρ_G=ρ_G. The Hermitian sandwich R_G ρ_G R_G preserves positive semidefiniteness.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BiasedTomog06.logLikelihood_derivative",
+          "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+          "statement": "theorem logLikelihood_derivative : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (N : κ → ℝ)\n  (ρ H : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ ≠ 0 →\n    ∑ j, N j ≠ 0 →\n      (∀ (j : κ), QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) ρ ≠ 0) →\n        HasDerivAt (fun t => QatlibQuantumMeasurement.Papers.BiasedTomog06.logLikelihood A N (ρ + ↑t • H))\n          ((∑ j, N j) / QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ *\n            QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair\n              (QatlibQuantumMeasurement.Papers.BiasedTomog06.scoreOperator A N ρ -\n                QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A)\n              H)\n          0",
+          "note": "Differentiates the normalized count likelihood along an affine matrix path."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BiasedTomog06.likelihood_extremal",
+          "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+          "statement": "theorem likelihood_extremal : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (N : κ → ℝ)\n  (σ : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  (∀ (j : κ), Matrix.IsHermitian (A j)) →\n    QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A (Matrix.conjTranspose σ * σ) ≠ 0 →\n      ∑ j, N j ≠ 0 →\n        (∀ (j : κ), QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) (Matrix.conjTranspose σ * σ) ≠ 0) →\n          (∀ (V : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n              IsLocalMax\n                (fun t =>\n                  QatlibQuantumMeasurement.Papers.BiasedTomog06.logLikelihood A N\n                    (QatlibQuantumMeasurement.Papers.BiasedTomog06.factorPath σ V t))\n                0) →\n            QatlibQuantumMeasurement.Papers.BiasedTomog06.scoreOperator A N (Matrix.conjTranspose σ * σ) *\n                (Matrix.conjTranspose σ * σ) =\n              QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A * (Matrix.conjTranspose σ * σ)",
+          "note": "Derives Rρ=Gρ by the actual positive factor variation and a finite trace-square argument."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BiasedTomog06.normalized_extremal",
+          "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+          "statement": "theorem normalized_extremal : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq ι]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (g : ι → ℝ)\n  (ρ R : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  (∀ (i : ι), 0 ≤ g i) →\n    (QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A = Matrix.diagonal fun i => ↑(g i)) →\n      QatlibQuantumMeasurement.Papers.BiasedTomog06.effectSupport g * ρ = ρ →\n        R * ρ = QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A * ρ →\n          QatlibQuantumMeasurement.Papers.BiasedTomog06.normalizedScore g R *\n              QatlibQuantumMeasurement.Papers.BiasedTomog06.transportedState g ρ =\n            QatlibQuantumMeasurement.Papers.BiasedTomog06.transportedState g ρ",
+          "note": "Derives Eq. (5) from Eq. (4) on the positive spectral support."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BiasedTomog06.em_step_posSemidef",
+          "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+          "statement": "theorem em_step_posSemidef : ∀ {ι : Type u_1} [inst : Fintype ι] (R ρ : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  Matrix.IsHermitian R → Matrix.PosSemidef ρ → (R * ρ * R).PosSemidef",
+          "note": "Verifies positivity preservation of the displayed sandwich update."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 1, Eqs. (1)–(2), and p. 2, col. 1, Eq. (6) and the following normalized POVM paragraph",
+      "statement": "In a finite eigenbasis of G with nonnegative eigenvalues, conjugating each positive measured effect by the reciprocal square root on the positive eigenvalues yields positive effects whose sum is the projection onto that spectral support. Conjugation by G raised to one half gives a transformed state of trace P, and its normalized Born probabilities are pⱼ/P for a state supported there. Eq. (6) recovers supported states.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight_eq",
+          "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+          "statement": "theorem totalWeight_eq : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι)\n  (ρ : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ =\n    QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A)\n      ρ",
+          "note": "Identifies the sum of detected Born weights with the total-effect trace pairing."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BiasedTomog06.normalized_effect_sum",
+          "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+          "statement": "theorem normalized_effect_sum : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq ι]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (g : ι → ℝ),\n  (∀ (i : ι), 0 ≤ g i) →\n    (QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A = Matrix.diagonal fun i => ↑(g i)) →\n      ∑ j, QatlibQuantumMeasurement.Papers.BiasedTomog06.normalizedEffect A g j =\n        QatlibQuantumMeasurement.Papers.BiasedTomog06.effectSupport g",
+          "note": "Computes the exact positive-support projection with the explicit reciprocal square root."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BiasedTomog06.normalized_effect_posSemidef",
+          "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+          "statement": "theorem normalized_effect_posSemidef : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (g : ι → ℝ) (j : κ),\n  Matrix.PosSemidef (A j) → Matrix.PosSemidef (QatlibQuantumMeasurement.Papers.BiasedTomog06.normalizedEffect A g j)",
+          "note": "Verifies positivity of each normalized effect by congruence."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BiasedTomog06.recover_supported_state",
+          "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+          "statement": "theorem recover_supported_state : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (g : ι → ℝ)\n  (ρ : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  QatlibQuantumMeasurement.Papers.BiasedTomog06.effectSupport g * ρ *\n        QatlibQuantumMeasurement.Papers.BiasedTomog06.effectSupport g =\n      ρ →\n    QatlibQuantumMeasurement.Papers.BiasedTomog06.effectInvRoot g *\n          QatlibQuantumMeasurement.Papers.BiasedTomog06.transportedState g ρ *\n        QatlibQuantumMeasurement.Papers.BiasedTomog06.effectInvRoot g =\n      ρ",
+          "note": "Derives the Eq. (6) recovery map on the spectral support."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BiasedTomog06.transported_trace",
+          "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+          "statement": "theorem transported_trace : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq ι]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (g : ι → ℝ)\n  (ρ : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  (∀ (i : ι), 0 ≤ g i) →\n    (QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A = Matrix.diagonal fun i => ↑(g i)) →\n      (Matrix.trace (QatlibQuantumMeasurement.Papers.BiasedTomog06.transportedState g ρ)).re =\n        QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ",
+          "note": "Calculates the normalization factor of the transformed state."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BiasedTomog06.normalized_born_eq",
+          "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+          "statement": "theorem normalized_born_eq : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq ι]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (g : ι → ℝ)\n  (ρ : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (j : κ),\n  QatlibQuantumMeasurement.Papers.BiasedTomog06.effectSupport g * ρ *\n        QatlibQuantumMeasurement.Papers.BiasedTomog06.effectSupport g =\n      ρ →\n    QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair\n        (QatlibQuantumMeasurement.Papers.BiasedTomog06.normalizedEffect A g j)\n        ((↑(QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ))⁻¹ •\n          QatlibQuantumMeasurement.Papers.BiasedTomog06.transportedState g ρ) =\n      QatlibQuantumMeasurement.Papers.BiasedTomog06.conditionalWeight A ρ j",
+          "note": "Proves equivalence of the actual normalized Born expectations and conditional biased probabilities."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 3, col. 2, Eq. (9)",
+      "statement": "For a finite direction H, use the derivative of the conditional probability qⱼ(ρ+tH) in the per-registered-event Fisher information Σⱼ(qⱼ′)²/qⱼ, with qⱼ=pⱼ/P and all required weights nonzero. The variation of P is retained. The result equals (Σⱼpⱼ′²/pⱼ)/P minus (P′/P)², where pⱼ′=Re Tr(AⱼH).",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BiasedTomog06.conditional_weight_derivative",
+          "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+          "statement": "theorem conditional_weight_derivative : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι)\n  (ρ H : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ ≠ 0 →\n    ∀ (j : κ),\n      HasDerivAt (fun t => QatlibQuantumMeasurement.Papers.BiasedTomog06.conditionalWeight A (ρ + ↑t • H) j)\n        ((QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) H *\n              QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ -\n            QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) ρ *\n              QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A H) /\n          QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ ^ 2)\n        0",
+          "note": "Computes the conditional Born derivative from the two actual trace responses."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BiasedTomog06.conditional_fisher_eq",
+          "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+          "statement": "theorem conditional_fisher_eq : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι)\n  (ρ H : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ ≠ 0 →\n    (∀ (j : κ), QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) ρ ≠ 0) →\n      QatlibQuantumMeasurement.Papers.BiasedTomog06.conditionalFisher A ρ H =\n        (∑ j,\n              QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) H ^ 2 /\n                QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) ρ) /\n            QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ -\n          (QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A H /\n              QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ) ^\n            2",
+          "note": "Evaluates the finite conditional Fisher expression in Eq. (9), including the normalization correction."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 2–4, Eqs. (7)–(11), Figs. 1–3 and the iteration discussion after Eq. (5)",
+      "statement": "The detector model assigns no-click probabilities to displaced photon-number projectors and illustrates the reconstruction and uncertainty estimates by simulation. The paper proposes selecting a working subspace using dominant eigenvalues of G and iterating toward a fixed point.",
+      "status": "open",
+      "lean": [],
+      "gap": "The finite proofs do not formalize the optical Fock-space detector, the simulated uncertainty estimates, quantitative conditioning from small eigenvalues, or convergence and uniqueness of the iteration."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48918547076 at candidate 3487abeac0ded8c0cd6c75cd3084d3456b1d1e5c passed Lean build, lint, axiom audit, ordinary consumers (including Wave 13 and source follow-up applications), proposal schema and compiled FQN/module checks, and Metadata publication artifact 16591704920. The fixed-source and exact signature comparison uses Lean commit e3ad52effe8e611a19c7702e6039d0b0d83c3687."
+  }
+}

@@ -4633,6 +4633,198 @@
     "statement": "theorem truncation_minimizes : ∀ {ι : Type u_1} [inst : Fintype ι] (a x : ι → ℝ) (q : ℝ),\n  (∀ (i : ι), x i = max (a i - q) 0) →\n    ∑ i, x i = 1 → ∀ (y : ι → ℝ), (∀ (i : ι), 0 ≤ y i) → ∑ i, y i = 1 → ∑ i, (a i - x i) ^ 2 ≤ ∑ i, (a i - y i) ^ 2",
     "statement_sha256": "261851a627954b458e650000f8a2221b02e531fa109818e26d667bda4f4117af"
   },
+  "QatlibQuantumMeasurement.Papers.BiasedTomog06.conditional_fisher_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/BiasedTomog06/BiasedLikelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+    "note": "The exact Fisher information for the conditional Born probabilities, with\nthe squared response along the common normalization direction removed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BiasedTomog06"
+      }
+    ],
+    "statement": "theorem conditional_fisher_eq : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι)\n  (ρ H : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ ≠ 0 →\n    (∀ (j : κ), QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) ρ ≠ 0) →\n      QatlibQuantumMeasurement.Papers.BiasedTomog06.conditionalFisher A ρ H =\n        (∑ j,\n              QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) H ^ 2 /\n                QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) ρ) /\n            QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ -\n          (QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A H /\n              QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ) ^\n            2",
+    "statement_sha256": "123240b29ac52082921b85d40d9d912a6b0805e1eb2b5dcf39c2ffb8f5bc777f"
+  },
+  "QatlibQuantumMeasurement.Papers.BiasedTomog06.conditional_weight_derivative": {
+    "file": "QatlibQuantumMeasurement/Papers/BiasedTomog06/BiasedLikelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+    "note": "The normalized Born derivative along a finite Hermitian-state direction,\nincluding the derivative of the total detection weight in Eq. (9).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BiasedTomog06"
+      }
+    ],
+    "statement": "theorem conditional_weight_derivative : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι)\n  (ρ H : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ ≠ 0 →\n    ∀ (j : κ),\n      HasDerivAt (fun t => QatlibQuantumMeasurement.Papers.BiasedTomog06.conditionalWeight A (ρ + ↑t • H) j)\n        ((QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) H *\n              QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ -\n            QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) ρ *\n              QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A H) /\n          QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ ^ 2)\n        0",
+    "statement_sha256": "60d635e5a2b34f41f0f94df5cf15860469eb186e07bae41538c411ae82e4afdb"
+  },
+  "QatlibQuantumMeasurement.Papers.BiasedTomog06.em_step_posSemidef": {
+    "file": "QatlibQuantumMeasurement/Papers/BiasedTomog06/BiasedLikelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+    "note": "The sandwich update associated with Eq. (5) preserves positive semidefiniteness\nfor a Hermitian score and a positive semidefinite current iterate.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BiasedTomog06"
+      }
+    ],
+    "statement": "theorem em_step_posSemidef : ∀ {ι : Type u_1} [inst : Fintype ι] (R ρ : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  Matrix.IsHermitian R → Matrix.PosSemidef ρ → (R * ρ * R).PosSemidef",
+    "statement_sha256": "65d1f7f38b2393f0e88830339c7f4e277b95ee480c65b5a3fa5ae80e2ad37af7"
+  },
+  "QatlibQuantumMeasurement.Papers.BiasedTomog06.likelihood_extremal": {
+    "file": "QatlibQuantumMeasurement/Papers/BiasedTomog06/BiasedLikelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+    "note": "Eq. (4) at a local maximum along the positive factor paths, with nonzero\ntotal counts, total detection weight and each registered Born weight.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BiasedTomog06"
+      }
+    ],
+    "statement": "theorem likelihood_extremal : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (N : κ → ℝ)\n  (σ : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  (∀ (j : κ), Matrix.IsHermitian (A j)) →\n    QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A (Matrix.conjTranspose σ * σ) ≠ 0 →\n      ∑ j, N j ≠ 0 →\n        (∀ (j : κ), QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) (Matrix.conjTranspose σ * σ) ≠ 0) →\n          (∀ (V : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n              IsLocalMax\n                (fun t =>\n                  QatlibQuantumMeasurement.Papers.BiasedTomog06.logLikelihood A N\n                    (QatlibQuantumMeasurement.Papers.BiasedTomog06.factorPath σ V t))\n                0) →\n            QatlibQuantumMeasurement.Papers.BiasedTomog06.scoreOperator A N (Matrix.conjTranspose σ * σ) *\n                (Matrix.conjTranspose σ * σ) =\n              QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A * (Matrix.conjTranspose σ * σ)",
+    "statement_sha256": "fa9838e1958a74c37617b3de5c3d09aee94f88399b112641e460a9b0689dfb66"
+  },
+  "QatlibQuantumMeasurement.Papers.BiasedTomog06.logLikelihood_derivative": {
+    "file": "QatlibQuantumMeasurement/Papers/BiasedTomog06/BiasedLikelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+    "note": "The matrix score represents the derivative of Eq. (3) along an affine path.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BiasedTomog06"
+      }
+    ],
+    "statement": "theorem logLikelihood_derivative : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (N : κ → ℝ)\n  (ρ H : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ ≠ 0 →\n    ∑ j, N j ≠ 0 →\n      (∀ (j : κ), QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (A j) ρ ≠ 0) →\n        HasDerivAt (fun t => QatlibQuantumMeasurement.Papers.BiasedTomog06.logLikelihood A N (ρ + ↑t • H))\n          ((∑ j, N j) / QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ *\n            QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair\n              (QatlibQuantumMeasurement.Papers.BiasedTomog06.scoreOperator A N ρ -\n                QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A)\n              H)\n          0",
+    "statement_sha256": "ab69fdff30cbaa72cc5602cd3b5c79547ea550854c3c0f2b44c568232fe38568"
+  },
+  "QatlibQuantumMeasurement.Papers.BiasedTomog06.normalized_born_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/BiasedTomog06/BiasedLikelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+    "note": "Born probabilities for the normalized effects on the transformed state\ndivided by its trace equal the conditional probabilities in Eq. (3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BiasedTomog06"
+      }
+    ],
+    "statement": "theorem normalized_born_eq : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq ι]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (g : ι → ℝ)\n  (ρ : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (j : κ),\n  QatlibQuantumMeasurement.Papers.BiasedTomog06.effectSupport g * ρ *\n        QatlibQuantumMeasurement.Papers.BiasedTomog06.effectSupport g =\n      ρ →\n    QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair\n        (QatlibQuantumMeasurement.Papers.BiasedTomog06.normalizedEffect A g j)\n        ((↑(QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ))⁻¹ •\n          QatlibQuantumMeasurement.Papers.BiasedTomog06.transportedState g ρ) =\n      QatlibQuantumMeasurement.Papers.BiasedTomog06.conditionalWeight A ρ j",
+    "statement_sha256": "3f9f5baec1e70fe4a18a8c96ca4ec82d8f561a211b151c94bd52875cceebc859"
+  },
+  "QatlibQuantumMeasurement.Papers.BiasedTomog06.normalized_effect_posSemidef": {
+    "file": "QatlibQuantumMeasurement/Papers/BiasedTomog06/BiasedLikelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+    "note": "Congruence by the self-adjoint inverse root gives positive normalized effects.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BiasedTomog06"
+      }
+    ],
+    "statement": "theorem normalized_effect_posSemidef : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (g : ι → ℝ) (j : κ),\n  Matrix.PosSemidef (A j) → Matrix.PosSemidef (QatlibQuantumMeasurement.Papers.BiasedTomog06.normalizedEffect A g j)",
+    "statement_sha256": "7db4662384324f72fcdbbfbe64873650a3d402ce73d7732daa23c0266166f963"
+  },
+  "QatlibQuantumMeasurement.Papers.BiasedTomog06.normalized_effect_sum": {
+    "file": "QatlibQuantumMeasurement/Papers/BiasedTomog06/BiasedLikelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+    "note": "The normalized effects sum to the identity on the positive spectral support.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BiasedTomog06"
+      }
+    ],
+    "statement": "theorem normalized_effect_sum : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq ι]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (g : ι → ℝ),\n  (∀ (i : ι), 0 ≤ g i) →\n    (QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A = Matrix.diagonal fun i => ↑(g i)) →\n      ∑ j, QatlibQuantumMeasurement.Papers.BiasedTomog06.normalizedEffect A g j =\n        QatlibQuantumMeasurement.Papers.BiasedTomog06.effectSupport g",
+    "statement_sha256": "eade6855b20291360bf51544cd379af4e20edf282ff08f7fdce071447213d68d"
+  },
+  "QatlibQuantumMeasurement.Papers.BiasedTomog06.normalized_extremal": {
+    "file": "QatlibQuantumMeasurement/Papers/BiasedTomog06/BiasedLikelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+    "note": "The biased extremal equation implies Eq. (5) for a state supported in the\nnonzero eigenspaces of the total effect.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BiasedTomog06"
+      }
+    ],
+    "statement": "theorem normalized_extremal : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq ι]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (g : ι → ℝ)\n  (ρ R : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  (∀ (i : ι), 0 ≤ g i) →\n    (QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A = Matrix.diagonal fun i => ↑(g i)) →\n      QatlibQuantumMeasurement.Papers.BiasedTomog06.effectSupport g * ρ = ρ →\n        R * ρ = QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A * ρ →\n          QatlibQuantumMeasurement.Papers.BiasedTomog06.normalizedScore g R *\n              QatlibQuantumMeasurement.Papers.BiasedTomog06.transportedState g ρ =\n            QatlibQuantumMeasurement.Papers.BiasedTomog06.transportedState g ρ",
+    "statement_sha256": "a45790e496b88de03b29f663f396a1350621b9686e6fdf189629f11a2a0c1118"
+  },
+  "QatlibQuantumMeasurement.Papers.BiasedTomog06.recover_supported_state": {
+    "file": "QatlibQuantumMeasurement/Papers/BiasedTomog06/BiasedLikelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+    "note": "Eq. (6): recovering a state supported on the nonzero eigenvalues of the total effect.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BiasedTomog06"
+      }
+    ],
+    "statement": "theorem recover_supported_state : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (g : ι → ℝ)\n  (ρ : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  QatlibQuantumMeasurement.Papers.BiasedTomog06.effectSupport g * ρ *\n        QatlibQuantumMeasurement.Papers.BiasedTomog06.effectSupport g =\n      ρ →\n    QatlibQuantumMeasurement.Papers.BiasedTomog06.effectInvRoot g *\n          QatlibQuantumMeasurement.Papers.BiasedTomog06.transportedState g ρ *\n        QatlibQuantumMeasurement.Papers.BiasedTomog06.effectInvRoot g =\n      ρ",
+    "statement_sha256": "e4fae51a953623fa17b9903d6f87ee6f1196dfd54af9022fd226522a38efd09c"
+  },
+  "QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/BiasedTomog06/BiasedLikelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+    "note": "The total detection weight is the trace pairing with the total effect.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BiasedTomog06"
+      }
+    ],
+    "statement": "theorem totalWeight_eq : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι)\n  (ρ : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ =\n    QatlibQuantumMeasurement.Papers.BiasedTomog06.bornPair (QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A)\n      ρ",
+    "statement_sha256": "652c36ae2fff450d2ee0c6df7d6f7136fb2f3c0c868024526c7d51b326fa9576"
+  },
+  "QatlibQuantumMeasurement.Papers.BiasedTomog06.transported_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/BiasedTomog06/BiasedLikelihood.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood",
+    "note": "The trace of the transformed state is precisely the total detection weight.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BiasedTomog06"
+      }
+    ],
+    "statement": "theorem transported_trace : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq ι]\n  (A : κ → QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι) (g : ι → ℝ)\n  (ρ : QatlibQuantumMeasurement.Papers.BiasedTomog06.Operator ι),\n  (∀ (i : ι), 0 ≤ g i) →\n    (QatlibQuantumMeasurement.Papers.BiasedTomog06.totalEffect A = Matrix.diagonal fun i => ↑(g i)) →\n      (Matrix.trace (QatlibQuantumMeasurement.Papers.BiasedTomog06.transportedState g ρ)).re =\n        QatlibQuantumMeasurement.Papers.BiasedTomog06.totalWeight A ρ",
+    "statement_sha256": "3b4502b7c6944cf7ac9522cd48ef52f005c8ee0906553c3ab08ccd701ba94129"
+  },
   "QatlibQuantumMeasurement.Papers.BifurcTomog14.imposition_born_weight": {
     "file": "QatlibQuantumMeasurement/Papers/BifurcTomog14/PhysicalImposition.lean",
     "module": "QatlibQuantumMeasurement.Papers.BifurcTomog14.PhysicalImposition",
@@ -9329,6 +9521,70 @@
     "statement": "theorem noisyEffect_floor : ∀ {p : ℝ},\n  p ≤ 1 →\n    ∀ (n : ℕ) (ρ E : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),\n      ρ.trace = 1 →\n        0 ≤ (E * ρ).trace.re →\n          p / 2 ^ n * E.trace.re ≤\n            (QatlibQuantumMeasurement.Papers.DetectorNoise26.depolEffect p (2 ^ n) E * ρ).trace.re",
     "statement_sha256": "32024db79b8096d80e94f10a26cc586f701f874783a3e33dfb5277cbd17271a4"
   },
+  "QatlibQuantumMeasurement.Papers.DilutedMLE06.likelihood_drops_on_return": {
+    "file": "QatlibQuantumMeasurement/Papers/DilutedMLE06/LikelihoodCycle.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle",
+    "note": "The step returning to the initial state strictly lowers the likelihood.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DilutedMLE06"
+      }
+    ],
+    "statement": "theorem likelihood_drops_on_return : QatlibQuantumMeasurement.Papers.DilutedMLE06.qubitLikelihood\n    (QatlibQuantumMeasurement.Papers.DilutedMLE06.undilutedStep\n      (QatlibQuantumMeasurement.Papers.DilutedMLE06.qubitScore\n        QatlibQuantumMeasurement.Papers.DilutedMLE06.updatedQubit)\n      QatlibQuantumMeasurement.Papers.DilutedMLE06.updatedQubit) <\n  QatlibQuantumMeasurement.Papers.DilutedMLE06.qubitLikelihood QatlibQuantumMeasurement.Papers.DilutedMLE06.updatedQubit",
+    "statement_sha256": "624e50e9e4f4f72c30b6c5d7db177ad3524ae0b77c34dcf8e84bce3d3e54d96f"
+  },
+  "QatlibQuantumMeasurement.Papers.DilutedMLE06.score_trace_ge_one": {
+    "file": "QatlibQuantumMeasurement/Papers/DilutedMLE06/LikelihoodCycle.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle",
+    "note": "The coefficient in Eqs. (13)–(14) is nonnegative for a Hermitian score\nwith unit score expectation in a density matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DilutedMLE06"
+      }
+    ],
+    "statement": "theorem score_trace_ge_one : ∀ {d : Type u_1} [inst : Fintype d] [DecidableEq d] (R ρ : Matrix d d ℂ),\n  R.IsHermitian → ρ.PosSemidef → ρ.trace = 1 → (R * ρ).trace = 1 → 1 ≤ (R * ρ * R).trace.re",
+    "statement_sha256": "c342fc4a1e702750f393dd27883ed999a815a4c8fb7627cc0535b697f2301fba"
+  },
+  "QatlibQuantumMeasurement.Papers.DilutedMLE06.undiluted_first_step": {
+    "file": "QatlibQuantumMeasurement/Papers/DilutedMLE06/LikelihoodCycle.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle",
+    "note": "Eq. (7) gives diagonal weights 1/5 and 4/5 after one undiluted update.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DilutedMLE06"
+      }
+    ],
+    "statement": "theorem undiluted_first_step : QatlibQuantumMeasurement.Papers.DilutedMLE06.undilutedStep\n    (QatlibQuantumMeasurement.Papers.DilutedMLE06.qubitScore QatlibQuantumMeasurement.Papers.DilutedMLE06.initialQubit)\n    QatlibQuantumMeasurement.Papers.DilutedMLE06.initialQubit =\n  QatlibQuantumMeasurement.Papers.DilutedMLE06.updatedQubit",
+    "statement_sha256": "8cfe9f0f01c534bb14e4bdce99e29af2493cd0404b37530c29b892ce3fcf1dca"
+  },
+  "QatlibQuantumMeasurement.Papers.DilutedMLE06.undiluted_second_step": {
+    "file": "QatlibQuantumMeasurement/Papers/DilutedMLE06/LikelihoodCycle.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle",
+    "note": "Eq. (8) returns to the maximally mixed state after the second update.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DilutedMLE06"
+      }
+    ],
+    "statement": "theorem undiluted_second_step : QatlibQuantumMeasurement.Papers.DilutedMLE06.undilutedStep\n    (QatlibQuantumMeasurement.Papers.DilutedMLE06.qubitScore QatlibQuantumMeasurement.Papers.DilutedMLE06.updatedQubit)\n    QatlibQuantumMeasurement.Papers.DilutedMLE06.updatedQubit =\n  QatlibQuantumMeasurement.Papers.DilutedMLE06.initialQubit",
+    "statement_sha256": "ab986495bf8a3ca74e6a65282b30c00e43832246cb073658b18e6f9fb5a3994a"
+  },
   "QatlibQuantumMeasurement.Papers.DispPhoton09.fockParity_eq_one_or_neg_one": {
     "file": "QatlibQuantumMeasurement/Papers/DispPhoton09/DisplacedPhoton.lean",
     "module": "QatlibQuantumMeasurement.Papers.DispPhoton09.DisplacedPhoton",
@@ -10919,6 +11175,179 @@
     ],
     "statement": "theorem two_mul_sqrt_le_add : ∀ {x y : ℝ}, 0 ≤ x → 0 ≤ y → 2 * √(x * y) ≤ x + y",
     "statement_sha256": "b01a5796794a9c0635609725c4add935e892abab35bc7431d73e98ebecc2a9ae"
+  },
+  "QatlibQuantumMeasurement.Papers.EigenOptQST25.eliminate_retained_shift": {
+    "file": "QatlibQuantumMeasurement/Papers/EigenOptQST25/EigenvalueOptimization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+    "note": "The trace constraint after Eq. (2) solves for any one retained shift.\nTaking `pivot` to be the last retained index gives the displayed elimination.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EigenOptQST25"
+      }
+    ],
+    "statement": "theorem eliminate_retained_shift : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (v candidate : Fin d → ℝ),\n  U.conjTranspose * U = 1 →\n    ∀ (k : ℕ),\n      ∀ pivot ∈ QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k,\n        (∀ i ∈ (QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k)ᶜ, candidate i = 0) →\n          (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U candidate).trace =\n              (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v).trace →\n            candidate pivot - v pivot =\n              ∑ i ∈ (QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k)ᶜ, v i -\n                ∑ i ∈ (QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k).erase pivot, (candidate i - v i)",
+    "statement_sha256": "f30224405153c7bc2694f68fc09bf5406b09eba0d070ef8c80aeb1c8a706401f"
+  },
+  "QatlibQuantumMeasurement.Papers.EigenOptQST25.fitPolynomial_two_thirds": {
+    "file": "QatlibQuantumMeasurement/Papers/EigenOptQST25/EigenvalueOptimization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+    "note": "The displayed coefficients give a negative value at a sampled argument.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EigenOptQST25",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem fitPolynomial_two_thirds : QatlibQuantumMeasurement.Papers.EigenOptQST25.fitPolynomial (2 / 3) = -(7299701 / 8857350)",
+    "statement_sha256": "139c87b002a508bab3d2a95a76bc938f991cf3fab20ab3df7e874288c99945d0"
+  },
+  "QatlibQuantumMeasurement.Papers.EigenOptQST25.overlapWeight_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/EigenOptQST25/EigenvalueOptimization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+    "note": "The overlap uses the conjugate of the basis column in the bra.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EigenOptQST25"
+      }
+    ],
+    "statement": "theorem overlapWeight_eq : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (m : Fin d → ℂ) (i : Fin d),\n  QatlibQuantumMeasurement.Papers.EigenOptQST25.overlapWeight U m i = Complex.normSq (star (U.col i) ⬝ᵥ m)",
+    "statement_sha256": "03ffa9ad132a695fb62485757d791923ec198b32959b804b1fb39877c3469afc"
+  },
+  "QatlibQuantumMeasurement.Papers.EigenOptQST25.printed_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/EigenOptQST25/EigenvalueOptimization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+    "note": "With the literal sign and nonzero `N_f`, the output matrix has excess\ntrace equal to twice the modulus of the discarded negative eigenvalues.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EigenOptQST25",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem printed_trace : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (v : Fin d → ℝ),\n  U.conjTranspose * U = 1 →\n    ∀ (k : ℕ),\n      QatlibQuantumMeasurement.Papers.EigenOptQST25.fitNormalization d k ≠ 0 →\n        (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v).trace = 1 →\n          (∀ i ∈ (QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k)ᶜ, v i ≤ 0) →\n            (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U\n                  (QatlibQuantumMeasurement.Papers.EigenOptQST25.printedSpectrum v k)).trace =\n              ↑(1 + 2 * QatlibQuantumMeasurement.Papers.EigenOptQST25.negativeMass v k)",
+    "statement_sha256": "babb4c473f5c8eec6729d6f03afa667b966130de1fb20d4750985a32cb4aecce"
+  },
+  "QatlibQuantumMeasurement.Papers.EigenOptQST25.reduced_cost": {
+    "file": "QatlibQuantumMeasurement/Papers/EigenOptQST25/EigenvalueOptimization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+    "note": "Eq. (2), including the measurement-dependent offset from the deleted block.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EigenOptQST25"
+      }
+    ],
+    "statement": "theorem reduced_cost : ∀ {d : ℕ} {J : Type u_1} [inst : Fintype J] (U : Matrix (Fin d) (Fin d) ℂ) (v candidate : Fin d → ℝ) (m : J → Fin d → ℂ)\n  (data : J → ℝ) (k : ℕ),\n  (∀ (j : J),\n      data j =\n        QatlibQuantumMeasurement.Papers.EigenOptQST25.bornWeight\n          (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v) (m j)) →\n    (∀ i ∈ (QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k)ᶜ, candidate i = 0) →\n      QatlibQuantumMeasurement.Papers.EigenOptQST25.tomographyCost\n          (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U candidate) m data =\n        ∑ j,\n          (∑ i ∈ QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k,\n                (candidate i - v i) * QatlibQuantumMeasurement.Papers.EigenOptQST25.overlapWeight U (m j) i +\n              QatlibQuantumMeasurement.Papers.EigenOptQST25.costOffset U v k (m j)) ^\n            2",
+    "statement_sha256": "797b0b029c0f10de890555e2dafc81d891737d7f4175ac95fd488234a9e73e86"
+  },
+  "QatlibQuantumMeasurement.Papers.EigenOptQST25.retained_free_count": {
+    "file": "QatlibQuantumMeasurement/Papers/EigenOptQST25/EigenvalueOptimization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+    "note": "Eliminating one retained shift leaves `k - 1` retained indices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EigenOptQST25"
+      }
+    ],
+    "statement": "theorem retained_free_count : ∀ {d : ℕ},\n  ∀ k ≤ d,\n    ∀ pivot ∈ QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k,\n      ((QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k).erase pivot).card = k - 1",
+    "statement_sha256": "b48642bd6ab1faf2e807a21455c933c476ada5dad52a8df1ff18cf199201f7ad"
+  },
+  "QatlibQuantumMeasurement.Papers.EigenOptQST25.same_basis_cost": {
+    "file": "QatlibQuantumMeasurement/Papers/EigenOptQST25/EigenvalueOptimization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+    "note": "Eq. (1), when the measured data agree with the reconstructed matrix\non every measured ket and both matrices use the same eigenbasis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EigenOptQST25"
+      }
+    ],
+    "statement": "theorem same_basis_cost : ∀ {d : ℕ} {J : Type u_1} [inst : Fintype J] (U : Matrix (Fin d) (Fin d) ℂ) (v candidate : Fin d → ℝ) (m : J → Fin d → ℂ)\n  (data : J → ℝ),\n  (∀ (j : J),\n      data j =\n        QatlibQuantumMeasurement.Papers.EigenOptQST25.bornWeight\n          (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v) (m j)) →\n    QatlibQuantumMeasurement.Papers.EigenOptQST25.tomographyCost\n        (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U candidate) m data =\n      ∑ j, (∑ i, (candidate i - v i) * QatlibQuantumMeasurement.Papers.EigenOptQST25.overlapWeight U (m j) i) ^ 2",
+    "statement_sha256": "8c1a003c83b1c8e3802322389d732eb5f9c35a0160c60798e1894e5d0a2391e1"
+  },
+  "QatlibQuantumMeasurement.Papers.EigenOptQST25.spectral_born": {
+    "file": "QatlibQuantumMeasurement/Papers/EigenOptQST25/EigenvalueOptimization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+    "note": "Eq. (1)'s Born weight in real scalar form.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EigenOptQST25"
+      }
+    ],
+    "statement": "theorem spectral_born : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (v : Fin d → ℝ) (m : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.EigenOptQST25.bornWeight\n      (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v) m =\n    ∑ i, v i * QatlibQuantumMeasurement.Papers.EigenOptQST25.overlapWeight U m i",
+    "statement_sha256": "e3ae07f3c8a2d62d1e739559c534c5d1acd5e7ead59f0a1b828a9986326bba7f"
+  },
+  "QatlibQuantumMeasurement.Papers.EigenOptQST25.spectral_born_complex": {
+    "file": "QatlibQuantumMeasurement/Papers/EigenOptQST25/EigenvalueOptimization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+    "note": "The matrix Born expectation is the eigenvalue-weighted sum of squared\noverlaps, with the imaginary part vanishing for real eigenvalues.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EigenOptQST25"
+      }
+    ],
+    "statement": "theorem spectral_born_complex : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (v : Fin d → ℝ) (m : Fin d → ℂ),\n  star m ⬝ᵥ (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v).mulVec m =\n    ↑(∑ i, v i * QatlibQuantumMeasurement.Papers.EigenOptQST25.overlapWeight U m i)",
+    "statement_sha256": "d852ff6ea011e44d2589f803e8b6a15e809b465d950bcb5944d58abcc9dc63b1"
+  },
+  "QatlibQuantumMeasurement.Papers.EigenOptQST25.spectral_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/EigenOptQST25/EigenvalueOptimization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+    "note": "The trace is the sum of spectral entries when the columns of `U` are orthonormal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EigenOptQST25"
+      }
+    ],
+    "statement": "theorem spectral_trace : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (v : Fin d → ℝ),\n  U.conjTranspose * U = 1 → (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v).trace = ↑(∑ i, v i)",
+    "statement_sha256": "74f096daeeb8b58eefaee5180205536332c2414654aca63bd021f848b1aa79ae"
+  },
+  "QatlibQuantumMeasurement.Papers.EigenOptQST25.subtracted_physical": {
+    "file": "QatlibQuantumMeasurement/Papers/EigenOptQST25/EigenvalueOptimization.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+    "note": "The subtraction variant restores trace one. It also gives a positive\nsemidefinite matrix when the actual weighted removals fit the retained entries.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EigenOptQST25",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem subtracted_physical : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (v : Fin d → ℝ),\n  U.conjTranspose * U = 1 →\n    ∀ (k : ℕ),\n      QatlibQuantumMeasurement.Papers.EigenOptQST25.fitNormalization d k ≠ 0 →\n        (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v).trace = 1 →\n          (∀ i ∈ (QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k)ᶜ, v i ≤ 0) →\n            (∀ i ∈ QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k, 0 ≤ v i) →\n              (∀ i ∈ QatlibQuantumMeasurement.Papers.EigenOptQST25.weightedIndices d k,\n                  QatlibQuantumMeasurement.Papers.EigenOptQST25.negativeMass v k /\n                        QatlibQuantumMeasurement.Papers.EigenOptQST25.fitNormalization d k *\n                      QatlibQuantumMeasurement.Papers.EigenOptQST25.fittedWeight k i ≤\n                    v i) →\n                (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U\n                        (QatlibQuantumMeasurement.Papers.EigenOptQST25.subtractedSpectrum v k)).trace =\n                    1 ∧\n                  (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U\n                      (QatlibQuantumMeasurement.Papers.EigenOptQST25.subtractedSpectrum v k)).PosSemidef",
+    "statement_sha256": "9298f3f3517052adc3742033a843101010159cd21afbdad458df850691d9ce42"
   },
   "QatlibQuantumMeasurement.Papers.EntAssistQST11.BlochMatrix.trace_ofBloch": {
     "file": "QatlibQuantumMeasurement/Papers/EntAssistQST11/EntanglementAssisted.lean",
@@ -17843,6 +18272,239 @@
     "statement": "theorem sld_weight_simplification : ∀ (x : ℝ), 1 / 4 * (2 * x) ^ 2 = x ^ 2",
     "statement_sha256": "307b97f22132b80b96e2420bf298ba9f072f6dc9429d005c7fc8432ff6eb606c"
   },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble.density": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "theorem density : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (self : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α) (a : α),\n  Qatlib.Foundations.PureStateMath.IsDensityOperator (self.state a)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HaarBayes23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem density : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (self : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α) (a : α),\n  Qatlib.Foundations.PureStateMath.IsDensityOperator (self.state a)",
+    "statement_sha256": "1ba00c079a5dd64ca6dfe605ff2c20d2ca09290a1019ca7e85ffb9f9e3629636"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble.prior_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "theorem prior_nonneg : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (self : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α) (a : α),\n  0 ≤ self.prior a",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HaarBayes23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem prior_nonneg : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (self : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α) (a : α),\n  0 ≤ self.prior a",
+    "statement_sha256": "c5447490e1d22e9b8dde4f2cfcbaa5e807359a1a4155e92dc90c11037e15d0cb"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble.prior_sum": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "theorem prior_sum : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (self : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α),\n  ∑ a, self.prior a = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HaarBayes23",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem prior_sum : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (self : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α),\n  ∑ a, self.prior a = 1",
+    "statement_sha256": "a8e5e0b64e81a33dc545c85a5fde4d92c0b7dee460c42cf5c7b5463653ac7a8b"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.bayesMean_density": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "At positive evidence the mean of a nonnegative-likelihood posterior is a density matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HaarBayes23",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem bayesMean_density : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (data : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α)\n  (L : α → ℝ),\n  (∀ (a : α), 0 ≤ L a) →\n    0 < QatlibQuantumMeasurement.Papers.HaarBayes23.evidence data L →\n      Qatlib.Foundations.PureStateMath.IsDensityOperator (QatlibQuantumMeasurement.Papers.HaarBayes23.bayesMean data L)",
+    "statement_sha256": "a0603e0ecbddd1b6178c41aad97aac9c6c9336a797c3cae101545c46a7bf3ee0"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.evidence_le_inv_of_moment": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "The denominator bound in Eq. (23), given its moment input.\nIf the ensemble mean on the measured space is a contraction divided by\n`D > 0`, the evidence of a trace-one PSD effect is at most `1/D`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "HaarBayes23"
+      }
+    ],
+    "statement": "theorem evidence_le_inv_of_moment : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (data : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α)\n  (M P : Qatlib.Foundations.PureStateMath.Operator d) {D : ℝ},\n  Matrix.PosSemidef M →\n    Matrix.trace M = 1 →\n      Matrix.PosSemidef (1 - P) →\n        0 < D →\n          QatlibQuantumMeasurement.Papers.HaarBayes23.ensembleMean data = D⁻¹ • P →\n            (QatlibQuantumMeasurement.Papers.HaarBayes23.evidence data fun a =>\n                QatlibQuantumMeasurement.Papers.HaarBayes23.born M (data.state a)) ≤\n              D⁻¹",
+    "statement_sha256": "d94022dd883e9c809294390ce39bcfa5eb6c8c566db2196d9c1f9569e779c6d0"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.fidelity_pure_eq_born": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "With a pure first argument, the squared matrix fidelity is the\nBorn probability of the pure projector.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HaarBayes23",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem fidelity_pure_eq_born : ∀ {d : ℕ} (v : Fin d → ℂ),\n  star v ⬝ᵥ v = 1 →\n    ∀ (σ : Qatlib.Foundations.PureStateMath.Operator d),\n      Matrix.PosSemidef σ →\n        QatlibQuantumMeasurement.Papers.HaarBayes23.fidelity\n            (QatlibQuantumMeasurement.Papers.HaarBayes23.pureProjector v) σ =\n          QatlibQuantumMeasurement.Papers.HaarBayes23.born (QatlibQuantumMeasurement.Papers.HaarBayes23.pureProjector v)\n            σ",
+    "statement_sha256": "1c261134ba2e3201f561bd54e6d1d5ba5285033487b30c86f136d6469994f696"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.finiteRecordRisk_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "Finite-record pure-state infidelity identity corresponding to Eq. (20)\nbefore Haar averaging. Evidence is only required on records with positive\nprobability under the true state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HaarBayes23"
+      }
+    ],
+    "statement": "theorem finiteRecordRisk_eq : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] {ν : Type u_2} {ι : Type u_3} [inst_1 : Fintype ν] [inst_2 : Fintype ι]\n  [inst_3 : DecidableEq ν] (data : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α)\n  (M : ν → ι → Qatlib.Foundations.PureStateMath.Operator d),\n  (∀ (j : ν) (i : ι), Matrix.PosSemidef (M j i)) →\n    (∀ (j : ν), ∑ i, M j i = 1) →\n      ∀ (v : Fin d → ℂ),\n        star v ⬝ᵥ v = 1 →\n          (∀ (x : ν → ι),\n              0 <\n                  QatlibQuantumMeasurement.Papers.HaarBayes23.recordLikelihood M x\n                    (QatlibQuantumMeasurement.Papers.HaarBayes23.pureProjector v) →\n                0 <\n                  QatlibQuantumMeasurement.Papers.HaarBayes23.evidence data fun a =>\n                    QatlibQuantumMeasurement.Papers.HaarBayes23.recordLikelihood M x (data.state a)) →\n            ∑ x,\n                QatlibQuantumMeasurement.Papers.HaarBayes23.recordLikelihood M x\n                    (QatlibQuantumMeasurement.Papers.HaarBayes23.pureProjector v) *\n                  (1 -\n                    QatlibQuantumMeasurement.Papers.HaarBayes23.fidelity\n                      (QatlibQuantumMeasurement.Papers.HaarBayes23.pureProjector v)\n                      (QatlibQuantumMeasurement.Papers.HaarBayes23.bayesMean data fun a =>\n                        QatlibQuantumMeasurement.Papers.HaarBayes23.recordLikelihood M x (data.state a))) =\n              1 -\n                ∑ x,\n                  QatlibQuantumMeasurement.Papers.HaarBayes23.recordLikelihood M x\n                      (QatlibQuantumMeasurement.Papers.HaarBayes23.pureProjector v) *\n                    ∑ a,\n                      QatlibQuantumMeasurement.Papers.HaarBayes23.posterior data\n                          (fun b => QatlibQuantumMeasurement.Papers.HaarBayes23.recordLikelihood M x (data.state b)) a *\n                        QatlibQuantumMeasurement.Papers.HaarBayes23.fidelity\n                          (QatlibQuantumMeasurement.Papers.HaarBayes23.pureProjector v) (data.state a)",
+    "statement_sha256": "3ec261d3979b5065a60f20632b72e033edaeeb340d7f5160a6d1e94b43bbfafa"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.pgmBayesMean_eq_swapped": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "The Bayesian mean in Eq. (34) is the operator mixture with the swapped Born weights.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "HaarBayes23"
+      }
+    ],
+    "statement": "theorem pgmBayesMean_eq_swapped : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (data : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α),\n  IsUnit (QatlibQuantumMeasurement.Papers.HaarBayes23.ensembleMean data) →\n    ∀ (x : α),\n      0 < data.prior x →\n        (QatlibQuantumMeasurement.Papers.HaarBayes23.bayesMean data fun b =>\n            QatlibQuantumMeasurement.Papers.HaarBayes23.born\n              (QatlibQuantumMeasurement.Papers.HaarBayes23.pgmEffect data x) (data.state b)) =\n          ∑ a,\n            QatlibQuantumMeasurement.Papers.HaarBayes23.born\n                (QatlibQuantumMeasurement.Papers.HaarBayes23.pgmEffect data a) (data.state x) •\n              data.state a",
+    "statement_sha256": "4ae3d87a54a58ede94a956aa45aaeb98e8b69ca33f5de254e73d6bbb527da9ff"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.pgmEffect_psd": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "Each pretty-good effect is positive semidefinite.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "HaarBayes23"
+      }
+    ],
+    "statement": "theorem pgmEffect_psd : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (data : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α) (x : α),\n  Matrix.PosSemidef (QatlibQuantumMeasurement.Papers.HaarBayes23.pgmEffect data x)",
+    "statement_sha256": "f341886b5a6ea9c2875748f1314bfc349ceac81d15bce667bba97c8851bff58e"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.pgmEffect_sum_one": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "With an invertible ensemble mean, the pretty-good effects form a complete measurement.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "HaarBayes23"
+      }
+    ],
+    "statement": "theorem pgmEffect_sum_one : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (data : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α),\n  IsUnit (QatlibQuantumMeasurement.Papers.HaarBayes23.ensembleMean data) →\n    ∑ x, QatlibQuantumMeasurement.Papers.HaarBayes23.pgmEffect data x = 1",
+    "statement_sha256": "70532e2dfe1506666a8992841aee63d6cd0ce57038eaa82903fc5f89c9720837"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.pgmEvidence_eq_prior": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "In the complete pretty-good measurement the probability of each outcome equals its prior weight.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "HaarBayes23"
+      }
+    ],
+    "statement": "theorem pgmEvidence_eq_prior : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (data : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α),\n  IsUnit (QatlibQuantumMeasurement.Papers.HaarBayes23.ensembleMean data) →\n    ∀ (x : α),\n      (QatlibQuantumMeasurement.Papers.HaarBayes23.evidence data fun a =>\n          QatlibQuantumMeasurement.Papers.HaarBayes23.born\n            (QatlibQuantumMeasurement.Papers.HaarBayes23.pgmEffect data x) (data.state a)) =\n        data.prior x",
+    "statement_sha256": "483b7ea2367ad8d746e2197f322c0928643ccf99ca9e8fd9ce95759eac87b69b"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.pgmPosterior_eq_swapped": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "Lemma 3, Eqs. (33)–(36), on the invertible-mean domain. For a positive-prior\noutcome of a pretty-good measurement, the posterior equals the Born probability\nwith the state label and the outcome label interchanged.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "HaarBayes23"
+      }
+    ],
+    "statement": "theorem pgmPosterior_eq_swapped : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (data : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α),\n  IsUnit (QatlibQuantumMeasurement.Papers.HaarBayes23.ensembleMean data) →\n    ∀ (x a : α),\n      0 < data.prior x →\n        QatlibQuantumMeasurement.Papers.HaarBayes23.posterior data\n            (fun b =>\n              QatlibQuantumMeasurement.Papers.HaarBayes23.born\n                (QatlibQuantumMeasurement.Papers.HaarBayes23.pgmEffect data x) (data.state b))\n            a =\n          QatlibQuantumMeasurement.Papers.HaarBayes23.born\n            (QatlibQuantumMeasurement.Papers.HaarBayes23.pgmEffect data a) (data.state x)",
+    "statement_sha256": "cbca5b50f808822015622fcae3b1877e3216de98a7a6e404a2f05816f79b21cf"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.posteriorFidelity_eq_average": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "The posterior fidelity term of Eq. (20) is an exact posterior average\nfor a pure true state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "HaarBayes23"
+      }
+    ],
+    "statement": "theorem posteriorFidelity_eq_average : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (data : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α)\n  (L : α → ℝ),\n  (∀ (a : α), 0 ≤ L a) →\n    0 < QatlibQuantumMeasurement.Papers.HaarBayes23.evidence data L →\n      ∀ (v : Fin d → ℂ),\n        star v ⬝ᵥ v = 1 →\n          QatlibQuantumMeasurement.Papers.HaarBayes23.fidelity\n              (QatlibQuantumMeasurement.Papers.HaarBayes23.pureProjector v)\n              (QatlibQuantumMeasurement.Papers.HaarBayes23.bayesMean data L) =\n            ∑ a,\n              QatlibQuantumMeasurement.Papers.HaarBayes23.posterior data L a *\n                QatlibQuantumMeasurement.Papers.HaarBayes23.fidelity\n                  (QatlibQuantumMeasurement.Papers.HaarBayes23.pureProjector v) (data.state a)",
+    "statement_sha256": "563919d852fefcee8c0cd95567e4ee448ea48b41eeff35dc64c5ff8b6f046f48"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.posterior_sum_one": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "Positive evidence normalizes the finite posterior to one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HaarBayes23",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem posterior_sum_one : ∀ {d : ℕ} {α : Type u_1} [inst : Fintype α] (data : QatlibQuantumMeasurement.Papers.HaarBayes23.Ensemble d α)\n  (L : α → ℝ),\n  0 < QatlibQuantumMeasurement.Papers.HaarBayes23.evidence data L →\n    ∑ a, QatlibQuantumMeasurement.Papers.HaarBayes23.posterior data L a = 1",
+    "statement_sha256": "f77b936dd11c67b2a71936aaf01128ccee71c65a50e316f0d2a0f611ad7747db"
+  },
+  "QatlibQuantumMeasurement.Papers.HaarBayes23.recordLikelihood_sum_one": {
+    "file": "QatlibQuantumMeasurement/Papers/HaarBayes23/BayesianFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity",
+    "note": "The product likelihoods sum to one over all records when each measurement is complete.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "HaarBayes23",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem recordLikelihood_sum_one : ∀ {d : ℕ} {ν : Type u_2} {ι : Type u_3} [inst : Fintype ν] [inst_1 : Fintype ι] [inst_2 : DecidableEq ν]\n  (M : ν → ι → Qatlib.Foundations.PureStateMath.Operator d),\n  (∀ (j : ν), ∑ i, M j i = 1) →\n    ∀ (ρ : Qatlib.Foundations.PureStateMath.Operator d),\n      Matrix.trace ρ = 1 → ∑ x, QatlibQuantumMeasurement.Papers.HaarBayes23.recordLikelihood M x ρ = 1",
+    "statement_sha256": "a2c79f16a5912f7b1ce843ac8e909a21dcff0b5b683b3d6fb0114138c6635a6f"
+  },
   "QatlibQuantumMeasurement.Papers.HanGuoWang22.histSum_eq_count": {
     "file": "QatlibQuantumMeasurement/Papers/HanGuoWang22/Histogram.lean",
     "module": "QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram",
@@ -21021,6 +21683,38 @@
     "statement": "theorem infidelity_le_of_quench_approximation : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (G ρ exactState : Matrix I I ℂ) (hG : G.IsHermitian),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      ∀ (g : I),\n        hG.eigenvalues g = 0 →\n          (∀ (i : I), i ≠ g → 1 ≤ hG.eigenvalues i) →\n            ∀ {N Ω Imax : ℝ},\n              1 ≤ N →\n                1 ≤ Ω →\n                  ‖G‖ ≤ N / Ω + 1 →\n                    (exactState - QatlibQuantumMeasurement.Papers.LanyonMPS16.groundProjector hG g).traceNorm ≤\n                        Imax / (2 * N) - (ρ - exactState).traceNorm →\n                      1 - Imax ≤ 1 - (G * ρ).trace.re ∧\n                        1 - (G * ρ).trace.re ≤\n                          (QatlibQuantumMeasurement.Papers.LanyonMPS16.groundProjector hG g * ρ).trace.re",
     "statement_sha256": "5723867b0ecfb35809fecdeaf65889b43cef704da6a181d94c221b5cfef93d7a"
   },
+  "QatlibQuantumMeasurement.Papers.LaplaceQST16.scaled_normal_moment": {
+    "file": "QatlibQuantumMeasurement/Papers/LaplaceQST16/LinearBoundary.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LaplaceQST16.LinearBoundary",
+    "note": "The rescaling to the positive half-line used in the normal direction of Eq. (9).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LaplaceQST16"
+      }
+    ],
+    "statement": "theorem scaled_normal_moment : ∀ (m : ℕ) (a N : ℝ),\n  a * N ≠ 0 →\n    (a * N) ^ (m + 1) * QatlibQuantumMeasurement.Papers.LaplaceQST16.normalMoment m a N =\n      ∫ (t : ℝ) in 0..a * N, t ^ m * Real.exp (-t)",
+    "statement_sha256": "a4b0d3f21836e5c44a6ff74ece58b005c89a9afc25fed1ff21a6a1acfeee8a49"
+  },
+  "QatlibQuantumMeasurement.Papers.LaplaceQST16.tendsto_normal_moment": {
+    "file": "QatlibQuantumMeasurement/Papers/LaplaceQST16/LinearBoundary.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LaplaceQST16.LinearBoundary",
+    "note": "For a constant amplitude and strictly linear inward phase, the normalized\nmoment in Eq. (9) converges to the exact factorial coefficient.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LaplaceQST16"
+      }
+    ],
+    "statement": "theorem tendsto_normal_moment : ∀ (m : ℕ) {a : ℝ},\n  0 < a →\n    Filter.Tendsto (fun N => (a * N) ^ (m + 1) * QatlibQuantumMeasurement.Papers.LaplaceQST16.normalMoment m a N)\n      Filter.atTop (nhds ↑m.factorial)",
+    "statement_sha256": "b3af777a829c92c97d7657dd6d3d7bd7e446695336f9c4250c15392abd2b689c"
+  },
   "QatlibQuantumMeasurement.Papers.LearnMarg23.IsLocalTo.add": {
     "file": "QatlibQuantumMeasurement/Papers/LearnMarg23/MarginalSufficiency.lean",
     "module": "QatlibQuantumMeasurement.Papers.LearnMarg23.MarginalSufficiency",
@@ -21768,6 +22462,38 @@
     ],
     "statement": "theorem ulinTrunc_of_lt : ∀ {M d : ℕ} (w : Fin (d + 1) → Fin d → ℝ) {a : Fin (d + 1)},\n  ↑a < M → ∀ (k : Fin d), QatlibQuantumMeasurement.Papers.LeastBiasQST15.ulinTrunc M w a k = w a k",
     "statement_sha256": "f9941b2b64a5b58515d6aace277e49935ade77e64fcf55f8e93a274df265c5d5"
+  },
+  "QatlibQuantumMeasurement.Papers.LeastSqQST97.harmonic_dual": {
+    "file": "QatlibQuantumMeasurement/Papers/LeastSqQST97/HarmonicDual.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LeastSqQST97.HarmonicDual",
+    "note": "The real duality identity Eq. (11), provided the Gram matrix is invertible.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LeastSqQST97"
+      }
+    ],
+    "statement": "theorem harmonic_dual : ∀ {N : ℕ} (ψ : ℕ → ℝ → ℝ) (k : ℕ),\n  (∀ (l m : Fin N),\n      MeasureTheory.Integrable\n        (fun x =>\n          QatlibQuantumMeasurement.Papers.LeastSqQST97.harmonicPair ψ k l x *\n            QatlibQuantumMeasurement.Papers.LeastSqQST97.harmonicPair ψ k m x)\n        MeasureTheory.volume) →\n    IsUnit (QatlibQuantumMeasurement.Papers.LeastSqQST97.harmonicGram ψ k).det →\n      ∀ (n m : Fin N),\n        ∫ (x : ℝ),\n            QatlibQuantumMeasurement.Papers.LeastSqQST97.harmonicKernel ψ k n x *\n              QatlibQuantumMeasurement.Papers.LeastSqQST97.harmonicPair ψ k m x =\n          1 n m",
+    "statement_sha256": "5b2dd90052f2c9e068e3312aa724183b8bb14498cae9f0a9c14fd59a8cdfb2b5"
+  },
+  "QatlibQuantumMeasurement.Papers.LeastSqQST97.harmonic_reconstruct": {
+    "file": "QatlibQuantumMeasurement/Papers/LeastSqQST97/HarmonicDual.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LeastSqQST97.HarmonicDual",
+    "note": "Eq. (7) recovers the original complex density entry from the Fourier block\nof Eq. (6) when the harmonic block is finitely supported.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LeastSqQST97"
+      }
+    ],
+    "statement": "theorem harmonic_reconstruct : ∀ {N : ℕ} (ψ : ℕ → ℝ → ℝ) (ρ : ℕ → ℕ → ℂ) (k : ℕ),\n  (∀ (l m : Fin N),\n      MeasureTheory.Integrable\n        (fun x =>\n          QatlibQuantumMeasurement.Papers.LeastSqQST97.harmonicPair ψ k l x *\n            QatlibQuantumMeasurement.Papers.LeastSqQST97.harmonicPair ψ k m x)\n        MeasureTheory.volume) →\n    IsUnit (QatlibQuantumMeasurement.Papers.LeastSqQST97.harmonicGram ψ k).det →\n      ∀ (n : Fin N),\n        ∫ (x : ℝ),\n            ↑(QatlibQuantumMeasurement.Papers.LeastSqQST97.harmonicKernel ψ k n x) *\n              QatlibQuantumMeasurement.Papers.LeastSqQST97.harmonicFourierBlock ψ ρ N k x =\n          ρ (↑n + k) ↑n",
+    "statement_sha256": "899ba566f3af4d55ffbbb160af5b8bea94bd66c199103b57fc97b85c296cd77f"
   },
   "QatlibQuantumMeasurement.Papers.Li23.purifiedState_physical": {
     "file": "QatlibQuantumMeasurement/Papers/Li23/Purification.lean",
@@ -38167,6 +38893,114 @@
     "statement": "theorem solve_design : ∀ (s : Fin 2 → QatlibQuantumMeasurement.Papers.PereiraPure21.Setting),\n  (QatlibQuantumMeasurement.Papers.PereiraPure21.design s).det ≠ 0 →\n    ∀ (x : Fin 2 → ℝ),\n      QatlibQuantumMeasurement.Papers.PereiraPure21.solve s\n          ((QatlibQuantumMeasurement.Papers.PereiraPure21.design s).mulVec x) =\n        x",
     "statement_sha256": "ae0c4fea02fb06a8b6cc10abefcb970c6d16193d73693325ff3a6037bda9bec6"
   },
+  "QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientMatrix_localAction": {
+    "file": "QatlibQuantumMeasurement/Papers/PetzMatrix17/LocalReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PetzMatrix17.LocalReconstruction",
+    "note": "Lemma 3.8 in product matrix-unit coordinates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PetzMatrix17",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem coefficientMatrix_localAction : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} {δ : Type u_4} [inst : Fintype α] [inst_1 : Fintype β]\n  (f : Matrix α α ℂ →ₗ[ℂ] Matrix γ γ ℂ) (g : Matrix β β ℂ →ₗ[ℂ] Matrix δ δ ℂ) (ρ : Matrix (α × β) (α × β) ℂ),\n  QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientMatrix\n      ((QatlibQuantumMeasurement.Papers.PetzMatrix17.localAction f g) ρ) =\n    QatlibQuantumMeasurement.Papers.PetzMatrix17.localMatrix f *\n        QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientMatrix ρ *\n      (QatlibQuantumMeasurement.Papers.PetzMatrix17.localMatrix g).transpose",
+    "statement_sha256": "e1d9dc05adb39c5ea97934a26e5eb2aca52007f7faf4130a9f0b5896af3dc989"
+  },
+  "QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientRank_eq_iff_localRecovery": {
+    "file": "QatlibQuantumMeasurement/Papers/PetzMatrix17/LocalReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PetzMatrix17.LocalReconstruction",
+    "note": "Theorem 3.6, Eqs. (3.12)–(3.13), in matrix-unit coordinates.\nExact recovery by local complex-linear operator maps is equivalent to\npreservation of the rank of the bipartite coefficient matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PetzMatrix17"
+      }
+    ],
+    "statement": "theorem coefficientRank_eq_iff_localRecovery : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} {δ : Type u_4} [inst : Fintype α] [inst_1 : Fintype β]\n  [inst_2 : Fintype γ] [inst_3 : Fintype δ] (f : Matrix α α ℂ →ₗ[ℂ] Matrix γ γ ℂ) (g : Matrix β β ℂ →ₗ[ℂ] Matrix δ δ ℂ)\n  (ρ : Matrix (α × β) (α × β) ℂ),\n  (QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientMatrix\n          ((QatlibQuantumMeasurement.Papers.PetzMatrix17.localAction f g) ρ)).rank =\n      (QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientMatrix ρ).rank ↔\n    ∃ R S,\n      (QatlibQuantumMeasurement.Papers.PetzMatrix17.localAction R S)\n          ((QatlibQuantumMeasurement.Papers.PetzMatrix17.localAction f g) ρ) =\n        ρ",
+    "statement_sha256": "d0450c0eb897f21f93348b4593f2df805f951da1e4fa16825f0451d81e9e13dc"
+  },
+  "QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientRank_isLeast_productSum": {
+    "file": "QatlibQuantumMeasurement/Papers/PetzMatrix17/LocalReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PetzMatrix17.LocalReconstruction",
+    "note": "The operator Schmidt rank is the rank of the coefficient matrix:\nthis rank is the least number of product operators in a decomposition.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PetzMatrix17"
+      }
+    ],
+    "statement": "theorem coefficientRank_isLeast_productSum : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype β] (ρ : Matrix (α × β) (α × β) ℂ),\n  IsLeast {r | ∃ X Y, ρ = ∑ k, Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (X k) (Y k)}\n    (QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientMatrix ρ).rank",
+    "statement_sha256": "fade0e1534b5b0d8e9b054bb93157142cb542d7d2a5fac30e04e17f060824f67"
+  },
+  "QatlibQuantumMeasurement.Papers.PetzMatrix17.localAction_kronecker": {
+    "file": "QatlibQuantumMeasurement/Papers/PetzMatrix17/LocalReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PetzMatrix17.LocalReconstruction",
+    "note": "The resulting action is the product action on elementary tensors of operators.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PetzMatrix17",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem localAction_kronecker : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} {δ : Type u_4} [inst : Fintype α] [inst_1 : Fintype β]\n  (f : Matrix α α ℂ →ₗ[ℂ] Matrix γ γ ℂ) (g : Matrix β β ℂ →ₗ[ℂ] Matrix δ δ ℂ) (X : Matrix α α ℂ) (Y : Matrix β β ℂ),\n  (QatlibQuantumMeasurement.Papers.PetzMatrix17.localAction f g) (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X Y) =\n    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (f X) (g Y)",
+    "statement_sha256": "d9d1944d22282613d3609b28a2cb14697150f741fbc6f3e08874a08324466a0d"
+  },
+  "QatlibQuantumMeasurement.Papers.PetzMatrix17.localRecovery_of_innerInverse": {
+    "file": "QatlibQuantumMeasurement/Papers/PetzMatrix17/LocalReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PetzMatrix17.LocalReconstruction",
+    "note": "Equation (3.14), for any supplied inner inverse `G` of the processed\ncoefficient matrix. The constructed local recovery maps act on the actual\nbipartite operator; a Moore–Penrose inverse satisfies the inner-inverse equation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PetzMatrix17"
+      }
+    ],
+    "statement": "theorem localRecovery_of_innerInverse : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} {δ : Type u_4} [inst : Fintype α] [inst_1 : Fintype β]\n  [inst_2 : Fintype γ] [inst_3 : Fintype δ] (f : Matrix α α ℂ →ₗ[ℂ] Matrix γ γ ℂ) (g : Matrix β β ℂ →ₗ[ℂ] Matrix δ δ ℂ)\n  (ρ : Matrix (α × β) (α × β) ℂ) (G : Matrix (δ × δ) (γ × γ) ℂ),\n  (QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientMatrix\n          ((QatlibQuantumMeasurement.Papers.PetzMatrix17.localAction f g) ρ)).rank =\n      (QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientMatrix ρ).rank →\n    QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientMatrix\n              ((QatlibQuantumMeasurement.Papers.PetzMatrix17.localAction f g) ρ) *\n            G *\n          QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientMatrix\n            ((QatlibQuantumMeasurement.Papers.PetzMatrix17.localAction f g) ρ) =\n        QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientMatrix\n          ((QatlibQuantumMeasurement.Papers.PetzMatrix17.localAction f g) ρ) →\n      (QatlibQuantumMeasurement.Papers.PetzMatrix17.localAction\n            (QatlibQuantumMeasurement.Papers.PetzMatrix17.localFromMatrix\n              (QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientMatrix ρ *\n                  (QatlibQuantumMeasurement.Papers.PetzMatrix17.localMatrix g).transpose *\n                G))\n            (QatlibQuantumMeasurement.Papers.PetzMatrix17.localFromMatrix\n              (G * QatlibQuantumMeasurement.Papers.PetzMatrix17.localMatrix f *\n                  QatlibQuantumMeasurement.Papers.PetzMatrix17.coefficientMatrix ρ).transpose))\n          ((QatlibQuantumMeasurement.Papers.PetzMatrix17.localAction f g) ρ) =\n        ρ",
+    "statement_sha256": "fe7397a9ec043d37934b42831d1d78586aaa9d0efc877d057b08d854325449b1"
+  },
+  "QatlibQuantumMeasurement.Papers.PetzMatrix17.matrix_reconstruct_of_innerInverse": {
+    "file": "QatlibQuantumMeasurement/Papers/PetzMatrix17/LocalReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PetzMatrix17.LocalReconstruction",
+    "note": "Proposition 3.1 in the inner-inverse form. For `T = A M B`,\n`T G T = T` suffices for exact reconstruction when the ranks agree.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PetzMatrix17",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem matrix_reconstruct_of_innerInverse : ∀ {a : Type u_1} {b : Type u_2} {a' : Type u_3} {b' : Type u_4} [inst : Fintype a] [inst_1 : Fintype b]\n  [inst_2 : Fintype a'] [inst_3 : Fintype b'] (M : Matrix a b ℂ) (A : Matrix a' a ℂ) (B : Matrix b b' ℂ)\n  (G : Matrix b' a' ℂ), (A * M * B).rank = M.rank → A * M * B * G * (A * M * B) = A * M * B → M * B * G * A * M = M",
+    "statement_sha256": "a4b96db63f2a5c80908159dac1097cc2cce0e2f386c5f52ec36807f0f01f9872"
+  },
+  "QatlibQuantumMeasurement.Papers.PetzMatrix17.rank_eq_iff_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/PetzMatrix17/LocalReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PetzMatrix17.LocalReconstruction",
+    "note": "The ordinary rank criterion for left and right reconstruction of a matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PetzMatrix17",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem rank_eq_iff_reconstruction : ∀ {a : Type u_1} {b : Type u_2} {a' : Type u_3} {b' : Type u_4} [inst : Fintype a] [inst_1 : Fintype b]\n  [inst_2 : Fintype a'] [inst_3 : Fintype b'] (M : Matrix a b ℂ) (A : Matrix a' a ℂ) (B : Matrix b b' ℂ),\n  (A * M * B).rank = M.rank ↔ ∃ L R, L * (A * M * B) * R = M",
+    "statement_sha256": "df653f4f416126979659d243b496614ef31cbe8654c6e29b799c7bb5965d19ca"
+  },
   "QatlibQuantumMeasurement.Papers.PetzRuppert12.det_averageError": {
     "file": "QatlibQuantumMeasurement/Papers/PetzRuppert12/CovarianceDet.lean",
     "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet",
@@ -41852,6 +42686,102 @@
     ],
     "statement": "theorem trace_blochOp_mul : ∀ (a b : QatlibQuantumMeasurement.Papers.RehacekMin04.Vec3),\n  (QatlibQuantumMeasurement.Papers.RehacekMin04.blochOp a *\n        QatlibQuantumMeasurement.Papers.RehacekMin04.blochOp b).trace =\n    2 * (1 + ↑(QatlibQuantumMeasurement.Papers.RehacekMin04.dot3 a b))",
     "statement_sha256": "330fd672acad935f1e9e1ac0410b931dc774dfc318f6b53f71bfbd56ac112884"
+  },
+  "QatlibQuantumMeasurement.Papers.ReliableQST06.finite_record_zero_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/ReliableQST06/PosteriorSpread.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread",
+    "note": "The zero-likelihood support in Appendix A is a union of Born-zero sets.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ReliableQST06"
+      }
+    ],
+    "statement": "theorem finite_record_zero_iff : ∀ {d : Type u_1} [inst : Fintype d] {n : ℕ} (E : Fin n → Matrix d d ℂ) (ρ : Matrix d d ℂ),\n  QatlibQuantumMeasurement.Papers.ReliableQST06.recordLikelihood E ρ = 0 ↔ ∃ k, (E k * ρ).trace = 0",
+    "statement_sha256": "d6f2ec6f3251c3fc6b6ba7c9743137aa672af980e7fdc3c2e2b396b254ab1f03"
+  },
+  "QatlibQuantumMeasurement.Papers.ReliableQST06.posterior_bernoulli_eq_support": {
+    "file": "QatlibQuantumMeasurement/Papers/ReliableQST06/PosteriorSpread.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread",
+    "note": "Bernoulli equality for a finite posterior forces every positively weighted\nprojection probability to be supported on zero or one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ReliableQST06"
+      }
+    ],
+    "statement": "theorem posterior_bernoulli_eq_support : ∀ {d : Type u_1} {S : Type u_2} [inst : Fintype d] [inst_1 : Fintype S] (w : S → ℝ) (ρ : S → Matrix d d ℂ) (j : d),\n  (∀ (s : S), 0 ≤ w s) →\n    (∀ (s : S), (ρ s).PosSemidef) →\n      (∀ (s : S), (ρ s).trace = 1) →\n        ∀ (p : ℝ),\n          p = (QatlibQuantumMeasurement.Papers.ReliableQST06.posteriorMean w ρ j j).re →\n            QatlibQuantumMeasurement.Papers.ReliableQST06.posteriorVariance w ρ j = p * (1 - p) →\n              ∀ (s : S), 0 < w s → (ρ s j j).re = 0 ∨ (ρ s j j).re = 1",
+    "statement_sha256": "2cd5b332116c493737f6824e54ff9378593eaa746b931ec17f9246e0119cd5ef"
+  },
+  "QatlibQuantumMeasurement.Papers.ReliableQST06.posterior_variance_le": {
+    "file": "QatlibQuantumMeasurement/Papers/ReliableQST06/PosteriorSpread.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread",
+    "note": "For a trace-one positive posterior family, the projection variance is bounded\nby the Bernoulli variance and by the projection mean, as in Section II C 2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ReliableQST06"
+      }
+    ],
+    "statement": "theorem posterior_variance_le : ∀ {d : Type u_1} {S : Type u_2} [inst : Fintype d] [inst_1 : Fintype S] (w : S → ℝ) (ρ : S → Matrix d d ℂ) (j : d),\n  (∀ (s : S), 0 ≤ w s) →\n    ∑ s, w s = 1 →\n      (∀ (s : S), (ρ s).PosSemidef) →\n        (∀ (s : S), (ρ s).trace = 1) →\n          ∀ (p : ℝ),\n            p = (QatlibQuantumMeasurement.Papers.ReliableQST06.posteriorMean w ρ j j).re →\n              0 ≤ p ∧\n                p ≤ 1 ∧\n                  QatlibQuantumMeasurement.Papers.ReliableQST06.posteriorVariance w ρ j ≤ p * (1 - p) ∧ p * (1 - p) ≤ p",
+    "statement_sha256": "4fde141a77da538b478f61e7ee146a98d1557ca83c6ab59698cb9150e8e04e5d"
+  },
+  "QatlibQuantumMeasurement.Papers.ReliableQST06.two_point_prior_annihilated": {
+    "file": "QatlibQuantumMeasurement/Papers/ReliableQST06/PosteriorSpread.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread",
+    "note": "Observing one outcome of each kind annihilates both computational basis states.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ReliableQST06"
+      }
+    ],
+    "statement": "theorem two_point_prior_annihilated : ∀ (j : Fin 2),\n  QatlibQuantumMeasurement.Papers.ReliableQST06.recordLikelihood\n      QatlibQuantumMeasurement.Papers.ReliableQST06.qubitBasisState\n      (QatlibQuantumMeasurement.Papers.ReliableQST06.qubitBasisState j) =\n    0",
+    "statement_sha256": "dc0fc8cf48731d09354ec939e5859037e8cb9b896d5637b9048d4411b4da6f6f"
+  },
+  "QatlibQuantumMeasurement.Papers.ReliableQST06.two_point_prior_not_in_each_zero_set": {
+    "file": "QatlibQuantumMeasurement/Papers/ReliableQST06/PosteriorSpread.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread",
+    "note": "The two-point support is contained in neither of the component Born-zero\nsets, and therefore not in their intersection.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ReliableQST06"
+      }
+    ],
+    "statement": "theorem two_point_prior_not_in_each_zero_set : ∀ (k : Fin 2),\n  ∃ j,\n    (QatlibQuantumMeasurement.Papers.ReliableQST06.qubitBasisState k *\n          QatlibQuantumMeasurement.Papers.ReliableQST06.qubitBasisState j).trace ≠\n      0",
+    "statement_sha256": "a55147fc4df17c001cf399f4d64d07e9bc10ec4daa50bf2fde54a56f0bd3da61"
+  },
+  "QatlibQuantumMeasurement.Papers.ReliableQST06.two_point_prior_not_singleton": {
+    "file": "QatlibQuantumMeasurement/Papers/ReliableQST06/PosteriorSpread.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread",
+    "note": "No singleton tangent set can contain both states of the qubit prior.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ReliableQST06"
+      }
+    ],
+    "statement": "theorem two_point_prior_not_singleton : ∀ (τ : Matrix (Fin 2) (Fin 2) ℂ), ¬∀ (j : Fin 2), QatlibQuantumMeasurement.Papers.ReliableQST06.qubitBasisState j = τ",
+    "statement_sha256": "62e9df23a04f5877bf7a15c49157440d77a838c3fcd7692e50dadf4b128bb141"
   },
   "QatlibQuantumMeasurement.Papers.ReservoirQST20.inputEffect_posSemidef": {
     "file": "QatlibQuantumMeasurement/Papers/ReservoirQST20/ReservoirReadout.lean",
@@ -49979,6 +50909,166 @@
     "statement": "theorem radialPower_injective : ∀ (s : ℕ) (m : Fin (2 * s + 1)), Function.Injective (QatlibQuantumMeasurement.Papers.SternGerlach99.radialPower m)",
     "statement_sha256": "5089d1ae02c9b51dc0de8dd1477608ea490f4079b80c869a512e103b9fa5cde5"
   },
+  "QatlibQuantumMeasurement.Papers.StochMLE22.burg_strict_minimum": {
+    "file": "QatlibQuantumMeasurement/Papers/StochMLE22/BurgStep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+    "note": "The reciprocal weights uniquely minimize the Burg objective over\npositive vectors of unit sum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "StochMLE22"
+      }
+    ],
+    "statement": "theorem burg_strict_minimum : ∀ {ι : Type u_1} [inst : Fintype ι] (lam y : ι → ℝ) (θ : ℝ),\n  QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ →\n    QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam θ = 1 →\n      (∀ (i : ι), 0 < y i) →\n        ∑ i, y i = 1 →\n          y ≠ QatlibQuantumMeasurement.Papers.StochMLE22.weights lam θ →\n            QatlibQuantumMeasurement.Papers.StochMLE22.burgCost lam\n                (QatlibQuantumMeasurement.Papers.StochMLE22.weights lam θ) <\n              QatlibQuantumMeasurement.Papers.StochMLE22.burgCost lam y",
+    "statement_sha256": "8029f3f894d7017d9cf0fc3258ea849491fa7601001e4757db3ee80db4ce2c83"
+  },
+  "QatlibQuantumMeasurement.Papers.StochMLE22.dualBarrier_derivative": {
+    "file": "QatlibQuantumMeasurement/Papers/StochMLE22/BurgStep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+    "note": "On the positive-denominator domain, stationarity of the dual barrier\nis precisely the trace-one equation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "StochMLE22"
+      }
+    ],
+    "statement": "theorem dualBarrier_derivative : ∀ {ι : Type u_1} [inst : Fintype ι] (lam : ι → ℝ) (θ : ℝ),\n  QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ →\n    HasDerivAt (QatlibQuantumMeasurement.Papers.StochMLE22.dualBarrier lam)\n      (1 - QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam θ) θ",
+    "statement_sha256": "34a4c8b064707337ce153d29b0c04b6439f767c3b3ccf3295c6f45a61b435e26"
+  },
+  "QatlibQuantumMeasurement.Papers.StochMLE22.existsUnique_root": {
+    "file": "QatlibQuantumMeasurement/Papers/StochMLE22/BurgStep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+    "note": "The admissible trace-one equation has exactly one root for every\nnonempty finite real spectrum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "StochMLE22"
+      }
+    ],
+    "statement": "theorem existsUnique_root : ∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] (lam : ι → ℝ),\n  ∃! θ,\n    QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ ∧\n      QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam θ = 1",
+    "statement_sha256": "77a74ac5586691ef179f61ccd3c8a2f92c1774cd6d61c015bf4ae3b65df716da"
+  },
+  "QatlibQuantumMeasurement.Papers.StochMLE22.matrixCost_spectral": {
+    "file": "QatlibQuantumMeasurement/Papers/StochMLE22/BurgStep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+    "note": "In the supplied eigenbasis the actual trace/log-determinant objective\nequals the scalar Burg objective on positive spectra.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "StochMLE22"
+      }
+    ],
+    "statement": "theorem matrixCost_spectral : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U : ↥𝐔[ι]) (lam x : ι → ℝ),\n  (∀ (i : ι), 0 < x i) →\n    QatlibQuantumMeasurement.Papers.StochMLE22.matrixCost\n        (QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U lam)\n        (QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U x) =\n      QatlibQuantumMeasurement.Papers.StochMLE22.burgCost lam x",
+    "statement_sha256": "da6140897ee996774d03fdd15f2d8596b227965e2e23849b5d515d90a8015466"
+  },
+  "QatlibQuantumMeasurement.Papers.StochMLE22.mirror_expansion": {
+    "file": "QatlibQuantumMeasurement/Papers/StochMLE22/BurgStep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+    "note": "Expanding the Burg Bregman divergence gives the coefficient matrix\nof Algorithm 2 and a constant independent of the new state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "StochMLE22"
+      }
+    ],
+    "statement": "theorem mirror_expansion : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (η : ℝ) (A ρ X : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.StochMLE22.mirrorObjective η A ρ X =\n    QatlibQuantumMeasurement.Papers.StochMLE22.matrixCost\n        (QatlibQuantumMeasurement.Papers.StochMLE22.mirrorMatrix η A ρ) X -\n      QatlibQuantumMeasurement.Papers.StochMLE22.matrixCost\n        (QatlibQuantumMeasurement.Papers.StochMLE22.mirrorMatrix η A ρ) ρ",
+    "statement_sha256": "f2040672e7bb079d9ed053ec1a927617516f2a0171e3354ad98e3b9d71696729"
+  },
+  "QatlibQuantumMeasurement.Papers.StochMLE22.mirror_spectral_minimum": {
+    "file": "QatlibQuantumMeasurement/Papers/StochMLE22/BurgStep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+    "note": "The trace-one spectral update strictly minimizes the original Burg\nmirror objective among distinct positive trace-one spectra in the supplied eigenbasis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "StochMLE22"
+      }
+    ],
+    "statement": "theorem mirror_spectral_minimum : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (η : ℝ) (A ρ : Matrix ι ι ℂ) (U : ↥𝐔[ι]) (lam y : ι → ℝ),\n  QatlibQuantumMeasurement.Papers.StochMLE22.mirrorMatrix η A ρ =\n      QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U lam →\n    ∀ (θ : ℝ),\n      QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ →\n        QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam θ = 1 →\n          (∀ (i : ι), 0 < y i) →\n            ∑ i, y i = 1 →\n              y ≠ QatlibQuantumMeasurement.Papers.StochMLE22.weights lam θ →\n                QatlibQuantumMeasurement.Papers.StochMLE22.mirrorObjective η A ρ\n                    (QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U\n                      (QatlibQuantumMeasurement.Papers.StochMLE22.weights lam θ)) <\n                  QatlibQuantumMeasurement.Papers.StochMLE22.mirrorObjective η A ρ\n                    (QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U y)",
+    "statement_sha256": "9db5bac37f73a1fbb9debc34569cf2e217c0705eb4a56c1612ef9f581c71c827"
+  },
+  "QatlibQuantumMeasurement.Papers.StochMLE22.root_bracket": {
+    "file": "QatlibQuantumMeasurement/Papers/StochMLE22/BurgStep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+    "note": "Any attained minimum eigenvalue gives a finite bracket for the root.\nThe left endpoint is the initialization in Algorithm 2, line 4.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "StochMLE22"
+      }
+    ],
+    "statement": "theorem root_bracket : ∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] (lam : ι → ℝ) (j : ι),\n  (∀ (i : ι), lam j ≤ lam i) →\n    ∃ θ ∈ Set.Icc (1 - lam j) (↑(Fintype.card ι) - lam j),\n      QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ ∧\n        QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam θ = 1",
+    "statement_sha256": "e6fb81a8e361c1bae544e14606b4b0298985318b0e33bf4ace94f95afedd163b"
+  },
+  "QatlibQuantumMeasurement.Papers.StochMLE22.spectral_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/StochMLE22/BurgStep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+    "note": "Unitary reconstruction preserves the trace of the supplied spectrum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "StochMLE22"
+      }
+    ],
+    "statement": "theorem spectral_trace : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U : ↥𝐔[ι]) (x : ι → ℝ),\n  (QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U x).trace = ↑(∑ i, x i)",
+    "statement_sha256": "89e87ec8150a9254da0ab792082671363d04a88265521604df9a1cc4206f7843"
+  },
+  "QatlibQuantumMeasurement.Papers.StochMLE22.spectral_update": {
+    "file": "QatlibQuantumMeasurement/Papers/StochMLE22/BurgStep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+    "note": "Algorithm 2 returns a strictly positive trace-one operator and the\ninverse assembled from the reciprocal of its new spectrum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "StochMLE22"
+      }
+    ],
+    "statement": "theorem spectral_update : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U : ↥𝐔[ι]) (lam : ι → ℝ) (θ : ℝ),\n  QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ →\n    QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam θ = 1 →\n      have X :=\n        QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U\n          (QatlibQuantumMeasurement.Papers.StochMLE22.weights lam θ);\n      have Y := QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U fun i => θ + lam i;\n      X.PosDef ∧ X.trace = 1 ∧ X * Y = 1 ∧ Y * X = 1",
+    "statement_sha256": "41151b6994c1e23fc2b542d443a45738c70dade5bd86e02a07fc02562cff2c69"
+  },
+  "QatlibQuantumMeasurement.Papers.StochMLE22.weightSum_strictAnti": {
+    "file": "QatlibQuantumMeasurement/Papers/StochMLE22/BurgStep.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+    "note": "The sum of reciprocals strictly decreases over the admissible domain.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "StochMLE22"
+      }
+    ],
+    "statement": "theorem weightSum_strictAnti : ∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] (lam : ι → ℝ),\n  StrictAntiOn (QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam)\n    {θ | QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ}",
+    "statement_sha256": "c53fc8f1995d6972c0c6dd52b377686829d0b6d0886b71e9c4bb6c4010c115c3"
+  },
   "QatlibQuantumMeasurement.Papers.StokesQST14.radial_rescaling_unit_norm": {
     "file": "QatlibQuantumMeasurement/Papers/StokesQST14/StokesTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.StokesQST14.StokesTomography",
@@ -57977,6 +59067,214 @@
     ],
     "statement": "theorem seenCountEq : ∀ (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ),\n  have joint := ∑ i, ∑ j, c ⟨(some i, some j), ⋯⟩;\n  have singles := ∑ i, c ⟨(some i, none), ⋯⟩ + ∑ j, c ⟨(none, some j), ⋯⟩ + 2 * joint;\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c = singles - joint",
     "statement_sha256": "0ff61e12e610ac92f1f6d98f7ff76a57c19e33c2aca50f942d2e985af7fa8dbe"
+  },
+  "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement.hermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance",
+    "note": "theorem hermitian : ∀ {d : Type u_1} [inst : Fintype d] (self : QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement d),\n  Matrix.IsHermitian self.positive",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WongPolyDFE25"
+      }
+    ],
+    "statement": "theorem hermitian : ∀ {d : Type u_1} [inst : Fintype d] (self : QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement d),\n  Matrix.IsHermitian self.positive",
+    "statement_sha256": "f2e24fe8fc1b3d9c6bb679df94535f6068f27c71fc42d3ce052b666581c1bc8e"
+  },
+  "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement.idempotent": {
+    "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance",
+    "note": "theorem idempotent : ∀ {d : Type u_1} [inst : Fintype d] (self : QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement d),\n  self.positive * self.positive = self.positive",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WongPolyDFE25"
+      }
+    ],
+    "statement": "theorem idempotent : ∀ {d : Type u_1} [inst : Fintype d] (self : QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement d),\n  self.positive * self.positive = self.positive",
+    "statement_sha256": "beaa1992db0e49d243621c09659950b08c893173f57644d64b05d28fcb2494ab"
+  },
+  "QatlibQuantumMeasurement.Papers.WongPolyDFE25.centered_mean": {
+    "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance",
+    "note": "The condition p i · w i = f i makes the weighted shot unbiased for\nthe centered expectation in Eq. (7).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WongPolyDFE25"
+      }
+    ],
+    "statement": "theorem centered_mean : ∀ {d : Type u_1} {ι : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] [inst_2 : Fintype ι]\n  (M : ι → QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement d)\n  {ρ O : QatlibQuantumMeasurement.Papers.WongPolyDFE25.Operator d},\n  Matrix.trace ρ = 1 →\n    ∀ (C : ℝ) (f p w : ι → ℝ),\n      (∀ (i : ι), p i * w i = f i) →\n        O - ↑C • 1 = ∑ i, ↑(f i) • QatlibQuantumMeasurement.Papers.WongPolyDFE25.observable (M i) →\n          QatlibQuantumMeasurement.Papers.WongPolyDFE25.moment M ρ p w 1 =\n            QatlibQuantumMeasurement.Papers.WongPolyDFE25.expectation O ρ - C",
+    "statement_sha256": "c023c28f7b55194a21109c03905675e5b03e0e1f3aca8e4d15c6b1a273762a3b"
+  },
+  "QatlibQuantumMeasurement.Papers.WongPolyDFE25.expectation_eq_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance",
+    "note": "For Hermitian operators the trace pairing itself is real.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WongPolyDFE25"
+      }
+    ],
+    "statement": "theorem expectation_eq_trace : ∀ {d : Type u_1} [inst : Fintype d] (A ρ : QatlibQuantumMeasurement.Papers.WongPolyDFE25.Operator d),\n  Matrix.IsHermitian A →\n    Matrix.IsHermitian ρ → ↑(QatlibQuantumMeasurement.Papers.WongPolyDFE25.expectation A ρ) = (A * ρ).trace",
+    "statement_sha256": "e2564b4afdd9f242de3032293aa3dd0ce01512aecaa0624114894f669fb74d9b"
+  },
+  "QatlibQuantumMeasurement.Papers.WongPolyDFE25.observable_binary": {
+    "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance",
+    "note": "The observable is Hermitian and squares to the identity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WongPolyDFE25"
+      }
+    ],
+    "statement": "theorem observable_binary : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d]\n  (M : QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement d),\n  Matrix.IsHermitian (QatlibQuantumMeasurement.Papers.WongPolyDFE25.observable M) ∧\n    QatlibQuantumMeasurement.Papers.WongPolyDFE25.observable M *\n        QatlibQuantumMeasurement.Papers.WongPolyDFE25.observable M =\n      1",
+    "statement_sha256": "aeb183718a8a161e5766f526478a69831ebdd0ab80dc9815f492a5475a4a6c78"
+  },
+  "QatlibQuantumMeasurement.Papers.WongPolyDFE25.optimal_sampler": {
+    "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance",
+    "note": "Eq. (9) defines a probability distribution and unbiased signed\nweights whenever the decomposition has positive coefficient mass.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WongPolyDFE25"
+      }
+    ],
+    "statement": "theorem optimal_sampler : ∀ {ι : Type u_2} [inst : Fintype ι] (f : ι → ℝ),\n  0 < QatlibQuantumMeasurement.Papers.WongPolyDFE25.mass f →\n    (∀ (i : ι), 0 ≤ QatlibQuantumMeasurement.Papers.WongPolyDFE25.optimalProbability f i) ∧\n      ∑ i, QatlibQuantumMeasurement.Papers.WongPolyDFE25.optimalProbability f i = 1 ∧\n        ∀ (i : ι),\n          QatlibQuantumMeasurement.Papers.WongPolyDFE25.optimalProbability f i *\n              QatlibQuantumMeasurement.Papers.WongPolyDFE25.optimalWeight f i =\n            f i",
+    "statement_sha256": "af53b1c8b29b5570a1d31b3835b056db9be605edd92a3157eb88babde049d214"
+  },
+  "QatlibQuantumMeasurement.Papers.WongPolyDFE25.probability_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance",
+    "note": "The two Born weights are genuine probabilities for a density matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WongPolyDFE25"
+      }
+    ],
+    "statement": "theorem probability_nonneg : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d]\n  (M : QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement d)\n  {ρ : QatlibQuantumMeasurement.Papers.WongPolyDFE25.Operator d},\n  Matrix.PosSemidef ρ → ∀ (b : Bool), 0 ≤ QatlibQuantumMeasurement.Papers.WongPolyDFE25.probability M ρ b",
+    "statement_sha256": "4527335e7590c4314e91cf6e48094bf4dd147bef51e5eef11a1a11a44d015aa7"
+  },
+  "QatlibQuantumMeasurement.Papers.WongPolyDFE25.probability_sum": {
+    "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance",
+    "note": "The projectors exhaust both outcomes on a trace-one state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WongPolyDFE25"
+      }
+    ],
+    "statement": "theorem probability_sum : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d]\n  (M : QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement d)\n  {ρ : QatlibQuantumMeasurement.Papers.WongPolyDFE25.Operator d},\n  Matrix.trace ρ = 1 →\n    QatlibQuantumMeasurement.Papers.WongPolyDFE25.probability M ρ true +\n        QatlibQuantumMeasurement.Papers.WongPolyDFE25.probability M ρ false =\n      1",
+    "statement_sha256": "8dd2b6e67d7491d6bf7fda4614bad19108fd982703224a5e47bb307a003b7f0b"
+  },
+  "QatlibQuantumMeasurement.Papers.WongPolyDFE25.second_moment": {
+    "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance",
+    "note": "Each physical signed outcome squares to one, giving the second\nmoment in Eq. (8).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WongPolyDFE25"
+      }
+    ],
+    "statement": "theorem second_moment : ∀ {d : Type u_1} {ι : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] [inst_2 : Fintype ι]\n  (M : ι → QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement d)\n  {ρ : QatlibQuantumMeasurement.Papers.WongPolyDFE25.Operator d},\n  Matrix.trace ρ = 1 →\n    ∀ (p w : ι → ℝ), QatlibQuantumMeasurement.Papers.WongPolyDFE25.moment M ρ p w 2 = ∑ i, p i * w i ^ 2",
+    "statement_sha256": "8833f4401ef2a55e5b2cd282b37800f78b01d856cbdb34bd197089152939ac4d"
+  },
+  "QatlibQuantumMeasurement.Papers.WongPolyDFE25.variance_formula": {
+    "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance",
+    "note": "The exact single-shot variance in the first line of Eq. (8).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WongPolyDFE25"
+      }
+    ],
+    "statement": "theorem variance_formula : ∀ {d : Type u_1} {ι : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] [inst_2 : Fintype ι]\n  (M : ι → QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement d)\n  {ρ O : QatlibQuantumMeasurement.Papers.WongPolyDFE25.Operator d},\n  Matrix.trace ρ = 1 →\n    ∀ (C : ℝ) (f p w : ι → ℝ),\n      (∀ (i : ι), p i * w i = f i) →\n        O - ↑C • 1 = ∑ i, ↑(f i) • QatlibQuantumMeasurement.Papers.WongPolyDFE25.observable (M i) →\n          QatlibQuantumMeasurement.Papers.WongPolyDFE25.variance M ρ p w =\n            ∑ i, p i * w i ^ 2 - (QatlibQuantumMeasurement.Papers.WongPolyDFE25.expectation O ρ - C) ^ 2",
+    "statement_sha256": "c47fb4d9fcb9d4b140685585a713308dbbef426c72ae55542cfff3a96d0f7e39"
+  },
+  "QatlibQuantumMeasurement.Papers.WongPolyDFE25.variance_lower": {
+    "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance",
+    "note": "The lower bound of Eq. (8) for a fixed operator decomposition.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WongPolyDFE25"
+      }
+    ],
+    "statement": "theorem variance_lower : ∀ {d : Type u_1} {ι : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] [inst_2 : Fintype ι]\n  (M : ι → QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement d)\n  {ρ O : QatlibQuantumMeasurement.Papers.WongPolyDFE25.Operator d},\n  Matrix.trace ρ = 1 →\n    ∀ (C : ℝ) (f p w : ι → ℝ),\n      (∀ (i : ι), p i * w i = f i) →\n        O - ↑C • 1 = ∑ i, ↑(f i) • QatlibQuantumMeasurement.Papers.WongPolyDFE25.observable (M i) →\n          (∀ (i : ι), 0 ≤ p i) →\n            ∑ i, p i = 1 →\n              QatlibQuantumMeasurement.Papers.WongPolyDFE25.mass f ^ 2 -\n                  (QatlibQuantumMeasurement.Papers.WongPolyDFE25.expectation O ρ - C) ^ 2 ≤\n                QatlibQuantumMeasurement.Papers.WongPolyDFE25.variance M ρ p w",
+    "statement_sha256": "bf7ce5b3f857b78cd81124c5df0efa6dfe27e9dcfee5d4881d86ecdafea077c2"
+  },
+  "QatlibQuantumMeasurement.Papers.WongPolyDFE25.variance_optimal": {
+    "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance",
+    "note": "The exact minimum variance is attained by the sampler of Eq. (9),\nincluding decompositions with individual zero coefficients.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WongPolyDFE25"
+      }
+    ],
+    "statement": "theorem variance_optimal : ∀ {d : Type u_1} {ι : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] [inst_2 : Fintype ι]\n  (M : ι → QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement d)\n  {ρ O : QatlibQuantumMeasurement.Papers.WongPolyDFE25.Operator d},\n  Matrix.trace ρ = 1 →\n    ∀ (C : ℝ) (f : ι → ℝ),\n      0 < QatlibQuantumMeasurement.Papers.WongPolyDFE25.mass f →\n        O - ↑C • 1 = ∑ i, ↑(f i) • QatlibQuantumMeasurement.Papers.WongPolyDFE25.observable (M i) →\n          QatlibQuantumMeasurement.Papers.WongPolyDFE25.variance M ρ\n              (QatlibQuantumMeasurement.Papers.WongPolyDFE25.optimalProbability f)\n              (QatlibQuantumMeasurement.Papers.WongPolyDFE25.optimalWeight f) =\n            QatlibQuantumMeasurement.Papers.WongPolyDFE25.mass f ^ 2 -\n              (QatlibQuantumMeasurement.Papers.WongPolyDFE25.expectation O ρ - C) ^ 2",
+    "statement_sha256": "2225ea93b7cc1524e2b952d9d9e32d1cf079cedf7c6956675dc513e82b69a21b"
+  },
+  "QatlibQuantumMeasurement.Papers.WongPolyDFE25.variance_scale_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance",
+    "note": "As a consequence, the attained variance is bounded by Z²/4.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "WongPolyDFE25"
+      }
+    ],
+    "statement": "theorem variance_scale_bound : ∀ {d : Type u_1} {ι : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] [inst_2 : Fintype ι]\n  (M : ι → QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement d)\n  {ρ O : QatlibQuantumMeasurement.Papers.WongPolyDFE25.Operator d},\n  Matrix.trace ρ = 1 →\n    ∀ (C : ℝ) (f : ι → ℝ),\n      0 < QatlibQuantumMeasurement.Papers.WongPolyDFE25.mass f →\n        O - ↑C • 1 = ∑ i, ↑(f i) • QatlibQuantumMeasurement.Papers.WongPolyDFE25.observable (M i) →\n          QatlibQuantumMeasurement.Papers.WongPolyDFE25.variance M ρ\n              (QatlibQuantumMeasurement.Papers.WongPolyDFE25.optimalProbability f)\n              (QatlibQuantumMeasurement.Papers.WongPolyDFE25.optimalWeight f) ≤\n            QatlibQuantumMeasurement.Papers.WongPolyDFE25.scale f ^ 2 / 4",
+    "statement_sha256": "523419dbc44b0dee5283904c2e79951e48b837b054f05c9770f8459f31e142e4"
   },
   "QatlibQuantumMeasurement.Papers.Yamagata11.pauliFisher_diagonal": {
     "file": "QatlibQuantumMeasurement/Papers/Yamagata11/PauliFisher.lean",

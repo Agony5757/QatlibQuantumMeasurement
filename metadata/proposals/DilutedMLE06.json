@@ -1,0 +1,66 @@
+{
+  "paper_id": "quant-ph/0611244v1",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/0611244v1",
+    "sha256": "ea54d300a35bc7f1eb43889e61e44222d46cf644cf7a216740dc92276d97cd42"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 2, Eqs. (5)–(8), explicit RρR counterexample",
+      "statement": "For the two computational projectors with observed counts 1 and 2, the actual Born-denominator score gives a trace-normalized RρR update from weights (1/2, 1/2) to (1/5, 4/5), then back to (1/2, 1/2). The likelihood p₀p₁² strictly decreases on the return.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DilutedMLE06.undiluted_first_step",
+          "module": "QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle",
+          "statement": "theorem undiluted_first_step : QatlibQuantumMeasurement.Papers.DilutedMLE06.undilutedStep\n    (QatlibQuantumMeasurement.Papers.DilutedMLE06.qubitScore QatlibQuantumMeasurement.Papers.DilutedMLE06.initialQubit)\n    QatlibQuantumMeasurement.Papers.DilutedMLE06.initialQubit =\n  QatlibQuantumMeasurement.Papers.DilutedMLE06.updatedQubit",
+          "note": "Eq. (7) gives diagonal weights 1/5 and 4/5 after one undiluted update."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DilutedMLE06.undiluted_second_step",
+          "module": "QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle",
+          "statement": "theorem undiluted_second_step : QatlibQuantumMeasurement.Papers.DilutedMLE06.undilutedStep\n    (QatlibQuantumMeasurement.Papers.DilutedMLE06.qubitScore QatlibQuantumMeasurement.Papers.DilutedMLE06.updatedQubit)\n    QatlibQuantumMeasurement.Papers.DilutedMLE06.updatedQubit =\n  QatlibQuantumMeasurement.Papers.DilutedMLE06.initialQubit",
+          "note": "Eq. (8) returns to the maximally mixed state after the second update."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DilutedMLE06.likelihood_drops_on_return",
+          "module": "QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle",
+          "statement": "theorem likelihood_drops_on_return : QatlibQuantumMeasurement.Papers.DilutedMLE06.qubitLikelihood\n    (QatlibQuantumMeasurement.Papers.DilutedMLE06.undilutedStep\n      (QatlibQuantumMeasurement.Papers.DilutedMLE06.qubitScore\n        QatlibQuantumMeasurement.Papers.DilutedMLE06.updatedQubit)\n      QatlibQuantumMeasurement.Papers.DilutedMLE06.updatedQubit) <\n  QatlibQuantumMeasurement.Papers.DilutedMLE06.qubitLikelihood QatlibQuantumMeasurement.Papers.DilutedMLE06.updatedQubit",
+          "note": "The step returning to the initial state strictly lowers the likelihood."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 3, Eq. (14), finite first-order coefficient",
+      "statement": "For a Hermitian score R and positive semidefinite trace-one ρ with Tr(Rρ)=1, the real part of Tr(RρR) is at least one.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DilutedMLE06.score_trace_ge_one",
+          "module": "QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle",
+          "statement": "theorem score_trace_ge_one : ∀ {d : Type u_1} [inst : Fintype d] [DecidableEq d] (R ρ : Matrix d d ℂ),\n  R.IsHermitian → ρ.PosSemidef → ρ.trace = 1 → (R * ρ).trace = 1 → 1 ≤ (R * ρ * R).trace.re",
+          "note": "The coefficient in Eqs. (13)–(14) is nonnegative for a Hermitian score\nwith unit score expectation in a density matrix."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 3, Eqs. (9)–(14), dilution and monotonicity",
+      "statement": "Establish the expansion of the actual diluted likelihood, equality at the optimum, the existence of a non-decreasing small step, and convergence of the adaptive algorithm.",
+      "status": "open",
+      "gap": "The algebraic nonnegativity bound alone does not supply control of the Taylor remainder, equality conditions, the line search, the incomplete-G extension or convergence.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48918547076 at candidate 3487abeac0ded8c0cd6c75cd3084d3456b1d1e5c passed Lean build, lint, axiom audit, ordinary consumers (including Wave 13 and source follow-up applications), proposal schema and compiled FQN/module checks, and Metadata publication artifact 16591704920. The fixed-source and exact signature comparison uses Lean commit e3ad52effe8e611a19c7702e6039d0b0d83c3687."
+  }
+}

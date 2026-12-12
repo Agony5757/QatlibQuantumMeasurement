@@ -1,0 +1,86 @@
+{
+  "paper_id": "quant-ph/0611080v1",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/0611080v1",
+    "sha256": "676ae17f6eb6270d1c1a4ac0e910253abfe0a41f9928599116efe599df4605e0"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 9, Section II C 2, immediately after Eq. (28)",
+      "statement": "For a finite normalized posterior over trace-one positive matrices and a rank-one coordinate projection in the posterior mean eigenbasis, the posterior variance is at most p(1−p) and hence at most p. If equality holds, each positively weighted projection probability is zero or one.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReliableQST06.posterior_variance_le",
+          "module": "QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread",
+          "statement": "theorem posterior_variance_le : ∀ {d : Type u_1} {S : Type u_2} [inst : Fintype d] [inst_1 : Fintype S] (w : S → ℝ) (ρ : S → Matrix d d ℂ) (j : d),\n  (∀ (s : S), 0 ≤ w s) →\n    ∑ s, w s = 1 →\n      (∀ (s : S), (ρ s).PosSemidef) →\n        (∀ (s : S), (ρ s).trace = 1) →\n          ∀ (p : ℝ),\n            p = (QatlibQuantumMeasurement.Papers.ReliableQST06.posteriorMean w ρ j j).re →\n              0 ≤ p ∧\n                p ≤ 1 ∧\n                  QatlibQuantumMeasurement.Papers.ReliableQST06.posteriorVariance w ρ j ≤ p * (1 - p) ∧ p * (1 - p) ≤ p",
+          "note": "For a trace-one positive posterior family, the projection variance is bounded\nby the Bernoulli variance and by the projection mean, as in Section II C 2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReliableQST06.posterior_bernoulli_eq_support",
+          "module": "QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread",
+          "statement": "theorem posterior_bernoulli_eq_support : ∀ {d : Type u_1} {S : Type u_2} [inst : Fintype d] [inst_1 : Fintype S] (w : S → ℝ) (ρ : S → Matrix d d ℂ) (j : d),\n  (∀ (s : S), 0 ≤ w s) →\n    (∀ (s : S), (ρ s).PosSemidef) →\n      (∀ (s : S), (ρ s).trace = 1) →\n        ∀ (p : ℝ),\n          p = (QatlibQuantumMeasurement.Papers.ReliableQST06.posteriorMean w ρ j j).re →\n            QatlibQuantumMeasurement.Papers.ReliableQST06.posteriorVariance w ρ j = p * (1 - p) →\n              ∀ (s : S), 0 < w s → (ρ s j j).re = 0 ∨ (ρ s j j).re = 1",
+          "note": "Bernoulli equality for a finite posterior forces every positively weighted\nprojection probability to be supported on zero or one."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 13, Appendix A, Theorem 1 and Corollary 2",
+      "statement": "Characterize full-rank posterior means for all records using a finite cover by tangent hyperplanes, and derive the smooth-curve corollary.",
+      "status": "open",
+      "gap": "The fixed print uses intersection, which fails for the finite qubit prior below. The full-rank equivalence for general continuous priors and the geometric corollary remain open.",
+      "lean": []
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 13, Appendix A, proof of Theorem 1 and Eq. (5)",
+      "statement": "The product of the actual Born traces of a finite record vanishes exactly on the union of the per-outcome zero sets. Observing both computational outcomes kills both basis-state atoms of a qubit prior, even though neither corresponding zero set contains both, and the two atoms cannot belong to a single point.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReliableQST06.finite_record_zero_iff",
+          "module": "QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread",
+          "statement": "theorem finite_record_zero_iff : ∀ {d : Type u_1} [inst : Fintype d] {n : ℕ} (E : Fin n → Matrix d d ℂ) (ρ : Matrix d d ℂ),\n  QatlibQuantumMeasurement.Papers.ReliableQST06.recordLikelihood E ρ = 0 ↔ ∃ k, (E k * ρ).trace = 0",
+          "note": "The zero-likelihood support in Appendix A is a union of Born-zero sets."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReliableQST06.two_point_prior_annihilated",
+          "module": "QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread",
+          "statement": "theorem two_point_prior_annihilated : ∀ (j : Fin 2),\n  QatlibQuantumMeasurement.Papers.ReliableQST06.recordLikelihood\n      QatlibQuantumMeasurement.Papers.ReliableQST06.qubitBasisState\n      (QatlibQuantumMeasurement.Papers.ReliableQST06.qubitBasisState j) =\n    0",
+          "note": "Observing one outcome of each kind annihilates both computational basis states."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReliableQST06.two_point_prior_not_in_each_zero_set",
+          "module": "QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread",
+          "statement": "theorem two_point_prior_not_in_each_zero_set : ∀ (k : Fin 2),\n  ∃ j,\n    (QatlibQuantumMeasurement.Papers.ReliableQST06.qubitBasisState k *\n          QatlibQuantumMeasurement.Papers.ReliableQST06.qubitBasisState j).trace ≠\n      0",
+          "note": "The two-point support is contained in neither of the component Born-zero\nsets, and therefore not in their intersection."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReliableQST06.two_point_prior_not_singleton",
+          "module": "QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread",
+          "statement": "theorem two_point_prior_not_singleton : ∀ (τ : Matrix (Fin 2) (Fin 2) ℂ), ¬∀ (j : Fin 2), QatlibQuantumMeasurement.Papers.ReliableQST06.qubitBasisState j = τ",
+          "note": "No singleton tangent set can contain both states of the qubit prior."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 9–10, Section II D, Eqs. (34)–(36)",
+      "statement": "Show that the Bayesian posterior mean minimizes expected loss for the operational Bregman divergences generated by a strictly concave differentiable function.",
+      "status": "open",
+      "gap": "The registered finite projection spread and support results leave posterior expected-loss optimality open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48918547076 at candidate 3487abeac0ded8c0cd6c75cd3084d3456b1d1e5c passed Lean build, lint, axiom audit, ordinary consumers (including Wave 13 and source follow-up applications), proposal schema and compiled FQN/module checks, and Metadata publication artifact 16591704920. The fixed-source and exact signature comparison uses Lean commit e3ad52effe8e611a19c7702e6039d0b0d83c3687."
+  }
+}
