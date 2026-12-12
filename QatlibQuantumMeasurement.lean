@@ -21,6 +21,7 @@ public import QatlibQuantumMeasurement.Papers.AdaptHelp22.AdaptiveLearning
 public import QatlibQuantumMeasurement.Papers.AdaptPurity18.PurityAdaptiveTomography
 public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign
 public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance
+public import QatlibQuantumMeasurement.Papers.AdjointMLE15.BackwardFilter
 public import QatlibQuantumMeasurement.Papers.ApproxRecov17.ApproximateRecovery
 public import QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise
 public import QatlibQuantumMeasurement.Papers.AuxHilbert19.FiniteDilation
