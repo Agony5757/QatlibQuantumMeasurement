@@ -415,6 +415,7 @@ public import QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM
 public import QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet
 public import QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy
 public import QatlibQuantumMeasurement.Papers.SingleParty17.SinglePartyTomography
+public import QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation
 public import QatlibQuantumMeasurement.Papers.SingleSIC22.PauliShadows
 public import QatlibQuantumMeasurement.Papers.SingleShotQST14.SingleShotContinuous
 public import QatlibQuantumMeasurement.Papers.SketchTomo25.SketchTomography
@@ -486,6 +487,7 @@ public import QatlibQuantumMeasurement.Papers.WeakCircuit16.FiniteResponse
 public import QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable
 public import QatlibQuantumMeasurement.Papers.WeakMeasQST12.WeakMeasurementQST
 public import QatlibQuantumMeasurement.Papers.WeakMoment21.TwoSelections
+public import QatlibQuantumMeasurement.Papers.WeakTrans17.RemoteWeakValue
 public import QatlibQuantumMeasurement.Papers.Wigner2Qubit08.DoubleTetrahedron
 public import QatlibQuantumMeasurement.Papers.Wigner2Qubit08.WignerTwoQubit
 public import QatlibQuantumMeasurement.Papers.WignerMin05.NoisyHomodyne
