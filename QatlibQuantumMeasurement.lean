@@ -263,6 +263,7 @@ public import QatlibQuantumMeasurement.Papers.NussCher09.SupportIntegral
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorOverlap
 public import QatlibQuantumMeasurement.Papers.NussCher09.TensorPower
 public import QatlibQuantumMeasurement.Papers.ObsWeakQST10.ObserverWeakQST
+public import QatlibQuantumMeasurement.Papers.OneObs23.FisherAverage
 public import QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad
 public import QatlibQuantumMeasurement.Papers.OptConstQST13.ConstrainedOptQST
 public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.SequentialWeakMeasurement
