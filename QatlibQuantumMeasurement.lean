@@ -42,6 +42,7 @@ public import QatlibQuantumMeasurement.Papers.CSBounds12.CompressedBounds
 public import QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing
 public import QatlibQuantumMeasurement.Papers.CVCompSens11.CVCompressedSensing
 public import QatlibQuantumMeasurement.Papers.CVShadow22.CVClassicalShadow
+public import QatlibQuantumMeasurement.Papers.CavityDecay16.DisplacedSeries
 public import QatlibQuantumMeasurement.Papers.ChrRenner12.PredictionAverage
 public import QatlibQuantumMeasurement.Papers.CollectQST25.Realignment
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.BernsteinRadius
