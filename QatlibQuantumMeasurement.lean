@@ -81,6 +81,7 @@ public import QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability
 public import QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle
 public import QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher
 public import QatlibQuantumMeasurement.Papers.DispPhoton09.DisplacedPhoton
+public import QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter
 public import QatlibQuantumMeasurement.Papers.DynChannel24.ICNormalization
 public import QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography
 public import QatlibQuantumMeasurement.Papers.EdgeBlock08.RepeatedMeasurement
@@ -117,6 +118,8 @@ public import QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity
 public import QatlibQuantumMeasurement.Papers.FrameLip21.SecantSpectrum
 public import QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction
 public import QatlibQuantumMeasurement.Papers.Fujiwara16.Logit
+public import QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals
+public import QatlibQuantumMeasurement.Papers.GHZUnique25.RankReduction
 public import QatlibQuantumMeasurement.Papers.GaussJam26.PoissonTrace
 public import QatlibQuantumMeasurement.Papers.GaussPNR20.PhotonProbe
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneExceptions
@@ -354,6 +357,7 @@ public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis
 public import QatlibQuantumMeasurement.Papers.PureEntEst07.PureEntanglementEst
 public import QatlibQuantumMeasurement.Papers.PureMinPOVM25.VitalBound
 public import QatlibQuantumMeasurement.Papers.PureNoRegret24.PureNoRegret
+public import QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA
 public import QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect
 public import QatlibQuantumMeasurement.Papers.QinJameson23.CountNoise
 public import QatlibQuantumMeasurement.Papers.Quadeer18.Quadratic
@@ -426,6 +430,7 @@ public import QatlibQuantumMeasurement.Papers.StreamTomog24.TraceAccuracy
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels
 public import QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel
 public import QatlibQuantumMeasurement.Papers.StructShadow25.StructuredShadows
+public import QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform
 public import QatlibQuantumMeasurement.Papers.SuccessiveQST12.SuccessiveMeasurements
 public import QatlibQuantumMeasurement.Papers.Sugiyama12.AffineBorn
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.BlochDistance

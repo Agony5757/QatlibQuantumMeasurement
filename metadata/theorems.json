@@ -11929,6 +11929,326 @@
     "statement": "theorem upperTriangular_diag_neumann : ∀ {N : ℕ} {A : Matrix (Fin N) (Fin N) ℂ},\n  QatlibQuantumMeasurement.Papers.DispPhoton09.IsUpperTriangular A →\n    (∀ (i : Fin N), A i i ≠ 0) →\n      A *\n          (QatlibQuantumMeasurement.Papers.DispPhoton09.diagRescale A *\n            ∑ k ∈ Finset.range N, (1 - A * QatlibQuantumMeasurement.Papers.DispPhoton09.diagRescale A) ^ k) =\n        1",
     "statement_sha256": "58cdccf46ff4c3ba9bd9e525f0f997ea8d9f14367643c0ccadd96817449b6d2d"
   },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.couplingUnitary_conjTranspose_mul_self": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "The coupling unitary satisfies `U† U = I` for `a ≠ a'`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem couplingUnitary_conjTranspose_mul_self : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    ∀ (g : ℝ),\n      (QatlibQuantumMeasurement.Papers.DualMeter23.couplingUnitary a a' g).conjTranspose *\n          QatlibQuantumMeasurement.Papers.DualMeter23.couplingUnitary a a' g =\n        1",
+    "statement_sha256": "51706c20342b205e10eaed67bb99912b2e61b91495a3cb79cade53e323a05a0f"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.exp_coupling_eq_couplingUnitary": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Matrix-exponential identification of the coupling unitary:\n`exp(-i g C_{a,a'} ⊗ σ_y) = couplingUnitary a a' g` for `a ≠ a'` (PDF p. 2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem exp_coupling_eq_couplingUnitary : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    ∀ (g : ℝ),\n      NormedSpace.exp\n          (-(Complex.I * ↑g) •\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibQuantumMeasurement.Papers.DualMeter23.efficientObs a a')\n              QatlibQuantumMeasurement.Papers.DualMeter23.pauliY) =\n        QatlibQuantumMeasurement.Papers.DualMeter23.couplingUnitary a a' g",
+    "statement_sha256": "aaa986065a308db63e2f9b02d91e9dc7e9dc60c357a71130d4e56551eff9a357"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.hadamard_conj_ordinaryObs": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Hadamard conjugation transforms the ordinary observable into the efficient observable:\n`H_{a,a'} O_{a,a'} H_{a,a'} = C_{a,a'}` for `a ≠ a'` (PDF p. 2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem hadamard_conj_ordinaryObs : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    QatlibQuantumMeasurement.Papers.DualMeter23.subspaceHadamard a a' *\n          QatlibQuantumMeasurement.Papers.DualMeter23.ordinaryObs a a' *\n        QatlibQuantumMeasurement.Papers.DualMeter23.subspaceHadamard a a' =\n      QatlibQuantumMeasurement.Papers.DualMeter23.efficientObs a a'",
+    "statement_sha256": "ec964698217d80728a46d1fda197be253eab308100583c1ee860fda9d37aabb1"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.multi_offDiag_eq_div_two_sin_pow": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Multi-qudit Eq. (3) of arXiv:2303.06903v1: when `sin(2g) ≠ 0`, dividing the sum of the\ncollective `σ_+` and `σ_-` weighted postselection traces by `2 sin^l(2g)` recovers `ρ_{S,S'}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem multi_offDiag_eq_div_two_sin_pow : ∀ {N : ℕ} {d : Fin N → ℕ} (S S' : QatlibQuantumMeasurement.Papers.DualMeter23.MultiIdx d) {g : ℝ},\n  Real.sin (2 * g) ≠ 0 →\n    ∀\n      (ρ :\n        Matrix (QatlibQuantumMeasurement.Papers.DualMeter23.MultiIdx d)\n          (QatlibQuantumMeasurement.Papers.DualMeter23.MultiIdx d) ℂ),\n      ρ S S' =\n        ((QatlibQuantumMeasurement.Papers.DualMeter23.multiSigmaPlus S S' *\n                QatlibQuantumMeasurement.Papers.DualMeter23.multiPostselectedMeter S S' S' g ρ).trace +\n            (QatlibQuantumMeasurement.Papers.DualMeter23.multiSigmaMinus S S' *\n                QatlibQuantumMeasurement.Papers.DualMeter23.multiPostselectedMeter S S' S g ρ).trace) /\n          (2 * ↑(Real.sin (2 * g)) ^ Fintype.card (QatlibQuantumMeasurement.Papers.DualMeter23.ActiveSite S S'))",
+    "statement_sha256": "0769f5f07e87c7cec537f6906fb7ff0c33fba1b70448388dc712a59423ec0a87"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.multi_trace_sigmaMinus_S": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Multi-qudit `S` branch trace identity (PDF p. 2, Eq. (3) second term):\n`Tr[(⊗_{a_j ≠ a'_j} σ_{-,j}) ρ_{m,S}] = sin^l(2g) ρ_{S,S'}` where `l = #{j | a_j ≠ a'_j}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem multi_trace_sigmaMinus_S : ∀ {N : ℕ} {d : Fin N → ℕ} (S S' : QatlibQuantumMeasurement.Papers.DualMeter23.MultiIdx d) (g : ℝ)\n  (ρ :\n    Matrix (QatlibQuantumMeasurement.Papers.DualMeter23.MultiIdx d)\n      (QatlibQuantumMeasurement.Papers.DualMeter23.MultiIdx d) ℂ),\n  (QatlibQuantumMeasurement.Papers.DualMeter23.multiSigmaMinus S S' *\n        QatlibQuantumMeasurement.Papers.DualMeter23.multiPostselectedMeter S S' S g ρ).trace =\n    ↑(Real.sin (2 * g)) ^ Fintype.card (QatlibQuantumMeasurement.Papers.DualMeter23.ActiveSite S S') * ρ S S'",
+    "statement_sha256": "e38eec18b52ffeb70254944e68154dc29ca24d5c996f751eb8779506cf8ff134"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.multi_trace_sigmaPlus_S'": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Multi-qudit `S'` branch trace identity (PDF p. 2, Eq. (3) first term):\n`Tr[(⊗_{a_j ≠ a'_j} σ_{+,j}) ρ_{m,S'}] = sin^l(2g) ρ_{S,S'}` where `l = #{j | a_j ≠ a'_j}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem multi_trace_sigmaPlus_S' : ∀ {N : ℕ} {d : Fin N → ℕ} (S S' : QatlibQuantumMeasurement.Papers.DualMeter23.MultiIdx d) (g : ℝ)\n  (ρ :\n    Matrix (QatlibQuantumMeasurement.Papers.DualMeter23.MultiIdx d)\n      (QatlibQuantumMeasurement.Papers.DualMeter23.MultiIdx d) ℂ),\n  (QatlibQuantumMeasurement.Papers.DualMeter23.multiSigmaPlus S S' *\n        QatlibQuantumMeasurement.Papers.DualMeter23.multiPostselectedMeter S S' S' g ρ).trace =\n    ↑(Real.sin (2 * g)) ^ Fintype.card (QatlibQuantumMeasurement.Papers.DualMeter23.ActiveSite S S') * ρ S S'",
+    "statement_sha256": "7df9cd868ce9f383a3e94659206e4f8c1a27ba6d04554f792626324dce3219f4"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.offDiag_eq_div_two_sin": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Eq. (1) of arXiv:2303.06903v1: when `sin(2g) ≠ 0`, dividing the combined weighted\npostselection trace by `2 sin(2g)` recovers the exact off-diagonal matrix element `ρ_{a,a'}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem offDiag_eq_div_two_sin : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    ∀ {g : ℝ},\n      Real.sin (2 * g) ≠ 0 →\n        ∀ (ρ : Matrix (Fin d) (Fin d) ℂ),\n          ρ a a' =\n            ((QatlibQuantumMeasurement.Papers.DualMeter23.sigmaPlus *\n                    QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a' g ρ).trace +\n                (QatlibQuantumMeasurement.Papers.DualMeter23.sigmaMinus *\n                    QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a g ρ).trace) /\n              (2 * ↑(Real.sin (2 * g)))",
+    "statement_sha256": "42de869c76e0d13bbe5c8f37a2c8dba708a2f4a6c701b7e3d9661dfe7bbaa164"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.operator_decomp": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Operator product decomposition `M_{a',a} = π_{a'} C_{a,a'} = |a'⟩⟨a|` (PDF p. 2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem operator_decomp : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    QatlibQuantumMeasurement.Papers.DualMeter23.basisProj a' *\n        QatlibQuantumMeasurement.Papers.DualMeter23.efficientObs a a' =\n      QatlibQuantumMeasurement.Papers.DualMeter23.unitMat a' a",
+    "statement_sha256": "efa177d41c5b08fd799cef7c41c70d964a18f48bc6ac0d4895552e7994f59538"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.operator_decomp_conj": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Conjugate operator product decomposition `M_{a,a'} = π_a C_{a,a'} = |a⟩⟨a'|` (PDF p. 2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem operator_decomp_conj : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    QatlibQuantumMeasurement.Papers.DualMeter23.basisProj a *\n        QatlibQuantumMeasurement.Papers.DualMeter23.efficientObs a a' =\n      QatlibQuantumMeasurement.Papers.DualMeter23.unitMat a a'",
+    "statement_sha256": "231e1e9e5e36fa319f3fdb72e9152eb90eaabdb7e84e60c6ec3a95c3365a40d7"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter_a'_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Explicit `2 × 2` matrix of the unnormalized `a'` postselection meter branch `ρ_{m,a'}`:\n`[[cos²g ρ_{a',a'}, cos g sin g ρ_{a',a}], [sin g cos g ρ_{a,a'}, sin²g ρ_{a,a}]]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem postselectedMeter_a'_eq : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    ∀ (g : ℝ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n      QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a' g ρ =\n        !![↑(Real.cos g) ^ 2 * ρ a' a', ↑(Real.cos g) * ↑(Real.sin g) * ρ a' a;\n          ↑(Real.sin g) * ↑(Real.cos g) * ρ a a', ↑(Real.sin g) ^ 2 * ρ a a]",
+    "statement_sha256": "8b948d918e0daa2be8c56c2e8305707fb869dad11d9d3b8f821448b4acaad841"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter_a_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Explicit `2 × 2` matrix of the unnormalized `a` postselection meter branch `ρ_{m,a}`:\n`[[cos²g ρ_{a,a}, cos g sin g ρ_{a,a'}], [sin g cos g ρ_{a',a}, sin²g ρ_{a',a'}]]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem postselectedMeter_a_eq : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    ∀ (g : ℝ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n      QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a g ρ =\n        !![↑(Real.cos g) ^ 2 * ρ a a, ↑(Real.cos g) * ↑(Real.sin g) * ρ a a';\n          ↑(Real.sin g) * ↑(Real.cos g) * ρ a' a, ↑(Real.sin g) ^ 2 * ρ a' a']",
+    "statement_sha256": "383a88648b7ea9a3833d20f409959856a5236c5dbf0321b1f4ddc10021943b96"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.subspaceHadamard_hermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "The subspace Hadamard gate `H_{a,a'}` is Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem subspaceHadamard_hermitian : ∀ {d : ℕ} (a a' : Fin d),\n  (QatlibQuantumMeasurement.Papers.DualMeter23.subspaceHadamard a a').conjTranspose =\n    QatlibQuantumMeasurement.Papers.DualMeter23.subspaceHadamard a a'",
+    "statement_sha256": "52e0503d462a4933fd5af42206cfc39f55890680e2b9b666b4f41188278bec21"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.subspaceHadamard_mul_self": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "The subspace Hadamard gate is involutive (`H_{a,a'} H_{a,a'} = I`) for `a ≠ a'`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem subspaceHadamard_mul_self : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    QatlibQuantumMeasurement.Papers.DualMeter23.subspaceHadamard a a' *\n        QatlibQuantumMeasurement.Papers.DualMeter23.subspaceHadamard a a' =\n      1",
+    "statement_sha256": "ed3dbdd19d35d8b442329cceb666067cc89049e57dbb29b0200ebd78d91f3174"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.trace_postselectedMeter_a": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Trace weight (postselection probability) of the `a` branch retains\n`cos²g ρ_{a,a} + sin²g ρ_{a',a'}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem trace_postselectedMeter_a : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    ∀ (g : ℝ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n      (QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a g ρ).trace =\n        ↑(Real.cos g) ^ 2 * ρ a a + ↑(Real.sin g) ^ 2 * ρ a' a'",
+    "statement_sha256": "b612f2f007a0c082c484a7e10fa9fd2b92e485291e5c500c522d0f8ccdcf36d9"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.trace_postselectedMeter_a'": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Trace weight (postselection probability) of the `a'` branch retains the unnormalized\npopulation combination `cos²g ρ_{a',a'} + sin²g ρ_{a,a}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem trace_postselectedMeter_a' : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    ∀ (g : ℝ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n      (QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a' g ρ).trace =\n        ↑(Real.cos g) ^ 2 * ρ a' a' + ↑(Real.sin g) ^ 2 * ρ a a",
+    "statement_sha256": "9b647d5b5100e4bfe5560fd3bc8fa8618d32bb4e3c9277b0460ea2b7730c58bb"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.trace_sigmaMinus_postselectedMeter_a": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Division-free `a` branch identity: `Tr(σ_- ρ_{m,a}) = sin(2g) ρ_{a,a'}` (PDF p. 2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem trace_sigmaMinus_postselectedMeter_a : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    ∀ (g : ℝ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n      (QatlibQuantumMeasurement.Papers.DualMeter23.sigmaMinus *\n            QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a g ρ).trace =\n        ↑(Real.sin (2 * g)) * ρ a a'",
+    "statement_sha256": "e0d2228c4c8c3114bb66ad510594b41c785677f40b3aa91f0113996132cab1ff"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.trace_sigmaPlus_postselectedMeter_a'": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Division-free `a'` branch identity: `Tr(σ_+ ρ_{m,a'}) = sin(2g) ρ_{a,a'}` (PDF p. 2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem trace_sigmaPlus_postselectedMeter_a' : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    ∀ (g : ℝ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n      (QatlibQuantumMeasurement.Papers.DualMeter23.sigmaPlus *\n            QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a' g ρ).trace =\n        ↑(Real.sin (2 * g)) * ρ a a'",
+    "statement_sha256": "b92a2fffe9badd92de2915e4f20850c3d2cab2732b4589433684492ac86b16e6"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.weighted_postselection_sum": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Combined division-free weighted postselection identity (PDF p. 2, Eq. (1) numerator):\n`Tr(σ_+ ρ_{m,a'}) + Tr(σ_- ρ_{m,a}) = 2 sin(2g) ρ_{a,a'}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem weighted_postselection_sum : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    ∀ (g : ℝ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n      (QatlibQuantumMeasurement.Papers.DualMeter23.sigmaPlus *\n              QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a' g ρ).trace +\n          (QatlibQuantumMeasurement.Papers.DualMeter23.sigmaMinus *\n              QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a g ρ).trace =\n        2 * ↑(Real.sin (2 * g)) * ρ a a'",
+    "statement_sha256": "0c583bbd504fc2c37838b63a611fd62bd7a20baa770bc9b81f6f2ad3c2f12297"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.weighted_postselection_sum_swap_conj": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "For a Hermitian matrix `ρ† = ρ`, swapping the basis indices `a ↔ a'` yields the complex\nconjugate of the combined weighted postselection sum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem weighted_postselection_sum_swap_conj : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    ∀ (g : ℝ) {ρ : Matrix (Fin d) (Fin d) ℂ},\n      ρ.conjTranspose = ρ →\n        (QatlibQuantumMeasurement.Papers.DualMeter23.sigmaPlus *\n                QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a' a a g ρ).trace +\n            (QatlibQuantumMeasurement.Papers.DualMeter23.sigmaMinus *\n                QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a' a a' g ρ).trace =\n          star\n            ((QatlibQuantumMeasurement.Papers.DualMeter23.sigmaPlus *\n                  QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a' g ρ).trace +\n              (QatlibQuantumMeasurement.Papers.DualMeter23.sigmaMinus *\n                  QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a g ρ).trace)",
+    "statement_sha256": "db3c944d71927ffca0d1cbbfc9bfea564d91657561ff7be7b711e80420ef1742"
+  },
+  "QatlibQuantumMeasurement.Papers.DualMeter23.weighted_postselection_zero_coupling": {
+    "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
+    "note": "Zero-coupling degeneracy: at `g = 0`, both weighted meter traces vanish identically for\nevery matrix `ρ`, so the inversion formula Eq. (1) cannot distinguish off-diagonal entries.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DualMeter23"
+      }
+    ],
+    "statement": "theorem weighted_postselection_zero_coupling : ∀ {d : ℕ} {a a' : Fin d},\n  a ≠ a' →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ),\n      (QatlibQuantumMeasurement.Papers.DualMeter23.sigmaPlus *\n              QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a' 0 ρ).trace =\n          0 ∧\n        (QatlibQuantumMeasurement.Papers.DualMeter23.sigmaMinus *\n              QatlibQuantumMeasurement.Papers.DualMeter23.postselectedMeter a a' a 0 ρ).trace =\n          0",
+    "statement_sha256": "80a3eef6da00c2fb23b284d043488e6f48d4f15a65e418126c4a4c1770e03f05"
+  },
   "QatlibQuantumMeasurement.Papers.DynChannel24.normalize_recover": {
     "file": "QatlibQuantumMeasurement/Papers/DynChannel24/ICNormalization.lean",
     "module": "QatlibQuantumMeasurement.Papers.DynChannel24.ICNormalization",
@@ -19822,6 +20142,454 @@
     ],
     "statement": "theorem hasDerivAt_logit : ∀ (ξ : ℝ), -1 < ξ ∧ ξ < 1 → HasDerivAt QatlibQuantumMeasurement.Papers.Fujiwara16.logit (2 / (1 - ξ ^ 2)) ξ",
     "statement_sha256": "84939830ad29c41133ea0429b623aad174f335fd3c9572fbfa33c584164e5307"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.dicke_orthonormal": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "The five Dicke basis states `|ω₀⟩, …, |ω₄⟩` form an orthonormal set in the 4-qubit space.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem dicke_orthonormal : ∀ (k l : Fin 5),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.innerProd (QatlibQuantumMeasurement.Papers.GHZUnique25.dicke k)\n      (QatlibQuantumMeasurement.Papers.GHZUnique25.dicke l) =\n    if k = l then 1 else 0",
+    "statement_sha256": "f6cfae59380bdb7260d06ad1ce9990188514b9f2a3993e3350df50cc0a25003b"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.exists_low_rank_density": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/RankReduction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.RankReduction",
+    "note": "Theorem 1 of arXiv:2501.00327v1 (following Chen et al. [43]): for any `m` Hermitian\nobservables `A : Fin m → Matrix n n ℂ` and any density matrix `ρ`, there exists a density matrix\n`σ` with `σ.rank ^ 2 < m + 2` reproducing all expectation values `Tr(A_i σ) = Tr(A_i ρ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem exists_low_rank_density : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {m : ℕ} (A : Fin m → Matrix n n ℂ),\n  (∀ (i : Fin m), (A i).IsHermitian) →\n    ∀ {ρ : Matrix n n ℂ},\n      QatlibQuantumMeasurement.Papers.GHZUnique25.IsDensityMatrix ρ →\n        ∃ σ,\n          QatlibQuantumMeasurement.Papers.GHZUnique25.IsDensityMatrix σ ∧\n            σ.rank ^ 2 < m + 2 ∧ ∀ (i : Fin m), (A i * σ).trace = (A i * ρ).trace",
+    "statement_sha256": "f61bf49434b2c5cd081d7c4e0644cbc103a4d8089226faace7fef1fa0efc45f7"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.exists_low_rank_density_lt_sqrt": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/RankReduction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.RankReduction",
+    "note": "Square-root form of Theorem 1: `(σ.rank : ℝ) < √(m + 2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem exists_low_rank_density_lt_sqrt : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {m : ℕ} (A : Fin m → Matrix n n ℂ),\n  (∀ (i : Fin m), (A i).IsHermitian) →\n    ∀ {ρ : Matrix n n ℂ},\n      QatlibQuantumMeasurement.Papers.GHZUnique25.IsDensityMatrix ρ →\n        ∃ σ,\n          QatlibQuantumMeasurement.Papers.GHZUnique25.IsDensityMatrix σ ∧\n            ↑σ.rank < √(↑m + 2) ∧ ∀ (i : Fin m), (A i * σ).trace = (A i * ρ).trace",
+    "statement_sha256": "9ec5273c9a41d7041b0757a4c986d9f6c85f4b71cbe675cac772f6e7dde3e900"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.exists_low_rank_density_with_fidelity": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/RankReduction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.RankReduction",
+    "note": "Corollary 1 of arXiv:2501.00327v1: adjoining a pure target projector `|ψ⟩⟨ψ|` to `A` yields\na density matrix `σ` with `σ.rank ^ 2 < m + 3` preserving both all expectation values\n`Tr(A_i σ) = Tr(A_i ρ)` and the target fidelity `Tr(|ψ⟩⟨ψ| σ) = Tr(|ψ⟩⟨ψ| ρ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem exists_low_rank_density_with_fidelity : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {m : ℕ} (A : Fin m → Matrix n n ℂ),\n  (∀ (i : Fin m), (A i).IsHermitian) →\n    ∀ (ψ : n → ℂ) {ρ : Matrix n n ℂ},\n      QatlibQuantumMeasurement.Papers.GHZUnique25.IsDensityMatrix ρ →\n        ∃ σ,\n          QatlibQuantumMeasurement.Papers.GHZUnique25.IsDensityMatrix σ ∧\n            σ.rank ^ 2 < m + 3 ∧\n              (QatlibQuantumMeasurement.Papers.GHZUnique25.pureProjector ψ * σ).trace =\n                  (QatlibQuantumMeasurement.Papers.GHZUnique25.pureProjector ψ * ρ).trace ∧\n                ∀ (i : Fin m), (A i * σ).trace = (A i * ρ).trace",
+    "statement_sha256": "524706f137966ef022a545ae99e25680c2e8e80281f8837b34b91a370443acfe"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.exists_low_rank_density_with_fidelity_lt_sqrt": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/RankReduction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.RankReduction",
+    "note": "Square-root form of Corollary 1: `(σ.rank : ℝ) < √(m + 3)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem exists_low_rank_density_with_fidelity_lt_sqrt : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {m : ℕ} (A : Fin m → Matrix n n ℂ),\n  (∀ (i : Fin m), (A i).IsHermitian) →\n    ∀ (ψ : n → ℂ) {ρ : Matrix n n ℂ},\n      QatlibQuantumMeasurement.Papers.GHZUnique25.IsDensityMatrix ρ →\n        ∃ σ,\n          QatlibQuantumMeasurement.Papers.GHZUnique25.IsDensityMatrix σ ∧\n            ↑σ.rank < √(↑m + 3) ∧\n              (QatlibQuantumMeasurement.Papers.GHZUnique25.pureProjector ψ * σ).trace =\n                  (QatlibQuantumMeasurement.Papers.GHZUnique25.pureProjector ψ * ρ).trace ∧\n                ∀ (i : Fin m), (A i * σ).trace = (A i * ρ).trace",
+    "statement_sha256": "8dfee54302b2a37f4be51ae70de46c5727eba556cd8e7361744e401abf9817a3"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.exists_low_rank_density_with_observable": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/RankReduction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.RankReduction",
+    "note": "Extended low-rank theorem preserving any additional Hermitian observable `F`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem exists_low_rank_density_with_observable : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {m : ℕ} (A : Fin m → Matrix n n ℂ),\n  (∀ (i : Fin m), (A i).IsHermitian) →\n    ∀ (F : Matrix n n ℂ),\n      F.IsHermitian →\n        ∀ {ρ : Matrix n n ℂ},\n          QatlibQuantumMeasurement.Papers.GHZUnique25.IsDensityMatrix ρ →\n            ∃ σ,\n              QatlibQuantumMeasurement.Papers.GHZUnique25.IsDensityMatrix σ ∧\n                σ.rank ^ 2 < m + 3 ∧ (F * σ).trace = (F * ρ).trace ∧ ∀ (i : Fin m), (A i * σ).trace = (A i * ρ).trace",
+    "statement_sha256": "1323f0f37c517e633869583e39eb1a3cb1f455c21be3b95857558bb78a3117da"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.ghzMinimizer_eq_symState": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "theorem ghzMinimizer_eq_symState : ∀ (Θ : ℝ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.ghzMinimizer Θ =\n    QatlibQuantumMeasurement.Papers.GHZUnique25.symState ![↑(Real.sin Θ), 0, 0, 0, -↑(Real.cos Θ)]",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem ghzMinimizer_eq_symState : ∀ (Θ : ℝ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.ghzMinimizer Θ =\n    QatlibQuantumMeasurement.Papers.GHZUnique25.symState ![↑(Real.sin Θ), 0, 0, 0, -↑(Real.cos Θ)]",
+    "statement_sha256": "cb9bc58a2db2a7eefe73136b09d3505fe733d3eb79adbcfa8ab51643880b2cf4"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState_eq_symState": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "theorem ghzState_eq_symState : ∀ (Θ : ℝ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ =\n    QatlibQuantumMeasurement.Papers.GHZUnique25.symState ![↑(Real.sin Θ), 0, 0, 0, ↑(Real.cos Θ)]",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem ghzState_eq_symState : ∀ (Θ : ℝ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ =\n    QatlibQuantumMeasurement.Papers.GHZUnique25.symState ![↑(Real.sin Θ), 0, 0, 0, ↑(Real.cos Θ)]",
+    "statement_sha256": "3ff5e23da6dc26d664d6917bbe193e484079fef4720a1c4c45d664cda3f290f7"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_density_same_twoRDM_support": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Any 4-qubit density matrix `ρ` sharing all 2-RDMs with `|ψ_GHZ(Θ)⟩` is supported strictly on\n`{|0000⟩, |1111⟩}` with diagonal entries `sin²Θ` and `cos²Θ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem ghz_density_same_twoRDM_support : ∀ {Θ : ℝ}\n  {ρ :\n    Matrix QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis\n      QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis ℂ},\n  ρ.PosSemidef →\n    (∀ (i j : Fin 4),\n        i ≠ j →\n          QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDMMatrix i j ρ =\n            QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j\n              (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ)) →\n      (∀ (x : QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis),\n          x ≠ QatlibQuantumMeasurement.Papers.GHZUnique25.allZeroBit →\n            x ≠ QatlibQuantumMeasurement.Papers.GHZUnique25.allOneBit → ρ x x = 0) ∧\n        ρ QatlibQuantumMeasurement.Papers.GHZUnique25.allZeroBit\n              QatlibQuantumMeasurement.Papers.GHZUnique25.allZeroBit =\n            ↑(Real.sin Θ ^ 2) ∧\n          ρ QatlibQuantumMeasurement.Papers.GHZUnique25.allOneBit\n              QatlibQuantumMeasurement.Papers.GHZUnique25.allOneBit =\n            ↑(Real.cos Θ ^ 2)",
+    "statement_sha256": "5056c54987cf8759cd1673d0b3b35144a72e529ccfdde526447161ef7f09fb04"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_endpoints_uda": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Stronger endpoint uniqueness (UDA): at `Θ = k · (π / 2)`, `|ψ_GHZ(Θ)⟩` is uniquely determined\nby its 2-RDMs not only among pure states, but among **all** 4-qubit density matrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem ghz_endpoints_uda : ∀ {Θ : ℝ},\n  (∃ k, Θ = ↑k * (Real.pi / 2)) →\n    ∀\n      {ρ :\n        Matrix QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis\n          QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis ℂ},\n      QatlibQuantumMeasurement.Papers.GHZUnique25.IsFourQubitDensity ρ →\n        (∀ (i j : Fin 4),\n            i ≠ j →\n              QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDMMatrix i j ρ =\n                QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j\n                  (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ)) →\n          ρ =\n            QatlibQuantumMeasurement.Papers.GHZUnique25.pureDensity\n              (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ)",
+    "statement_sha256": "956e4d5ede638254659beedaee45009d3c410d80c21a379f12d3e4fba87fe7dd"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_fidelity_lower_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Theorem 3 of arXiv:2501.00327v1 (universal lower bound): every 4-qubit pure state `|ϕ⟩`\nsharing all 2-RDMs with `|ψ_GHZ(Θ)⟩` satisfies `‖⟨ψ_GHZ(Θ) | ϕ⟩‖² ≥ cos²(2Θ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem ghz_fidelity_lower_bound : ∀ {Θ : ℝ} {φ : QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis → ℂ},\n  (∀ (i j : Fin 4),\n      i ≠ j →\n        QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j φ =\n          QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j\n            (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ)) →\n    Real.cos (2 * Θ) ^ 2 ≤\n      QatlibQuantumMeasurement.Papers.GHZUnique25.pureFidelity (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ)\n        φ",
+    "statement_sha256": "7bbee611ee43f2e01ebd1d00aa741e58f9633b5c48b8fe8850a452b43d3a300b"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_pi_div_four_orthogonal_competitor": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Explicit non-uniqueness witness at the equal-superposition GHZ point `Θ = π / 4`:\n`|ψ_GHZ(π/4)⟩` and `|ϕ*_GHZ(π/4)⟩` share all 2-RDMs yet are orthogonal (`fidelity = 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem ghz_pi_div_four_orthogonal_competitor : ¬QatlibQuantumMeasurement.Papers.GHZUnique25.IsUDPByTwoRDMs\n      (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState (Real.pi / 4)) ∧\n  QatlibQuantumMeasurement.Papers.GHZUnique25.pureFidelity\n      (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState (Real.pi / 4))\n      (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzMinimizer (Real.pi / 4)) =\n    0",
+    "statement_sha256": "9b08275a603c1e0cdafe1785f271bc777bb920c6aecccf7d3120d2eb9d4a1bc9"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_pure_same_twoRDM_support": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Any 4-qubit pure state `|ϕ⟩` (symmetric or not) sharing all 2-RDMs with `|ψ_GHZ(Θ)⟩` vanishes\noutside `{|0000⟩, |1111⟩}` and satisfies `|ϕ(0000)|² = sin²Θ`, `|ϕ(1111)|² = cos²Θ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem ghz_pure_same_twoRDM_support : ∀ {Θ : ℝ} {φ : QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis → ℂ},\n  (∀ (i j : Fin 4),\n      i ≠ j →\n        QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j φ =\n          QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j\n            (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ)) →\n    (∀ (x : QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis),\n        x ≠ QatlibQuantumMeasurement.Papers.GHZUnique25.allZeroBit →\n          x ≠ QatlibQuantumMeasurement.Papers.GHZUnique25.allOneBit → φ x = 0) ∧\n      Complex.normSq (φ QatlibQuantumMeasurement.Papers.GHZUnique25.allZeroBit) = Real.sin Θ ^ 2 ∧\n        Complex.normSq (φ QatlibQuantumMeasurement.Papers.GHZUnique25.allOneBit) = Real.cos Θ ^ 2",
+    "statement_sha256": "5b2a5ea82a3319d6f4582f7c5d26a4af988a11d4efa524c4b4d9f456353c793a"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_udp_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Corollary 2 of arXiv:2501.00327v1: a generalized 4-qubit GHZ state `|ψ_GHZ(Θ)⟩` is UDP by\nits 2-RDMs if and only if `Θ = k · (π / 2)` for some integer `k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem ghz_udp_iff : ∀ (Θ : ℝ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.IsUDPByTwoRDMs (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ) ↔\n    ∃ k, Θ = ↑k * (Real.pi / 2)",
+    "statement_sha256": "caf858d5fa7f742d9c4c339860870d8ba3454014cab2022d225acdeab59ac9cb"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_udp_iff_endpoints": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Explicit state-form characterization of Corollary 2: `|ψ_GHZ(Θ)⟩` is UDP by its 2-RDMs if and\nonly if it equals one of `±|ω₀⟩` or `±|ω₄⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem ghz_udp_iff_endpoints : ∀ (Θ : ℝ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.IsUDPByTwoRDMs (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ) ↔\n    QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ = QatlibQuantumMeasurement.Papers.GHZUnique25.dicke 0 ∨\n      QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ = -QatlibQuantumMeasurement.Papers.GHZUnique25.dicke 0 ∨\n        QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ = QatlibQuantumMeasurement.Papers.GHZUnique25.dicke 4 ∨\n          QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ = -QatlibQuantumMeasurement.Papers.GHZUnique25.dicke 4",
+    "statement_sha256": "3a7419b1633d7eda31fcfaf82b793ea78a02c2b8999abe42e1dbc39f8f280efc"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.ghz_udp_optimal_fidelity": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Theorem 3 of arXiv:2501.00327v1: `cos²(2Θ)` is the exact global minimum fidelity over all\nnormalized 4-qubit pure states sharing the 2-RDMs of `|ψ_GHZ(Θ)⟩`, attained by `|ϕ*_GHZ(Θ)⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem ghz_udp_optimal_fidelity : ∀ (Θ : ℝ),\n  IsLeast\n    {f |\n      ∃ φ,\n        QatlibQuantumMeasurement.Papers.GHZUnique25.IsNormalized φ ∧\n          (∀ (i j : Fin 4),\n              i ≠ j →\n                QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j φ =\n                  QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j\n                    (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ)) ∧\n            f =\n              QatlibQuantumMeasurement.Papers.GHZUnique25.pureFidelity\n                (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ) φ}\n    (Real.cos (2 * Θ) ^ 2)",
+    "statement_sha256": "88abf21122d22d559336e4c17ed96e032aca6fb30bc73247cec6faafd53fbfa7"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.innerProd_symState": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Inner product of two symmetric 4-qubit states reduces to the Euclidean inner product of\ntheir Dicke coefficients.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem innerProd_symState : ∀ (b c : Fin 5 → ℂ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.innerProd (QatlibQuantumMeasurement.Papers.GHZUnique25.symState b)\n      (QatlibQuantumMeasurement.Papers.GHZUnique25.symState c) =\n    ∑ k, star (b k) * c k",
+    "statement_sha256": "5aa8010659e588176df5fd4046aef42744c1fff74507ae3c02787542c0fb452b"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.isNormalized_ghzMinimizer": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "theorem isNormalized_ghzMinimizer : ∀ (Θ : ℝ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.IsNormalized (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzMinimizer Θ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem isNormalized_ghzMinimizer : ∀ (Θ : ℝ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.IsNormalized (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzMinimizer Θ)",
+    "statement_sha256": "2c17be88e3cec9187eec28a5d09088729232a3286a3951801920fa5c92a4e54a"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.isNormalized_ghzState": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "theorem isNormalized_ghzState : ∀ (Θ : ℝ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.IsNormalized (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem isNormalized_ghzState : ∀ (Θ : ℝ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.IsNormalized (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ)",
+    "statement_sha256": "88a23aadcaf20e072572329a4c537562be3c76e1cb6182628de6a1a3943826db"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.isNormalized_symState_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Normalization of a symmetric 4-qubit state (Eq. (B5)):\n`∑_x |ϕ(x)|² = 1 ↔ ∑_{k=0}^4 |b_k|² = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem isNormalized_symState_iff : ∀ (b : Fin 5 → ℂ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.IsNormalized (QatlibQuantumMeasurement.Papers.GHZUnique25.symState b) ↔\n    ∑ k, Complex.normSq (b k) = 1",
+    "statement_sha256": "fdbe93aca83bcbc6b723a23d6e6fd77b65e074bff308ce3e785813e4e9d1803f"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.partialTraceP_support_containment": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/RankReduction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.RankReduction",
+    "note": "Theorem 4 of arXiv:2501.00327v1: if `ρ` is a bipartite positive semidefinite operator on\n`H_P ⊗ H_Q` and `H` satisfies `ker ρ ⊆ ker H` (i.e. `H ∈ B(supp ρ)`), then its partial trace\n`Tr_P(H)` satisfies `ker(Tr_P(ρ)) ⊆ ker(Tr_P(H))` (i.e. `Tr_P(H) ∈ B(supp Tr_P(ρ))`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem partialTraceP_support_containment : ∀ {P : Type u_1} {Q : Type u_2} [inst : Fintype P] [DecidableEq P] [inst_2 : Fintype Q] [DecidableEq Q]\n  {ρ H : Matrix (P × Q) (P × Q) ℂ},\n  ρ.PosSemidef →\n    (∀ (w : P × Q → ℂ), ρ.mulVec w = 0 → H.mulVec w = 0) →\n      ∀ (v : Q → ℂ),\n        (QatlibQuantumMeasurement.Papers.GHZUnique25.partialTraceP ρ).mulVec v = 0 →\n          (QatlibQuantumMeasurement.Papers.GHZUnique25.partialTraceP H).mulVec v = 0",
+    "statement_sha256": "1cb98e95feb5f56e36b5dde38b24b74d49a95e1e970b7b948456009db62ee23c"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.pureFidelity_eq_norm_sq": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "theorem pureFidelity_eq_norm_sq : ∀ (ψ φ : QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis → ℂ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.pureFidelity ψ φ =\n    ‖QatlibQuantumMeasurement.Papers.GHZUnique25.innerProd ψ φ‖ ^ 2",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem pureFidelity_eq_norm_sq : ∀ (ψ φ : QatlibQuantumMeasurement.Papers.GHZUnique25.FourQubitBasis → ℂ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.pureFidelity ψ φ =\n    ‖QatlibQuantumMeasurement.Papers.GHZUnique25.innerProd ψ φ‖ ^ 2",
+    "statement_sha256": "eca83b45c3d0ed68e7c73170871c648dcf86b8ac5e1ba51d604accc20e633036"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.pureFidelity_ghzState_ghzMinimizer": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Exact fidelity between `|ψ_GHZ(Θ)⟩` and `|ϕ*_GHZ(Θ)⟩`:\n`‖⟨ψ_GHZ(Θ) | ϕ*_GHZ(Θ)⟩‖² = cos²(2Θ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem pureFidelity_ghzState_ghzMinimizer : ∀ (Θ : ℝ),\n  QatlibQuantumMeasurement.Papers.GHZUnique25.pureFidelity (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ)\n      (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzMinimizer Θ) =\n    Real.cos (2 * Θ) ^ 2",
+    "statement_sha256": "33cbf172855bac2aae68a2c570aced6fdd51402a08af0b17a1e6cfc327f590a9"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.pureProjector_isHermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/RankReduction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.RankReduction",
+    "note": "theorem pureProjector_isHermitian : ∀ {n : Type u_1} (ψ : n → ℂ), (QatlibQuantumMeasurement.Papers.GHZUnique25.pureProjector ψ).IsHermitian",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem pureProjector_isHermitian : ∀ {n : Type u_1} (ψ : n → ℂ), (QatlibQuantumMeasurement.Papers.GHZUnique25.pureProjector ψ).IsHermitian",
+    "statement_sha256": "c0f56ef5660190a9853ac940cba3a2991fcb1c481c2939112e632d39e6f23055"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.symState_same_twoRDM_eqB4": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Eq. (B4) of arXiv:2501.00327v1: two symmetric 4-qubit states `symState b` and `symState c`\nsharing the same 2-RDM on any pair `i ≠ j` satisfy all six explicit coefficient equations.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem symState_same_twoRDM_eqB4 : ∀ {b c : Fin 5 → ℂ} {i j : Fin 4},\n  i ≠ j →\n    QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j (QatlibQuantumMeasurement.Papers.GHZUnique25.symState b) =\n        QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j\n          (QatlibQuantumMeasurement.Papers.GHZUnique25.symState c) →\n      Complex.normSq (b 0) + 1 / 2 * Complex.normSq (b 1) + 1 / 6 * Complex.normSq (b 2) =\n          Complex.normSq (c 0) + 1 / 2 * Complex.normSq (c 1) + 1 / 6 * Complex.normSq (c 2) ∧\n        Complex.normSq (b 4) + 1 / 2 * Complex.normSq (b 3) + 1 / 6 * Complex.normSq (b 2) =\n            Complex.normSq (c 4) + 1 / 2 * Complex.normSq (c 3) + 1 / 6 * Complex.normSq (c 2) ∧\n          1 / 4 * Complex.normSq (b 1) + 1 / 4 * Complex.normSq (b 3) + 1 / 3 * Complex.normSq (b 2) =\n              1 / 4 * Complex.normSq (c 1) + 1 / 4 * Complex.normSq (c 3) + 1 / 3 * Complex.normSq (c 2) ∧\n            1 / 2 * star (b 1) * b 0 + (↑√6)⁻¹ * star (b 2) * b 1 + (2 * ↑√6)⁻¹ * star (b 3) * b 2 =\n                1 / 2 * star (c 1) * c 0 + (↑√6)⁻¹ * star (c 2) * c 1 + (2 * ↑√6)⁻¹ * star (c 3) * c 2 ∧\n              1 / 2 * star (b 4) * b 3 + (↑√6)⁻¹ * star (b 3) * b 2 + (2 * ↑√6)⁻¹ * star (b 2) * b 1 =\n                  1 / 2 * star (c 4) * c 3 + (↑√6)⁻¹ * star (c 3) * c 2 + (2 * ↑√6)⁻¹ * star (c 2) * c 1 ∧\n                (↑√6)⁻¹ * star (b 2) * b 0 + 1 / 2 * star (b 3) * b 1 + (↑√6)⁻¹ * star (b 4) * b 2 =\n                  (↑√6)⁻¹ * star (c 2) * c 0 + 1 / 2 * star (c 3) * c 1 + (↑√6)⁻¹ * star (c 4) * c 2",
+    "statement_sha256": "5b47b4311892cff3f5acc3fabc7fd410a584f06baf88d2a8c1a5ecd9aa1ee300"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM_ghzMinimizer_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "`|ϕ*_GHZ(Θ)⟩` shares every 2-RDM with `|ψ_GHZ(Θ)⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem twoRDM_ghzMinimizer_eq : ∀ (Θ : ℝ) {i j : Fin 4},\n  i ≠ j →\n    QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j\n        (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzMinimizer Θ) =\n      QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ)",
+    "statement_sha256": "ba95a055d81ddef9a4db1211153d6587b79a59ade16ff620358148b10f316065"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM_ghzState": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Every 2-RDM of `|ψ_GHZ(Θ)⟩` is diagonal with entries `(sin²Θ, 0, 0, cos²Θ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem twoRDM_ghzState : ∀ (Θ : ℝ) {i j : Fin 4},\n  i ≠ j →\n    QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j (QatlibQuantumMeasurement.Papers.GHZUnique25.ghzState Θ) =\n      fun p q =>\n      if p = (false, false) ∧ q = (false, false) then ↑(Real.sin Θ ^ 2)\n      else if p = (true, true) ∧ q = (true, true) then ↑(Real.cos Θ ^ 2) else 0",
+    "statement_sha256": "cc5c2c5a97c35ceb6eceec944ccefb049d3d98adcd16059f2007c7948088baf7"
+  },
+  "QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM_symState_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals",
+    "note": "Every 2-RDM of a symmetric 4-qubit state `|ϕ⟩ = ∑ b_k |ω_k⟩` equals `symTwoRDM b`,\nindependently of which distinct qubit pair `(i, j)` is kept.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GHZUnique25"
+      }
+    ],
+    "statement": "theorem twoRDM_symState_eq : ∀ (b : Fin 5 → ℂ) {i j : Fin 4},\n  i ≠ j →\n    QatlibQuantumMeasurement.Papers.GHZUnique25.twoRDM i j (QatlibQuantumMeasurement.Papers.GHZUnique25.symState b) =\n      QatlibQuantumMeasurement.Papers.GHZUnique25.symTwoRDM b",
+    "statement_sha256": "9917961c213e3e8c97f4ae9b8adcb241fe37fdc48320cc1158d3691a9953706f"
   },
   "QatlibQuantumMeasurement.Papers.GaussJam26.average_trace_inverse_covariance_sum": {
     "file": "QatlibQuantumMeasurement/Papers/GaussJam26/PoissonTrace.lean",
@@ -48004,6 +48772,422 @@
     "statement": "theorem traceDistance_sq_eq_pureInfidelity : ∀ {ov : ℝ},\n  0 ≤ QatlibQuantumMeasurement.Papers.PureNoRegret24.pureInfidelity ov →\n    QatlibQuantumMeasurement.Papers.PureNoRegret24.traceDistance ov ^ 2 =\n      QatlibQuantumMeasurement.Papers.PureNoRegret24.pureInfidelity ov",
     "statement_sha256": "20ea5737f88347ebd664de22c4e218ba8e9b92703fcb404facc60573bbea8c57"
   },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_tensor": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Unified Theorem 1(i) of arXiv:2308.11089v1: if `ρ_A` and `ρ_B` are `k`-UDA on disjoint\nsystems and at least one factor is pure, then `ρ_A ⊗ ρ_B` is `k`-UDA.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem additivity_tensor : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : DecidableEq ι₁] [inst_2 : Fintype ι₂]\n  [inst_3 : DecidableEq ι₂] {α : ι₁ → Type u} [inst_4 : (i : ι₁) → Fintype (α i)]\n  [inst_5 : (i : ι₁) → DecidableEq (α i)] {β : ι₂ → Type u} [inst_6 : (j : ι₂) → Fintype (β j)]\n  [inst_7 : (j : ι₂) → DecidableEq (β j)] {k : ℕ}\n  {ρA :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ}\n  {ρB :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β) ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k ρA →\n    QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k ρB →\n      QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState ρA ∨\n          QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState ρB →\n        QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k\n          (QatlibQuantumMeasurement.Papers.PureUDA23.disjointTensor ρA ρB)",
+    "statement_sha256": "d91f75d28ec690905b74b69a9fad98b86b2900522c03d8dad4561088b0d75caf"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_tensor_left_pure": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Theorem 1(i) of arXiv:2308.11089v1 (left factor pure): if `ρ_A` and `ρ_B` are `k`-UDA on\ndisjoint party sets `ι₁` and `ι₂`, and `ρ_A` is pure, then `ρ_A ⊗ ρ_B` is `k`-UDA on `ι₁ ⊕ ι₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem additivity_tensor_left_pure : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : DecidableEq ι₁] [inst_2 : Fintype ι₂]\n  [inst_3 : DecidableEq ι₂] {α : ι₁ → Type u} [inst_4 : (i : ι₁) → Fintype (α i)]\n  [inst_5 : (i : ι₁) → DecidableEq (α i)] {β : ι₂ → Type u} [inst_6 : (j : ι₂) → Fintype (β j)]\n  [inst_7 : (j : ι₂) → DecidableEq (β j)] {k : ℕ}\n  {ρA :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ}\n  {ρB :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β) ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k ρA →\n    QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k ρB →\n      QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState ρA →\n        QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k\n          (QatlibQuantumMeasurement.Papers.PureUDA23.disjointTensor ρA ρB)",
+    "statement_sha256": "37e651c1773b0cbe1b5faeebf1cbbb573722deb7d13ea5c6b0069bae88adca20"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_tensor_max": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Corollary 1(i) of arXiv:2308.11089v1: if `ρ_A` is `k₁`-UDA with `k₁ ≤ |ι₁|`, `ρ_B` is\n`k₂`-UDA with `k₂ ≤ |ι₂|`, and at least one factor is pure, then `ρ_A ⊗ ρ_B` is\n`(max k₁ k₂)`-UDA on `ι₁ ⊕ ι₂` (including when `max k₁ k₂` exceeds one factor's party count).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem additivity_tensor_max : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : DecidableEq ι₁] [inst_2 : Fintype ι₂]\n  [inst_3 : DecidableEq ι₂] {α : ι₁ → Type u} [inst_4 : (i : ι₁) → Fintype (α i)]\n  [inst_5 : (i : ι₁) → DecidableEq (α i)] {β : ι₂ → Type u} [inst_6 : (j : ι₂) → Fintype (β j)]\n  [inst_7 : (j : ι₂) → DecidableEq (β j)] {k₁ k₂ : ℕ},\n  k₁ ≤ Fintype.card ι₁ →\n    k₂ ≤ Fintype.card ι₂ →\n      ∀\n        {ρA :\n          Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n            (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ}\n        {ρB :\n          Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β)\n            (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β) ℂ},\n        QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k₁ ρA →\n          QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k₂ ρB →\n            QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState ρA ∨\n                QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState ρB →\n              QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA (max k₁ k₂)\n                (QatlibQuantumMeasurement.Papers.PureUDA23.disjointTensor ρA ρB)",
+    "statement_sha256": "8446eb5da906998e821b875c08d6894ae8988548942a737497d654c87a5b4b4b"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.additivity_tensor_right_pure": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Theorem 1(i) of arXiv:2308.11089v1 (right factor pure): if `ρ_A` and `ρ_B` are `k`-UDA on\ndisjoint party sets `ι₁` and `ι₂`, and `ρ_B` is pure, then `ρ_A ⊗ ρ_B` is `k`-UDA on `ι₁ ⊕ ι₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem additivity_tensor_right_pure : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : DecidableEq ι₁] [inst_2 : Fintype ι₂]\n  [inst_3 : DecidableEq ι₂] {α : ι₁ → Type u} [inst_4 : (i : ι₁) → Fintype (α i)]\n  [inst_5 : (i : ι₁) → DecidableEq (α i)] {β : ι₂ → Type u} [inst_6 : (j : ι₂) → Fintype (β j)]\n  [inst_7 : (j : ι₂) → DecidableEq (β j)] {k : ℕ}\n  {ρA :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ}\n  {ρB :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis β) ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k ρA →\n    QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k ρB →\n      QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState ρB →\n        QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k\n          (QatlibQuantumMeasurement.Papers.PureUDA23.disjointTensor ρA ρB)",
+    "statement_sha256": "4400dd9f058d39335fe5a2a7db8a3e3b93af091449278dd5cda18371418c64d8"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.isDensityState_kronecker": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "The Kronecker product of two density states is a density state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem isDensityState_kronecker : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype B]\n  [inst_3 : DecidableEq B] {ρ : Matrix A A ℂ} {σ : Matrix B B ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.IsDensityState ρ →\n    QatlibQuantumMeasurement.Papers.PureUDA23.IsDensityState σ →\n      QatlibQuantumMeasurement.Papers.PureUDA23.IsDensityState (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρ σ)",
+    "statement_sha256": "7836662882ab2083a641a967881b14554c9b21334fdd3baf15beec01041b8b20"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.isDensityState_of_isPureState": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Every pure state is a density state (`PosSemidef` and unit trace).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem isDensityState_of_isPureState : ∀ {κ : Type u_1} [inst : Fintype κ] [inst_1 : DecidableEq κ] {ρ : Matrix κ κ ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState ρ → QatlibQuantumMeasurement.Papers.PureUDA23.IsDensityState ρ",
+    "statement_sha256": "e3af652db4ad0359874db485dfb567969bcd4b641c4d1d49584cc4a93a5f9b52"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.isDensityState_partialTraceLeft": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "`partialTraceLeft` sends density states to density states.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem isDensityState_partialTraceLeft : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype B]\n  [inst_3 : DecidableEq B] {ρ : Matrix (A × B) (A × B) ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.IsDensityState ρ →\n    QatlibQuantumMeasurement.Papers.PureUDA23.IsDensityState\n      (QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceLeft ρ)",
+    "statement_sha256": "afc5cfd3b45f646d6de125f499d9ba1308dd814d09faa7be9fdc127f99c04bb8"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.isDensityState_partialTraceRight": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "`partialTraceRight` sends density states to density states.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem isDensityState_partialTraceRight : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype B]\n  [inst_3 : DecidableEq B] {ρ : Matrix (A × B) (A × B) ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.IsDensityState ρ →\n    QatlibQuantumMeasurement.Papers.PureUDA23.IsDensityState\n      (QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceRight ρ)",
+    "statement_sha256": "d8f9c5ce6500fb4261eb0f184b62141ece2ed8fd9d700a4040fc76781fd6b115"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.isDensityState_reducedState": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Reduced states of density operators are density operators.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem isDensityState_reducedState : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {α : ι → Type u_2} [inst_2 : (i : ι) → Fintype (α i)]\n  [inst_3 : (i : ι) → DecidableEq (α i)] (S : Finset ι)\n  {ρ :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.IsDensityState ρ →\n    QatlibQuantumMeasurement.Papers.PureUDA23.IsDensityState\n      (QatlibQuantumMeasurement.Papers.PureUDA23.reducedState S ρ)",
+    "statement_sha256": "c616e1cd3c3a4c51eafb6f394efd9ae4afb4b559e6b37cc9756c8060695f5de4"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDA_lu_equiv": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Lemma 1 of arXiv:2308.11089v1: local-unitary equivalence preserves `k`-UDA for arbitrary\n(pure or mixed) states.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem isKUDA_lu_equiv : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {α : ι → Type u_2} [inst_2 : (i : ι) → Fintype (α i)]\n  [inst_3 : (i : ι) → DecidableEq (α i)] {k : ℕ}\n  {ρ :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k ρ →\n    ∀ (U : (i : ι) → Matrix (α i) (α i) ℂ),\n      (∀ (i : ι), U i * (U i).conjTranspose = 1) →\n        (∀ (i : ι), (U i).conjTranspose * U i = 1) →\n          QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k\n            (QatlibQuantumMeasurement.Papers.PureUDA23.localUnitary U * ρ *\n              (QatlibQuantumMeasurement.Papers.PureUDA23.localUnitary U).conjTranspose)",
+    "statement_sha256": "9ed430cd183a4a9fa81b3f30fc2144bdba3b9fd3c3340e934f94a3125d9fd632"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDA_of_le": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Iterated Lemma 2: if `ρ` is `k₁`-UDA and `k₁ ≤ k₂ ≤ |ι|`, then `ρ` is `k₂`-UDA.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem isKUDA_of_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {α : ι → Type u_2} [inst_2 : (i : ι) → Fintype (α i)]\n  [inst_3 : (i : ι) → DecidableEq (α i)] {k₁ k₂ : ℕ},\n  k₁ ≤ k₂ →\n    k₂ ≤ Fintype.card ι →\n      ∀\n        {ρ :\n          Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n            (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ},\n        QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k₁ ρ → QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k₂ ρ",
+    "statement_sha256": "1c5b4d25273eabb91fa8d94fc16bb3bbd95362922a46564ed6f87a64f80db099"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDA_succ": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Lemma 2 of arXiv:2308.11089v1 (exact range `k + 1 ≤ |ι|`): if `ρ` is `k`-UDA and\n`k + 1 ≤ |ι|`, then `ρ` is `(k + 1)`-UDA.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem isKUDA_succ : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {α : ι → Type u_2} [inst_2 : (i : ι) → Fintype (α i)]\n  [inst_3 : (i : ι) → DecidableEq (α i)] {k : ℕ},\n  k + 1 ≤ Fintype.card ι →\n    ∀\n      {ρ :\n        Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n          (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ},\n      QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k ρ → QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA (k + 1) ρ",
+    "statement_sha256": "d00dfd74395c7343f64a731ba33ebe1aca8b66de78764716f6ee592b07e172d6"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.isKUDP_of_isKUDA": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Every pure `k`-UDA state is `k`-UDP (Sec. II of arXiv:2308.11089v1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem isKUDP_of_isKUDA : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {α : ι → Type u_2} [inst_2 : (i : ι) → Fintype (α i)]\n  [inst_3 : (i : ι) → DecidableEq (α i)] {k : ℕ}\n  {ρ :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.IsPureState ρ →\n    QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k ρ → QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDP k ρ",
+    "statement_sha256": "5cb637ef1bfb567995328d280a8f820a74f3ac0b6c6a1773fb6b486ecc3140bf"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.ketBra_posSemidef": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Every rank-one outer product `|ψ⟩⟨ψ|` is positive semidefinite.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem ketBra_posSemidef : ∀ {κ : Type u_1} [Fintype κ] (ψ : κ → ℂ), (QatlibQuantumMeasurement.Papers.PureUDA23.ketBra ψ).PosSemidef",
+    "statement_sha256": "ed29c3ebd43ed5b8b6e4ca440f802a7dcf8b281aa143592a15fcecdde166acce"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.le_card_of_isKUDA": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Effective range of `k`: if the global Hilbert space admits two distinct density states, then\nany `k`-UDA state must satisfy `k ≤ |ι|` (otherwise the `k`-marginal condition is vacuous).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem le_card_of_isKUDA : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {α : ι → Type u_2} [inst_2 : (i : ι) → Fintype (α i)]\n  [inst_3 : (i : ι) → DecidableEq (α i)] {k : ℕ}\n  {ρ :\n    Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.IsKUDA k ρ →\n    (∃ σ, QatlibQuantumMeasurement.Papers.PureUDA23.IsDensityState σ ∧ σ ≠ ρ) → k ≤ Fintype.card ι",
+    "statement_sha256": "7345f373cd512ae5516cef31babb642449e1bd2d3169459991cbf4428da8e2e3"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceLeft_kronecker": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Partial trace over the left factor recovers the right factor when `Tr(ρ) = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem partialTraceLeft_kronecker : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] {ρ : Matrix A A ℂ},\n  ρ.trace = 1 →\n    ∀ (σ : Matrix B B ℂ),\n      QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceLeft (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρ σ) = σ",
+    "statement_sha256": "53464d537673708cc467e45e4461f60dfeb524b249e81bfc091a49bd7b1b001e"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceRight_kronecker": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Partial trace over the right factor recovers the left factor when `Tr(σ) = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem partialTraceRight_kronecker : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype B] (ρ : Matrix A A ℂ) {σ : Matrix B B ℂ},\n  σ.trace = 1 →\n    QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceRight (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ρ σ) = ρ",
+    "statement_sha256": "edd8b46a1038df11f1190c122157369dbd25b88382aa7c2f1d2672573bcc8029"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.posSemidef_partialTraceLeft": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "`partialTraceLeft` preserves positive semidefiniteness.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem posSemidef_partialTraceLeft : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [Fintype B] {ρ : Matrix (A × B) (A × B) ℂ},\n  ρ.PosSemidef → (QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceLeft ρ).PosSemidef",
+    "statement_sha256": "beb7440f323716bd19b31ab35fff24fa4bc49a6f342f8d62c7f6c81da07cafe7"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.posSemidef_partialTraceRight": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "`partialTraceRight` preserves positive semidefiniteness.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem posSemidef_partialTraceRight : ∀ {A : Type u_1} {B : Type u_2} [Fintype A] [inst : Fintype B] {ρ : Matrix (A × B) (A × B) ℂ},\n  ρ.PosSemidef → (QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceRight ρ).PosSemidef",
+    "statement_sha256": "69339a2979c6d3d3b4f523ee535153c8bce732409fda88942db0d516a624d3a6"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.pure_marginal_factorizes_left": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Lemma 3(i) of arXiv:2308.11089v1 (left marginal pure): if a bipartite positive semidefinite\noperator `ρ` has pure left reduced state `Tr_B(ρ) = |ψ⟩⟨ψ|` with `⟨ψ|ψ⟩ = 1`, then `ρ`\nfactorizes uniquely as `|ψ⟩⟨ψ| ⊗ Tr_A(ρ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem pure_marginal_factorizes_left : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [DecidableEq A] [inst_2 : Fintype B] [DecidableEq B]\n  {ρ : Matrix (A × B) (A × B) ℂ},\n  ρ.PosSemidef →\n    ∀ {ψ : A → ℂ},\n      ∑ a, star (ψ a) * ψ a = 1 →\n        QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceRight ρ =\n            QatlibQuantumMeasurement.Papers.PureUDA23.ketBra ψ →\n          ρ =\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibQuantumMeasurement.Papers.PureUDA23.ketBra ψ)\n              (QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceLeft ρ)",
+    "statement_sha256": "6442cbc00f6c4727160387d1a6a305b2f34f5331f134fe2ed6fde6863ccba52f"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.pure_marginal_factorizes_right": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Symmetric Lemma 3(i) (right marginal pure): if `Tr_A(ρ) = |φ⟩⟨φ|` with `⟨φ|φ⟩ = 1`, then\n`ρ = Tr_B(ρ) ⊗ |φ⟩⟨φ|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem pure_marginal_factorizes_right : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [DecidableEq A] [inst_2 : Fintype B] [DecidableEq B]\n  {ρ : Matrix (A × B) (A × B) ℂ},\n  ρ.PosSemidef →\n    ∀ {φ : B → ℂ},\n      ∑ b, star (φ b) * φ b = 1 →\n        QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceLeft ρ =\n            QatlibQuantumMeasurement.Papers.PureUDA23.ketBra φ →\n          ρ =\n            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceRight ρ)\n              (QatlibQuantumMeasurement.Papers.PureUDA23.ketBra φ)",
+    "statement_sha256": "2f3b6ad040f1e6e5e803814eb80c9d2d50fa3a44852efcce40f47656333157f4"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.reducedState_eq_of_subset": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Partial-trace transitivity: if two global states share the same reduced state on `S`, they\nalso share the same reduced state on every subset `T ⊆ S`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem reducedState_eq_of_subset : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {α : ι → Type u_2} [inst_2 : (i : ι) → Fintype (α i)]\n  [inst_3 : (i : ι) → DecidableEq (α i)] {T S : Finset ι},\n  T ⊆ S →\n    ∀\n      {σ ρ :\n        Matrix (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α)\n          (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis α) ℂ},\n      QatlibQuantumMeasurement.Papers.PureUDA23.reducedState S σ =\n          QatlibQuantumMeasurement.Papers.PureUDA23.reducedState S ρ →\n        QatlibQuantumMeasurement.Papers.PureUDA23.reducedState T σ =\n          QatlibQuantumMeasurement.Papers.PureUDA23.reducedState T ρ",
+    "statement_sha256": "0f6f6084c8f5ad95dd81d1fd073ae6c8335ea836bc5a4633d5123fdd5ee3ba82"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.reducedState_leftReduction_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Partial-trace compatibility for a left-subsystem marginal `S ⊆ ι₁` embedded as\n`S.map inl ⊆ ι₁ ⊕ ι₂` (Eq. (9) of arXiv:2308.11089v1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem reducedState_leftReduction_eq : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : DecidableEq ι₁] [inst_2 : Fintype ι₂]\n  [inst_3 : DecidableEq ι₂] {α : ι₁ → Type u} [inst_4 : (i : ι₁) → Fintype (α i)]\n  [inst_5 : (i : ι₁) → DecidableEq (α i)] {β : ι₂ → Type u} [inst_6 : (j : ι₂) → Fintype (β j)]\n  [inst_7 : (j : ι₂) → DecidableEq (β j)] (S : Finset ι₁)\n  {σ ρ :\n    Matrix\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis\n        (QatlibQuantumMeasurement.Papers.PureUDA23.sumLocalBasis α β))\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis\n        (QatlibQuantumMeasurement.Papers.PureUDA23.sumLocalBasis α β))\n      ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.reducedState (Finset.map Function.Embedding.inl S) σ =\n      QatlibQuantumMeasurement.Papers.PureUDA23.reducedState (Finset.map Function.Embedding.inl S) ρ →\n    QatlibQuantumMeasurement.Papers.PureUDA23.reducedState S\n        (QatlibQuantumMeasurement.Papers.PureUDA23.leftReduction σ) =\n      QatlibQuantumMeasurement.Papers.PureUDA23.reducedState S\n        (QatlibQuantumMeasurement.Papers.PureUDA23.leftReduction ρ)",
+    "statement_sha256": "e5656050631676961fc19388ef665a3c088e39388371510beb8ca9c13a9daf33"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.reducedState_rightReduction_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "Partial-trace compatibility for a right-subsystem marginal `T ⊆ ι₂` embedded as\n`T.map inr ⊆ ι₁ ⊕ ι₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem reducedState_rightReduction_eq : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : DecidableEq ι₁] [inst_2 : Fintype ι₂]\n  [inst_3 : DecidableEq ι₂] {α : ι₁ → Type u} [inst_4 : (i : ι₁) → Fintype (α i)]\n  [inst_5 : (i : ι₁) → DecidableEq (α i)] {β : ι₂ → Type u} [inst_6 : (j : ι₂) → Fintype (β j)]\n  [inst_7 : (j : ι₂) → DecidableEq (β j)] (T : Finset ι₂)\n  {σ ρ :\n    Matrix\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis\n        (QatlibQuantumMeasurement.Papers.PureUDA23.sumLocalBasis α β))\n      (QatlibQuantumMeasurement.Papers.PureUDA23.MultiBasis\n        (QatlibQuantumMeasurement.Papers.PureUDA23.sumLocalBasis α β))\n      ℂ},\n  QatlibQuantumMeasurement.Papers.PureUDA23.reducedState (Finset.map Function.Embedding.inr T) σ =\n      QatlibQuantumMeasurement.Papers.PureUDA23.reducedState (Finset.map Function.Embedding.inr T) ρ →\n    QatlibQuantumMeasurement.Papers.PureUDA23.reducedState T\n        (QatlibQuantumMeasurement.Papers.PureUDA23.rightReduction σ) =\n      QatlibQuantumMeasurement.Papers.PureUDA23.reducedState T\n        (QatlibQuantumMeasurement.Papers.PureUDA23.rightReduction ρ)",
+    "statement_sha256": "917a8e55969d6eb1aa3f5f9e6dec5dcc792efb1204432387f158e09555d01516"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.trace_partialTraceLeft": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "`partialTraceLeft` preserves full trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem trace_partialTraceLeft : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] (ρ : Matrix (A × B) (A × B) ℂ),\n  (QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceLeft ρ).trace = ρ.trace",
+    "statement_sha256": "b6778a7706e7c96ae0d6524a8aa50adef8a5b6a82cfcf3e12c8a42f735f83f7e"
+  },
+  "QatlibQuantumMeasurement.Papers.PureUDA23.trace_partialTraceRight": {
+    "file": "QatlibQuantumMeasurement/Papers/PureUDA23/ProductUDA.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PureUDA23.ProductUDA",
+    "note": "`partialTraceRight` preserves full trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PureUDA23"
+      }
+    ],
+    "statement": "theorem trace_partialTraceRight : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] (ρ : Matrix (A × B) (A × B) ℂ),\n  (QatlibQuantumMeasurement.Papers.PureUDA23.partialTraceRight ρ).trace = ρ.trace",
+    "statement_sha256": "066d3295644b194566d42cc75cf5870603f1fc80a4462c52bcbd28197a26567e"
+  },
   "QatlibQuantumMeasurement.Papers.PurifyRate26.expected_purityDefect_le": {
     "file": "QatlibQuantumMeasurement/Papers/PurifyRate26/PurityDefect.lean",
     "module": "QatlibQuantumMeasurement.Papers.PurifyRate26.PurityDefect",
@@ -60816,6 +62000,406 @@
     ],
     "statement": "theorem snapshot_trace : ∀ (d : ℕ) (φ : Fin d → ℂ),\n  (QatlibQuantumMeasurement.Papers.StructShadow25.rankOne φ).trace = 1 →\n    (QatlibQuantumMeasurement.Papers.StructShadow25.snapshot d φ).trace = 1",
     "statement_sha256": "32294f7b69912d8a9befc5f16aede61f4ffe8afc8eec93cacfd201c19c1b5582"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams.det_eq_one": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Symplectic preservation identity `μ_S² - ‖ν_S‖² = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem det_eq_one : ∀ (self : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams), self.μS ^ 2 - ‖self.νS‖ ^ 2 = 1",
+    "statement_sha256": "4f662c1e1a8863fc4ec633b7601200cdf8be405a8e9a38ff76babd88b9fb518d"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.TwoModeSqueezeParams.det_eq_one": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Symplectic preservation identity `μ_T² - ν_T² = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem det_eq_one : ∀ (self : QatlibQuantumMeasurement.Papers.Subcycle23.TwoModeSqueezeParams), self.μT ^ 2 - self.νT ^ 2 = 1",
+    "statement_sha256": "405be594cc6bd231a498fbe3bd336492255cbf94562d2a1f9c2b499c3f0bbe9a"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.appendixA_arg_cancel": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Algebraic cancellation in Eq. (A10): substituting `β_TH = -(ν_T / μ_T) β̃_SA*` combines\nthe two SA displacement arguments `(-μ_T β̃_SA)` and `(-ν_T β_TH*)` into `-(1 / μ_T) β̃_SA`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem appendixA_arg_cancel : ∀ (pT : QatlibQuantumMeasurement.Papers.Subcycle23.TwoModeSqueezeParams),\n  pT.μT ≠ 0 →\n    ∀ (βtilde : ℂ),\n      have βTH := -↑(pT.νT / pT.μT) * star βtilde;\n      -↑pT.μT * βtilde + -↑pT.νT * star βTH = -((↑pT.μT)⁻¹ * βtilde)",
+    "statement_sha256": "a95e3adf5c4b9a0699e907ba939aac2499d1e0e8e71b924d1d3d5a4f419caaa7"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.appendixA_integral_reduction": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Appendix A, Eq. (A10) rescaling step: the factor `μ_T^{-2}` from the delta-function trace\nEq. (A9) cancels the Jacobian `μ_T²` of `β̃_SA = μ_T β`, yielding Eq. (A11).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem appendixA_integral_reduction : ∀ (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams)\n  (pT : QatlibQuantumMeasurement.Papers.Subcycle23.TwoModeSqueezeParams),\n  0 < pT.μT →\n    ∀ (χTM : ℂ × ℂ → ℂ) (F : ℂ → ℂ),\n      (↑Real.pi * ↑pT.μT ^ 2)⁻¹ *\n          ∫ (βtilde : ℂ),\n            χTM (QatlibQuantumMeasurement.Papers.Subcycle23.squeezeArg pS βtilde, -↑(pT.νT / pT.μT) * star βtilde) *\n              F (-((↑pT.μT)⁻¹ * βtilde)) =\n        (↑Real.pi)⁻¹ * ∫ (β : ℂ), χTM (QatlibQuantumMeasurement.Papers.Subcycle23.reducedArg pS pT β) * F (-β)",
+    "statement_sha256": "ec5bd29412ccbd51db6138e87afb48958d0e8a3fc4dcccc1d2ec625c0a92c27d"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.chiSA_zero_squeezing": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Zero-squeezing degeneration of Eq. (A11): when `ζ_S = 0` and `ζ_T = 0`, `χ_SA(β) = χ_TM(β, 0)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem chiSA_zero_squeezing : ∀ (χTM : ℂ × ℂ → ℂ) (β : ℂ),\n  QatlibQuantumMeasurement.Papers.Subcycle23.chiSA QatlibQuantumMeasurement.Papers.Subcycle23.zeroSingleSqueeze\n      QatlibQuantumMeasurement.Papers.Subcycle23.zeroTwoModeSqueeze χTM β =\n    χTM (β, 0)",
+    "statement_sha256": "a575acee6337c6cd14e7c264dad858e156c2ef2a1e2fb5431a3c4c28f56b1cd6"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.conj_ST_aSA": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Combined Heisenberg-picture Bogoliubov action of `S T` on `a_SA` (Eqs. (21), (24)):\n`S T a_SA T† S† = (μ_T μ_S) a_SA + (μ_T ν_S) a_SA† + ν_T a_TH†`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem conj_ST_aSA : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A]\n  (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams)\n  (pT : QatlibQuantumMeasurement.Papers.Subcycle23.TwoModeSqueezeParams) {S T aSA aTH : A},\n  S * aSA * star S = ↑pS.μS • aSA + pS.νS • star aSA →\n    S * aTH * star S = aTH →\n      T * aSA * star T = ↑pT.μT • aSA + ↑pT.νT • star aTH →\n        S * T * aSA * star T * star S = ↑(pT.μT * pS.μS) • aSA + (↑pT.μT * pS.νS) • star aSA + ↑pT.νT • star aTH",
+    "statement_sha256": "41d0ccad6e5ac048fdc88baca468327a353b07469119fea06277e91ecb4a3ac1"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.conj_ST_dispGen_SA": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Combined Heisenberg-picture Bogoliubov conjugation of the SA displacement generator\n(underlying Eq. (37) and Eq. (A11)):\n`S T X_SA(β) T† S† = X_SA(μ_T(μ_S β - ν_S β*)) + X_TH(-ν_T β*)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem conj_ST_dispGen_SA : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]\n  (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams)\n  (pT : QatlibQuantumMeasurement.Papers.Subcycle23.TwoModeSqueezeParams) {S T aSA aTH : A},\n  S * aSA * star S = ↑pS.μS • aSA + pS.νS • star aSA →\n    S * aTH * star S = aTH →\n      T * aSA * star T = ↑pT.μT • aSA + ↑pT.νT • star aTH →\n        ∀ (β : ℂ),\n          S * T * QatlibQuantumMeasurement.Papers.Subcycle23.dispGen aSA β * star T * star S =\n            QatlibQuantumMeasurement.Papers.Subcycle23.dispGen aSA\n                (QatlibQuantumMeasurement.Papers.Subcycle23.reducedArg pS pT β).1 +\n              QatlibQuantumMeasurement.Papers.Subcycle23.dispGen aTH\n                (QatlibQuantumMeasurement.Papers.Subcycle23.reducedArg pS pT β).2",
+    "statement_sha256": "7dcae7d80366605c4e7f1aaca65e9436020a111b0e3c91f62a2901ad7353cefe"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.conj_S_dispGen_SA": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Single-mode squeezing conjugation of the displacement generator in the forward direction:\n`S X_SA(β) S† = X_SA(μ_S β - ν_S β*)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem conj_S_dispGen_SA : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]\n  (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams) {S aSA : A},\n  S * aSA * star S = ↑pS.μS • aSA + pS.νS • star aSA →\n    ∀ (β : ℂ),\n      S * QatlibQuantumMeasurement.Papers.Subcycle23.dispGen aSA β * star S =\n        QatlibQuantumMeasurement.Papers.Subcycle23.dispGen aSA\n          (QatlibQuantumMeasurement.Papers.Subcycle23.squeezeArg pS β)",
+    "statement_sha256": "49a321d1233651382968ecd03c1a195dcb1aa2c2996215741886132255a3d7eb"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.conj_S_inv_dispGen_SA": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Single-mode inverse squeezing conjugation of the displacement generator:\n`S† X_SA(β) S = X_SA(μ_S β + ν_S β*)` (note the sign relative to printed Eq. (A5), which\nmatches the inverse substitution `β_SA = μ_S β̃_SA - ν_S β̃_SA*` in Eq. (A6)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem conj_S_inv_dispGen_SA : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]\n  (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams) {S aSA : A},\n  S * star S = 1 →\n    star S * S = 1 →\n      S * aSA * star S = ↑pS.μS • aSA + pS.νS • star aSA →\n        ∀ (β : ℂ),\n          star S * QatlibQuantumMeasurement.Papers.Subcycle23.dispGen aSA β * S =\n            QatlibQuantumMeasurement.Papers.Subcycle23.dispGen aSA\n              (QatlibQuantumMeasurement.Papers.Subcycle23.squeezeArgInv pS β)",
+    "statement_sha256": "696e1704f1d35b308604204de682f1d2ff7c6b1b4bcf50940a2a2742f17a90e4"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.conj_T_inv_dispGen_SA": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Two-mode inverse squeezing conjugation of the SA displacement generator (Eq. (A8)):\n`T† X_SA(β) T = X_SA(μ_T β) + X_TH(ν_T β*)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem conj_T_inv_dispGen_SA : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]\n  (pT : QatlibQuantumMeasurement.Papers.Subcycle23.TwoModeSqueezeParams) {T aSA aTH : A},\n  star T * T = 1 →\n    T * aSA * star T = ↑pT.μT • aSA + ↑pT.νT • star aTH →\n      T * aTH * star T = ↑pT.μT • aTH + ↑pT.νT • star aSA →\n        ∀ (β : ℂ),\n          star T * QatlibQuantumMeasurement.Papers.Subcycle23.dispGen aSA β * T =\n            QatlibQuantumMeasurement.Papers.Subcycle23.dispGen aSA (↑pT.μT * β) +\n              QatlibQuantumMeasurement.Papers.Subcycle23.dispGen aTH (↑pT.νT * star β)",
+    "statement_sha256": "953414763a1073eadf9fcb0633571844d1411c73d0698b591d9b34e038f69a2d"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.conj_T_inv_dispGen_TH": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Two-mode inverse squeezing conjugation of the TH displacement generator (Eq. (A7)):\n`T† X_TH(γ) T = X_TH(μ_T γ) + X_SA(ν_T γ*)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem conj_T_inv_dispGen_TH : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]\n  (pT : QatlibQuantumMeasurement.Papers.Subcycle23.TwoModeSqueezeParams) {T aSA aTH : A},\n  star T * T = 1 →\n    T * aSA * star T = ↑pT.μT • aSA + ↑pT.νT • star aTH →\n      T * aTH * star T = ↑pT.μT • aTH + ↑pT.νT • star aSA →\n        ∀ (γ : ℂ),\n          star T * QatlibQuantumMeasurement.Papers.Subcycle23.dispGen aTH γ * T =\n            QatlibQuantumMeasurement.Papers.Subcycle23.dispGen aTH (↑pT.μT * γ) +\n              QatlibQuantumMeasurement.Papers.Subcycle23.dispGen aSA (↑pT.νT * star γ)",
+    "statement_sha256": "903200a9fdd6ed2842ffad05d513c65e190c81db95132d452e2e0e26a8ca2189"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.det_squeezeLinearMap": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "`squeezeArg` has real Jacobian determinant `det[D β̃_SA] = μ_S² - ‖ν_S‖² = 1` (Eqs. (A5)–(A6)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem det_squeezeLinearMap : ∀ (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams),\n  LinearMap.det (QatlibQuantumMeasurement.Papers.Subcycle23.squeezeLinearMap pS) = 1",
+    "statement_sha256": "0c2b4d34d3ee57271f00c9cb021daa5c03e96d6b56cc6b7f3253036ecc0b708d"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.eq25_26_identities": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "The paper's explicit single-mode and two-mode squeezing amplitudes from `(θ, θ_⊥, Φ_⊥)` in\nEqs. (25)–(26): `μ_T μ_S = cosh θ`, `μ_T² - ν_T² = 1`, and `μ_S² - ‖ν_S‖² = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem eq25_26_identities : ∀ (θ θperp Φperp : ℝ),\n  have u := Real.cosh θ ^ 2 - Real.sinh θ ^ 2 * Real.sin θperp ^ 2;\n  have μT := √u;\n  have νT := Real.sinh θ * Real.cos θperp;\n  have μS := Real.cosh θ / μT;\n  have νS := Complex.exp (Complex.I * ↑Φperp) * ↑(Real.sinh θ * Real.sin θperp / μT);\n  0 < u ∧ μT * μS = Real.cosh θ ∧ μT ^ 2 - νT ^ 2 = 1 ∧ μS ^ 2 - ‖νS‖ ^ 2 = 1",
+    "statement_sha256": "08a607f918206ff31d335de1a8247b9f381522661d5a296645a9b4050132f170"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.integrable_quasiprob_integrand": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Existence / convergence condition for the Fourier integral in Eq. (37): whenever `s < 0`\n(in particular `s = orderingParam θ` for any `θ ≠ 0`) and `χ_TM` is bounded and measurable,\nthe transformed integrand is Lebesgue integrable on `ℂ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem integrable_quasiprob_integrand : ∀ (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams)\n  (pT : QatlibQuantumMeasurement.Papers.Subcycle23.TwoModeSqueezeParams) {s : ℝ},\n  s < 0 →\n    ∀ {χTM : ℂ × ℂ → ℂ},\n      MeasureTheory.AEStronglyMeasurable (QatlibQuantumMeasurement.Papers.Subcycle23.chiSA pS pT χTM)\n          MeasureTheory.volume →\n        ∀ {C : ℝ},\n          (∀ (p : ℂ × ℂ), ‖χTM p‖ ≤ C) →\n            ∀ (z : ℂ),\n              MeasureTheory.Integrable\n                (fun β =>\n                  χTM (QatlibQuantumMeasurement.Papers.Subcycle23.reducedArg pS pT β) *\n                    Complex.exp (-2 * Complex.I * ↑(β * star z).im + ↑s * ↑(‖β‖ ^ 2) / 2))\n                MeasureTheory.volume",
+    "statement_sha256": "a19cd35eac880f08b28228c9dcf3ce94f1c1422c3e0c0ca389721d3beb7c9239"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.integral_comp_squeezeArg": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Change of variables in Eq. (A6): integrating against `squeezeArg` leaves any Lebesgue integral\nover `ℂ` unchanged.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem integral_comp_squeezeArg : ∀ (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams) (F : ℂ → ℂ),\n  ∫ (β : ℂ), F (QatlibQuantumMeasurement.Papers.Subcycle23.squeezeArg pS β) = ∫ (β : ℂ), F β",
+    "statement_sha256": "bbd0d88552ca0dcd732e08893730322c5e07da0163c879fecb441846b3830238"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.inv_conj_single_mode": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Unitary single-mode squeezing action `S a_SA S† = μ_S a_SA + ν_S a_SA†` (p. 7)\nand its inverse conjugation `S† a_SA S = μ_S a_SA - ν_S a_SA†`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem inv_conj_single_mode : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]\n  (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams) {S aSA : A},\n  S * star S = 1 →\n    star S * S = 1 →\n      S * aSA * star S = ↑pS.μS • aSA + pS.νS • star aSA → star S * aSA * S = ↑pS.μS • aSA - pS.νS • star aSA",
+    "statement_sha256": "09f5d806f8fd89e0bdbc9d730964c4ea2d69ca6a38c997599532a8012c29e1c7"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.inv_conj_two_mode_SA": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Unitary two-mode squeezing inverse action: from `T a_SA T† = μ_T a_SA + ν_T a_TH†` and\n`T a_TH T† = μ_T a_TH + ν_T a_SA†`, deduce `T† a_SA T = μ_T a_SA - ν_T a_TH†`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem inv_conj_two_mode_SA : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]\n  (pT : QatlibQuantumMeasurement.Papers.Subcycle23.TwoModeSqueezeParams) {T aSA aTH : A},\n  star T * T = 1 →\n    T * aSA * star T = ↑pT.μT • aSA + ↑pT.νT • star aTH →\n      T * aTH * star T = ↑pT.μT • aTH + ↑pT.νT • star aSA → star T * aSA * T = ↑pT.μT • aSA - ↑pT.νT • star aTH",
+    "statement_sha256": "c6784b88ca37c73c5fe64c4cd815f410317790496c29ebfd77ecc76a46db09e6"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.measurePreserving_squeezeArg": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "The single-mode squeezing phase-space transformation preserves Lebesgue measure on `ℂ`\n(Eqs. (A5)–(A6)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem measurePreserving_squeezeArg : ∀ (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams),\n  MeasureTheory.MeasurePreserving (QatlibQuantumMeasurement.Papers.Subcycle23.squeezeArg pS) MeasureTheory.volume\n    MeasureTheory.volume",
+    "statement_sha256": "35f6f7008b7c6b8ef440f3fb47111120131bbfaac9ad9b7ccf53523cb6fc39fb"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.orderingParam_eq_neg_one_sub": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Exact hyperbolic identity `s̃(θ) = -1 - 2 csch²(|θ|)` for `θ ≠ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem orderingParam_eq_neg_one_sub : ∀ {θ : ℝ}, θ ≠ 0 → QatlibQuantumMeasurement.Papers.Subcycle23.orderingParam θ = -1 - 2 / Real.sinh |θ| ^ 2",
+    "statement_sha256": "d028ce82baff4f7a29487ebdfec24dd1d1d6b7b669c6365138a97d4d281c9e12"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.orderingParam_lt_neg_one": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "The electro-optic ordering parameter satisfies `s̃ < -1` for every nonzero nonlinear squeezing\nstrength `θ ≠ 0` (PDF p. 3 & p. 8), guaranteeing strict Gaussian damping in Eq. (37).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem orderingParam_lt_neg_one : ∀ {θ : ℝ}, θ ≠ 0 → QatlibQuantumMeasurement.Papers.Subcycle23.orderingParam θ < -1",
+    "statement_sha256": "ae96f53473ca559ca3981d7329732dc99b0429d719334e8c06cb57137256cf5d"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.quasiprob_eq_twoMode_integral": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Eq. (37) of arXiv:2307.13090v1: the transformed single-mode `s`-quasiprobability distribution\nequals the single-mode Fourier integral of `χ_TM(μ_T(μ_S β - ν_S β*), -ν_T β*)` weighted by\n`exp(-2i Im(β z*) + s |β|² / 2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem quasiprob_eq_twoMode_integral : ∀ (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams)\n  (pT : QatlibQuantumMeasurement.Papers.Subcycle23.TwoModeSqueezeParams) (s : ℝ) (χTM : ℂ × ℂ → ℂ) (z : ℂ),\n  QatlibQuantumMeasurement.Papers.Subcycle23.quasiprob s (QatlibQuantumMeasurement.Papers.Subcycle23.chiSA pS pT χTM)\n      z =\n    (↑Real.pi)⁻¹ *\n      ∫ (β : ℂ),\n        χTM (QatlibQuantumMeasurement.Papers.Subcycle23.reducedArg pS pT β) *\n          Complex.exp (-2 * Complex.I * ↑(β * star z).im + ↑s * ↑(‖β‖ ^ 2) / 2)",
+    "statement_sha256": "c90123e4eafca08003d1e3db6ae480619bfc107aadd3bc2ab57f7fecd037449a"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.reducedArg_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "At zero squeezing (`ζ_S = 0, ζ_T = 0`), `reducedArg` degenerates to `(β, 0)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem reducedArg_zero : ∀ (β : ℂ),\n  QatlibQuantumMeasurement.Papers.Subcycle23.reducedArg QatlibQuantumMeasurement.Papers.Subcycle23.zeroSingleSqueeze\n      QatlibQuantumMeasurement.Papers.Subcycle23.zeroTwoModeSqueeze β =\n    (β, 0)",
+    "statement_sha256": "db93cd69b36ec3d8b79ed1b61686d50672f256b6d9a158b12501b57395e2afbe"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.squeezeArgInv_squeezeArg": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "`squeezeArgInv` is the left inverse of `squeezeArg` via `μ_S² - ‖ν_S‖² = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem squeezeArgInv_squeezeArg : ∀ (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams) (β : ℂ),\n  QatlibQuantumMeasurement.Papers.Subcycle23.squeezeArgInv pS\n      (QatlibQuantumMeasurement.Papers.Subcycle23.squeezeArg pS β) =\n    β",
+    "statement_sha256": "9f470c73beb3dd01e6f43b80e5934d88372697a150b46f3a5eb78ee440c0d002"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.squeezeArg_squeezeArgInv": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "`squeezeArg` is the left inverse of `squeezeArgInv` via `μ_S² - ‖ν_S‖² = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem squeezeArg_squeezeArgInv : ∀ (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams) (β : ℂ),\n  QatlibQuantumMeasurement.Papers.Subcycle23.squeezeArg pS\n      (QatlibQuantumMeasurement.Papers.Subcycle23.squeezeArgInv pS β) =\n    β",
+    "statement_sha256": "ff5b9d8dfea84ef19e2ac1f0c995a55b413e2341f65767fccaa67a454a89606a"
+  },
+  "QatlibQuantumMeasurement.Papers.Subcycle23.vacuum_transformed_norm_sq": {
+    "file": "QatlibQuantumMeasurement/Papers/Subcycle23/ModeTransform.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform",
+    "note": "Exact exponent of the transformed two-mode vacuum characteristic function, separating the\nisotropic thermal broadening `μ_T² (μ_S² + |ν_S|²) + ν_T²` from the phase-sensitive squeezing\ncross term `-2 μ_T² μ_S Re(ν_S (β*)²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Subcycle23"
+      }
+    ],
+    "statement": "theorem vacuum_transformed_norm_sq : ∀ (pS : QatlibQuantumMeasurement.Papers.Subcycle23.SingleSqueezeParams)\n  (pT : QatlibQuantumMeasurement.Papers.Subcycle23.TwoModeSqueezeParams) (β : ℂ),\n  ‖(QatlibQuantumMeasurement.Papers.Subcycle23.reducedArg pS pT β).1‖ ^ 2 +\n      ‖(QatlibQuantumMeasurement.Papers.Subcycle23.reducedArg pS pT β).2‖ ^ 2 =\n    (pT.μT ^ 2 * (pS.μS ^ 2 + ‖pS.νS‖ ^ 2) + pT.νT ^ 2) * ‖β‖ ^ 2 - 2 * pT.μT ^ 2 * pS.μS * (pS.νS * star β ^ 2).re",
+    "statement_sha256": "c8ee8ce725d8545909f4681d3cbe79a7d7fc523468115052e8d95dce4e058070"
   },
   "QatlibQuantumMeasurement.Papers.SuccessiveQST12.G_mul_inv": {
     "file": "QatlibQuantumMeasurement/Papers/SuccessiveQST12/SuccessiveMeasurements.lean",
