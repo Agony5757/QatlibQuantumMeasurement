@@ -385,6 +385,7 @@ public import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb
 public import QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture
 public import QatlibQuantumMeasurement.Papers.WangScholz19.HalfspaceCoverage
 public import QatlibQuantumMeasurement.Papers.WavePrec19.WavefunctionPrecision
+public import QatlibQuantumMeasurement.Papers.WeakBloch23.AffineRisk
 public import QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable
 public import QatlibQuantumMeasurement.Papers.WeakMeasQST12.WeakMeasurementQST
 public import QatlibQuantumMeasurement.Papers.Wigner2Qubit08.DoubleTetrahedron
