@@ -379,6 +379,7 @@ public import QatlibQuantumMeasurement.Papers.TransportQST25.Inversion
 public import QatlibQuantumMeasurement.Papers.TrustCV19.FockTailBounds
 public import QatlibQuantumMeasurement.Papers.TwoModeGauss08.TwoModeGaussian
 public import QatlibQuantumMeasurement.Papers.UltPrecQST18.PrecisionBounds
+public import QatlibQuantumMeasurement.Papers.UnseenPhoton22.FringeRecovery
 public import QatlibQuantumMeasurement.Papers.VarQST10.RelaxedSDP
 public import QatlibQuantumMeasurement.Papers.VarQST10.VariationalQST
 public import QatlibQuantumMeasurement.Papers.VargasFSM24.PairedBorn
