@@ -22,6 +22,7 @@ public import QatlibQuantumMeasurement.Papers.AdaptPurity18.PurityAdaptiveTomogr
 public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign
 public import QatlibQuantumMeasurement.Papers.AdaptiveDim20.PairFisher
 public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance
+public import QatlibQuantumMeasurement.Papers.AdjointMLE15.BackwardFilter
 public import QatlibQuantumMeasurement.Papers.AmplifiedPos18.MeasuredVariance
 public import QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain
 public import QatlibQuantumMeasurement.Papers.ApproxRecov17.ApproximateRecovery
@@ -46,6 +47,7 @@ public import QatlibQuantumMeasurement.Papers.CSBounds12.CompressedBounds
 public import QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing
 public import QatlibQuantumMeasurement.Papers.CVCompSens11.CVCompressedSensing
 public import QatlibQuantumMeasurement.Papers.CVShadow22.CVClassicalShadow
+public import QatlibQuantumMeasurement.Papers.CavityDecay16.DisplacedSeries
 public import QatlibQuantumMeasurement.Papers.CavityWeak17.AdjacentRecovery
 public import QatlibQuantumMeasurement.Papers.CavityWeak17.FockPostselection
 public import QatlibQuantumMeasurement.Papers.ChannelFree17.PauliProtocol
@@ -131,6 +133,7 @@ public import QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram
 public import QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS
 public import QatlibQuantumMeasurement.Papers.HighEffQST10.QNDTomography
 public import QatlibQuantumMeasurement.Papers.HolevoQubit15.HolevoBound
+public import QatlibQuantumMeasurement.Papers.HomRecursion21.PatternScaling
 public import QatlibQuantumMeasurement.Papers.IncompLowRank15.PauliSettingKernel
 public import QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification
 public import QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts
@@ -305,8 +308,10 @@ public import QatlibQuantumMeasurement.Papers.OptOscNet16.ReadoutMoments
 public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.SequentialWeakMeasurement
 public import QatlibQuantumMeasurement.Papers.OptTwoQubit14.ConditionNumbers
 public import QatlibQuantumMeasurement.Papers.OptWeakPure17.WeakMeasurement
+public import QatlibQuantumMeasurement.Papers.Optomech14.PulsedReadout
 public import QatlibQuantumMeasurement.Papers.OscMarkov11.OscillatorMarkov
 public import QatlibQuantumMeasurement.Papers.OscNetQST11.OscillatorNetworkQST
+public import QatlibQuantumMeasurement.Papers.OverlapTomo17.CoherentProbe
 public import QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool
 public import QatlibQuantumMeasurement.Papers.PACChannel18.ProductAmplification
 public import QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame
@@ -315,6 +320,7 @@ public import QatlibQuantumMeasurement.Papers.PauliEvol16.Generator
 public import QatlibQuantumMeasurement.Papers.PauliEvol16.KrausTrajectory
 public import QatlibQuantumMeasurement.Papers.PauliEvol16.KrylovObservable
 public import QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval
+public import QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments
 public import QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState
 public import QatlibQuantumMeasurement.Papers.PauliSample20.PauliSampleComplexity
 public import QatlibQuantumMeasurement.Papers.Pepstomo25.GridContraction
@@ -419,6 +425,7 @@ public import QatlibQuantumMeasurement.Papers.Sugiyama13.LossyInverse
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.PauliDesign
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.PauliENM
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.Projection
+public import QatlibQuantumMeasurement.Papers.SwapNPA14.MomentBound
 public import QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors
 public import QatlibQuantumMeasurement.Papers.TMatForm14.TMatrixForms
 public import QatlibQuantumMeasurement.Papers.TTCrossQST22.MatrixCross
