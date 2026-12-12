@@ -1,0 +1,104 @@
+{
+  "paper_id": "2305.04579v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2305.04579v1",
+    "sha256": "0447f0f32def98a1136a0f09f9c69fbfcff824ed4e383e79b86544650d361d7e"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 2, Results, binomial model and Eqs. (1)–(2)",
+      "statement": "For n positive independent shots per axis and nonzero affine contrast b, calibration maps the zero frequency to a coordinate with mean squared error 4p(1−p)/(nb²), with p=(a+bx)/2.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakBloch23.frequency_mse",
+          "module": "QatlibQuantumMeasurement.Papers.WeakBloch23.AffineRisk",
+          "statement": "theorem frequency_mse : ∀ {n : ℕ},\n  0 < n →\n    ∀ (p : ℝ),\n      ∑ z,\n          QatlibQuantumMeasurement.Papers.LocalSICTomo24.iidMass (QatlibQuantumMeasurement.Papers.WeakBloch23.mass p)\n              z *\n            (QatlibQuantumMeasurement.Papers.LocalSICTomo24.empMean QatlibQuantumMeasurement.Papers.WeakBloch23.hit z -\n                p) ^\n              2 =\n        p * (1 - p) / ↑n",
+          "note": "The finite product weights of the bit strings give the frequency mean squared error for n positive."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakBloch23.residual",
+          "module": "QatlibQuantumMeasurement.Papers.WeakBloch23.AffineRisk",
+          "statement": "theorem residual : ∀ (a : ℝ) {b : ℝ},\n  b ≠ 0 →\n    ∀ (x f : ℝ),\n      QatlibQuantumMeasurement.Papers.WeakBloch23.estimate a b f - x =\n        2 / b * (f - QatlibQuantumMeasurement.Papers.WeakBloch23.probability a b x)",
+          "note": "Subtracting the true coordinate after inversion gives twice the frequency residual divided by b."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakBloch23.axis_risk",
+          "module": "QatlibQuantumMeasurement.Papers.WeakBloch23.AffineRisk",
+          "statement": "theorem axis_risk : ∀ {n : ℕ},\n  0 < n →\n    ∀ (a : ℝ) {b : ℝ},\n      b ≠ 0 →\n        ∀ (x : ℝ),\n          QatlibQuantumMeasurement.Papers.WeakBloch23.axisRisk n a b x =\n            4 / (↑n * b ^ 2) *\n              (QatlibQuantumMeasurement.Papers.WeakBloch23.probability a b x *\n                (1 - QatlibQuantumMeasurement.Papers.WeakBloch23.probability a b x))",
+          "note": "The calibrated risk follows by summing the squared residual over every bit string."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 2–3, Eq. (3) and Fig. 2, interpreted as a sum of marginal variances",
+      "statement": "For N=3n equal-allocation shots the squared Euclidean risk is 12/(Nb²) times the sum of the three Bernoulli variances. Equivalently the bracket is 3/4 minus the squared distance from the probability cube center.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakBloch23.bloch_mse",
+          "module": "QatlibQuantumMeasurement.Papers.WeakBloch23.AffineRisk",
+          "statement": "theorem bloch_mse : ∀ {n : ℕ},\n  0 < n →\n    ∀ (a : ℝ) {b : ℝ},\n      b ≠ 0 →\n        ∀ (r : Fin 3 → ℝ),\n          QatlibQuantumMeasurement.Papers.WeakBloch23.risk n a b r =\n            12 / (3 * ↑n * b ^ 2) *\n              ∑ j,\n                QatlibQuantumMeasurement.Papers.WeakBloch23.probability a b (r j) *\n                  (1 - QatlibQuantumMeasurement.Papers.WeakBloch23.probability a b (r j))",
+          "note": "Summing the three exact coordinate risks gives the stated shot factor."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakBloch23.centered_risk",
+          "module": "QatlibQuantumMeasurement.Papers.WeakBloch23.AffineRisk",
+          "statement": "theorem centered_risk : ∀ {n : ℕ},\n  0 < n →\n    ∀ (a : ℝ) {b : ℝ},\n      b ≠ 0 →\n        ∀ (r : Fin 3 → ℝ),\n          QatlibQuantumMeasurement.Papers.WeakBloch23.risk n a b r =\n            12 / (3 * ↑n * b ^ 2) *\n              (3 / 4 - ∑ j, (QatlibQuantumMeasurement.Papers.WeakBloch23.probability a b (r j) - 1 / 2) ^ 2)",
+          "note": "Completing the square yields the probability-space distance formula."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 2–3, Fig. 2 and the extremal directions after Eq. (3)",
+      "statement": "On the sphere of squared radius 3t² with t positive and (a−1)b nonnegative, the diagonal vector (t,t,t) minimizes the calibrated squared Euclidean risk.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakBloch23.excess_risk",
+          "module": "QatlibQuantumMeasurement.Papers.WeakBloch23.AffineRisk",
+          "statement": "theorem excess_risk : ∀ {n : ℕ},\n  0 < n →\n    ∀ (a : ℝ) {b t : ℝ},\n      b ≠ 0 →\n        t ≠ 0 →\n          ∀ (r : Fin 3 → ℝ),\n            ∑ j, r j ^ 2 = 3 * t ^ 2 →\n              (QatlibQuantumMeasurement.Papers.WeakBloch23.risk n a b r -\n                  QatlibQuantumMeasurement.Papers.WeakBloch23.risk n a b fun x => t) =\n                (a - 1) * b / (↑n * b ^ 2 * t) * ∑ j, (r j - t) ^ 2",
+          "note": "At nonzero t the risk difference is an explicit coefficient times the squared chord distance."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakBloch23.diagonal_optimal",
+          "module": "QatlibQuantumMeasurement.Papers.WeakBloch23.AffineRisk",
+          "statement": "theorem diagonal_optimal : ∀ {n : ℕ},\n  0 < n →\n    ∀ (a : ℝ) {b t : ℝ},\n      b ≠ 0 →\n        0 < t →\n          0 ≤ (a - 1) * b →\n            ∀ (r : Fin 3 → ℝ),\n              ∑ j, r j ^ 2 = 3 * t ^ 2 →\n                (QatlibQuantumMeasurement.Papers.WeakBloch23.risk n a b fun x => t) ≤\n                  QatlibQuantumMeasurement.Papers.WeakBloch23.risk n a b r",
+          "note": "The calibration sign condition makes this coefficient nonnegative."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF abstract and pp. 3–4, Fig. 3 and two-stage feedback experiment",
+      "statement": "Control errors of the data-dependent preliminary rotation, justify adaptive infidelity scaling and derive the reported measurement savings including the physical pulse implementation.",
+      "status": "open",
+      "gap": "The exact finite-shot law concerns squared vector error with admissible calibrated probabilities and equal allocation. The diagonal minimum uses a sign restriction. The proof does not identify mean squared error with variance of the scalar length. Adaptive feedback, infidelity limits, control pulses and experimental shot reductions remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "At the origin with ideal calibration and one shot per axis the squared norm is identically three. The scalar error length then has zero variance, distinguishing it from the mean squared error in Eq. (3).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.WeakBloch23.constant_error",
+        "module": "QatlibQuantumMeasurement.Papers.WeakBloch23.AffineRisk",
+        "statement": "theorem constant_error : ∀ (z : Fin 3 → Bool),\n  ∑ j,\n      (QatlibQuantumMeasurement.Papers.WeakBloch23.estimate 1 1\n            (QatlibQuantumMeasurement.Papers.WeakBloch23.hit (z j)) -\n          0) ^\n        2 =\n    3",
+        "note": "At the origin with ideal calibration and one shot per axis the squared norm is identically three. The scalar error length then has zero variance, distinguishing it from the mean squared error in Eq. (3)."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed edition, strict local build, consumer, compiled bindings and scoped axiom audit at e60929416fcc18e52c6812589d6c79d4825703ae. Combined Verify pending."
+  }
+}

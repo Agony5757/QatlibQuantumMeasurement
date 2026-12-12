@@ -1,0 +1,131 @@
+{
+  "paper_id": "2209.14154v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2209.14154v1",
+    "sha256": "5d3ae35c032c075f322f378dfbaa9310b1e63b64a1df139bf49808c1a4438f3f"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 2, Definition 2 and Eqs. (1)–(2)",
+      "statement": "For every positive complement dimension, tracing out a normalized identity extension recovers the original marginal. The reduction followed by its extension is idempotent.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.trace_extend",
+          "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
+          "statement": "theorem trace_extend : ∀ {d e : ℕ},\n  0 < e →\n    ∀ (A : Qatlib.Foundations.PureStateMath.Operator d),\n      Qatlib.Foundations.PureStateMath.PartialTrace (QatlibQuantumMeasurement.Papers.MarginalFix22.extend e A) = A",
+          "note": "The normalized tensor extension collapses by summing the complement diagonal."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.extension_idem",
+          "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
+          "statement": "theorem extension_idem : ∀ {d e : ℕ},\n  0 < e →\n    ∀ (X : Matrix (Fin d × Fin e) (Fin d × Fin e) ℂ),\n      QatlibQuantumMeasurement.Papers.MarginalFix22.extend e\n          (Qatlib.Foundations.PureStateMath.PartialTrace\n            (QatlibQuantumMeasurement.Papers.MarginalFix22.extend e\n              (Qatlib.Foundations.PureStateMath.PartialTrace X))) =\n        QatlibQuantumMeasurement.Papers.MarginalFix22.extend e (Qatlib.Foundations.PureStateMath.PartialTrace X)",
+          "note": "A second application of the reduction and extension preserves the extended operator."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 2–3 and 7, Propositions 1, 5 and 6",
+      "statement": "For commuting idempotent linear reductions with targets fixed by their own reduction, impositions commute exactly when the targets agree on their overlap. Pairwise consistency gives a sweep whose fixed points are precisely the simultaneous marginal solutions.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.imposed",
+          "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
+          "statement": "theorem imposed : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : ι → V →ₗ[ℂ] V) (σ : ι → V) (i : ι)\n  (X : V),\n  (∀ (Y : V), (R i) ((R i) Y) = (R i) Y) →\n    (R i) (σ i) = σ i → (R i) (QatlibQuantumMeasurement.Papers.MarginalFix22.impose R σ i X) = σ i",
+          "note": "The replacement satisfies its own constraint."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.preserved",
+          "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
+          "statement": "theorem preserved : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : ι → V →ₗ[ℂ] V) (σ : ι → V) (i j : ι)\n  (X : V),\n  (R j) X = σ j →\n    (∀ (Y : V), (R j) ((R i) Y) = (R i) ((R j) Y)) →\n      (R j) (σ i) = (R i) (σ j) → (R j) (QatlibQuantumMeasurement.Papers.MarginalFix22.impose R σ i X) = σ j",
+          "note": "Commuting reductions and matching target restrictions preserve a previously satisfied constraint."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.commute_iff",
+          "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
+          "statement": "theorem commute_iff : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : ι → V →ₗ[ℂ] V) (σ : ι → V) (i j : ι),\n  (∀ (Y : V), (R j) ((R i) Y) = (R i) ((R j) Y)) →\n    (Function.Commute (QatlibQuantumMeasurement.Papers.MarginalFix22.impose R σ i)\n        (QatlibQuantumMeasurement.Papers.MarginalFix22.impose R σ j) ↔\n      (R i) (σ j) = (R j) (σ i))",
+          "note": "Evaluating at zero proves necessity, and expansion proves sufficiency."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.sweep_exact",
+          "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
+          "statement": "theorem sweep_exact : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : ι → V →ₗ[ℂ] V) (σ : ι → V),\n  (∀ (i : ι) (X : V), (R i) ((R i) X) = (R i) X) →\n    (∀ (i : ι), (R i) (σ i) = σ i) →\n      (∀ (i j : ι) (X : V), (R j) ((R i) X) = (R i) ((R j) X)) →\n        (∀ (i j : ι), (R j) (σ i) = (R i) (σ j)) →\n          ∀ (is : List ι) (X : V), ∀ j ∈ is, (R j) (QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is X) = σ j",
+          "note": "List induction shows every selected constraint holds after the sweep."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.fixed_iff",
+          "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
+          "statement": "theorem fixed_iff : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : ι → V →ₗ[ℂ] V) (σ : ι → V),\n  (∀ (i : ι) (X : V), (R i) ((R i) X) = (R i) X) →\n    (∀ (i : ι), (R i) (σ i) = σ i) →\n      (∀ (i j : ι) (X : V), (R j) ((R i) X) = (R i) ((R j) X)) →\n        (∀ (i j : ι), (R j) (σ i) = (R i) (σ j)) →\n          ∀ (is : List ι) (X : V),\n            QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is X = X ↔ ∀ j ∈ is, (R j) X = σ j",
+          "note": "The fixed-point characterization requires no prior global state."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 2–3 and 6, Eqs. (3)–(4), (13), Proposition 3",
+      "statement": "For a list of m prescribed marginals the imposition sweep expands into a signed sum of intersection discrepancies over indexed nonempty sublists, before cancellations. A sublist of length j has sign (−1)ʲ, even when distinct index choices give equal intersections.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.term_sign",
+          "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
+          "statement": "theorem term_sign : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : ι → V →ₗ[ℂ] V) (σ : ι → V) (X : V)\n  (is : List ι),\n  QatlibQuantumMeasurement.Papers.MarginalFix22.term R σ X is =\n    (-1) ^ is.length • QatlibQuantumMeasurement.Papers.MarginalFix22.difference R σ X is",
+          "note": "Each successive restriction reverses the sign according to sublist length."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.closed_form",
+          "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
+          "statement": "theorem closed_form : ∀ {ι : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (R : ι → V →ₗ[ℂ] V) (σ : ι → V)\n  (is : List ι) (X : V),\n  QatlibQuantumMeasurement.Papers.MarginalFix22.sweep R σ is X =\n    X +\n      (List.map (QatlibQuantumMeasurement.Papers.MarginalFix22.term R σ X)\n          (QatlibQuantumMeasurement.Papers.MarginalFix22.selections is)).sum",
+          "note": "Recursively adding one imposition generates the singleton and all new restricted intersection terms."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 3 and 7, Proposition 7, Eqs. (7), (15)–(17)",
+      "statement": "With the stated linear reduction identities and pairwise agreement, a positive trace-one solution to all marginal conditions exists exactly when a positive trace-one solution makes the signed correction vanish.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.feasible_iff",
+          "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
+          "statement": "theorem feasible_iff : ∀ {ι : Type u_1} {d : ℕ}\n  (P : ι → Qatlib.Foundations.PureStateMath.Operator d →ₗ[ℂ] Qatlib.Foundations.PureStateMath.Operator d)\n  (τ : ι → Qatlib.Foundations.PureStateMath.Operator d),\n  (∀ (i : ι) (X : Qatlib.Foundations.PureStateMath.Operator d), (P i) ((P i) X) = (P i) X) →\n    (∀ (i : ι), (P i) (τ i) = τ i) →\n      (∀ (i j : ι) (X : Qatlib.Foundations.PureStateMath.Operator d), (P j) ((P i) X) = (P i) ((P j) X)) →\n        (∀ (i j : ι), (P j) (τ i) = (P i) (τ j)) →\n          ∀ (is : List ι),\n            (∃ X, Qatlib.Foundations.PureStateMath.IsDensityOperator X ∧ ∀ j ∈ is, (P j) X = τ j) ↔\n              ∃ X,\n                Qatlib.Foundations.PureStateMath.IsDensityOperator X ∧\n                  (List.map (QatlibQuantumMeasurement.Papers.MarginalFix22.term P τ X)\n                        (QatlibQuantumMeasurement.Papers.MarginalFix22.selections is)).sum =\n                    0",
+          "note": "The closed form and fixed-point theorem are applied inside the density feasibility predicate."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 3–5, Propositions 8–10 and Supplemental Materials B–C",
+      "statement": "Derive the reduction identities for arbitrary multipartite subsets and compare compressed constraint counts. Establish the feasibility guarantees for noisy marginals, explicit reconstructions and convergence properties of the iterative procedure.",
+      "status": "open",
+      "gap": "The model proves a concrete normalized bipartite extension and handles a general list under commuting idempotent reduction hypotheses. The multipartite coordinate construction, compression after cancellations, noisy bounds and numerical convergence remain open. Only the explicitly constrained witness must be a density operator.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "The pre-cancellation number of indexed nonempty sublists is exactly 2ᵐ−1, including repeated intersections.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MarginalFix22.selection_count",
+        "module": "QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition",
+        "statement": "theorem selection_count : ∀ {ι : Type u_1} (is : List ι), (QatlibQuantumMeasurement.Papers.MarginalFix22.selections is).length + 1 = 2 ^ is.length",
+        "note": "The pre-cancellation number of indexed nonempty sublists is exactly 2ᵐ−1, including repeated intersections."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed edition, strict local build, consumer, compiled bindings and scoped axiom audit at e60929416fcc18e52c6812589d6c79d4825703ae. Combined Verify pending."
+  }
+}

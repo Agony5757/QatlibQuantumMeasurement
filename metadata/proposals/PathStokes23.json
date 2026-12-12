@@ -1,0 +1,87 @@
+{
+  "paper_id": "2308.12813v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2308.12813v1",
+    "sha256": "80ff716dfd2aef3bd4c3f3b2c70bc48a84f1bf643450e636cd63371eccc24e60"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 1–2, Eqs. (2a)–(3d) and (6a)–(6d)",
+      "statement": "The four Stokes coordinates s₀=a+d, s₁=a−d, s₂=b+c, s₃=i(b−c) invert a complex polarization block with rows (a,b),(c,d). On each same-path block of a Hermitian matrix, every coordinate equals its real part embedded in the complex numbers.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PathStokes23.unpack_coordinates",
+          "module": "QatlibQuantumMeasurement.Papers.PathStokes23.PathBlocks",
+          "statement": "theorem unpack_coordinates : ∀ (B : QatlibQuantumMeasurement.Papers.PathStokes23.Block),\n  QatlibQuantumMeasurement.Papers.PathStokes23.unpack (QatlibQuantumMeasurement.Papers.PathStokes23.coordinates B) = B",
+          "note": "The complex Stokes transform is injective on arbitrary blocks."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PathStokes23.one_point_real",
+          "module": "QatlibQuantumMeasurement.Papers.PathStokes23.PathBlocks",
+          "statement": "theorem one_point_real : ∀ (ρ : QatlibQuantumMeasurement.Papers.PathStokes23.State),\n  (∀ (i j : Bool × Bool), ρ j i = (starRingEnd ℂ) (ρ i j)) →\n    ∀ (p : Bool),\n      QatlibQuantumMeasurement.Papers.PathStokes23.embed\n          (QatlibQuantumMeasurement.Papers.PathStokes23.realPart\n            (QatlibQuantumMeasurement.Papers.PathStokes23.coordinates\n              (QatlibQuantumMeasurement.Papers.PathStokes23.block ρ p p))) =\n        QatlibQuantumMeasurement.Papers.PathStokes23.coordinates\n          (QatlibQuantumMeasurement.Papers.PathStokes23.block ρ p p)",
+          "note": "A diagonal path block of a Hermitian state has four real coordinates, so taking the one-point readings loses no imaginary information."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 2, Sec. III, Eq. (7)",
+      "statement": "In the printed order H0,H1,V0,V1, two real one-point quadruples and the four complex two-point coordinates on the ordered path pair (1,0) recover the entire Hermitian matrix. The opposite path block is the conjugate transpose. Equal records force identical states.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PathStokes23.reconstruct",
+          "module": "QatlibQuantumMeasurement.Papers.PathStokes23.PathBlocks",
+          "statement": "theorem reconstruct : ∀ (ρ : QatlibQuantumMeasurement.Papers.PathStokes23.State),\n  (∀ (i j : Bool × Bool), ρ j i = (starRingEnd ℂ) (ρ i j)) →\n    QatlibQuantumMeasurement.Papers.PathStokes23.recover (QatlibQuantumMeasurement.Papers.PathStokes23.read ρ) = ρ",
+          "note": "Eq. (7) reconstructs all sixteen entries from two real Stokes quadruples and one complex quadruple on the full Hermitian domain."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PathStokes23.read_injective",
+          "module": "QatlibQuantumMeasurement.Papers.PathStokes23.PathBlocks",
+          "statement": "theorem read_injective : ∀ (ρ σ : QatlibQuantumMeasurement.Papers.PathStokes23.State),\n  (∀ (i j : Bool × Bool), ρ j i = (starRingEnd ℂ) (ρ i j)) →\n    (∀ (i j : Bool × Bool), σ j i = (starRingEnd ℂ) (σ i j)) →\n      QatlibQuantumMeasurement.Papers.PathStokes23.read ρ = QatlibQuantumMeasurement.Papers.PathStokes23.read σ → ρ = σ",
+          "note": "Indistinguishable one- and two-point Stokes records identify a Hermitian input uniquely."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 1–2, Eqs. (1)–(3a) and (7)",
+      "statement": "The two single-path intensities sum to the real trace. For a trace-one state the path-one intensity is one minus that of path zero.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PathStokes23.trace_sum",
+          "module": "QatlibQuantumMeasurement.Papers.PathStokes23.PathBlocks",
+          "statement": "theorem trace_sum : ∀ (ρ : QatlibQuantumMeasurement.Papers.PathStokes23.State),\n  ((QatlibQuantumMeasurement.Papers.PathStokes23.read ρ).one false).s0 +\n      ((QatlibQuantumMeasurement.Papers.PathStokes23.read ρ).one true).s0 =\n    (Matrix.trace ρ).re",
+          "note": "The two one-point intensities sum to the real part of the joint trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PathStokes23.normalized",
+          "module": "QatlibQuantumMeasurement.Papers.PathStokes23.PathBlocks",
+          "statement": "theorem normalized : ∀ (ρ : QatlibQuantumMeasurement.Papers.PathStokes23.State),\n  Matrix.trace ρ = 1 →\n    ((QatlibQuantumMeasurement.Papers.PathStokes23.read ρ).one true).s0 =\n      1 - ((QatlibQuantumMeasurement.Papers.PathStokes23.read ρ).one false).s0",
+          "note": "The intensity constraint removes one real parameter on trace-one states."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 2–4, Figs. 1–2 and phase-scanned Stokes measurements after Eq. (7)",
+      "statement": "Derive the one-point and two-point readings from wave plates and interferometric photon counts, justify the two-phase extraction, and account for input photons and reconfiguration efficiency.",
+      "status": "open",
+      "gap": "The result starts from the Stokes coordinates themselves. Wave-plate optics, count extraction and experimental efficiencies remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed edition, strict local build, consumer, compiled bindings and scoped axiom audit at e60929416fcc18e52c6812589d6c79d4825703ae. Combined Verify pending."
+  }
+}

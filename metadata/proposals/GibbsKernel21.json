@@ -1,0 +1,136 @@
+{
+  "paper_id": "2112.10418v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2112.10418v1",
+    "sha256": "bfb0380475eca92daee83b8c0c8e92484317a034f3642df922c25036670cbb92"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 1–2, Section II B, Eqs. (1), (3)–(6)",
+      "statement": "For an operator expansion H=∑ⱼ vⱼSⱼ with real coefficients and Gibbs state proportional to the matrix exponential of −H, every commutator test gives zero. In particular the real local constraint matrix annihilates v.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GibbsKernel21.gibbs_trace",
+          "module": "QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel",
+          "statement": "theorem gibbs_trace : ∀ {d : ℕ} (H : QatlibQuantumMeasurement.Papers.GibbsKernel21.Op d),\n  Matrix.trace (NormedSpace.exp (-H)) ≠ 0 → Matrix.trace (QatlibQuantumMeasurement.Papers.GibbsKernel21.gibbs H) = 1",
+          "note": "Trace normalization is explicit when the finite partition function is nonzero."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GibbsKernel21.gibbs_commute",
+          "module": "QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel",
+          "statement": "theorem gibbs_commute : ∀ {d : ℕ} (H : QatlibQuantumMeasurement.Papers.GibbsKernel21.Op d),\n  Commute H (QatlibQuantumMeasurement.Papers.GibbsKernel21.gibbs H)",
+          "note": "An operator commutes with the normalized exponential of its negative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GibbsKernel21.commutator_zero",
+          "module": "QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel",
+          "statement": "theorem commutator_zero : ∀ {d : ℕ} (A H ρ : QatlibQuantumMeasurement.Papers.GibbsKernel21.Op d), Commute H ρ → ((A * H - H * A) * ρ).trace = 0",
+          "note": "Trace cyclicity kills the commutator for every stationary matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GibbsKernel21.residual",
+          "module": "QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel",
+          "statement": "theorem residual : ∀ {d m q : ℕ} (A : Fin q → QatlibQuantumMeasurement.Papers.GibbsKernel21.Op d)\n  (S : Fin m → QatlibQuantumMeasurement.Papers.GibbsKernel21.Op d)\n  (ρ : QatlibQuantumMeasurement.Papers.GibbsKernel21.Op d) (v : Fin m → ℝ) (i : Fin q),\n  (QatlibQuantumMeasurement.Papers.GibbsKernel21.constraints A S ρ).mulVec v i =\n    (Complex.I *\n        ((A i * QatlibQuantumMeasurement.Papers.GibbsKernel21.ham S v -\n              QatlibQuantumMeasurement.Papers.GibbsKernel21.ham S v * A i) *\n            ρ).trace).re",
+          "note": "The real tested commutator expands as a linear combination of the constraint matrix columns."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GibbsKernel21.gibbs_kernel",
+          "module": "QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel",
+          "statement": "theorem gibbs_kernel : ∀ {d m q : ℕ} (A : Fin q → QatlibQuantumMeasurement.Papers.GibbsKernel21.Op d)\n  (S : Fin m → QatlibQuantumMeasurement.Papers.GibbsKernel21.Op d) (v : Fin m → ℝ),\n  (QatlibQuantumMeasurement.Papers.GibbsKernel21.constraints A S\n          (QatlibQuantumMeasurement.Papers.GibbsKernel21.gibbs\n            (QatlibQuantumMeasurement.Papers.GibbsKernel21.ham S v))).mulVec\n      v =\n    0",
+          "note": "The true coefficient vector lies in the kernel for every finite list of test operators, covering the local test choice."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 3 and 10–11, Eq. (7), Appendix A, Eqs. (A1)–(A5)",
+      "statement": "For additive constraint noise the measured residual at the exact vector is solely due to the noise. In orthogonal right-singular coordinates the squared projection error equals the mass on the discarded coordinates.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GibbsKernel21.noisy_residual",
+          "module": "QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel",
+          "statement": "theorem noisy_residual : ∀ {m q : ℕ} (K E : Matrix (Fin q) (Fin m) ℝ) (v : Fin m → ℝ),\n  K.mulVec v = 0 → ∀ (ε : ℝ), (K + ε • E).mulVec v = ε • E.mulVec v",
+          "note": "The exact kernel identity removes the noiseless term in the observed residual."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GibbsKernel21.orthogonal_sq",
+          "module": "QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel",
+          "statement": "theorem orthogonal_sq : ∀ {m q : ℕ} (U : Matrix (Fin q) (Fin m) ℝ),\n  U.transpose * U = 1 →\n    ∀ (x : Fin m → ℝ),\n      QatlibQuantumMeasurement.Papers.GibbsKernel21.normSqVec (U.mulVec x) =\n        QatlibQuantumMeasurement.Papers.GibbsKernel21.normSqVec x",
+          "note": "An isometric real matrix preserves the squared coefficient norm."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GibbsKernel21.projection_error",
+          "module": "QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel",
+          "statement": "theorem projection_error : ∀ {m : ℕ} (V : Matrix (Fin m) (Fin m) ℝ),\n  V.transpose * V = 1 →\n    V * V.transpose = 1 →\n      ∀ (keep : Finset (Fin m)) (v : Fin m → ℝ),\n        QatlibQuantumMeasurement.Papers.GibbsKernel21.normSqVec\n            (v - QatlibQuantumMeasurement.Papers.GibbsKernel21.project V keep v) =\n          ∑ i, if i ∈ keep then 0 else V.transpose.mulVec v i ^ 2",
+          "note": "The projection onto any retained set of columns has squared error given by the complementary coordinate sum."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 11, Appendix A, Eqs. (A8)–(A13)",
+      "statement": "For fixed unit left and right vectors, a finite weighted ensemble with identity entrywise second moments gives unit second moment of projected noise. Combining two unit second moments bounds the mean squared weighted numerator by the square of the sum of their nonnegative weights.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GibbsKernel21.noise_moment",
+          "module": "QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel",
+          "statement": "theorem noise_moment : ∀ {Ω : Type u_1} {ι : Type u_2} [inst : Fintype Ω] [inst_1 : Fintype ι] [inst_2 : DecidableEq ι] (p : Ω → ℝ)\n  (E : Ω → ι → ℝ) (c : ι → ℝ),\n  (∀ (i j : ι), ∑ w, p w * (E w i * E w j) = if j = i then 1 else 0) → ∑ w, p w * (∑ i, c i * E w i) ^ 2 = ∑ i, c i ^ 2",
+          "note": "The centered uncorrelated unit-variance input contracts a finite coefficient quadratic form."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GibbsKernel21.projected_moment",
+          "module": "QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel",
+          "statement": "theorem projected_moment : ∀ {m q : ℕ} {Ω : Type u_1} [inst : Fintype Ω] (p : Ω → ℝ) (E : Ω → Matrix (Fin q) (Fin m) ℝ) (u : Fin q → ℝ)\n  (v : Fin m → ℝ),\n  QatlibQuantumMeasurement.Papers.GibbsKernel21.normSqVec u = 1 →\n    QatlibQuantumMeasurement.Papers.GibbsKernel21.normSqVec v = 1 →\n      (∀ (i j : Fin q × Fin m), ∑ w, p w * (E w i.1 i.2 * E w j.1 j.2) = if j = i then 1 else 0) →\n        ∑ w, p w * (u ⬝ᵥ (E w).mulVec v) ^ 2 = 1",
+          "note": "A product of two fixed unit vectors has squared coefficient norm one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GibbsKernel21.mode_bound",
+          "module": "QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel",
+          "statement": "theorem mode_bound : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p X Y : Ω → ℝ),\n  (∀ (w : Ω), 0 ≤ p w) →\n    ∑ w, p w * X w ^ 2 = 1 →\n      ∑ w, p w * Y w ^ 2 = 1 → ∀ {s t : ℝ}, 0 ≤ s → 0 ≤ t → ∑ w, p w * (s * X w + t * Y w) ^ 2 ≤ (s + t) ^ 2",
+          "note": "The numerator estimate holds for nonnegative ensemble weights and two unit second moments without assuming independence of the projections."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 3, 10–11, Eq. (9), Appendix A, Eqs. (A1)–(A13)",
+      "statement": "For the stated independent Gaussian perturbation and separated singular levels, control the expected norm of the low-subspace projection error with the reported inverse spectral gaps and order ε to the 3/2 remainder.",
+      "status": "open",
+      "gap": "The kernel and deterministic projection bound are finite exact identities or inequalities. Moment calculations use fixed vectors in a discrete second-moment model. The Gaussian expansion with data-dependent vectors and remainder, locality costs, circuit implementation and hardware results remain open.",
+      "lean": []
+    },
+    {
+      "id": "c005",
+      "locator": "Sections III–V, Appendices B–E",
+      "statement": "Analyze the locality of the measured Pauli neighborhoods, the sampling budget, variational Gibbs-state preparation circuit, parameter optimization and reported hardware fidelities.",
+      "status": "open",
+      "gap": "The kernel and deterministic projection bound are finite exact identities or inequalities. Moment calculations use fixed vectors in a discrete second-moment model. The Gaussian expansion with data-dependent vectors and remainder, locality costs, circuit implementation and hardware results remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "For a measured thin singular value decomposition, any lower bound on the squared discarded singular values times the squared projection error is at most the squared additive noise energy on the true vector.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.GibbsKernel21.noise_bound",
+        "module": "QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel",
+        "statement": "theorem noise_bound : ∀ {m q : ℕ} (K E U : Matrix (Fin q) (Fin m) ℝ) (V : Matrix (Fin m) (Fin m) ℝ) (σ v : Fin m → ℝ) (keep : Finset (Fin m))\n  (ε gap : ℝ),\n  K.mulVec v = 0 →\n    U.transpose * U = 1 →\n      V.transpose * V = 1 →\n        V * V.transpose = 1 →\n          (K + ε • E) * V = U * Matrix.diagonal σ →\n            (∀ i ∉ keep, gap ≤ σ i ^ 2) →\n              gap *\n                  QatlibQuantumMeasurement.Papers.GibbsKernel21.normSqVec\n                    (v - QatlibQuantumMeasurement.Papers.GibbsKernel21.project V keep v) ≤\n                ε ^ 2 * QatlibQuantumMeasurement.Papers.GibbsKernel21.normSqVec (E.mulVec v)",
+        "note": "For a measured thin singular value decomposition, any lower bound on the squared discarded singular values times the squared projection error is at most the squared additive noise energy on the true vector."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed edition, strict local build, consumer, compiled bindings and scoped axiom audit at e60929416fcc18e52c6812589d6c79d4825703ae. Combined Verify pending."
+  }
+}

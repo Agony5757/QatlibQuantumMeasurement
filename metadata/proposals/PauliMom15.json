@@ -1,0 +1,130 @@
+{
+  "paper_id": "1512.06866v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1512.06866v1",
+    "sha256": "85479f029501a8342041257cffad302a0c82616bdca547d0798fe0a4ed153e41"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 2, 7–8, Eq. (4) and SM 2, Eqs. (26)–(27)",
+      "statement": "For n qubits with independent centered Pauli correlations, zero variance for the identity word and variances 1/(3ʲN) for j identity sites, the normalized second spectral moment equals (10ⁿ−1)/(12ⁿN) at positive count N.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliMom15.second_trace",
+          "module": "QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments",
+          "statement": "theorem second_trace : ∀ {n : ℕ} (v : QatlibQuantumMeasurement.Papers.PauliMom15.Word n → ℂ),\n  ∑ a,\n      ∑ b,\n        QatlibQuantumMeasurement.Papers.PauliMom15.cov v a b *\n          (QatlibQuantumMeasurement.Papers.PauliMom15.P a * QatlibQuantumMeasurement.Papers.PauliMom15.P b).trace =\n    (∑ a, v a) * 2 ^ n",
+          "note": "The diagonal covariance contracts the trace sum to the dimension times the total variance."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliMom15.all_weights",
+          "module": "QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments",
+          "statement": "theorem all_weights : ∀ (n : ℕ), ∑ a, QatlibQuantumMeasurement.Papers.PauliMom15.weight a = (10 / 3) ^ n",
+          "note": "The sum over all words separates into n copies of the single-site weight sum 10/3."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliMom15.second_moment",
+          "module": "QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments",
+          "statement": "theorem second_moment : ∀ (n : ℕ) (N : ℝ),\n  0 < N →\n    (∑ a ∈ Finset.univ.erase 0, QatlibQuantumMeasurement.Papers.PauliMom15.weight a / ↑N) / 4 ^ n =\n      (10 ^ n - 1) / (12 ^ n * ↑N)",
+          "note": "Remove the deterministic all-identity term and evaluate the count-normalized variance sum at any positive N."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 8, SM 2, Eqs. (31)–(35)",
+      "statement": "Each tensor Pauli squares to the identity. Swapping the two words inserts a minus sign for each distinct pair of nonidentity axes. This sign multiplies the dimension in the alternating four-factor trace, while both noncrossing orders have positive trace.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliMom15.word_square",
+          "module": "QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments",
+          "statement": "theorem word_square : ∀ {n : ℕ} (a : QatlibQuantumMeasurement.Papers.PauliMom15.Word n),\n  QatlibQuantumMeasurement.Papers.PauliMom15.P a * QatlibQuantumMeasurement.Papers.PauliMom15.P a = 1",
+          "note": "Involution for the actual tensor matrices on n qubits."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliMom15.word_swap",
+          "module": "QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments",
+          "statement": "theorem word_swap : ∀ {n : ℕ} (a b : QatlibQuantumMeasurement.Papers.PauliMom15.Word n),\n  QatlibQuantumMeasurement.Papers.PauliMom15.P a * QatlibQuantumMeasurement.Papers.PauliMom15.P b =\n    QatlibQuantumMeasurement.Papers.PauliMom15.crossing a b •\n      (QatlibQuantumMeasurement.Papers.PauliMom15.P b * QatlibQuantumMeasurement.Papers.PauliMom15.P a)",
+          "note": "Single-qubit matrix commutations multiply to the tensor word sign."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliMom15.crossing_trace",
+          "module": "QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments",
+          "statement": "theorem crossing_trace : ∀ {n : ℕ} (a b : QatlibQuantumMeasurement.Papers.PauliMom15.Word n),\n  (QatlibQuantumMeasurement.Papers.PauliMom15.P a * QatlibQuantumMeasurement.Papers.PauliMom15.P b *\n          QatlibQuantumMeasurement.Papers.PauliMom15.P a *\n        QatlibQuantumMeasurement.Papers.PauliMom15.P b).trace =\n    QatlibQuantumMeasurement.Papers.PauliMom15.crossing a b * 2 ^ n",
+          "note": "The trace of the alternating order is exactly its commutation sign times 2ⁿ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliMom15.wick_trace",
+          "module": "QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments",
+          "statement": "theorem wick_trace : ∀ {n : ℕ} (a b : QatlibQuantumMeasurement.Papers.PauliMom15.Word n),\n  (QatlibQuantumMeasurement.Papers.PauliMom15.P a * QatlibQuantumMeasurement.Papers.PauliMom15.P a *\n              QatlibQuantumMeasurement.Papers.PauliMom15.P b *\n            QatlibQuantumMeasurement.Papers.PauliMom15.P b).trace +\n        (QatlibQuantumMeasurement.Papers.PauliMom15.P a * QatlibQuantumMeasurement.Papers.PauliMom15.P b *\n              QatlibQuantumMeasurement.Papers.PauliMom15.P b *\n            QatlibQuantumMeasurement.Papers.PauliMom15.P a).trace +\n      (QatlibQuantumMeasurement.Papers.PauliMom15.P a * QatlibQuantumMeasurement.Papers.PauliMom15.P b *\n            QatlibQuantumMeasurement.Papers.PauliMom15.P a *\n          QatlibQuantumMeasurement.Papers.PauliMom15.P b).trace =\n    (2 + QatlibQuantumMeasurement.Papers.PauliMom15.crossing a b) * 2 ^ n",
+          "note": "Two noncrossing and one crossing traces contribute the coefficient 2 plus the sign."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 8–9, SM 2, Eqs. (30)–(36)",
+      "statement": "Under the centered independent Gaussian fourth-moment rule, the four-label trace expansion reduces to a double sum with coefficient 2 plus the Pauli crossing sign, including all repeated labels.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliMom15.fourth_trace",
+          "module": "QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments",
+          "statement": "theorem fourth_trace : ∀ {n : ℕ} (v : QatlibQuantumMeasurement.Papers.PauliMom15.Word n → ℂ),\n  ∑ a,\n      ∑ b,\n        ∑ c,\n          ∑ d,\n            QatlibQuantumMeasurement.Papers.PauliMom15.wick v a b c d *\n              (QatlibQuantumMeasurement.Papers.PauliMom15.P a * QatlibQuantumMeasurement.Papers.PauliMom15.P b *\n                    QatlibQuantumMeasurement.Papers.PauliMom15.P c *\n                  QatlibQuantumMeasurement.Papers.PauliMom15.P d).trace =\n    ∑ a, ∑ b, v a * v b * ((2 + QatlibQuantumMeasurement.Papers.PauliMom15.crossing a b) * 2 ^ n)",
+          "note": "The three prescribed Wick contractions reduce the full finite trace sum. The probability-law derivation of Wick’s rule lies outside this contraction."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 2–4, 6–10, Eqs. (6), (11), (16) and (37)–(40)",
+      "statement": "Derive the Gaussian approximation from the count model, justify the asymptotic neglect of crossing and higher-order terms, establish the spectral law and evaluate the resulting approximate physicality threshold and finite-count accuracy.",
+      "status": "open",
+      "gap": "The centered covariance and three Wick pairings specify the input model. The proofs retain finite traces and signs. Deriving Gaussianity, proving the limiting spectral law, controlling approximation errors and validating sample thresholds remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "With all identity and nonidentity coefficients weighted by their inverse setting multiplicities, the full signed pair sum is (−8/9)ⁿ.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.PauliMom15.full_crossing",
+        "module": "QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments",
+        "statement": "theorem full_crossing : ∀ (n : ℕ),\n  ∑ a,\n      ∑ b,\n        QatlibQuantumMeasurement.Papers.PauliMom15.weight a * QatlibQuantumMeasurement.Papers.PauliMom15.weight b *\n          QatlibQuantumMeasurement.Papers.PauliMom15.crossing a b =\n    (-8 / 9) ^ n",
+        "note": "With all identity and nonidentity coefficients weighted by their inverse setting multiplicities, the full signed pair sum is (−8/9)ⁿ."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Deleting both identity rows and columns leaves the explicit signed correction (−8/9)ⁿ − 2(10/9)ⁿ + (1/9)ⁿ.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.PauliMom15.centered_crossing",
+        "module": "QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments",
+        "statement": "theorem centered_crossing : ∀ (n : ℕ),\n  ∑ a ∈ Finset.univ.erase 0,\n      ∑ b ∈ Finset.univ.erase 0,\n        QatlibQuantumMeasurement.Papers.PauliMom15.weight a * QatlibQuantumMeasurement.Papers.PauliMom15.weight b *\n          QatlibQuantumMeasurement.Papers.PauliMom15.crossing a b =\n    (-8 / 9) ^ n - 2 * (10 / 9) ^ n + (1 / 9) ^ n",
+        "note": "Deleting both identity rows and columns leaves the explicit signed correction (−8/9)ⁿ − 2(10/9)ⁿ + (1/9)ⁿ."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "The exact finite Wick expansion has an additive signed correction to twice the squared second moment, with the fourth power of Hilbert dimension in the correction denominator.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.PauliMom15.finite_fourth",
+        "module": "QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments",
+        "statement": "theorem finite_fourth : ∀ {n : ℕ} (v : QatlibQuantumMeasurement.Papers.PauliMom15.Word n → ℂ),\n  (∑ a,\n        ∑ b,\n          ∑ c,\n            ∑ d,\n              QatlibQuantumMeasurement.Papers.PauliMom15.wick v a b c d *\n                (QatlibQuantumMeasurement.Papers.PauliMom15.P a * QatlibQuantumMeasurement.Papers.PauliMom15.P b *\n                      QatlibQuantumMeasurement.Papers.PauliMom15.P c *\n                    QatlibQuantumMeasurement.Papers.PauliMom15.P d).trace) /\n      (2 ^ n) ^ 5 =\n    2 * ((∑ a, v a) / (2 ^ n) ^ 2) ^ 2 +\n      (∑ a, ∑ b, v a * v b * QatlibQuantumMeasurement.Papers.PauliMom15.crossing a b) / (2 ^ n) ^ 4",
+        "note": "The exact finite Wick expansion has an additive signed correction to twice the squared second moment, with the fourth power of Hilbert dimension in the correction denominator."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed edition, strict local build, consumer, compiled bindings and scoped axiom audit at e60929416fcc18e52c6812589d6c79d4825703ae. Combined Verify pending."
+  }
+}

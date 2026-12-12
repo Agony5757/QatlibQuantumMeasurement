@@ -189,10 +189,70 @@
         "statement": "theorem sum_bornProbability : ∀ {d : ℕ} (U : ↥(QatlibQuantumMeasurement.Papers.HamProtocol21.Unitary d))\n  (ρ : QatlibQuantumMeasurement.Papers.HamProtocol21.Operator d),\n  ∑ b, QatlibQuantumMeasurement.Papers.HamProtocol21.bornProbability U ρ b = (Matrix.trace ρ).re",
         "note": "The conditional Born weights sum to the trace of the input state."
       }
+    },
+    {
+      "id": "s005",
+      "note": "The X and Y eigenframes are unitary.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.eigenframe_unitary",
+        "module": "QatlibQuantumMeasurement.Papers.HamProtocol21.QubitEvolution",
+        "statement": "theorem eigenframe_unitary : ∀ (a : QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.Axis),\n  Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.eigenframe a) *\n      QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.eigenframe a =\n    1",
+        "note": "The X and Y eigenframes are unitary."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "The two one-qubit Hamiltonians have the displayed spectral decomposition at energies ±1/2.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.hamiltonian_eq_spectral",
+        "module": "QatlibQuantumMeasurement.Papers.HamProtocol21.QubitEvolution",
+        "statement": "theorem hamiltonian_eq_spectral : ∀ (a : QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.Axis),\n  QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.hamiltonian a =\n    QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.eigenframe a * !![1 / 2, 0; 0, -1 / 2] *\n      Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.eigenframe a)",
+        "note": "The two one-qubit Hamiltonians have the displayed spectral decomposition at energies ±1/2."
+      }
+    },
+    {
+      "id": "s007",
+      "note": "The corresponding two spectral phase evolutions are the explicit trigonometric rotations.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.evolution_eq_rotationEntries",
+        "module": "QatlibQuantumMeasurement.Papers.HamProtocol21.QubitEvolution",
+        "statement": "theorem evolution_eq_rotationEntries : ∀ (a : QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.Axis) (t : ℝ),\n  QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.evolution a t =\n    QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.rotationEntries a (Real.cos (t / 2)) (Real.sin (t / 2))",
+        "note": "The corresponding two spectral phase evolutions are the explicit trigonometric rotations."
+      }
+    },
+    {
+      "id": "s008",
+      "note": "Born weights equal contractions with back-rotated outcome projectors.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.born_eq_snapshot_trace",
+        "module": "QatlibQuantumMeasurement.Papers.HamProtocol21.FiniteQubitChannel",
+        "statement": "theorem born_eq_snapshot_trace : ∀ (U ρ : QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.QubitMatrix) (b : Fin 2),\n  (U * ρ * Matrix.conjTranspose U) b b =\n    (QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.snapshot U b * ρ).trace",
+        "note": "Born weights equal contractions with back-rotated outcome projectors."
+      }
+    },
+    {
+      "id": "s009",
+      "note": "Averaging the Born snapshot over the two transverse axes at times ±t transmits the transverse components by sin²(t)/2 and the axial component by cos²(t).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.finiteShadow_eq",
+        "module": "QatlibQuantumMeasurement.Papers.HamProtocol21.FiniteQubitChannel",
+        "statement": "theorem finiteShadow_eq : ∀ (t : ℝ) (τ x y z : ℂ),\n  QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.finiteShadow t\n      (QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.blochMatrix τ x y z) =\n    QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.blochMatrix τ\n      (QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.offRate t * x)\n      (QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.offRate t * y)\n      (QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.diagRate t * z)",
+        "note": "Averaging the Born snapshot over the two transverse axes at times ±t transmits the transverse components by sin²(t)/2 and the axial component by cos²(t)."
+      }
+    },
+    {
+      "id": "s010",
+      "note": "At zero time this four-setting channel erases both coherences and retains the axial component.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.finiteShadow_at_zero",
+        "module": "QatlibQuantumMeasurement.Papers.HamProtocol21.FiniteQubitChannel",
+        "statement": "theorem finiteShadow_at_zero : ∀ (τ x y z : ℂ),\n  QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.finiteShadow 0\n      (QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.blochMatrix τ x y z) =\n    QatlibQuantumMeasurement.Papers.HamProtocol21.Transverse.blochMatrix τ 0 0 z",
+        "note": "At zero time this four-setting channel erases both coherences and retains the axial component."
+      }
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions Verify 48924722412 at candidate 71a2ede4b39643dedde046925f0812571910fec8 passed Lean build, lint, axiom audit, ordinary consumers, proposal schema and compiled FQN/module checks, and Metadata publication artifact 16596123318. The fixed-source and exact signature comparison uses Lean commit e4840118aea8acf5fb4e6e7595212d5bdad6802f."
+    "status": "not_run",
+    "evidence": "Fixed edition, strict local build, consumer, compiled bindings and scoped axiom audit at e60929416fcc18e52c6812589d6c79d4825703ae. Combined Verify pending."
   }
 }
