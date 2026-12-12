@@ -273,6 +273,7 @@ public import QatlibQuantumMeasurement.Papers.OscNetQST11.OscillatorNetworkQST
 public import QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool
 public import QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame
 public import QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB
+public import QatlibQuantumMeasurement.Papers.PathStokes23.PathBlocks
 public import QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval
 public import QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState
 public import QatlibQuantumMeasurement.Papers.PauliSample20.PauliSampleComplexity
