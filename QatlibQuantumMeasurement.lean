@@ -26,6 +26,7 @@ public import QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise
 public import QatlibQuantumMeasurement.Papers.AuxHilbert19.FiniteDilation
 public import QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess
 public import QatlibQuantumMeasurement.Papers.BayesCredCert19.CredibleRegions
+public import QatlibQuantumMeasurement.Papers.BayesHom22.Homodyne
 public import QatlibQuantumMeasurement.Papers.BayesPost14.DirichletMean
 public import QatlibQuantumMeasurement.Papers.BehavMLE16.MaximumLikelihood
 public import QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood
