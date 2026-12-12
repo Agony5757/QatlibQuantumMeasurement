@@ -104,6 +104,8 @@ public import QatlibQuantumMeasurement.Papers.GenTomoMap12.GeneralizedTomogram
 public import QatlibQuantumMeasurement.Papers.GenericPure17.ReducedDensityMatrices
 public import QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound
 public import QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity
+public import QatlibQuantumMeasurement.Papers.HamProtocol21.FiniteHamiltonian
+public import QatlibQuantumMeasurement.Papers.HamProtocol21.TwoRateChannel
 public import QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram
 public import QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS
 public import QatlibQuantumMeasurement.Papers.HighEffQST10.QNDTomography
@@ -295,6 +297,7 @@ public import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
 public import QatlibQuantumMeasurement.Papers.RandMeas18.TwoDesignPurity
 public import QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit
 public import QatlibQuantumMeasurement.Papers.RankModel12.RankModelSelection
+public import QatlibQuantumMeasurement.Papers.ReapedQST22.ExactReadout
 public import QatlibQuantumMeasurement.Papers.Rehacek13.SimplexInverse
 public import QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance
 public import QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM
