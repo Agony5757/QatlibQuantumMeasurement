@@ -1,0 +1,88 @@
+{
+  "paper_id": "0806.1032v1",
+  "source": {
+    "url": "https://arxiv.org/abs/0806.1032v1",
+    "sha256": "1c4ddf65068a0bcf57b6806363884f1d2814bed75799e7ba6c28a60902718001"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 4–5, Sec. V, Eqs. (5.1) and (5.3)–(5.4)",
+      "statement": "For the ideal edge-up readout on a finite qubit chain, the joint trace for N consecutive successful readouts is the reduced trace with N−1 powers of the compressed wait-and-rotation operator V and the unnormalized state conditioned on the first readout.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.upEmbedding_isometry",
+          "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.RepeatedMeasurement",
+          "statement": "theorem upEmbedding_isometry : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d],\n  QatlibQuantumMeasurement.Papers.EdgeBlock08.upEmbedding.conjTranspose *\n      QatlibQuantumMeasurement.Papers.EdgeBlock08.upEmbedding =\n    1",
+          "note": "The edge-up embedding preserves the inner product on the other sites."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.transition_apply",
+          "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.RepeatedMeasurement",
+          "statement": "theorem transition_apply : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (W : Matrix (Fin 2 × d) (Fin 2 × d) ℂ) (i j : d),\n  QatlibQuantumMeasurement.Papers.EdgeBlock08.transition W i j = W (0, i) (0, j)",
+          "note": "The compressed transition consists exactly of the up-to-up entries\nof the full wait and rotation matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.joint_eq_reduced",
+          "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.RepeatedMeasurement",
+          "statement": "theorem joint_eq_reduced : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (W R ρ : Matrix (Fin 2 × d) (Fin 2 × d) ℂ) (k : ℕ),\n  QatlibQuantumMeasurement.Papers.EdgeBlock08.jointTrace W R ρ k =\n    QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace (QatlibQuantumMeasurement.Papers.EdgeBlock08.transition W)\n      (QatlibQuantumMeasurement.Papers.EdgeBlock08.initialBlock R ρ) k",
+          "note": "The actual spin-blockade trace over the full chain equals the reduced\nchain trace of Eq. (5.3), with the operators of Eqs. (5.4a)–(5.4b)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 5, Sec. V, Eqs. (5.5)–(5.9)",
+      "statement": "Under the source diagonalizability and nonzero/distinct node conditions, the d² consecutive success probabilities for a fixed initial rotation uniquely recover its d × d unnormalized conditioned state, where d is the dimension of the unmeasured sites. The exact power matrix uses λₘ λ̄ₙ nodes and the right-eigenvector overlap weights.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace_spectral",
+          "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.SpectralReconstruction",
+          "statement": "theorem reducedTrace_spectral : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (V S L B : Matrix d d ℂ) (eigenvalues : d → ℂ),\n  V * S = S * Matrix.diagonal eigenvalues →\n    S * L = 1 →\n      ∀ (k : ℕ),\n        QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace V B k =\n          ∑ p,\n            QatlibQuantumMeasurement.Papers.EdgeBlock08.spectralNode eigenvalues p ^ k *\n              QatlibQuantumMeasurement.Papers.EdgeBlock08.coefficient S L B p",
+          "note": "With a complete biorthogonal eigenbasis as in Eq. (5.7), the actual reduced\ntrace has exactly the power-sum coefficients and nodes in Eqs. (5.5)–(5.6)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace_injective",
+          "module": "QatlibQuantumMeasurement.Papers.EdgeBlock08.SpectralReconstruction",
+          "statement": "theorem reducedTrace_injective : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (V S L : Matrix d d ℂ) (eigenvalues : d → ℂ),\n  V * S = S * Matrix.diagonal eigenvalues →\n    S * L = 1 →\n      Function.Injective (QatlibQuantumMeasurement.Papers.EdgeBlock08.spectralNode eigenvalues) →\n        (∀ (p : d × d),\n            QatlibQuantumMeasurement.Papers.EdgeBlock08.spectralNode eigenvalues p * (S.conjTranspose * S) p.2 p.1 ≠\n              0) →\n          ∀ {B C : Matrix d d ℂ},\n            (∀ k < Fintype.card (d × d),\n                QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace V B k =\n                  QatlibQuantumMeasurement.Papers.EdgeBlock08.reducedTrace V C k) →\n              B = C",
+          "note": "The source conditions in (5.9) recover a reduced density from exactly\nthe first d² success probabilities in this measurement model."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 4–5, Sec. V, Eqs. (5.1)–(5.2) and final paragraph after Eq. (5.9)",
+      "statement": "Combine the matrices from the paper’s four initial rotations to recover the entire chain density. For the physical chain, find wait and control parameters meeting Eq. (5.9).",
+      "status": "open",
+      "lean": [],
+      "gap": "Recovering each conditioned block, selecting Hamiltonian evolution times and inverting the specific quartet of initial preparations are separate obligations. This delivery proves the conditioned block recovery."
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 2–3, Sec. III, Eq. (3.2) and Tables I–II",
+      "statement": "The fifteen explicit sequences with waits under two-spin exchange and edge rotations give the complete linear reconstruction displayed in Table II.",
+      "status": "open",
+      "lean": [],
+      "gap": "The individual exchange propagator, fifteen physical sequences and all Table II coefficients remain open."
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 3–4, Sec. IV, Eqs. (4.1)–(4.2) and Figs. 3–4",
+      "statement": "Quantify the effects of imperfectly polarized spin readout on probabilities and the resulting reconstructed two-spin density.",
+      "status": "open",
+      "lean": [],
+      "gap": "The proof models ideal projective readout. The partially polarized readout, its induced bias and numerical reconstruction examples remain open."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at be80dcdafb0e73219212f07d2fe63cb712834a13. Combined source 7450bc7b161519f31a2cd1f786eb9380cf295530; joint Verify pending."
+  }
+}
