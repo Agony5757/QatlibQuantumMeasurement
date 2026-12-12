@@ -20,6 +20,7 @@ public import QatlibQuantumMeasurement.Papers.AdaptCompQST18.AdaptiveCompressedT
 public import QatlibQuantumMeasurement.Papers.AdaptHelp22.AdaptiveLearning
 public import QatlibQuantumMeasurement.Papers.AdaptPurity18.PurityAdaptiveTomography
 public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign
+public import QatlibQuantumMeasurement.Papers.AdaptiveDim20.PairFisher
 public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance
 public import QatlibQuantumMeasurement.Papers.AmplifiedPos18.MeasuredVariance
 public import QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain
