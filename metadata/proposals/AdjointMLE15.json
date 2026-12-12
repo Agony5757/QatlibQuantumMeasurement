@@ -1,0 +1,107 @@
+{
+  "paper_id": "1510.01726v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1510.01726v1",
+    "sha256": "b080bda8cc088394a5b21513b79e45209b4d3c7ddaeb3c87b3f7f7131f37f2de"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 2–3, Quantum filtering and adjoint-state derivation, immediately before Eq. (4)",
+      "statement": "For an arbitrary finite record of selected Kraus operations the trace of the forward unnormalized state equals the trace pairing of the initial state with the reversed composition of adjoints applied to the identity.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdjointMLE15.forward_trace",
+          "module": "QatlibQuantumMeasurement.Papers.AdjointMLE15.BackwardFilter",
+          "statement": "theorem forward_trace : ∀ {d k : ℕ} (r : QatlibQuantumMeasurement.Papers.AdjointMLE15.Record d k)\n  (ρ : QatlibQuantumMeasurement.Papers.AdjointMLE15.Op d),\n  Matrix.trace (QatlibQuantumMeasurement.Papers.AdjointMLE15.forward r ρ) =\n    (ρ * QatlibQuantumMeasurement.Papers.AdjointMLE15.raw r).trace",
+          "note": "Induction over the observed sequence applies the Kraus trace identity even for an impossible record."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 3, Eq. (4) and its following paragraph",
+      "statement": "For a finite record whose backward normalizers have positive real trace, every nonterminal normalized effect is positive semidefinite of trace one. The unnormalized backward effect is the normalized one times a positive product depending only on the record.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdjointMLE15.effect_psd",
+          "module": "QatlibQuantumMeasurement.Papers.AdjointMLE15.BackwardFilter",
+          "statement": "theorem effect_psd : ∀ {d k : ℕ} (r : QatlibQuantumMeasurement.Papers.AdjointMLE15.Record d k),\n  Matrix.PosSemidef (QatlibQuantumMeasurement.Papers.AdjointMLE15.effect r)",
+          "note": "Positive semidefiniteness is preserved through the normalized adjoint recursion."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdjointMLE15.effect_trace",
+          "module": "QatlibQuantumMeasurement.Papers.AdjointMLE15.BackwardFilter",
+          "statement": "theorem effect_trace : ∀ {d k : ℕ} (K : Fin k → QatlibQuantumMeasurement.Papers.AdjointMLE15.Op d)\n  (tail : QatlibQuantumMeasurement.Papers.AdjointMLE15.Record d k),\n  QatlibQuantumMeasurement.Papers.AdjointMLE15.supported (K :: tail) →\n    Matrix.trace (QatlibQuantumMeasurement.Papers.AdjointMLE15.effect (K :: tail)) = 1",
+          "note": "For nonempty supported records, reality of the PSD trace gives unit trace after division."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdjointMLE15.weight_pos",
+          "module": "QatlibQuantumMeasurement.Papers.AdjointMLE15.BackwardFilter",
+          "statement": "theorem weight_pos : ∀ {d k : ℕ} (r : QatlibQuantumMeasurement.Papers.AdjointMLE15.Record d k),\n  QatlibQuantumMeasurement.Papers.AdjointMLE15.supported r → 0 < QatlibQuantumMeasurement.Papers.AdjointMLE15.weight r",
+          "note": "All step traces being positive makes their accumulated product positive."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdjointMLE15.pull_scale",
+          "module": "QatlibQuantumMeasurement.Papers.AdjointMLE15.BackwardFilter",
+          "statement": "theorem pull_scale : ∀ {d k : ℕ} (K : Fin k → QatlibQuantumMeasurement.Papers.AdjointMLE15.Op d) (a : ℝ)\n  (E : QatlibQuantumMeasurement.Papers.AdjointMLE15.Op d),\n  QatlibQuantumMeasurement.Papers.ReservoirQST20.inputEffect K (a • E) =\n    a • QatlibQuantumMeasurement.Papers.ReservoirQST20.inputEffect K E",
+          "note": "Pullback distributes over a real scale from the suffix of the record."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdjointMLE15.raw_factor",
+          "module": "QatlibQuantumMeasurement.Papers.AdjointMLE15.BackwardFilter",
+          "statement": "theorem raw_factor : ∀ {d k : ℕ} (r : QatlibQuantumMeasurement.Papers.AdjointMLE15.Record d k),\n  QatlibQuantumMeasurement.Papers.AdjointMLE15.supported r →\n    QatlibQuantumMeasurement.Papers.AdjointMLE15.raw r =\n      QatlibQuantumMeasurement.Papers.AdjointMLE15.weight r • QatlibQuantumMeasurement.Papers.AdjointMLE15.effect r",
+          "note": "Arbitrary-length factorization, with the terminal identity and empty product treated separately."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 3, Eq. (5)",
+      "statement": "For independent supported records from the same initial density matrix, the product of forward probabilities factors into an initial-state-independent positive coefficient times the product of the Born pairings with their effective matrices.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdjointMLE15.record_probability",
+          "module": "QatlibQuantumMeasurement.Papers.AdjointMLE15.BackwardFilter",
+          "statement": "theorem record_probability : ∀ {d k : ℕ} (r : QatlibQuantumMeasurement.Papers.AdjointMLE15.Record d k),\n  QatlibQuantumMeasurement.Papers.AdjointMLE15.supported r →\n    ∀ (ρ : QatlibQuantumMeasurement.Papers.AdjointMLE15.Op d),\n      (Matrix.trace (QatlibQuantumMeasurement.Papers.AdjointMLE15.forward r ρ)).re =\n        QatlibQuantumMeasurement.Papers.AdjointMLE15.weight r *\n          (ρ * QatlibQuantumMeasurement.Papers.AdjointMLE15.effect r).trace.re",
+          "note": "A single forward probability is the real trace pairing times the record scale."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AdjointMLE15.joint_likelihood",
+          "module": "QatlibQuantumMeasurement.Papers.AdjointMLE15.BackwardFilter",
+          "statement": "theorem joint_likelihood : ∀ {d k n : ℕ} (r : Fin n → QatlibQuantumMeasurement.Papers.AdjointMLE15.Record d k),\n  (∀ (i : Fin n), QatlibQuantumMeasurement.Papers.AdjointMLE15.supported (r i)) →\n    ∀ (ρ : QatlibQuantumMeasurement.Papers.AdjointMLE15.Op d),\n      ∏ i, (Matrix.trace (QatlibQuantumMeasurement.Papers.AdjointMLE15.forward (r i) ρ)).re =\n        (∏ i, QatlibQuantumMeasurement.Papers.AdjointMLE15.weight (r i)) *\n          ∏ i, (ρ * QatlibQuantumMeasurement.Papers.AdjointMLE15.effect (r i)).trace.re",
+          "note": "Products of forward traces factor for any finite family of trajectories, allowing unequal lengths."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 3–4, Eqs. (7)–(11) and pp. 8–9, Appendix",
+      "statement": "Characterize the maximum-likelihood estimator and derive the Laplace approximation to the Bayesian variance, including the stated rank-deficient boundary case and conditions on the maximum and prior.",
+      "status": "open",
+      "gap": "The finite Kraus proof conditions on the selected outcomes. It omits instrument completeness, continuous-time limits, maximum-likelihood optimization, asymptotic variance and experimental uncertainty estimates.",
+      "lean": []
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 4–7, experimental examples and adaptation to continuous-time measurements",
+      "statement": "Derive the continuous-time model and reproduce the uncertainty intervals for the finite cavity and fluorescence records and their comparison to the larger reference sample.",
+      "status": "open",
+      "gap": "The finite Kraus proof conditions on the selected outcomes. It omits instrument completeness, continuous-time limits, maximum-likelihood optimization, asymptotic variance and experimental uncertainty estimates.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed PDF digest, strict leaf and ordinary consumer, root lint, scoped axiom closure and compiled declaration export verified at 154b62e94961ede6e8c7c3b49d3387cd8a7e3169. Combined Verify pending."
+  }
+}
