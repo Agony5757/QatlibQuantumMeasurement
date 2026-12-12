@@ -1,11 +1,13 @@
 module
 
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import QatlibQuantumMeasurement.Concepts.RelativeEntropy
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Tactic.FieldSimp
@@ -16,7 +18,7 @@ public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
-open scoped ComplexOrder
+open scoped ComplexOrder Matrix
 
 namespace QatlibQuantumMeasurement.Papers.MaxEntVar13
 
@@ -281,5 +283,56 @@ public theorem gibbsWeight_unmeasured_eq {ι : Type*} [Fintype ι] [DecidableEq 
     rw [hconst j hj, ← hkey]
     ring
   exact (eq_div_iff (ne_of_gt hk)).mpr hmul
+
+/-! ## Epigraph of the unmeasured maximum (Eqs. (27), (28), and (30)) -/
+
+/-- Real expectation of a measured or unmeasured effect on a density matrix. -/
+public noncomputable def vqtExpectation {d : ℕ}
+    (E : Matrix (Fin d) (Fin d) ℂ) (ρ : DensityMatrix d) : ℝ :=
+  (Matrix.trace (E * ρ.mat)).re
+
+open scoped MatrixOrder Matrix.Norms.L2Operator in
+/-- The expectation of a positive semidefinite effect on a state is nonnegative. -/
+public theorem expectation_nonneg {d : ℕ} {E : Matrix (Fin d) (Fin d) ℂ}
+    {ρ : DensityMatrix d} (hE : E.PosSemidef) (hρ : ρ.IsState) :
+    0 ≤ vqtExpectation E ρ := by
+  have hfactor : ∃ B : Matrix (Fin d) (Fin d) ℂ, E = star B * B :=
+    CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hE.nonneg
+  obtain ⟨B, rfl⟩ := hfactor
+  change 0 ≤ (Matrix.trace ((Bᴴ * B) * ρ.mat)).re
+  rw [Matrix.mul_assoc, Matrix.trace_mul_comm Bᴴ]
+  exact (Complex.nonneg_iff.mp (hρ.2.1.mul_mul_conjTranspose_same B).trace_nonneg).1
+
+/-- The shared state and measured-data constraints of the two VQT programs. -/
+public def VQTFeasible {ι : Type*} {d : ℕ} (I : Finset ι)
+    (E : ι → Matrix (Fin d) (Fin d) ℂ) (f Δ : ι → ℝ) (ρ : DensityMatrix d) :
+    Prop :=
+  ρ.IsState ∧
+    ∀ i ∈ I, 0 ≤ Δ i ∧ |vqtExpectation (E i) ρ - f i| ≤ Δ i * f i
+
+/-- For positive unmeasured effects and at least one unmeasured index, Eqs. (28)
+and (30) have the same feasible objective bounds. The lift chooses the unmeasured
+maximum for the epigraph variable. The projection preserves the objective bound
+by using positivity to drop the absolute values in the infinity norm. -/
+public theorem epigraph_eq30 {ι : Type*} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (I : Finset ι) (hI : Iᶜ.Nonempty) (E : ι → Matrix (Fin d) (Fin d) ℂ)
+    (hE : ∀ i ∈ Iᶜ, (E i).PosSemidef) (f : ι → ℝ) (bound : ℝ) :
+    (∃ ρ Δ, VQTFeasible I E f Δ ρ ∧
+      (∑ i ∈ I, Δ i) + Iᶜ.sup' hI (fun i => |vqtExpectation (E i) ρ|) ≤ bound) ↔
+    (∃ ρ Δ δ, VQTFeasible I E f Δ ρ ∧
+      (∀ i ∈ Iᶜ, vqtExpectation (E i) ρ ≤ δ) ∧
+      (∑ i ∈ I, Δ i) + δ ≤ bound) := by
+  constructor
+  · rintro ⟨ρ, Δ, hFeasible, hBound⟩
+    refine ⟨ρ, Δ, Iᶜ.sup' hI (fun i => |vqtExpectation (E i) ρ|), hFeasible, ?_, hBound⟩
+    intro i hi
+    exact (le_abs_self _).trans (Finset.le_sup' (fun j => |vqtExpectation (E j) ρ|) hi)
+  · rintro ⟨ρ, Δ, δ, hFeasible, hUpper, hBound⟩
+    have hmax : Iᶜ.sup' hI (fun i => |vqtExpectation (E i) ρ|) ≤ δ := by
+      apply Finset.sup'_le
+      intro i hi
+      rw [abs_of_nonneg (expectation_nonneg (hE i hi) hFeasible.1)]
+      exact hUpper i hi
+    exact ⟨ρ, Δ, hFeasible, (add_le_add (le_refl _) hmax).trans hBound⟩
 
 end QatlibQuantumMeasurement.Papers.MaxEntVar13
