@@ -103,6 +103,7 @@ public import QatlibQuantumMeasurement.Papers.GaussianDyn26.PolynomialNullity
 public import QatlibQuantumMeasurement.Papers.GenModelQST18.ProductPOVM
 public import QatlibQuantumMeasurement.Papers.GenTomoMap12.GeneralizedTomogram
 public import QatlibQuantumMeasurement.Papers.GenericPure17.ReducedDensityMatrices
+public import QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel
 public import QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound
 public import QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity
 public import QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram
