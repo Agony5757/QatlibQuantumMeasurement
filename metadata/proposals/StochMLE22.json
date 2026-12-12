@@ -1,0 +1,109 @@
+{
+  "paper_id": "2211.12880v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2211.12880v1",
+    "sha256": "c185eeddb31604855a90b945d308a2f547973582b43e684b8b7128597f3dca31"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 4–6, Algorithm 1 line 7, Sec. 3.2, and Algorithm 2 lines 1–4 and 8–14",
+      "statement": "For the supplied unitary eigendecomposition of η∇fₜ(ρₜ)+ρₜ⁻¹ on a nonempty finite space, the scalar barrier θ−Σᵢ log(θ+λᵢ) has derivative 1−Σᵢ(θ+λᵢ)⁻¹. There is a unique admissible trace-one root, bracketed between 1−min λ and d−min λ. Conjugating the reciprocal weights by the supplied eigenbasis gives a strictly positive trace-one state and conjugating their reciprocal spectrum gives its inverse. This state uniquely minimizes the Burg mirror objective among positive trace-one states diagonal in the supplied basis.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StochMLE22.dualBarrier_derivative",
+          "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+          "statement": "theorem dualBarrier_derivative : ∀ {ι : Type u_1} [inst : Fintype ι] (lam : ι → ℝ) (θ : ℝ),\n  QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ →\n    HasDerivAt (QatlibQuantumMeasurement.Papers.StochMLE22.dualBarrier lam)\n      (1 - QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam θ) θ",
+          "note": "On the positive-denominator domain, stationarity of the dual barrier\nis precisely the trace-one equation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StochMLE22.weightSum_strictAnti",
+          "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+          "statement": "theorem weightSum_strictAnti : ∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] (lam : ι → ℝ),\n  StrictAntiOn (QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam)\n    {θ | QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ}",
+          "note": "The sum of reciprocals strictly decreases over the admissible domain."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StochMLE22.root_bracket",
+          "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+          "statement": "theorem root_bracket : ∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] (lam : ι → ℝ) (j : ι),\n  (∀ (i : ι), lam j ≤ lam i) →\n    ∃ θ ∈ Set.Icc (1 - lam j) (↑(Fintype.card ι) - lam j),\n      QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ ∧\n        QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam θ = 1",
+          "note": "Any attained minimum eigenvalue gives a finite bracket for the root.\nThe left endpoint is the initialization in Algorithm 2, line 4."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StochMLE22.existsUnique_root",
+          "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+          "statement": "theorem existsUnique_root : ∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] (lam : ι → ℝ),\n  ∃! θ,\n    QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ ∧\n      QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam θ = 1",
+          "note": "The admissible trace-one equation has exactly one root for every\nnonempty finite real spectrum."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StochMLE22.burg_strict_minimum",
+          "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+          "statement": "theorem burg_strict_minimum : ∀ {ι : Type u_1} [inst : Fintype ι] (lam y : ι → ℝ) (θ : ℝ),\n  QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ →\n    QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam θ = 1 →\n      (∀ (i : ι), 0 < y i) →\n        ∑ i, y i = 1 →\n          y ≠ QatlibQuantumMeasurement.Papers.StochMLE22.weights lam θ →\n            QatlibQuantumMeasurement.Papers.StochMLE22.burgCost lam\n                (QatlibQuantumMeasurement.Papers.StochMLE22.weights lam θ) <\n              QatlibQuantumMeasurement.Papers.StochMLE22.burgCost lam y",
+          "note": "The reciprocal weights uniquely minimize the Burg objective over\npositive vectors of unit sum."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StochMLE22.spectral_trace",
+          "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+          "statement": "theorem spectral_trace : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U : ↥(Matrix.unitaryGroup ι ℂ)) (x : ι → ℝ),\n  (QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U x).trace = ↑(∑ i, x i)",
+          "note": "Unitary reconstruction preserves the trace of the supplied spectrum."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StochMLE22.spectral_update",
+          "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+          "statement": "theorem spectral_update : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U : ↥(Matrix.unitaryGroup ι ℂ)) (lam : ι → ℝ) (θ : ℝ),\n  QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ →\n    QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam θ = 1 →\n      have X :=\n        QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U\n          (QatlibQuantumMeasurement.Papers.StochMLE22.weights lam θ);\n      have Y := QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U fun i => θ + lam i;\n      X.PosDef ∧ X.trace = 1 ∧ X * Y = 1 ∧ Y * X = 1",
+          "note": "Algorithm 2 returns a strictly positive trace-one operator and the\ninverse assembled from the reciprocal of its new spectrum."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StochMLE22.mirror_expansion",
+          "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+          "statement": "theorem mirror_expansion : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (η : ℝ) (A ρ X : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.StochMLE22.mirrorObjective η A ρ X =\n    QatlibQuantumMeasurement.Papers.StochMLE22.matrixCost\n        (QatlibQuantumMeasurement.Papers.StochMLE22.mirrorMatrix η A ρ) X -\n      QatlibQuantumMeasurement.Papers.StochMLE22.matrixCost\n        (QatlibQuantumMeasurement.Papers.StochMLE22.mirrorMatrix η A ρ) ρ",
+          "note": "Expanding the Burg Bregman divergence gives the coefficient matrix\nof Algorithm 2 and a constant independent of the new state."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StochMLE22.matrixCost_spectral",
+          "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+          "statement": "theorem matrixCost_spectral : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U : ↥(Matrix.unitaryGroup ι ℂ)) (lam x : ι → ℝ),\n  (∀ (i : ι), 0 < x i) →\n    QatlibQuantumMeasurement.Papers.StochMLE22.matrixCost\n        (QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U lam)\n        (QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U x) =\n      QatlibQuantumMeasurement.Papers.StochMLE22.burgCost lam x",
+          "note": "In the supplied eigenbasis the actual trace/log-determinant objective\nequals the scalar Burg objective on positive spectra."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StochMLE22.mirror_spectral_minimum",
+          "module": "QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep",
+          "statement": "theorem mirror_spectral_minimum : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (η : ℝ) (A ρ : Matrix ι ι ℂ)\n  (U : ↥(Matrix.unitaryGroup ι ℂ)) (lam y : ι → ℝ),\n  QatlibQuantumMeasurement.Papers.StochMLE22.mirrorMatrix η A ρ =\n      QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U lam →\n    ∀ (θ : ℝ),\n      QatlibQuantumMeasurement.Papers.StochMLE22.Admissible lam θ →\n        QatlibQuantumMeasurement.Papers.StochMLE22.weightSum lam θ = 1 →\n          (∀ (i : ι), 0 < y i) →\n            ∑ i, y i = 1 →\n              y ≠ QatlibQuantumMeasurement.Papers.StochMLE22.weights lam θ →\n                QatlibQuantumMeasurement.Papers.StochMLE22.mirrorObjective η A ρ\n                    (QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U\n                      (QatlibQuantumMeasurement.Papers.StochMLE22.weights lam θ)) <\n                  QatlibQuantumMeasurement.Papers.StochMLE22.mirrorObjective η A ρ\n                    (QatlibQuantumMeasurement.Papers.StochMLE22.spectralMatrix U y)",
+          "note": "The trace-one spectral update strictly minimizes the original Burg\nmirror objective among distinct positive trace-one spectra in the supplied eigenbasis."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 4–5, Algorithm 1 line 7 and Sec. 3.2",
+      "statement": "Establish that the spectral step minimizes the full matrix Burg objective over all density operators, including competitors outside the supplied eigenbasis.",
+      "status": "open",
+      "lean": [],
+      "gap": "The verified comparison is restricted to matrices diagonal in the supplied coefficient eigenbasis. Global optimization over noncommuting competitors remains open."
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 5–6, Sec. 3.3, Theorem 1",
+      "statement": "Derive the expected likelihood suboptimality bound for the averaged stochastic iterate with the stated dimension- and time-dependent step size.",
+      "status": "open",
+      "lean": [],
+      "gap": "The stochastic regret and anytime online-to-batch arguments and the quantitative rate are open."
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 5–6, Sec. 3.2 and Algorithm 2 lines 4–7",
+      "statement": "Verify the finite-precision Newton stopping rule and computation cost for the stated eigendecomposition and scalar root procedure.",
+      "status": "open",
+      "lean": [],
+      "gap": "The exact root is bracketed and unique. Newton stopping, its finite-precision error, and the runtime bound remain open."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at beb175cf9abebf57cba777dde2fe1dc23a1e3039. Combined source 7854f23ffc49f73adc670be88117df5f603531b8; joint Verify pending."
+  }
+}
