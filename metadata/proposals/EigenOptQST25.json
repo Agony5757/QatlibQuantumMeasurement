@@ -1,0 +1,120 @@
+{
+  "paper_id": "EigenOptQST25",
+  "source": {
+    "url": "https://arxiv.org/abs/2501.07404v1",
+    "sha256": "1b3247f7d391aeeb4942d97c36441d0d1563abd5bf2f286cc32ee46cfe3ad983"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 2, Sec. III, Eqs. (1)–(2) and retained-shift constraint beneath Eq. (2)",
+      "statement": "Use one orthonormal eigenbasis U for the reconstructed matrix ρᵣ=U diag(v) U† and candidate ρₚ=U diag(λ) U†. If each datum equals the reconstructed Born expectation in its measured ket, the real squared-error surrogate equals the sum over measurements of the squared sum of shifts λᵢ−vᵢ times the squared overlaps. After setting the trailing candidate eigenvalues to zero, their contribution is the measurement-dependent offset c₀. Equal traces eliminate the last retained shift, leaving n₊−1 retained shift coordinates.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EigenOptQST25.overlapWeight_eq",
+          "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+          "statement": "theorem overlapWeight_eq : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (m : Fin d → ℂ) (i : Fin d),\n  QatlibQuantumMeasurement.Papers.EigenOptQST25.overlapWeight U m i = Complex.normSq (star (U.col i) ⬝ᵥ m)",
+          "note": "Identifies the squared overlap with the actual conjugate-column bra."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EigenOptQST25.spectral_born_complex",
+          "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+          "statement": "theorem spectral_born_complex : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (v : Fin d → ℝ) (m : Fin d → ℂ),\n  star m ⬝ᵥ (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v).mulVec m =\n    ↑(∑ i, v i * QatlibQuantumMeasurement.Papers.EigenOptQST25.overlapWeight U m i)",
+          "note": "Evaluates the complex matrix pairing and proves that its value is real."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EigenOptQST25.spectral_born",
+          "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+          "statement": "theorem spectral_born : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (v : Fin d → ℝ) (m : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.EigenOptQST25.bornWeight\n      (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v) m =\n    ∑ i, v i * QatlibQuantumMeasurement.Papers.EigenOptQST25.overlapWeight U m i",
+          "note": "Expresses the Born expectation in real scalar form."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EigenOptQST25.same_basis_cost",
+          "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+          "statement": "theorem same_basis_cost : ∀ {d : ℕ} {J : Type u_1} [inst : Fintype J] (U : Matrix (Fin d) (Fin d) ℂ) (v candidate : Fin d → ℝ) (m : J → Fin d → ℂ)\n  (data : J → ℝ),\n  (∀ (j : J),\n      data j =\n        QatlibQuantumMeasurement.Papers.EigenOptQST25.bornWeight\n          (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v) (m j)) →\n    QatlibQuantumMeasurement.Papers.EigenOptQST25.tomographyCost\n        (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U candidate) m data =\n      ∑ j, (∑ i, (candidate i - v i) * QatlibQuantumMeasurement.Papers.EigenOptQST25.overlapWeight U (m j) i) ^ 2",
+          "note": "Derives Eq. (1) for the actual two spectral matrices under exact measured-data fit."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EigenOptQST25.retained_free_count",
+          "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+          "statement": "theorem retained_free_count : ∀ {d : ℕ},\n  ∀ k ≤ d,\n    ∀ pivot ∈ QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k,\n      ((QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k).erase pivot).card = k - 1",
+          "note": "Counts retained shift coordinates after one is eliminated."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EigenOptQST25.reduced_cost",
+          "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+          "statement": "theorem reduced_cost : ∀ {d : ℕ} {J : Type u_1} [inst : Fintype J] (U : Matrix (Fin d) (Fin d) ℂ) (v candidate : Fin d → ℝ) (m : J → Fin d → ℂ)\n  (data : J → ℝ) (k : ℕ),\n  (∀ (j : J),\n      data j =\n        QatlibQuantumMeasurement.Papers.EigenOptQST25.bornWeight\n          (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v) (m j)) →\n    (∀ i ∈ (QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k)ᶜ, candidate i = 0) →\n      QatlibQuantumMeasurement.Papers.EigenOptQST25.tomographyCost\n          (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U candidate) m data =\n        ∑ j,\n          (∑ i ∈ QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k,\n                (candidate i - v i) * QatlibQuantumMeasurement.Papers.EigenOptQST25.overlapWeight U (m j) i +\n              QatlibQuantumMeasurement.Papers.EigenOptQST25.costOffset U v k (m j)) ^\n            2",
+          "note": "Derives Eq. (2) with the offset inside the sum over measurement kets."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EigenOptQST25.spectral_trace",
+          "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+          "statement": "theorem spectral_trace : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (v : Fin d → ℝ),\n  U.conjTranspose * U = 1 → (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v).trace = ↑(∑ i, v i)",
+          "note": "Computes trace from real eigenvalues on the orthonormal eigenbasis."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EigenOptQST25.eliminate_retained_shift",
+          "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+          "statement": "theorem eliminate_retained_shift : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (v candidate : Fin d → ℝ),\n  U.conjTranspose * U = 1 →\n    ∀ (k : ℕ),\n      ∀ pivot ∈ QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k,\n        (∀ i ∈ (QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k)ᶜ, candidate i = 0) →\n          (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U candidate).trace =\n              (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v).trace →\n            candidate pivot - v pivot =\n              ∑ i ∈ (QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k)ᶜ, v i -\n                ∑ i ∈ (QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k).erase pivot, (candidate i - v i)",
+          "note": "Uses equality of traces and zero candidate tail to solve for the chosen retained shift."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 3, Sec. III, Eq. (3) and steps 2–5, with normalization specified on p. 2",
+      "statement": "The fixed edition describes a rescaled fitted weight and claims that its weighted eigenvalue update, repeated if needed, produces a physical matrix from the original eigenvectors.",
+      "status": "open",
+      "lean": [],
+      "gap": "The literal nonzero-N_f plus-sign step injects the absolute discarded mass into a retained block that already has trace 1+a_mod. The trace becomes 1+2a_mod, and the documented rule halts if no negative eigenvalues remain. The conditional subtraction variant is a separate supplemental result."
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 3–5, Sec. IV, Figs. 2–4",
+      "statement": "The paper compares the finite-sample infidelity and runtimes of eigenvalue optimization, SGS and likelihood-based estimates on simulated states and IBM Manila data.",
+      "status": "open",
+      "lean": [],
+      "gap": "The finite matrix identities do not model the sampled tomography, Gaussian error, optimization solver, or benchmark comparisons."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Computes the exact trace of the printed step and backs the normalization counterexample e001.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.EigenOptQST25.printed_trace",
+        "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+        "statement": "theorem printed_trace : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (v : Fin d → ℝ),\n  U.conjTranspose * U = 1 →\n    ∀ (k : ℕ),\n      QatlibQuantumMeasurement.Papers.EigenOptQST25.fitNormalization d k ≠ 0 →\n        (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v).trace = 1 →\n          (∀ i ∈ (QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k)ᶜ, v i ≤ 0) →\n            (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U\n                  (QatlibQuantumMeasurement.Papers.EigenOptQST25.printedSpectrum v k)).trace =\n              ↑(1 + 2 * QatlibQuantumMeasurement.Papers.EigenOptQST25.negativeMass v k)",
+        "note": "Computes the exact trace of the printed step and backs the normalization counterexample e001."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Evaluates Eq. (3) at the weighted index used when n₊=2 and supplies a nonzero normalization in the consumer.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.EigenOptQST25.fitPolynomial_two_thirds",
+        "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+        "statement": "theorem fitPolynomial_two_thirds : QatlibQuantumMeasurement.Papers.EigenOptQST25.fitPolynomial (2 / 3) = -(7299701 / 8857350)",
+        "note": "Evaluates Eq. (3) at the weighted index used when n₊=2 and supplies a nonzero normalization in the consumer."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Verifies the local signed repair under explicit retained-eigenvalue budgets, independently of any publication correction or convergence claim.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.EigenOptQST25.subtracted_physical",
+        "module": "QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization",
+        "statement": "theorem subtracted_physical : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (v : Fin d → ℝ),\n  U.conjTranspose * U = 1 →\n    ∀ (k : ℕ),\n      QatlibQuantumMeasurement.Papers.EigenOptQST25.fitNormalization d k ≠ 0 →\n        (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v).trace = 1 →\n          (∀ i ∈ (QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k)ᶜ, v i ≤ 0) →\n            (∀ i ∈ QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k, 0 ≤ v i) →\n              (∀ i ∈ QatlibQuantumMeasurement.Papers.EigenOptQST25.weightedIndices d k,\n                  QatlibQuantumMeasurement.Papers.EigenOptQST25.negativeMass v k /\n                        QatlibQuantumMeasurement.Papers.EigenOptQST25.fitNormalization d k *\n                      QatlibQuantumMeasurement.Papers.EigenOptQST25.fittedWeight k i ≤\n                    v i) →\n                (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U\n                        (QatlibQuantumMeasurement.Papers.EigenOptQST25.subtractedSpectrum v k)).trace =\n                    1 ∧\n                  (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U\n                      (QatlibQuantumMeasurement.Papers.EigenOptQST25.subtractedSpectrum v k)).PosSemidef",
+        "note": "Verifies the local signed repair under explicit retained-eigenvalue budgets, independently of any publication correction or convergence claim."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at 728dee487edce37039b93d6f1df895e2b40b8363. Combined source af004af84a73465da355fec8b8196b72b8eff7eb; joint Verify pending."
+  }
+}
