@@ -1,0 +1,102 @@
+{
+  "paper_id": "1406.1013v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1406.1013v1",
+    "sha256": "e3163e40a4116f446ac84190ea7fadf068038baf5968dae095b397239069de2f"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 8, Sec. IV A, Eqs. (14)–(15), using Eq. (8)",
+      "statement": "At a fixed angle and nonzero gain χ, multiply an arbitrary finite mechanical marginal by χ, add independent centered Gaussian shot and phase noises of variances 1/2 and σ², and divide by χ. Its characteristic function is the original times exp(s t²/4), s = −(1+2σ²)/χ². The exact readout determines this marginal uniquely.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Optomech14.readout_char",
+          "module": "QatlibQuantumMeasurement.Papers.Optomech14.PulsedReadout",
+          "statement": "theorem readout_char : ∀ {χ : ℝ},\n  χ ≠ 0 →\n    ∀ (σ : ℝ) (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ] (t : ℝ),\n      MeasureTheory.charFun (QatlibQuantumMeasurement.Papers.Optomech14.readout χ σ μ) t =\n        MeasureTheory.charFun μ t *\n          Complex.exp (↑(QatlibQuantumMeasurement.Papers.Optomech14.ordering χ σ) * ↑t ^ 2 / 4)",
+          "note": "The two independent noises yield the Fourier smoothing in Eq. (15), for any finite input marginal at a fixed homodyne angle."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Optomech14.readout_injective",
+          "module": "QatlibQuantumMeasurement.Papers.Optomech14.PulsedReadout",
+          "statement": "theorem readout_injective : ∀ {χ : ℝ},\n  χ ≠ 0 →\n    ∀ (σ : ℝ) (μ ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ] [MeasureTheory.IsFiniteMeasure ν],\n      QatlibQuantumMeasurement.Papers.Optomech14.readout χ σ μ =\n          QatlibQuantumMeasurement.Papers.Optomech14.readout χ σ ν →\n        μ = ν",
+          "note": "Exact knowledge of the readout law identifies the clean marginal. This cancellation gives no stability bound for a noisy Fourier estimate."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 8, Eq. (15) and the negativity paragraph below",
+      "statement": "In these units s > −1 holds exactly when χ² > 1 + 2σ². At χ=3, σ=2 the weaker printed condition χ² > 1 + σ² holds while s = −1.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Optomech14.ordering_threshold",
+          "module": "QatlibQuantumMeasurement.Papers.Optomech14.PulsedReadout",
+          "statement": "theorem ordering_threshold : ∀ {χ : ℝ}, χ ≠ 0 → ∀ (σ : ℝ), -1 < QatlibQuantumMeasurement.Papers.Optomech14.ordering χ σ ↔ 1 + 2 * σ ^ 2 < χ ^ 2",
+          "note": "The negativity prerequisite s > −1 in the paragraph following Eq. (15) uses twice the phase variance when translated back into pulse gain."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Optomech14.printed_gap",
+          "module": "QatlibQuantumMeasurement.Papers.Optomech14.PulsedReadout",
+          "statement": "theorem printed_gap : 1 + 2 ^ 2 < 3 ^ 2 ∧ QatlibQuantumMeasurement.Papers.Optomech14.ordering 3 2 = -1",
+          "note": "At gain 3 and phase deviation 2 the printed inequality holds, yet the ordering parameter equals the Husimi endpoint, exposing the missing factor."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 8, Sec. IV B, Eqs. (16)–(17)",
+      "statement": "For a nonnegative thermal occupation n, the sum of the quadratic exponents of the prior and readout likelihood completes the square at χp/D with variance (1+2σ²)/(2D), where D = χ² + (1+2σ²)/(1+2n). The remaining term is independent of position.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Optomech14.conditional_square",
+          "module": "QatlibQuantumMeasurement.Papers.Optomech14.PulsedReadout",
+          "statement": "theorem conditional_square : ∀ (χ σ : ℝ) {n : ℝ},\n  0 ≤ n →\n    ∀ (p x : ℝ),\n      (p - χ * x) ^ 2 / (1 + 2 * σ ^ 2) + x ^ 2 / (1 + 2 * n) =\n        (x - QatlibQuantumMeasurement.Papers.Optomech14.position χ σ n p) ^ 2 /\n            (2 * QatlibQuantumMeasurement.Papers.Optomech14.widthSq χ σ n) +\n          p ^ 2 / ((1 + 2 * n) * QatlibQuantumMeasurement.Papers.Optomech14.precision χ σ n)",
+          "note": "Multiplying the Gaussian likelihood from Eq. (14) by the thermal prior completes the square at exactly the mean and variance in Eq. (17). The residual term is independent of the mechanical position x."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF p. 8, Sec. IV B, paragraph following Eq. (17)",
+      "statement": "For fixed nonzero gain, phase noise and optical readout, as thermal occupation tends to infinity the posterior position tends to p/χ and the variance tends to −s/2.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Optomech14.position_limit",
+          "module": "QatlibQuantumMeasurement.Papers.Optomech14.PulsedReadout",
+          "statement": "theorem position_limit : ∀ {χ : ℝ},\n  χ ≠ 0 →\n    ∀ (σ p : ℝ),\n      Filter.Tendsto (fun n => QatlibQuantumMeasurement.Papers.Optomech14.position χ σ n p) Filter.atTop (nhds (p / χ))",
+          "note": "In the large thermal occupation limit the posterior mean is the scaled optical outcome at every nonzero pulse gain."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Optomech14.width_limit",
+          "module": "QatlibQuantumMeasurement.Papers.Optomech14.PulsedReadout",
+          "statement": "theorem width_limit : ∀ {χ : ℝ},\n  χ ≠ 0 →\n    ∀ (σ : ℝ),\n      Filter.Tendsto (QatlibQuantumMeasurement.Papers.Optomech14.widthSq χ σ) Filter.atTop\n        (nhds (-QatlibQuantumMeasurement.Papers.Optomech14.ordering χ σ / 2))",
+          "note": "The limiting position variance is precisely minus half the tomography ordering parameter, the link between Eqs. (15) and (17)."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 7–9, Eqs. (13)–(18) and Fig. 2",
+      "statement": "Derive the Gaussian readout and conditional quantum operation from the pulsed optomechanical interaction under the source linearization conditions, establish the positivity obstruction to negativity, and quantify resolvability, deconvolution stability and cooling under realistic optical noise and pulse energies.",
+      "status": "open",
+      "gap": "The scalar laws start after linearization. The operator derivation, full state reconstruction, photon-number scaling of phase noise, finite-data stability, and the cooling protocol remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed PDF digest, scoped strict Lean, ordinary consumer, lint, exported signatures and axiom audit passed at 1abff466a07fabadcb067588d1426a9a18a7a9ee. Joint Verify pending."
+  }
+}
