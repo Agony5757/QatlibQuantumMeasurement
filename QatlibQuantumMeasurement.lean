@@ -82,6 +82,7 @@ public import QatlibQuantumMeasurement.Papers.FidLower22.FidelityLowerBound
 public import QatlibQuantumMeasurement.Papers.FilterConf12.FilterConfidence
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.TensorTrace
+public import QatlibQuantumMeasurement.Papers.FinitePureEst05.FiniteQuadrature
 public import QatlibQuantumMeasurement.Papers.FirstOrder10.FirstOrderAsymptotic
 public import QatlibQuantumMeasurement.Papers.FiveBases16.FiveBases
 public import QatlibQuantumMeasurement.Papers.FiveBasesPure14.PureStateBases
@@ -189,6 +190,7 @@ public import QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign
 public import QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse
 public import QatlibQuantumMeasurement.Papers.MeleCV24.PhotonTail
 public import QatlibQuantumMeasurement.Papers.MeraLearn12.MERALearning
+public import QatlibQuantumMeasurement.Papers.Microwave12.DualChannel
 public import QatlibQuantumMeasurement.Papers.MinPureQudit17.PureQuditTomography
 public import QatlibQuantumMeasurement.Papers.MinRelEnt13.Feasibility
 public import QatlibQuantumMeasurement.Papers.MinRelEnt13.MinimumRelativeEntropy
@@ -384,6 +386,7 @@ public import QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable
 public import QatlibQuantumMeasurement.Papers.WeakMeasQST12.WeakMeasurementQST
 public import QatlibQuantumMeasurement.Papers.Wigner2Qubit08.DoubleTetrahedron
 public import QatlibQuantumMeasurement.Papers.Wigner2Qubit08.WignerTwoQubit
+public import QatlibQuantumMeasurement.Papers.WignerMin05.NoisyHomodyne
 public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection
 public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.Marginal
 public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.PairMean
