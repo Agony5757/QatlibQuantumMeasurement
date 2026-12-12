@@ -42,6 +42,8 @@ public import QatlibQuantumMeasurement.Papers.CSBounds12.CompressedBounds
 public import QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing
 public import QatlibQuantumMeasurement.Papers.CVCompSens11.CVCompressedSensing
 public import QatlibQuantumMeasurement.Papers.CVShadow22.CVClassicalShadow
+public import QatlibQuantumMeasurement.Papers.CavityWeak17.AdjacentRecovery
+public import QatlibQuantumMeasurement.Papers.CavityWeak17.FockPostselection
 public import QatlibQuantumMeasurement.Papers.ChrRenner12.PredictionAverage
 public import QatlibQuantumMeasurement.Papers.CollectQST25.Realignment
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.BernsteinRadius
@@ -80,6 +82,7 @@ public import QatlibQuantumMeasurement.Papers.EntAssistQST11.EntanglementAssiste
 public import QatlibQuantumMeasurement.Papers.EntTradeoff24.EntanglementTradeoff
 public import QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock
 public import QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability
+public import QatlibQuantumMeasurement.Papers.ExcRing16.FockRingGram
 public import QatlibQuantumMeasurement.Papers.FastOptQST18.ProjectedLeastSquares
 public import QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection
 public import QatlibQuantumMeasurement.Papers.FerrieKueng15.Simplex
@@ -279,6 +282,8 @@ public import QatlibQuantumMeasurement.Papers.NussCher09.TensorPower
 public import QatlibQuantumMeasurement.Papers.ObsWeakQST10.ObserverWeakQST
 public import QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad
 public import QatlibQuantumMeasurement.Papers.OptConstQST13.ConstrainedOptQST
+public import QatlibQuantumMeasurement.Papers.OptOscNet16.ModeReconstruction
+public import QatlibQuantumMeasurement.Papers.OptOscNet16.ReadoutMoments
 public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.SequentialWeakMeasurement
 public import QatlibQuantumMeasurement.Papers.OptTwoQubit14.ConditionNumbers
 public import QatlibQuantumMeasurement.Papers.OptWeakPure17.WeakMeasurement
@@ -414,11 +419,14 @@ public import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb
 public import QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture
 public import QatlibQuantumMeasurement.Papers.WangScholz19.HalfspaceCoverage
 public import QatlibQuantumMeasurement.Papers.WavePrec19.WavefunctionPrecision
+public import QatlibQuantumMeasurement.Papers.WeakCircuit16.FiniteResponse
 public import QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable
 public import QatlibQuantumMeasurement.Papers.WeakMeasQST12.WeakMeasurementQST
 public import QatlibQuantumMeasurement.Papers.Wigner2Qubit08.DoubleTetrahedron
 public import QatlibQuantumMeasurement.Papers.Wigner2Qubit08.WignerTwoQubit
 public import QatlibQuantumMeasurement.Papers.WignerMin05.NoisyHomodyne
+public import QatlibQuantumMeasurement.Papers.WignerMulti17.BilinearSampling
+public import QatlibQuantumMeasurement.Papers.WignerMulti17.SpinRotation
 public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection
 public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.Marginal
 public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.PairMean
