@@ -27,16 +27,61 @@
       "locator": "p. 2, Results, Eqs. (3)-(6); prior single-postselection scheme at Eq. (2)",
       "statement": "With postselection replaced by a projective measurement in the basis {|b_j>}, each run is labelled by its outcome j and the weak value of A_i = |a_i><a_i| becomes W_ji = (beta_ji / <b_j|psi>) psi_i with beta_ji = <b_j|a_i>, so psi_i is fixed up to the common factor <b_j|psi> = e^(i phi_j)|<b_j|psi>| and follows from normalization as psi_i^(j) = e^(i phi_j)(W_ji/beta_ji)/sqrt(sum_i' |W_ji'/beta_ji'|^2); for mutually unbiased bases this reduces to psi_i^(j) = e^(i phi_j) e^(-i phi_ji) W_ji / sqrt(sum_i' |W_ji'|^2). Scope: d-dimensional Hilbert space with two complete orthonormal bases; all beta_ji = <b_j|a_i> nonzero and all outcome probabilities |<b_j|psi>|^2 strictly positive, since a vanishing overlap makes both the weak value and the division singular; first-order (weak) system-pointer coupling with an ideal pointer so the state is unchanged and the shift is linear in the weak value; global phase fixed by convention (psi_0 > 0 or largest coefficient positive).",
       "status": "open",
-      "gap": "Reconstructing the common amplitude from row normalization modulo phase, deriving the weak measurement readouts, and recovering the full mixed-state matrix from Eqs. (13)–(18) remain open.",
+      "gap": "Recovering the common amplitude from row normalization modulo phase and deriving the pure-state weak measurement readout from the complete basis model remain open.",
       "lean": []
     },
     {
       "id": "c003",
       "locator": "p. 3, Results, Eqs. (13)-(18)",
-      "statement": "A single element is directly measurable: if <b|a> is nonzero, a weak measurement of |a><a| followed by postselection on |b> gives <a|rho|b> = (<b|rho|b>/<b|a>) W; if <b|a> = 0, weak-measure C = |c><c| with |c> = (|a> + |b>)/sqrt(2) and postselect on |a> or |b>, giving <b|rho|a> = <a|rho|a>(2W - 1) and <a|rho|b> = <b|rho|b>(2W' - 1). Scope: Postselection probabilities <b|rho|b> and <a|rho|a> strictly positive; |a>, |b> orthonormal in the orthogonal case and |c> normalized; first-order weak coupling with pointer shift linear in the weak value; the two variants determine conjugate elements and agree only through Hermiticity when data are noise-free, so their comparison tests noise and imperfection rather than providing two independent values.",
+      "statement": "In the ideal trace-ratio weak-value model, Eq. (14) recovers ⟨a|ρ|b⟩ by measuring |a⟩⟨a| and postselecting b when ⟨b|a⟩ and the postselection weight are nonzero. For an orthonormal pair a,b, the superposition c=(a+b)/√2 is a unit ket. Measuring |c⟩⟨c| with separate nonzero-weight postselections gives ⟨b|ρ|a⟩=⟨a|ρ|a⟩(2W−1) and ⟨a|ρ|b⟩=⟨b|ρ|b⟩(2W′−1) by Eqs. (15)–(18). Hermitian ρ makes the two recovered entries complex conjugates.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.weakValue_rankOne_eq",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.WeakMeasurementQST",
+          "statement": "theorem weakValue_rankOne_eq : ∀ {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) (a b : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.WeakMeasQST12.weakValue (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector b)\n      (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector a) ρ =\n    star b ⬝ᵥ a * QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ a b /\n      QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ b b",
+          "note": "Expands the two rank-one operator traces into the overlap, matrix element and postselection weight as in Eq. (13)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.recover_nonorthogonal_element",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.WeakMeasurementQST",
+          "statement": "theorem recover_nonorthogonal_element : ∀ {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) (a b : Fin d → ℂ),\n  star b ⬝ᵥ a ≠ 0 →\n    QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ b b ≠ 0 →\n      QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ a b =\n        QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ b b / star b ⬝ᵥ a *\n          QatlibQuantumMeasurement.Papers.WeakMeasQST12.weakValue\n            (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector b)\n            (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector a) ρ",
+          "note": "Derives Eq. (14) when both the overlap and postselection weight are nonzero."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.orthogonalKet_unit",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.WeakMeasurementQST",
+          "statement": "theorem orthogonalKet_unit : ∀ {d : ℕ} (a b : Fin d → ℂ),\n  star a ⬝ᵥ a = 1 →\n    star b ⬝ᵥ b = 1 →\n      star a ⬝ᵥ b = 0 →\n        star (QatlibQuantumMeasurement.Papers.WeakMeasQST12.orthogonalKet a b) ⬝ᵥ\n            QatlibQuantumMeasurement.Papers.WeakMeasQST12.orthogonalKet a b =\n          1",
+          "note": "Proves normalization of the superposition ket used in Eqs. (15)–(16)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.weakValue_orthogonal_eq",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.WeakMeasurementQST",
+          "statement": "theorem weakValue_orthogonal_eq : ∀ {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) (a b : Fin d → ℂ),\n  star a ⬝ᵥ a = 1 →\n    star a ⬝ᵥ b = 0 →\n      QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ a a ≠ 0 →\n        QatlibQuantumMeasurement.Papers.WeakMeasQST12.weakValue\n            (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector a)\n            (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector\n              (QatlibQuantumMeasurement.Papers.WeakMeasQST12.orthogonalKet a b))\n            ρ =\n          (1 +\n              QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ b a /\n                QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ a a) /\n            2",
+          "note": "Derives the trace ratio of Eq. (15). Exchanging the orthonormal kets gives Eq. (16)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.recover_orthogonal_elements",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.WeakMeasurementQST",
+          "statement": "theorem recover_orthogonal_elements : ∀ {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) (a b : Fin d → ℂ),\n  star a ⬝ᵥ a = 1 →\n    star b ⬝ᵥ b = 1 →\n      star a ⬝ᵥ b = 0 →\n        QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ a a ≠ 0 →\n          QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ b b ≠ 0 →\n            QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ b a =\n                QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ a a *\n                  (2 *\n                      QatlibQuantumMeasurement.Papers.WeakMeasQST12.weakValue\n                        (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector a)\n                        (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector\n                          (QatlibQuantumMeasurement.Papers.WeakMeasQST12.orthogonalKet a b))\n                        ρ -\n                    1) ∧\n              QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ a b =\n                QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ b b *\n                  (2 *\n                      QatlibQuantumMeasurement.Papers.WeakMeasQST12.weakValue\n                        (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector b)\n                        (QatlibQuantumMeasurement.Papers.WeakMeasQST12.ketProjector\n                          (QatlibQuantumMeasurement.Papers.WeakMeasQST12.orthogonalKet a b))\n                        ρ -\n                    1)",
+          "note": "Recovers both off-diagonal entries in Eqs. (17)–(18) using one observable and separate postselection."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.coefficient_conj_swap",
+          "module": "QatlibQuantumMeasurement.Papers.WeakMeasQST12.WeakMeasurementQST",
+          "statement": "theorem coefficient_conj_swap : ∀ {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ),\n  ρ.IsHermitian →\n    ∀ (a b : Fin d → ℂ),\n      star (QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ a b) =\n        QatlibQuantumMeasurement.Papers.WeakMeasQST12.matrixCoefficient ρ b a",
+          "note": "The two recovered entries are complex conjugates for a Hermitian state."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF p. 4, Experimental scheme, Eqs. (20)–(22), and p. 5, Methods, Eqs. (28)–(31)",
+      "statement": "Under first-order weak coupling and the stated pointer conditions, including the vanishing position–momentum covariance term, the conditional mean shifts δq=g Re W and δp=2g(Δp)² Im W read out the complex trace-ratio weak value.",
       "status": "open",
-      "gap": "Reconstructing the common amplitude from row normalization modulo phase, deriving the weak measurement readouts, and recovering the full mixed-state matrix from Eqs. (13)–(18) remain open.",
-      "lean": []
+      "lean": [],
+      "gap": "The library records the algebraic pointer formulas. The coupling expansion and conditional pointer dynamics remain to be derived. No noisy-data guarantee follows from the ideal trace-ratio identities."
     }
   ],
   "supplemental_results": [
@@ -222,7 +267,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions Verify 48909551755 at candidate 5524f9f99350dc3ed276e65137317828e31637b1 passed Lean build, lint, axiom audit, ordinary consumers (including all Wave09C01Consumer applications), proposal schema and compiled FQN/module checks, and Metadata publication artifact 16588054683. The fixed-source and exact signature comparison uses Lean commit 8108a738c083daaec85b5e35c8c63d1f7e0e09d1."
+    "status": "not_run",
+    "evidence": "The precise module source, compiled signature and ordinary consumer match the local reviewed proof 035075a28f42fa57fa10038daadad4f20288fc76. Integrated Lean snapshot 5afac6bb4977b2a9c74de2f22ffd76c197c91299; joint candidate Verify is pending."
   }
 }

@@ -1,0 +1,310 @@
+{
+  "paper_id": "1803.08245v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1803.08245v1",
+    "sha256": "941b09b323e7593fb9e5e8e331ab1809b295c399e56b747dcbfca967ee7f5529"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 6–7, Eqs. (10), (12), (16)",
+      "statement": "The log-likelihood is concave in either the state block or the stochastic detector block while the other is held fixed, on the relevant positive-probability domain.",
+      "lean": [],
+      "status": "open",
+      "gap": "Concavity of the log-likelihood in each physical optimization block on its positivity domain remains open. The finite product likelihood decomposes using supplied positive probabilities. Source scope. The joint objective need not be concave. Block optimization gives no global joint uniqueness or convergence guarantee."
+    },
+    {
+      "id": "c002",
+      "locator": "Eqs. (8)–(9), positive-probability likelihood",
+      "statement": "The logarithm of the product of positive probabilities raised to finite count powers is the count-weighted sum of the logarithms.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.logLikelihood_eq_sum",
+          "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+          "statement": "theorem logLikelihood_eq_sum : ∀ {ι : Type u_1} [inst : Fintype ι] (p : ι → ℝ) (N : ι → ℕ),\n  (∀ (i : ι), 0 < p i) → Real.log (∏ i, p i ^ N i) = ∑ i, ↑(N i) * Real.log (p i)",
+          "note": "The logarithm of the product of positive probabilities raised to finite count powers is the count-weighted sum of the logarithms."
+        }
+      ],
+      "status": "proved",
+      "gap": ""
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Eq. (1) preserves completeness: if `Q` maps hidden outcomes to observed ones\nstochastically (`∑_b Q_{k,b} = 1` for every `k`) and the underlying POVM is complete, then\nthe bare POVM `{F_b}` of Eq. (1) is complete as well.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bareMeas_sum_eq_one",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bareMeas_sum_eq_one : ∀ {n : Type u_1} {κ : Type u_2} {β : Type u_3} [Fintype n] [inst : Fintype κ] [inst_1 : Fintype β]\n  [inst_2 : DecidableEq n] (Q : κ → β → ℂ) (Pi : κ → Matrix n n ℂ),\n  (∀ (k : κ), ∑ b, Q k b = 1) → ∑ k, Pi k = 1 → ∑ b, QatlibQuantumMeasurement.Papers.JointMeas18.bareMeas Q Pi b = 1",
+        "note": "Eq. (1) preserves completeness: if `Q` maps hidden outcomes to observed ones\nstochastically (`∑_b Q_{k,b} = 1` for every `k`) and the underlying POVM is complete, then\nthe bare POVM `{F_b}` of Eq. (1) is complete as well."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Bilinearity of the Born-rule model in the measurement operator: the mixtures of Eq. (1)\nand Eq. (2) enter the probabilities of Eq. (5) additively.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornProb_add_meas",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornProb_add_meas : ∀ {n : Type u_1} [inst : Fintype n] (F G rho : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (F + G) rho =\n    QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F rho +\n      QatlibQuantumMeasurement.Papers.JointMeas18.bornProb G rho",
+        "note": "Bilinearity of the Born-rule model in the measurement operator: the mixtures of Eq. (1)\nand Eq. (2) enter the probabilities of Eq. (5) additively."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Bilinearity of the Born-rule model in the state: the probabilities of Eq. (5) are\nadditive in the prepared state.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornProb_add_state",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornProb_add_state : ∀ {n : Type u_1} [inst : Fintype n] (F rho sigma : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F (rho + sigma) =\n    QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F rho +\n      QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F sigma",
+        "note": "Bilinearity of the Born-rule model in the state: the probabilities of Eq. (5) are\nadditive in the prepared state."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Eq. (1) on the bilinear model: the probability of the observed outcome `b` is the\n`Q`-mixture of the hidden-outcome probabilities `Tr (Π_k rho)`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornProb_bareMeas",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornProb_bareMeas : ∀ {n : Type u_1} {κ : Type u_2} {β : Type u_3} [inst : Fintype n] [inst_1 : Fintype κ] (Q : κ → β → ℂ)\n  (Pi : κ → Matrix n n ℂ) (rho : Matrix n n ℂ) (b : β),\n  QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (QatlibQuantumMeasurement.Papers.JointMeas18.bareMeas Q Pi b)\n      rho =\n    ∑ k, Q k b * QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (Pi k) rho",
+        "note": "Eq. (1) on the bilinear model: the probability of the observed outcome `b` is the\n`Q`-mixture of the hidden-outcome probabilities `Tr (Π_k rho)`."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "Eq. (2) and Eq. (4): measuring with the rotated operator `U† F U` gives the same\nprobability as measuring the rotated state `U rho U†` with `F`. This is the cyclicity of the\ntrace that lets the high-fidelity unitaries be applied on either side.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornProb_conjBy",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornProb_conjBy : ∀ {n : Type u_1} [inst : Fintype n] (U F rho : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (QatlibQuantumMeasurement.Papers.JointMeas18.conjBy U F) rho =\n    QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F (U * rho * U.conjTranspose)",
+        "note": "Eq. (2) and Eq. (4): measuring with the rotated operator `U† F U` gives the same\nprobability as measuring the rotated state `U rho U†` with `F`. This is the cyclicity of the\ntrace that lets the high-fidelity unitaries be applied on either side."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "Eq. (2) on the bilinear model: the engineered probability is the `Q`-mixture of the\nprobabilities of the rotated hidden POVM elements `U_i† [Π_k]`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornProb_engineered",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornProb_engineered : ∀ {n : Type u_1} {κ : Type u_2} {β : Type u_3} {ι : Type u_4} [inst : Fintype n] [inst_1 : Fintype κ] (Q : κ → β → ℂ)\n  (Pi : κ → Matrix n n ℂ) (U : ι → Matrix n n ℂ) (rho : Matrix n n ℂ) (i : ι) (b : β),\n  QatlibQuantumMeasurement.Papers.JointMeas18.bornProb\n      (QatlibQuantumMeasurement.Papers.JointMeas18.engineeredMeas Q Pi U i b) rho =\n    ∑ k,\n      Q k b *\n        QatlibQuantumMeasurement.Papers.JointMeas18.bornProb\n          (QatlibQuantumMeasurement.Papers.JointMeas18.conjBy (U i) (Pi k)) rho",
+        "note": "Eq. (2) on the bilinear model: the engineered probability is the `Q`-mixture of the\nprobabilities of the rotated hidden POVM elements `U_i† [Π_k]`."
+      }
+    },
+    {
+      "id": "s007",
+      "note": "The Born-rule model is additive over finite families of measurement operators; this is\nthe linearity behind the mixtures of Eq. (1) and Eq. (2).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornProb_finset_sum",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornProb_finset_sum : ∀ {n : Type u_1} {ι : Type u_2} [inst : Fintype n] (s : Finset ι) (F : ι → Matrix n n ℂ) (rho : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (∑ i ∈ s, F i) rho =\n    ∑ i ∈ s, QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (F i) rho",
+        "note": "The Born-rule model is additive over finite families of measurement operators; this is\nthe linearity behind the mixtures of Eq. (1) and Eq. (2)."
+      }
+    },
+    {
+      "id": "s008",
+      "note": "Gauge freedom of joint state and measurement tomography: the simultaneous\ntransformation `rho ↦ A rho A†`, `F ↦ (A⁻¹)† F A⁻¹` leaves every Born probability of\nEq. (5) invariant. The inverse data are the hypotheses `C * A = 1` and `A† * B = 1`, that is,\n`C = A⁻¹` and `B = (A†)⁻¹`. Consequently the data fix `(rho, F)` at most up to this gauge\norbit.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornProb_gauge",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornProb_gauge : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (A C B F rho : Matrix n n ℂ),\n  C * A = 1 →\n    A.conjTranspose * B = 1 →\n      QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (B * F * C) (A * rho * A.conjTranspose) =\n        QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F rho",
+        "note": "Gauge freedom of joint state and measurement tomography: the simultaneous\ntransformation `rho ↦ A rho A†`, `F ↦ (A⁻¹)† F A⁻¹` leaves every Born probability of\nEq. (5) invariant. The inverse data are the hypotheses `C * A = 1` and `A† * B = 1`, that is,\n`C = A⁻¹` and `B = (A†)⁻¹`. Consequently the data fix `(rho, F)` at most up to this gauge\norbit."
+      }
+    },
+    {
+      "id": "s009",
+      "note": "The Born probability is linear under negation of the state.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornProb_neg",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornProb_neg : ∀ {n : Type u_1} [inst : Fintype n] (F rho : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F (-rho) =\n    -QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F rho",
+        "note": "The Born probability is linear under negation of the state."
+      }
+    },
+    {
+      "id": "s010",
+      "note": "Homogeneity of the Born-rule model in the measurement operator: Eq. (5) is linear in the\nmeasurement operator.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornProb_smul_meas",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornProb_smul_meas : ∀ {n : Type u_1} [inst : Fintype n] (c : ℂ) (F rho : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (c • F) rho =\n    c * QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F rho",
+        "note": "Homogeneity of the Born-rule model in the measurement operator: Eq. (5) is linear in the\nmeasurement operator."
+      }
+    },
+    {
+      "id": "s011",
+      "note": "Homogeneity of the Born-rule model in the state: Eq. (5) is linear in `rho`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornProb_smul_state",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornProb_smul_state : ∀ {n : Type u_1} [inst : Fintype n] (c : ℂ) (F rho : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F (c • rho) =\n    c * QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F rho",
+        "note": "Homogeneity of the Born-rule model in the state: Eq. (5) is linear in `rho`."
+      }
+    },
+    {
+      "id": "s012",
+      "note": "The Born probability of a difference of states is the difference of the probabilities;\nthis linearity identifies the kernel of the Born-probability map.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornProb_sub",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornProb_sub : ∀ {n : Type u_1} [inst : Fintype n] (F rho sigma : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F (rho - sigma) =\n    QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F rho -\n      QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F sigma",
+        "note": "The Born probability of a difference of states is the difference of the probabilities;\nthis linearity identifies the kernel of the Born-probability map."
+      }
+    },
+    {
+      "id": "s013",
+      "note": "Unitary gauge freedom: conjugating both the state and the measurement operator by the\nsame unitary `U` leaves the Born probability invariant. This is the invertible gauge of\n`bornProb_gauge` with `A = U`, `C = U†` and `B = U`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornProb_unitary_conj",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornProb_unitary_conj : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (U F rho : Matrix n n ℂ),\n  U.conjTranspose * U = 1 →\n    QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (U * F * U.conjTranspose) (U * rho * U.conjTranspose) =\n      QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F rho",
+        "note": "Unitary gauge freedom: conjugating both the state and the measurement operator by the\nsame unitary `U` leaves the Born probability invariant. This is the invertible gauge of\n`bornProb_gauge` with `A = U`, `C = U†` and `B = U`."
+      }
+    },
+    {
+      "id": "s014",
+      "note": "The Born probability of the zero operator vanishes.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornProb_zero",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornProb_zero : ∀ {n : Type u_1} [inst : Fintype n] (F : Matrix n n ℂ), QatlibQuantumMeasurement.Papers.JointMeas18.bornProb F 0 = 0",
+        "note": "The Born probability of the zero operator vanishes."
+      }
+    },
+    {
+      "id": "s015",
+      "note": "Eq. (3) and Eq. (5) in matrix form: the table of Born probabilities factorizes as\n`H_{i,b} = ∑_k P_{i,k} Q_{k,b}`, with the known populations `P_{i,k} = Tr (Π_k τ_i)` and the\nunknown transition matrix `Q` of Eq. (1).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.bornTable_factorizes",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem bornTable_factorizes : ∀ {n : Type u_1} {κ : Type u_2} {β : Type u_3} {ι : Type u_4} [inst : Fintype n] [inst_1 : Fintype κ] (Q : κ → β → ℂ)\n  (Pi : κ → Matrix n n ℂ) (tau : ι → Matrix n n ℂ) (i : ι) (b : β),\n  QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (QatlibQuantumMeasurement.Papers.JointMeas18.bareMeas Q Pi b)\n      (tau i) =\n    ∑ k, (Pi k * tau i).trace * Q k b",
+        "note": "Eq. (3) and Eq. (5) in matrix form: the table of Born probabilities factorizes as\n`H_{i,b} = ∑_k P_{i,k} Q_{k,b}`, with the known populations `P_{i,k} = Tr (Π_k τ_i)` and the\nunknown transition matrix `Q` of Eq. (1)."
+      }
+    },
+    {
+      "id": "s016",
+      "note": "The compatible set is closed under mixing: if `sigma` is compatible with `rho`, then so is\nevery affine combination `(1 - t) sigma + t rho`. For a real weight `t` this is a convex\nmixture of compatible states, the relaxation used for the bounds of Sec. V.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.compatibleSet_mix",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem compatibleSet_mix : ∀ {n : Type u_1} {β : Type u_2} [inst : Fintype n] (F : β → Matrix n n ℂ) {rho sigma : Matrix n n ℂ},\n  QatlibQuantumMeasurement.Papers.JointMeas18.indistinguishable F rho sigma →\n    ∀ (t : ℂ), (1 - t) • sigma + t • rho ∈ QatlibQuantumMeasurement.Papers.JointMeas18.compatibleSet F rho",
+        "note": "The compatible set is closed under mixing: if `sigma` is compatible with `rho`, then so is\nevery affine combination `(1 - t) sigma + t rho`. For a real weight `t` this is a convex\nmixture of compatible states, the relaxation used for the bounds of Sec. V."
+      }
+    },
+    {
+      "id": "s017",
+      "note": "Distributivity of a finite sum of matrices over matrix multiplication on the right.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.finset_sum_mul",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem finset_sum_mul : ∀ {n : Type u_1} {ι : Type u_2} [inst : Fintype n] (s : Finset ι) (M : ι → Matrix n n ℂ) (N : Matrix n n ℂ),\n  (∑ i ∈ s, M i) * N = ∑ i ∈ s, M i * N",
+        "note": "Distributivity of a finite sum of matrices over matrix multiplication on the right."
+      }
+    },
+    {
+      "id": "s018",
+      "note": "Pulling a matrix out of a finite sum of scalar multiples:\n`∑_i c_i • M = (∑_i c_i) • M`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.finset_sum_smul_const",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem finset_sum_smul_const : ∀ {n : Type u_1} {ι : Type u_2} (s : Finset ι) (c : ι → ℂ) (M : Matrix n n ℂ), ∑ i ∈ s, c i • M = (∑ i ∈ s, c i) • M",
+        "note": "Pulling a matrix out of a finite sum of scalar multiples:\n`∑_i c_i • M = (∑_i c_i) • M`."
+      }
+    },
+    {
+      "id": "s019",
+      "note": "Identifiability is equivalent to a trivial kernel of the Born-probability map: the states\nare identifiable from the data of Eq. (5) if and only if no nonzero operator is invisible to\nevery measurement operator. This is the gauge analysis behind the identifiable and\nnon-identifiable cases discussed in Sec. V.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.identifiable_iff_trivial_kernel",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem identifiable_iff_trivial_kernel : ∀ {n : Type u_1} {β : Type u_2} [inst : Fintype n] (F : β → Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.JointMeas18.identifiable F ↔\n    ∀ (D : Matrix n n ℂ), (∀ (b : β), QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (F b) D = 0) → D = 0",
+        "note": "Identifiability is equivalent to a trivial kernel of the Born-probability map: the states\nare identifiable from the data of Eq. (5) if and only if no nonzero operator is invisible to\nevery measurement operator. This is the gauge analysis behind the identifiable and\nnon-identifiable cases discussed in Sec. V."
+      }
+    },
+    {
+      "id": "s020",
+      "note": "Indistinguishability is symmetric.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.indistinguishable_symm",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem indistinguishable_symm : ∀ {n : Type u_1} {β : Type u_2} [inst : Fintype n] (F : β → Matrix n n ℂ) {rho sigma : Matrix n n ℂ},\n  QatlibQuantumMeasurement.Papers.JointMeas18.indistinguishable F rho sigma →\n    QatlibQuantumMeasurement.Papers.JointMeas18.indistinguishable F sigma rho",
+        "note": "Indistinguishability is symmetric."
+      }
+    },
+    {
+      "id": "s021",
+      "note": "Trace preservation for a POVM and a density matrix: the outcome probabilities of Eq. (5)\nsum to one.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.isPOVM_sum_bornProb",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem isPOVM_sum_bornProb : ∀ {n : Type u_1} {β : Type u_2} [inst : Fintype n] [inst_1 : Fintype β] [inst_2 : DecidableEq n] (F : β → Matrix n n ℂ)\n  (rho : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.JointMeas18.isPOVM F →\n    QatlibQuantumMeasurement.Papers.JointMeas18.isDensity rho →\n      ∑ b, QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (F b) rho = 1",
+        "note": "Trace preservation for a POVM and a density matrix: the outcome probabilities of Eq. (5)\nsum to one."
+      }
+    },
+    {
+      "id": "s022",
+      "note": "Eq. (7): if `P` has a left inverse `L` (the pseudo-inverse `(Pᵀ P)⁻¹ Pᵀ` in the\nfull-column-rank case) and the exact histogram matrix satisfies `H = P * Q`, then the\npseudo-inverse estimate recovers the transition matrix, `L * H = Q`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.pseudoInverse_recovers",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem pseudoInverse_recovers : ∀ {ι : Type u_1} {κ : Type u_2} {γ : Type u_3} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq κ]\n  (P : Matrix ι κ ℂ) (L : Matrix κ ι ℂ) (Q : Matrix κ γ ℂ) (H : Matrix ι γ ℂ), L * P = 1 → H = P * Q → L * H = Q",
+        "note": "Eq. (7): if `P` has a left inverse `L` (the pseudo-inverse `(Pᵀ P)⁻¹ Pᵀ` in the\nfull-column-rank case) and the exact histogram matrix satisfies `H = P * Q`, then the\npseudo-inverse estimate recovers the transition matrix, `L * H = Q`."
+      }
+    },
+    {
+      "id": "s023",
+      "note": "Normalization of the Born-rule model: for a complete POVM and a normalized state, all\noutcome probabilities of Eq. (5) sum to one.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.sum_bornProb_eq_one",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem sum_bornProb_eq_one : ∀ {n : Type u_1} {β : Type u_2} [inst : Fintype n] [inst_1 : Fintype β] [inst_2 : DecidableEq n] (F : β → Matrix n n ℂ)\n  (rho : Matrix n n ℂ),\n  ∑ b, F b = 1 → rho.trace = 1 → ∑ b, QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (F b) rho = 1",
+        "note": "Normalization of the Born-rule model: for a complete POVM and a normalized state, all\noutcome probabilities of Eq. (5) sum to one."
+      }
+    },
+    {
+      "id": "s024",
+      "note": "Completeness (trace preservation) of a POVM: if `∑_b F_b = 1`, the Born probabilities of\nEq. (5) sum to `Tr rho`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.sum_bornProb_eq_trace",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem sum_bornProb_eq_trace : ∀ {n : Type u_1} {β : Type u_2} [inst : Fintype n] [inst_1 : Fintype β] [inst_2 : DecidableEq n] (F : β → Matrix n n ℂ)\n  (rho : Matrix n n ℂ), ∑ b, F b = 1 → ∑ b, QatlibQuantumMeasurement.Papers.JointMeas18.bornProb (F b) rho = rho.trace",
+        "note": "Completeness (trace preservation) of a POVM: if `∑_b F_b = 1`, the Born probabilities of\nEq. (5) sum to `Tr rho`."
+      }
+    },
+    {
+      "id": "s025",
+      "note": "Trace is additive over finite sums of operators. This is the linearity used to pass from\nthe operator decompositions of Eq. (1) and Eq. (2) to the outcome probabilities.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.trace_finset_sum",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem trace_finset_sum : ∀ {n : Type u_1} {ι : Type u_2} [inst : Fintype n] (s : Finset ι) (M : ι → Matrix n n ℂ),\n  (∑ i ∈ s, M i).trace = ∑ i ∈ s, (M i).trace",
+        "note": "Trace is additive over finite sums of operators. This is the linearity used to pass from\nthe operator decompositions of Eq. (1) and Eq. (2) to the outcome probabilities."
+      }
+    },
+    {
+      "id": "s026",
+      "note": "Trace preservation of a Kraus map: the trace-preserving constraint\n`∑_k K_k† K_k = 1` implies `Tr (∑_k K_k rho K_k†) = Tr rho`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.trace_krausMap",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem trace_krausMap : ∀ {n : Type u_1} {κ : Type u_2} [inst : Fintype n] [inst_1 : Fintype κ] [inst_2 : DecidableEq n] (K : κ → Matrix n n ℂ)\n  (rho : Matrix n n ℂ), ∑ k, (K k).conjTranspose * K k = 1 → (∑ k, K k * rho * (K k).conjTranspose).trace = rho.trace",
+        "note": "Trace preservation of a Kraus map: the trace-preserving constraint\n`∑_k K_k† K_k = 1` implies `Tr (∑_k K_k rho K_k†) = Tr rho`."
+      }
+    },
+    {
+      "id": "s027",
+      "note": "Cyclicity of the trace for conjugated products: `Tr (A rho A†) = Tr (A† A rho)`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.JointMeas18.trace_mul_conj",
+        "module": "QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation",
+        "statement": "theorem trace_mul_conj : ∀ {n : Type u_1} [inst : Fintype n] (A rho : Matrix n n ℂ),\n  (A * rho * A.conjTranspose).trace = (A.conjTranspose * A * rho).trace",
+        "note": "Cyclicity of the trace for conjugated products: `Tr (A rho A†) = Tr (A† A rho)`."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "The precise module source, compiled signature and ordinary consumer match the local reviewed proof 621b0a8169db21cc3671ad950a101d2918085ae0. Integrated Lean snapshot 5afac6bb4977b2a9c74de2f22ffd76c197c91299; joint candidate Verify is pending."
+  }
+}

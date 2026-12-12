@@ -45,16 +45,29 @@
       "locator": "p. 4, Sec. IV, Eq. (29); compare Eqs. (21)-(22) on p. 3",
       "statement": "Let d = dim(H), let P_1,...,P_d be orthonormal rank-one projectors with rho = sum_i c_i P_i, and let I subset {1,...,d}, |I| = m < d, index the measured projectors with noiseless data f_i = tr(P_i rho). Then problem (29), minimize max_{i not in I} c_i subject to sum_{i not in I} c_i = 1 - sum_{i in I} f_i and c_i >= 0, has the unique solution c_i = (1 - sum_{j in I} f_j)/(d - m) for every i not in I; hence rho_VQTinf = sum_{i in I} f_i P_i + [(1 - sum_{j in I} f_j)/(d - m)] sum_{i not in I} P_i equals the MaxEnt estimate rho_ME of Eq. (22). Scope: Finite dimension d; {P_i} is an orthonormal set of rank-one projectors known to diagonalize the true rho (the eigenbasis is assumed known); m < d; ideal noiseless data with f_i >= 0 and sum_{i in I} f_i <= 1; positivity c_i >= 0. The authors restrict the equivalence to this eigenbasis, noise-free case (text after Eq. (30)) and treat general POVMs and noise only numerically.",
       "status": "open",
-      "gap": "Matrix model assembly for VQT-infinity and the positivity-constrained SDP epigraph equivalence of Eq. (30) remain open. The general noisy or noncommuting comparison is not implied.",
+      "gap": "Matrix-level assembly relating the noiseless eigenbasis solution of Eq. (29) to the MaxEnt estimate in Eq. (22) remains open. The noisy or noncommuting comparison remains a separate obligation.",
       "lean": []
     },
     {
       "id": "c003",
       "locator": "p. 4, Sec. IV, Eq. (30)",
-      "statement": "With c-tilde_i = tr(E_i rho) for i not in I and c-tilde_i >= 0, minimizing the sup norm ||c-tilde||_infinity = max_{i not in I} tr(E_i rho) is exactly the linear SDP (30): minimize sum_{i in I} Delta_i + delta subject to |tr(E_i rho) - f_i| <= Delta_i f_i (i in I), tr(E_i rho) <= delta (i not in I), Delta_i >= 0, tr(rho) = 1, rho positive semidefinite. So the modified VQT formulation stays a semidefinite program and the min-max objective is replaced by one epigraph variable delta. Scope: E_i are positive semidefinite POVM elements or projectors; tr(E_i rho) >= 0 for i not in I (assumed before Eq. (26)); f_i >= 0; the maximum is attained so delta can be identified with it; standard epigraph equivalence for a convex min-max.",
-      "status": "open",
-      "gap": "Matrix model assembly for VQT-infinity and the positivity-constrained SDP epigraph equivalence of Eq. (30) remain open. The general noisy or noncommuting comparison is not implied.",
-      "lean": []
+      "statement": "In finite dimension, let I index the measured effects and let its finite complement be nonempty. Use Hermitian positive semidefinite matrices of trace one as states, positive semidefinite unmeasured effects, and the same measured-data constraints in both formulations with nonnegative Delta_i and |Re tr(E_i rho) − f_i| ≤ Delta_i f_i for i in I. For every real bound, there is a feasible state and measured slack with sum_{i ∈ I} Delta_i plus the maximum absolute unmeasured expectation at most that bound if and only if there is a feasible state and measured slack with an auxiliary delta bounding each unmeasured expectation from above and sum_{i ∈ I} Delta_i + delta at most that bound. The finite maximum defines a lift and nonnegative unmeasured expectations justify dropping the absolute values in the projection.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MaxEntVar13.expectation_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.MaxEntVar13.MaxEntVariational",
+          "statement": "theorem expectation_nonneg : ∀ {d : ℕ} {E : Matrix (Fin d) (Fin d) ℂ} {ρ : QatlibQuantumMeasurement.Papers.MaxEntVar13.DensityMatrix d},\n  E.PosSemidef → ρ.IsState → 0 ≤ QatlibQuantumMeasurement.Papers.MaxEntVar13.vqtExpectation E ρ",
+          "note": "The expectation of a positive semidefinite effect on a state is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MaxEntVar13.epigraph_eq30",
+          "module": "QatlibQuantumMeasurement.Papers.MaxEntVar13.MaxEntVariational",
+          "statement": "theorem epigraph_eq30 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d : ℕ} (I : Finset ι) (hI : Iᶜ.Nonempty)\n  (E : ι → Matrix (Fin d) (Fin d) ℂ),\n  (∀ i ∈ Iᶜ, (E i).PosSemidef) →\n    ∀ (f : ι → ℝ) (bound : ℝ),\n      (∃ ρ Δ,\n          QatlibQuantumMeasurement.Papers.MaxEntVar13.VQTFeasible I E f Δ ρ ∧\n            (∑ i ∈ I, Δ i + Iᶜ.sup' hI fun i => |QatlibQuantumMeasurement.Papers.MaxEntVar13.vqtExpectation (E i) ρ|) ≤\n              bound) ↔\n        ∃ ρ Δ δ,\n          QatlibQuantumMeasurement.Papers.MaxEntVar13.VQTFeasible I E f Δ ρ ∧\n            (∀ i ∈ Iᶜ, QatlibQuantumMeasurement.Papers.MaxEntVar13.vqtExpectation (E i) ρ ≤ δ) ∧\n              ∑ i ∈ I, Δ i + δ ≤ bound",
+          "note": "For positive unmeasured effects and at least one unmeasured index, Eqs. (28)\nand (30) have the same feasible objective bounds. The lift chooses the unmeasured\nmaximum for the epigraph variable. The projection preserves the objective bound\nby using positivity to drop the absolute values in the infinity norm."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -220,7 +233,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions Verify 48909551755 at candidate 5524f9f99350dc3ed276e65137317828e31637b1 passed Lean build, lint, axiom audit, ordinary consumers (including all Wave09C01Consumer applications), proposal schema and compiled FQN/module checks, and Metadata publication artifact 16588054683. The fixed-source and exact signature comparison uses Lean commit 8108a738c083daaec85b5e35c8c63d1f7e0e09d1."
+    "status": "not_run",
+    "evidence": "The precise module source, compiled signature and ordinary consumer match the local reviewed proof 7fa230e5bc69359d5f66b325afaf6affc5cf6032. Integrated Lean snapshot 5afac6bb4977b2a9c74de2f22ffd76c197c91299; joint candidate Verify is pending."
   }
 }
