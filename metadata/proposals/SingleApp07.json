@@ -9,8 +9,8 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Secs. 1 and 3, Eqs. (3.1) and (3.5)",
-      "statement": "Ancilla-assisted single-apparatus POVM dilation E_v = Tr_A((I ⊗ σ) U† |v⟩⟨v| U): rank-one factorization and positive semidefiniteness for pure assistant states σ = |α⟩⟨α| (Eq. 3.5), Hermiticity for Hermitian σ, completeness ∑_k E_k = I_d, exact Born equivalence Tr_S(E_v ρ) = Tr_{SA}(|v⟩⟨v| U (ρ ⊗ σ) U†), exact qubit Bloch representation Eq. (3.1), and unique qubit state recovery from an invertible 3×3 affine transfer map on three commuting-observable expectations.",
+      "locator": "PDF pp. 1–4, Secs. 1 and 3, Eqs. (3.1) and (3.5)",
+      "statement": "Ancilla-assisted single-apparatus POVM dilation E_v = Tr_A((I ⊗ σ) U† |v⟩⟨v| U) yields Hermitian, complete, and (for pure σ = |α⟩⟨α|) rank-one positive semidefinite effects with exact Born equivalence Tr_S(E_v ρ) = Tr_{SA}(|v⟩⟨v| U(ρ ⊗ σ)U†), exact qubit Bloch representation Eq. (3.1), and unique qubit state recovery whenever the 3×3 transfer map is invertible.",
       "status": "proved",
       "gap": "",
       "lean": [
@@ -18,70 +18,203 @@
           "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_apply",
           "module": "QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM",
           "statement": "theorem inducedEffect_apply : ∀ {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) (σ : Matrix (Fin a) (Fin a) ℂ) (v : Fin d × Fin a → ℂ)\n  (i j : Fin d),\n  QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect U σ v i j =\n    ∑ r, ∑ s, σ r s * (U.conjTranspose * QatlibQuantumMeasurement.Papers.SingleApp07.ketBra v * U) (i, s) (j, r)",
-          "note": "Kronecker product `(A ⊗ B)((i, r), (j, s)) = A i j * B r s` on `ℂ^d ⊗ ℂ^a` (Eq. 3.5). -/ public def tensorMat {d a : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) (B : Matrix (Fin a) (Fin a) ℂ) : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ := fun x y => A x.1 y.1 * B x.2 y.2 /-- Partial trace over the assistant `ℂ^a`: `(Tr_A M)_{ij} = ∑_r M((i, r), (j, r))`. -/ public def partialTraceA {d a : ℕ} (M : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) : Matrix (Fin d) (Fin d) ℂ := fun i j => ∑ r : Fin a, M (i, r) (j, r) /-- Rank-one operator `|v⟩⟨v|` on a finite index type `ι`. -/ public def ketBra {ι : Type*} (v : ι → ℂ) : Matrix ι ι ℂ := fun x y => v x * star (v y) /-- Evolved joint state `U (ρ ⊗ σ) U†` of system plus assistant (Sec. 3, Eq. 3.5). -/ public def evolvedJoint {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ) (σ : Matrix (Fin a) (Fin a) ℂ) : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ := U * tensorMat ρ σ * Uᴴ /-- Induced system POVM effect `E_v = Tr_A((I ⊗ σ) U† |v⟩⟨v| U)` corresponding to a single joint basis outcome `|v⟩` in the ancilla-assisted measurement protocol of Secs. 1 & 3. -/ public def inducedEffect {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) (σ : Matrix (Fin a) (Fin a) ℂ) (v : Fin d × Fin a → ℂ) : Matrix (Fin d) (Fin d) ℂ := partialTraceA (tensorMat (1 : Matrix (Fin d) (Fin d) ℂ) σ * (Uᴴ * ketBra v * U)) /-- Effective system Kraus vector `w_i = ⟨i, α | U† |v⟩ = ∑_s star (α s) * ∑_x star (U x (i, s)) * v x`, whose outer product `|w⟩⟨w|` gives `E_v` when the assistant starts in `σ = |α⟩⟨α|` (Eq. 3.5). -/ public def pureEffectVec {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) (α : Fin a → ℂ) (v : Fin d × Fin a → ℂ) (i : Fin d) : ℂ := ∑ s : Fin a, star (α s) * ∑ x : Fin d × Fin a, star (U x (i, s)) * v x /-- Matrix-element formula for the induced system effect: `(E_v)_{ij} = ∑_{r, s} σ_{rs} (U† |v⟩⟨v| U)_{(i, s), (j, r)}`."
+          "note": "Secs. 1 & 3, Eq. (3.5): matrix-element formula (E_v)_{ij} = ∑_{r,s} σ_{rs} (U† |v⟩⟨v| U)_{(i,s),(j,r)} for the ancilla-induced system POVM effect."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.ketBra_posSemidef",
           "module": "QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM",
           "statement": "theorem ketBra_posSemidef : ∀ {ι : Type u_1} [Fintype ι] (w : ι → ℂ), (QatlibQuantumMeasurement.Papers.SingleApp07.ketBra w).PosSemidef",
-          "note": "Any rank-one outer product `|w⟩⟨w|` is positive semidefinite."
+          "note": "Any rank-one outer product |w⟩⟨w| is positive semidefinite."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_pure_eq_ketBra",
           "module": "QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM",
           "statement": "theorem inducedEffect_pure_eq_ketBra : ∀ {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) (α : Fin a → ℂ) (v : Fin d × Fin a → ℂ),\n  QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect U (QatlibQuantumMeasurement.Papers.SingleApp07.ketBra α) v =\n    QatlibQuantumMeasurement.Papers.SingleApp07.ketBra (QatlibQuantumMeasurement.Papers.SingleApp07.pureEffectVec U α v)",
-          "note": "For a pure assistant state `σ = |α⟩⟨α|` (Eq. 3.5 of `0708.1918v1`), the induced system POVM element `E_v` equals the rank-one operator `|w⟩⟨w|` with `w = pureEffectVec U α v`."
+          "note": "Eq. (3.5): for a pure assistant state σ = |α⟩⟨α|, E_v equals the rank-one operator |w⟩⟨w|."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_pure_posSemidef",
           "module": "QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM",
           "statement": "theorem inducedEffect_pure_posSemidef : ∀ {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) (α : Fin a → ℂ) (v : Fin d × Fin a → ℂ),\n  (QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect U (QatlibQuantumMeasurement.Papers.SingleApp07.ketBra α)\n      v).PosSemidef",
-          "note": "Positivity of the induced single-apparatus POVM elements for any pure assistant state `σ = |α⟩⟨α|` (Eq. 3.5 of `0708.1918v1`): `E_v ≥ 0`."
+          "note": "Eq. (3.5): positivity E_v ≥ 0 for any pure assistant state σ = |α⟩⟨α|."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_hermitian",
           "module": "QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM",
           "statement": "theorem inducedEffect_hermitian : ∀ {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) {σ : Matrix (Fin a) (Fin a) ℂ},\n  σ.conjTranspose = σ →\n    ∀ (v : Fin d × Fin a → ℂ),\n      (QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect U σ v).conjTranspose =\n        QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect U σ v",
-          "note": "Hermiticity of the induced system POVM effect for any Hermitian assistant state `σ† = σ` (Secs. 1 & 3 of `0708.1918v1`)."
+          "note": "Secs. 1 & 3: Hermiticity of E_v for any Hermitian assistant state σ."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect_sum_one",
           "module": "QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM",
           "statement": "theorem inducedEffect_sum_one : ∀ {d a : ℕ} {κ : Type u_1} [inst : Fintype κ] (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ),\n  U.conjTranspose * U = 1 →\n    ∀ (σ : Matrix (Fin a) (Fin a) ℂ),\n      σ.trace = 1 →\n        ∀ (v : κ → Fin d × Fin a → ℂ),\n          ∑ k, QatlibQuantumMeasurement.Papers.SingleApp07.ketBra (v k) = 1 →\n            ∑ k, QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect U σ (v k) = 1",
-          "note": "Completeness of the induced single-apparatus POVM (Secs. 1 & 3 of `0708.1918v1`): if the joint measurement basis is complete (`∑_k |v_k⟩⟨v_k| = I`), `U` is unitary (`U† U = I`), and the assistant state has unit trace (`Tr σ = 1`), then `∑_k E_k = I_d`."
+          "note": "Secs. 1 & 3: completeness ∑_k E_k = I_d for complete joint basis, unitary U, and unit-trace σ."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.trace_inducedEffect_mul_eq_joint",
           "module": "QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM",
           "statement": "theorem trace_inducedEffect_mul_eq_joint : ∀ {d a : ℕ} (U : Matrix (Fin d × Fin a) (Fin d × Fin a) ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ) (σ : Matrix (Fin a) (Fin a) ℂ)\n  (v : Fin d × Fin a → ℂ),\n  (QatlibQuantumMeasurement.Papers.SingleApp07.inducedEffect U σ v * ρ).trace =\n    (QatlibQuantumMeasurement.Papers.SingleApp07.ketBra v *\n        QatlibQuantumMeasurement.Papers.SingleApp07.evolvedJoint U ρ σ).trace",
-          "note": "Exact Born equivalence for ancilla-assisted single-apparatus tomography (Secs. 1 & 3, Eq. 3.5 of `0708.1918v1`): the system Born probability `Tr_S(E_v ρ)` equals the joint projective measurement probability `Tr_{SA}(|v⟩⟨v| U (ρ ⊗ σ) U†) = ⟨v| U (ρ ⊗ σ) U† |v⟩`."
+          "note": "Eq. (3.5): exact Born equivalence Tr_S(E_v ρ) = Tr_{SA}(|v⟩⟨v| U(ρ ⊗ σ) U†)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.bloch_expansion_eq31",
           "module": "QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM",
           "statement": "theorem bloch_expansion_eq31 : ∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n  ρ.trace = 1 →\n    ρ =\n      (1 / 2) •\n        (1 +\n              (QatlibQuantumMeasurement.Papers.SingleApp07.pauliX * ρ).trace •\n                QatlibQuantumMeasurement.Papers.SingleApp07.pauliX +\n            (QatlibQuantumMeasurement.Papers.SingleApp07.pauliY * ρ).trace •\n              QatlibQuantumMeasurement.Papers.SingleApp07.pauliY +\n          (QatlibQuantumMeasurement.Papers.SingleApp07.pauliZ * ρ).trace •\n            QatlibQuantumMeasurement.Papers.SingleApp07.pauliZ)",
-          "note": "Qubit Pauli `σ_x`, `σ_y`, `σ_z` matrices used in Eq. (3.1) of `0708.1918v1`. -/ public def pauliX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0] /-- Qubit Pauli `σ_y` matrix of Eq. (3.1) of `0708.1918v1`. -/ public def pauliY : Matrix (Fin 2) (Fin 2) ℂ := !![0, -Complex.I; Complex.I, 0] /-- Qubit Pauli `σ_z` matrix of Eq. (3.1) of `0708.1918v1`. -/ public def pauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1] /-- Bloch vector `(⟨σ_x⟩₀, ⟨σ_y⟩₀, ⟨σ_z⟩₀)` of Eq. (3.1) of `0708.1918v1`. -/ public def blochVec (ρ : Matrix (Fin 2) (Fin 2) ℂ) : Fin 3 → ℂ := ![(pauliX * ρ).trace, (pauliY * ρ).trace, (pauliZ * ρ).trace] /-- Eq. (3.1) of `0708.1918v1`: every unit-trace 2×2 matrix `ρ_S` is reconstructed exactly from its Bloch expectations `⟨σ_x⟩₀, ⟨σ_y⟩₀, ⟨σ_z⟩₀` via `ρ_S = (1/2) (I + ⟨σ_x⟩₀ σ_x + ⟨σ_y⟩₀ σ_y + ⟨σ_z⟩₀ σ_z)`."
+          "note": "Eq. (3.1): exact reconstruction ρ_S = (1/2)(I + ⟨σ_x⟩_0 σ_x + ⟨σ_y⟩_0 σ_y + ⟨σ_z⟩_0 σ_z) for any unit-trace 2×2 matrix."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.qubit_unique_of_commuting_averages",
           "module": "QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM",
           "statement": "theorem qubit_unique_of_commuting_averages : ∀ (M Minv : Matrix (Fin 3) (Fin 3) ℂ),\n  Minv * M = 1 →\n    ∀ (c : Fin 3 → ℂ) {ρ σ : Matrix (Fin 2) (Fin 2) ℂ},\n      ρ.trace = 1 →\n        σ.trace = 1 →\n          M.mulVec (QatlibQuantumMeasurement.Papers.SingleApp07.blochVec ρ) + c =\n              M.mulVec (QatlibQuantumMeasurement.Papers.SingleApp07.blochVec σ) + c →\n            ρ = σ",
-          "note": "Single-apparatus Bloch-vector identifiability (Sec. 3 of `0708.1918v1`): if the three commuting-observable averages `y = M · b + c` depend affinely on the initial Bloch vector `b = blochVec ρ` via an invertible 3×3 transfer matrix `M` (`Minv * M = 1`), then two unit-trace qubit states producing the same single-apparatus averages `y` are identical."
+          "note": "Sec. 3: an invertible 3×3 affine transfer map uniquely identifies the initial unit-trace qubit state."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Secs. 2–4, infinite-dimensional Jaynes–Cummings unitary Eq. (2.9) and explicit coherent-state determinant analysis",
-      "statement": "Infinite-dimensional Fock-space Jaynes–Cummings evolution Eq. (2.9) on a coherent field state Eq. (3.2) and non-vanishing determinant of the explicit 3×3 (⟨σ_z⟩, ⟨a† a⟩, ⟨σ_z a† a⟩) transfer matrix.",
-      "status": "open",
-      "gap": "Infinite-dimensional Fock-space Jaynes–Cummings dynamics Eq. (2.9) and non-singularity of the coherent-state 3×3 transfer matrix remain open.",
-      "lean": []
+      "locator": "PDF pp. 3–7, Secs. 2–3, Eqs. (2.9)–(2.11), (3.2), (3.6)–(3.10) and Appendix A, Eqs. (A1)–(A8)",
+      "statement": "Infinite-dimensional Fock-space Jaynes–Cummings unitary evolution Eq. (2.9) on a coherent field state Eq. (3.2) produces affine post-interaction expectations Eq. (3.8) for (⟨σ_z⟩_t, ⟨a†a⟩_t, ⟨σ_z a†a⟩_t) whose transfer matrix determinant admits the closed-form double sum Eq. (3.9), vanishes when t = 0, Δ = 0, g = 0, or α = 0, and is strictly nonzero for small t > 0 whenever Δ ≠ 0, g ≠ 0, α ≠ 0, uniquely identifying the initial qubit state.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.poissonWeight_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem poissonWeight_nonneg : ∀ {a2 : ℝ}, 0 ≤ a2 → ∀ (n : ℕ), 0 ≤ QatlibQuantumMeasurement.Papers.SingleApp07.poissonWeight a2 n",
+          "note": "Eq. (3.2): coherent-state Poisson weights e^{-|α|²} |α|^{2n}/n! are nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.summable_poissonWeight",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem summable_poissonWeight : ∀ {a2 : ℝ}, 0 ≤ a2 → Summable (QatlibQuantumMeasurement.Papers.SingleApp07.poissonWeight a2)",
+          "note": "Eq. (3.2): Poisson weights are summable over ℕ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.summable_poissonWeight_mul_natPow",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem summable_poissonWeight_mul_natPow : ∀ {a2 : ℝ},\n  0 ≤ a2 → ∀ (k : ℕ), Summable fun n => ↑n ^ k * QatlibQuantumMeasurement.Papers.SingleApp07.poissonWeight a2 n",
+          "note": "Eq. (3.2): polynomial moments n^k w_n are summable over ℕ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.tsum_poissonWeight",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem tsum_poissonWeight : ∀ (a2 : ℝ), ∑' (n : ℕ), QatlibQuantumMeasurement.Papers.SingleApp07.poissonWeight a2 n = 1",
+          "note": "Eq. (3.2) / corrected Eq. (A3): coherent-state Poisson weights sum to 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.tsum_nat_mul_poissonWeight",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem tsum_nat_mul_poissonWeight : ∀ {a2 : ℝ}, 0 ≤ a2 → ∑' (n : ℕ), ↑n * QatlibQuantumMeasurement.Papers.SingleApp07.poissonWeight a2 n = a2",
+          "note": "Eq. (3.2): initial mean photon number equals |α|²."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.tsum_natSq_mul_poissonWeight",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem tsum_natSq_mul_poissonWeight : ∀ {a2 : ℝ}, 0 ≤ a2 → ∑' (n : ℕ), ↑n ^ 2 * QatlibQuantumMeasurement.Papers.SingleApp07.poissonWeight a2 n = a2 ^ 2 + a2",
+          "note": "Eq. (3.2): second factorial/raw photon-number moment equals |α|⁴ + |α|²."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq_pos",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem rabiFreq_pos : ∀ {g Δ : ℝ}, g ≠ 0 → ∀ (n : ℕ), 0 < QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n",
+          "note": "Eq. (3.10): generalized Rabi frequency Ω_n = √(4(n+1)g² + Δ²) is strictly positive."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq_sq",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem rabiFreq_sq : ∀ (g Δ : ℝ) (n : ℕ), QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n ^ 2 = 4 * (↑n + 1) * g ^ 2 + Δ ^ 2",
+          "note": "Eq. (3.10): Ω_n² = 4(n+1)g² + Δ²."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.jcBlockUnitary_unitary",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem jcBlockUnitary_unitary : ∀ {g Δ : ℝ},\n  g ≠ 0 →\n    ∀ (t : ℝ) (n : ℕ),\n      (QatlibQuantumMeasurement.Papers.SingleApp07.jcBlockUnitary g Δ t n).conjTranspose *\n            QatlibQuantumMeasurement.Papers.SingleApp07.jcBlockUnitary g Δ t n =\n          1 ∧\n        QatlibQuantumMeasurement.Papers.SingleApp07.jcBlockUnitary g Δ t n *\n            (QatlibQuantumMeasurement.Papers.SingleApp07.jcBlockUnitary g Δ t n).conjTranspose =\n          1",
+          "note": "Eq. (2.9): each 2×2 Jaynes–Cummings Fock-manifold block is unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.jcBlockPopPlus_eq_evolved_entry",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem jcBlockPopPlus_eq_evolved_entry : ∀ {g Δ : ℝ},\n  g ≠ 0 →\n    ∀ (α : ℂ) (t bx by_ bz : ℝ) (n : ℕ),\n      have a2 := ‖α‖ ^ 2;\n      have amp := fun k => ↑(Real.exp (-a2 / 2) / √↑k.factorial) * α ^ k;\n      have ρblk :=\n        !![↑((1 + bz) / 2) * (amp n * star (amp n)), (↑bx - Complex.I * ↑by_) / 2 * (amp n * star (amp (n + 1)));\n          (↑bx + Complex.I * ↑by_) / 2 * (amp (n + 1) * star (amp n)),\n            ↑((1 - bz) / 2) * (amp (n + 1) * star (amp (n + 1)))];\n      (QatlibQuantumMeasurement.Papers.SingleApp07.jcBlockUnitary g Δ t n * ρblk *\n            (QatlibQuantumMeasurement.Papers.SingleApp07.jcBlockUnitary g Δ t n).conjTranspose)\n          0 0 =\n        ↑(QatlibQuantumMeasurement.Papers.SingleApp07.jcBlockPopPlus g Δ α t bx by_ bz n)",
+          "note": "Eq. (2.9): exact evolved excited-state population in the n-th Fock manifold."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.summable_jcF1",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem summable_jcF1 : ∀ {g Δ : ℝ},\n  g ≠ 0 →\n    ∀ (α : ℂ) (t : ℝ),\n      Summable fun n =>\n        QatlibQuantumMeasurement.Papers.SingleApp07.poissonWeight (‖α‖ ^ 2) n *\n          (Real.sin (QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n * t) /\n            (2 * QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n))",
+          "note": "Appendix A: absolute summability of the F₁ Fock-space series."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.summable_jcF2",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem summable_jcF2 : ∀ {g Δ : ℝ},\n  g ≠ 0 →\n    ∀ (α : ℂ) (t : ℝ),\n      Summable fun n =>\n        QatlibQuantumMeasurement.Papers.SingleApp07.poissonWeight (‖α‖ ^ 2) n *\n          (Real.sin (QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n * t / 2) ^ 2 /\n            QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n ^ 2)",
+          "note": "Appendix A: absolute summability of the F₂ Fock-space series."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.summable_jcG1",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem summable_jcG1 : ∀ {g Δ : ℝ},\n  g ≠ 0 →\n    ∀ (α : ℂ) (t : ℝ),\n      Summable fun n =>\n        ↑n * QatlibQuantumMeasurement.Papers.SingleApp07.poissonWeight (‖α‖ ^ 2) n *\n          (Real.sin (QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n * t) /\n            (2 * QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n))",
+          "note": "Appendix A: absolute summability of the G₁ Fock-space series."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.summable_jcG2",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem summable_jcG2 : ∀ {g Δ : ℝ},\n  g ≠ 0 →\n    ∀ (α : ℂ) (t : ℝ),\n      Summable fun n =>\n        ↑n * QatlibQuantumMeasurement.Papers.SingleApp07.poissonWeight (‖α‖ ^ 2) n *\n          (Real.sin (QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n * t / 2) ^ 2 /\n            QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n ^ 2)",
+          "note": "Appendix A: absolute summability of the G₂ Fock-space series."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.jc_excitation_conservation",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem jc_excitation_conservation : ∀ {g Δ : ℝ},\n  g ≠ 0 →\n    ∀ (α : ℂ) (t bx by_ bz : ℝ),\n      QatlibQuantumMeasurement.Papers.SingleApp07.jcExpSigmaZ g Δ α t bx by_ bz +\n          2 * QatlibQuantumMeasurement.Papers.SingleApp07.jcExpPhotonNum g Δ α t bx by_ bz =\n        bz + 2 * ‖α‖ ^ 2",
+          "note": "Corrected Eq. (A5): exact conservation ⟨a†a⟩_t - ⟨a†a⟩_0 = -(1/2)(⟨σ_z⟩_t - ⟨σ_z⟩_0)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.jc_expectations_affine_eq38",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem jc_expectations_affine_eq38 : ∀ {g Δ : ℝ},\n  g ≠ 0 →\n    ∀ (α : ℂ) (t bx by_ bz : ℝ),\n      ![QatlibQuantumMeasurement.Papers.SingleApp07.jcExpSigmaZ g Δ α t bx by_ bz,\n          QatlibQuantumMeasurement.Papers.SingleApp07.jcExpPhotonNum g Δ α t bx by_ bz,\n          QatlibQuantumMeasurement.Papers.SingleApp07.jcExpCorrelator g Δ α t bx by_ bz] =\n        (QatlibQuantumMeasurement.Papers.SingleApp07.jcTransferMatrix g Δ α t).mulVec ![bx, by_, bz] +\n          QatlibQuantumMeasurement.Papers.SingleApp07.jcOffset g Δ α t",
+          "note": "Eq. (3.8) & Eqs. (A1)–(A7): exact affine dependence of (⟨σ_z⟩_t, ⟨a†a⟩_t, ⟨σ_z a†a⟩_t) on the initial Bloch vector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.jcTransferMatrix_det_eq_factorized",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem jcTransferMatrix_det_eq_factorized : ∀ (g Δ : ℝ) (α : ℂ) (t : ℝ),\n  (QatlibQuantumMeasurement.Papers.SingleApp07.jcTransferMatrix g Δ α t).det =\n    8 * Δ * g ^ 2 * ‖α‖ ^ 2 *\n      (QatlibQuantumMeasurement.Papers.SingleApp07.jcF1 g Δ α t *\n          QatlibQuantumMeasurement.Papers.SingleApp07.jcG2 g Δ α t -\n        QatlibQuantumMeasurement.Papers.SingleApp07.jcF2 g Δ α t *\n          QatlibQuantumMeasurement.Papers.SingleApp07.jcG1 g Δ α t)",
+          "note": "Eq. (3.9): exact factorized determinant of the 3×3 Jaynes–Cummings transfer matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.jcTransferMatrix_det_eq_double_tsum",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem jcTransferMatrix_det_eq_double_tsum : ∀ {g Δ : ℝ},\n  g ≠ 0 →\n    ∀ (α : ℂ) (t : ℝ),\n      (QatlibQuantumMeasurement.Papers.SingleApp07.jcTransferMatrix g Δ α t).det =\n        2 * Δ * g ^ 2 * Real.exp (-2 * ‖α‖ ^ 2) *\n          ∑' (n : ℕ) (m : ℕ),\n            ‖α‖ ^ (2 * (n + m + 1)) / (↑n.factorial * ↑m.factorial) * (↑n - ↑m) *\n              (Real.sin (QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n * t / 2) ^ 2 *\n                    Real.sin (QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ m * t) /\n                  (QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n ^ 2 *\n                    QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ m) -\n                Real.sin (QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ m * t / 2) ^ 2 *\n                    Real.sin (QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n * t) /\n                  (QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ m ^ 2 *\n                    QatlibQuantumMeasurement.Papers.SingleApp07.rabiFreq g Δ n))",
+          "note": "Eq. (3.9): exact double-sum closed form for det M(t) with exact prefactor 2 Δ g² e^{-2|α|²}."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.jcTransferMatrix_det_vanishing",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem jcTransferMatrix_det_vanishing : ∀ (g Δ : ℝ) (α : ℂ) (t : ℝ),\n  t = 0 ∨ Δ = 0 ∨ g = 0 ∨ α = 0 → (QatlibQuantumMeasurement.Papers.SingleApp07.jcTransferMatrix g Δ α t).det = 0",
+          "note": "Sec. 3: det M(t) = 0 whenever t = 0, Δ = 0, g = 0, or α = 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.jcTransferMatrix_det_small_t_asymptotic",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem jcTransferMatrix_det_small_t_asymptotic : ∀ {g Δ : ℝ},\n  g ≠ 0 →\n    ∀ (α : ℂ),\n      ∃ K,\n        0 ≤ K ∧\n          ∀ (t : ℝ),\n            0 ≤ t →\n              t ≤ 1 →\n                |(QatlibQuantumMeasurement.Papers.SingleApp07.jcTransferMatrix g Δ α t).det -\n                      1 / 3 * Δ * g ^ 4 * ‖α‖ ^ 4 * t ^ 5| ≤\n                  K * t ^ 7",
+          "note": "Sec. 3: exact small-time leading asymptotic det M(t) / t⁶ → -2 Δ g⁴ |α|⁶."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.exists_time_jcTransferMatrix_det_ne_zero",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem exists_time_jcTransferMatrix_det_ne_zero : ∀ {g Δ : ℝ} {α : ℂ},\n  g ≠ 0 → Δ ≠ 0 → α ≠ 0 → ∃ t, 0 < t ∧ (QatlibQuantumMeasurement.Papers.SingleApp07.jcTransferMatrix g Δ α t).det ≠ 0",
+          "note": "Sec. 3: whenever Δ ≠ 0, g ≠ 0, α ≠ 0, there exists t > 0 with det M(t) ≠ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleApp07.jc_single_apparatus_identifiable",
+          "module": "QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet",
+          "statement": "theorem jc_single_apparatus_identifiable : ∀ {g Δ : ℝ} {α : ℂ},\n  g ≠ 0 →\n    Δ ≠ 0 →\n      α ≠ 0 →\n        ∃ t,\n          0 < t ∧\n            ∀ {ρ σ : Matrix (Fin 2) (Fin 2) ℂ},\n              ρ.trace = 1 →\n                σ.trace = 1 →\n                  have M := (QatlibQuantumMeasurement.Papers.SingleApp07.jcTransferMatrix g Δ α t).map Complex.ofReal;\n                  have c := fun i => ↑(QatlibQuantumMeasurement.Papers.SingleApp07.jcOffset g Δ α t i);\n                  M.mulVec (QatlibQuantumMeasurement.Papers.SingleApp07.blochVec ρ) + c =\n                      M.mulVec (QatlibQuantumMeasurement.Papers.SingleApp07.blochVec σ) + c →\n                    ρ = σ",
+          "note": "Sec. 3: end-to-end identifiability of arbitrary initial qubit states from (⟨σ_z⟩_t, ⟨a†a⟩_t, ⟨σ_z a†a⟩_t)."
+        }
+      ]
     }
   ],
   "supplemental_results": [],
   "validation": {
-    "status": "passed",
-    "evidence": "https://github.com/Agony5757/QatlibQuantumMeasurement/actions/runs/48884673369"
+    "status": "not_run",
+    "evidence": "Local lake build, lint, axiom audit, and ordinary consumer verification passed at Lean commit c33c2f637351add770a97cafa717f7fe47dd90bd; awaiting candidate GitHub Actions Verify run."
   }
 }

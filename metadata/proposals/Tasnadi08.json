@@ -9,45 +9,175 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. III B–C, Eqs. (51), (57)–(59), pp. 8–9",
-      "statement": "Under the stated first and second spherical moments, multiplying a coordinate by the affine outcome density and integrating gives one third of the corresponding true Bloch coordinate. The sample mean rescaled by three is unbiased once the sample marginal means are identified.",
+      "locator": "PDF pp. 8–9, Sec. III B–C, Eqs. (51), (57)–(59)",
+      "statement": "Under the spherical area measure with affine outcome density (1 + r·n), multiplying a coordinate by the outcome density and integrating yields r_i/3, and the rescaled sample mean (3/N) ∑ n_k is unbiased in every Bloch coordinate.",
       "status": "proved",
       "gap": "",
       "lean": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.integral_outcome_coordinate",
           "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean",
-          "statement": "theorem integral_outcome_coordinate (μ : Measure Ω) (n : Ω → Fin 3 → ℝ) (r : Fin 3 → ℝ)\n    (i : Fin 3) (hi : Integrable (fun x => n x i) μ)\n    (hij : ∀ j, Integrable (fun x => n x i * n x j) μ)\n    (hfirst : ∫ x, n x i ∂μ = 0)\n    (hsecond : ∀ j, (∫ x, n x i * n x j ∂μ) = if j = i then 1 / 3 else 0) :\n    (∫ x, n x i * sphereDensity r (n x) ∂μ) = r i / 3",
-          "note": "The first and second spherical moments in Eq. (58) give one third of the input Bloch coordinate under the outcome density, as used in Eq. (59)."
+          "statement": "theorem integral_outcome_coordinate : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (n : Ω → Fin 3 → ℝ) (r : Fin 3 → ℝ)\n  (i : Fin 3),\n  MeasureTheory.Integrable (fun x => n x i) μ →\n    (∀ (j : Fin 3), MeasureTheory.Integrable (fun x => n x i * n x j) μ) →\n      ∫ (x : Ω), n x i ∂μ = 0 →\n        (∀ (j : Fin 3), ∫ (x : Ω), n x i * n x j ∂μ = if j = i then 1 / 3 else 0) →\n          ∫ (x : Ω), n x i * QatlibQuantumMeasurement.Papers.Tasnadi08.sphereDensity r (n x) ∂μ = r i / 3",
+          "note": "Eqs. (51), (58)–(59): spherical first and second moments yield r_i/3 under the affine outcome density."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.integral_rescaled_mean",
           "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean",
-          "statement": "theorem integral_rescaled_mean (μ : Measure Ω) (N : ℕ) (hN : 0 < N)\n    (samples : Fin N → Ω → ℝ) (r : ℝ)\n    (hi : ∀ k, Integrable (samples k) μ)\n    (hmeans : ∀ k, (∫ x, samples k x ∂μ) = r / 3) :\n    (∫ x, (3 / (N : ℝ)) * ∑ k, samples k x ∂μ) = r",
-          "note": "Given the outcome means from Eq. (59), the rescaled sample mean in Eq. (57) is unbiased in each Bloch coordinate."
+          "statement": "theorem integral_rescaled_mean : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (N : ℕ),\n  0 < N →\n    ∀ (samples : Fin N → Ω → ℝ) (r : ℝ),\n      (∀ (k : Fin N), MeasureTheory.Integrable (samples k) μ) →\n        (∀ (k : Fin N), ∫ (x : Ω), samples k x ∂μ = r / 3) → ∫ (x : Ω), 3 / ↑N * ∑ k, samples k x ∂μ = r",
+          "note": "Eq. (57): the rescaled sample mean is unbiased given marginal coordinate means r_i/3."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.sphereDensity_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem sphereDensity_nonneg : ∀ {r : Fin 3 → ℝ},\n  ∑ j, r j ^ 2 ≤ 1 →\n    ∀ (p : ℝ × ℝ),\n      0 ≤\n        QatlibQuantumMeasurement.Papers.Tasnadi08.sphereDensity r\n          (QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p)",
+          "note": "Eq. (51): affine outcome density 1 + r·n ≥ 0 whenever ‖r‖ ≤ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.integral_sphereDensity",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem integral_sphereDensity : ∀ (r : Fin 3 → ℝ),\n  ∫ (p : ℝ × ℝ),\n      QatlibQuantumMeasurement.Papers.Tasnadi08.sphereDensity r\n        (QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec\n          p) ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure =\n    1",
+          "note": "Eq. (51): affine outcome density integrates to 1 over the Bloch sphere."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.isProbabilityMeasure_outcomeMeasure",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem isProbabilityMeasure_outcomeMeasure : ∀ {r : Fin 3 → ℝ},\n  ∑ j, r j ^ 2 ≤ 1 → MeasureTheory.IsProbabilityMeasure (QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure r)",
+          "note": "Single-outcome measure (1 + r·n) dΩ/(4π) is a probability measure for ‖r‖ ≤ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure_outcome_coordinate",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem sphereAreaMeasure_outcome_coordinate : ∀ (r : Fin 3 → ℝ) (i : Fin 3),\n  ∫ (p : ℝ × ℝ),\n      QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p i *\n        QatlibQuantumMeasurement.Papers.Tasnadi08.sphereDensity r\n          (QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec\n            p) ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure =\n    r i / 3",
+          "note": "Eq. (59): ∫ n_i (1 + r·n) dΩ/(4π) = r_i/3 directly from Eq. (58)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure_coord_mean",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem outcomeMeasure_coord_mean : ∀ {r : Fin 3 → ℝ},\n  ∑ j, r j ^ 2 ≤ 1 →\n    ∀ (i : Fin 3),\n      ∫ (p : ℝ × ℝ),\n          QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p\n            i ∂QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure r =\n        r i / 3",
+          "note": "Eq. (59): expectation of outcome coordinate n_i under the outcome probability measure equals r_i/3."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure_estimator_mean",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem sampleMeasure_estimator_mean : ∀ (N : ℕ),\n  0 < N →\n    ∀ {r : Fin 3 → ℝ},\n      ∑ j, r j ^ 2 ≤ 1 →\n        ∀ (i : Fin 3),\n          ∫ (x : Fin N → ℝ × ℝ),\n              QatlibQuantumMeasurement.Papers.Tasnadi08.estimator N x\n                i ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure N r =\n            r i",
+          "note": "Eqs. (57), (59): end-to-end unbiasedness E[r̂_i] = r_i on the N-fold product outcome measure."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Sec. III C, Eq. (58)",
-      "statement": "The normalized area measure on the Bloch sphere has zero vector mean and second moment matrix I/3.",
-      "status": "open",
-      "gap": "The chosen normalized area measure and its rotational moment identities remain open.",
-      "lean": []
+      "locator": "PDF p. 9, Sec. III C, Eq. (58)",
+      "statement": "The normalized area measure on the Bloch sphere S² is a probability measure with zero vector mean and second-moment matrix (1/3) I.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec_normSq",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem sphereVec_normSq : ∀ (p : ℝ × ℝ), ∑ j, QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p j ^ 2 = 1",
+          "note": "Bloch-sphere parametrization yields unit vectors ‖n(θ, φ)‖² = 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.isProbabilityMeasure_thetaMeasure",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem isProbabilityMeasure_thetaMeasure : MeasureTheory.IsProbabilityMeasure QatlibQuantumMeasurement.Papers.Tasnadi08.thetaMeasure",
+          "note": "Normalized polar measure (1/2) sin θ dθ on [0, π] is a probability measure."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.isProbabilityMeasure_phiMeasure",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem isProbabilityMeasure_phiMeasure : MeasureTheory.IsProbabilityMeasure QatlibQuantumMeasurement.Papers.Tasnadi08.phiMeasure",
+          "note": "Normalized azimuthal measure dφ/(2π) on [0, 2π] is a probability measure."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.isProbabilityMeasure_sphereAreaMeasure",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem isProbabilityMeasure_sphereAreaMeasure : MeasureTheory.IsProbabilityMeasure QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure",
+          "note": "Normalized Bloch-sphere area measure dΩ/(4π) is a probability measure."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure_univ",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem sphereAreaMeasure_univ : QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure Set.univ = 1",
+          "note": "Total area measure of the Bloch sphere equals 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.integrable_sphereVec",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem integrable_sphereVec : ∀ (i : Fin 3),\n  MeasureTheory.Integrable (fun p => QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p i)\n    QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure",
+          "note": "Every coordinate of the Bloch-sphere vector is integrable under the normalized area measure."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.integrable_sphereVec_mul",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem integrable_sphereVec_mul : ∀ (i j : Fin 3),\n  MeasureTheory.Integrable\n    (fun p =>\n      QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p i * QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p j)\n    QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure",
+          "note": "Pairwise coordinate products n_i n_j are integrable under the normalized area measure."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure_first_moment",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem sphereAreaMeasure_first_moment : ∀ (i : Fin 3),\n  ∫ (p : ℝ × ℝ),\n      QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p\n        i ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure =\n    0",
+          "note": "Eq. (58): ∫ n_i dΩ/(4π) = 0 for each coordinate i ∈ Fin 3."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure_second_moment",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem sphereAreaMeasure_second_moment : ∀ (i j : Fin 3),\n  ∫ (p : ℝ × ℝ),\n      QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p i *\n        QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec p\n          j ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sphereAreaMeasure =\n    if j = i then 1 / 3 else 0",
+          "note": "Eq. (58): ∫ n_i n_j dΩ/(4π) = (1/3) δ_{ij}."
+        }
+      ]
     },
     {
       "id": "c003",
-      "locator": "Sec. III C, Eqs. (60)–(62)",
-      "statement": "For N independent sphere outcomes the variance of the unrestricted estimate in the paper’s density-matrix metric is (9 minus the squared input Bloch length) divided by 2N.",
+      "locator": "PDF p. 9, Sec. III C, Eqs. (60)–(62)",
+      "statement": "For N independent Bloch-sphere outcomes drawn from the continuous outcome measure, the variance of the unrestricted estimator in the paper's density-matrix metric (1/2) ‖r̂ - r‖² is (9 - ‖r‖²)/(2N).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.isProbabilityMeasure_outcomeMeasure",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem isProbabilityMeasure_outcomeMeasure : ∀ {r : Fin 3 → ℝ},\n  ∑ j, r j ^ 2 ≤ 1 → MeasureTheory.IsProbabilityMeasure (QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure r)",
+          "note": "Single-outcome measure (1 + r·n) dΩ/(4π) is a probability measure for ‖r‖ ≤ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.eq60_pair_dot_expectation",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem eq60_pair_dot_expectation : ∀ {r : Fin 3 → ℝ},\n  ∑ j, r j ^ 2 ≤ 1 →\n    ∫ (pq : (ℝ × ℝ) × ℝ × ℝ),\n        ∑ i,\n          QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec pq.1 i *\n            QatlibQuantumMeasurement.Papers.Tasnadi08.sphereVec pq.2\n              i ∂(QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure r).prod\n          (QatlibQuantumMeasurement.Papers.Tasnadi08.outcomeMeasure r) =\n      (∑ i, r i ^ 2) / 9",
+          "note": "Eq. (60): pairwise inner-product expectation E[n_k · n_l] equals 1 for k = l and ‖r‖²/9 for k ≠ l."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure_estimator_normSq",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem sampleMeasure_estimator_normSq : ∀ (N : ℕ),\n  0 < N →\n    ∀ {r : Fin 3 → ℝ},\n      ∑ j, r j ^ 2 ≤ 1 →\n        ∫ (x : Fin N → ℝ × ℝ),\n            ∑ i,\n              QatlibQuantumMeasurement.Papers.Tasnadi08.estimator N x i ^\n                2 ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure N r =\n          (9 + (↑N - 1) * ∑ i, r i ^ 2) / ↑N",
+          "note": "Eq. (60): E[‖r̂‖²] = ‖r‖² + (9 - ‖r‖²)/N."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure_estimator_mse",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem sampleMeasure_estimator_mse : ∀ (N : ℕ),\n  0 < N →\n    ∀ {r : Fin 3 → ℝ},\n      ∑ j, r j ^ 2 ≤ 1 →\n        ∫ (x : Fin N → ℝ × ℝ),\n            (∑ i, (QatlibQuantumMeasurement.Papers.Tasnadi08.estimator N x i - r i) ^ 2) /\n              2 ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure N r =\n          (9 - ∑ i, r i ^ 2) / (2 * ↑N)",
+          "note": "Eq. (61): exact Euclidean MSE E[‖r̂ - r‖²] = (9 - ‖r‖²)/N."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure_estimator_variance",
+          "module": "QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments",
+          "statement": "theorem sampleMeasure_estimator_variance : ∀ (N : ℕ),\n  0 < N →\n    ∀ {r : Fin 3 → ℝ},\n      ∑ j, r j ^ 2 ≤ 1 →\n        (∫ (x : Fin N → ℝ × ℝ),\n                ∑ i,\n                  QatlibQuantumMeasurement.Papers.Tasnadi08.estimator N x i ^\n                    2 ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure N r -\n              ∑ i,\n                (∫ (x : Fin N → ℝ × ℝ),\n                    QatlibQuantumMeasurement.Papers.Tasnadi08.estimator N x\n                      i ∂QatlibQuantumMeasurement.Papers.Tasnadi08.sampleMeasure N r) ^\n                  2) /\n            2 =\n          (9 - ∑ i, r i ^ 2) / (2 * ↑N)",
+          "note": "Eqs. (60)–(62): exact density-matrix variance E[(1/2) ‖r̂ - r‖²] = (9 - ‖r‖²)/(2N)."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 2–9, Secs. II, III A–B, and III C (Eqs. 52–56, 63–64)",
+      "statement": "Uniqueness of the SO(3)-equivariant Bloch-sphere POVM and precision comparisons against discrete projective/POVM schemes and Bloch-ball truncated/MLE estimators.",
       "status": "open",
-      "gap": "The joint product-sample model and full estimator variance remain open.",
+      "gap": "SO(3)-equivariant POVM uniqueness (Sec. III A–B), discrete-measurement comparisons (Sec. II), and Bloch-ball truncation/MLE comparisons remain open.",
       "lean": []
     }
   ],
   "supplemental_results": [],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48708490694 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Local lake build, lint, axiom audit, and ordinary consumer verification passed at Lean commit c33c2f637351add770a97cafa717f7fe47dd90bd; awaiting candidate GitHub Actions Verify run."
   }
 }
