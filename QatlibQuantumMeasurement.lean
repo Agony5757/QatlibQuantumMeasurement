@@ -129,6 +129,7 @@ public import QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram
 public import QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS
 public import QatlibQuantumMeasurement.Papers.HighEffQST10.QNDTomography
 public import QatlibQuantumMeasurement.Papers.HolevoQubit15.HolevoBound
+public import QatlibQuantumMeasurement.Papers.HomRecursion21.PatternScaling
 public import QatlibQuantumMeasurement.Papers.IncompLowRank15.PauliSettingKernel
 public import QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification
 public import QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts
