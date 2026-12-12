@@ -31,7 +31,7 @@ State Tomography* (arXiv:1407.6668v1):
 * Radial Bloch rescaling restoring physicality (`s_i ↦ s_i / ‖s‖`).
 -/
 
-namespace QatlibQuantumMeasurement.Papers.SingleQubitQST14
+namespace QatlibQuantumMeasurement.Papers.StokesQST14
 
 noncomputable section
 
@@ -281,4 +281,4 @@ public theorem radial_rescaling_unit_norm {s1 s2 s3 : ℝ}
 
 end
 
-end QatlibQuantumMeasurement.Papers.SingleQubitQST14
+end QatlibQuantumMeasurement.Papers.StokesQST14

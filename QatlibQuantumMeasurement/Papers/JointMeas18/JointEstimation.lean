@@ -27,7 +27,7 @@ linear-algebraic content of the model:
 
 @[expose] public section
 
-namespace QatlibQuantumMeasurement.Papers.JointStateMeas18
+namespace QatlibQuantumMeasurement.Papers.JointMeas18
 
 open scoped Matrix ComplexOrder
 
@@ -337,6 +337,6 @@ public theorem logLikelihood_eq_sum {ι : Type*} [Fintype ι] (p : ι → ℝ) (
     _ = ∑ i, (N i : ℝ) * Real.log (p i) :=
       Finset.sum_congr rfl fun i _ => Real.log_pow (p i) (N i)
 
-end QatlibQuantumMeasurement.Papers.JointStateMeas18
+end QatlibQuantumMeasurement.Papers.JointMeas18
 
 end

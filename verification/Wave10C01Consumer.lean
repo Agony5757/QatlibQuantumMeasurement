@@ -9,7 +9,7 @@ import QatlibQuantumMeasurement.Papers.EffQSTII16.SpectrumLearning
 import QatlibQuantumMeasurement.Papers.FiveBasesPure14.PureStateBases
 import QatlibQuantumMeasurement.Papers.GenericPure17.ReducedDensityMatrices
 import QatlibQuantumMeasurement.Papers.HolevoQubit15.HolevoBound
-import QatlibQuantumMeasurement.Papers.JointStateMeas18.JointEstimation
+import QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation
 import QatlibQuantumMeasurement.Papers.LeastBiasQST15.LeastBiasEstimation
 import QatlibQuantumMeasurement.Papers.LocalDataQST14.LocalDataReconstruction
 import QatlibQuantumMeasurement.Papers.MinPureQudit17.PureQuditTomography
@@ -22,7 +22,7 @@ import QatlibQuantumMeasurement.Papers.OptWeakPure17.WeakMeasurement
 import QatlibQuantumMeasurement.Papers.QuantCVQST17.ContinuousVariableTomography
 import QatlibQuantumMeasurement.Papers.SemiAlgQST15.SemialgebraicTomography
 import QatlibQuantumMeasurement.Papers.SingleParty17.SinglePartyTomography
-import QatlibQuantumMeasurement.Papers.SingleQubitQST14.StokesTomography
+import QatlibQuantumMeasurement.Papers.StokesQST14.StokesTomography
 import QatlibQuantumMeasurement.Papers.UltPrecQST18.PrecisionBounds
 
 /-! Downstream applications of the finite and scalar results staged for C01 Wave 10. -/
@@ -77,10 +77,10 @@ private example {cr cz : ℝ} (hcz : 0 ≤ cz) : cr ≤ HolevoQubit15.CH 0 cr cz
   HolevoQubit15.CR_le_CH hcz
 
 private example (F : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ) {rho sigma : Matrix (Fin 2) (Fin 2) ℂ}
-    (h : JointStateMeas18.indistinguishable F rho sigma) :
-    (1 / 2 : ℂ) • sigma + (1 / 2 : ℂ) • rho ∈ JointStateMeas18.compatibleSet F rho := by
+    (h : JointMeas18.indistinguishable F rho sigma) :
+    (1 / 2 : ℂ) • sigma + (1 / 2 : ℂ) • rho ∈ JointMeas18.compatibleSet F rho := by
   have hhalf : (1 : ℂ) - 1 / 2 = 1 / 2 := by norm_num
-  simpa only [hhalf] using JointStateMeas18.compatibleSet_mix F h (1 / 2)
+  simpa only [hhalf] using JointMeas18.compatibleSet_mix F h (1 / 2)
 
 private example (p : Fin 2 → ℂ) (P : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ)
     (hP : ∀ k, Matrix.trace (P k) = 1) (hp : ∑ k, p k = 1) :
@@ -136,12 +136,12 @@ private example : 0 ≤ SingleParty17.twoOutcomeVariance (1 / 2) 0 1 :=
   SingleParty17.twoOutcomeVariance_gap_nonneg (1 / 2) (by norm_num) (by norm_num)
 
 private example (t1 t2 t3 t4 : ℝ) :
-    ((SingleQubitQST14.tMatrix t1 t2 t3 t4)ᴴ * SingleQubitQST14.tMatrix t1 t2 t3 t4).trace =
-      (SingleQubitQST14.tNormSq t1 t2 t3 t4 : ℂ) :=
-  SingleQubitQST14.trace_tMatrix_conjTranspose_mul t1 t2 t3 t4
+    ((StokesQST14.tMatrix t1 t2 t3 t4)ᴴ * StokesQST14.tMatrix t1 t2 t3 t4).trace =
+      (StokesQST14.tNormSq t1 t2 t3 t4 : ℂ) :=
+  StokesQST14.trace_tMatrix_conjTranspose_mul t1 t2 t3 t4
 
-private example : (SingleQubitQST14.tDensity 1 1 0 0).det = (1 / 4 : ℂ) := by
-  simpa using SingleQubitQST14.stokes_initializer_det (s1 := 0) (s2 := 0) (s3 := 0) (t2 := 1)
+private example : (StokesQST14.tDensity 1 1 0 0).det = (1 / 4 : ℂ) := by
+  simpa using StokesQST14.stokes_initializer_det (s1 := 0) (s2 := 0) (s3 := 0) (t2 := 1)
     (by norm_num) (by norm_num) (by norm_num)
 
 private example (dp : ℝ) :

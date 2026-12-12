@@ -88,8 +88,8 @@ public import QatlibQuantumMeasurement.Papers.HolevoQubit15.HolevoBound
 public import QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification
 public import QatlibQuantumMeasurement.Papers.Innocenti23.ShadowMean
 public import QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet
+public import QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation
 public import QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC
-public import QatlibQuantumMeasurement.Papers.JointStateMeas18.JointEstimation
 public import QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery
 public import QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate
 public import QatlibQuantumMeasurement.Papers.LearnMarg23.MarginalSufficiency
@@ -287,10 +287,10 @@ public import QatlibQuantumMeasurement.Papers.Shang13.Superlevel
 public import QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM
 public import QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy
 public import QatlibQuantumMeasurement.Papers.SingleParty17.SinglePartyTomography
-public import QatlibQuantumMeasurement.Papers.SingleQubitQST14.StokesTomography
 public import QatlibQuantumMeasurement.Papers.SingleShotQST14.SingleShotContinuous
 public import QatlibQuantumMeasurement.Papers.SketchTomo25.SketchTomography
 public import QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC
+public import QatlibQuantumMeasurement.Papers.StokesQST14.StokesTomography
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.Amplification
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.DiscretePOVM
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.ImplementationError
