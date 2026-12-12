@@ -43,13 +43,27 @@ def check_paper_record(paper, published):
         raise ValueError(f"{paper_id}: selected source disagrees with the Metadata Paper")
 
 
-def roster(wave):
-    path = WORKFLOW / f"c01-wave{wave}-paper-sources.json"
-    if not path.is_file():
-        raise ValueError(f"no C01 source manifest for Wave {wave}")
-    manifest = load(path)
-    if manifest["schema_version"] != 1 or manifest["track"] != "C01" or manifest["wave"] != wave:
-        raise ValueError(f"{path.name}: expected schema version 1 and C01 Wave {wave}")
+def roster(wave=None, batch=None):
+    if batch is not None:
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", batch):
+            raise ValueError(f"invalid batch identifier: {batch}")
+        path = WORKFLOW / f"c01-{batch}-paper-sources.json"
+        if not path.is_file():
+            raise ValueError(f"no C01 source manifest for batch {batch}")
+        manifest = load(path)
+        if manifest["schema_version"] != 1 or manifest["track"] != "C01" or manifest.get("batch") != batch:
+            raise ValueError(f"{path.name}: expected schema version 1 and C01 batch {batch}")
+        review_prefix = manifest["review_prefix"]
+        label = f"batch {batch}"
+    else:
+        path = WORKFLOW / f"c01-wave{wave}-paper-sources.json"
+        if not path.is_file():
+            raise ValueError(f"no C01 source manifest for Wave {wave}")
+        manifest = load(path)
+        if manifest["schema_version"] != 1 or manifest["track"] != "C01" or manifest["wave"] != wave:
+            raise ValueError(f"{path.name}: expected schema version 1 and C01 Wave {wave}")
+        review_prefix = f"C01-Wave{wave}"
+        label = f"Wave {wave}"
     papers = manifest["papers"]
     if not isinstance(papers, list) or not papers:
         raise ValueError(f"{path.name}: expected a nonempty selected paper list")
@@ -57,7 +71,7 @@ def roster(wave):
     admitted = load(WORKFLOW / "c01-frozen-roster.json")["admitted"]
     index = ROOT / "metadata" / "papers.json"
     published = set(load(index)) if index.is_file() else set()
-    score_paths = (WORKFLOW / "source-reviews").glob(f"C01-Wave{wave}-*-score.json")
+    score_paths = (WORKFLOW / "source-reviews").glob(f"{review_prefix}-*-score.json")
     scores = {row["paper_id"]: row["source_sha256"] for row in map(load, score_paths)}
     ids, works, registry_ids = set(), set(), set()
     for paper in papers:
@@ -97,7 +111,7 @@ def roster(wave):
         if frozen["title"] != paper.get("catalogue_title", paper["title"]):
             raise ValueError(f"{paper_id}: catalogue title does not match the frozen roster")
         if paper_id in scores and scores[paper_id] != digest:
-            raise ValueError(f"{paper_id}: source disagrees with the Wave {wave} review digest")
+            raise ValueError(f"{paper_id}: source disagrees with the {label} review digest")
         check_paper_record(paper, published)
 
     # A source-only entry still participates in every download and identity check.
@@ -114,7 +128,7 @@ def roster(wave):
     selected = ids - source_only
     if (scores or pending) and set(scores) != selected:
         difference = sorted(selected ^ scores.keys())
-        raise ValueError(f"selected Paper IDs differ from Wave {wave} source reviews: {difference}")
+        raise ValueError(f"selected Paper IDs differ from {label} source reviews: {difference}")
     return papers
 
 
@@ -198,15 +212,19 @@ def check_registry(papers):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--wave", type=int, default=DEFAULT_WAVE,
-                        help=f"select a checked-in C01 manifest (default: {DEFAULT_WAVE})")
+    selector = parser.add_mutually_exclusive_group()
+    selector.add_argument("--wave", type=int, default=None,
+                          help=f"select a checked-in C01 wave manifest (default: {DEFAULT_WAVE})")
+    selector.add_argument("--batch", type=str, default=None,
+                          help="select a checked-in C01 batch manifest (e.g. batch2-w08-01)")
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--list", action="store_true", help="check and list the selected originals")
     modes.add_argument("--download", metavar="DIR", type=Path, help="retrieve the frozen PDFs into DIR")
     modes.add_argument("--check-registry", action="store_true", help="check work IDs with a QAtlas login")
     args = parser.parse_args()
     try:
-        papers = roster(args.wave)
+        wave = DEFAULT_WAVE if args.wave is None and args.batch is None else args.wave
+        papers = roster(wave=wave, batch=args.batch)
         if args.list:
             print("Paper ID\tQAtlas ID or status\tarXiv edition\tSHA-256\tPDF title\tPDF URL\tReading locator"
                   "\tFrozen catalogue title if different")

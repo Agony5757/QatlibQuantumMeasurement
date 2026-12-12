@@ -15,19 +15,28 @@
     "kind": "paper",
     "version": "v1"
   },
+  "summary": "Constructs d+1 bases of d² maximally entangled two-particle states from single-particle mutually unbiased bases in prime and odd prime-power dimensions, proves partial unbiasedness Eqs. (2.7)–(2.9), gives the explicit Galois-field MUBs (Appendix A Eqs. A1–A3) and Schwinger-operator diagonalization (Eqs. 2.4–2.11), and proves via Weyl commutation (Footnote [14]) that every common eigenstate is entangled.",
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. II, Eqs. (2.1)–(2.9)",
-      "statement": "For a finite additive commutative group G of order d with a single-particle MUB family satisfying Eqs. (2.1)–(2.3), the d^2 two-particle states |Φ^(b)_{c,s}⟩ of Eq. (2.7) are normalized and mutually orthonormal inside each basis b, have maximally mixed reduced density matrix Tr_2 |Φ⟩⟨Φ| = (1/d) I_d (Eq. 2.8), satisfy partial unbiasedness |⟨Φ^(b)_{c,s}|Φ^(b')_{c',s'}⟩|^2 = δ_{s,s'}/d for b ≠ b' (Eq. 2.9), and form a complete basis on ℂ^d ⊗ ℂ^d.",
+      "locator": "PDF pp. 2–5, Sec. II, Eqs. (2.1)–(2.11), and Footnote [14]",
+      "statement": "For any finite abelian group MUB family (and explicitly for odd prime p via Eq. 2.1 and Schwinger operators X, Z, X Z^b satisfying Eqs. 2.4–2.6), the d² two-particle states |Φ_{c,s}^{(b)}⟩ of Eq. (2.7) form complete orthonormal bases of maximally entangled states (Eq. 2.8), satisfy partial unbiasedness Eq. (2.9), diagonalize X Z^{b₁} ⊗ X Z^{b₂} with eigenvalue ω^{c + b₂ s}, obey projection identity Eq. (2.11), and by Footnote [14] every nonzero common eigenstate of Weyl-commuting tensor operators is entangled.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c002",
-      "locator": "Sec. III–IV and Appendices A–B (prime-power Galois-field MUBs, continuous-variable limit, and Wigner function)",
-      "statement": "Explicit prime-power Galois-field MUB constructions, infinite-dimensional EPR limit, and discrete Wigner-function applications.",
+      "locator": "PDF p. 4, Appendix A, Eqs. (A1)–(A3)",
+      "statement": "For every odd prime power d = p^n, the Galois-field construction over 𝔽_{p^n} using the additive field-trace character χ(x) = ω_p^{tr(x)} produces a complete single-particle MUB family (Eq. A1) and satisfies the two-particle projection identity Eq. (A3).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 3–5, Secs. III–IV and Appendix B",
+      "statement": "Continuous-variable infinite-dimensional EPR limit (Sec. III), discrete Wigner-function representation (Appendix B), and cryptographic application discussion (Sec. IV).",
       "aspects": [
         "math"
       ]
@@ -39,100 +48,313 @@
       "claims": [
         "c001"
       ],
-      "note": "Amplitude data for the single-particle MUB: `amp b c n` is the coefficient of the computational basis vector `|n⟩` in the `c`-th vector `|φ_c^(b)⟩` of the basis labelled `b` (Paper Eq. (2.1), with `d = Fintype.card G`). -/ public structure MubData (G : Type*) where /-- Coefficient of `|n⟩` in the `c`-th vector of the basis labelled `b`. -/ amp : G → G → G → ℂ /-- The MUB axioms used in Sec. II of 0812.0636v1, for the label group `G` with `d = Fintype.card G`: unit-modulus amplitudes (Eq. (2.1)), orthonormality inside each basis (Eq. (2.2)), completeness of each basis, and constant cross-basis overlap of squared modulus `1/d` (Eq. (2.3)). -/ public def IsMUB (M : MubData G) : Prop := (∀ b c n : G, M.amp b c n * star (M.amp b c n) = (Fintype.card G : ℂ)⁻¹) ∧ ((∀ b c c' : G, (∑ n : G, star (M.amp b c n) * M.amp b c' n) = if c = c' then 1 else 0) ∧ ((∀ b n n' : G, (∑ c : G, M.amp b c n * star (M.amp b c n')) = if n = n' then 1 else 0) ∧ (∀ (b b' : G), b ≠ b' → ∀ c c' : G, Complex.normSq (∑ n : G, star (M.amp b c n) * M.amp b' c' n) = (Fintype.card G : ℝ)⁻¹))) /-! ### Elementary finite sums -/ /-- Sum of a single non-zero term: `∑ x, [x = a] f x = f a`. -/ private theorem sum_ite_single_eq {α : Type*} [Fintype α] [DecidableEq α] (a : α) (f : α → ℂ) : (∑ x : α, (if x = a then f x else 0)) = f a := by simp /-- Sum of a product of two translate indicators: `∑ s, [m = n + s] [m' = n' + s] c` equals `c` exactly when `m - n = m' - n'`, and `0` otherwise. -/ private theorem sum_ite_pair (n m n' m' : G) (c : ℂ) : (∑ s : G, (if m = n + s then (if m' = n' + s then c else 0) else 0)) = if m - n = m' - n' then c else 0 := by classical have hleft : ∀ s : G, m = n + s → s = -n + m := by intro s h rw [h] abel have hzero : ∀ s ∈ (Finset.univ : Finset G), s ≠ -n + m → (if m = n + s then (if m' = n' + s then c else 0) else 0) = 0 := by intro s _ hs have hne : m ≠ n + s := fun h => hs (hleft s h) simp [hne] rw [Finset.sum_eq_single_of_mem (-n + m) (Finset.mem_univ (-n + m)) hzero] have h1 : m = n + (-n + m) := by abel rw [ite_eq_left_iff.mpr (fun hc => absurd h1 hc)] have h2 : (m' = n' + (-n + m)) ↔ (m - n = m' - n') := by constructor · intro h rw [h] abel · intro h have h3 : -n + m = m' - n' := by rw [← h] abel rw [h3] abel by_cases hh : m - n = m' - n' · simp [h2.mpr hh, hh] · have hne' : ¬ (m' = n' + (-n + m)) := fun h => hh (h2.mp h) simp [hne', hh] omit [DecidableEq G] in /-- The constant amplitude `(card G)⁻¹` sums to `1` over the label group. -/ private theorem sum_inv_card : (∑ _x : G, ((Fintype.card G : ℂ))⁻¹) = 1 := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] exact mul_inv_cancel₀ (by have hpos : 0 < Fintype.card G := Fintype.card_pos_iff.mpr ⟨0⟩ exact_mod_cast hpos.ne') /-! ### Two-particle states -/ /-- Hilbert–Schmidt inner product `⟨A, B⟩ = ∑_{n,m} \\overline{A_{nm}} B_{nm}` on the two-particle space `C^d ⊗ C^d`, `d = Fintype.card G`. -/ public def hsInner (A B : Matrix G G ℂ) : ℂ := ∑ n : G, ∑ m : G, star (A n m) * B n m /-- The two-particle state `|Φ^(b)_{c,s}⟩` of Eq. (2.7) of 0812.0636v1, written in the product computational basis: the entry `(n, m)` is the coefficient of `|n⟩₁ |m⟩₂`. -/ public def twoPart (M : MubData G) (b c s : G) : Matrix G G ℂ := fun n m => if m = n + s then M.amp b c n else 0 /-- Overlap formula behind Eqs. (2.7)-(2.9): the overlap of `|Φ^(b)_{c,s}⟩` with `|Φ^(b')_{c',s'}⟩` equals the single-particle MUB overlap when the shift labels agree, and vanishes otherwise."
+      "note": "Eqs. (2.7)–(2.9): Hilbert–Schmidt overlap of two-particle states equals the single-particle MUB overlap when shift labels agree and 0 otherwise."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_normalized",
       "claims": [
         "c001"
       ],
-      "note": "Normalization of Eq. (2.7): every state `|Φ^(b)_{c,s}⟩` has unit norm, `⟨Φ^(b)_{c,s}|Φ^(b)_{c,s}⟩ = 1`."
+      "note": "Eq. (2.7): every two-particle state |Φ_{c,s}^{(b)}⟩ has unit norm."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_orthonormal",
       "claims": [
         "c001"
       ],
-      "note": "Eq. (2.2) for the two-particle family of Eq. (2.7): for a fixed basis label `b` the `d²` states are mutually orthonormal, `⟨Φ^(b)_{c,s}|Φ^(b)_{c',s'}⟩ = δ_{c,c'} δ_{s,s'}`."
+      "note": "Eq. (2.2)/(2.7): mutual orthonormality inside each two-particle basis b."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_reducedDensity_apply",
       "claims": [
         "c001"
       ],
-      "note": "Eq. (2.8) on matrix elements: the partial trace of `|Φ^(b)_{c,s}⟩⟨Φ^(b)_{c,s}|` over the second particle is the maximally mixed state, `(Tr₂ |Φ⟩⟨Φ|)_{n,n'} = δ_{n,n'}/d`."
+      "note": "Eq. (2.8): entrywise partial trace Tr₂(|Φ⟩⟨Φ|)_{n,n'} = δ_{n,n'}/d."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_reducedDensity",
       "claims": [
         "c001"
       ],
-      "note": "Eq. (2.8) in matrix form: `Tr₂ |Φ^(b)_{c,s}⟩⟨Φ^(b)_{c,s}| = (1/d) I_d`, i.e. every state of Eq. (2.7) is maximally entangled."
+      "note": "Eq. (2.8): maximal entanglement Tr₂(|Φ⟩⟨Φ|) = (1/d) I_d."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_partialUnbiased",
       "claims": [
         "c001"
       ],
-      "note": "Eq. (2.9) (with the companion statement for `s ≠ s'`): for distinct bases `b ≠ b'` the two-particle overlap has squared modulus `1/d` when the shift labels agree and is zero otherwise. Hence the states are partially unbiased, but do not form a MUB."
+      "note": "Eq. (2.9): partial unbiasedness |⟨Φ_{c,s}^{(b)}|Φ_{c',s'}^{(b')}⟩|² = δ_{s,s'}/d for b ≠ b'."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_complete",
       "claims": [
         "c001"
       ],
-      "note": "Completeness of the `d²` states of Eq. (2.7): the rank-one operators `|Φ^(b)_{c,s}⟩⟨Φ^(b)_{c,s}|` sum to the identity on `C^d ⊗ C^d`, written on matrix elements as `∑_{c,s} Φ_{c,s}(n,m) \\overline{Φ_{c,s}(n',m')} = δ_{n,n'} δ_{m,m'}`."
+      "note": "Sec. II: completeness of the d² two-particle basis states on ℂ^d ⊗ ℂ^d."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.fieldChar_zero",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A: additive field-trace character satisfies χ(0) = 1."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.fieldChar_add",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A: additivity χ(x + y) = χ(x) χ(y)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.fieldChar_neg",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A: conjugation χ(-x) = star(χ(x))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.fieldChar_mul_star",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A: unit modulus χ(x) star(χ(x)) = 1."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.sum_fieldChar_mul",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A: additive character orthogonality over any finite field F."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.normSq_quadratic_fieldChar_sum",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A: quadratic Gauss-sum modulus identity |∑ χ(a n² + c n)|² = |F| for odd characteristic."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.galoisMUB_isMUB",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A, Eq. (A1): explicit odd prime-power Galois-field MUBs satisfy IsMUB."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.galoisTwoPart_proj",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A, Eq. (A3): two-particle Galois-field projection identity."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.primeMUB_isMUB",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sec. II, Eq. (2.1): explicit odd-prime MUB satisfies IsMUB."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.schwingerXZPow_eq_mul_diag",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sec. II, Eqs. (2.4)–(2.5): factorization X Z^b = X · diag(ω^{b n})."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.schwingerZ_mul_X",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sec. II, Eq. (2.4): Schwinger Weyl commutation relation Z X = ω X Z."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.schwingerXZPow_weyl_comm",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sec. II: Weyl commutation (X Z^{b₁})(X Z^{b₂}) = ω^{b₁ - b₂} (X Z^{b₂})(X Z^{b₁})."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.schwingerXZPow_mulVec_primeMUB",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sec. II, Eq. (2.5): odd-prime MUB vectors are eigenstates of X Z^b with eigenvalue ω^c."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.schwingerXZPow_spectral_decomp",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sec. II, Eq. (2.5): exact spectral decomposition X Z^b = ∑_c ω^c |φ_c^{(b)}⟩⟨φ_c^{(b)}|."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.schwingerXZPow_unitary",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sec. II: unitarity of Schwinger operators X Z^b."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.schwinger_M1_M2_hermitian_commute",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sec. II, Eq. (2.6): M₁ = X Z^b + (X Z^b)† and M₂ = i(X Z^b - (X Z^b)†) are Hermitian and commute."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_primeMUB_eigenstate",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sec. II, p. 2: exact two-particle eigenvalue equation (X Z^{b₁} ⊗ X Z^{b₂})|Φ_{c,s}^{(b)}⟩ = ω^{c + b₂ s} |Φ_{c,s}^{(b)}⟩."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.primeTwoPart_proj",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sec. II, Eq. (2.11): odd-prime two-particle projection identity."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.odd_prime_equal_basis_label_exists",
+      "claims": [],
+      "note": "Erratum e001 witness: unique b₁ = b₂ = 2⁻¹ b solves b₁ + b₂ = b for every odd prime p.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.kronecker_commute_of_weyl",
+      "claims": [
+        "c001"
+      ],
+      "note": "Footnote [14] (pp. 4–5): Weyl-commuting factors with a u = 1 yield commuting tensor operators A ⊗ U, B ⊗ V."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.common_eigenstate_not_product_of_weyl",
+      "claims": [
+        "c001"
+      ],
+      "note": "Footnote [14] (pp. 4–5): no nonzero product state is a common eigenstate with nonzero eigenvalues when a ≠ 1."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.schwinger_kronecker_commute_and_entangled",
+      "claims": [
+        "c001"
+      ],
+      "note": "Footnote [14] (pp. 4–5): Schwinger tensor operators commute and every nonzero common eigenstate is entangled."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Proof that in every odd prime dimension p, for every b ∈ ZMod p there exists a unique b₁ = 2⁻¹ b with b₁ + b₁ = b, refuting p. 2's remark that b₁ is always different from b₂.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "PDF p. 2, remark after Eq. (2.10)",
+        "note": "Confirmed erratum witness e001; excluded from coverage grades."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "PDF p. 2 states 'Note that for an odd dimension d, b₁ is always different from b₂' for b₁ + b₂ = b (mod d); in fact for every odd prime p, 2 is invertible in ℤ/pℤ, so every b ∈ ℤ/pℤ has a unique solution b₁ = b₂ = 2⁻¹ b (e.g. b₁ = b₂ = 0 for b = 0, or b₁ = b₂ = (p+1)/2 for b = 1).",
+      "source": {
+        "locator": "Fixed PDF p. 2, Sec. II, paragraph following Eq. (2.10)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/0812.0636v1#page=2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Exact existence-and-uniqueness witness proved in odd_prime_equal_basis_label_exists; the two-particle eigenvalue and projection theorems hold uniformly for all b₁ + b₂ = b including b₁ = b₂."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.odd_prime_equal_basis_label_exists",
+          "file": "QatlibQuantumMeasurement/Papers/PartialMUB08/GaloisFieldMUB.lean"
+        }
+      ]
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Sec. II finite-dimensional two-particle MUB-entangled bases Eqs. (2.7)–(2.9).",
-      "boundary": "Proves normalization, orthonormality, maximal entanglement Eq. (2.8), partial unbiasedness Eq. (2.9), and completeness for any finite additive group MUB family; explicit prime-power constructions and infinite-dimensional limits remain open.",
+      "target": "Two-particle partially unbiased MUB-entangled bases (Sec. II), odd prime-power Galois-field MUBs (Appendix A), Schwinger operator spectral theory, and Footnote [14] entanglement.",
+      "boundary": "Proves the full finite-dimensional operator and Galois-field theory of Sec. II, Appendix A, and Footnote [14] (29 compiled public theorems): abstract additive-group two-particle maximally entangled partially unbiased bases (Eqs. 2.7–2.9), explicit odd prime-power Galois-field MUBs via field-trace additive characters and quadratic Gauss sums (Appendix A, Eqs. A1–A3), explicit odd-prime MUBs and Schwinger operators X, Z, X Z^b with Weyl relations, spectral decomposition Eq. (2.5), commuting Hermitian observables M₁, M₂ Eq. (2.6), two-particle eigenvalue equation and projection identity Eq. (2.11), and Footnote [14] entanglement proof for Weyl-commuting tensor operators, plus confirmed erratum e001 on p. 2's b₁ ≠ b₂ remark. The continuous-variable EPR limit (Sec. III), QKD discussion (Sec. IV), and discrete Wigner function (Appendix B) remain open.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.hsInner_twoPart",
-          "coverage": "partial_support",
-          "note": "Amplitude data for the single-particle MUB: `amp b c n` is the coefficient of the computational basis vector `|n⟩` in the `c`-th vector `|φ_c^(b)⟩` of the basis labelled `b` (Paper Eq. (2.1), with `d = Fintype.card G`). -/ public structure MubData (G : Type*) where /-- Coefficient of `|n⟩` in the `c`-th vector of the basis labelled `b`. -/ amp : G → G → G → ℂ /-- The MUB axioms used in Sec. II of 0812.0636v1, for the label group `G` with `d = Fintype.card G`: unit-modulus amplitudes (Eq. (2.1)), orthonormality inside each basis (Eq. (2.2)), completeness of each basis, and constant cross-basis overlap of squared modulus `1/d` (Eq. (2.3)). -/ public def IsMUB (M : MubData G) : Prop := (∀ b c n : G, M.amp b c n * star (M.amp b c n) = (Fintype.card G : ℂ)⁻¹) ∧ ((∀ b c c' : G, (∑ n : G, star (M.amp b c n) * M.amp b c' n) = if c = c' then 1 else 0) ∧ ((∀ b n n' : G, (∑ c : G, M.amp b c n * star (M.amp b c n')) = if n = n' then 1 else 0) ∧ (∀ (b b' : G), b ≠ b' → ∀ c c' : G, Complex.normSq (∑ n : G, star (M.amp b c n) * M.amp b' c' n) = (Fintype.card G : ℝ)⁻¹))) /-! ### Elementary finite sums -/ /-- Sum of a single non-zero term: `∑ x, [x = a] f x = f a`. -/ private theorem sum_ite_single_eq {α : Type*} [Fintype α] [DecidableEq α] (a : α) (f : α → ℂ) : (∑ x : α, (if x = a then f x else 0)) = f a := by simp /-- Sum of a product of two translate indicators: `∑ s, [m = n + s] [m' = n' + s] c` equals `c` exactly when `m - n = m' - n'`, and `0` otherwise. -/ private theorem sum_ite_pair (n m n' m' : G) (c : ℂ) : (∑ s : G, (if m = n + s then (if m' = n' + s then c else 0) else 0)) = if m - n = m' - n' then c else 0 := by classical have hleft : ∀ s : G, m = n + s → s = -n + m := by intro s h rw [h] abel have hzero : ∀ s ∈ (Finset.univ : Finset G), s ≠ -n + m → (if m = n + s then (if m' = n' + s then c else 0) else 0) = 0 := by intro s _ hs have hne : m ≠ n + s := fun h => hs (hleft s h) simp [hne] rw [Finset.sum_eq_single_of_mem (-n + m) (Finset.mem_univ (-n + m)) hzero] have h1 : m = n + (-n + m) := by abel rw [ite_eq_left_iff.mpr (fun hc => absurd h1 hc)] have h2 : (m' = n' + (-n + m)) ↔ (m - n = m' - n') := by constructor · intro h rw [h] abel · intro h have h3 : -n + m = m' - n' := by rw [← h] abel rw [h3] abel by_cases hh : m - n = m' - n' · simp [h2.mpr hh, hh] · have hne' : ¬ (m' = n' + (-n + m)) := fun h => hh (h2.mp h) simp [hne', hh] omit [DecidableEq G] in /-- The constant amplitude `(card G)⁻¹` sums to `1` over the label group. -/ private theorem sum_inv_card : (∑ _x : G, ((Fintype.card G : ℂ))⁻¹) = 1 := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] exact mul_inv_cancel₀ (by have hpos : 0 < Fintype.card G := Fintype.card_pos_iff.mpr ⟨0⟩ exact_mod_cast hpos.ne') /-! ### Two-particle states -/ /-- Hilbert–Schmidt inner product `⟨A, B⟩ = ∑_{n,m} \\overline{A_{nm}} B_{nm}` on the two-particle space `C^d ⊗ C^d`, `d = Fintype.card G`. -/ public def hsInner (A B : Matrix G G ℂ) : ℂ := ∑ n : G, ∑ m : G, star (A n m) * B n m /-- The two-particle state `|Φ^(b)_{c,s}⟩` of Eq. (2.7) of 0812.0636v1, written in the product computational basis: the entry `(n, m)` is the coefficient of `|n⟩₁ |m⟩₂`. -/ public def twoPart (M : MubData G) (b c s : G) : Matrix G G ℂ := fun n m => if m = n + s then M.amp b c n else 0 /-- Overlap formula behind Eqs. (2.7)-(2.9): the overlap of `|Φ^(b)_{c,s}⟩` with `|Φ^(b')_{c',s'}⟩` equals the single-particle MUB overlap when the shift labels agree, and vanishes otherwise."
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.galoisMUB_isMUB",
+          "coverage": "full",
+          "note": "Appendix A, Eq. (A1): odd prime-power Galois-field MUBs satisfy IsMUB."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_normalized",
-          "coverage": "partial_support",
-          "note": "Normalization of Eq. (2.7): every state `|Φ^(b)_{c,s}⟩` has unit norm, `⟨Φ^(b)_{c,s}|Φ^(b)_{c,s}⟩ = 1`."
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.galoisTwoPart_proj",
+          "coverage": "full",
+          "note": "Appendix A, Eq. (A3): two-particle Galois-field projection identity."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_orthonormal",
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.normSq_quadratic_fieldChar_sum",
           "coverage": "partial_support",
-          "note": "Eq. (2.2) for the two-particle family of Eq. (2.7): for a fixed basis label `b` the `d²` states are mutually orthonormal, `⟨Φ^(b)_{c,s}|Φ^(b)_{c',s'}⟩ = δ_{c,c'} δ_{s,s'}`."
+          "note": "Appendix A: odd-characteristic quadratic Gauss-sum modulus."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_reducedDensity_apply",
-          "coverage": "partial_support",
-          "note": "Eq. (2.8) on matrix elements: the partial trace of `|Φ^(b)_{c,s}⟩⟨Φ^(b)_{c,s}|` over the second particle is the maximally mixed state, `(Tr₂ |Φ⟩⟨Φ|)_{n,n'} = δ_{n,n'}/d`."
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.primeMUB_isMUB",
+          "coverage": "full",
+          "note": "Eq. (2.1): explicit odd-prime MUB verification."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_reducedDensity",
-          "coverage": "partial_support",
-          "note": "Eq. (2.8) in matrix form: `Tr₂ |Φ^(b)_{c,s}⟩⟨Φ^(b)_{c,s}| = (1/d) I_d`, i.e. every state of Eq. (2.7) is maximally entangled."
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.primeTwoPart_proj",
+          "coverage": "full",
+          "note": "Eq. (2.11): two-particle projection identity."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_partialUnbiased",
-          "coverage": "partial_support",
-          "note": "Eq. (2.9) (with the companion statement for `s ≠ s'`): for distinct bases `b ≠ b'` the two-particle overlap has squared modulus `1/d` when the shift labels agree and is zero otherwise. Hence the states are partially unbiased, but do not form a MUB."
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.schwingerXZPow_spectral_decomp",
+          "coverage": "full",
+          "note": "Eq. (2.5): Schwinger operator spectral decomposition."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.schwinger_kronecker_commute_and_entangled",
+          "coverage": "full",
+          "note": "Footnote [14]: entanglement of every nonzero common eigenstate."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_complete",
-          "coverage": "partial_support",
-          "note": "Completeness of the `d²` states of Eq. (2.7): the rank-one operators `|Φ^(b)_{c,s}⟩⟨Φ^(b)_{c,s}|` sum to the identity on `C^d ⊗ C^d`, written on matrix elements as `∑_{c,s} Φ_{c,s}(n,m) \\overline{Φ_{c,s}(n',m')} = δ_{n,n'} δ_{m,m'}`."
+          "coverage": "full",
+          "note": "Sec. II: completeness of two-particle bases."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_partialUnbiased",
+          "coverage": "full",
+          "note": "Eq. (2.9): partial unbiasedness across distinct bases."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_primeMUB_eigenstate",
+          "coverage": "full",
+          "note": "Sec. II, p. 2: two-particle eigenvalue equation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PartialMUB08.twoPart_reducedDensity",
+          "coverage": "full",
+          "note": "Eq. (2.8): maximal entanglement of all two-particle basis states."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "Sec. II results are exact finite-dimensional identities."
+      "reason": "The paper proves finite-dimensional algebraic/spectral basis identities without statistical asymptotic scaling theorems."
     },
     "circuit": {
       "rank": "not_applicable",
@@ -145,7 +367,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "df1b476c052f895238c6ec11a2c1d0ca615003e8",
-    "note": "Proves normalization, orthonormality, maximal entanglement Eq. (2.8), partial unbiasedness Eq. (2.9), and completeness for any finite additive group MUB family; explicit prime-power constructions and infinite-dimensional limits remain open."
+    "library_commit": "c33c2f637351add770a97cafa717f7fe47dd90bd",
+    "note": "Proves the full finite-dimensional operator and Galois-field theory of Sec. II, Appendix A, and Footnote [14] (29 compiled public theorems): abstract additive-group two-particle maximally entangled partially unbiased bases (Eqs. 2.7–2.9), explicit odd prime-power Galois-field MUBs via field-trace additive characters and quadratic Gauss sums (Appendix A, Eqs. A1–A3), explicit odd-prime MUBs and Schwinger operators X, Z, X Z^b with Weyl relations, spectral decomposition Eq. (2.5), commuting Hermitian observables M₁, M₂ Eq. (2.6), two-particle eigenvalue equation and projection identity Eq. (2.11), and Footnote [14] entanglement proof for Weyl-commuting tensor operators, plus confirmed erratum e001 on p. 2's b₁ ≠ b₂ remark. The continuous-variable EPR limit (Sec. III), QKD discussion (Sec. IV), and discrete Wigner function (Appendix B) remain open."
   }
 }

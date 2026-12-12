@@ -9,11 +9,11 @@ The candidate lists and execution record live in [workflow](workflow/). A propos
 
 ## Original papers
 
-The source manifests list the selected papers for [Wave 13](workflow/c01-wave13-paper-sources.json), [Wave 14](workflow/c01-wave14-paper-sources.json), [Wave 15](workflow/c01-wave15-paper-sources.json), [Wave 16](workflow/c01-wave16-paper-sources.json), [Wave 17](workflow/c01-wave17-paper-sources.json), [Wave 18](workflow/c01-wave18-paper-sources.json), [Wave 19](workflow/c01-wave19-paper-sources.json), [Wave 20](workflow/c01-wave20-paper-sources.json), [Wave 21](workflow/c01-wave21-paper-sources.json), [Wave 22](workflow/c01-wave22-paper-sources.json), and [Wave 23](workflow/c01-wave23-paper-sources.json). Each entry records the Paper and arXiv work IDs, exact edition, original PDF URL, SHA-256, and reading locator. The QAtlas work ID is included when the registry hosts the work. The manifest records the original PDF title and includes the frozen catalogue title when it differs. Listing works offline and checks each selection against the [admitted C01 roster](workflow/c01-frozen-roster.json), available wave reviews, and available Metadata Paper records.
+The source manifests list the selected papers for [Wave 13](workflow/c01-wave13-paper-sources.json), [Wave 14](workflow/c01-wave14-paper-sources.json), [Wave 15](workflow/c01-wave15-paper-sources.json), [Wave 16](workflow/c01-wave16-paper-sources.json), [Wave 17](workflow/c01-wave17-paper-sources.json), [Wave 18](workflow/c01-wave18-paper-sources.json), [Wave 19](workflow/c01-wave19-paper-sources.json), [Wave 20](workflow/c01-wave20-paper-sources.json), [Wave 21](workflow/c01-wave21-paper-sources.json), [Wave 22](workflow/c01-wave22-paper-sources.json), [Wave 23](workflow/c01-wave23-paper-sources.json), and [Batch 2 (`W08.01`)](workflow/c01-batch2-w08-01-paper-sources.json). Each entry records the Paper and arXiv work IDs, exact edition, original PDF URL, SHA-256, and reading locator. The QAtlas work ID is included when the registry hosts the work. The manifest records the original PDF title and includes the frozen catalogue title when it differs. Listing works offline and checks each selection against the [admitted C01 roster](workflow/c01-frozen-roster.json), available wave/batch reviews, and available Metadata Paper records.
 
-Wave 23 includes all twelve fixed editions (including DualMeter23, Subcycle23, PureUDA23, and GHZUnique25) with Lean modules, ordinary consumers, and Metadata v4 records. The same commands retrieve all twelve PDFs.
+Wave 23 includes all twelve fixed editions (including DualMeter23, Subcycle23, PureUDA23, and GHZUnique25) with Lean modules, ordinary consumers, and Metadata v4 records. Batch 2 (`batch2-w08-01`) upgrades eight earlier papers (Tasnadi08, DeBurgh08, PureEntEst07, SingleApp07, SchattenConv07, IterState07, Ling08, and PartialMUB08) with new Lean modules, ordinary consumers, errata witnesses, and re-scored Metadata v4 records.
 
-Run these commands from the repository root with Python 3.11 or newer. Listing works before installing the CLI. The default is Wave 13. Use `--wave` to reproduce a particular selection.
+Run these commands from the repository root with Python 3.11 or newer. Listing works before installing the CLI. The default is Wave 13. Use `--wave` or `--batch` to reproduce a particular selection.
 
 ```sh
 python3 scripts/fetch_papers.py --wave 13 --list
@@ -27,10 +27,12 @@ python3 scripts/fetch_papers.py --wave 20 --list
 python3 scripts/fetch_papers.py --wave 21 --list
 python3 scripts/fetch_papers.py --wave 22 --list
 python3 scripts/fetch_papers.py --wave 23 --list
+python3 scripts/fetch_papers.py --batch batch2-w08-01 --list
 python3 -m venv .paper-tools
 . .paper-tools/bin/activate
 python -m pip install 'qatlas-cli==0.34.0'
 python scripts/fetch_papers.py --wave 23 --download .papers
+python scripts/fetch_papers.py --batch batch2-w08-01 --download .papers
 ```
 
 The downloader first calls `qatlas parser <versioned-arxiv-id> -o <temporary-directory>`. If the parser fails to provide the pinned bytes, the downloader retries via the manifest's versioned PDF URL. This covers cases such as `quant-ph/0611244v1`, where CLI 0.34.0 can follow arXiv metadata to v2. Both routes verify the PDF header and frozen SHA-256 before moving the file into the download directory. Subsequent runs verify cached copies. For example, `quant-ph/9703026v1` is saved as `quant-ph__9703026v1.pdf`. Failed editions are reported individually and can be retried with the same command.
