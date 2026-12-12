@@ -1,8 +1,10 @@
 module
 
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
@@ -27,6 +29,8 @@ The file records three layers of the argument of the paper:
 -/
 
 @[expose] public section
+
+open scoped Matrix
 
 namespace QatlibQuantumMeasurement.Papers.WeakMeasQST12
 
@@ -203,17 +207,129 @@ public theorem positionShift_error (x y g : ℝ) :
     |x / g - y / g| = |x - y| / |g| := by
   rw [← sub_div, abs_div]
 
-/-! ## The orthogonal case of partial state tomography -/
+/-! ## Direct matrix-element readout from rank-one operators -/
 
-/-- Equations (15)-(18): for orthogonal `|a⟩`, `|b⟩` the weak value of
-`C = |c⟩⟨c|` with `|c⟩ = (|a⟩ + |b⟩)/√2` reconstructs the matrix element through
-`⟨b|ρ|a⟩ = ⟨a|ρ|a⟩ (2W - 1)`. -/
+/-- Scalar rearrangement of Eq. (15) into Eq. (17), or of Eq. (16) into Eq. (18). -/
 public theorem orthogonal_readout (rhoA rhoBA W : ℂ) (hA : rhoA ≠ 0)
     (hW : W = (1 + rhoBA / rhoA) / 2) : rhoBA = rhoA * (2 * W - 1) := by
   have h2 : 2 * W - 1 = rhoBA / rhoA := by
     rw [hW]
     ring
   rw [h2, ← mul_div_assoc, mul_comm rhoA rhoBA, mul_div_assoc, div_self hA, mul_one]
+
+/-- The rank-one operator `|a⟩⟨a|`, which is the projection onto a unit ket `a`. -/
+public def ketProjector {d : ℕ} (a : Fin d → ℂ) : Matrix (Fin d) (Fin d) ℂ :=
+  Matrix.vecMulVec a (star a)
+
+/-- The matrix coefficient `⟨a|ρ|b⟩` in finite coordinates. -/
+public def matrixCoefficient {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) (a b : Fin d → ℂ) : ℂ :=
+  star a ⬝ᵥ (ρ *ᵥ b)
+
+private theorem trace_postselection {d : ℕ}
+    (ρ : Matrix (Fin d) (Fin d) ℂ) (b : Fin d → ℂ) :
+    (ketProjector b * ρ).trace = matrixCoefficient ρ b b := by
+  rw [ketProjector, Matrix.vecMulVec_mul, Matrix.trace_vecMulVec, matrixCoefficient,
+    Matrix.dotProduct_mulVec, dotProduct_comm b]
+
+private theorem trace_joint_projectors {d : ℕ}
+    (ρ : Matrix (Fin d) (Fin d) ℂ) (a b : Fin d → ℂ) :
+    (ketProjector b * ketProjector a * ρ).trace =
+      (star b ⬝ᵥ a) * matrixCoefficient ρ a b := by
+  rw [ketProjector, ketProjector, Matrix.vecMulVec_mul_vecMulVec, Matrix.vecMulVec_mul,
+    Matrix.trace_vecMulVec, Matrix.smul_vecMul, dotProduct_smul, smul_eq_mul,
+    matrixCoefficient, Matrix.dotProduct_mulVec, dotProduct_comm b]
+
+/-- Equation (13): the trace-ratio weak value for two rank-one operators reduces
+to the overlap times the matrix element, divided by the postselection weight. -/
+public theorem weakValue_rankOne_eq {d : ℕ}
+    (ρ : Matrix (Fin d) (Fin d) ℂ) (a b : Fin d → ℂ) :
+    weakValue (ketProjector b) (ketProjector a) ρ =
+      (star b ⬝ᵥ a) * matrixCoefficient ρ a b / matrixCoefficient ρ b b := by
+  rw [weakValue, trace_joint_projectors, trace_postselection]
+
+/-- Equation (14): nonzero overlap and nonzero postselection weight allow direct
+recovery of the matrix element from the weak value of the specified projector. -/
+public theorem recover_nonorthogonal_element {d : ℕ}
+    (ρ : Matrix (Fin d) (Fin d) ℂ) (a b : Fin d → ℂ)
+    (hOverlap : star b ⬝ᵥ a ≠ 0) (hWeight : matrixCoefficient ρ b b ≠ 0) :
+    matrixCoefficient ρ a b = matrixCoefficient ρ b b / (star b ⬝ᵥ a) *
+      weakValue (ketProjector b) (ketProjector a) ρ := by
+  rw [weakValue_rankOne_eq]
+  field_simp
+
+local notation "halfScale" => ((Real.sqrt (2 : ℝ) : ℂ)⁻¹)
+
+/-- The ket `(|a⟩ + |b⟩)/√2` used to define the weak observable in Eq. (15). -/
+public noncomputable def orthogonalKet {d : ℕ} (a b : Fin d → ℂ) : Fin d → ℂ :=
+  halfScale • (a + b)
+
+private theorem halfScale_star : star halfScale = halfScale := by
+  simp
+
+private theorem halfScale_mul : halfScale * halfScale = (1 / 2 : ℂ) := by
+  have hs : (Real.sqrt (2 : ℝ) : ℂ) ^ 2 = 2 := by
+    exact_mod_cast Real.sq_sqrt (show 0 ≤ (2 : ℝ) by norm_num)
+  rw [← sq, inv_pow, hs, one_div]
+
+private theorem overlap_zero_swap {d : ℕ} {a b : Fin d → ℂ}
+    (h : star a ⬝ᵥ b = 0) : star b ⬝ᵥ a = 0 := by
+  rw [Matrix.star_dotProduct b a, h, star_zero]
+
+/-- The ket used for the orthogonal-pair weak observable has unit squared norm. -/
+public theorem orthogonalKet_unit {d : ℕ} (a b : Fin d → ℂ)
+    (ha : star a ⬝ᵥ a = 1) (hb : star b ⬝ᵥ b = 1) (hab : star a ⬝ᵥ b = 0) :
+    star (orthogonalKet a b) ⬝ᵥ orthogonalKet a b = 1 := by
+  have hba := overlap_zero_swap hab
+  simp only [orthogonalKet, star_smul, halfScale_star, smul_dotProduct, dotProduct_smul,
+    smul_eq_mul, star_add, add_dotProduct, dotProduct_add, ha, hb, hab, hba, add_zero, zero_add]
+  calc
+    halfScale * (halfScale * 1 + halfScale * 1) = 2 * (halfScale * halfScale) := by ring
+    _ = 1 := by norm_num [halfScale_mul]
+
+/-- Equation (15), or Eq. (16) after exchanging the two unit kets. This expands the
+actual weak-value trace ratio of the superposition projector. -/
+public theorem weakValue_orthogonal_eq {d : ℕ}
+    (ρ : Matrix (Fin d) (Fin d) ℂ) (a b : Fin d → ℂ)
+    (ha : star a ⬝ᵥ a = 1) (hab : star a ⬝ᵥ b = 0)
+    (hpa : matrixCoefficient ρ a a ≠ 0) :
+    weakValue (ketProjector a) (ketProjector (orthogonalKet a b)) ρ =
+      (1 + matrixCoefficient ρ b a / matrixCoefficient ρ a a) / 2 := by
+  have hbra : star a ⬝ᵥ orthogonalKet a b = halfScale := by
+    rw [orthogonalKet, dotProduct_smul, dotProduct_add, ha, hab, add_zero,
+      smul_eq_mul, mul_one]
+  have hcoef : matrixCoefficient ρ (orthogonalKet a b) a =
+      halfScale * (matrixCoefficient ρ a a + matrixCoefficient ρ b a) := by
+    simp only [matrixCoefficient, orthogonalKet, star_smul, halfScale_star,
+      smul_dotProduct, smul_eq_mul, star_add, add_dotProduct]
+  rw [weakValue_rankOne_eq, hbra, hcoef, ← mul_assoc, halfScale_mul]
+  field_simp
+
+/-- Equations (17) and (18): measuring the same superposition projector and
+postselecting on either member of an orthonormal pair recovers the respective
+off-diagonal entry. Both postselection weights must be nonzero. -/
+public theorem recover_orthogonal_elements {d : ℕ}
+    (ρ : Matrix (Fin d) (Fin d) ℂ) (a b : Fin d → ℂ)
+    (ha : star a ⬝ᵥ a = 1) (hb : star b ⬝ᵥ b = 1) (hab : star a ⬝ᵥ b = 0)
+    (hpa : matrixCoefficient ρ a a ≠ 0) (hpb : matrixCoefficient ρ b b ≠ 0) :
+    matrixCoefficient ρ b a = matrixCoefficient ρ a a *
+        (2 * weakValue (ketProjector a) (ketProjector (orthogonalKet a b)) ρ - 1) ∧
+      matrixCoefficient ρ a b = matrixCoefficient ρ b b *
+        (2 * weakValue (ketProjector b) (ketProjector (orthogonalKet a b)) ρ - 1) := by
+  have hswap : orthogonalKet a b = orthogonalKet b a := by
+    rw [orthogonalKet, orthogonalKet, add_comm a b]
+  constructor
+  · exact orthogonal_readout _ _ _ hpa (weakValue_orthogonal_eq ρ a b ha hab hpa)
+  · rw [hswap]
+    exact orthogonal_readout _ _ _ hpb
+      (weakValue_orthogonal_eq ρ b a hb (overlap_zero_swap hab) hpb)
+
+/-- Hermiticity makes the two recovered off-diagonal coefficients conjugate. -/
+public theorem coefficient_conj_swap {d : ℕ}
+    (ρ : Matrix (Fin d) (Fin d) ℂ) (hρ : ρ.IsHermitian) (a b : Fin d → ℂ) :
+    star (matrixCoefficient ρ a b) = matrixCoefficient ρ b a := by
+  symm
+  unfold matrixCoefficient
+  rw [Matrix.star_dotProduct b (ρ *ᵥ a), Matrix.star_mulVec, ← Matrix.dotProduct_mulVec, hρ.eq]
 
 /-! ## Normalization and global phase -/
 
