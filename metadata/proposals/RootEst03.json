@@ -1,0 +1,127 @@
+{
+  "paper_id": "RootEst03",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/0310011v1",
+    "sha256": "a83bb8dcc7af1bbbf130d0e16b34bd9cc1a0ee392a2bc669978d44592c274324"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 5–6, Sec. 2, Eqs. (18)–(21), with finite versions of Eqs. (14) and (16)–(17)",
+      "statement": "A finite register has coefficient vector c and amplitudes Uc in the conjugate basis. For unitary U both sets of Born weights sum to the same mass. The two count tables nᵢ and mⱼ give the product in Eq. (20). At a local maximum on the unit-mass sphere with positive Born weight for each observed outcome and nonzero total count T, the normalized score is c as in Eq. (21), with score nᵢ/conj(cᵢ) plus the adjoint transform of mⱼ/conj((Uc)ⱼ). The associated count-weighted matrix satisfies Rc=Tc.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootEst03.unitary_preserves_mass",
+          "module": "QatlibQuantumMeasurement.Papers.RootEst03.ComplementaryLikelihood",
+          "statement": "theorem unitary_preserves_mass : ∀ {ι : Type u_1} [inst : Fintype ι] (U : Matrix ι ι ℂ) [inst_1 : DecidableEq ι],\n  U.conjTranspose * U = 1 →\n    ∀ (c : ι → ℂ),\n      QatlibQuantumMeasurement.Papers.RootEst03.amplitudeMass (U.mulVec c) =\n        QatlibQuantumMeasurement.Papers.RootEst03.amplitudeMass c",
+          "note": "Proves conservation of finite Born mass by U†U=I."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootEst03.log_likelihood_product",
+          "module": "QatlibQuantumMeasurement.Papers.RootEst03.ComplementaryLikelihood",
+          "statement": "theorem log_likelihood_product : ∀ {ι : Type u_1} [inst : Fintype ι] (U : Matrix ι ι ℂ) (n m : ι → ℕ) (c : ι → ℂ),\n  QatlibQuantumMeasurement.Papers.RootEst03.ActiveWeights U n m c →\n    Real.log (QatlibQuantumMeasurement.Papers.RootEst03.likelihoodProduct U n m c) =\n      QatlibQuantumMeasurement.Papers.RootEst03.logLikelihood U n m c",
+          "note": "Identifies the logarithm of the actual two-table Eq. (20) product at nonzero observed amplitudes."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootEst03.logLikelihood_derivative",
+          "module": "QatlibQuantumMeasurement.Papers.RootEst03.ComplementaryLikelihood",
+          "statement": "theorem logLikelihood_derivative : ∀ {ι : Type u_1} [inst : Fintype ι] (U : Matrix ι ι ℂ) (n m : ι → ℕ) (c V : ι → ℂ),\n  QatlibQuantumMeasurement.Papers.RootEst03.ActiveWeights U n m c →\n    HasDerivAt (fun t => QatlibQuantumMeasurement.Papers.RootEst03.logLikelihood U n m (c + ↑t • V))\n      (2 * (star (QatlibQuantumMeasurement.Papers.RootEst03.rootScore U n m c) ⬝ᵥ V).re) 0",
+          "note": "Derives the score by ordinary real-direction differentiation of both measured Born terms."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootEst03.rootLagrangian_derivative",
+          "module": "QatlibQuantumMeasurement.Papers.RootEst03.ComplementaryLikelihood",
+          "statement": "theorem rootLagrangian_derivative : ∀ {ι : Type u_1} [inst : Fintype ι] (U : Matrix ι ι ℂ) (n m : ι → ℕ) (lam : ℝ) (c V : ι → ℂ),\n  QatlibQuantumMeasurement.Papers.RootEst03.ActiveWeights U n m c →\n    HasDerivAt (fun t => QatlibQuantumMeasurement.Papers.RootEst03.rootLagrangian U n m lam (c + ↑t • V))\n      (2 * (star (QatlibQuantumMeasurement.Papers.RootEst03.rootScore U n m c - ↑lam • c) ⬝ᵥ V).re) 0",
+          "note": "Derives the finite Eq. (14) Lagrangian derivative with the correct unit-mass penalty."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootEst03.rootOperator_mulVec",
+          "module": "QatlibQuantumMeasurement.Papers.RootEst03.ComplementaryLikelihood",
+          "statement": "theorem rootOperator_mulVec : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U : Matrix ι ι ℂ) (n m : ι → ℕ) (c : ι → ℂ),\n  (QatlibQuantumMeasurement.Papers.RootEst03.rootOperator U n m c).mulVec c =\n    QatlibQuantumMeasurement.Papers.RootEst03.rootScore U n m c",
+          "note": "Identifies the finite Eq. (17) operator applied to c with the bracketed Eq. (21) score."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootEst03.rootScore_total",
+          "module": "QatlibQuantumMeasurement.Papers.RootEst03.ComplementaryLikelihood",
+          "statement": "theorem rootScore_total : ∀ {ι : Type u_1} [inst : Fintype ι] (U : Matrix ι ι ℂ) (n m : ι → ℕ) (c : ι → ℂ),\n  QatlibQuantumMeasurement.Papers.RootEst03.ActiveWeights U n m c →\n    star c ⬝ᵥ QatlibQuantumMeasurement.Papers.RootEst03.rootScore U n m c = ∑ i, ↑(n i) + ∑ j, ↑(m j)",
+          "note": "Computes the score pairing with c as the total number of observations."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootEst03.stationary_root_score",
+          "module": "QatlibQuantumMeasurement.Papers.RootEst03.ComplementaryLikelihood",
+          "statement": "theorem stationary_root_score : ∀ {ι : Type u_1} [inst : Fintype ι] (U : Matrix ι ι ℂ) (n m : ι → ℕ) (c : ι → ℂ),\n  QatlibQuantumMeasurement.Papers.RootEst03.amplitudeMass c = 1 →\n    QatlibQuantumMeasurement.Papers.RootEst03.ActiveWeights U n m c →\n      IsLocalMaxOn (QatlibQuantumMeasurement.Papers.RootEst03.logLikelihood U n m)\n          {v | QatlibQuantumMeasurement.Papers.RootEst03.amplitudeMass v = 1} c →\n        QatlibQuantumMeasurement.Papers.RootEst03.rootScore U n m c = (∑ i, ↑(n i) + ∑ j, ↑(m j)) • c",
+          "note": "Uses an actual unit-mass normalized path through a constrained log-likelihood local maximum to derive score=Tc."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootEst03.stationary_root_equation",
+          "module": "QatlibQuantumMeasurement.Papers.RootEst03.ComplementaryLikelihood",
+          "statement": "theorem stationary_root_equation : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U : Matrix ι ι ℂ) (n m : ι → ℕ) (c : ι → ℂ),\n  QatlibQuantumMeasurement.Papers.RootEst03.amplitudeMass c = 1 →\n    QatlibQuantumMeasurement.Papers.RootEst03.ActiveWeights U n m c →\n      IsLocalMaxOn (QatlibQuantumMeasurement.Papers.RootEst03.logLikelihood U n m)\n          {v | QatlibQuantumMeasurement.Papers.RootEst03.amplitudeMass v = 1} c →\n        (QatlibQuantumMeasurement.Papers.RootEst03.rootOperator U n m c).mulVec c = (∑ i, ↑(n i) + ∑ j, ↑(m j)) • c",
+          "note": "Gives the finite Eq. (16) count-operator eigen-equation at a constrained log-likelihood local maximum."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootEst03.likelihood_maximizer_root",
+          "module": "QatlibQuantumMeasurement.Papers.RootEst03.ComplementaryLikelihood",
+          "statement": "theorem likelihood_maximizer_root : ∀ {ι : Type u_1} [inst : Fintype ι] (U : Matrix ι ι ℂ) (n m : ι → ℕ) (c : ι → ℂ),\n  QatlibQuantumMeasurement.Papers.RootEst03.amplitudeMass c = 1 →\n    QatlibQuantumMeasurement.Papers.RootEst03.ActiveWeights U n m c →\n      IsLocalMaxOn (QatlibQuantumMeasurement.Papers.RootEst03.likelihoodProduct U n m)\n          {v | QatlibQuantumMeasurement.Papers.RootEst03.amplitudeMass v = 1} c →\n        ∑ i, ↑(n i) + ∑ j, ↑(m j) ≠ 0 →\n          (∑ i, ↑(n i) + ∑ j, ↑(m j))⁻¹ • QatlibQuantumMeasurement.Papers.RootEst03.rootScore U n m c = c",
+          "note": "Derives the printed Eq. (21) directly from an actual Eq. (20) local maximum, allowing zero amplitudes at outcomes with zero counts and arbitrary finite unitary basis change."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 1–2, Sec. 1, Eqs. (1)–(3), with the tangent projection in Eqs. (5)–(7)",
+      "statement": "In the regular real chart with c₀²=1−Σᵢcᵢ² and an orthonormal basis, the continuous score integral reduces to 4n times the Gram matrix of the derivatives of ψ, giving Iᵢⱼ=4n(δᵢⱼ+cᵢcⱼ/c₀²). The extended covariance expression is proportional to the projection I−ccᵀ.",
+      "status": "open",
+      "lean": [],
+      "gap": "The real orthonormal expansion, differentiated score integral on its regular support, chart Fisher matrix, and extended covariance projection are open."
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 2–3, Sec. 1, Eqs. (4)–(10)",
+      "statement": "Under the paper's asymptotic efficiency and normality assumptions for the root estimator, the covariance is (I−ccᵀ)/(4n) and the normalized squared sine of the angle to the true state has the asymptotic chi-square law on s−1 degrees of freedom. This yields the confidence cone for the unknown state direction.",
+      "status": "open",
+      "lean": [],
+      "gap": "No asymptotic efficiency, limiting normality, chi-square distribution, confidence coverage or testing theorem is proved."
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 4–5, Sec. 2, Eqs. (12)–(17) and the subsequent likelihood-iteration discussion",
+      "statement": "For position and momentum samples related by the continuous Fourier transform, the paper combines the log likelihoods, derives the coefficient-dependent operator in Eq. (17) and gives its necessary likelihood eigen-equation with multiplier n+m. It proposes obtaining the state by iteration.",
+      "status": "open",
+      "lean": [],
+      "gap": "The continuous Fourier likelihood and operator and the convergence, uniqueness and conditioning of the iterative estimator remain open. Eq. (21) is proved for the paper's separate finite-register model."
+    },
+    {
+      "id": "c005",
+      "locator": "PDF p. 5, Sec. 2, paragraph beginning 'In quantum computing', and p. 6, Eq. (19)",
+      "statement": "The paper realizes complementary register measurements by measuring in the coordinate basis and measuring after a discrete Fourier transform.",
+      "status": "open",
+      "lean": [],
+      "gap": "No DFT gate realization or circuit measurement semantics is proved. The consumer uses an explicit two-dimensional Fourier basis up to a global phase."
+    },
+    {
+      "id": "c006",
+      "locator": "PDF p. 5, Sec. 2, register dimension and measurement count paragraph",
+      "statement": "The paper argues that reconstructing an otherwise unspecified n-qubit state from measurements of identical registers requires exponentially many measurements, based on the 2ⁿ complex coefficient description.",
+      "status": "open",
+      "lean": [],
+      "gap": "No sample lower bound is proved. The source paragraph gives a parameter-counting argument and omits an accuracy metric and estimation guarantee."
+    },
+    {
+      "id": "c007",
+      "locator": "PDF pp. 6–9, Sec. 3, Eqs. (22)–(32)",
+      "statement": "For a root-density expansion with harmonic coefficient time dependence and average Newton dynamics for arbitrary initial amplitudes, the paper derives matrix element conditions and gives the Schrödinger Hamiltonian as a solution of the corresponding nested-commutator equation.",
+      "status": "open",
+      "lean": [],
+      "gap": "No dynamical integral, operator-domain, matrix-element or Schrödinger Hamiltonian characterization is proved."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at 3209f593dae7cdf4574d89a4516e36f494c18916. Combined source a3ca2d6df82dd32c33f1248dd6abf6187285239d; joint Verify pending."
+  }
+}
