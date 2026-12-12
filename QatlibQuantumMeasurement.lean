@@ -67,6 +67,7 @@ public import QatlibQuantumMeasurement.Papers.DerkaFinite97.AngularDesign
 public import QatlibQuantumMeasurement.Papers.DerkaFinite97.MeanFidelity
 public import QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability
 public import QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle
+public import QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher
 public import QatlibQuantumMeasurement.Papers.DispPhoton09.DisplacedPhoton
 public import QatlibQuantumMeasurement.Papers.DynChannel24.ICNormalization
 public import QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography
