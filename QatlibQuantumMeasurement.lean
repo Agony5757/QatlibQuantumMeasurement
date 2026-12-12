@@ -50,6 +50,7 @@ public import QatlibQuantumMeasurement.Papers.CryptoDisting99.Helstrom
 public import QatlibQuantumMeasurement.Papers.DarkPulsed19.PulsedProbeReadout
 public import QatlibQuantumMeasurement.Papers.DeBurgh08.TetraEffects
 public import QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti
+public import QatlibQuantumMeasurement.Papers.DeltaQuench19.Postselection
 public import QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability
 public import QatlibQuantumMeasurement.Papers.DispPhoton09.DisplacedPhoton
 public import QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography
