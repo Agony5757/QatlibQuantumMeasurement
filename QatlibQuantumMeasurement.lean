@@ -117,6 +117,7 @@ public import QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign
 public import QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation
 public import QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC
 public import QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery
+public import QatlibQuantumMeasurement.Papers.KerrProbe22.Reflection
 public import QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate
 public import QatlibQuantumMeasurement.Papers.LaplaceQST16.LinearBoundary
 public import QatlibQuantumMeasurement.Papers.LearnMarg23.MarginalSufficiency
