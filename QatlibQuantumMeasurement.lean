@@ -27,6 +27,7 @@ public import QatlibQuantumMeasurement.Papers.ApproxRecov17.ApproximateRecovery
 public import QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise
 public import QatlibQuantumMeasurement.Papers.AuxHilbert19.FiniteDilation
 public import QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess
+public import QatlibQuantumMeasurement.Papers.BathPositive18.FiniteFrame
 public import QatlibQuantumMeasurement.Papers.BayesCredCert19.CredibleRegions
 public import QatlibQuantumMeasurement.Papers.BayesPost14.DirichletMean
 public import QatlibQuantumMeasurement.Papers.BehavMLE16.MaximumLikelihood
@@ -110,6 +111,7 @@ public import QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity
 public import QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction
 public import QatlibQuantumMeasurement.Papers.Fujiwara16.Logit
 public import QatlibQuantumMeasurement.Papers.GaussJam26.PoissonTrace
+public import QatlibQuantumMeasurement.Papers.GaussPNR20.PhotonProbe
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneExceptions
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneGenericity
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneIdentifiability
@@ -382,6 +384,8 @@ public import QatlibQuantumMeasurement.Papers.SpectralTomo13.StationaryMoments
 public import QatlibQuantumMeasurement.Papers.SpinQudit20.AxisLowerBound
 public import QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC
 public import QatlibQuantumMeasurement.Papers.SternGerlach99.CoherentGrid
+public import QatlibQuantumMeasurement.Papers.SternSpin20.DetectorSymmetry
+public import QatlibQuantumMeasurement.Papers.SternSpin20.SymmetricEvolution
 public import QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep
 public import QatlibQuantumMeasurement.Papers.StokesQST14.StokesTomography
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.Amplification
