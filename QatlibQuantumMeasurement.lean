@@ -28,6 +28,8 @@ public import QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain
 public import QatlibQuantumMeasurement.Papers.ApproxRecov17.ApproximateRecovery
 public import QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise
 public import QatlibQuantumMeasurement.Papers.AuxHilbert19.FiniteDilation
+public import QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography
+public import QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess
 public import QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess
 public import QatlibQuantumMeasurement.Papers.BathPositive18.FiniteFrame
 public import QatlibQuantumMeasurement.Papers.BayesCredCert19.CredibleRegions
@@ -296,6 +298,7 @@ public import QatlibQuantumMeasurement.Papers.MubRing14.MutualUnbiasedness
 public import QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity
 public import QatlibQuantumMeasurement.Papers.NanoEmitter12.LocalizedResponse
 public import QatlibQuantumMeasurement.Papers.NanoEmitter12.SpectralFilter
+public import QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss
 public import QatlibQuantumMeasurement.Papers.NgEnglert12.MeanRisk
 public import QatlibQuantumMeasurement.Papers.NgTrine12.Radius
 public import QatlibQuantumMeasurement.Papers.NoisyChanQST17.NoisyChannels
@@ -342,12 +345,14 @@ public import QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame
 public import QatlibQuantumMeasurement.Papers.PartialMUB08.GaloisFieldMUB
 public import QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB
 public import QatlibQuantumMeasurement.Papers.PathStokes23.PathBlocks
+public import QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape
 public import QatlibQuantumMeasurement.Papers.PauliEvol16.Generator
 public import QatlibQuantumMeasurement.Papers.PauliEvol16.KrausTrajectory
 public import QatlibQuantumMeasurement.Papers.PauliEvol16.KrylovObservable
 public import QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval
 public import QatlibQuantumMeasurement.Papers.PauliMom15.TraceMoments
 public import QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState
+public import QatlibQuantumMeasurement.Papers.PauliPureOpt26.PauliPureTreeTomography
 public import QatlibQuantumMeasurement.Papers.PauliSample20.PauliSampleComplexity
 public import QatlibQuantumMeasurement.Papers.Pepstomo25.GridContraction
 public import QatlibQuantumMeasurement.Papers.Pepstomo25.MeasurementDifference
@@ -428,6 +433,7 @@ public import QatlibQuantumMeasurement.Papers.SingleSIC22.PauliShadows
 public import QatlibQuantumMeasurement.Papers.SingleShotQST14.SingleShotContinuous
 public import QatlibQuantumMeasurement.Papers.SketchTomo25.SketchTomography
 public import QatlibQuantumMeasurement.Papers.SmoothMeas19.SmoothedEstimation
+public import QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography
 public import QatlibQuantumMeasurement.Papers.SparseState26.LinearPhaseHash
 public import QatlibQuantumMeasurement.Papers.SpectralTomo13.StationaryMoments
 public import QatlibQuantumMeasurement.Papers.SpinQudit20.AxisLowerBound
