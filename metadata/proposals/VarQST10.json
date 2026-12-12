@@ -43,10 +43,41 @@
     {
       "id": "c002",
       "locator": "PDF pp. 2–3, Sec. II, Eqs. (8)–(9), (16)",
-      "statement": "Verify convexity and feasibility of the explicitly relaxed SDP with measured probabilities strictly positive. Scope: Finite measurement projectors and nonnegative slack. Take the stated objective as given; a universal bound for arbitrary observables does not follow from this feasibility target.",
-      "status": "open",
-      "gap": "Convexity and feasibility of the relaxed positive-semidefinite matrix SDP of Eq. (16) still require the actual measurement and slack constraints.",
-      "lean": []
+      "statement": "In a finite Hilbert space of dimension d > 0 with finite measured and unmeasured projector families, the joint state-and-slack feasible set of Eq. (16) is convex. It consists of positive semidefinite states rho of trace one and real slacks Delta_i ≥ 0 satisfying (1−Delta_i)p_i ≤ tr(rho P_i) ≤ (1+Delta_i)p_i for each measured projector. For strictly positive measured data p_i, a feasible pair is the maximally mixed state I/d together with Delta_i = |tr((I/d) P_i)−p_i|/p_i. The cost uses the sum of the unmeasured projectors in Eqs. (8)–(9), and adding the measured slack sum gives a linear joint objective.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VarQST10.trace_real",
+          "module": "QatlibQuantumMeasurement.Papers.VarQST10.RelaxedSDP",
+          "statement": "theorem trace_real : ∀ {n : ℕ} {P ρ : Matrix (Fin n) (Fin n) ℂ},\n  P.IsHermitian → ρ.IsHermitian → ↑(QatlibQuantumMeasurement.Papers.VarQST10.effectValue P ρ) = (ρ * P).trace",
+          "note": "For Hermitian states and effects, the real expectation is the actual\ncomplex matrix trace pairing, viewed as a real number."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VarQST10.cost_eq_sum",
+          "module": "QatlibQuantumMeasurement.Papers.VarQST10.RelaxedSDP",
+          "statement": "theorem cost_eq_sum : ∀ {n k : ℕ} (Q : Fin k → Matrix (Fin n) (Fin n) ℂ) (ρ : Matrix (Fin n) (Fin n) ℂ),\n  QatlibQuantumMeasurement.Papers.VarQST10.effectValue (QatlibQuantumMeasurement.Papers.VarQST10.costHamiltonian Q) ρ =\n    ∑ j, QatlibQuantumMeasurement.Papers.VarQST10.effectValue (Q j) ρ",
+          "note": "Eq. (9) expresses the cost as the sum of the unmeasured matrix\nexpectations."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VarQST10.objective_mix",
+          "module": "QatlibQuantumMeasurement.Papers.VarQST10.RelaxedSDP",
+          "statement": "theorem objective_mix : ∀ {n m k : ℕ} (Q : Fin k → Matrix (Fin n) (Fin n) ℂ) (x y : Matrix (Fin n) (Fin n) ℂ × (Fin m → ℝ)) (a b : ℝ),\n  QatlibQuantumMeasurement.Papers.VarQST10.sdpObjective Q (a • x + b • y) =\n    a * QatlibQuantumMeasurement.Papers.VarQST10.sdpObjective Q x +\n      b * QatlibQuantumMeasurement.Papers.VarQST10.sdpObjective Q y",
+          "note": "The objective of Eq. (16) is linear in the state and the measured slacks."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VarQST10.feasible_convex",
+          "module": "QatlibQuantumMeasurement.Papers.VarQST10.RelaxedSDP",
+          "statement": "theorem feasible_convex : ∀ {n m : ℕ} (P : Fin m → Matrix (Fin n) (Fin n) ℂ) (p : Fin m → ℝ),\n  Convex ℝ {x | QatlibQuantumMeasurement.Papers.VarQST10.SDPFeasible P p x.1 x.2}",
+          "note": "Eq. (16) has a convex feasible set in the joint state and slack variables."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.VarQST10.mixed_feasible",
+          "module": "QatlibQuantumMeasurement.Papers.VarQST10.RelaxedSDP",
+          "statement": "theorem mixed_feasible : ∀ {n m : ℕ},\n  0 < n →\n    ∀ (P : Fin m → Matrix (Fin n) (Fin n) ℂ) (p : Fin m → ℝ),\n      (∀ (i : Fin m), 0 < p i) →\n        QatlibQuantumMeasurement.Papers.VarQST10.SDPFeasible P p (QatlibQuantumMeasurement.Papers.VarQST10.mixedState n)\n          fun i =>\n          QatlibQuantumMeasurement.Papers.VarQST10.fitSlack\n            (QatlibQuantumMeasurement.Papers.VarQST10.effectValue (P i)\n              (QatlibQuantumMeasurement.Papers.VarQST10.mixedState n))\n            (p i)",
+          "note": "In positive finite dimension and for strictly positive measured\nprobabilities, the maximally mixed matrix and its relative slacks satisfy\nevery constraint of Eq. (16)."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -263,6 +294,6 @@
   ],
   "validation": {
     "status": "not_run",
-    "evidence": "Fixed-source identity, claim boundaries, FQNs, modules and compiled signatures were reviewed. Wave09C01Consumer with proof applications for all 24 papers passed locally at Lean commit 8108a738c083daaec85b5e35c8c63d1f7e0e09d1. The full joint candidate Verify is pending."
+    "evidence": "The original fixed-source review and Wave09C01Consumer were checked on Lean commit 8108a738c083daaec85b5e35c8c63d1f7e0e09d1. Local build, lint, scoped axiom audit, VarQSTRelaxedConsumer and the pinned declaration export for the relaxed SDP passed on Lean commit b28694f7a1d2cc136ee5e6d669dc8460cbe583bb. Candidate and main GitHub Actions Verify remain pending for this follow-up."
   }
 }
