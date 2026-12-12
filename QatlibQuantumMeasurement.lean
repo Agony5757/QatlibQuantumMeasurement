@@ -272,6 +272,7 @@ public import QatlibQuantumMeasurement.Papers.OptWeakPure17.WeakMeasurement
 public import QatlibQuantumMeasurement.Papers.Optomech14.PulsedReadout
 public import QatlibQuantumMeasurement.Papers.OscMarkov11.OscillatorMarkov
 public import QatlibQuantumMeasurement.Papers.OscNetQST11.OscillatorNetworkQST
+public import QatlibQuantumMeasurement.Papers.OverlapTomo17.CoherentProbe
 public import QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool
 public import QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame
 public import QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB
