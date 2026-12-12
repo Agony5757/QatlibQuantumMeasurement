@@ -1,0 +1,205 @@
+{
+  "paper_id": "1601.02002v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1601.02002v1",
+    "sha256": "5cea26215f11c544805dad4b08ed18d65ba8d744847294f4858b94d04752e7fe"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 6, Eqs. (16), (18), and (21)",
+      "statement": "The autonomous two-level Pauli generator has exactly the values listed in Eq. (21), including zero, with its eigenaction realized on the identity and the three Pauli matrices.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.coordinates_generator",
+          "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.Generator",
+          "statement": "theorem coordinates_generator : ∀ (γ : ℝ) (a : Fin 3 → ℝ) (X : QatlibQuantumMeasurement.Papers.PauliEvol16.Qubit) (j : Fin 4),\n  QatlibQuantumMeasurement.Papers.PauliEvol16.coordinates\n      ((QatlibQuantumMeasurement.Papers.PauliEvol16.generator γ a) X) j =\n    ↑(QatlibQuantumMeasurement.Papers.PauliEvol16.rate γ a j) *\n      QatlibQuantumMeasurement.Papers.PauliEvol16.coordinates X j",
+          "note": "The actual generator acts diagonally in the Pauli coordinates."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.generator_pauli",
+          "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.Generator",
+          "statement": "theorem generator_pauli : ∀ (γ : ℝ) (a : Fin 3 → ℝ) (j : Fin 4),\n  (QatlibQuantumMeasurement.Papers.PauliEvol16.generator γ a) (QatlibQuantumMeasurement.Papers.PauliEvol16.pauli j) =\n    ↑(QatlibQuantumMeasurement.Papers.PauliEvol16.rate γ a j) • QatlibQuantumMeasurement.Papers.PauliEvol16.pauli j",
+          "note": "The four matrices `I, X, Y, Z` are eigenvectors with the rates in Eq. (21)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.generator_hasEigenvalue_iff",
+          "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.Generator",
+          "statement": "theorem generator_hasEigenvalue_iff : ∀ (γ : ℝ) (a : Fin 3 → ℝ) (μ : ℂ),\n  (QatlibQuantumMeasurement.Papers.PauliEvol16.generator γ a).HasEigenvalue μ ↔\n    ∃ j, ↑(QatlibQuantumMeasurement.Papers.PauliEvol16.rate γ a j) = μ",
+          "note": "Eq. (21) lists the entire complex spectrum of the actual generator."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 3, Eq. (2), and pp. 5–7, Thm. 2.1, Eqs. (12)–(13) and (21)",
+      "statement": "For positive gamma and nonnegative pairwise distinct Pauli weights, the four rates are pairwise distinct including the stationary rate. Each eigenspace has dimension one, so the autonomous generator's cyclicity index is one.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.rates_injective",
+          "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.Generator",
+          "statement": "theorem rates_injective : ∀ {γ : ℝ},\n  0 < γ →\n    ∀ {a : Fin 3 → ℝ},\n      (∀ (i : Fin 3), 0 ≤ a i) →\n        Function.Injective a → Function.Injective (QatlibQuantumMeasurement.Papers.PauliEvol16.rate γ a)",
+          "note": "Under positive global rate and nonnegative pairwise distinct weights, no two of the\nfour generator eigenvalues coincide, including the stationary zero mode."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.generator_eigenspace",
+          "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.Generator",
+          "statement": "theorem generator_eigenspace : ∀ {γ : ℝ} {a : Fin 3 → ℝ},\n  Function.Injective (QatlibQuantumMeasurement.Papers.PauliEvol16.rate γ a) →\n    ∀ (j : Fin 4),\n      (QatlibQuantumMeasurement.Papers.PauliEvol16.generator γ a).eigenspace\n          ↑(QatlibQuantumMeasurement.Papers.PauliEvol16.rate γ a j) =\n        ℂ ∙ QatlibQuantumMeasurement.Papers.PauliEvol16.pauli j",
+          "note": "For distinct rates, the eigenspace of a listed mode is exactly the corresponding Pauli line."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.cyclicityIndex_eq_one",
+          "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.Generator",
+          "statement": "theorem cyclicityIndex_eq_one : ∀ {γ : ℝ},\n  0 < γ →\n    ∀ {a : Fin 3 → ℝ},\n      (∀ (i : Fin 3), 0 ≤ a i) →\n        Function.Injective a → QatlibQuantumMeasurement.Papers.PauliEvol16.cyclicityIndex γ a = 1",
+          "note": "Positive global rate and nonnegative pairwise distinct weights give cyclicity index one."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 7, Eqs. (22)–(26)",
+      "statement": "For distinct rates, the canonical Hermitian observable with diagonal entries A and B and off-diagonal entry C+iD gives a nonsingular Krylov matrix for I, Q and its first two dual generator iterates exactly when A is distinct from B and both C and D are nonzero.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.generator_trace_dual",
+          "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.KrylovObservable",
+          "statement": "theorem generator_trace_dual : ∀ (γ : ℝ) (a : Fin 3 → ℝ) (Q X : QatlibQuantumMeasurement.Papers.PauliEvol16.Qubit),\n  (Q * (QatlibQuantumMeasurement.Papers.PauliEvol16.generator γ a) X).trace =\n    ((QatlibQuantumMeasurement.Papers.PauliEvol16.generator γ a) Q * X).trace",
+          "note": "The actual conjugation generator is self-dual for the trace pairing of Eq. (9)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.observable_hermitian",
+          "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.KrylovObservable",
+          "statement": "theorem observable_hermitian : ∀ (A B C D : ℝ), Matrix.IsHermitian (QatlibQuantumMeasurement.Papers.PauliEvol16.observable A B C D)",
+          "note": "The source's canonical observable is Hermitian for any real parameters."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.krylov_det",
+          "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.KrylovObservable",
+          "statement": "theorem krylov_det : ∀ (γ : ℝ) (a : Fin 3 → ℝ) (Q : QatlibQuantumMeasurement.Papers.PauliEvol16.Qubit),\n  (QatlibQuantumMeasurement.Papers.PauliEvol16.krylovMatrix γ a Q).det =\n    QatlibQuantumMeasurement.Papers.PauliEvol16.coordinates Q 1 *\n              QatlibQuantumMeasurement.Papers.PauliEvol16.coordinates Q 2 *\n            QatlibQuantumMeasurement.Papers.PauliEvol16.coordinates Q 3 *\n          (↑(QatlibQuantumMeasurement.Papers.PauliEvol16.rate γ a 2) -\n            ↑(QatlibQuantumMeasurement.Papers.PauliEvol16.rate γ a 1)) *\n        (↑(QatlibQuantumMeasurement.Papers.PauliEvol16.rate γ a 3) -\n          ↑(QatlibQuantumMeasurement.Papers.PauliEvol16.rate γ a 1)) *\n      (↑(QatlibQuantumMeasurement.Papers.PauliEvol16.rate γ a 3) -\n        ↑(QatlibQuantumMeasurement.Papers.PauliEvol16.rate γ a 2))",
+          "note": "The Krylov determinant factors into the three actual Pauli coefficients of `Q` and\nall three differences between its nonstationary generator rates."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.krylov_det_ne_zero_iff",
+          "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.KrylovObservable",
+          "statement": "theorem krylov_det_ne_zero_iff : ∀ {γ : ℝ} {a : Fin 3 → ℝ},\n  Function.Injective (QatlibQuantumMeasurement.Papers.PauliEvol16.rate γ a) →\n    ∀ (A B C D : ℝ),\n      (QatlibQuantumMeasurement.Papers.PauliEvol16.krylovMatrix γ a\n              (QatlibQuantumMeasurement.Papers.PauliEvol16.observable A B C D)).det ≠\n          0 ↔\n        A ≠ B ∧ C ≠ 0 ∧ D ≠ 0",
+          "note": "Under distinct generator rates, Eq. (26) is exactly the nonzero determinant condition\nfor the canonical observable of Eq. (23)."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 5–6, Eqs. (10)–(15)",
+      "statement": "For nonnegative Pauli weights of total at most one and nonnegative time and decay rate, the printed square-root Kraus operators satisfy completeness. Their trajectory is affine in the single parameter 1−exp(−γt), and the expectation of a fixed observable follows the same affine dependence.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.sum_kraus_adjoint_mul",
+          "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.KrausTrajectory",
+          "statement": "theorem sum_kraus_adjoint_mul : ∀ {κ : ℝ},\n  0 ≤ κ →\n    κ ≤ 1 →\n      ∀ {a : Fin 3 → ℝ},\n        (∀ (i : Fin 3), 0 ≤ a i) →\n          a 0 + a 1 + a 2 ≤ 1 →\n            ∑ j,\n                Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.PauliEvol16.kraus κ a j) *\n                  QatlibQuantumMeasurement.Papers.PauliEvol16.kraus κ a j =\n              1",
+          "note": "Eq. (14): under the admissible weights, the Kraus operators satisfy completeness."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.krausChannel_affine",
+          "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.KrausTrajectory",
+          "statement": "theorem krausChannel_affine : ∀ {κ : ℝ},\n  0 ≤ κ →\n    κ ≤ 1 →\n      ∀ {a : Fin 3 → ℝ},\n        (∀ (i : Fin 3), 0 ≤ a i) →\n          a 0 + a 1 + a 2 ≤ 1 →\n            ∀ (X : QatlibQuantumMeasurement.Papers.PauliEvol16.Qubit),\n              QatlibQuantumMeasurement.Papers.PauliEvol16.krausChannel κ a X =\n                X + ↑(1 - κ) • (QatlibQuantumMeasurement.Papers.PauliEvol16.generator 1 a) X",
+          "note": "The operator-sum trajectory is affine in the single scalar `κ`. Its coefficient of `1−κ`\nis the Pauli generator with the global rate removed."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.originalTrajectory_trace",
+          "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.KrausTrajectory",
+          "statement": "theorem originalTrajectory_trace : ∀ (γ : ℝ),\n  0 ≤ γ →\n    ∀ (a : Fin 3 → ℝ),\n      (∀ (i : Fin 3), 0 ≤ a i) →\n        a 0 + a 1 + a 2 ≤ 1 →\n          ∀ (Q X : QatlibQuantumMeasurement.Papers.PauliEvol16.Qubit) (t : ℝ),\n            0 ≤ t →\n              (Q * QatlibQuantumMeasurement.Papers.PauliEvol16.originalTrajectory γ a X t).trace =\n                (Q * X).trace +\n                  ↑(1 - Real.exp (-γ * t)) * (Q * (QatlibQuantumMeasurement.Papers.PauliEvol16.generator 1 a) X).trace",
+          "note": "Every trace record of the prescribed Kraus family lies in the span of the two time\nprofiles `1` and `κ(t)`, regardless of the distinct generator rates."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 7–8, Eq. (22), Eq. (26) and following paragraph, applied to Eq. (15)",
+      "statement": "The paper asserts that a canonical observable fulfilling Eq. (26) reconstructs the initial qubit state by measurements at three distinct instants under its two-level evolution.",
+      "status": "open",
+      "gap": "The exact Eq. (15) trajectory supplies two affine profiles. The density-matrix counterexample in e001 gives indistinguishable readings at every nonnegative time even though the generator's determinant criterion holds. Reconstruction from timed samples in the autonomous exponential model remains open.",
+      "lean": []
+    },
+    {
+      "id": "c006",
+      "locator": "PDF pp. 8–10, Thm. 3.1 and Eqs. (29)–(51)",
+      "statement": "Establish the six-parameter qutrit generator spectrum, its stated nondegeneracy conditions, and the associated single-observable reconstruction claim.",
+      "status": "open",
+      "gap": "The checked Pauli basis and canonical observable apply to two-level states. The qutrit spectrum and reconstruction remain open.",
+      "lean": []
+    },
+    {
+      "id": "c007",
+      "locator": "PDF pp. 10–11, Thm. 4.1 and Eq. (54)",
+      "statement": "Establish the stated links among the n-level generator's cyclicity index, minimal polynomial and one-observable stroboscopic tomography.",
+      "status": "open",
+      "gap": "The general n-level hypotheses and spectral and reconstruction equivalences remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "The Pauli coordinates of a basis operator are a single standard coordinate.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.coordinates_pauli",
+        "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.Generator",
+        "statement": "theorem coordinates_pauli : ∀ (i j : Fin 4),\n  QatlibQuantumMeasurement.Papers.PauliEvol16.coordinates (QatlibQuantumMeasurement.Papers.PauliEvol16.pauli i) j =\n    if j = i then 1 else 0",
+        "note": "The Pauli coordinates of a basis operator are a single standard coordinate."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Both indistinguishable states are positive semidefinite and have trace one.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.exampleState_density",
+        "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.KrausTrajectory",
+        "statement": "theorem exampleState_density : ∀ (b : Bool),\n  Matrix.PosSemidef (QatlibQuantumMeasurement.Papers.PauliEvol16.exampleState b) ∧\n    Matrix.trace (QatlibQuantumMeasurement.Papers.PauliEvol16.exampleState b) = 1",
+        "note": "Both indistinguishable states are positive semidefinite and have trace one."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "The two states are distinct, as their first populations differ.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.exampleState_distinct",
+        "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.KrausTrajectory",
+        "statement": "theorem exampleState_distinct : QatlibQuantumMeasurement.Papers.PauliEvol16.exampleState true ≠\n  QatlibQuantumMeasurement.Papers.PauliEvol16.exampleState false",
+        "note": "The two states are distinct, as their first populations differ."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "A concrete all-time obstruction to extending the Eq. (26) generator criterion to the\nspecific Kraus trajectory of Eqs. (10)–(15).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.example_same_trace",
+        "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.KrausTrajectory",
+        "statement": "theorem example_same_trace : ∀ (t : ℝ),\n  0 ≤ t →\n    (QatlibQuantumMeasurement.Papers.PauliEvol16.exampleObservable *\n          QatlibQuantumMeasurement.Papers.PauliEvol16.originalTrajectory 1\n            QatlibQuantumMeasurement.Papers.PauliEvol16.exampleWeights\n            (QatlibQuantumMeasurement.Papers.PauliEvol16.exampleState true) t).trace =\n      (QatlibQuantumMeasurement.Papers.PauliEvol16.exampleObservable *\n          QatlibQuantumMeasurement.Papers.PauliEvol16.originalTrajectory 1\n            QatlibQuantumMeasurement.Papers.PauliEvol16.exampleWeights\n            (QatlibQuantumMeasurement.Papers.PauliEvol16.exampleState false) t).trace",
+        "note": "A concrete all-time obstruction to extending the Eq. (26) generator criterion to the\nspecific Kraus trajectory of Eqs. (10)–(15)."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "Every complex two-level operator is reconstructed by its four Pauli coordinates.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.PauliEvol16.sum_coordinates_pauli",
+        "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.Generator",
+        "statement": "theorem sum_coordinates_pauli : ∀ (X : QatlibQuantumMeasurement.Papers.PauliEvol16.Qubit),\n  ∑ i,\n      QatlibQuantumMeasurement.Papers.PauliEvol16.coordinates X i •\n        QatlibQuantumMeasurement.Papers.PauliEvol16.pauli i =\n    X",
+        "note": "Every complex two-level operator is reconstructed by its four Pauli coordinates."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at e1545f3314cc653f8a9171eeacd5bc0fbeded6a7. Combined source 0857a284ec770c978013e6070e7e998582678a38; joint Verify pending."
+  }
+}
