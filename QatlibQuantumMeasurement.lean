@@ -27,6 +27,7 @@ public import QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess
 public import QatlibQuantumMeasurement.Papers.BayesCredCert19.CredibleRegions
 public import QatlibQuantumMeasurement.Papers.BayesPost14.DirichletMean
 public import QatlibQuantumMeasurement.Papers.BehavMLE16.MaximumLikelihood
+public import QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood
 public import QatlibQuantumMeasurement.Papers.BifurcTomog14.PhysicalImposition
 public import QatlibQuantumMeasurement.Papers.BlindQST20.TensorDemixing
 public import QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner
@@ -109,6 +110,7 @@ public import QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation
 public import QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC
 public import QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery
 public import QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate
+public import QatlibQuantumMeasurement.Papers.LaplaceQST16.LinearBoundary
 public import QatlibQuantumMeasurement.Papers.LearnMarg23.MarginalSufficiency
 public import QatlibQuantumMeasurement.Papers.LeastBiasQST15.LeastBiasEstimation
 public import QatlibQuantumMeasurement.Papers.LeastSqQST97.HarmonicDual
