@@ -9,31 +9,202 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. III, Eq. (2)",
-      "statement": "For a single detector outcome sequence, the product of its per-shot likelihood factors equals the product of the detector probabilities raised to their respective counts.",
+      "locator": "PDF pp. 2–3, Secs. II–III, Eqs. (1)–(2)",
+      "statement": "The regular tetrahedral four-detector instrument matrix B admits an exact inverse B⁻¹ recovering the Stokes/Bloch vector (Eq. 1), single-qubit trace distance equals (1/2)‖s₁ - s₂‖₂, and each length-N outcome sequence probability factorizes by its detector counts (Eq. 2).",
       "status": "proved",
       "gap": "",
       "lean": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Ling08.sequence_likelihood_eq_counts",
           "module": "QatlibQuantumMeasurement.Papers.Ling08.CountLikelihood",
-          "statement": "theorem sequence_likelihood_eq_counts {D : Type*} [Fintype D] [DecidableEq D]\n    {n : ℕ} (p : D → ℝ) (data : Fin n → D) :\n    (∏ i, p (data i)) =\n      ∏ j : D, p j ^ (Finset.univ.filter (fun i => data i = j)).card",
-          "note": "The individual sequence probability in Eq. (2) of arXiv:0807.0991v1 depends only on the counts per detector. The four-detector case is obtained by taking `D = Fin 4`."
+          "statement": "theorem sequence_likelihood_eq_counts : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] {n : ℕ} (p : D → ℝ) (data : Fin n → D),\n  ∏ i, p (data i) = ∏ j, p j ^ {i | data i = j}.card",
+          "note": "Eq. (2): per-sequence probability factorizes by detector counts."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron.unit",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem unit : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v → ∀ (j : Fin 4), ∑ k, v j k ^ 2 = 1",
+          "note": "Sec. II: regular tetrahedron vectors have unit norm."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron.zero_sum",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem zero_sum : ∀ {v : Fin 4 → Fin 3 → ℝ}, QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v → ∀ (k : Fin 3), ∑ j, v j k = 0",
+          "note": "Sec. II: regular tetrahedron vectors sum to zero."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron.isotropic",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem isotropic : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ (k l : Fin 3), ∑ j, v j k * v j l = if k = l then 4 / 3 else 0",
+          "note": "Sec. II: regular tetrahedron vectors satisfy isotropy ∑ v_j v_jᵀ = (4/3) I."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.lingTetrahedron_isRegular",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem lingTetrahedron_isRegular : QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron QatlibQuantumMeasurement.Papers.Ling08.lingTetrahedron",
+          "note": "Sec. II, p. 3: explicit tetrahedral configuration of Ling08 is regular."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.lingTetrahedron_inner_offdiag",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem lingTetrahedron_inner_offdiag : ∀ {i j : Fin 4},\n  i ≠ j →\n    ∑ k,\n        QatlibQuantumMeasurement.Papers.Ling08.lingTetrahedron i k *\n          QatlibQuantumMeasurement.Papers.Ling08.lingTetrahedron j k =\n      -(1 / 3)",
+          "note": "Sec. II: distinct tetrahedral vectors have inner product -1/3."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.instrumentMatrixInv_mul",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem instrumentMatrixInv_mul : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    QatlibQuantumMeasurement.Papers.Ling08.instrumentMatrixInv v *\n        QatlibQuantumMeasurement.Papers.Ling08.instrumentMatrix v =\n      1",
+          "note": "Eq. (1): B⁻¹ B = I."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.instrumentMatrix_mul_inv",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem instrumentMatrix_mul_inv : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    QatlibQuantumMeasurement.Papers.Ling08.instrumentMatrix v *\n        QatlibQuantumMeasurement.Papers.Ling08.instrumentMatrixInv v =\n      1",
+          "note": "Eq. (1): B B⁻¹ = I."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.instrumentMatrix_mulVec_stokes",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem instrumentMatrix_mulVec_stokes : ∀ (v : Fin 4 → Fin 3 → ℝ) (s : Fin 3 → ℝ) (j : Fin 4),\n  (QatlibQuantumMeasurement.Papers.Ling08.instrumentMatrix v).mulVec (Fin.cons 1 s) j =\n    QatlibQuantumMeasurement.Papers.Ling08.tetraProb v s j",
+          "note": "Eq. (1): instrument matrix maps Stokes vector to Born probabilities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.linear_reconstruction_exact",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem linear_reconstruction_exact : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ (S : Fin 4 → ℝ),\n      (QatlibQuantumMeasurement.Papers.Ling08.instrumentMatrixInv v).mulVec\n          ((QatlibQuantumMeasurement.Papers.Ling08.instrumentMatrix v).mulVec S) =\n        S",
+          "note": "Eq. (1): exact Stokes reconstruction B⁻¹(B S) = S."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.tetraProb_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem tetraProb_nonneg : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ {s : Fin 3 → ℝ}, ∑ k, s k ^ 2 ≤ 1 → ∀ (j : Fin 4), 0 ≤ QatlibQuantumMeasurement.Papers.Ling08.tetraProb v s j",
+          "note": "Tetrahedral outcome probabilities are nonnegative on the Bloch ball."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.sum_tetraProb_eq_one",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem sum_tetraProb_eq_one : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ (s : Fin 3 → ℝ), ∑ j, QatlibQuantumMeasurement.Papers.Ling08.tetraProb v s j = 1",
+          "note": "Tetrahedral outcome probabilities sum to 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.bloch_from_tetraProb",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem bloch_from_tetraProb : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ (s : Fin 3 → ℝ) (k : Fin 3), 3 * ∑ j, v j k * QatlibQuantumMeasurement.Papers.Ling08.tetraProb v s j = s k",
+          "note": "Eq. (1): exact Bloch-vector recovery from tetrahedral Born probabilities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.qubit_traceDist_eq_half_blochDist",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem qubit_traceDist_eq_half_blochDist : ∀ (s₁ s₂ : Fin 3 → ℝ),\n  1 / 2 *\n      (QatlibQuantumMeasurement.Papers.Ling08.qubitDensity s₁ -\n          QatlibQuantumMeasurement.Papers.Ling08.qubitDensity s₂).traceNorm =\n    1 / 2 * √(∑ k, (s₁ k - s₂ k) ^ 2)",
+          "note": "Sec. III: exact qubit trace distance D(ρ(s₁), ρ(s₂)) = (1/2) ‖s₁ - s₂‖₂."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Sec. III, Eq. (3), and Secs. IV–V",
-      "statement": "The multinomial multiplicities and reconstructed states give the stated expected trace-distance model and observed experimental accuracy.",
+      "locator": "PDF pp. 3–5, Secs. III–V, Eqs. (3)–(4) (analytical multinomial model and sample complexity)",
+      "statement": "Grouping sequences by detector counts yields multinomial multiplicities c_k = N!/(∏ n_j!) and exact expected trace distance Eq. (3); the linear tetrahedral estimator is unbiased with E[D²] = (9 - ‖s‖²)/(4N), giving D̃ ≤ √((9 - ‖s‖²)/(4N)) ≤ 3/(2√N) → 0 and finite-copy sample complexity N ≥ (9 - ‖s‖²)/(4ε²) ⇒ D̃ ≤ ε.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.sum_seqCounts",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem sum_seqCounts : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] {N : ℕ} (data : Fin N → D),\n  ∑ j, QatlibQuantumMeasurement.Papers.Ling08.seqCounts data j = N",
+          "note": "Sec. III: detector counts of a length-N sequence sum to N."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.seqCounts_mem_piAntidiag",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem seqCounts_mem_piAntidiag : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] {N : ℕ} (data : Fin N → D),\n  QatlibQuantumMeasurement.Papers.Ling08.seqCounts data ∈ Finset.univ.piAntidiag N",
+          "note": "Sec. III: count vectors lie on the discrete N-simplex."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.card_fiber_seqCounts_eq_multinomial",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem card_fiber_seqCounts_eq_multinomial : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] {N : ℕ} {k : D → ℕ},\n  k ∈ Finset.univ.piAntidiag N →\n    {data | QatlibQuantumMeasurement.Papers.Ling08.seqCounts data = k}.card = Nat.multinomial Finset.univ k",
+          "note": "Sec. III, Eq. (3): exact pattern multiplicity c_k = Nat.multinomial univ k."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.multinomial_mul_prod_factorial",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem multinomial_mul_prod_factorial : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] {N : ℕ} {k : D → ℕ},\n  k ∈ Finset.univ.piAntidiag N → (∏ j, (k j).factorial) * Nat.multinomial Finset.univ k = N.factorial",
+          "note": "Sec. III, Eq. (3): (∏ n_j!) c_k = N!."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.sum_multinomial_prob",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem sum_multinomial_prob : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] {N : ℕ} (p : D → ℝ),\n  ∑ k ∈ Finset.univ.piAntidiag N, ↑(Nat.multinomial Finset.univ k) * ∏ j, p j ^ k j = (∑ j, p j) ^ N",
+          "note": "Sec. III: multinomial weights c_k p_k sum to 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.expected_loss_eq_multinomial_sum",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem expected_loss_eq_multinomial_sum : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] {N : ℕ} (p : D → ℝ) (loss : (D → ℕ) → ℝ),\n  ∑ data, (∏ i, p (data i)) * loss (QatlibQuantumMeasurement.Papers.Ling08.seqCounts data) =\n    ∑ k ∈ Finset.univ.piAntidiag N, (↑(Nat.multinomial Finset.univ k) * ∏ j, p j ^ k j) * loss k",
+          "note": "Sec. III, Eq. (3): exact expected trace distance D̃ = ∑_k c_k p_k D_k = E_seq[D]."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.expected_linearBlochEst_eq",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem expected_linearBlochEst_eq : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ (s : Fin 3 → ℝ) {N : ℕ},\n      0 < N →\n        ∀ (k : Fin 3),\n          ∑ c ∈ Finset.univ.piAntidiag N,\n              (↑(Nat.multinomial Finset.univ c) * ∏ j, QatlibQuantumMeasurement.Papers.Ling08.tetraProb v s j ^ c j) *\n                QatlibQuantumMeasurement.Papers.Ling08.linearBlochEst v N c k =\n            s k",
+          "note": "Sec. IV: exact unbiasedness of the linear tetrahedral Bloch estimator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.expectedSqTraceDist_eq",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem expectedSqTraceDist_eq : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ (s : Fin 3 → ℝ) {N : ℕ},\n      0 < N → QatlibQuantumMeasurement.Papers.Ling08.expectedSqTraceDist v s N = (9 - ∑ k, s k ^ 2) / (4 * ↑N)",
+          "note": "Secs. IV–V: exact closed-form second moment E[D²] = (9 - ‖s‖²)/(4N)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist_le_sqrt_mse",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem expectedTraceDist_le_sqrt_mse : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ {s : Fin 3 → ℝ},\n      ∑ k, s k ^ 2 ≤ 1 →\n        ∀ {N : ℕ},\n          0 < N → QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist v s N ≤ √((9 - ∑ k, s k ^ 2) / (4 * ↑N))",
+          "note": "Secs. IV–V, Eq. (4): D̃ ≤ √((9 - ‖s‖²)/(4N))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist_le_three_div_two_sqrt",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem expectedTraceDist_le_three_div_two_sqrt : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ {s : Fin 3 → ℝ},\n      ∑ k, s k ^ 2 ≤ 1 →\n        ∀ {N : ℕ}, 0 < N → QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist v s N ≤ 3 / (2 * √↑N)",
+          "note": "Secs. IV–V, Eq. (4): state-independent bound D̃ ≤ 3/(2√N)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist_pure_le",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem expectedTraceDist_pure_le : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ {s : Fin 3 → ℝ},\n      ∑ k, s k ^ 2 = 1 → ∀ {N : ℕ}, 0 < N → QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist v s N ≤ √2 / √↑N",
+          "note": "Secs. IV–V: pure-state bound D̃ ≤ √2/√N."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist_tendsto_zero",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem expectedTraceDist_tendsto_zero : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ {s : Fin 3 → ℝ},\n      ∑ k, s k ^ 2 ≤ 1 →\n        Filter.Tendsto (fun N => QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist v s N) Filter.atTop (nhds 0)",
+          "note": "Secs. IV–V: asymptotic consistency D̃ → 0 as N → ∞."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.sample_complexity_tetrahedral",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem sample_complexity_tetrahedral : ∀ {v : Fin 4 → Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.Ling08.IsRegularTetrahedron v →\n    ∀ {s : Fin 3 → ℝ},\n      ∑ k, s k ^ 2 ≤ 1 →\n        ∀ {ε : ℝ},\n          0 < ε →\n            ∀ {N : ℕ},\n              (9 - ∑ k, s k ^ 2) / (4 * ε ^ 2) ≤ ↑N → QatlibQuantumMeasurement.Papers.Ling08.expectedTraceDist v s N ≤ ε",
+          "note": "Secs. IV–V: finite-copy sample complexity N ≥ (9 - ‖s‖²)/(4ε²) ⇒ D̃ ≤ ε."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Ling08.normalizedMultiQubitTraceDist_one_two",
+          "module": "QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy",
+          "statement": "theorem normalizedMultiQubitTraceDist_one_two : ∀ (D : ℝ),\n  QatlibQuantumMeasurement.Papers.Ling08.normalizedMultiQubitTraceDist 1 D = D / 3 ∧\n    QatlibQuantumMeasurement.Papers.Ling08.normalizedMultiQubitTraceDist 2 D = D / 15",
+          "note": "Sec. V: one- and two-qubit normalized trace distances D/3 and D/15."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 3–5, Secs. IV–V, Figs. 2–5 (experimental measurements and MLE truncation comparison)",
+      "statement": "Comparison of the analytical multinomial model with physical-state projection / maximum-likelihood numerical reconstructions and experimental one- and two-qubit photon-counting tomography data.",
       "status": "open",
-      "gap": "The factorial multiplicity, optical observation model, weighted mean error calculation and comparison with experimental data remain open.",
+      "gap": "Numerical physical-projection / MLE truncation comparison and experimental photon-counting curves in Secs. IV–V remain open.",
       "lean": []
     }
   ],
   "supplemental_results": [],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48729591194 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Local lake build, lint, axiom audit, and ordinary consumer verification passed at Lean commit c33c2f637351add770a97cafa717f7fe47dd90bd; awaiting candidate GitHub Actions Verify run."
   }
 }

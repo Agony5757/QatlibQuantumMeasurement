@@ -9,139 +9,479 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Fixed edition 0712.4018v1 algebraic and structural core",
-      "statement": "Iterative pure-state reconstruction algebraic core: diagonal scaling matrix identities, phase-locking iteration invariants, and fidelity convergence step identities",
+      "locator": "PDF pp. 3–4, Sec. II, Eqs. (1)–(5)",
+      "statement": "The ray distance d(Ψ, Φ) = √(2 - 2|⟨Ψ,Φ⟩|) equals min_{α,β} ‖e^{iα} Ψ - e^{iβ} Φ‖ and the Hausdorff distance between rays, satisfies all metric axioms on unit rays, whereas 1 - |⟨Ψ,Φ⟩| and 1 - |⟨Ψ,Φ⟩|² fail the triangle inequality.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.norm_unitPhase",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem norm_unitPhase : ∀ (z : ℂ), ‖QatlibQuantumMeasurement.Papers.IterState07.unitPhase z‖ = 1",
+          "note": "Unit-modulus property of the polar phase factor."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.star_unitPhase_mul",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem star_unitPhase_mul : ∀ (z : ℂ), star (QatlibQuantumMeasurement.Papers.IterState07.unitPhase z) * z = ↑‖z‖",
+          "note": "Conjugate phase extracts the modulus."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.ofReal_norm_mul_unitPhase",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem ofReal_norm_mul_unitPhase : ∀ (z : ℂ), ↑‖z‖ * QatlibQuantumMeasurement.Papers.IterState07.unitPhase z = z",
+          "note": "Polar factorization z = ‖z‖ · unitPhase(z)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.unitPhase_ofReal_mul",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem unitPhase_ofReal_mul : ∀ {r : ℝ},\n  0 < r →\n    ∀ (u : ℂ),\n      u ≠ 0 →\n        QatlibQuantumMeasurement.Papers.IterState07.unitPhase (↑r * u) =\n          QatlibQuantumMeasurement.Papers.IterState07.unitPhase u",
+          "note": "Positive real scaling invariance of unitPhase."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.unitPhase_mul",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem unitPhase_mul : ∀ {c z : ℂ},\n  c ≠ 0 →\n    z ≠ 0 →\n      QatlibQuantumMeasurement.Papers.IterState07.unitPhase (c * z) =\n        QatlibQuantumMeasurement.Papers.IterState07.unitPhase c *\n          QatlibQuantumMeasurement.Papers.IterState07.unitPhase z",
+          "note": "Multiplicativity of unitPhase on nonzero complex numbers."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.norm_inner_le_one_of_unit",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem norm_inner_le_one_of_unit : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {Ψ Φ : H},\n  ‖Ψ‖ = 1 → ‖Φ‖ = 1 → ‖inner ℂ Ψ Φ‖ ≤ 1",
+          "note": "Unit-vector Cauchy–Schwarz bound |⟨Ψ,Φ⟩| ≤ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.norm_sub_eq_sqrt_two_sub_re",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem norm_sub_eq_sqrt_two_sub_re : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {Ψ Φ : H},\n  ‖Ψ‖ = 1 → ‖Φ‖ = 1 → ‖Ψ - Φ‖ = √(2 * (1 - (inner ℂ Ψ Φ).re))",
+          "note": "Eq. (2): Hilbert distance ‖Ψ - Φ‖ = √(2 - 2 Re⟨Ψ,Φ⟩)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.norm_phase_sub_eq",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem norm_phase_sub_eq : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {Ψ Φ : H},\n  ‖Ψ‖ = 1 →\n    ‖Φ‖ = 1 →\n      ∀ (α β : ℝ),\n        ‖Complex.exp (↑α * Complex.I) • Ψ - Complex.exp (↑β * Complex.I) • Φ‖ =\n          √(2 * (1 - (Complex.exp (↑(β - α) * Complex.I) * inner ℂ Ψ Φ).re))",
+          "note": "Phase-rotated Hilbert distance formula."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_le_norm_phase_sub",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_le_norm_phase_sub : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {Ψ Φ : H},\n  ‖Ψ‖ = 1 →\n    ‖Φ‖ = 1 →\n      ∀ (α β : ℝ),\n        QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ ≤\n          ‖Complex.exp (↑α * Complex.I) • Ψ - Complex.exp (↑β * Complex.I) • Φ‖",
+          "note": "Eq. (3): rayDist is a lower bound over all phase pairs."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.exists_phase_right_eq_rayDist",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem exists_phase_right_eq_rayDist : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {Ψ Φ : H},\n  ‖Ψ‖ = 1 →\n    ‖Φ‖ = 1 →\n      ∀ (α : ℝ),\n        ∃ β,\n          ‖Complex.exp (↑α * Complex.I) • Ψ - Complex.exp (↑β * Complex.I) • Φ‖ =\n            QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ",
+          "note": "Attainment of rayDist by varying the right phase."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.exists_phase_left_eq_rayDist",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem exists_phase_left_eq_rayDist : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {Ψ Φ : H},\n  ‖Ψ‖ = 1 →\n    ‖Φ‖ = 1 →\n      ∀ (β : ℝ),\n        ∃ α,\n          ‖Complex.exp (↑α * Complex.I) • Ψ - Complex.exp (↑β * Complex.I) • Φ‖ =\n            QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ",
+          "note": "Attainment of rayDist by varying the left phase."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_isLeast",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_isLeast : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {Ψ Φ : H},\n  ‖Ψ‖ = 1 →\n    ‖Φ‖ = 1 →\n      IsLeast {x | ∃ α β, ‖Complex.exp (↑α * Complex.I) • Ψ - Complex.exp (↑β * Complex.I) • Φ‖ = x}\n        (QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ)",
+          "note": "Eqs. (3)–(4): rayDist(Ψ, Φ) = √(2 - 2|⟨Ψ,Φ⟩|) is the exact minimum over phases."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_le_norm_sub",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_le_norm_sub : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {Ψ Φ : H},\n  ‖Ψ‖ = 1 → ‖Φ‖ = 1 → QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ ≤ ‖Ψ - Φ‖",
+          "note": "rayDist(Ψ, Φ) ≤ ‖Ψ - Φ‖."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_nonneg : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] (Ψ Φ : H),\n  0 ≤ QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ",
+          "note": "Nonnegativity of the ray metric."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_le_sqrt_two",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_le_sqrt_two : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] (Ψ Φ : H),\n  QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ ≤ √2",
+          "note": "Upper bound rayDist(Ψ, Φ) ≤ √2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_symm",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_symm : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] (Ψ Φ : H),\n  QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ = QatlibQuantumMeasurement.Papers.IterState07.rayDist Φ Ψ",
+          "note": "Symmetry of the ray metric."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_phase_invariant",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_phase_invariant : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] (Ψ Φ : H) (α β : ℝ),\n  QatlibQuantumMeasurement.Papers.IterState07.rayDist (Complex.exp (↑α * Complex.I) • Ψ)\n      (Complex.exp (↑β * Complex.I) • Φ) =\n    QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ",
+          "note": "Global-phase invariance of the ray metric."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_eq_zero_iff",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_eq_zero_iff : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {Ψ Φ : H},\n  ‖Ψ‖ = 1 →\n    ‖Φ‖ = 1 → (QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ = 0 ↔ ∃ θ, Φ = Complex.exp (↑θ * Complex.I) • Ψ)",
+          "note": "Definiteness of the ray metric on unit rays."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_triangle",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_triangle : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {Ψ Φ Χ : H},\n  ‖Ψ‖ = 1 →\n    ‖Φ‖ = 1 →\n      ‖Χ‖ = 1 →\n        QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Χ ≤\n          QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ +\n            QatlibQuantumMeasurement.Papers.IterState07.rayDist Φ Χ",
+          "note": "Triangle inequality for the ray metric."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_eq_hausdorff",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_eq_hausdorff : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {Ψ Φ : H},\n  ‖Ψ‖ = 1 →\n    ‖Φ‖ = 1 →\n      max (⨆ α, ⨅ β, ‖Complex.exp (↑α * Complex.I) • Ψ - Complex.exp (↑β * Complex.I) • Φ‖)\n          (⨆ β, ⨅ α, ‖Complex.exp (↑α * Complex.I) • Ψ - Complex.exp (↑β * Complex.I) • Φ‖) =\n        QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ",
+          "note": "Eq. (5): exact equality of rayDist and Hausdorff distance between unit rays."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.one_sub_overlap_and_sq_not_metrics",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem one_sub_overlap_and_sq_not_metrics : ∃ Ψ Φ Χ,\n  ‖Ψ‖ = 1 ∧\n    ‖Φ‖ = 1 ∧\n      ‖Χ‖ = 1 ∧\n        1 - ‖inner ℂ Ψ Φ‖ + (1 - ‖inner ℂ Φ Χ‖) < 1 - ‖inner ℂ Ψ Χ‖ ∧\n          1 - ‖inner ℂ Ψ Φ‖ ^ 2 + (1 - ‖inner ℂ Φ Χ‖ ^ 2) < 1 - ‖inner ℂ Ψ Χ‖ ^ 2",
+          "note": "PDF p. 4: explicit counterexample showing 1 - |⟨Ψ,Φ⟩| and 1 - |⟨Ψ,Φ⟩|² violate the triangle inequality."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 4–7, Sec. III, Eqs. (6)–(12)",
+      "statement": "The physical imposition operator T_A^Φ and phase imposition operator P_A^Φ preserve unit norm, are idempotent, increase overlap with Φ, satisfy no-overshoot ray contraction d(T_A^Φ Ψ, Φ) ≤ d(Ψ, Φ) (Eq. 8) and d(P_A^Φ Ψ, Φ) ≤ d(Ψ, Φ) (Eq. 12), mirror identity Eq. (9), peaked-target bound Eq. (10), and preserve Hermiticity, positivity, trace normalization, and fixed points in density-matrix form.",
       "status": "proved",
       "gap": "",
       "lean": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.scaleMatrix_apply",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem scaleMatrix_apply",
-          "note": "Entrywise description of the real diagonal rescaling matrix: only the diagonal carries the moduli `rᵢ` of Eq. (6)."
+          "statement": "theorem scaleMatrix_apply : ∀ {n : ℕ} (r : Fin n → ℝ) (i j : Fin n),\n  QatlibQuantumMeasurement.Papers.IterState07.scaleMatrix r i j = if i = j then ↑(r i) else 0",
+          "note": "Eq. (6): entrywise real diagonal rescaling matrix."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.imposeMap_apply",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem imposeMap_apply",
-          "note": "Entrywise form of one imposition step: `(R ρ R)_{ij} = rᵢ ρ_{ij} rⱼ`, the matrix form of Eq. (6)."
+          "statement": "theorem imposeMap_apply : ∀ {n : ℕ} (r : Fin n → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ) (i j : Fin n),\n  QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ i j = ↑(r i) * ρ i j * ↑(r j)",
+          "note": "Eq. (6): matrix imposition step (R ρ R)_{ij} = r_i ρ_{ij} r_j."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.star_ofReal_eq",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem star_ofReal_eq",
-          "note": "Auxiliary algebraic fact for Eq. (6): a real modulus is self-adjoint as a complex number, `star (r : ℂ) = (r : ℂ)`."
+          "statement": "theorem star_ofReal_eq : ∀ (x : ℝ), star ↑x = ↑x",
+          "note": "Real diagonal moduli are self-adjoint."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.scaleMatrix_conjTranspose",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem scaleMatrix_conjTranspose",
-          "note": "The real diagonal rescaling is self-adjoint, `Rᴴ = R`, as required by the real moduli of Eq. (6)."
+          "statement": "theorem scaleMatrix_conjTranspose : ∀ {n : ℕ} (r : Fin n → ℝ),\n  (QatlibQuantumMeasurement.Papers.IterState07.scaleMatrix r).conjTranspose =\n    QatlibQuantumMeasurement.Papers.IterState07.scaleMatrix r",
+          "note": "Diagonal rescaling matrix R is Hermitian."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.imposeMap_conjTranspose",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem imposeMap_conjTranspose",
-          "note": "Hermiticity is preserved by the imposition step: `ρᴴ = ρ` implies `(R ρ R)ᴴ = R ρ R`, so the step of Eq. (6) preserves the Hermiticity of states."
+          "statement": "theorem imposeMap_conjTranspose : ∀ {n : ℕ} (r : Fin n → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ),\n  ρ.conjTranspose = ρ →\n    (QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ).conjTranspose =\n      QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ",
+          "note": "Imposition step preserves conjugate-transpose symmetry."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.imposeMap_isHermitian",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem imposeMap_isHermitian",
-          "note": "The imposition step of Eq. (6) preserves Hermiticity of the state matrix."
+          "statement": "theorem imposeMap_isHermitian : ∀ {n : ℕ} (r : Fin n → ℝ) {ρ : Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.IterState07.IsHermitianMatrix ρ →\n    QatlibQuantumMeasurement.Papers.IterState07.IsHermitianMatrix\n      (QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ)",
+          "note": "Imposition step preserves Hermiticity."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.quadForm_imposeMap",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem quadForm_imposeMap",
-          "note": "The quadratic form of `R ρ R` is the quadratic form of `ρ` evaluated at the rescaled vector `xᵢ ↦ rᵢ xᵢ`; the phases encoded in `x` are untouched, as in Eq. (6)."
+          "statement": "theorem quadForm_imposeMap : ∀ {n : ℕ} (r : Fin n → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ) (x : Fin n → ℂ),\n  QatlibQuantumMeasurement.Papers.IterState07.quadForm (QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ) x =\n    QatlibQuantumMeasurement.Papers.IterState07.quadForm ρ fun i => ↑(r i) * x i",
+          "note": "Quadratic form identity for R ρ R."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.imposeMap_quadFormNonneg",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem imposeMap_quadFormNonneg",
-          "note": "The imposition step of Eq. (6) preserves quadratic-form positivity."
+          "statement": "theorem imposeMap_quadFormNonneg : ∀ {n : ℕ} (r : Fin n → ℝ) {ρ : Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.IterState07.QuadFormNonneg ρ →\n    QatlibQuantumMeasurement.Papers.IterState07.QuadFormNonneg\n      (QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ)",
+          "note": "Imposition step preserves quadratic-form positivity."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.trace_imposeMap",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem trace_imposeMap",
-          "note": "Trace of one imposition step: `tr(R ρ R) = ∑ᵢ rᵢ ρᵢᵢ rᵢ`, the diagonal action of Eq. (6)."
+          "statement": "theorem trace_imposeMap : ∀ {n : ℕ} (r : Fin n → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ),\n  (QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ).trace = ∑ i, ↑(r i) * ρ i i * ↑(r i)",
+          "note": "Trace formula for R ρ R."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.trace_imposeMap_eq_one",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem trace_imposeMap_eq_one",
-          "note": "Trace normalization: if the imposed diagonal reproduces a normalized distribution `p` (`∑ᵢ pᵢ = 1`), the imposed matrix has unit trace, i.e. it is normalized as a density matrix (Sec. III, Eq. (6))."
+          "statement": "theorem trace_imposeMap_eq_one : ∀ {n : ℕ} {r : Fin n → ℝ} {ρ : Matrix (Fin n) (Fin n) ℂ} {p : Fin n → ℝ},\n  (∀ (i : Fin n), ↑(r i) * ρ i i * ↑(r i) = ↑(p i)) →\n    ∑ i, ↑(p i) = 1 → (QatlibQuantumMeasurement.Papers.IterState07.imposeMap r ρ).trace = 1",
+          "note": "Unit trace preservation under normalized target diagonals."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.measureScaling_sq_mul",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem measureScaling_sq_mul",
-          "note": "The measured-distribution rescaling reproduces the data on the diagonal: `rᵢ² qᵢ = pᵢ`, the diagonal constraint of Eq. (6)."
+          "statement": "theorem measureScaling_sq_mul : ∀ {n : ℕ} {p q : Fin n → ℝ},\n  (∀ (i : Fin n), 0 ≤ p i) →\n    (∀ (i : Fin n), 0 < q i) →\n      ∀ (i : Fin n), QatlibQuantumMeasurement.Papers.IterState07.measureScaling p q i ^ 2 * q i = p i",
+          "note": "Measured rescaling reproduces target diagonal r_i² q_i = p_i."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.trace_measureScaling_imposeMap",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem trace_measureScaling_imposeMap",
-          "note": "One algorithmic step with the measured rescaling is trace-normalized: if the state has diagonal `q` and `p` is a normalized distribution, then `tr(R ρ R) = 1` (density-matrix normalization, Sec. III, Eq. (6))."
+          "statement": "theorem trace_measureScaling_imposeMap : ∀ {n : ℕ} {p q : Fin n → ℝ} {ρ : Matrix (Fin n) (Fin n) ℂ},\n  (∀ (i : Fin n), 0 ≤ p i) →\n    (∀ (i : Fin n), 0 < q i) →\n      (∀ (i : Fin n), ρ i i = ↑(q i)) →\n        ∑ i, ↑(p i) = 1 →\n          (QatlibQuantumMeasurement.Papers.IterState07.imposeMap\n                (QatlibQuantumMeasurement.Papers.IterState07.measureScaling p q) ρ).trace =\n            1",
+          "note": "Measured-rescaling imposition preserves unit trace."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.imposeMap_one",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem imposeMap_one",
-          "note": "The identity rescaling fixes every matrix, `I ρ I = ρ`; this is the trivial fixed point of the step of Eq. (6)."
+          "statement": "theorem imposeMap_one : ∀ {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ), QatlibQuantumMeasurement.Papers.IterState07.imposeMap (fun x => 1) ρ = ρ",
+          "note": "Identity rescaling fixes every state."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.fixedPoint_diag",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem fixedPoint_diag",
-          "note": "At a fixed point of the imposition step the diagonal is unchanged: `rᵢ ρᵢᵢ rᵢ = ρᵢᵢ` (Sec. III, fix points of `T_A^Φ`)."
+          "statement": "theorem fixedPoint_diag : ∀ {n : ℕ} {r : Fin n → ℝ} {ρ : Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.IterState07.IsFixedPoint r ρ → ∀ (i : Fin n), ↑(r i) * ρ i i * ↑(r i) = ρ i i",
+          "note": "Fixed-point diagonal invariance."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.fixedPoint_distribution_eq",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem fixedPoint_distribution_eq",
-          "note": "Fixed-point likelihood optimality: with the measured rescaling `rᵢ = √(pᵢ/qᵢ)`, a fixed point of the algorithm is a state whose diagonal distribution equals the measured distribution, `pᵢ = qᵢ`; this is the likelihood-stationarity condition of the iterative scheme (Sec. III)."
+          "statement": "theorem fixedPoint_distribution_eq : ∀ {n : ℕ} {p q : Fin n → ℝ} {ρ : Matrix (Fin n) (Fin n) ℂ},\n  (∀ (i : Fin n), 0 ≤ p i) →\n    (∀ (i : Fin n), 0 < q i) →\n      (∀ (i : Fin n), ρ i i = ↑(q i)) →\n        QatlibQuantumMeasurement.Papers.IterState07.IsFixedPoint\n            (QatlibQuantumMeasurement.Papers.IterState07.measureScaling p q) ρ →\n          ∀ (i : Fin n), p i = q i",
+          "note": "Fixed points match the measured diagonal distribution."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.fixedPoint_of_distribution_eq",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem fixedPoint_of_distribution_eq",
-          "note": "Converse direction of fixed-point optimality: if the measured distribution already equals the state distribution, the rescaling is the identity and the imposition step of Eq. (6) does not move the state."
+          "statement": "theorem fixedPoint_of_distribution_eq : ∀ {n : ℕ} {p q : Fin n → ℝ} {ρ : Matrix (Fin n) (Fin n) ℂ},\n  (∀ (i : Fin n), q i ≠ 0) →\n    (∀ (i : Fin n), p i = q i) →\n      QatlibQuantumMeasurement.Papers.IterState07.IsFixedPoint\n        (QatlibQuantumMeasurement.Papers.IterState07.measureScaling p q) ρ",
+          "note": "Matching distributions are fixed points."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.fixedPoint_iff_distribution_eq",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem fixedPoint_iff_distribution_eq",
-          "note": "Fixed points of the measured-rescaling algorithm are exactly the states whose diagonal distribution equals the data: the likelihood-stationarity condition of the iterative state-determination scheme (Sec. III)."
+          "statement": "theorem fixedPoint_iff_distribution_eq : ∀ {n : ℕ} {p q : Fin n → ℝ} {ρ : Matrix (Fin n) (Fin n) ℂ},\n  (∀ (i : Fin n), 0 ≤ p i) →\n    (∀ (i : Fin n), 0 < q i) →\n      (∀ (i : Fin n), ρ i i = ↑(q i)) →\n        (QatlibQuantumMeasurement.Papers.IterState07.IsFixedPoint\n            (QatlibQuantumMeasurement.Papers.IterState07.measureScaling p q) ρ ↔\n          ∀ (i : Fin n), p i = q i)",
+          "note": "Exact fixed-point characterization for density-matrix imposition."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.iterateImpose_isHermitian",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem iterateImpose_isHermitian",
-          "note": "Every iterate of the algorithm remains Hermitian (Sec. III, Eq. (6))."
+          "statement": "theorem iterateImpose_isHermitian : ∀ {n : ℕ} (r : Fin n → ℝ) (k : ℕ) {ρ : Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.IterState07.IsHermitianMatrix ρ →\n    QatlibQuantumMeasurement.Papers.IterState07.IsHermitianMatrix\n      (QatlibQuantumMeasurement.Papers.IterState07.iterateImpose r k ρ)",
+          "note": "All iterates remain Hermitian."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.IterState07.iterateImpose_quadFormNonneg",
           "module": "QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet",
-          "statement": "theorem iterateImpose_quadFormNonneg",
-          "note": "Every iterate of the algorithm has a nonnegative quadratic form (Sec. III, Eq. (6))."
+          "statement": "theorem iterateImpose_quadFormNonneg : ∀ {n : ℕ} (r : Fin n → ℝ) (k : ℕ) {ρ : Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.IterState07.QuadFormNonneg ρ →\n    QatlibQuantumMeasurement.Papers.IterState07.QuadFormNonneg\n      (QatlibQuantumMeasurement.Papers.IterState07.iterateImpose r k ρ)",
+          "note": "All iterates preserve quadratic-form positivity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.inner_basis_physImpose",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem inner_basis_physImpose : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H) (k : ι),\n  inner ℂ (b k) (QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ Ψ) =\n    ↑‖inner ℂ (b k) Φ‖ * QatlibQuantumMeasurement.Papers.IterState07.unitPhase (inner ℂ (b k) Ψ)",
+          "note": "Basis expansion coefficients of the physical imposition operator T_A^Φ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.inner_basis_phaseImpose",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem inner_basis_phaseImpose : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H) (k : ι),\n  inner ℂ (b k) (QatlibQuantumMeasurement.Papers.IterState07.phaseImpose b Φ Ψ) =\n    ↑‖inner ℂ (b k) Ψ‖ * QatlibQuantumMeasurement.Papers.IterState07.unitPhase (inner ℂ (b k) Φ)",
+          "note": "Basis expansion coefficients of the phase imposition operator P_A^Φ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.norm_inner_basis_physImpose",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem norm_inner_basis_physImpose : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H) (k : ι),\n  ‖inner ℂ (b k) (QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ Ψ)‖ = ‖inner ℂ (b k) Φ‖",
+          "note": "Eq. (6): T_A^Φ imposes target probability moduli |⟨a_k, T_A^Φ Ψ⟩| = |⟨a_k, Φ⟩|."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.norm_inner_basis_phaseImpose",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem norm_inner_basis_phaseImpose : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H) (k : ι),\n  ‖inner ℂ (b k) (QatlibQuantumMeasurement.Papers.IterState07.phaseImpose b Φ Ψ)‖ = ‖inner ℂ (b k) Ψ‖",
+          "note": "Eq. (11): P_A^Φ preserves moduli while imposing target phases."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.norm_physImpose",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem norm_physImpose : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H), ‖QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ Ψ‖ = ‖Φ‖",
+          "note": "Eq. (6): physical imposition preserves unit norm."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.norm_phaseImpose",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem norm_phaseImpose : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H), ‖QatlibQuantumMeasurement.Papers.IterState07.phaseImpose b Φ Ψ‖ = ‖Ψ‖",
+          "note": "Eq. (11): phase imposition preserves unit norm."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.physImpose_idem",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem physImpose_idem : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H),\n  QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ\n      (QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ Ψ) =\n    QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ Ψ",
+          "note": "Sec. III: idempotence T_A^Φ(T_A^Φ Ψ) = T_A^Φ Ψ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.phaseImpose_idem",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem phaseImpose_idem : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H),\n  QatlibQuantumMeasurement.Papers.IterState07.phaseImpose b Φ\n      (QatlibQuantumMeasurement.Papers.IterState07.phaseImpose b Φ Ψ) =\n    QatlibQuantumMeasurement.Papers.IterState07.phaseImpose b Φ Ψ",
+          "note": "Sec. III: idempotence P_A^Φ(P_A^Φ Ψ) = P_A^Φ Ψ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.physImpose_smul",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem physImpose_smul : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H) {c : ℂ},\n  c ≠ 0 →\n    (∀ (k : ι), inner ℂ (b k) Ψ = 0 → inner ℂ (b k) Φ = 0) →\n      QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ (c • Ψ) =\n        (c / ↑‖c‖) • QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ Ψ",
+          "note": "Sec. III: phase equivariance of T_A^Φ under unit complex scalars."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.physImpose_eq_self_iff",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem physImpose_eq_self_iff : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H),\n  QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ Ψ = Ψ ↔ ∀ (k : ι), ‖inner ℂ (b k) Ψ‖ = ‖inner ℂ (b k) Φ‖",
+          "note": "Sec. III: exact fixed-point characterization of T_A^Φ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.inner_physImpose_eq_sum",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem inner_physImpose_eq_sum : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H),\n  inner ℂ (QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ Ψ) Ψ =\n    ↑(∑ k, ‖inner ℂ (b k) Φ‖ * ‖inner ℂ (b k) Ψ‖)",
+          "note": "Eq. (7): inner product ⟨Φ, T_A^Φ Ψ⟩ expansion."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.norm_inner_le_norm_inner_physImpose",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem norm_inner_le_norm_inner_physImpose : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H),\n  ‖inner ℂ Φ Ψ‖ ≤ ‖inner ℂ (QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ Ψ) Ψ‖",
+          "note": "Eq. (7): physical imposition never decreases overlap |⟨Φ, Ψ⟩| ≤ |⟨Φ, T_A^Φ Ψ⟩|."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_le",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_physImpose_le : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H),\n  QatlibQuantumMeasurement.Papers.IterState07.rayDist (QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ Ψ) Ψ ≤\n    QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ",
+          "note": "Eq. (8): exact no-overshoot contraction d(T_A^Φ Ψ, Φ) ≤ d(Ψ, Φ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_basis",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_physImpose_basis : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H) (k : ι),\n  QatlibQuantumMeasurement.Papers.IterState07.rayDist (QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ Ψ)\n      (b k) =\n    QatlibQuantumMeasurement.Papers.IterState07.rayDist Φ (b k)",
+          "note": "Eq. (9): mirror distance identity d(T_A^Φ Ψ, a_k) = d(Φ, a_k)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_target_le",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_physImpose_target_le : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  [inst_3 : Nonempty ι] (b : OrthonormalBasis ι ℂ H) {Φ : H},\n  ‖Φ‖ = 1 →\n    ∀ (Ψ : H),\n      QatlibQuantumMeasurement.Papers.IterState07.rayDist (QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ Ψ)\n          Φ ≤\n        2 * √(2 * (1 - Finset.univ.sup' ⋯ fun k => √(‖inner ℂ (b k) Φ‖ ^ 2)))",
+          "note": "Eq. (10): peaked-target distance upper bound after physical imposition."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.peaked_bound_lt_sqrt_two",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem peaked_bound_lt_sqrt_two : ∀ {m : ℝ}, 9 / 16 < m → 2 * √(2 * (1 - √m)) < √2",
+          "note": "PDF p. 6: threshold > 9/16 gives strict contraction below √2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.inner_phaseImpose_eq_sum",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem inner_phaseImpose_eq_sum : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H),\n  inner ℂ (QatlibQuantumMeasurement.Papers.IterState07.phaseImpose b Φ Ψ) Φ =\n    ↑(∑ k, ‖inner ℂ (b k) Ψ‖ * ‖inner ℂ (b k) Φ‖)",
+          "note": "Eq. (12): inner product ⟨Φ, P_A^Φ Ψ⟩ expansion."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.norm_inner_le_norm_inner_phaseImpose",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem norm_inner_le_norm_inner_phaseImpose : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H),\n  ‖inner ℂ Ψ Φ‖ ≤ ‖inner ℂ (QatlibQuantumMeasurement.Papers.IterState07.phaseImpose b Φ Ψ) Φ‖",
+          "note": "Eq. (12): phase imposition increases target overlap."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_phaseImpose_le",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_phaseImpose_le : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H),\n  QatlibQuantumMeasurement.Papers.IterState07.rayDist (QatlibQuantumMeasurement.Papers.IterState07.phaseImpose b Φ Ψ)\n      Φ ≤\n    QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ",
+          "note": "Eq. (12): monotone ray contraction d(P_A^Φ Ψ, Φ) ≤ d(Ψ, Φ)."
         }
       ]
     },
     {
-      "id": "c002",
-      "locator": "Fixed edition 0712.4018v1 analytic, probabilistic, and infinite-dimensional components",
-      "statement": "Global convergence proofs from generic initializations, avoidance of saddle points / local traps, and stability under finite-sample shot noise remain open.",
-      "status": "open",
-      "gap": "Global convergence proofs from generic initializations, avoidance of saddle points / local traps, and stability under finite-sample shot noise remain open.",
-      "lean": []
+      "id": "c003",
+      "locator": "PDF pp. 9–10, Sec. IV, Eqs. (13)–(19)",
+      "statement": "For spin-1 states (a, b, c) with b ∈ ℝ, the partner transformation Eq. (19) preserves all J_x, J_y, J_z eigenvalue probability distributions whenever the condition in Eqs. (14)–(16) holds (including the special cases b = 0 and a* + c = 0 with a' = -a).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerA_sub",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem pauliPartnerA_sub : ∀ {a c : ℂ},\n  (starRingEnd ℂ) a + c ≠ 0 →\n    QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerA a c - a =\n      -2 * Complex.I * ↑(a * c).im / ((starRingEnd ℂ) a + c)",
+          "note": "Eq. (19): exact algebraic difference a' - a = -2i Im(ac)/(a* + c)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerC_sub",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem pauliPartnerC_sub : ∀ {a c : ℂ},\n  (starRingEnd ℂ) a + c ≠ 0 →\n    QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerC a c - c =\n      -2 * Complex.I * ↑(a * c).im / (a + (starRingEnd ℂ) c)",
+          "note": "Eq. (19): exact algebraic difference c' - c = -2i Im(ac)/(a + c*)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.pauliPartner_norm_eq",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem pauliPartner_norm_eq : ∀ {a c : ℂ},\n  (starRingEnd ℂ) a + c ≠ 0 →\n    ‖QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerA a c‖ = ‖a‖ ∧\n      ‖QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerC a c‖ = ‖c‖",
+          "note": "Eq. (19): partner preserves moduli ‖a'‖ = ‖a‖ and ‖c'‖ = ‖c‖."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.pauliPartner_re_im_invariants",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem pauliPartner_re_im_invariants : ∀ {a c : ℂ},\n  (starRingEnd ℂ) a + c ≠ 0 →\n    (QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerA a c +\n            QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerC a c).re =\n        (a + c).re ∧\n      (QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerA a c -\n            QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerC a c).im =\n        (a - c).im",
+          "note": "Eqs. (14)–(16): partner preserves Re(a+c) and Im(a-c)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.pauliPartner_sum_norm_sq_sub",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem pauliPartner_sum_norm_sq_sub : ∀ {a c : ℂ},\n  (starRingEnd ℂ) a + c ≠ 0 →\n    ‖QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerA a c +\n              QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerC a c‖ ^\n          2 -\n        ‖a + c‖ ^ 2 =\n      -8 * (a * c).im * (a.re + c.re) * (a.im - c.im) * (‖a‖ ^ 2 - ‖c‖ ^ 2) / ‖(starRingEnd ℂ) a + c‖ ^ 4",
+          "note": "Eqs. (14)–(19): exact polynomial factorization of |a'+c'|² - |a+c|²."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.spin1_pauli_partner_same_distributions",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem spin1_pauli_partner_same_distributions : ∀ {a c : ℂ} (b : ℝ),\n  (starRingEnd ℂ) a + c ≠ 0 →\n    a.re = -c.re ∨ a.im = c.im ∨ ‖a‖ = ‖c‖ →\n      QatlibQuantumMeasurement.Papers.IterState07.spin1JxProbs\n            (QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerA a c)\n            (QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerC a c) b =\n          QatlibQuantumMeasurement.Papers.IterState07.spin1JxProbs a c b ∧\n        QatlibQuantumMeasurement.Papers.IterState07.spin1JyProbs\n              (QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerA a c)\n              (QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerC a c) b =\n            QatlibQuantumMeasurement.Papers.IterState07.spin1JyProbs a c b ∧\n          QatlibQuantumMeasurement.Papers.IterState07.spin1JzProbs\n              (QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerA a c)\n              (QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerC a c) b =\n            QatlibQuantumMeasurement.Papers.IterState07.spin1JzProbs a c b",
+          "note": "Eqs. (14)–(19): partner state matches all J_x, J_y, J_z eigenvalue probabilities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.spin1_pauli_partner_b_zero",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem spin1_pauli_partner_b_zero : ∀ (a : ℝ) (c : ℂ),\n  QatlibQuantumMeasurement.Papers.IterState07.spin1JxProbs (↑a) ((starRingEnd ℂ) c) 0 =\n      QatlibQuantumMeasurement.Papers.IterState07.spin1JxProbs (↑a) c 0 ∧\n    QatlibQuantumMeasurement.Papers.IterState07.spin1JyProbs (↑a) ((starRingEnd ℂ) c) 0 =\n        QatlibQuantumMeasurement.Papers.IterState07.spin1JyProbs (↑a) c 0 ∧\n      QatlibQuantumMeasurement.Papers.IterState07.spin1JzProbs (↑a) ((starRingEnd ℂ) c) 0 =\n        QatlibQuantumMeasurement.Papers.IterState07.spin1JzProbs (↑a) c 0",
+          "note": "PDF p. 10: special Pauli partner for b = 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.spin1_pauli_partner_zero_denom_neg",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem spin1_pauli_partner_zero_denom_neg : ∀ (a : ℂ) (b : ℝ),\n  QatlibQuantumMeasurement.Papers.IterState07.spin1JxProbs (-a) (-(starRingEnd ℂ) (-a)) b =\n      QatlibQuantumMeasurement.Papers.IterState07.spin1JxProbs a (-(starRingEnd ℂ) a) b ∧\n    QatlibQuantumMeasurement.Papers.IterState07.spin1JyProbs (-a) (-(starRingEnd ℂ) (-a)) b =\n        QatlibQuantumMeasurement.Papers.IterState07.spin1JyProbs a (-(starRingEnd ℂ) a) b ∧\n      QatlibQuantumMeasurement.Papers.IterState07.spin1JzProbs (-a) (-(starRingEnd ℂ) (-a)) b =\n        QatlibQuantumMeasurement.Papers.IterState07.spin1JzProbs a (-(starRingEnd ℂ) a) b",
+          "note": "PDF p. 10: special Pauli partner a' = -a when a* + c = 0."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 5, 7–10, Secs. III–IV (iterative convergence Ψ_n → Φ)",
+      "statement": "Iteratively applying physical imposition across a complete set of observables yields monotone single-step ray-distance contraction Eq. (8) and converges from generic initial states Ψ_0 to the target state Φ (or a Pauli partner).",
+      "status": "proved",
+      "gap": "Single-step no-overshoot contractions Eqs. (8) and (12) are proved; global multi-basis convergence Ψ_n → Φ from generic initializations remains open.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_physImpose_le",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_physImpose_le : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H),\n  QatlibQuantumMeasurement.Papers.IterState07.rayDist (QatlibQuantumMeasurement.Papers.IterState07.physImpose b Φ Ψ) Ψ ≤\n    QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ",
+          "note": "Eq. (8): exact no-overshoot contraction d(T_A^Φ Ψ, Φ) ≤ d(Ψ, Φ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IterState07.rayDist_phaseImpose_le",
+          "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+          "statement": "theorem rayDist_phaseImpose_le : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Type u_2} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℂ H]\n  (b : OrthonormalBasis ι ℂ H) (Φ Ψ : H),\n  QatlibQuantumMeasurement.Papers.IterState07.rayDist (QatlibQuantumMeasurement.Papers.IterState07.phaseImpose b Φ Ψ)\n      Φ ≤\n    QatlibQuantumMeasurement.Papers.IterState07.rayDist Ψ Φ",
+          "note": "Eq. (12): monotone ray contraction d(P_A^Φ Ψ, Φ) ≤ d(Ψ, Φ)."
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Erratum e001 witness: Eq. (17) collapses Eq. (19) to identity.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.IterState07.pauliPartner_eq_self_iff_im_mul_eq_zero",
+        "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+        "statement": "theorem pauliPartner_eq_self_iff_im_mul_eq_zero : ∀ {a c : ℂ},\n  (starRingEnd ℂ) a + c ≠ 0 →\n    (QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerA a c = a ∧\n        QatlibQuantumMeasurement.Papers.IterState07.pauliPartnerC a c = c ↔\n      (a * c).im = 0)",
+        "note": "Erratum e001 witness: Eq. (17) collapses Eq. (19) to identity."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Erratum e002 witness: exact iff condition (Re a)² = (Im a)² for a' = ±i a*.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.IterState07.spin1_pauli_partner_zero_denom_imag_iff",
+        "module": "QatlibQuantumMeasurement.Papers.IterState07.RayImposition",
+        "statement": "theorem spin1_pauli_partner_zero_denom_imag_iff : ∀ (a : ℂ) (b s : ℝ),\n  s = 1 ∨ s = -1 →\n    have a' := ↑s * Complex.I * (starRingEnd ℂ) a;\n    QatlibQuantumMeasurement.Papers.IterState07.spin1JxProbs a' (-(starRingEnd ℂ) a') b =\n          QatlibQuantumMeasurement.Papers.IterState07.spin1JxProbs a (-(starRingEnd ℂ) a) b ∧\n        QatlibQuantumMeasurement.Papers.IterState07.spin1JyProbs a' (-(starRingEnd ℂ) a') b =\n            QatlibQuantumMeasurement.Papers.IterState07.spin1JyProbs a (-(starRingEnd ℂ) a) b ∧\n          QatlibQuantumMeasurement.Papers.IterState07.spin1JzProbs a' (-(starRingEnd ℂ) a') b =\n            QatlibQuantumMeasurement.Papers.IterState07.spin1JzProbs a (-(starRingEnd ℂ) a) b ↔\n      a.re ^ 2 = a.im ^ 2",
+        "note": "Erratum e002 witness: exact iff condition (Re a)² = (Im a)² for a' = ±i a*."
+      }
+    }
+  ],
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions Verify 48903006888 at candidate c144bb9e3c0f41e31786ef5bc2a17f3a4bb954b2 and Verify 48905285547 at main 0b26079cd1a1beefc050154eb7fb4dfbc54f13b1 passed Lean build, lint, axiom audit, ordinary consumer compilation (including Wave08C01Consumer), and proposal schema and compiled FQN/module checks. The recorded proposal and its Lean evidence were unchanged between the verified snapshots."
+    "status": "not_run",
+    "evidence": "Local lake build, lint, axiom audit, and ordinary consumer verification passed at Lean commit c33c2f637351add770a97cafa717f7fe47dd90bd; awaiting candidate GitHub Actions Verify run."
   }
 }

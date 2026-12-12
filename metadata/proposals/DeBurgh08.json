@@ -9,52 +9,203 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. VII, Eq. (18), and the tetrahedral measurement set",
-      "statement": "The four tetrahedral effects given by one quarter of I plus the Pauli observable along each unit axis sum to identity. Their trace pairing with a trace-one state therefore sums to one.",
+      "locator": "PDF p. 7, Sec. VII, Eq. (18)",
+      "statement": "The four tetrahedral effects (1/4)(I + n_i·σ) sum to identity and their Born weights sum to Tr(ρ).",
       "status": "proved",
       "gap": "",
       "lean": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.sum_tetraEffect",
           "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.TetraEffects",
-          "statement": "theorem sum_tetraEffect : (∑ i : Fin 4, tetraEffect i) = 1",
-          "note": "The tetrahedron supplies the resolution of the identity used in Eq. (18)."
+          "statement": "theorem sum_tetraEffect : ∑ i, QatlibQuantumMeasurement.Papers.DeBurgh08.tetraEffect i = 1",
+          "note": "Sec. VII, Eq. (18): the four tetrahedral effects resolve the identity."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.sum_tetraBorn",
           "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.TetraEffects",
-          "statement": "theorem sum_tetraBorn (ρ : Matrix (Fin 2) (Fin 2) ℂ) :\n    (∑ i : Fin 4, (ρ * tetraEffect i).trace) = ρ.trace",
-          "note": "The four effects have Born weights summing to the state trace."
+          "statement": "theorem sum_tetraBorn : ∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ), ∑ i, (ρ * QatlibQuantumMeasurement.Papers.DeBurgh08.tetraEffect i).trace = ρ.trace",
+          "note": "Sec. VII, Eq. (18): tetrahedral Born probabilities sum to Tr(ρ)."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Sec. VII, Eq. (19)",
-      "statement": "The count sum divided by the observation time estimates the photon flux for a complete measurement set.",
+      "locator": "PDF p. 7, Sec. VII, Eq. (19)",
+      "statement": "The count sum divided by observation time is an unbiased estimator of photon flux for any complete measurement set.",
       "status": "proved",
       "gap": "",
       "lean": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.flux_estimator_mean",
           "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.TetraEffects",
-          "statement": "theorem flux_estimator_mean {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (counts : Fin 4 → Ω → ℝ) (prob : Fin 4 → ℝ) (flux t : ℝ) (ht : t ≠ 0)\n    (hcount : ∀ i, Integrable (counts i) μ)\n    (hmean : ∀ i, (∫ x, counts i x ∂μ) = (flux * t) * prob i)\n    (htotal : ∑ i, prob i = 1) :\n    (∫ x, (∑ i, counts i x) / t ∂μ) = flux",
-          "note": "Eq. (19) is unbiased under the count means of the complete measurement set."
+          "statement": "theorem flux_estimator_mean : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (counts : Fin 4 → Ω → ℝ) (prob : Fin 4 → ℝ)\n  (flux t : ℝ),\n  t ≠ 0 →\n    (∀ (i : Fin 4), MeasureTheory.Integrable (counts i) μ) →\n      (∀ (i : Fin 4), ∫ (x : Ω), counts i x ∂μ = flux * t * prob i) →\n        ∑ i, prob i = 1 → ∫ (x : Ω), (∑ i, counts i x) / t ∂μ = flux",
+          "note": "Sec. VII, Eq. (19): unbiasedness of the total-count photon-flux estimator."
         }
       ]
     },
     {
       "id": "c003",
-      "locator": "Sec. V, average fidelity for the Platonic settings",
-      "statement": "The pure-qubit measurement designs yield large-sample fidelity bounds via averaged Fisher information. The displayed coefficients for higher Platonic solids use numerical integration.",
-      "status": "open",
-      "gap": "The Fisher calculation and analytic or certified numerical mean bounds remain open.",
-      "lean": []
+      "locator": "PDF pp. 5–6 and 12–13, Secs. III, V, and Appendices A–B, Eqs. (A1)–(A11), (B8)",
+      "statement": "Pure-qubit measurement designs satisfy the Appendix A Fisher-information and Cramér–Rao point-fidelity lower bound 1 - F ≥ (1/(4N)) Tr(H_F I⁻¹); the cube, octahedron, dodecahedron, and icosahedron axes form spherical 2-designs; the Haar-averaged cube coefficient equals 13/12; and Appendix B Eq. (B8) gives the radial Chernoff-kernel integral (higher-solid Haar averages and mixed-state Monte Carlo comparisons use numerical integration).",
+      "status": "proved",
+      "gap": "Proves Appendix A Fisher/CRB, all four symmetric Platonic 2-designs, exact Haar-averaged cube coefficient 13/12, and Appendix B Eq. (B8); numerical Haar integrals for higher Platonic solids and Secs. VI/VIII mixed-state simulations remain open.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.blochUnit_normSq",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem blochUnit_normSq : ∀ (θ φ : ℝ),\n  QatlibQuantumMeasurement.Papers.DeBurgh08.vecDot (QatlibQuantumMeasurement.Papers.DeBurgh08.blochUnit θ φ)\n      (QatlibQuantumMeasurement.Papers.DeBurgh08.blochUnit θ φ) =\n    1",
+          "note": "Sec. III / Appendix A: spherical Bloch parametrization yields unit vectors."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.pureFidelity_self",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem pureFidelity_self : ∀ (θ φ : ℝ), QatlibQuantumMeasurement.Papers.DeBurgh08.pureFidelity θ φ θ φ = 1",
+          "note": "Appendix A: pure-qubit fidelity equals 1 at the true angles (θ, φ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.pureFidelity_le_one",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem pureFidelity_le_one : ∀ (θ φ θ' φ' : ℝ), QatlibQuantumMeasurement.Papers.DeBurgh08.pureFidelity θ φ θ' φ' ≤ 1",
+          "note": "Appendix A: pure-qubit fidelity is bounded above by 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.hasDerivAt_pureFidelity_theta_self",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem hasDerivAt_pureFidelity_theta_self : ∀ (θ φ : ℝ), HasDerivAt (fun θ' => QatlibQuantumMeasurement.Papers.DeBurgh08.pureFidelity θ φ θ' φ) 0 θ",
+          "note": "Appendix A: first θ-derivative of pure fidelity vanishes at the true state."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.hasDerivAt_pureFidelity_phi_self",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem hasDerivAt_pureFidelity_phi_self : ∀ (θ φ : ℝ), HasDerivAt (fun φ' => QatlibQuantumMeasurement.Papers.DeBurgh08.pureFidelity θ φ θ φ') 0 φ",
+          "note": "Appendix A: first φ-derivative of pure fidelity vanishes at the true state."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.hasDerivAt_deriv_pureFidelity_theta_theta",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem hasDerivAt_deriv_pureFidelity_theta_theta : ∀ (θ φ : ℝ),\n  HasDerivAt (fun θ' => deriv (fun t => QatlibQuantumMeasurement.Papers.DeBurgh08.pureFidelity θ φ t φ) θ') (-1 / 2) θ",
+          "note": "Appendix A: second θθ-derivative of pure fidelity equals -1/2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.hasDerivAt_deriv_pureFidelity_theta_phi",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem hasDerivAt_deriv_pureFidelity_theta_phi : ∀ (θ φ : ℝ),\n  HasDerivAt (fun φ' => deriv (fun t => QatlibQuantumMeasurement.Papers.DeBurgh08.pureFidelity θ φ t φ') θ) 0 φ",
+          "note": "Appendix A: mixed θφ-derivative of pure fidelity vanishes."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.hasDerivAt_deriv_pureFidelity_phi_phi",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem hasDerivAt_deriv_pureFidelity_phi_phi : ∀ (θ φ : ℝ),\n  HasDerivAt (fun φ' => deriv (fun t => QatlibQuantumMeasurement.Papers.DeBurgh08.pureFidelity θ φ θ t) φ')\n    (-Real.sin θ ^ 2 / 2) φ",
+          "note": "Appendix A: second φφ-derivative of pure fidelity equals -(1/2) sin²θ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.fidelityHessian_quad_nonpos",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem fidelityHessian_quad_nonpos : ∀ (θ : ℝ) (v : Fin 2 → ℝ), ∑ a, ∑ b, v a * QatlibQuantumMeasurement.Papers.DeBurgh08.fidelityHessian θ a b * v b ≤ 0",
+          "note": "Appendix A: pure-fidelity Hessian quadratic form is negative semidefinite."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.axisProb_sum_bool",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem axisProb_sum_bool : ∀ (r m : Fin 3 → ℝ), ∑ b, QatlibQuantumMeasurement.Papers.DeBurgh08.axisProb r m b = 1",
+          "note": "Appendix A: binary Born probabilities along any measurement axis sum to 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.axisScore_expectation_zero",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem axisScore_expectation_zero : ∀ (θ φ : ℝ) (m : Fin 3 → ℝ),\n  1 - QatlibQuantumMeasurement.Papers.DeBurgh08.vecDot (QatlibQuantumMeasurement.Papers.DeBurgh08.blochUnit θ φ) m ^ 2 ≠\n      0 →\n    ∀ (a : Fin 2),\n      ∑ b,\n          QatlibQuantumMeasurement.Papers.DeBurgh08.axisProb (QatlibQuantumMeasurement.Papers.DeBurgh08.blochUnit θ φ) m\n              b *\n            QatlibQuantumMeasurement.Papers.DeBurgh08.axisScore θ φ m b a =\n        0",
+          "note": "Appendix A: classical score along a single axis has zero mean."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.axisFisher_eq_score_expectation",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem axisFisher_eq_score_expectation : ∀ (θ φ : ℝ) (m : Fin 3 → ℝ),\n  1 - QatlibQuantumMeasurement.Papers.DeBurgh08.vecDot (QatlibQuantumMeasurement.Papers.DeBurgh08.blochUnit θ φ) m ^ 2 ≠\n      0 →\n    ∀ (a b : Fin 2),\n      ∑ χ,\n          QatlibQuantumMeasurement.Papers.DeBurgh08.axisProb (QatlibQuantumMeasurement.Papers.DeBurgh08.blochUnit θ φ) m\n                χ *\n              QatlibQuantumMeasurement.Papers.DeBurgh08.axisScore θ φ m χ a *\n            QatlibQuantumMeasurement.Papers.DeBurgh08.axisScore θ φ m χ b =\n        QatlibQuantumMeasurement.Papers.DeBurgh08.axisFisher θ φ m a b",
+          "note": "Appendix A: single-axis Fisher information equals the expected outer score."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.jointProb_sum_eq_one",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem jointProb_sum_eq_one : ∀ {l : ℕ} (r : Fin 3 → ℝ) (m : Fin l → Fin 3 → ℝ), ∑ χ, QatlibQuantumMeasurement.Papers.DeBurgh08.jointProb r m χ = 1",
+          "note": "Appendix A: joint outcome probabilities over a measurement set sum to 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.jointFisher_eq_measurementFisher",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem jointFisher_eq_measurementFisher : ∀ {l : ℕ} (θ φ : ℝ) (m : Fin l → Fin 3 → ℝ),\n  (∀ (i : Fin l),\n      1 -\n          QatlibQuantumMeasurement.Papers.DeBurgh08.vecDot (QatlibQuantumMeasurement.Papers.DeBurgh08.blochUnit θ φ)\n              (m i) ^\n            2 ≠\n        0) →\n    ∀ (a b : Fin 2),\n      ∑ χ,\n          (QatlibQuantumMeasurement.Papers.DeBurgh08.jointProb (QatlibQuantumMeasurement.Papers.DeBurgh08.blochUnit θ φ)\n                m χ *\n              ∑ i, QatlibQuantumMeasurement.Papers.DeBurgh08.axisScore θ φ (m i) (χ i) a) *\n            ∑ j, QatlibQuantumMeasurement.Papers.DeBurgh08.axisScore θ φ (m j) (χ j) b =\n        QatlibQuantumMeasurement.Papers.DeBurgh08.measurementFisher θ φ m a b",
+          "note": "Appendix A: total Fisher information equals the weighted sum of axis Fisher matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.pointFidelity_cramerRao_bound",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem pointFidelity_cramerRao_bound : ∀ (θ 𝒩 : ℝ),\n  0 < 𝒩 →\n    ∀ (V Iinv : Matrix (Fin 2) (Fin 2) ℝ),\n      (∀ (v : Fin 2 → ℝ), 0 ≤ ∑ a, ∑ b, v a * (V a b - 1 / 𝒩 * Iinv a b) * v b) →\n        1 + 1 / 2 * (QatlibQuantumMeasurement.Papers.DeBurgh08.fidelityHessian θ * V).trace ≤\n          1 + 1 / (2 * 𝒩) * (QatlibQuantumMeasurement.Papers.DeBurgh08.fidelityHessian θ * Iinv).trace",
+          "note": "Appendix A: Cramér–Rao point-fidelity lower bound 1 - F ≥ (1/(4N)) Tr(H_F I⁻¹)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.cube_cramerRao_trace_eq_pointCoeff",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem cube_cramerRao_trace_eq_pointCoeff : ∀ (θ φ : ℝ),\n  Real.sin θ ≠ 0 →\n    1 - (Real.sin θ * Real.cos φ) ^ 2 ≠ 0 →\n      1 - (Real.sin θ * Real.sin φ) ^ 2 ≠ 0 →\n        1 - Real.cos θ ^ 2 ≠ 0 →\n          -(3 / 2) *\n              (QatlibQuantumMeasurement.Papers.DeBurgh08.fidelityHessian θ *\n                  (QatlibQuantumMeasurement.Papers.DeBurgh08.measurementFisher θ φ\n                      QatlibQuantumMeasurement.Papers.DeBurgh08.cubeAxes)⁻¹).trace =\n            QatlibQuantumMeasurement.Papers.DeBurgh08.cubePointCoeff θ φ",
+          "note": "Sec. V / Appendix A: explicit cube Cramér–Rao trace coefficient as a function of (θ, φ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.cubePointCoeff_azimuthal_average",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem cubePointCoeff_azimuthal_average : ∀ (θ : ℝ),\n  Real.sin θ ≠ 0 →\n    (∫ (φ : ℝ) in 0..2 * Real.pi, QatlibQuantumMeasurement.Papers.DeBurgh08.cubePointCoeff θ φ) / (2 * Real.pi) =\n      9 / 8 * (1 - Real.cos θ ^ 2 * (1 - 2 * |Real.cos θ| / √(1 + 3 * Real.cos θ ^ 2)))",
+          "note": "Sec. V: exact azimuthal average of the cube Cramér–Rao point coefficient."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.cube_haar_average_cramerRao_coeff",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem cube_haar_average_cramerRao_coeff : ∫ (θ : ℝ) in 0..Real.pi,\n    (∫ (φ : ℝ) in 0..2 * Real.pi, QatlibQuantumMeasurement.Papers.DeBurgh08.cubePointCoeff θ φ) / (2 * Real.pi) *\n      (Real.sin θ / 2) =\n  13 / 12",
+          "note": "Sec. V: exact Haar-averaged cube Cramér–Rao coefficient equals 13/12."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.cubeAxes_isSphericalTwoDesign",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem cubeAxes_isSphericalTwoDesign : QatlibQuantumMeasurement.Papers.DeBurgh08.IsSphericalTwoDesignAxes QatlibQuantumMeasurement.Papers.DeBurgh08.cubeAxes",
+          "note": "Sec. III: cube measurement axes form a spherical 2-design."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.octaAxes_isSphericalTwoDesign",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem octaAxes_isSphericalTwoDesign : QatlibQuantumMeasurement.Papers.DeBurgh08.IsSphericalTwoDesignAxes QatlibQuantumMeasurement.Papers.DeBurgh08.octaAxes",
+          "note": "Sec. III: octahedron measurement axes form a spherical 2-design."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.dodecaAxes_isSphericalTwoDesign",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem dodecaAxes_isSphericalTwoDesign : QatlibQuantumMeasurement.Papers.DeBurgh08.IsSphericalTwoDesignAxes QatlibQuantumMeasurement.Papers.DeBurgh08.dodecaAxes",
+          "note": "Sec. III: dodecahedron measurement axes form a spherical 2-design."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.icosaAxes_isSphericalTwoDesign",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem icosaAxes_isSphericalTwoDesign : QatlibQuantumMeasurement.Papers.DeBurgh08.IsSphericalTwoDesignAxes QatlibQuantumMeasurement.Papers.DeBurgh08.icosaAxes",
+          "note": "Sec. III: icosahedron measurement axes form a spherical 2-design."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.chernoffRadialDensity_normalized",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem chernoffRadialDensity_normalized : ∫ (r : ℝ) in 0..1, QatlibQuantumMeasurement.Papers.DeBurgh08.chernoffRadialDensity (4 / (Real.pi - 2)) r = 1",
+          "note": "Appendix B: normalization of the Bures/Chernoff radial density."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.chernoffEigFactor_blochRadius",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem chernoffEigFactor_blochRadius : ∀ {r : ℝ},\n  0 ≤ r →\n    r < 1 →\n      QatlibQuantumMeasurement.Papers.DeBurgh08.chernoffEigFactor ((1 + r) / 2) ((1 - r) / 2) =\n        2 * ((1 - √(1 - r ^ 2)) / √(1 - r ^ 2))",
+          "note": "Appendix B: eigenvalue factor of the qubit Chernoff kernel in terms of Bloch radius."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeBurgh08.integral_chernoff_kernel",
+          "module": "QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher",
+          "statement": "theorem integral_chernoff_kernel : ∫ (r : ℝ) in 0..1, (1 - √(1 - r ^ 2)) / √(1 - r ^ 2) = Real.pi / 2 - 1",
+          "note": "Appendix B, Eq. (B8): closed-form radial integral of the Chernoff kernel."
+        }
+      ]
     }
   ],
   "supplemental_results": [],
   "validation": {
-    "status": "passed",
-    "evidence": "Run 48708490694 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "status": "not_run",
+    "evidence": "Local lake build, lint, axiom audit, and ordinary consumer verification passed at Lean commit c33c2f637351add770a97cafa717f7fe47dd90bd; awaiting candidate GitHub Actions Verify run."
   }
 }
