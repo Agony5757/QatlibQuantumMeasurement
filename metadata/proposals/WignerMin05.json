@@ -1,0 +1,126 @@
+{
+  "paper_id": "math/0504058v3",
+  "source": {
+    "url": "https://arxiv.org/abs/math/0504058v3",
+    "sha256": "4660e5a9fbfee01c77c0c268d775e637d63d4561c58e4f99fa9885b369e274ba"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 12–13, Eq. (15) and the Fourier identity before Eq. (16)",
+      "statement": "At a fixed quadrature angle and 0<η<1, loss Y = √η X + √((1−η)/2) ξ with independent standard Gaussian ξ gives the characteristic function of Y/√η as the ideal characteristic function times exp(−γt²), where γ = (1−η)/(4η).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WignerMin05.charFun_corrected_reading",
+          "module": "QatlibQuantumMeasurement.Papers.WignerMin05.NoisyHomodyne",
+          "statement": "theorem charFun_corrected_reading : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {X ξ : Ω → ℝ},\n  Measurable X →\n    ProbabilityTheory.HasLaw ξ (ProbabilityTheory.gaussianReal 0 1) μ →\n      ProbabilityTheory.IndepFun X ξ μ →\n        ∀ {η : ℝ},\n          0 < η →\n            η < 1 →\n              ∀ (t : ℝ),\n                MeasureTheory.charFun\n                    (MeasureTheory.Measure.map\n                      (fun ω => QatlibQuantumMeasurement.Papers.WignerMin05.noisyReading η (X ω) (ξ ω) / √η) μ)\n                    t =\n                  MeasureTheory.charFun (MeasureTheory.Measure.map X μ) t *\n                    ↑(Real.exp (-QatlibQuantumMeasurement.Papers.WignerMin05.noiseExponent η * t ^ 2))",
+          "note": "At a fixed quadrature angle and 0<η<1, loss Y = √η X + √((1−η)/2) ξ with independent standard Gaussian ξ gives the characteristic function of Y/√η as the ideal characteristic function times exp(−γt²), where γ = (1−η)/(4η)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 13, Eq. (17), and p. 22, the ramp integral preceding Eq. (23)",
+      "statement": "The real cosine form of the Gaussian deconvolution cutoff kernel agrees with the symmetric complex inverse Fourier integral. At 0<η<1 and positive bandwidth its uniform absolute bound is attained at zero, with value (exp(γ/h²)−1)/(4πγ).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WignerMin05.ofReal_kernel_eq_fourier",
+          "module": "QatlibQuantumMeasurement.Papers.WignerMin05.NoisyHomodyne",
+          "statement": "theorem ofReal_kernel_eq_fourier : ∀ (η u : ℝ) {h : ℝ},\n  0 < h →\n    ↑(QatlibQuantumMeasurement.Papers.WignerMin05.kernel η h u) =\n      (4 * ↑Real.pi)⁻¹ *\n        ∫ (t : ℝ) in -h⁻¹..h⁻¹,\n          Complex.exp (↑(-u * t) * Complex.I) *\n            ↑(|t| * Real.exp (QatlibQuantumMeasurement.Papers.WignerMin05.noiseExponent η * t ^ 2))",
+          "note": "Folding the negative frequencies of the symmetric cutoff gives precisely the\nreal kernel above, with the Gaussian denominator of Eq. (17) already evaluated."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WignerMin05.kernel_zero",
+          "module": "QatlibQuantumMeasurement.Papers.WignerMin05.NoisyHomodyne",
+          "statement": "theorem kernel_zero : ∀ {η h : ℝ},\n  0 < η →\n    η < 1 →\n      QatlibQuantumMeasurement.Papers.WignerMin05.kernel η h 0 =\n        (Real.exp (QatlibQuantumMeasurement.Papers.WignerMin05.noiseExponent η / h ^ 2) - 1) /\n          (4 * Real.pi * QatlibQuantumMeasurement.Papers.WignerMin05.noiseExponent η)",
+          "note": "At zero offset the Eq. (17) kernel evaluates exactly, at every positive bandwidth."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WignerMin05.abs_kernel_le_kernel_zero",
+          "module": "QatlibQuantumMeasurement.Papers.WignerMin05.NoisyHomodyne",
+          "statement": "theorem abs_kernel_le_kernel_zero : ∀ (u : ℝ) {η h : ℝ},\n  0 < h →\n    |QatlibQuantumMeasurement.Papers.WignerMin05.kernel η h u| ≤\n      QatlibQuantumMeasurement.Papers.WignerMin05.kernel η h 0",
+          "note": "The modulus of the kernel at a real offset is bounded by its value at zero.\nIn particular the bound is attained at zero."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 15, Proposition 1, variance component, and p. 22, Eqs. (21)–(22)",
+      "statement": "For 0<η<1, positive bandwidth and a positive sample size n of independent measured quadrature-and-angle pairs, the pointwise variance of the Eq. (16) estimator is at most exp(2γ/h²)/(8γ²n). The bound is uniform in the sample laws and the phase-space point, and holds at finite n.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WignerMin05.variance_estimate_le_proposition_one",
+          "module": "QatlibQuantumMeasurement.Papers.WignerMin05.NoisyHomodyne",
+          "statement": "theorem variance_estimate_le_proposition_one : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]\n  {n : ℕ},\n  0 < n →\n    ∀ (sample : Fin n → Ω → ℝ × ℝ),\n      (∀ (i : Fin n), Measurable (sample i)) →\n        ProbabilityTheory.iIndepFun sample μ →\n          ∀ {η h : ℝ},\n            0 < η →\n              η < 1 →\n                0 < h →\n                  ∀ (q p : ℝ),\n                    ProbabilityTheory.variance\n                        (fun ω => QatlibQuantumMeasurement.Papers.WignerMin05.estimate η h q p fun i => sample i ω) μ ≤\n                      Real.exp (2 * QatlibQuantumMeasurement.Papers.WignerMin05.noiseExponent η / h ^ 2) /\n                        (8 * QatlibQuantumMeasurement.Papers.WignerMin05.noiseExponent η ^ 2 * ↑n)",
+          "note": "For 0<η<1, positive bandwidth and a positive sample size n of independent measured quadrature-and-angle pairs, the pointwise variance of the Eq. (16) estimator is at most exp(2γ/h²)/(8γ²n). The bound is uniform in the sample laws and the phase-space point, and holds at finite n."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF p. 15, Proposition 1, squared bias, and pp. 21–22, Eq. (20)",
+      "statement": "Show that the mean of the estimator is the two-dimensional Wigner Fourier cutoff, and obtain the uniform pointwise squared-bias asymptotic over the source class A(β,r,L).",
+      "status": "open",
+      "gap": "The one-dimensional loss factor and variance do not construct the Wigner Fourier-slice expectation, the smoothness-class tail, or its bias asymptotic.",
+      "lean": []
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 15–16, Theorem 1 and Eq. (18), pointwise upper rate",
+      "statement": "For the bandwidth solving Eq. (18), prove the uniform asymptotic upper risk in the source Wigner class, with constant 1 for 0<r<2 and the stated rate for r=2.",
+      "status": "open",
+      "gap": "The finite-sample variance bound leaves the bandwidth solution, the bias bound and the pointwise risk rate open.",
+      "lean": []
+    },
+    {
+      "id": "c006",
+      "locator": "PDF pp. 15–16, Theorem 1 and Sections 6.1–6.3, minimax lower rates",
+      "statement": "Prove the matching pointwise minimax lower bound for 0<r<2 and the logarithmically separated lower bound for r=2 using admissible Wigner alternatives and their noisy likelihoods.",
+      "status": "open",
+      "gap": "The estimator proof leaves construction of positive trace-one alternatives, likelihood comparison, and the minimax lower limits open.",
+      "lean": []
+    },
+    {
+      "id": "c007",
+      "locator": "PDF p. 17, Theorem 2, adaptive pointwise risk",
+      "statement": "Prove the stated asymptotically sharp adaptive risk guarantee with the specified bandwidth on all classes with 0<r<1.",
+      "status": "open",
+      "gap": "The adaptive bandwidth calculation and uniform pointwise risk remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "A finite-sample bound for the variance part of Proposition 1. Independent measured\npairs suffice because the same pointwise kernel bound holds at every quadrature and angle.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.WignerMin05.variance_estimate_le",
+        "module": "QatlibQuantumMeasurement.Papers.WignerMin05.NoisyHomodyne",
+        "statement": "theorem variance_estimate_le : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]\n  {n : ℕ},\n  0 < n →\n    ∀ (sample : Fin n → Ω → ℝ × ℝ),\n      (∀ (i : Fin n), Measurable (sample i)) →\n        ProbabilityTheory.iIndepFun sample μ →\n          ∀ {η h : ℝ},\n            0 < h →\n              ∀ (q p : ℝ),\n                ProbabilityTheory.variance\n                    (fun ω => QatlibQuantumMeasurement.Papers.WignerMin05.estimate η h q p fun i => sample i ω) μ ≤\n                  QatlibQuantumMeasurement.Papers.WignerMin05.kernel η h 0 ^ 2 / ↑n",
+        "note": "A finite-sample bound for the variance part of Proposition 1. Independent measured\npairs suffice because the same pointwise kernel bound holds at every quadrature and angle."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "An explicit finite-sample bound under the physical efficiency and bandwidth assumptions.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.WignerMin05.variance_estimate_le_explicit",
+        "module": "QatlibQuantumMeasurement.Papers.WignerMin05.NoisyHomodyne",
+        "statement": "theorem variance_estimate_le_explicit : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]\n  {n : ℕ},\n  0 < n →\n    ∀ (sample : Fin n → Ω → ℝ × ℝ),\n      (∀ (i : Fin n), Measurable (sample i)) →\n        ProbabilityTheory.iIndepFun sample μ →\n          ∀ {η h : ℝ},\n            0 < η →\n              η < 1 →\n                0 < h →\n                  ∀ (q p : ℝ),\n                    ProbabilityTheory.variance\n                        (fun ω => QatlibQuantumMeasurement.Papers.WignerMin05.estimate η h q p fun i => sample i ω) μ ≤\n                      ((Real.exp (QatlibQuantumMeasurement.Papers.WignerMin05.noiseExponent η / h ^ 2) - 1) /\n                            (4 * Real.pi * QatlibQuantumMeasurement.Papers.WignerMin05.noiseExponent η)) ^\n                          2 /\n                        ↑n",
+        "note": "An explicit finite-sample bound under the physical efficiency and bandwidth assumptions."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at b36ab8388a1af3b5ca6cea5d3fd838517f7ee6cd. Combined source f1b9775bc4a3671e78955003bd24e16199db4ec1; joint Verify pending."
+  }
+}
