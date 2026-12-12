@@ -271,6 +271,7 @@ public import QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM
 public import QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy
 public import QatlibQuantumMeasurement.Papers.SingleShotQST14.SingleShotContinuous
 public import QatlibQuantumMeasurement.Papers.SketchTomo25.SketchTomography
+public import QatlibQuantumMeasurement.Papers.SpinQudit20.AxisLowerBound
 public import QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.Amplification
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.DiscretePOVM
