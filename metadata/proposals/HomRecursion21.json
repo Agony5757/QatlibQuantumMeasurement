@@ -1,0 +1,84 @@
+{
+  "paper_id": "2106.12353v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2106.12353v1",
+    "sha256": "8bc43020a5d95f6bc3d5f48e472729dc1f28ea570c63b503d0ec278eb92ca754"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 3, Eq. (7), compared with p. 7, Eq. (A14)",
+      "statement": "Taking the fixed-version coefficient literally gives a discrepancy of the seed divided by the square root of two at index 2. It is nonzero whenever the seed is nonzero.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HomRecursion21.second_index_gap",
+          "module": "QatlibQuantumMeasurement.Papers.HomRecursion21.PatternScaling",
+          "statement": "theorem second_index_gap : ∀ (x seed : ℝ),\n  QatlibQuantumMeasurement.Papers.HomRecursion21.printed x seed 2 -\n      QatlibQuantumMeasurement.Papers.HomRecursion21.regular x seed 2 =\n    seed / √2",
+          "note": "The exact discrepancy caused by the printed coefficient at index 2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HomRecursion21.printed_second_ne_appendix",
+          "module": "QatlibQuantumMeasurement.Papers.HomRecursion21.PatternScaling",
+          "statement": "theorem printed_second_ne_appendix : ∀ (x : ℝ) {seed : ℝ},\n  seed ≠ 0 →\n    QatlibQuantumMeasurement.Papers.HomRecursion21.printed x seed 2 ≠\n      QatlibQuantumMeasurement.Papers.HomRecursion21.regular x seed 2",
+          "note": "A nonzero seed makes the two printed rules disagree at index 2."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 3–4 and 7, Eqs. (6), (7), (10)–(11), (A14) and (A18)",
+      "statement": "With the coefficient from Eq. (A14), both recurrence sequences scale with their seeds. The reciprocal Gaussian seed changes cancel in the actual factorized pattern at all forward indices. The precomputed scaled-table expression gives the same pattern.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HomRecursion21.regular_scaling",
+          "module": "QatlibQuantumMeasurement.Papers.HomRecursion21.PatternScaling",
+          "statement": "theorem regular_scaling : ∀ (x seed scale : ℝ) (n : ℕ),\n  QatlibQuantumMeasurement.Papers.HomRecursion21.regular x (scale * seed) n =\n    scale * QatlibQuantumMeasurement.Papers.HomRecursion21.regular x seed n",
+          "note": "The appendix regular recurrence scales at every index."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HomRecursion21.exterior_scaling",
+          "module": "QatlibQuantumMeasurement.Papers.HomRecursion21.PatternScaling",
+          "statement": "theorem exterior_scaling : ∀ (x seed scale : ℝ) (m : ℕ),\n  QatlibQuantumMeasurement.Papers.HomRecursion21.exterior x (scale * seed) m =\n    scale * QatlibQuantumMeasurement.Papers.HomRecursion21.exterior x seed m",
+          "note": "The exterior irregular recurrence scales at every index."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HomRecursion21.pattern_reciprocal_scaling",
+          "module": "QatlibQuantumMeasurement.Papers.HomRecursion21.PatternScaling",
+          "statement": "theorem pattern_reciprocal_scaling : ∀ (x seedU seedV : ℝ) {scale : ℝ},\n  scale ≠ 0 →\n    ∀ (n m : ℕ),\n      QatlibQuantumMeasurement.Papers.HomRecursion21.pattern x\n          (QatlibQuantumMeasurement.Papers.HomRecursion21.regular x (scale * seedU))\n          (QatlibQuantumMeasurement.Papers.HomRecursion21.exterior x (scale⁻¹ * seedV)) n m =\n        QatlibQuantumMeasurement.Papers.HomRecursion21.pattern x\n          (QatlibQuantumMeasurement.Papers.HomRecursion21.regular x seedU)\n          (QatlibQuantumMeasurement.Papers.HomRecursion21.exterior x seedV) n m",
+          "note": "Reciprocal rescaling cancels in the pattern function with both actual recurrence tables."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HomRecursion21.exterior_pattern_unchanged",
+          "module": "QatlibQuantumMeasurement.Papers.HomRecursion21.PatternScaling",
+          "statement": "theorem exterior_pattern_unchanged : ∀ (x : ℝ) {β : ℝ},\n  β ≠ 0 →\n    ∀ (n m : ℕ),\n      QatlibQuantumMeasurement.Papers.HomRecursion21.pattern x\n          (QatlibQuantumMeasurement.Papers.HomRecursion21.regular x β)\n          (QatlibQuantumMeasurement.Papers.HomRecursion21.exterior x β⁻¹) n m =\n        QatlibQuantumMeasurement.Papers.HomRecursion21.pattern x\n          (QatlibQuantumMeasurement.Papers.HomRecursion21.regular x (Real.exp (-x ^ 2)))\n          (QatlibQuantumMeasurement.Papers.HomRecursion21.exterior x (Real.exp (x ^ 2))) n m",
+          "note": "The corrected forward tables with numerical seeds β and β⁻¹ give the\nsame exterior pattern as the Gaussian-weighted appendix seeds."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.HomRecursion21.pattern_precomputed",
+          "module": "QatlibQuantumMeasurement.Papers.HomRecursion21.PatternScaling",
+          "statement": "theorem pattern_precomputed : ∀ (x : ℝ) (u v : ℕ → ℝ) (n m : ℕ),\n  QatlibQuantumMeasurement.Papers.HomRecursion21.pattern x u v n m =\n    (2 * x * u n - √(↑n + 1) * u (n + 1)) * v m - u n * (√(↑m + 1) * v (m + 1))",
+          "note": "Eq. (11) exactly rewrites the factorized formula using the source's\ntwo scaled tables."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Eqs. (4)–(5), (8)–(9), and Appendices A–B, numerical and statistical scope",
+      "statement": "Establish the backward semiclassical initialization and switching criterion, prove stable finite-precision accumulation and Wigner reconstruction, and quantify the effects of binning and finite measurement counts.",
+      "status": "open",
+      "gap": "The proof checks the algebra of the corrected regular and exterior recurrences. Backward-regime validity, finite-precision stability, truncation, estimator convergence and empirical cost remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed source SHA, targeted Lean build, ordinary consumer, root lint, scoped axioms and exact export passed at 80833a4f5863692bff73df8c2816b0f002052810. Joint Verify pending."
+  }
+}
