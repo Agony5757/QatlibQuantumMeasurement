@@ -298,6 +298,9 @@ public import QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet
 public import QatlibQuantumMeasurement.Papers.PetzSmooth25.FiniteSmoothing
 public import QatlibQuantumMeasurement.Papers.PhaseDamp15.TimedObservations
 public import QatlibQuantumMeasurement.Papers.PhotonEffQST13.PhotonDetectionEff
+public import QatlibQuantumMeasurement.Papers.PhysSector16.FilterWitness
+public import QatlibQuantumMeasurement.Papers.PhysSector16.SamplingBound
+public import QatlibQuantumMeasurement.Papers.PolTomo16.TwoPhotonDesign
 public import QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed
 public import QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
