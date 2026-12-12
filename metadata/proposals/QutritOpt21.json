@@ -1,0 +1,93 @@
+{
+  "paper_id": "2107.03923v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2107.03923v1",
+    "sha256": "4620fb167dd35700d57fe5e0244e551e665d666144c1b1d0a12c1b8f2c5117ab"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 2, Eqs. (5a)–(5b) and definitions of A, B and C",
+      "statement": "In the x-polarized slow-signal model, a positive linewidth and nonzero calibrated gain permit independent recovery of the oscillating coherence contribution and the outer population difference.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.QutritOpt21.line_nonzero",
+          "module": "QatlibQuantumMeasurement.Papers.QutritOpt21.OpticalSignals",
+          "statement": "theorem line_nonzero : ∀ (Γ Δ : ℝ), 0 < Γ → Γ ^ 2 + 4 * Δ ^ 2 ≠ 0",
+          "note": "The line-shape denominator stays nonzero at every detuning under a positive linewidth."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.QutritOpt21.recover_osc",
+          "module": "QatlibQuantumMeasurement.Papers.QutritOpt21.OpticalSignals",
+          "statement": "theorem recover_osc : ∀ (Γ Δ g θ : ℝ) (ρ : QatlibQuantumMeasurement.Papers.QutritOpt21.Qutrit),\n  0 < Γ →\n    g ≠ 0 →\n      QatlibQuantumMeasurement.Papers.QutritOpt21.readOsc Γ Δ g\n          (QatlibQuantumMeasurement.Papers.QutritOpt21.signals Γ Δ g θ ρ) =\n        QatlibQuantumMeasurement.Papers.QutritOpt21.harmonic ρ θ",
+          "note": "The weighted sum cancels C and recovers A sin θ − B cos θ from both gradients."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.QutritOpt21.recover_pop",
+          "module": "QatlibQuantumMeasurement.Papers.QutritOpt21.OpticalSignals",
+          "statement": "theorem recover_pop : ∀ (Γ Δ g θ : ℝ) (ρ : QatlibQuantumMeasurement.Papers.QutritOpt21.Qutrit),\n  0 < Γ →\n    g ≠ 0 →\n      QatlibQuantumMeasurement.Papers.QutritOpt21.readPop Γ Δ g\n          (QatlibQuantumMeasurement.Papers.QutritOpt21.signals Γ Δ g θ ρ) =\n        QatlibQuantumMeasurement.Papers.QutritOpt21.contrast ρ",
+          "note": "The complementary combination returns the signed population difference even at resonance."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 2, paragraph following Eqs. (5a)–(5b)",
+      "statement": "The complex outer coherence and population difference are exactly the information accessible in the two unrotated traces, assuming calibrated nonzero gains at phases zero and π/2.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.QutritOpt21.recover_outer",
+          "module": "QatlibQuantumMeasurement.Papers.QutritOpt21.OpticalSignals",
+          "statement": "theorem recover_outer : ∀ (Γ Δ : ℝ) (ρ : QatlibQuantumMeasurement.Papers.QutritOpt21.Qutrit) (g₀ g₁ : ℝ),\n  0 < Γ →\n    g₀ ≠ 0 →\n      g₁ ≠ 0 →\n        ↑(QatlibQuantumMeasurement.Papers.QutritOpt21.readOsc Γ Δ g₁\n                (QatlibQuantumMeasurement.Papers.QutritOpt21.signals Γ Δ g₁ (Real.pi / 2) ρ)) -\n            ↑(QatlibQuantumMeasurement.Papers.QutritOpt21.readOsc Γ Δ g₀\n                  (QatlibQuantumMeasurement.Papers.QutritOpt21.signals Γ Δ g₀ 0 ρ)) *\n              Complex.I =\n          ρ 0 2",
+          "note": "Two phase samples recover the real and imaginary parts with unequal gains."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.QutritOpt21.trace_iff",
+          "module": "QatlibQuantumMeasurement.Papers.QutritOpt21.OpticalSignals",
+          "statement": "theorem trace_iff : ∀ (Γ Δ : ℝ) (ρ σ : QatlibQuantumMeasurement.Papers.QutritOpt21.Qutrit) (gain : ℝ → ℝ),\n  0 < Γ →\n    gain 0 ≠ 0 →\n      gain (Real.pi / 2) ≠ 0 →\n        ((∀ (x : ℝ),\n            QatlibQuantumMeasurement.Papers.QutritOpt21.signals Γ Δ (gain x) x ρ =\n              QatlibQuantumMeasurement.Papers.QutritOpt21.signals Γ Δ (gain x) x σ) ↔\n          ρ 0 2 = σ 0 2 ∧\n            QatlibQuantumMeasurement.Papers.QutritOpt21.contrast ρ =\n              QatlibQuantumMeasurement.Papers.QutritOpt21.contrast σ)",
+          "note": "Trace equality for all phases is equivalent to equality of the complex outer coherence and signed population contrast."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 2, Eqs. (6)–(8), ϑ = π/2 and ϕ = 0",
+      "statement": "The spin-one y quarter turn maps the symmetric adjacent-coherence sum to the difference of the two extreme populations, with coefficient −1/√2.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.QutritOpt21.quarter_unitary",
+          "module": "QatlibQuantumMeasurement.Papers.QutritOpt21.OpticalSignals",
+          "statement": "theorem quarter_unitary : ∀ (c : ℝ),\n  c ^ 2 = 1 / 2 →\n    QatlibQuantumMeasurement.Papers.QutritOpt21.quarterTurn c *\n        Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.QutritOpt21.quarterTurn c) =\n      1",
+          "note": "The explicit rotation matrix has orthonormal rows whenever the real spin-one coefficient squares to one half."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.QutritOpt21.turned_difference",
+          "module": "QatlibQuantumMeasurement.Papers.QutritOpt21.OpticalSignals",
+          "statement": "theorem turned_difference : ∀ (ρ : QatlibQuantumMeasurement.Papers.QutritOpt21.Qutrit) (c : ℝ),\n  have τ :=\n    QatlibQuantumMeasurement.Papers.QutritOpt21.quarterTurn c * ρ *\n      Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.QutritOpt21.quarterTurn c);\n  τ 0 0 - τ 2 2 = -↑c * (ρ 2 1 + ρ 1 2 + ρ 0 1 + ρ 1 0)",
+          "note": "The two extreme diagonal entries after conjugation differ by minus the real scale times the four adjacent entries. Choosing the positive inverse square root gives Eq. (8)."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 2–5, Eqs. (1)–(4), Simulations and Figs. 1–4, and Supplemental Information",
+      "statement": "Derive the slow-signal model from optical dynamics and certify complete reconstruction, the required pulse settings, physical projection, and the reported fidelities under signal noise and angle uncertainty.",
+      "status": "open",
+      "gap": "The proof starts from the two ideal calibrated gradients in the slow-signal approximation. It treats one explicit rotation and leaves the optical evolution, full reconstruction from pulses, positivity correction, setting budget and robustness simulations open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48942261796 at candidate 2518d2d6f2dd6fdab11515304579a6e0432c5b79 passed Lean build, lint, axiom audit, ordinary consumers, proposal schema and compiled FQN/module checks, and Metadata publication artifact 16603728860. The fixed-source and exact signature comparison uses Lean commit e60929416fcc18e52c6812589d6c79d4825703ae."
+  }
+}

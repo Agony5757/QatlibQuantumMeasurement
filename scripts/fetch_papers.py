@@ -100,8 +100,20 @@ def roster(wave):
             raise ValueError(f"{paper_id}: source disagrees with the Wave {wave} review digest")
         check_paper_record(paper, published)
 
-    if scores and set(scores) != ids:
-        difference = sorted(ids ^ scores.keys())
+    # A source-only entry still participates in every download and identity check.
+    pending = manifest.get("source_only", [])
+    if not isinstance(pending, list) or any(not isinstance(name, str) for name in pending):
+        raise ValueError(f"{path.name}: expected a list of source-only Paper IDs")
+    source_only = set(pending)
+    if len(source_only) != len(pending) or not source_only <= ids:
+        raise ValueError(f"{path.name}: duplicate or unknown source-only Paper ID")
+    for name in source_only:
+        if (name in published or (ROOT / "metadata" / "papers" / f"{name}.json").exists()
+                or (ROOT / "QatlibQuantumMeasurement" / "Papers" / name).exists()):
+            raise ValueError(f"{name}: an implemented Paper cannot be marked source-only")
+    selected = ids - source_only
+    if (scores or pending) and set(scores) != selected:
+        difference = sorted(selected ^ scores.keys())
         raise ValueError(f"selected Paper IDs differ from Wave {wave} source reviews: {difference}")
     return papers
 

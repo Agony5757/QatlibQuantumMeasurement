@@ -1,0 +1,107 @@
+{
+  "paper_id": "2109.10806v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2109.10806v1",
+    "sha256": "c894fccbd2d86f66add4a5bbafc84e14f9330a0d61b4cc0ead19f90b70cc34a5"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 2, Sec. II, Eq. (4), auxiliary observables",
+      "statement": "For Hermitian generators and Hermitian tests, the auxiliary observables are Hermitian. Testing the identity gives zero and cyclicity moves the commutator onto the state.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.hermitian_aux",
+          "module": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.Auxiliary",
+          "statement": "theorem hermitian_aux : ∀ {n : Type u_1} [inst : Fintype n] {Q O : Matrix n n ℂ},\n  Q.IsHermitian → O.IsHermitian → (QatlibQuantumMeasurement.Papers.SymMaxEnt21.auxiliary Q O).IsHermitian",
+          "note": "The adjoint reverses the two products and conjugates the imaginary scalar."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.identity_test",
+          "module": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.Auxiliary",
+          "statement": "theorem identity_test : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (Q : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.SymMaxEnt21.auxiliary Q 1 = 0",
+          "note": "An identity test has zero commutator for any generator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.cyclic_pairing",
+          "module": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.Auxiliary",
+          "statement": "theorem cyclic_pairing : ∀ {n : Type u_1} [inst : Fintype n] (ρ Q O : Matrix n n ℂ),\n  (QatlibQuantumMeasurement.Papers.SymMaxEnt21.auxiliary Q O * ρ).trace =\n    (QatlibQuantumMeasurement.Papers.SymMaxEnt21.auxiliary ρ Q * O).trace",
+          "note": "The trace of i[Q,O]ρ equals the trace of i[ρ,Q]O, with the operator order fixed."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 2, Sec. II, Eq. (4) and Sec. III, basis and generator selection",
+      "statement": "In finite dimension the auxiliary expectations vanish for every generator and every basis test exactly when the Hermitian state commutes with every Hermitian generator. A real spanning family suffices.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.hermitian_separation",
+          "module": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.Auxiliary",
+          "statement": "theorem hermitian_separation : ∀ {n : Type u_1} {J : Type u_2} [inst : Fintype n] [inst_1 : Fintype J] (O : J → Matrix n n ℂ),\n  (∀ (H : Matrix n n ℂ), H.IsHermitian → ∃ c, H = ∑ j, c j • O j) →\n    ∀ {H : Matrix n n ℂ}, H.IsHermitian → (∀ (j : J), (H * O j).trace = 0) → H = 0",
+          "note": "Real expansion of a Hermitian matrix and faithfulness of the squared Hilbert–Schmidt norm give separation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.zero_iff_commute",
+          "module": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.Auxiliary",
+          "statement": "theorem zero_iff_commute : ∀ {n : Type u_1} {J : Type u_2} [inst : Fintype n] [inst_1 : Fintype J] {ρ Q : Matrix n n ℂ},\n  ρ.IsHermitian →\n    Q.IsHermitian →\n      ∀ (O : J → Matrix n n ℂ),\n        (∀ (H : Matrix n n ℂ), H.IsHermitian → ∃ c, H = ∑ j, c j • O j) →\n          ((∀ (j : J), (QatlibQuantumMeasurement.Papers.SymMaxEnt21.auxiliary Q (O j) * ρ).trace = 0) ↔ ρ * Q = Q * ρ)",
+          "note": "Apply separation to the Hermitian operator i[ρ,Q], without a rank assumption."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.constraint_family",
+          "module": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.Auxiliary",
+          "statement": "theorem constraint_family : ∀ {n : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype n] [inst_1 : Fintype J] {ρ : Matrix n n ℂ},\n  ρ.IsHermitian →\n    ∀ (Q : K → Matrix n n ℂ),\n      (∀ (k : K), (Q k).IsHermitian) →\n        ∀ (O : J → Matrix n n ℂ),\n          (∀ (H : Matrix n n ℂ), H.IsHermitian → ∃ c, H = ∑ j, c j • O j) →\n            ((∀ (k : K) (j : J), (QatlibQuantumMeasurement.Papers.SymMaxEnt21.auxiliary (Q k) (O j) * ρ).trace = 0) ↔\n              ∀ (k : K), ρ * Q k = Q k * ρ)",
+          "note": "The equivalence holds simultaneously for an arbitrary index set of Hermitian generators."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 2–3, Sec. III, discrete generators in Algorithm 1",
+      "statement": "Products of the listed Hermitian generators commute with a feasible state. For unitary products this commutation is equivalent to invariance by conjugation.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.product_commutes",
+          "module": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.Auxiliary",
+          "statement": "theorem product_commutes : ∀ {n : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype n] [inst_1 : Fintype J] [inst_2 : DecidableEq n]\n  {ρ : Matrix n n ℂ},\n  ρ.IsHermitian →\n    ∀ (Q : K → Matrix n n ℂ),\n      (∀ (k : K), (Q k).IsHermitian) →\n        ∀ (O : J → Matrix n n ℂ),\n          (∀ (H : Matrix n n ℂ), H.IsHermitian → ∃ c, H = ∑ j, c j • O j) →\n            (∀ (k : K) (j : J), (QatlibQuantumMeasurement.Papers.SymMaxEnt21.auxiliary (Q k) (O j) * ρ).trace = 0) →\n              ∀ (word : List K), ρ * (List.map Q word).prod = (List.map Q word).prod * ρ",
+          "note": "Induct on the ordered word, allowing repeated and noncommuting generators."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.conjugation_iff",
+          "module": "QatlibQuantumMeasurement.Papers.SymMaxEnt21.Auxiliary",
+          "statement": "theorem conjugation_iff : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (ρ U : Matrix n n ℂ),\n  U.conjTranspose * U = 1 → U * U.conjTranspose = 1 → (U * ρ * U.conjTranspose = ρ ↔ ρ * U = U * ρ)",
+          "note": "Use both unitary identities to obtain equivalence with state invariance."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 2–3, Eqs. (5)–(6) and Algorithm 1",
+      "statement": "Find the entropy-maximizing state from the exponential model and moment equations, including existence and boundary conditions for the multipliers.",
+      "status": "open",
+      "gap": "The proof treats the finite-dimensional auxiliary table and Hermitian generator words. It does not establish the Gibbs optimizer, multiplier existence at a rank boundary, simulation averages, fidelity gains or measurement savings.",
+      "lean": []
+    },
+    {
+      "id": "c005",
+      "locator": "Sec. IV, simulations and photonic noise",
+      "statement": "Quantify fidelity and measurement savings in the sampled three-qubit ensembles and assess robustness in the photonic model.",
+      "status": "open",
+      "gap": "The proof treats the finite-dimensional auxiliary table and Hermitian generator words. It does not establish the Gibbs optimizer, multiplier existence at a rank boundary, simulation averages, fidelity gains or measurement savings.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48942261796 at candidate 2518d2d6f2dd6fdab11515304579a6e0432c5b79 passed Lean build, lint, axiom audit, ordinary consumers, proposal schema and compiled FQN/module checks, and Metadata publication artifact 16603728860. The fixed-source and exact signature comparison uses Lean commit e60929416fcc18e52c6812589d6c79d4825703ae."
+  }
+}

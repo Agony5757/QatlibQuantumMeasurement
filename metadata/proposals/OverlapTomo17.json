@@ -1,0 +1,93 @@
+{
+  "paper_id": "1708.08463v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1708.08463v1",
+    "sha256": "6eb649760a31f0fc31dd52d661bb394097ccd37cbd6a50ee8d69e433cde4296b"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 3–4, Eqs. (8)–(10)",
+      "statement": "For one complex mode, real splitter rows (u,v) and (v,−u), and second detector efficiency zero, integrate the coherent probe density exp(−|z−β|²)/π against the damping kernel exp(−q|a+vz|²). For q≥0 the result is exp(−q|a+vβ|²/(1+qv²))/(1+qv²).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo17.plane_gaussian",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo17.CoherentProbe",
+          "statement": "theorem plane_gaussian : ∀ {b : ℝ}, 0 < b → ∀ (c : ℂ), ∫ (z : ℂ), Real.exp (-b * ‖z - c‖ ^ 2) = Real.pi / b",
+          "note": "The Gaussian integral after translating the complex probe coordinate."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo17.probe_square",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo17.CoherentProbe",
+          "statement": "theorem probe_square : ∀ {q : ℝ},\n  0 ≤ q →\n    ∀ (v : ℝ) (x y : ℂ),\n      ‖y‖ ^ 2 + q * ‖x + v • y‖ ^ 2 =\n        (1 + q * v ^ 2) * ‖y + (q * v / (1 + q * v ^ 2)) • x‖ ^ 2 + q / (1 + q * v ^ 2) * ‖x‖ ^ 2",
+          "note": "Complete the square simultaneously in the two real quadratures of the complex probe, retaining the residual Gaussian in the signal."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo17.integrate_probe",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo17.CoherentProbe",
+          "statement": "theorem integrate_probe : ∀ {q : ℝ},\n  0 ≤ q →\n    ∀ (v : ℝ) (a β : ℂ),\n      QatlibQuantumMeasurement.Papers.OverlapTomo17.probe q v a β =\n        Real.exp (-(q / (1 + q * v ^ 2)) * ‖a + v • β‖ ^ 2) / (1 + q * v ^ 2)",
+          "note": "Exact evaluation of the coherent-probe integral, including its normalizing determinant."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 4, Eq. (11) with η₂=0 and S=1, and p. 9, Eq. (24)",
+      "statement": "For 0<η<1, u²+v²=1 and u≠0, κ=1−ηu² lies strictly between zero and one. The single-detector no-click integral is κ⁻¹ times the Weierstrass transform at −vβ/u with precision (1−κ)/κ. Integrable signals give an integrable blurred kernel.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo17.kappa_range",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo17.CoherentProbe",
+          "statement": "theorem kappa_range : ∀ {η u v : ℝ},\n  0 < η →\n    η < 1 →\n      u ≠ 0 →\n        u ^ 2 + v ^ 2 = 1 →\n          0 < QatlibQuantumMeasurement.Papers.OverlapTomo17.kappa η u ∧\n            QatlibQuantumMeasurement.Papers.OverlapTomo17.kappa η u < 1",
+          "note": "The admissible efficiency and splitter imply a positive blur precision."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo17.blur_integrable",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo17.CoherentProbe",
+          "statement": "theorem blur_integrable : ∀ {w : ℝ},\n  0 ≤ w →\n    ∀ {Q : ℂ → ℝ},\n      MeasureTheory.Integrable Q MeasureTheory.volume →\n        ∀ (c : ℂ), MeasureTheory.Integrable (fun α => Real.exp (-w * ‖α - c‖ ^ 2) * Q α) MeasureTheory.volume",
+          "note": "A nonnegative blur precision preserves integrability for every integrable signal, without any smoothness hypothesis on its Husimi density."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo17.no_click_eq11",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo17.CoherentProbe",
+          "statement": "theorem no_click_eq11 : ∀ {η u v : ℝ},\n  0 < η →\n    η < 1 →\n      u ≠ 0 →\n        u ^ 2 + v ^ 2 = 1 →\n          ∀ (Q : ℂ → ℝ) (β : ℂ),\n            QatlibQuantumMeasurement.Papers.OverlapTomo17.noClick η u v Q β =\n              (QatlibQuantumMeasurement.Papers.OverlapTomo17.kappa η u)⁻¹ *\n                QatlibQuantumMeasurement.Papers.OverlapTomo17.blur\n                  ((1 - QatlibQuantumMeasurement.Papers.OverlapTomo17.kappa η u) /\n                    QatlibQuantumMeasurement.Papers.OverlapTomo17.kappa η u)\n                  Q (-(v / u) • β)",
+          "note": "Eq. (11) as an equality of actual complex-plane integrals for a one-mode real splitter. An integrable signal is sufficient and the probe need not have real amplitude."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 4, paragraph after Eq. (11), and p. 9, Eq. (24)",
+      "statement": "For the same single-mode model and v≠0, choosing probe β=−uc/v gives the blurred signal at any complex center c by multiplying the single-detector no-click probability by κ.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OverlapTomo17.scan_center",
+          "module": "QatlibQuantumMeasurement.Papers.OverlapTomo17.CoherentProbe",
+          "statement": "theorem scan_center : ∀ {η u v : ℝ},\n  0 < η →\n    η < 1 →\n      u ≠ 0 →\n        v ≠ 0 →\n          u ^ 2 + v ^ 2 = 1 →\n            ∀ (Q : ℂ → ℝ) (c : ℂ),\n              QatlibQuantumMeasurement.Papers.OverlapTomo17.kappa η u *\n                  QatlibQuantumMeasurement.Papers.OverlapTomo17.noClick η u v Q (-(u / v) • c) =\n                QatlibQuantumMeasurement.Papers.OverlapTomo17.blur\n                  ((1 - QatlibQuantumMeasurement.Papers.OverlapTomo17.kappa η u) /\n                    QatlibQuantumMeasurement.Papers.OverlapTomo17.kappa η u)\n                  Q c",
+          "note": "With both splitter ports coupled, the coherent probe can center the blurred signal at any complex argument."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 3–6, Eqs. (1)–(8) and (12)–(22), and pp. 9–10, Eqs. (24)–(29)",
+      "statement": "Derive the multimode detector law from normal ordering and the full optical transformation, invert the multidimensional Weierstrass transform, and recover state or temporal overlap from sufficiently many finite settings with one on/off detector.",
+      "status": "open",
+      "gap": "The single-mode integral starts from Eq. (8). Operator ordering, general complex splitters, temporal mismatch, inverse transform, finite reconstruction settings and experimental data inference are open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48942261796 at candidate 2518d2d6f2dd6fdab11515304579a6e0432c5b79 passed Lean build, lint, axiom audit, ordinary consumers, proposal schema and compiled FQN/module checks, and Metadata publication artifact 16603728860. The fixed-source and exact signature comparison uses Lean commit e60929416fcc18e52c6812589d6c79d4825703ae."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "paper_id": "2205.11444v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2205.11444v1",
+    "sha256": "c55b82f41871ead2f02af053f2723f54e3d47b3ea787d57cf6e959db86847d89"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 2, joint blue-sideband rotations, Eqs. (3)–(4)",
+      "statement": "Conditioned on occupations k, independent ideal spin rotations through angles √(kⱼ+1) Ωⱼ t give a normalized joint law over bit strings. The all-down weight is the product of the squared cosines and belongs to [0,1].",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IonSideband22.spin_normalized",
+          "module": "QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse",
+          "statement": "theorem spin_normalized : ∀ {d : ℕ} (Ω : Fin d → ℝ) (t : ℝ) (k : Fin d → ℕ),\n  ∑ b, QatlibQuantumMeasurement.Papers.IonSideband22.amplitude Ω t k b ^ 2 = 1",
+          "note": "Squared amplitudes of all bit strings sum to one, without truncating the allowed occupations of any mode."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IonSideband22.down_weight",
+          "module": "QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse",
+          "statement": "theorem down_weight : ∀ {d : ℕ} (Ω : Fin d → ℝ) (t : ℝ) (k : Fin d → ℕ),\n  (QatlibQuantumMeasurement.Papers.IonSideband22.amplitude Ω t k fun x => false) ^ 2 =\n    QatlibQuantumMeasurement.Papers.IonSideband22.response Ω t k",
+          "note": "All-down projection removes every excited branch."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IonSideband22.response_range",
+          "module": "QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse",
+          "statement": "theorem response_range : ∀ {d : ℕ} (Ω : Fin d → ℝ) (t : ℝ) (k : Fin d → ℕ),\n  QatlibQuantumMeasurement.Papers.IonSideband22.response Ω t k ∈ Set.Icc 0 1",
+          "note": "The all-down conditional probability is between zero and one."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 2, Eq. (4)",
+      "statement": "For any normalized nonnegative joint Fock population and any finite number of addressed modes, the all-down marginal is the convergent infinite sum of population times the all-down response. At t=0 the probability is one.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IonSideband22.all_down",
+          "module": "QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse",
+          "statement": "theorem all_down : ∀ {d : ℕ} {P : (Fin d → ℕ) → ℝ},\n  (∀ (k : Fin d → ℕ), 0 ≤ P k) →\n    HasSum P 1 →\n      ∀ (Ω : Fin d → ℝ) (t : ℝ),\n        HasSum (fun k => P k * QatlibQuantumMeasurement.Papers.IonSideband22.response Ω t k)\n          (QatlibQuantumMeasurement.Papers.IonSideband22.spinLaw P Ω t fun x => false)",
+          "note": "The all-down probability in Eq. (4) is the sum of a convergent series over all occupations, for any normalized nonnegative population."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IonSideband22.zero_pulse",
+          "module": "QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse",
+          "statement": "theorem zero_pulse : ∀ {d : ℕ} {P : (Fin d → ℕ) → ℝ},\n  HasSum P 1 → ∀ (Ω : Fin d → ℝ), (QatlibQuantumMeasurement.Papers.IonSideband22.spinLaw P Ω 0 fun x => false) = 1",
+          "note": "At zero pulse duration every normalized initial occupation law gives the all-down outcome with certainty."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 2, discussion of finite kmax after Eqs. (6)–(7)",
+      "statement": "Uniformly in pulse time and calibrated couplings, discarding every Fock occupation outside a finite fitting set changes the all-down signal by at most the omitted joint population.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IonSideband22.cutoff_error",
+          "module": "QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse",
+          "statement": "theorem cutoff_error : ∀ {d : ℕ} {P : (Fin d → ℕ) → ℝ},\n  (∀ (k : Fin d → ℕ), 0 ≤ P k) →\n    HasSum P 1 →\n      ∀ (Ω : Fin d → ℝ) (t : ℝ) (S : Finset (Fin d → ℕ)),\n        |(QatlibQuantumMeasurement.Papers.IonSideband22.spinLaw P Ω t fun x => false) -\n              ∑ k ∈ S, P k * QatlibQuantumMeasurement.Papers.IonSideband22.response Ω t k| ≤\n          1 - ∑ k ∈ S, P k",
+          "note": "The absolute bias from discarding occupations outside any finite cutoff is at most the discarded population, uniformly in the pulse time."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF p. 2, different Rabi frequencies in Eq. (3) and fitting following Eq. (4)",
+      "statement": "At the degenerate equal-coupling boundary the two-mode curves of exchanged occupations coincide for all pulse times. A common-time all-down scan alone then fails to distinguish those populations.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.IonSideband22.swap_collision",
+          "module": "QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse",
+          "statement": "theorem swap_collision : ∀ (ω t : ℝ) (m n : ℕ),\n  (QatlibQuantumMeasurement.Papers.IonSideband22.response (fun x => ω) t fun j => if j = 0 then m else n) =\n    QatlibQuantumMeasurement.Papers.IonSideband22.response (fun x => ω) t fun j => if j = 0 then n else m",
+          "note": "Two equally driven modes cannot distinguish an exchanged pair of Fock populations using only the common-time all-down curve."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "PDF p. 2, Eqs. (3) and (5)–(7), and the supplementary reconstruction method",
+      "statement": "Derive the spin rotations from the full Hamiltonian, control decoherence, establish rank and statistical accuracy of population fitting for the experimental samples, and implement displaced-mode Fourier inversion.",
+      "status": "open",
+      "gap": "The proof begins with ideal mode-resolved Rabi amplitudes. Dynamics, decoherence, fitting identifiability at unequal frequencies, scan counts and density-matrix inversion are open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48942261796 at candidate 2518d2d6f2dd6fdab11515304579a6e0432c5b79 passed Lean build, lint, axiom audit, ordinary consumers, proposal schema and compiled FQN/module checks, and Metadata publication artifact 16603728860. The fixed-source and exact signature comparison uses Lean commit e60929416fcc18e52c6812589d6c79d4825703ae."
+  }
+}

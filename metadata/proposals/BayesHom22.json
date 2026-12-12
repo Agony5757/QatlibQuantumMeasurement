@@ -1,0 +1,84 @@
+{
+  "paper_id": "2202.03499v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2202.03499v1",
+    "sha256": "d03782d75775e12aefdd92688e3382c487059af2320237c14c1cb8aa95745b8b"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 3, Eqs. (1)–(3), generalized Bernoulli transformation",
+      "statement": "At finite cutoff the diagonal of the generalized loss transformation reduces to binomial photon counting, preserves total probability for efficiencies from zero through one, and gives back every coherence at perfect efficiency.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesHom22.diagonal_mix",
+          "module": "QatlibQuantumMeasurement.Papers.BayesHom22.Homodyne",
+          "statement": "theorem diagonal_mix : ∀ (N : ℕ) (η : ℝ) (ρ : QatlibQuantumMeasurement.Papers.BayesHom22.State),\n  0 ≤ η →\n    η ≤ 1 →\n      ∀ {m : ℕ},\n        m ≤ N →\n          QatlibQuantumMeasurement.Papers.BayesHom22.lossy N η ρ m m =\n            ∑ j ∈ Finset.range (N + 1), ↑(QatlibQuantumMeasurement.Papers.PhotonEffQST13.binKernel m j η) * ρ j j",
+          "note": "The square-root amplitude product on the diagonal becomes the photon-count kernel, with the shifted range padded by zeros."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesHom22.trace_preserved",
+          "module": "QatlibQuantumMeasurement.Papers.BayesHom22.Homodyne",
+          "statement": "theorem trace_preserved : ∀ (N : ℕ) (η : ℝ) (ρ : QatlibQuantumMeasurement.Papers.BayesHom22.State),\n  0 ≤ η →\n    η ≤ 1 →\n      ∑ m ∈ Finset.range (N + 1), QatlibQuantumMeasurement.Papers.BayesHom22.lossy N η ρ m m =\n        ∑ j ∈ Finset.range (N + 1), ρ j j",
+          "note": "Exchanging the two finite sums and using normalization of the counting kernel preserves trace at every cutoff."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesHom22.perfect_efficiency",
+          "module": "QatlibQuantumMeasurement.Papers.BayesHom22.Homodyne",
+          "statement": "theorem perfect_efficiency : ∀ (N : ℕ) (ρ : QatlibQuantumMeasurement.Papers.BayesHom22.State) (m n : ℕ),\n  QatlibQuantumMeasurement.Papers.BayesHom22.lossy N 1 ρ m n = ρ m n",
+          "note": "At unit efficiency the lost-photon sum has only its zero-loss term."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesHom22.loss_hermitian",
+          "module": "QatlibQuantumMeasurement.Papers.BayesHom22.Homodyne",
+          "statement": "theorem loss_hermitian : ∀ (N : ℕ) (η : ℝ) (ρ : QatlibQuantumMeasurement.Papers.BayesHom22.State),\n  (∀ (i j : ℕ), (starRingEnd ℂ) (ρ i j) = ρ j i) →\n    ∀ (m n : ℕ),\n      (starRingEnd ℂ) (QatlibQuantumMeasurement.Papers.BayesHom22.lossy N η ρ m n) =\n        QatlibQuantumMeasurement.Papers.BayesHom22.lossy N η ρ n m",
+          "note": "Real loss amplitudes and the symmetric truncation preserve conjugate symmetry entry by entry."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 3, Eq. (4) and the stated vacuum-variance convention",
+      "statement": "For a finite Fock expansion and calibrated phase, the lossy quadratic Born form is the phase-weighted Hermite expansion with the displayed Gaussian and factorial normalization. Hermitian input yields real values.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesHom22.wave_product",
+          "module": "QatlibQuantumMeasurement.Papers.BayesHom22.Homodyne",
+          "statement": "theorem wave_product : ∀ (x θ : ℝ) (m n : ℕ),\n  (starRingEnd ℂ) (QatlibQuantumMeasurement.Papers.BayesHom22.wave x θ m) *\n      QatlibQuantumMeasurement.Papers.BayesHom22.wave x θ n =\n    ↑(QatlibQuantumMeasurement.Papers.BayesHom22.hermite x m) *\n          ↑(QatlibQuantumMeasurement.Papers.BayesHom22.hermite x n) /\n        ↑√(Real.pi * ↑m.factorial * ↑n.factorial * 2 ^ (m + n)) *\n      Complex.exp (Complex.I * (↑n - ↑m) * ↑θ - ↑x ^ 2)",
+          "note": "The conjugated pair of oscillator waves contributes exp(i(n−m)θ − x²) and the combined square-root factor."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesHom22.homodyne_expansion",
+          "module": "QatlibQuantumMeasurement.Papers.BayesHom22.Homodyne",
+          "statement": "theorem homodyne_expansion : ∀ (N : ℕ) (η : ℝ) (ρ : QatlibQuantumMeasurement.Papers.BayesHom22.State) (x θ : ℝ),\n  QatlibQuantumMeasurement.Papers.BayesHom22.density N η ρ x θ =\n    ∑ m ∈ Finset.range (N + 1),\n      ∑ n ∈ Finset.range (N + 1),\n        QatlibQuantumMeasurement.Papers.BayesHom22.lossy N η ρ m n *\n          (↑(QatlibQuantumMeasurement.Papers.BayesHom22.hermite x m) *\n                ↑(QatlibQuantumMeasurement.Papers.BayesHom22.hermite x n) /\n              ↑√(Real.pi * ↑m.factorial * ↑n.factorial * 2 ^ (m + n)) *\n            Complex.exp (Complex.I * (↑n - ↑m) * ↑θ - ↑x ^ 2))",
+          "note": "Substituting each wave product into the lossy double sum gives the finite homodyne expression."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesHom22.density_real",
+          "module": "QatlibQuantumMeasurement.Papers.BayesHom22.Homodyne",
+          "statement": "theorem density_real : ∀ (N : ℕ) (η : ℝ) (ρ : QatlibQuantumMeasurement.Papers.BayesHom22.State),\n  (∀ (i j : ℕ), (starRingEnd ℂ) (ρ i j) = ρ j i) →\n    ∀ (x θ : ℝ),\n      (starRingEnd ℂ) (QatlibQuantumMeasurement.Papers.BayesHom22.density N η ρ x θ) =\n        QatlibQuantumMeasurement.Papers.BayesHom22.density N η ρ x θ",
+          "note": "Conjugating the finite Born expression and exchanging its two indices leaves it invariant for Hermitian inputs."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 3–11, Eqs. (5)–(6), Bures prior, posterior sampling and Section 3",
+      "statement": "Derive the heterodyne model and posterior sampler, bound truncation and finite-sample error, and verify the reported reconstruction efficiency, shot counts and scaling.",
+      "status": "open",
+      "gap": "The finite Fock waves and calibrated independent-loss transformation are the model inputs. Positivity and continuum normalization, heterodyne outcomes, cutoff error, posterior sampling and empirical fidelity scaling remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48942261796 at candidate 2518d2d6f2dd6fdab11515304579a6e0432c5b79 passed Lean build, lint, axiom audit, ordinary consumers, proposal schema and compiled FQN/module checks, and Metadata publication artifact 16603728860. The fixed-source and exact signature comparison uses Lean commit e60929416fcc18e52c6812589d6c79d4825703ae."
+  }
+}
