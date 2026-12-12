@@ -292,6 +292,7 @@ public import QatlibQuantumMeasurement.Papers.Quadeer18.Quadratic
 public import QatlibQuantumMeasurement.Papers.QuantCVQST17.ContinuousVariableTomography
 public import QatlibQuantumMeasurement.Papers.QuantSmooth07.QuantumSmoothing
 public import QatlibQuantumMeasurement.Papers.QuantumChernoff.Scalar
+public import QatlibQuantumMeasurement.Papers.QutritOpt21.OpticalSignals
 public import QatlibQuantumMeasurement.Papers.RandMeas18.TwoDesignPurity
 public import QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit
 public import QatlibQuantumMeasurement.Papers.RankModel12.RankModelSelection
