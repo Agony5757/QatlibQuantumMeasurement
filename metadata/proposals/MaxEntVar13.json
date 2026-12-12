@@ -43,10 +43,53 @@
     {
       "id": "c002",
       "locator": "p. 4, Sec. IV, Eq. (29); compare Eqs. (21)-(22) on p. 3",
-      "statement": "Let d = dim(H), let P_1,...,P_d be orthonormal rank-one projectors with rho = sum_i c_i P_i, and let I subset {1,...,d}, |I| = m < d, index the measured projectors with noiseless data f_i = tr(P_i rho). Then problem (29), minimize max_{i not in I} c_i subject to sum_{i not in I} c_i = 1 - sum_{i in I} f_i and c_i >= 0, has the unique solution c_i = (1 - sum_{j in I} f_j)/(d - m) for every i not in I; hence rho_VQTinf = sum_{i in I} f_i P_i + [(1 - sum_{j in I} f_j)/(d - m)] sum_{i not in I} P_i equals the MaxEnt estimate rho_ME of Eq. (22). Scope: Finite dimension d; {P_i} is an orthonormal set of rank-one projectors known to diagonalize the true rho (the eigenbasis is assumed known); m < d; ideal noiseless data with f_i >= 0 and sum_{i in I} f_i <= 1; positivity c_i >= 0. The authors restrict the equivalence to this eigenbasis, noise-free case (text after Eq. (30)) and treat general POVMs and noise only numerically.",
-      "status": "open",
-      "gap": "Matrix-level assembly relating the noiseless eigenbasis solution of Eq. (29) to the MaxEnt estimate in Eq. (22) remains open. The noisy or noncommuting comparison remains a separate obligation.",
-      "lean": []
+      "statement": "Consider a known orthonormal rank-one eigenbasis P_i in finite dimension d, with at least one unmeasured index and noiseless data f_i ≥ 0 for i in the measured set I, summing to at most one. Among nonnegative normalized coefficients matching the data, the maximum unmeasured coefficient in Eq. (29) is uniquely minimized by the completion that assigns (1−Σ_{i∈I} f_i)/(d−|I|) to each unmeasured index. In this fixed eigenbasis the same completion uniquely maximizes entropy, with zero coefficients and zero residual mass included. Its assembled positive semidefinite trace-one matrix is the measured weighted sum plus the uniform coefficient times the sum of the unmeasured projectors, as in Eq. (22). The matching trace moments recover the prescribed data.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MaxEntVar13.eq22_feasible",
+          "module": "QatlibQuantumMeasurement.Papers.MaxEntVar13.EigenbasisVQT",
+          "statement": "theorem eq22_feasible : ∀ {d : ℕ} (I : Finset (Fin d)),\n  Iᶜ.Nonempty →\n    ∀ (f : Fin d → ℝ),\n      (∀ i ∈ I, 0 ≤ f i) →\n        ∑ i ∈ I, f i ≤ 1 →\n          QatlibQuantumMeasurement.Papers.MaxEntVar13.FitsEigenData I f\n            (QatlibQuantumMeasurement.Papers.MaxEntVar13.eq22Coeffs I f)",
+          "note": "The uniform completion is feasible even when measured coefficients or\nthe residual mass vanish."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MaxEntVar13.eq29_unique",
+          "module": "QatlibQuantumMeasurement.Papers.MaxEntVar13.EigenbasisVQT",
+          "statement": "theorem eq29_unique : ∀ {d : ℕ} (I : Finset (Fin d)) (hI : Iᶜ.Nonempty) (f c : Fin d → ℝ),\n  QatlibQuantumMeasurement.Papers.MaxEntVar13.FitsEigenData I f c →\n    Iᶜ.sup' hI (QatlibQuantumMeasurement.Papers.MaxEntVar13.eq22Coeffs I f) ≤ Iᶜ.sup' hI c ∧\n      (Iᶜ.sup' hI c ≤ Iᶜ.sup' hI (QatlibQuantumMeasurement.Papers.MaxEntVar13.eq22Coeffs I f) →\n        c = QatlibQuantumMeasurement.Papers.MaxEntVar13.eq22Coeffs I f)",
+          "note": "Eq. (29) has minimum equal to the residual mean, and every feasible\ncoefficient vector attaining that value equals Eq. (22)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MaxEntVar13.eq22_entropy",
+          "module": "QatlibQuantumMeasurement.Papers.MaxEntVar13.EigenbasisVQT",
+          "statement": "theorem eq22_entropy : ∀ {d : ℕ} (I : Finset (Fin d)),\n  Iᶜ.Nonempty →\n    ∀ (f c : Fin d → ℝ),\n      QatlibQuantumMeasurement.Papers.MaxEntVar13.FitsEigenData I f c →\n        QatlibQuantumMeasurement.Papers.MaxEntVar13.entropy c ≤\n            QatlibQuantumMeasurement.Papers.MaxEntVar13.entropy\n              (QatlibQuantumMeasurement.Papers.MaxEntVar13.eq22Coeffs I f) ∧\n          (QatlibQuantumMeasurement.Papers.MaxEntVar13.entropy\n                (QatlibQuantumMeasurement.Papers.MaxEntVar13.eq22Coeffs I f) ≤\n              QatlibQuantumMeasurement.Papers.MaxEntVar13.entropy c →\n            c = QatlibQuantumMeasurement.Papers.MaxEntVar13.eq22Coeffs I f)",
+          "note": "In the fixed eigenbasis the diagonal von Neumann entropy is uniquely\nmaximized by Eq. (22), including at the boundary of the probability simplex."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MaxEntVar13.eq22_matrix",
+          "module": "QatlibQuantumMeasurement.Papers.MaxEntVar13.EigenbasisVQT",
+          "statement": "theorem eq22_matrix : ∀ {d : ℕ} (P : Fin d → Matrix (Fin d) (Fin d) ℂ) (I : Finset (Fin d)) (f : Fin d → ℝ),\n  (QatlibQuantumMeasurement.Papers.MaxEntVar13.eigenDensity P\n        (QatlibQuantumMeasurement.Papers.MaxEntVar13.eq22Coeffs I f)).mat =\n    ∑ i ∈ I, ↑(f i) • P i + ↑(QatlibQuantumMeasurement.Papers.MaxEntVar13.residualMean I f) • ∑ i ∈ Iᶜ, P i",
+          "note": "The density matrix of Eq. (22) is the measured weighted sum plus the\nuniform residual coefficient times the sum of the unmeasured projectors."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MaxEntVar13.eigen_state",
+          "module": "QatlibQuantumMeasurement.Papers.MaxEntVar13.EigenbasisVQT",
+          "statement": "theorem eigen_state : ∀ {d : ℕ} (P : Fin d → Matrix (Fin d) (Fin d) ℂ) (c : Fin d → ℝ),\n  (∀ (i : Fin d), (P i).PosSemidef) →\n    (∀ (i : Fin d), (P i).trace = 1) →\n      (∀ (i : Fin d), 0 ≤ c i) → ∑ i, c i = 1 → (QatlibQuantumMeasurement.Papers.MaxEntVar13.eigenDensity P c).IsState",
+          "note": "Nonnegative normalized coefficients of positive trace-one eigenprojectors\nassemble to a density matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MaxEntVar13.eigen_expect",
+          "module": "QatlibQuantumMeasurement.Papers.MaxEntVar13.EigenbasisVQT",
+          "statement": "theorem eigen_expect : ∀ {d : ℕ} (P : Fin d → Matrix (Fin d) (Fin d) ℂ) (c : Fin d → ℝ),\n  (∀ (i j : Fin d), (P i * P j).trace = if i = j then 1 else 0) →\n    ∀ (i : Fin d),\n      QatlibQuantumMeasurement.Papers.MaxEntVar13.vqtExpectation (P i)\n          (QatlibQuantumMeasurement.Papers.MaxEntVar13.eigenDensity P c) =\n        c i",
+          "note": "Trace-orthonormal eigenprojectors read back their actual assembled\ncoefficients, as in Eq. (15)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MaxEntVar13.same_eigen_state",
+          "module": "QatlibQuantumMeasurement.Papers.MaxEntVar13.EigenbasisVQT",
+          "statement": "theorem same_eigen_state : ∀ {d : ℕ} (P : Fin d → Matrix (Fin d) (Fin d) ℂ) (I : Finset (Fin d)) (hI : Iᶜ.Nonempty) (f c q : Fin d → ℝ),\n  QatlibQuantumMeasurement.Papers.MaxEntVar13.FitsEigenData I f c →\n    QatlibQuantumMeasurement.Papers.MaxEntVar13.FitsEigenData I f q →\n      Iᶜ.sup' hI c ≤ Iᶜ.sup' hI (QatlibQuantumMeasurement.Papers.MaxEntVar13.eq22Coeffs I f) →\n        QatlibQuantumMeasurement.Papers.MaxEntVar13.entropy\n              (QatlibQuantumMeasurement.Papers.MaxEntVar13.eq22Coeffs I f) ≤\n            QatlibQuantumMeasurement.Papers.MaxEntVar13.entropy q →\n          QatlibQuantumMeasurement.Papers.MaxEntVar13.eigenDensity P c =\n            QatlibQuantumMeasurement.Papers.MaxEntVar13.eigenDensity P q",
+          "note": "The unique minimax and maximum-entropy coefficient assignments produce\nthe same actual matrix in the given eigenbasis."
+        }
+      ]
     },
     {
       "id": "c003",
@@ -233,7 +276,7 @@
     }
   ],
   "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions Verify 48912041742 at candidate 32f3c5eeff4090ae561c10941e61a5208cfbc24d passed Lean build, lint, axiom audit, ordinary consumers (including Wave 10 and source follow-up applications), proposal schema and compiled FQN/module checks, and Metadata publication artifact 16589238133. The fixed-source and exact signature comparison uses Lean commit 5afac6bb4977b2a9c74de2f22ffd76c197c91299."
+    "status": "not_run",
+    "evidence": "The original fixed-source review and Wave09C01Consumer were checked on Lean commit 8108a738c083daaec85b5e35c8c63d1f7e0e09d1. Local lint, scoped build, axiom audit, MaxEntEpigraphConsumer and pinned compiled declaration export passed on Lean commit 7fa230e5bc69359d5f66b325afaf6affc5cf6032. Candidate and main GitHub Actions Verify remain pending. The Eq. (29) follow-up passed local build, lint, scoped axiom audit, MaxEntEigenbasisConsumer and checked compiled export on Lean commit d0e8295d68c45dc161da8fb2ffe21362478bbb3d."
   }
 }
