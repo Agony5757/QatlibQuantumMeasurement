@@ -376,6 +376,7 @@ public import QatlibQuantumMeasurement.Papers.Toth10.PauliCounts
 public import QatlibQuantumMeasurement.Papers.TransportQST25.Inversion
 public import QatlibQuantumMeasurement.Papers.TrustCV19.FockTailBounds
 public import QatlibQuantumMeasurement.Papers.TwoModeGauss08.TwoModeGaussian
+public import QatlibQuantumMeasurement.Papers.UDStability23.SecantGain
 public import QatlibQuantumMeasurement.Papers.UltPrecQST18.PrecisionBounds
 public import QatlibQuantumMeasurement.Papers.VarQST10.RelaxedSDP
 public import QatlibQuantumMeasurement.Papers.VarQST10.VariationalQST
