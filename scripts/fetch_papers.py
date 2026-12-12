@@ -103,9 +103,21 @@ def roster(wave=None, batch=None):
             raise ValueError(f"{paper_id}: duplicate Paper or arXiv work")
         ids.add(paper_id)
         works.add(work)
+        prior_frozen = source.get("prior_frozen_sha256")
+        recompiled_note = source.get("recompiled_note")
+        if prior_frozen is not None:
+            if not re.fullmatch(SHA256, prior_frozen) or not (
+                isinstance(recompiled_note, str) and recompiled_note.strip()
+            ):
+                raise ValueError(f"{paper_id}: prior_frozen_sha256 requires a valid SHA-256 and recompiled_note")
+            frozen_digest = prior_frozen
+        else:
+            if recompiled_note is not None:
+                raise ValueError(f"{paper_id}: recompiled_note requires prior_frozen_sha256")
+            frozen_digest = digest
         frozen = admitted.get(work)
         if frozen is None or (frozen["arxiv_work_id"], frozen["version"], frozen["source_sha256"]) != (
-            work, edition, digest
+            work, edition, frozen_digest
         ):
             raise ValueError(f"{paper_id}: source does not match the admitted C01 work")
         if frozen["title"] != paper.get("catalogue_title", paper["title"]):

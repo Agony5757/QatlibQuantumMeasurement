@@ -1,0 +1,120 @@
+{
+  "paper_id": "2305.01078v2",
+  "source": {
+    "url": "https://arxiv.org/abs/2305.01078v2",
+    "sha256": "b3e8fc89278c28375399ac1458efef9001f093b52168ffdb518382bd8dbb4093"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 2–5, Sec. II & Sec. III A, Eqs. (5)–(7), (11)–(12), (14)–(15), and (22)",
+      "statement": "Under effective depolarizing strength f, the inverted shadow channel satisfies M_f^{-1}(M_f(ρ)) = ρ with noiseless limit f = 1/(d+1) (Eqs. 5–7), yielding unit-trace shadow snapshots and exact real infidelity loss L_f = 1 + (1 - 1/f)/d - (1/f) avg_i |⟨φ_i|ψ⟩|² (Eqs. 11–12); importance sampling expresses overlaps as expectations over |ψ(s)|² (Eq. 14); and the parameter gradient satisfies ∇L_f = (1/((d+1)f)) ∇L_0 (Eqs. 15 & 22) so unmitigated training preserves the exact noiseless gradient direction while incurring a strictly positive loss offset (d-1)(1-(d+1)f)/d whenever L_f = 0.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+          "fqn": "QatlibQuantumMeasurement.Papers.NeuralShadow24.depolChannel_inv",
+          "statement": "theorem depolChannel_inv : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {f : ℂ},\n  f ≠ 0 →\n    ↑(Fintype.card ι) ≠ 0 →\n      ∀ (ρ : Matrix ι ι ℂ),\n        QatlibQuantumMeasurement.Papers.NeuralShadow24.depolChannel f⁻¹\n            (QatlibQuantumMeasurement.Papers.NeuralShadow24.depolChannel f ρ) =\n          ρ",
+          "note": "Eq. (5): exact inverse M_f^{-1}(M_f(ρ)) = ρ of the depolarizing channel."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+          "fqn": "QatlibQuantumMeasurement.Papers.NeuralShadow24.depolStrength_identity",
+          "statement": "theorem depolStrength_identity : ∀ {d : ℝ}, 1 < d → QatlibQuantumMeasurement.Papers.NeuralShadow24.depolStrength d d = 1 / (d + 1)",
+          "note": "Eq. (7): noiseless identity channel gives depolarizing strength 1/(d+1)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+          "fqn": "QatlibQuantumMeasurement.Papers.NeuralShadow24.noisyShadow_noiseless_eq6",
+          "statement": "theorem noisyShadow_noiseless_eq6 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι],\n  ↑(Fintype.card ι) ≠ 0 →\n    ∀ (φ : ι → ℂ),\n      QatlibQuantumMeasurement.Papers.NeuralShadow24.noisyShadow (1 / (↑(Fintype.card ι) + 1)) φ =\n        (↑(Fintype.card ι) + 1) • QatlibQuantumMeasurement.Papers.NeuralShadow24.ketBra φ - 1",
+          "note": "Eq. (6): noiseless shadow snapshot simplifies to (d+1)|φ⟩⟨φ| - I."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+          "fqn": "QatlibQuantumMeasurement.Papers.NeuralShadow24.noisyShadow_trace",
+          "statement": "theorem noisyShadow_trace : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι],\n  ↑(Fintype.card ι) ≠ 0 →\n    ∀ (f : ℂ) (φ : ι → ℂ),\n      QatlibQuantumMeasurement.Papers.NeuralShadow24.ketInner φ φ = 1 →\n        (QatlibQuantumMeasurement.Papers.NeuralShadow24.noisyShadow f φ).trace = 1",
+          "note": "Unit trace Tr(ρ̂_f(φ)) = 1 for every unit vector φ."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+          "fqn": "QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowInfidelity_eq11",
+          "statement": "theorem shadowInfidelity_eq11 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {N : ℕ},\n  N ≠ 0 →\n    ∀ (f : ℝ) (ψ : ι → ℂ),\n      QatlibQuantumMeasurement.Papers.NeuralShadow24.ketInner ψ ψ = 1 →\n        ∀ (φ : Fin N → ι → ℂ),\n          QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowInfidelityMatrix (↑f) ψ φ =\n            ↑(QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal (↑(Fintype.card ι)) f\n                ((↑N)⁻¹ * ∑ i, ‖QatlibQuantumMeasurement.Papers.NeuralShadow24.ketInner (φ i) ψ‖ ^ 2))",
+          "note": "Eq. (11): matrix shadow infidelity reduces exactly to shadowLossReal."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+          "fqn": "QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLoss_noiseless_eq12",
+          "statement": "theorem shadowLoss_noiseless_eq12 : ∀ {d : ℝ},\n  d ≠ 0 →\n    ∀ (avgOverlapSq : ℝ),\n      QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d (1 / (d + 1)) avgOverlapSq =\n        2 - (d + 1) * avgOverlapSq",
+          "note": "Eq. (12): noiseless shadow loss equals 2 - (d+1) avg |⟨φ_i|ψ⟩|²."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+          "fqn": "QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLoss_affine_relation_eq22",
+          "statement": "theorem shadowLoss_affine_relation_eq22 : ∀ {d f : ℝ},\n  d ≠ 0 →\n    d + 1 ≠ 0 →\n      f ≠ 0 →\n        ∀ (avgOverlapSq : ℝ),\n          QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d f avgOverlapSq =\n            QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d (1 / (d + 1)) avgOverlapSq / ((d + 1) * f) +\n              ((d ^ 2 - 1) * f - d + 1) / (d * (d + 1) * f)",
+          "note": "Eq. (22): exact affine relation between noisy loss L_f and noiseless loss L_0."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+          "fqn": "QatlibQuantumMeasurement.Papers.NeuralShadow24.unmitigated_loss_positive_offset",
+          "statement": "theorem unmitigated_loss_positive_offset : ∀ {d f avgOverlapSq : ℝ},\n  1 < d →\n    0 < f →\n      f < 1 / (d + 1) →\n        QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d f avgOverlapSq = 0 →\n          QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d (1 / (d + 1)) avgOverlapSq =\n              (d - 1) * (1 - (d + 1) * f) / d ∧\n            0 < QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d (1 / (d + 1)) avgOverlapSq",
+          "note": "Sec. III A: strictly positive unmitigated noiseless loss offset (d-1)(1-(d+1)f)/d when L_f = 0."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+          "fqn": "QatlibQuantumMeasurement.Papers.NeuralShadow24.overlap_importance_sampling_eq14",
+          "statement": "theorem overlap_importance_sampling_eq14 : ∀ {ι : Type u_1} [inst : Fintype ι] (φ ψ : ι → ℂ),\n  (∀ (s : ι), ψ s ≠ 0) →\n    QatlibQuantumMeasurement.Papers.NeuralShadow24.ketInner φ ψ = ∑ s, star (φ s) / star (ψ s) * ↑(‖ψ s‖ ^ 2)",
+          "note": "Eq. (14): exact importance-sampling representation of ⟨φ|ψ⟩ over |ψ(s)|²."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+          "fqn": "QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLoss_grad_eq15_and_direction_invariant",
+          "statement": "theorem shadowLoss_grad_eq15_and_direction_invariant : ∀ {ι : Type u_1} [inst : Fintype ι] {N : ℕ},\n  N ≠ 0 →\n    ∀ {d f : ℝ},\n      d + 1 ≠ 0 →\n        f ≠ 0 →\n          ∀ (ψ ψ' : ℝ → ι → ℂ) (lam0 : ℝ),\n            (∀ (s : ι), HasDerivAt (fun x => ψ x s) (ψ' lam0 s) lam0) →\n              (∀ (s : ι), ψ lam0 s ≠ 0) →\n                ∀ (φ : Fin N → ι → ℂ),\n                  have D := fun s => ψ' lam0 s / ψ lam0 s;\n                  have p := fun s => ↑(‖ψ lam0 s‖ ^ 2);\n                  have gradE :=\n                    -(2 / (↑N * f)) *\n                      ∑ i, ((∑ s, star (φ i s) / star (ψ lam0 s) * D s * p s) * ∑ s, φ i s / ψ lam0 s * p s).re;\n                  have gradI :=\n                    -(2 * (d + 1) / ↑N) *\n                      ∑ i, ((∑ s, star (φ i s) / star (ψ lam0 s) * D s * p s) * ∑ s, φ i s / ψ lam0 s * p s).re;\n                  HasDerivAt\n                      (fun x =>\n                        QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d f\n                          ((↑N)⁻¹ * ∑ i, ‖QatlibQuantumMeasurement.Papers.NeuralShadow24.ketInner (φ i) (ψ x)‖ ^ 2))\n                      gradE lam0 ∧\n                    HasDerivAt\n                        (fun x =>\n                          QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d (1 / (d + 1))\n                            ((↑N)⁻¹ * ∑ i, ‖QatlibQuantumMeasurement.Papers.NeuralShadow24.ketInner (φ i) (ψ x)‖ ^ 2))\n                        gradI lam0 ∧\n                      gradE = gradI / ((d + 1) * f)",
+          "note": "Eqs. (15) & (22): exact derivative ∂L_f/∂λ and noise-invariant gradient direction."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 5–6, Sec. III A Eq. (23) and Sec. III B (GHZ phase blind spot)",
+      "statement": "For n-qubit product amplitude damping with excited-state survival probability p, the single-qubit channel is trace-preserving with diagonal survival (1, p), yielding exact average channel fidelity F_E = (1+p)^n and effective depolarizing strength f_n(p) = ((1+p)^n - 1)/(4^n - 1) (Eq. 23); moreover, for phase-GHZ states (|0...0⟩ + e^{iθ}|1...1⟩)/√2, every tensor-product Pauli observable containing at least one I or Z factor has expectation completely independent of the relative phase θ.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+          "fqn": "QatlibQuantumMeasurement.Papers.NeuralShadow24.ad1Channel_trace_and_diag",
+          "statement": "theorem ad1Channel_trace_and_diag : ∀ (p : ℝ) (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n  (QatlibQuantumMeasurement.Papers.NeuralShadow24.ad1Channel p ρ).trace = ρ.trace ∧\n    QatlibQuantumMeasurement.Papers.NeuralShadow24.ad1Channel p !![1, 0; 0, 0] 0 0 = 1 ∧\n      QatlibQuantumMeasurement.Papers.NeuralShadow24.ad1Channel p !![0, 0; 0, 1] 1 1 = ↑p",
+          "note": "Single-qubit amplitude damping preserves trace and maps |0⟩⟨0| ↦ 1, |1⟩⟨1| ↦ p."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+          "fqn": "QatlibQuantumMeasurement.Papers.NeuralShadow24.adN_fid_and_depolStrength_eq23",
+          "statement": "theorem adN_fid_and_depolStrength_eq23 : ∀ (n : ℕ) (p : ℝ),\n  have ad1Diag := fun b => if b = 0 then 1 else p;\n  ∑ s, ∏ k, ad1Diag (s k) = (1 + p) ^ n ∧\n    QatlibQuantumMeasurement.Papers.NeuralShadow24.depolStrength (2 ^ n) ((1 + p) ^ n) =\n        ((1 + p) ^ n - 1) / (2 ^ (2 * n) - 1) ∧\n      (1 ≤ n →\n        0 < p →\n          p < 1 →\n            0 < QatlibQuantumMeasurement.Papers.NeuralShadow24.depolStrength (2 ^ n) ((1 + p) ^ n) ∧\n              QatlibQuantumMeasurement.Papers.NeuralShadow24.depolStrength (2 ^ n) ((1 + p) ^ n) < 1 / (2 ^ n + 1))",
+          "note": "Eq. (23): n-qubit amplitude damping fidelity (1+p)^n and depolarizing strength ((1+p)^n - 1)/(4^n - 1)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+          "fqn": "QatlibQuantumMeasurement.Papers.NeuralShadow24.phaseGHZ_blind_to_non_full_XY_pauli",
+          "statement": "theorem phaseGHZ_blind_to_non_full_XY_pauli : ∀ {n : ℕ} (a : Fin n → Fin 4),\n  (∃ k, a k = 0 ∨ a k = 3) →\n    ∀ (θ₁ θ₂ : ℝ),\n      have P := Matrix.of fun r c => ∏ k, QatlibQuantumMeasurement.Papers.NeuralShadow24.pauliMat (a k) (r k) (c k);\n      ∑ r,\n          ∑ c,\n            star (QatlibQuantumMeasurement.Papers.NeuralShadow24.phaseGHZ n θ₁ r) * P r c *\n              QatlibQuantumMeasurement.Papers.NeuralShadow24.phaseGHZ n θ₁ c =\n        ∑ r,\n          ∑ c,\n            star (QatlibQuantumMeasurement.Papers.NeuralShadow24.phaseGHZ n θ₂ r) * P r c *\n              QatlibQuantumMeasurement.Papers.NeuralShadow24.phaseGHZ n θ₂ c",
+          "note": "Sec. III B: any n-qubit Pauli containing I or Z is blind to the GHZ relative phase θ."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 2–4, Sec. II A–C, Eqs. (8)–(9), (13), and (16)",
+      "statement": "Random Clifford 2-design twirling reduces arbitrary CPTP measurement noise E to a depolarizing channel with strength f = (F_E - 1)/(d² - 1) (Eqs. 8–9), finite-sample classical shadow estimation achieves sample-efficient fidelity concentration (Eq. 13), and RBM stochastic optimization converges to high-fidelity reconstructions.",
+      "status": "open",
+      "gap": "Clifford 2-design channel twirling (Eqs. 8–9), finite-sample classical shadow variance/concentration bounds (Eq. 13), and RBM optimization convergence remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "Candidate Verify run 49032504620 (artifact 16642487275) and inventory-receipt run 49032504576 passed on candidate commit 1e23db5cd1f162079040882901478e1318915b5c (Lean evidence snapshot c4f4861c437a9b585f66ae35bc0c45d597372a58)."
+  }
+}

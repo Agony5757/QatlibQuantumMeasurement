@@ -4168,6 +4168,374 @@
     "statement": "theorem total_bornProb_eq_one : ∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] (E : ι → Matrix (Fin d) (Fin d) ℂ),\n  ∑ i, E i = 1 →\n    ∀ (rho : Matrix (Fin d) (Fin d) ℂ),\n      rho.trace = 1 → ∑ i, QatlibQuantumMeasurement.Papers.AuxHilbert19.bornProb E rho i = 1",
     "statement_sha256": "28e3bbef87196dd61ca761b2c49dff405b3502fb7229b40e844916613c989b13"
   },
+  "QatlibQuantumMeasurement.Papers.AuxSystem25.alg1_mask_eq_physical_and_eqB15": {
+    "file": "QatlibQuantumMeasurement/Papers/AuxSystem25/AuxCorrelatedTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography",
+    "note": "**Algorithm 1 Equivalence & Eq. (B15) Symmetry Identity (Sec. III A Eqs. 19–21 & App. B.8–9)**:\nfor any symmetric binary Gate Matrix `G`:\n1. `physicalNegMask G i j = alg1MaskF1 G i j + alg1MaskF2 G i j` bit-for-bit;\n2. Eq. (B15): `∑ c ∈ R, ∑ r ∈ R, G r c = ∑ r ∈ R, G r r` for every row subset `R`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AuxSystem25"
+      }
+    ],
+    "statement": "theorem alg1_mask_eq_physical_and_eqB15 : ∀ {n nf : ℕ} (G : Fin n → Fin n → Fin nf → ZMod 2),\n  (∀ (r c : Fin n), G r c = G c r) →\n    (∀ (i j : Fin n → ZMod 2),\n        QatlibQuantumMeasurement.Papers.AuxSystem25.physicalNegMask G i j =\n          QatlibQuantumMeasurement.Papers.AuxSystem25.alg1MaskF1 G i j +\n            QatlibQuantumMeasurement.Papers.AuxSystem25.alg1MaskF2 G i j) ∧\n      ∀ (R : Finset (Fin n)), ∑ c ∈ R, ∑ r ∈ R, G r c = ∑ r ∈ R, G r r",
+    "statement_sha256": "790a9e5446c60cf8d3358b8d1acb3489cddb39cac74520bf0ec5f9e5948fe199"
+  },
+  "QatlibQuantumMeasurement.Papers.AuxSystem25.appendix_A_conditional_estimator_bias_and_variance": {
+    "file": "QatlibQuantumMeasurement/Papers/AuxSystem25/AuxCorrelatedTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography",
+    "note": "**Appendix A (Eqs. A1–A11) & Eq. (6) — Conditional vs Direct Frequency Estimator**:\nfor `P₁ = 1/4 + α/2`, `P₂ = 1/4 - α/2` (`P₁ + P₂ = 1/2`), conditional probability `P₁' = 1/2 + α`,\nand `N ≥ 1` shots (`N_α ∼ Bin(N, 1/2)` and `N₁ | N_α ∼ Bin(N_α, P₁')`):\n1. **Exact conditional expectation (Eq. A7)**: for `N_α ≥ 1`, `E[N₁/N_α - 1/2 | N_α] = α`;\n2. **Exact marginal expectation (Eq. A8)**: setting `α̂ = 0` when `N_α = 0` yields exact bias\n   `E[α̂] = (1 - (1/2)^N) α`;\n3. **Exact conditional variance (Eq. A9)**: for `N_α ≥ 1`,\n   `Var(N₁/N_α - 1/2 | N_α) = (1/4 - α²) / N_α`;\n4. **Variance dominance (Eq. 6 vs Eq. A3)**: for `|α| ≤ 1/2` and `N > 0`,\n   `(1 - 4α²) / (2N) ≤ (1 - 2α²) / (2N) ≤ 1 / (2N)`, with strict inequality whenever `α ≠ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AuxSystem25"
+      }
+    ],
+    "statement": "theorem appendix_A_conditional_estimator_bias_and_variance : ∀ (N : ℕ) (α : ℝ),\n  (∀ (nα : ℕ),\n      0 < nα →\n        ∑ k ∈ Finset.range (nα + 1),\n            (↑k / ↑nα - 1 / 2) * QatlibQuantumMeasurement.Papers.AuxSystem25.binomPMF nα (1 / 2 + α) k =\n          α) ∧\n    ∑ nα ∈ Finset.range (N + 1),\n          (if nα = 0 then 0 else α) * QatlibQuantumMeasurement.Papers.AuxSystem25.binomPMF N (1 / 2) nα =\n        (1 - (1 / 2) ^ N) * α ∧\n      (∀ (nα : ℕ),\n          0 < nα →\n            ∑ k ∈ Finset.range (nα + 1),\n                (↑k / ↑nα - 1 / 2 - α) ^ 2 * QatlibQuantumMeasurement.Papers.AuxSystem25.binomPMF nα (1 / 2 + α) k =\n              (1 / 4 - α ^ 2) / ↑nα) ∧\n        ∀ (M : ℝ),\n          0 < M → (1 - 4 * α ^ 2) / (2 * M) ≤ (1 - 2 * α ^ 2) / (2 * M) ∧ (1 - 2 * α ^ 2) / (2 * M) ≤ 1 / (2 * M)",
+    "statement_sha256": "c9ec83dfbae410c8acbdf42a49b3c7724ca975c5854ab37147a0a68601857bc8"
+  },
+  "QatlibQuantumMeasurement.Papers.AuxSystem25.condition_I_balanced_counts": {
+    "file": "QatlibQuantumMeasurement/Papers/AuxSystem25/AuxCorrelatedTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography",
+    "note": "**Appendix B Condition I (Eqs. B6–B8, pp. 29–30)**:\nif `a ≠ 0` (Single Control active) and `u ≠ 0` (Phase Control active), then `L(q, f)` takes each\nof the four values `1, -1, i, -i` on **exact** equal counts `2^(n + n_f - 2)` (`4 · n_v = 2^(n + n_f)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AuxSystem25"
+      }
+    ],
+    "statement": "theorem condition_I_balanced_counts : ∀ {n nf : ℕ} {a : Fin n → ZMod 2} {b u : Fin nf → ZMod 2},\n  a ≠ 0 →\n    u ≠ 0 →\n      ∀ (v : ℂ),\n        v = 1 ∨ v = -1 ∨ v = Complex.I ∨ v = -Complex.I →\n          4 * {p | QatlibQuantumMeasurement.Papers.AuxSystem25.phaseEval a b u p.1 p.2 = v}.card = 2 ^ (n + nf)",
+    "statement_sha256": "3657207d6551d931dee7d4b7dd0f84f26bb55fcef781ff14aef836fc0578eaae"
+  },
+  "QatlibQuantumMeasurement.Papers.AuxSystem25.conditions_II_III_self_retaining_cancellation": {
+    "file": "QatlibQuantumMeasurement/Papers/AuxSystem25/AuxCorrelatedTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography",
+    "note": "**Appendix B Conditions II & III / Negative Judgment Condition (Eqs. B9–B10, pp. 30–33)**:\nfor any two columns `L₁ = phaseEval a₁ b₁ u₁` and `L₂ = phaseEval a₂ b₂ u₂` with `a₁, a₂ ≠ 0`,\nif either `a₁ ≠ a₂` (Condition II), or `a₁ = a₂ ∧ u₁ = u₂ ∧ b₁ ≠ b₂ ∧ b₁ + b₂ ≠ u₁` (Condition III\n/ Negative Judgment Condition), then:\n1. Selective summation over ANY fourth-root level set `{L₁ = v}` cancels `L₂` to exact `0`;\n2. The real parts `Re((α₁ + iβ₁) L₁)` and `Re((α₂ + iβ₂) L₂)` are strictly orthogonal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AuxSystem25"
+      }
+    ],
+    "statement": "theorem conditions_II_III_self_retaining_cancellation : ∀ {n nf : ℕ} {a₁ a₂ : Fin n → ZMod 2} {b₁ b₂ u₁ u₂ : Fin nf → ZMod 2},\n  a₁ ≠ 0 →\n    a₂ ≠ 0 →\n      a₁ ≠ a₂ ∨ a₁ = a₂ ∧ u₁ = u₂ ∧ b₁ ≠ b₂ ∧ b₁ + b₂ ≠ u₁ →\n        (∀ (v : ℂ),\n            v = 1 ∨ v = -1 ∨ v = Complex.I ∨ v = -Complex.I →\n              ∑ p with QatlibQuantumMeasurement.Papers.AuxSystem25.phaseEval a₁ b₁ u₁ p.1 p.2 = v,\n                  QatlibQuantumMeasurement.Papers.AuxSystem25.phaseEval a₂ b₂ u₂ p.1 p.2 =\n                0) ∧\n          ∀ (α₁ β₁ α₂ β₂ : ℝ),\n            ∑ p,\n                ((↑α₁ + ↑β₁ * Complex.I) * QatlibQuantumMeasurement.Papers.AuxSystem25.phaseEval a₁ b₁ u₁ p.1 p.2).re *\n                  ((↑α₂ + ↑β₂ * Complex.I) *\n                      QatlibQuantumMeasurement.Papers.AuxSystem25.phaseEval a₂ b₂ u₂ p.1 p.2).re =\n              0",
+    "statement_sha256": "6443226ad5a8914ff9e5e2a0f120b83768031a0eb0fd144362b7bb2ad6dcfb16"
+  },
+  "QatlibQuantumMeasurement.Papers.AuxSystem25.global_self_retaining_cancellation_and_purity_eq23": {
+    "file": "QatlibQuantumMeasurement/Papers/AuxSystem25/AuxCorrelatedTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography",
+    "note": "**Main Global Self-Retaining Cancellation Theorem (Appendix B, Eqs. 4–5, 23, B1–B17)**:\nfor ANY symmetric linearly independent binary Gate Matrix `G` (`IsLinearlyIndependentGateMatrix G`),\nand ANY off-diagonal parameters `(α, β)`:\n1. **Normalization**: `∑_{q,f} P(q, f) = 1`;\n2. **Global Self-Retaining Cancellation (Eq. 5)**: for every pair `(i, j)` with `i > j`, the four\n   selective sums over `L_{i,j}(q,f) ∈ {1, -1, -i, i}` equal **exact**\n   `1/4 + α_{ij}/2`, `1/4 - α_{ij}/2`, `1/4 + β_{ij}/2`, `1/4 - β_{ij}/2`;\n3. **Purity Sum-of-Squares Identity (Eq. 23)**:\n   `2^(n + n_f) ∑_{q,f} P(q, f)² - 1 = 2 ∑_{i > j} (α_{ij}² + β_{ij}²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AuxSystem25"
+      }
+    ],
+    "statement": "theorem global_self_retaining_cancellation_and_purity_eq23 : ∀ {n nf : ℕ} (G : Fin n → Fin n → Fin nf → ZMod 2),\n  QatlibQuantumMeasurement.Papers.AuxSystem25.IsLinearlyIndependentGateMatrix G →\n    ∀ (α β : (Fin n → ZMod 2) → (Fin n → ZMod 2) → ℝ),\n      have pairs :=\n        {p |\n          QatlibQuantumMeasurement.Papers.AuxSystem25.bitsToNat p.2 <\n            QatlibQuantumMeasurement.Papers.AuxSystem25.bitsToNat p.1};\n      ∑ p, QatlibQuantumMeasurement.Papers.AuxSystem25.acqstProb G α β p.1 p.2 = 1 ∧\n        (∀ ij ∈ pairs,\n            have L := fun q f =>\n              QatlibQuantumMeasurement.Papers.AuxSystem25.phaseEval (ij.1 + ij.2)\n                (QatlibQuantumMeasurement.Papers.AuxSystem25.physicalNegMask G ij.1 ij.2)\n                (QatlibQuantumMeasurement.Papers.AuxSystem25.gatePhaseMask G ij.1 ij.2) q f;\n            ∑ p with L p.1 p.2 = 1, QatlibQuantumMeasurement.Papers.AuxSystem25.acqstProb G α β p.1 p.2 =\n                1 / 4 + α ij.1 ij.2 / 2 ∧\n              ∑ p with L p.1 p.2 = -1, QatlibQuantumMeasurement.Papers.AuxSystem25.acqstProb G α β p.1 p.2 =\n                  1 / 4 - α ij.1 ij.2 / 2 ∧\n                ∑ p with L p.1 p.2 = -Complex.I, QatlibQuantumMeasurement.Papers.AuxSystem25.acqstProb G α β p.1 p.2 =\n                    1 / 4 + β ij.1 ij.2 / 2 ∧\n                  ∑ p with L p.1 p.2 = Complex.I, QatlibQuantumMeasurement.Papers.AuxSystem25.acqstProb G α β p.1 p.2 =\n                    1 / 4 - β ij.1 ij.2 / 2) ∧\n          2 ^ (n + nf) * ∑ p, QatlibQuantumMeasurement.Papers.AuxSystem25.acqstProb G α β p.1 p.2 ^ 2 - 1 =\n            2 * ∑ ij ∈ pairs, (α ij.1 ij.2 ^ 2 + β ij.1 ij.2 ^ 2)",
+    "statement_sha256": "91233602b5df5254d3e1c25275695583dc1b8cac1d2208d27d5b27a3446d4faf"
+  },
+  "QatlibQuantumMeasurement.Papers.AuxSystem25.hankel_gate_matrix_linearly_independent": {
+    "file": "QatlibQuantumMeasurement/Papers/AuxSystem25/AuxCorrelatedTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography",
+    "note": "**Appendix C Theorem (Eqs. C1–C2, p. 38)**:\nfor every `n ≥ 1`, the `n_f = 2n - 1` Hankel single-gate matrix is symmetric and linearly\nindependent over `ZMod 2` under every nonempty row combination. Consequently, it induces a valid\n`n`-qubit ACQST protocol satisfying Global Self-Retaining Cancellation and Eq. (23).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AuxSystem25"
+      }
+    ],
+    "statement": "theorem hankel_gate_matrix_linearly_independent : ∀ (n : ℕ),\n  QatlibQuantumMeasurement.Papers.AuxSystem25.IsLinearlyIndependentGateMatrix\n    (QatlibQuantumMeasurement.Papers.AuxSystem25.hankelGateMatrix n)",
+    "statement_sha256": "297c1b466d73e34717294f93aea60af0fec0a9c3cfebae4abc672fc4df27331b"
+  },
+  "QatlibQuantumMeasurement.Papers.AuxSystem25.minimal_ancilla_single_gate_impossibility": {
+    "file": "QatlibQuantumMeasurement/Papers/AuxSystem25/AuxCorrelatedTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography",
+    "note": "**Section II B Impossibility Theorem (p. 10)**:\nfor every `n ≥ 2`, NO single-gate matrix (`G r c = singleBitVec (M r c)`) with minimal auxiliary\nbits `n_f = n` can be linearly independent! Proof: single-row linear independence forces each row\nto be a permutation of `Fin n`, and pairwise row linear independence forces distinct entries in\nevery column (a Latin square); hence combining all `n` rows gives the all-ones vector `(1,…,1)` in\nevery column, so column 0 and column 1 sum to zero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AuxSystem25"
+      }
+    ],
+    "statement": "theorem minimal_ancilla_single_gate_impossibility : ∀ {n : ℕ},\n  2 ≤ n →\n    ∀ (M : Fin n → Fin n → Fin n),\n      ¬QatlibQuantumMeasurement.Papers.AuxSystem25.IsLinearlyIndependentGateMatrix fun r c =>\n          QatlibQuantumMeasurement.Papers.AuxSystem25.singleBitVec (M r c)",
+    "statement_sha256": "555cb9295aea7eca64972fcae08e916ceaf6cab8f753a00c375a803de30ab49e"
+  },
+  "QatlibQuantumMeasurement.Papers.AuxSystem25.multinomial_squared_count_unbiased_and_variance_eq24_eq28": {
+    "file": "QatlibQuantumMeasurement/Papers/AuxSystem25/AuxCorrelatedTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography",
+    "note": "**Eqs. (24), (26), (30) & (28) (pp. 12–13) — Multinomial Squared-Count U-Statistic, Exact\nVariance Formula & Method 1 Upper Bound**:\nfor `N ≥ 2` i.i.d. draws from ANY discrete distribution `p : Fin K → ℝ` (`∑_k p_k = 1`):\n1. **Unbiasedness (Eq. 24)**: `E[(∑_k N_k² - N) / (N (N - 1))] = ∑_k p_k²` (and exact `E[∑_k N_k²] = N + N(N-1) ∑ p_k²`);\n2. **Exact Variance Formula (Eq. 26 & Eq. 30)**:\n   `Var(∑_k N_k²) = 2 N (N - 1) ∑ p_k² - 2 N (N - 1)(2N - 3) (∑ p_k²)² + 4 N (N - 1)(N - 2) ∑ p_k³`;\n3. **Method 1 Purity Variance Upper Bound (Eq. 28)**: if `∑ P_{qf}² = (1 + γ) / 2^(n + n_f)` and\n   `∑ P_{qf}³ ≤ (∑ P_{qf}²) / 2^(n_f)` (from `P_{qf} ≤ 2^(-n_f)`), then the scaled estimator\n   `γ̂ = 2^(n + n_f) (∑ N_{qf}² - N) / (N (N - 1)) - 1` has variance at most\n   `2 · 2^(n + n_f) / (N (N - 1)) · (1 + γ) - (4N - 6) / (N (N - 1)) · (1 + γ)² + 2^n · 4(N - 2) / (N (N - 1)) · (1 + γ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AuxSystem25"
+      }
+    ],
+    "statement": "theorem multinomial_squared_count_unbiased_and_variance_eq24_eq28 : ∀ {N K : ℕ},\n  2 ≤ N →\n    ∀ (p : Fin K → ℝ),\n      ∑ k, p k = 1 →\n        have S2 := fun ω => ∑ k, ↑(QatlibQuantumMeasurement.Papers.AuxSystem25.sampleCount ω k) ^ 2;\n        have p2 := ∑ k, p k ^ 2;\n        have p3 := ∑ k, p k ^ 3;\n        ∑ ω, S2 ω * QatlibQuantumMeasurement.Papers.AuxSystem25.trajProb p ω = ↑N + ↑N * (↑N - 1) * p2 ∧\n          ∑ ω, (S2 ω - ↑N) / (↑N * (↑N - 1)) * QatlibQuantumMeasurement.Papers.AuxSystem25.trajProb p ω = p2 ∧\n            ∑ ω, (S2 ω - (↑N + ↑N * (↑N - 1) * p2)) ^ 2 * QatlibQuantumMeasurement.Papers.AuxSystem25.trajProb p ω =\n                2 * ↑N * (↑N - 1) * p2 - 2 * ↑N * (↑N - 1) * (2 * ↑N - 3) * p2 ^ 2 + 4 * ↑N * (↑N - 1) * (↑N - 2) * p3 ∧\n              ∀ (n nf : ℕ) (γ : ℝ),\n                p2 = (1 + γ) / 2 ^ (n + nf) →\n                  p3 ≤ p2 / 2 ^ nf →\n                    have scale := 2 ^ (n + nf) / (↑N * (↑N - 1));\n                    scale ^ 2 *\n                        (2 * ↑N * (↑N - 1) * p2 - 2 * ↑N * (↑N - 1) * (2 * ↑N - 3) * p2 ^ 2 +\n                          4 * ↑N * (↑N - 1) * (↑N - 2) * p3) ≤\n                      2 * 2 ^ (n + nf) / (↑N * (↑N - 1)) * (1 + γ) - (4 * ↑N - 6) / (↑N * (↑N - 1)) * (1 + γ) ^ 2 +\n                        2 ^ n * (4 * (↑N - 2) / (↑N * (↑N - 1))) * (1 + γ)",
+    "statement_sha256": "b1f698d8daa0eb205a294bbc8f151d9adf16dfa6fd5d8dc1e931010654bfffa7"
+  },
+  "QatlibQuantumMeasurement.Papers.AuxSystem25.optimal_allocation_and_trace_distance_eq7_eq12": {
+    "file": "QatlibQuantumMeasurement/Papers/AuxSystem25/AuxCorrelatedTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography",
+    "note": "**Eqs. (7)–(12) (p. 6) — Optimal Diagonal/Off-Diagonal Sample Allocations & Trace-Distance Rate**:\nfor Hilbert-space dimension `d ≥ 1` and total shots `N = N_diag + N_off` (`N_diag, N_off > 0`):\n1. **Uniform per-element variance bound (Eq. 7)**: `1 / (4 N_diag) = 1 / N_off ↔ N_off = 4 N_diag`;\n2. **Frobenius-optimal allocation (Eqs. 8–9)**:\n   `(1 - 1/d) / N_diag + (d² - d) / N_off ≥ (d² + d - 1 - 1/d) / N`, with exact equality at the\n   ratio `N_diag : N_off = 1 : d` (`N_diag = N / (d + 1)`, `N_off = d N / (d + 1)`);\n3. **Trace-distance sample complexity (Eqs. 10–12)**: if `E[T(ρ̂, ρ)] ≤ (1/2) √(d · E[‖ρ̂ - ρ‖_F²])`\n   and `E[‖ρ̂ - ρ‖_F²] ≤ (d² + d - 1 - 1/d) / N`, then\n   `E[T(ρ̂, ρ)] ≤ (1/2) √((d³ + d² - d - 1) / N)`, which is `≤ ε` whenever\n   `N ≥ (d³ + d² - d - 1) / (4 ε²)` (`O(d³ / ε²)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AuxSystem25"
+      }
+    ],
+    "statement": "theorem optimal_allocation_and_trace_distance_eq7_eq12 : ∀ {d N_diag N_off : ℝ},\n  1 ≤ d →\n    0 < N_diag →\n      0 < N_off →\n        (1 / (4 * N_diag) = 1 / N_off ↔ N_off = 4 * N_diag) ∧\n          (d ^ 2 + d - 1 - 1 / d) / (N_diag + N_off) ≤ (1 - 1 / d) / N_diag + (d ^ 2 - d) / N_off ∧\n            (have N := N_diag + N_off;\n              (1 - 1 / d) / (N / (d + 1)) + (d ^ 2 - d) / (d * N / (d + 1)) = (d ^ 2 + d - 1 - 1 / d) / N) ∧\n              ∀ (ET EF2 ε : ℝ),\n                0 < ε →\n                  0 ≤ EF2 →\n                    ET ≤ 1 / 2 * √(d * EF2) →\n                      EF2 ≤ (d ^ 2 + d - 1 - 1 / d) / (N_diag + N_off) →\n                        ET ≤ 1 / 2 * √((d ^ 3 + d ^ 2 - d - 1) / (N_diag + N_off)) ∧\n                          ((d ^ 3 + d ^ 2 - d - 1) / (4 * ε ^ 2) ≤ N_diag + N_off → ET ≤ ε)",
+    "statement_sha256": "d98557ecc5c287c928702a3989dde48b46b704c54fa8e7cfe4a9d7ff5067c75b"
+  },
+  "QatlibQuantumMeasurement.Papers.AuxSystem25.phase_mechanisms_quantum_classical_equivalence": {
+    "file": "QatlibQuantumMeasurement/Papers/AuxSystem25/AuxCorrelatedTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography",
+    "note": "**Section II B (Eqs. 14–17) & Appendix B (Eqs. B2, B5)**:\n1. **Single Control (Eq. 16)**: `⟨q_k| H |i_k⟩ ⟨j_k| H† |q_k⟩ = (1/2) (-1)^((i_k + j_k) q_k)`.\n2. **Phase Control (Eq. 14, p. 8 & Eq. B5)**: quantum `CS` equals classically controlled `S`\n   and equals the negative-signs decomposition `i^((i_k + j_k) f_m) (-1)^(j_k (i_k + j_k) f_m)`.\n3. **Double Control (Eqs. 15, 17 & Eq. B2)**: quantum `CCZ` equals classically controlled `CZ`\n   and equals `(-1)^((i₁ i₂ + j₁ j₂) f_m)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AuxSystem25"
+      }
+    ],
+    "statement": "theorem phase_mechanisms_quantum_classical_equivalence : (∀ (i j q : ZMod 2),\n    QatlibQuantumMeasurement.Papers.AuxSystem25.hadamardMat q i *\n          star (QatlibQuantumMeasurement.Papers.AuxSystem25.hadamardMat q j) =\n        1 / 2 * QatlibQuantumMeasurement.Papers.AuxSystem25.singleControlPhase i j q ∧\n      QatlibQuantumMeasurement.Papers.AuxSystem25.singleControlPhase i j q =\n        QatlibQuantumMeasurement.Papers.AuxSystem25.signAt ((i + j) * q)) ∧\n  (∀ (ik jk fm : ZMod 2),\n      QatlibQuantumMeasurement.Papers.AuxSystem25.phaseControlPhase ik jk fm =\n          QatlibQuantumMeasurement.Papers.AuxSystem25.classicalSPhase ik jk fm ∧\n        QatlibQuantumMeasurement.Papers.AuxSystem25.phaseControlPhase ik jk fm =\n          QatlibQuantumMeasurement.Papers.AuxSystem25.iAt ((ik + jk) * fm) *\n            QatlibQuantumMeasurement.Papers.AuxSystem25.signAt (jk * (ik + jk) * fm)) ∧\n    ∀ (i1 i2 j1 j2 fm : ZMod 2),\n      QatlibQuantumMeasurement.Papers.AuxSystem25.doubleControlPhase i1 i2 j1 j2 fm =\n          QatlibQuantumMeasurement.Papers.AuxSystem25.classicalCZPhase i1 i2 j1 j2 fm ∧\n        QatlibQuantumMeasurement.Papers.AuxSystem25.doubleControlPhase i1 i2 j1 j2 fm =\n          QatlibQuantumMeasurement.Papers.AuxSystem25.signAt ((i1 * i2 + j1 * j2) * fm)",
+    "statement_sha256": "84503d571cad3abed488aba8af03776e52d76eb8c33b4e3c3185dfabc1c95845"
+  },
+  "QatlibQuantumMeasurement.Papers.AuxSystem25.purity_decomposition_eq22": {
+    "file": "QatlibQuantumMeasurement/Papers/AuxSystem25/AuxCorrelatedTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography",
+    "note": "**Eq. (22) (p. 12) — Purity Decomposition**:\nfor any Hermitian matrix `ρ ∈ ℂ^{d × d}` (`ρᴴ = ρ`) with real diagonal `P_i = (ρ i i).re`,\noff-diagonal real parts `α_{ij} = (ρ i j).re`, and imaginary parts `β_{ij} = (ρ i j).im`,\n`Tr(ρ²) = ∑_i P_i² + ∑_{i ≠ j} (α_{ij}² + β_{ij}²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AuxSystem25"
+      }
+    ],
+    "statement": "theorem purity_decomposition_eq22 : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (ρ : Matrix d d ℂ),\n  ρ.conjTranspose = ρ →\n    (ρ * ρ).trace.re = ∑ i, (ρ i i).re ^ 2 + ∑ i, ∑ j ∈ Finset.univ.erase i, ((ρ i j).re ^ 2 + (ρ i j).im ^ 2)",
+    "statement_sha256": "10c13c72444ba372b664abc055174a1343f80f1309d4f04d9e43649862b0350d"
+  },
+  "QatlibQuantumMeasurement.Papers.AuxSystem25.purity_method2_eq31_eq37_and_erratum_e001": {
+    "file": "QatlibQuantumMeasurement/Papers/AuxSystem25/AuxCorrelatedTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography",
+    "note": "**Section III B Method 2 (Eqs. 31–37, p. 14) & Confirmed Erratum `e001` (Eq. 32)**:\nfor `P₁' = 1/2 + α`, `P₂' = 1/2 - α`, `N_α ≥ 2`, and `N₁ ∼ Bin(N_α, P₁')`, `N₂ = N_α - N₁`:\n1. **Corrected Eq. (32) & Confirmed Erratum `e001`**: the true identity is `2 α² = 1/2 - 2 P₁' P₂'`,\n   whereas Eq. (32) prints `1/2 - P₁' P₂'` (missing factor `2`, which at `α = 0` gives `1/4 ≠ 0`!);\n2. **Eq. (33) Unbiasedness**: `E[2 N₁ N₂] / (N_α (N_α - 1)) = 2 P₁' P₂' = 1/2 - 2 α²`;\n3. **Eq. (34) Exact Variance of `2 N₁ N₂`**:\n   `Var(2 N₁ N₂) = (1/2) N_α (N_α - 1) + 2 N_α (N_α - 1)(N_α - 2) · (2 α²) - 2 N_α (N_α - 1)(2 N_α - 3) · (4 α⁴)`;\n4. **Eq. (37) Heisenberg-Limit Variance Bound**: for `n ≥ 1`, `N > 0`, and `0 ≤ γ < 1`,\n   `2 (4^n - 2^n) / N² + 4 γ / N < 2 · 4^n / N² + 4 / N`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "AuxSystem25"
+      }
+    ],
+    "statement": "theorem purity_method2_eq31_eq37_and_erratum_e001 : ∀ {Nα : ℕ},\n  2 ≤ Nα →\n    ∀ (α : ℝ),\n      have P1' := 1 / 2 + α;\n      have P2' := 1 / 2 - α;\n      (2 * α ^ 2 = 1 / 2 - 2 * P1' * P2' ∧ 1 / 2 - 1 / 2 * (1 / 2) = 1 / 4 ∧ 1 / 4 ≠ 0) ∧\n        (have p := ![P1', P2'];\n          ∑ ω,\n                2 * ↑(QatlibQuantumMeasurement.Papers.AuxSystem25.sampleCount ω 0) *\n                    ↑(QatlibQuantumMeasurement.Papers.AuxSystem25.sampleCount ω 1) *\n                  QatlibQuantumMeasurement.Papers.AuxSystem25.trajProb p ω =\n              ↑Nα * (↑Nα - 1) * (2 * P1' * P2') ∧\n            ∑ ω,\n                (2 * ↑(QatlibQuantumMeasurement.Papers.AuxSystem25.sampleCount ω 0) *\n                        ↑(QatlibQuantumMeasurement.Papers.AuxSystem25.sampleCount ω 1) -\n                      ↑Nα * (↑Nα - 1) * (2 * P1' * P2')) ^\n                    2 *\n                  QatlibQuantumMeasurement.Papers.AuxSystem25.trajProb p ω =\n              1 / 2 * ↑Nα * (↑Nα - 1) + 2 * ↑Nα * (↑Nα - 1) * (↑Nα - 2) * (2 * α ^ 2) -\n                2 * ↑Nα * (↑Nα - 1) * (2 * ↑Nα - 3) * (4 * α ^ 4)) ∧\n          ∀ (n : ℕ) (M γ : ℝ),\n            0 < M → 0 ≤ γ → γ < 1 → 2 * (4 ^ n - 2 ^ n) / M ^ 2 + 4 / M * γ < 2 * 4 ^ n / M ^ 2 + 4 / M",
+    "statement_sha256": "0cc17b1cd39980bbf9d33784e513481bf0b0194e575eeb090280832c9e6190fd"
+  },
+  "QatlibQuantumMeasurement.Papers.AuxSystem25.two_qubit_eq2_eq3_eq23_exact": {
+    "file": "QatlibQuantumMeasurement/Papers/AuxSystem25/AuxCorrelatedTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AuxSystem25.AuxCorrelatedTomography",
+    "note": "**Eqs. (2)–(3) & Eq. (23) Two-Qubit Exact Verification (pp. 4–5, 12)**:\nfor arbitrary 12 off-diagonal parameters `(α_{ij}, β_{ij})`, the 16 printed equations of Eq. (2)\nsatisfy exact normalization `∑ P = 1`, exact Eq. (3) selective summations\n`P{+α₁₀} = 1/4 + α₁₀/2`, `P{-α₁₀} = 1/4 - α₁₀/2`, `P{+β₁₀} = 1/4 + β₁₀/2`, `P{-β₁₀} = 1/4 - β₁₀/2`,\nand exact Eq. (23) `16 ∑ P² - 1 = 2 (α₁₀² + β₁₀² + α₂₀² + β₂₀² + α₂₁² + β₂₁² + α₃₀² + β₃₀² + α₃₁² + β₃₁² + α₃₂² + β₃₂²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AuxSystem25"
+      }
+    ],
+    "statement": "theorem two_qubit_eq2_eq3_eq23_exact : ∀ (α10 β10 α20 β20 α21 β21 α30 β30 α31 β31 α32 β32 : ℝ),\n  have P := QatlibQuantumMeasurement.Papers.AuxSystem25.twoQubitEq2Prob α10 β10 α20 β20 α21 β21 α30 β30 α31 β31 α32 β32;\n  ∑ q1, ∑ q2, ∑ f1, ∑ f2, P q1 q2 f1 f2 = 1 ∧\n    P 0 0 0 0 + P 0 0 1 0 + P 1 0 0 0 + P 1 0 1 0 = 1 / 4 + α10 / 2 ∧\n      P 0 1 0 0 + P 0 1 1 0 + P 1 1 0 0 + P 1 1 1 0 = 1 / 4 - α10 / 2 ∧\n        P 0 1 0 1 + P 0 1 1 1 + P 1 1 0 1 + P 1 1 1 1 = 1 / 4 + β10 / 2 ∧\n          P 0 0 0 1 + P 0 0 1 1 + P 1 0 0 1 + P 1 0 1 1 = 1 / 4 - β10 / 2 ∧\n            16 * ∑ q1, ∑ q2, ∑ f1, ∑ f2, P q1 q2 f1 f2 ^ 2 - 1 =\n              2 *\n                (α10 ^ 2 + β10 ^ 2 + α20 ^ 2 + β20 ^ 2 + α21 ^ 2 + β21 ^ 2 + α30 ^ 2 + β30 ^ 2 + α31 ^ 2 + β31 ^ 2 +\n                    α32 ^ 2 +\n                  β32 ^ 2)",
+    "statement_sha256": "7c80e076c71c7667b56e2abd22da3a824eb54d4f3a67fa01ca5cf780d703a815"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganMixed03.averageFidelity_eq_half_one_add_sum_dot": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BuresOptimalGuess.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+    "note": "**Exact Linear Representation of Average Fidelity (Eq. 7 → Eq. 9)**:\nfor any probability prior `μ` and finite POVM probabilities `p` (`∑_x p(x | r) = 1`, integrable\nagainst `μ` and `blochLift`), `F(R) = (1/2) (1 + ∑_x V(x) · R(x))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BaganMixed03"
+      }
+    ],
+    "statement": "theorem averageFidelity_eq_half_one_add_sum_dot : ∀ {X : Type u_1} [inst : Fintype X] (μ : MeasureTheory.Measure (Fin 3 → ℝ)) [MeasureTheory.IsProbabilityMeasure μ]\n  (p : X → (Fin 3 → ℝ) → ℝ),\n  (∀ (r : Fin 3 → ℝ), ∑ x, p x r = 1) →\n    (∀ (x : X), MeasureTheory.Integrable (p x) μ) →\n      (∀ (x : X) (j : Fin 4),\n          MeasureTheory.Integrable (fun r => QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r j * p x r) μ) →\n        ∀ (R : X → Fin 4 → ℝ),\n          QatlibQuantumMeasurement.Papers.BaganMixed03.averageFidelity μ p R =\n            1 / 2 *\n              (1 +\n                ∑ x,\n                  QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot\n                    (QatlibQuantumMeasurement.Papers.BaganMixed03.posteriorVec μ p x) (R x))",
+    "statement_sha256": "8405938f127cf5cc43ebd7e977a878bff96a962c0200738b0c2d1ad61faa491a"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift_unit_and_fidelity_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BuresOptimalGuess.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+    "note": "**Eq. (2) & Eq. (6) of quant-ph/0307199v1**:\nevery physical Bloch vector `|r⃗| ≤ 1` lifts to a unit vector on the upper 3-sphere hemisphere\n(`|blochLift r| = 1`, `(blochLift r)₀ ≥ 0`), and `f(r⃗, R⃗) = (1 + blochLift r · blochLift R) / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BaganMixed03"
+      }
+    ],
+    "statement": "theorem blochLift_unit_and_fidelity_eq : ∀ {r R : Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq r ≤ 1 →\n    QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq (QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r) =\n        1 ∧\n      QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm (QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r) =\n          1 ∧\n        0 ≤ QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r 0 ∧\n          QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity r R =\n            (1 +\n                QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot\n                  (QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r)\n                  (QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift R)) /\n              2",
+    "statement_sha256": "bc97379b1da777163445cf01c2f505d3a58e1f8f7a72751668f1923f1e34444b"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganMixed03.bures_priors_eq3_erratum_eq4_and_frand": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BuresOptimalGuess.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+    "note": "**Bures Prior Normalization, Confirmed Erratum `e001` in Eq. (3), Equatorial Eq. (4), and\nExact Random-Guessing Fidelity `F_rand = 1/2 + 8/(9 π²)` (pp. 1–2 of quant-ph/0307199v1)**:\nunder the exact radial substitution `r = sin θ` (`θ ∈ [0, π/2]`, `dr / √(1 - r²) = dθ`):\n1. `∫₀^{π/2} sin² θ dθ = π / 4`, so the true normalized 3D Bures radial density is `(4/π) sin² θ`\n   (integral `= 1`), whereas printed Eq. (3)'s `(2/π) r² / √(1-r²)` integrates to `1/2 ≠ 1` (`e001`);\n2. The equatorial Bures radial density Eq. (4) (`r / √(1-r²) dr = sin θ dθ`) integrates to `1`;\n3. Under the normalized `(4/π)` Bures prior, `E[√(1 - r²)] = (4/π) ∫₀^{π/2} sin² θ cos θ dθ = 4/(3π)`,\n   reproducing p. 2's exact random-guessing fidelity `F_rand = 1/2 + (1/2)(4/(3π))² = 1/2 + 8/(9π²) > 1/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BaganMixed03"
+      }
+    ],
+    "statement": "theorem bures_priors_eq3_erratum_eq4_and_frand : 4 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ ^ 2 = 1 ∧\n  (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ ^ 2 = 1 / 2 ∧\n      2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ ^ 2 ≠ 1) ∧\n    ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ = 1 ∧\n      4 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ ^ 2 * Real.cos θ = 4 / (3 * Real.pi) ∧\n        1 / 2 * (1 + (4 / (3 * Real.pi)) ^ 2) = 1 / 2 + 8 / (9 * Real.pi ^ 2) ∧ 1 / 2 < 1 / 2 + 8 / (9 * Real.pi ^ 2)",
+    "statement_sha256": "27aa6a1475d240b18ddaded66520980f03d5a79fb83881705082b10756e8c94b"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganMixed03.collective_vs_local_asymptotic_hierarchy": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BuresOptimalGuess.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+    "note": "**Collective vs Local Asymptotic Error-Rate Hierarchy (Eqs. 13, 17–18, pp. 2–3)**:\nfor any positive prefactors `ξ_C, ξ_L, ξ_T > 0`, the collective `O(1/N)` error rate is strictly\nasymptotically smaller than the ML/optimal-local `O(1/N^{3/4})` rate, which in turn is strictly\nsmaller than the plain tomographic `O(1/N^{1/4})` rate (ratio `→ 0` as `N → ∞`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BaganMixed03"
+      }
+    ],
+    "statement": "theorem collective_vs_local_asymptotic_hierarchy : ∀ {ξC ξL ξT : ℝ},\n  ξL ≠ 0 →\n    ξT ≠ 0 →\n      Filter.Tendsto (fun N => ξC / ↑N / (ξL / ↑N ^ (3 / 4))) Filter.atTop (nhds 0) ∧\n        Filter.Tendsto (fun N => ξL / ↑N ^ (3 / 4) / (ξT / ↑N ^ (1 / 4))) Filter.atTop (nhds 0)",
+    "statement_sha256": "2539c9fd5079482ef78cf235b5e8ffae5bfa1ce66e15cbd4f6128378b738e862"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot_le_eucNorm_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BuresOptimalGuess.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+    "note": "Cauchy–Schwarz inequality for `eucDot` and `eucNorm`, with exact equality characterization.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BaganMixed03"
+      }
+    ],
+    "statement": "theorem eucDot_le_eucNorm_mul : ∀ {n : ℕ} (u v : Fin n → ℝ),\n  QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot u v ≤\n      QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm u * QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm v ∧\n    |QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot u v| ≤\n      QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm u * QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm v",
+    "statement_sha256": "969c4aa8f7e2825b3e2c7f32c38d684a98c197e0d198d9e375399e50b4311fec"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganMixed03.local_binomial_dist_sum_eq_one": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BuresOptimalGuess.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+    "note": "**Eq. (14) of quant-ph/0307199v1 (p. 3)**:\nthe product binomial distribution `p(k_x, k_y | r_x, r_y)` for `N` measurements along `x` and `N`\nalong `y` sums to `1` identically.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BaganMixed03"
+      }
+    ],
+    "statement": "theorem local_binomial_dist_sum_eq_one : ∀ (N : ℕ) (rx ry : ℝ),\n  ∑ kx ∈ Finset.range (N + 1),\n      ∑ ky ∈ Finset.range (N + 1),\n        ↑(N.choose kx) * ((1 + rx) / 2) ^ kx * ((1 - rx) / 2) ^ (N - kx) *\n          (↑(N.choose ky) * ((1 + ry) / 2) ^ ky * ((1 - ry) / 2) ^ (N - ky)) =\n    1",
+    "statement_sha256": "3359ead9b20457c95b4ad312b2388d9324edb425b97badf53ff3c77f4e651ab3"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganMixed03.ml_boundary_stationarity_eq16": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BuresOptimalGuess.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+    "note": "**Eq. (16) of quant-ph/0307199v1 (p. 3) — Maximum-Likelihood Boundary Stationarity**:\nalong the equatorial boundary circle `(cos Φ, sin Φ)` (`sin Φ ≠ 0, cos Φ ≠ 0`), the derivative of\nthe local binomial log-likelihood `L(Φ) = α_x log((1 + cos Φ)/2) + (1 - α_x) log((1 - cos Φ)/2) +\nα_y log((1 + sin Φ)/2) + (1 - α_y) log((1 - sin Φ)/2)` (with `2α_x - 1 = R cos γ`,\n`2α_y - 1 = R sin γ`) equals `(cos(2Φ) - R cos(γ + Φ)) / (sin Φ cos Φ)`, hence vanishes if and\nonly if `cos(2Φ) = R cos(γ + Φ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BaganMixed03"
+      }
+    ],
+    "statement": "theorem ml_boundary_stationarity_eq16 : ∀ {R γ Φ : ℝ},\n  Real.sin Φ ≠ 0 →\n    Real.cos Φ ≠ 0 →\n      have αx := (1 + R * Real.cos γ) / 2;\n      have αy := (1 + R * Real.sin γ) / 2;\n      have logLik := fun φ =>\n        αx * Real.log ((1 + Real.cos φ) / 2) + (1 - αx) * Real.log ((1 - Real.cos φ) / 2) +\n            αy * Real.log ((1 + Real.sin φ) / 2) +\n          (1 - αy) * Real.log ((1 - Real.sin φ) / 2);\n      HasDerivAt logLik ((Real.cos (2 * Φ) - R * Real.cos (γ + Φ)) / (Real.sin Φ * Real.cos Φ)) Φ ∧\n        ((Real.cos (2 * Φ) - R * Real.cos (γ + Φ)) / (Real.sin Φ * Real.cos Φ) = 0 ↔\n          Real.cos (2 * Φ) = R * Real.cos (γ + Φ))",
+    "statement_sha256": "d67d1557c26d45e8e5d404f5d0c2213114fc512264358fbcde01c878d167737c"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganMixed03.optimalGuess4_physical": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BuresOptimalGuess.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+    "note": "**Physicality of the Optimal Guess (Eq. 8, p. 2)**:\nfor any measure `μ` and nonnegative outcome probabilities `p x r ≥ 0`, the 0-th coordinate of\n`V(x)` is nonnegative, and `R*(x)` is always a physical unit vector in the upper hemisphere\n(`|R*(x)| = 1` and `R*(x)₀ ≥ 0`), hence corresponds to a genuine physical Bloch vector `|r⃗*(x)| ≤ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BaganMixed03"
+      }
+    ],
+    "statement": "theorem optimalGuess4_physical : ∀ {X : Type u_1} (μ : MeasureTheory.Measure (Fin 3 → ℝ)) (p : X → (Fin 3 → ℝ) → ℝ),\n  (∀ (x : X) (r : Fin 3 → ℝ), 0 ≤ p x r) →\n    ∀ (x : X),\n      0 ≤ QatlibQuantumMeasurement.Papers.BaganMixed03.posteriorVec μ p x 0 ∧\n        QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq\n              (QatlibQuantumMeasurement.Papers.BaganMixed03.optimalGuess4 μ p x) =\n            1 ∧\n          0 ≤ QatlibQuantumMeasurement.Papers.BaganMixed03.optimalGuess4 μ p x 0",
+    "statement_sha256": "836c39f561da53d476fbbb72b2e0ee44ab24b40eb560a04e5ad4f7d0c1c442e8"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganMixed03.optimal_guess_maximizes_fidelity_eq8_eq9": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BuresOptimalGuess.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+    "note": "**Main Theorem of Bagan–Baig–Muñoz-Tapia–Rodriguez (Eqs. 8–9, p. 2 of quant-ph/0307199v1)**:\nfor ANY probability prior `μ` on the Bloch ball and ANY finite POVM `{p(x | r)}`:\n1. Every physical guess `R` (`|R(x)| ≤ 1`) obeys `F(R) ≤ (1/2) (1 + ∑_x |V(x)|)` (Eq. 9);\n2. The physical optimal guess `R*(x) = V(x) / |V(x)|` (Eq. 8) achieves exact equality\n   `F(R*) = (1/2) (1 + ∑_x |V(x)|)`;\n3. Uniqueness: any physical guess `R` achieving the maximum satisfies `R(x) = V(x) / |V(x)|`\n   for every outcome `x` with `V(x) ≠ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BaganMixed03"
+      }
+    ],
+    "statement": "theorem optimal_guess_maximizes_fidelity_eq8_eq9 : ∀ {X : Type u_1} [inst : Fintype X] (μ : MeasureTheory.Measure (Fin 3 → ℝ)) [MeasureTheory.IsProbabilityMeasure μ]\n  (p : X → (Fin 3 → ℝ) → ℝ),\n  (∀ (x : X) (r : Fin 3 → ℝ), 0 ≤ p x r) →\n    (∀ (r : Fin 3 → ℝ), ∑ x, p x r = 1) →\n      (∀ (x : X), MeasureTheory.Integrable (p x) μ) →\n        (∀ (x : X) (j : Fin 4),\n            MeasureTheory.Integrable (fun r => QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r j * p x r) μ) →\n          (∀ (R : X → Fin 4 → ℝ),\n              (∀ (x : X), QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq (R x) ≤ 1) →\n                QatlibQuantumMeasurement.Papers.BaganMixed03.averageFidelity μ p R ≤\n                  1 / 2 *\n                    (1 +\n                      ∑ x,\n                        QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm\n                          (QatlibQuantumMeasurement.Papers.BaganMixed03.posteriorVec μ p x))) ∧\n            QatlibQuantumMeasurement.Papers.BaganMixed03.averageFidelity μ p\n                  (QatlibQuantumMeasurement.Papers.BaganMixed03.optimalGuess4 μ p) =\n                1 / 2 *\n                  (1 +\n                    ∑ x,\n                      QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm\n                        (QatlibQuantumMeasurement.Papers.BaganMixed03.posteriorVec μ p x)) ∧\n              ∀ (R : X → Fin 4 → ℝ),\n                (∀ (x : X), QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq (R x) ≤ 1) →\n                  QatlibQuantumMeasurement.Papers.BaganMixed03.averageFidelity μ p R =\n                      1 / 2 *\n                        (1 +\n                          ∑ x,\n                            QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm\n                              (QatlibQuantumMeasurement.Papers.BaganMixed03.posteriorVec μ p x)) →\n                    ∀ (x : X),\n                      QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm\n                            (QatlibQuantumMeasurement.Papers.BaganMixed03.posteriorVec μ p x) ≠\n                          0 →\n                        R x = QatlibQuantumMeasurement.Papers.BaganMixed03.optimalGuess4 μ p x",
+    "statement_sha256": "71500f8d608617ca4f7ef01a1a4ad818e277e4582e346bc8be829f0ed279e6b9"
+  },
+  "QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity_bounds": {
+    "file": "QatlibQuantumMeasurement/Papers/BaganMixed03/BuresOptimalGuess.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+    "note": "**Fidelity Range & Minimum Value `(1 - r)/2` (p. 2 left column)**:\nfor physical Bloch vectors `|r⃗|, |R⃗| ≤ 1`, `(1 - |r⃗|) / 2 ≤ f(r⃗, R⃗) ≤ 1` and `f(r⃗, r⃗) = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BaganMixed03"
+      }
+    ],
+    "statement": "theorem qubitBuresFidelity_bounds : ∀ {r R : Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq r ≤ 1 →\n    QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq R ≤ 1 →\n      (1 - QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm r) / 2 ≤\n          QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity r R ∧\n        QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity r R ≤ 1 ∧\n          QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity r r = 1",
+    "statement_sha256": "95571ae19736001281728120b6f6aa415bfd00452ee28b70e5a244e37d00f627"
+  },
   "QatlibQuantumMeasurement.Papers.BaganPure04.guessFidelity_le": {
     "file": "QatlibQuantumMeasurement/Papers/BaganPure04/BestGuess.lean",
     "module": "QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess",
@@ -41166,6 +41534,214 @@
     "statement": "theorem recover_isolated : ∀ {Site : Type u_1} {Mode : Type u_2} [inst : Fintype Mode] [DecidableEq Mode] (c : Mode → Site → ℂ) (μ : Site → ℂ)\n  (lines : Mode → ℂ) (e : Mode) (i : Site),\n  (∀ (a : Mode), a ≠ e → lines a = 0) →\n    μ i ≠ 0 →\n      lines e ≠ 0 →\n        QatlibQuantumMeasurement.Papers.NanoEmitter12.siteSpectrum c μ lines i / star (μ i) / lines e = star (c e i)",
     "statement_sha256": "b8bf653b3f39554917ad98b6f713823b0f5fd5542d88d2b304e547b868ed4ec3"
   },
+  "QatlibQuantumMeasurement.Papers.NeuralShadow24.ad1Channel_trace_and_diag": {
+    "file": "QatlibQuantumMeasurement/Papers/NeuralShadow24/NeuralShadowLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+    "note": "`AD_{1,p}` is trace-preserving and has computational-basis diagonal fidelities `1` and `p`\n(Eq. 21, p. 12).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "NeuralShadow24"
+      }
+    ],
+    "statement": "theorem ad1Channel_trace_and_diag : ∀ (p : ℝ) (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n  (QatlibQuantumMeasurement.Papers.NeuralShadow24.ad1Channel p ρ).trace = ρ.trace ∧\n    QatlibQuantumMeasurement.Papers.NeuralShadow24.ad1Channel p !![1, 0; 0, 0] 0 0 = 1 ∧\n      QatlibQuantumMeasurement.Papers.NeuralShadow24.ad1Channel p !![0, 0; 0, 1] 1 1 = ↑p",
+    "statement_sha256": "4e42508205855d9b2d053028afe0c300463cf8ff42e1eb93687acf3d8136d1e7"
+  },
+  "QatlibQuantumMeasurement.Papers.NeuralShadow24.adN_fid_and_depolStrength_eq23": {
+    "file": "QatlibQuantumMeasurement/Papers/NeuralShadow24/NeuralShadowLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+    "note": "**Eq. (20) & Eq. (23) of arXiv:2305.01078v2 (pp. 12–13)**:\nfor the `n`-qubit tensor amplitude-damping channel `AD_{n,p} = AD_{1,p}^{⊗n}`, the computational-basis\nfidelity sum (Eq. 9) equals `fid(AD_{n,p}) = ∑_{s ∈ {0,1}^n} ∏_k ⟨s_k|AD_{1,p}(|s_k⟩⟨s_k|)|s_k⟩ = (1 + p)^n`,\nso Eq. (8) yields `f(AD_{n,p}) = ((1 + p)^n - 1) / (2^{2n} - 1)` (Eq. 23); for `n ≥ 1` and\n`0 < p < 1`, this satisfies `0 < f(AD_{n,p}) < 1 / (2^n + 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "NeuralShadow24"
+      }
+    ],
+    "statement": "theorem adN_fid_and_depolStrength_eq23 : ∀ (n : ℕ) (p : ℝ),\n  have ad1Diag := fun b => if b = 0 then 1 else p;\n  ∑ s, ∏ k, ad1Diag (s k) = (1 + p) ^ n ∧\n    QatlibQuantumMeasurement.Papers.NeuralShadow24.depolStrength (2 ^ n) ((1 + p) ^ n) =\n        ((1 + p) ^ n - 1) / (2 ^ (2 * n) - 1) ∧\n      (1 ≤ n →\n        0 < p →\n          p < 1 →\n            0 < QatlibQuantumMeasurement.Papers.NeuralShadow24.depolStrength (2 ^ n) ((1 + p) ^ n) ∧\n              QatlibQuantumMeasurement.Papers.NeuralShadow24.depolStrength (2 ^ n) ((1 + p) ^ n) < 1 / (2 ^ n + 1))",
+    "statement_sha256": "97f5593534bb97a9082c171282ae39a92008dae54c3811e25a1371e58772f4a9"
+  },
+  "QatlibQuantumMeasurement.Papers.NeuralShadow24.depolChannel_inv": {
+    "file": "QatlibQuantumMeasurement/Papers/NeuralShadow24/NeuralShadowLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+    "note": "Exact inverse of the global depolarizing channel on unit-trace matrices (Eqs. 5–7):\n`D_{d, f⁻¹}(D_{d, f}(ρ)) = ρ` whenever `f ≠ 0`, `card ι ≠ 0`, and `Tr ρ = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NeuralShadow24"
+      }
+    ],
+    "statement": "theorem depolChannel_inv : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {f : ℂ},\n  f ≠ 0 →\n    ↑(Fintype.card ι) ≠ 0 →\n      ∀ (ρ : Matrix ι ι ℂ),\n        QatlibQuantumMeasurement.Papers.NeuralShadow24.depolChannel f⁻¹\n            (QatlibQuantumMeasurement.Papers.NeuralShadow24.depolChannel f ρ) =\n          ρ",
+    "statement_sha256": "49029449134ad66e653e4130509e7cb3a96327d71e506479c1802261cf0c545b"
+  },
+  "QatlibQuantumMeasurement.Papers.NeuralShadow24.depolStrength_identity": {
+    "file": "QatlibQuantumMeasurement/Papers/NeuralShadow24/NeuralShadowLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+    "note": "Noise-free reduction (p. 4 right column): for `E = I`, `fid(I) = d = 2^n` yields\n`f(I) = 1 / (d + 1)` whenever `d > 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NeuralShadow24"
+      }
+    ],
+    "statement": "theorem depolStrength_identity : ∀ {d : ℝ}, 1 < d → QatlibQuantumMeasurement.Papers.NeuralShadow24.depolStrength d d = 1 / (d + 1)",
+    "statement_sha256": "37a186f5754ac2ef7cc6631ee746350d47d73042e7e70517df94d7d32f93e848"
+  },
+  "QatlibQuantumMeasurement.Papers.NeuralShadow24.noisyShadow_noiseless_eq6": {
+    "file": "QatlibQuantumMeasurement/Papers/NeuralShadow24/NeuralShadowLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+    "note": "Noise-free classical shadow snapshot (Eq. 6, p. 4): at `f = 1 / (d + 1)`,\n`ρ̂(1/(d+1), φ) = (d + 1) |φ⟩⟨φ| - I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NeuralShadow24"
+      }
+    ],
+    "statement": "theorem noisyShadow_noiseless_eq6 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι],\n  ↑(Fintype.card ι) ≠ 0 →\n    ∀ (φ : ι → ℂ),\n      QatlibQuantumMeasurement.Papers.NeuralShadow24.noisyShadow (1 / (↑(Fintype.card ι) + 1)) φ =\n        (↑(Fintype.card ι) + 1) • QatlibQuantumMeasurement.Papers.NeuralShadow24.ketBra φ - 1",
+    "statement_sha256": "5af9f6c3599a4ec6f15ab56f8ff56aac208b83223172bad80b5a0f2a4a018eb1"
+  },
+  "QatlibQuantumMeasurement.Papers.NeuralShadow24.noisyShadow_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/NeuralShadow24/NeuralShadowLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+    "note": "Every noisy classical shadow has unit trace when `|φ⟩` is normalized (`⟨φ|φ⟩ = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NeuralShadow24"
+      }
+    ],
+    "statement": "theorem noisyShadow_trace : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι],\n  ↑(Fintype.card ι) ≠ 0 →\n    ∀ (f : ℂ) (φ : ι → ℂ),\n      QatlibQuantumMeasurement.Papers.NeuralShadow24.ketInner φ φ = 1 →\n        (QatlibQuantumMeasurement.Papers.NeuralShadow24.noisyShadow f φ).trace = 1",
+    "statement_sha256": "393317ac37719454429ae8e293265f96dcacc70f3c18d2e3b7d8ca4819aab411"
+  },
+  "QatlibQuantumMeasurement.Papers.NeuralShadow24.overlap_importance_sampling_eq14": {
+    "file": "QatlibQuantumMeasurement/Papers/NeuralShadow24/NeuralShadowLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+    "note": "**Eq. (14) of arXiv:2305.01078v2 (p. 5)**:\nfor `p_λ(s) = |ψ_λ(s)|²` (Eq. 13) with `∀ s, ψ_λ(s) ≠ 0`,\n`⟨φ|ψ_λ⟩ = ∑_s (φ(s)* / ψ_λ(s)*) · p_λ(s)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NeuralShadow24"
+      }
+    ],
+    "statement": "theorem overlap_importance_sampling_eq14 : ∀ {ι : Type u_1} [inst : Fintype ι] (φ ψ : ι → ℂ),\n  (∀ (s : ι), ψ s ≠ 0) →\n    QatlibQuantumMeasurement.Papers.NeuralShadow24.ketInner φ ψ = ∑ s, star (φ s) / star (ψ s) * ↑(‖ψ s‖ ^ 2)",
+    "statement_sha256": "27e310b20935ee0172c06024c1c3466707c99403cc0a271bbf4784adaf7196bd"
+  },
+  "QatlibQuantumMeasurement.Papers.NeuralShadow24.phaseGHZ_blind_to_non_full_XY_pauli": {
+    "file": "QatlibQuantumMeasurement/Papers/NeuralShadow24/NeuralShadowLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+    "note": "**Phase Blindness of Almost-Diagonal Pauli Strings on Phase-Shifted GHZ States (Sec. I p. 1 &\nSec. III.C p. 9)**:\nfor any `n ≥ 1` and any local Pauli string `P = ⊗_{k=1}^n σ_{a_k}` containing at least one `I`\n(`a_k = 0`) or `Z` (`a_k = 3`) factor, the expectation value `⟨GHZ_θ| P |GHZ_θ⟩` is strictly\nindependent of the relative phase `θ` (equal for all `θ₁, θ₂ ∈ ℝ`), explaining why almost-diagonal\nNNQST cannot learn the GHZ relative phase.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "NeuralShadow24"
+      }
+    ],
+    "statement": "theorem phaseGHZ_blind_to_non_full_XY_pauli : ∀ {n : ℕ} (a : Fin n → Fin 4),\n  (∃ k, a k = 0 ∨ a k = 3) →\n    ∀ (θ₁ θ₂ : ℝ),\n      have P := Matrix.of fun r c => ∏ k, QatlibQuantumMeasurement.Papers.NeuralShadow24.pauliMat (a k) (r k) (c k);\n      ∑ r,\n          ∑ c,\n            star (QatlibQuantumMeasurement.Papers.NeuralShadow24.phaseGHZ n θ₁ r) * P r c *\n              QatlibQuantumMeasurement.Papers.NeuralShadow24.phaseGHZ n θ₁ c =\n        ∑ r,\n          ∑ c,\n            star (QatlibQuantumMeasurement.Papers.NeuralShadow24.phaseGHZ n θ₂ r) * P r c *\n              QatlibQuantumMeasurement.Papers.NeuralShadow24.phaseGHZ n θ₂ c",
+    "statement_sha256": "1067e4c9ea684e6b1a2e0a71784dfcf8ce50d54c15ca31fc5cc1f5de547f83c1"
+  },
+  "QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowInfidelity_eq11": {
+    "file": "QatlibQuantumMeasurement/Papers/NeuralShadow24/NeuralShadowLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+    "note": "**Eq. (11) of arXiv:2305.01078v2 (p. 5)**:\nfor any normalized pure model state `|ψ⟩` (`⟨ψ|ψ⟩ = 1`) and `N ≥ 1` classical shadows `|φ_i⟩`,\n`1 - (1/N) ∑_i Tr(|ψ⟩⟨ψ| ρ̂_i(f, φ_i)) = 1 - (1/d)(1 - 1/f) - (1/(N f)) ∑_i |⟨φ_i|ψ⟩|²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NeuralShadow24"
+      }
+    ],
+    "statement": "theorem shadowInfidelity_eq11 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {N : ℕ},\n  N ≠ 0 →\n    ∀ (f : ℝ) (ψ : ι → ℂ),\n      QatlibQuantumMeasurement.Papers.NeuralShadow24.ketInner ψ ψ = 1 →\n        ∀ (φ : Fin N → ι → ℂ),\n          QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowInfidelityMatrix (↑f) ψ φ =\n            ↑(QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal (↑(Fintype.card ι)) f\n                ((↑N)⁻¹ * ∑ i, ‖QatlibQuantumMeasurement.Papers.NeuralShadow24.ketInner (φ i) ψ‖ ^ 2))",
+    "statement_sha256": "53a5f4b2b912fad29d3e00597d32aad4d9a250a88c9dc598280cdbf8c687eda0"
+  },
+  "QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLoss_affine_relation_eq22": {
+    "file": "QatlibQuantumMeasurement/Papers/NeuralShadow24/NeuralShadowLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+    "note": "**Eq. (22) of arXiv:2305.01078v2 (p. 13)**:\neliminating the shadow overlap average between Eq. (11) and Eq. (12) gives the exact affine\nrelation `L(E) = L(I) / ((d + 1) f) + ((d² - 1) f - d + 1) / (d (d + 1) f)` for all `d ≠ 0`,\n`d + 1 ≠ 0`, `f ≠ 0`, and reduces to `L(I)` when `f = 1 / (d + 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NeuralShadow24"
+      }
+    ],
+    "statement": "theorem shadowLoss_affine_relation_eq22 : ∀ {d f : ℝ},\n  d ≠ 0 →\n    d + 1 ≠ 0 →\n      f ≠ 0 →\n        ∀ (avgOverlapSq : ℝ),\n          QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d f avgOverlapSq =\n            QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d (1 / (d + 1)) avgOverlapSq / ((d + 1) * f) +\n              ((d ^ 2 - 1) * f - d + 1) / (d * (d + 1) * f)",
+    "statement_sha256": "1ab63730b3d47faec524f07425b42eca53d0f6a1e6cff4322413535c7d171920"
+  },
+  "QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLoss_grad_eq15_and_direction_invariant": {
+    "file": "QatlibQuantumMeasurement/Papers/NeuralShadow24/NeuralShadowLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+    "note": "**Eqs. (15)–(16) Log-Derivative Gradient & Noise-Invariant Direction (p. 5 & p. 13)**:\nfor any smooth real-parameter family `λ ↦ ψ(λ)` with `ψ(λ₀, s) ≠ 0` and log-derivative\n`D_λ(s) = ψ'(λ₀, s) / ψ(λ₀, s)` (Eq. 16):\n1. The exact derivative of `L_λ(E)` at `λ₀` equals Eq. (15):\n   `-(2 / (N f)) ∑_i Re( (∑_s (φ_i(s)*/ψ(λ₀,s)*) D_λ(s) p_λ(s)) * (∑_s (φ_i(s)/ψ(λ₀,s)) p_λ(s)) )`;\n2. The noisy and noiseless gradients satisfy `L'_E(λ₀) = ((d + 1) f)⁻¹ · L'_I(λ₀)`, so any\n   depolarizing noise with `f > 0` rescales the gradient by a positive scalar without changing\n   its direction.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NeuralShadow24"
+      }
+    ],
+    "statement": "theorem shadowLoss_grad_eq15_and_direction_invariant : ∀ {ι : Type u_1} [inst : Fintype ι] {N : ℕ},\n  N ≠ 0 →\n    ∀ {d f : ℝ},\n      d + 1 ≠ 0 →\n        f ≠ 0 →\n          ∀ (ψ ψ' : ℝ → ι → ℂ) (lam0 : ℝ),\n            (∀ (s : ι), HasDerivAt (fun x => ψ x s) (ψ' lam0 s) lam0) →\n              (∀ (s : ι), ψ lam0 s ≠ 0) →\n                ∀ (φ : Fin N → ι → ℂ),\n                  have D := fun s => ψ' lam0 s / ψ lam0 s;\n                  have p := fun s => ↑(‖ψ lam0 s‖ ^ 2);\n                  have gradE :=\n                    -(2 / (↑N * f)) *\n                      ∑ i, ((∑ s, star (φ i s) / star (ψ lam0 s) * D s * p s) * ∑ s, φ i s / ψ lam0 s * p s).re;\n                  have gradI :=\n                    -(2 * (d + 1) / ↑N) *\n                      ∑ i, ((∑ s, star (φ i s) / star (ψ lam0 s) * D s * p s) * ∑ s, φ i s / ψ lam0 s * p s).re;\n                  HasDerivAt\n                      (fun x =>\n                        QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d f\n                          ((↑N)⁻¹ * ∑ i, ‖QatlibQuantumMeasurement.Papers.NeuralShadow24.ketInner (φ i) (ψ x)‖ ^ 2))\n                      gradE lam0 ∧\n                    HasDerivAt\n                        (fun x =>\n                          QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d (1 / (d + 1))\n                            ((↑N)⁻¹ * ∑ i, ‖QatlibQuantumMeasurement.Papers.NeuralShadow24.ketInner (φ i) (ψ x)‖ ^ 2))\n                        gradI lam0 ∧\n                      gradE = gradI / ((d + 1) * f)",
+    "statement_sha256": "7e83b82081a850a3b5ab09df97ab7af853ed57e6fe98f372923ff4b2db485466"
+  },
+  "QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLoss_noiseless_eq12": {
+    "file": "QatlibQuantumMeasurement/Papers/NeuralShadow24/NeuralShadowLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+    "note": "**Eq. (12) of arXiv:2305.01078v2 (p. 5)**:\nat the noise-free depolarizing strength `f(I) = 1 / (d + 1)`, Eq. (11) reduces identically to\n`L(I) = 2 - (d + 1) * avgOverlapSq`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NeuralShadow24"
+      }
+    ],
+    "statement": "theorem shadowLoss_noiseless_eq12 : ∀ {d : ℝ},\n  d ≠ 0 →\n    ∀ (avgOverlapSq : ℝ),\n      QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d (1 / (d + 1)) avgOverlapSq =\n        2 - (d + 1) * avgOverlapSq",
+    "statement_sha256": "aa29d14212f5e1042b441991e98123813ecb30d8f502d3a2109aeb7d4a215508"
+  },
+  "QatlibQuantumMeasurement.Papers.NeuralShadow24.unmitigated_loss_positive_offset": {
+    "file": "QatlibQuantumMeasurement/Papers/NeuralShadow24/NeuralShadowLoss.lean",
+    "module": "QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss",
+    "note": "**Positive Bias of Unmitigated Loss Under Depolarizing Noise (p. 13 of 2305.01078v2)**:\nfor `d > 1` and `0 < f < 1 / (d + 1)`, whenever the true noisy-shadow infidelity `L(E) = 0`,\nthe unmitigated noiseless loss `L(I)` stays strictly positive at `((d - 1)(1 - (d + 1)f)) / d > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NeuralShadow24"
+      }
+    ],
+    "statement": "theorem unmitigated_loss_positive_offset : ∀ {d f avgOverlapSq : ℝ},\n  1 < d →\n    0 < f →\n      f < 1 / (d + 1) →\n        QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d f avgOverlapSq = 0 →\n          QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d (1 / (d + 1)) avgOverlapSq =\n              (d - 1) * (1 - (d + 1) * f) / d ∧\n            0 < QatlibQuantumMeasurement.Papers.NeuralShadow24.shadowLossReal d (1 / (d + 1)) avgOverlapSq",
+    "statement_sha256": "03dc63ae5cbaf26c4b820e178c95d701eeb17ee6448372d56d044b5f839f7fea"
+  },
   "QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean_centered": {
     "file": "QatlibQuantumMeasurement/Papers/NgEnglert12/MeanRisk.lean",
     "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MeanRisk",
@@ -48101,6 +48677,134 @@
     "statement": "theorem unpack_coordinates : ∀ (B : QatlibQuantumMeasurement.Papers.PathStokes23.Block),\n  QatlibQuantumMeasurement.Papers.PathStokes23.unpack (QatlibQuantumMeasurement.Papers.PathStokes23.coordinates B) = B",
     "statement_sha256": "c78a390b7dfa399e8f6008d01111c70e7690c401eed9825d13a1bd9b45126add"
   },
+  "QatlibQuantumMeasurement.Papers.PauliAlloc24.factor_geometry_lemma6": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliAlloc24/PauliAllocationLandscape.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+    "note": "**Appendix E Lemma 6 of arXiv:2411.04452v1 (Eqs. 72–73, p. 21)**:\nfor any complex factor matrices `U, Y ∈ ℂ^{D × r}` such that `Uᴴ Y` is Hermitian PSD\n(`Uᴴ Y = Yᴴ U` and `IsHermPSD (Uᴴ Y)`):\n`2 (√2 - 1) ‖(U - Y) Uᴴ‖_F² ≤ ‖U Uᴴ - Y Yᴴ‖_F²`,\nequivalently `‖(U - Y) Uᴴ‖_F² ≤ (1 / (2 (√2 - 1))) ‖U Uᴴ - Y Yᴴ‖_F²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PauliAlloc24"
+      }
+    ],
+    "statement": "theorem factor_geometry_lemma6 : ∀ {D : Type u_1} {r : Type u_2} [inst : Fintype D] [inst_1 : Fintype r] (U Y : Matrix D r ℂ),\n  QatlibQuantumMeasurement.Papers.PauliAlloc24.IsHermPSD (U.conjTranspose * Y) →\n    2 * (√2 - 1) * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq ((U - Y) * U.conjTranspose) ≤\n        QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq (U * U.conjTranspose - Y * Y.conjTranspose) ∧\n      QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq ((U - Y) * U.conjTranspose) ≤\n        1 / (2 * (√2 - 1)) *\n          QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq (U * U.conjTranspose - Y * Y.conjTranspose)",
+    "statement_sha256": "935ac70e1530fb36685f7429e7593f9492a4fad0ced17cf5f05f84e433862b98"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliAlloc24.local_regularity_lemma9": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliAlloc24/PauliAllocationLandscape.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+    "note": "**Appendix E Lemma 9 of arXiv:2411.04452v1 (Eqs. 78–84, pp. 22–23) — Local Regularity**:\nfor any aligned complex factors `U, U⋆ ∈ ℂ^{D × r}` (`Δ = U - U⋆`, `Δᴴ U⋆ = U⋆ᴴ Δ`) such that\n`σ_r² ‖Δ‖_F² ≤ ‖U⋆ᴴ Δ‖_F²` and `‖Δᴴ Δ‖_F² ≤ (σ_r / 4)² ‖Δ‖_F²` (the spectral-norm neighborhood\n`‖Δ‖ ≤ σ_r / 4`, Eq. 77), the exact completion-of-squares identity Eq. (81) holds for all\n`c₁, c₂, c₃` (`1 - 2 c₁ - c₃ > 0`), and at `(c₁, c₂, c₃) = (1/4, 1/4, 1/20)` (threshold\n`9/47 ≥ 1/16`), we obtain Eq. (78):\n`Re ⟨(U Uᴴ - U⋆ U⋆ᴴ) U, Δ⟩ ≥ (1/4) ‖U Uᴴ - U⋆ U⋆ᴴ‖_F² + (1/20) ‖Δ Uᴴ‖_F² + (σ_r² / 4) ‖Δ‖_F²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PauliAlloc24"
+      }
+    ],
+    "statement": "theorem local_regularity_lemma9 : ∀ {D : Type u_1} {r : Type u_2} [inst : Fintype D] [inst_1 : Fintype r] (U Ustar : Matrix D r ℂ) (σr : ℝ),\n  (U - Ustar).conjTranspose * Ustar = Ustar.conjTranspose * (U - Ustar) →\n    σr ^ 2 * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq (U - Ustar) ≤\n        QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq (Ustar.conjTranspose * (U - Ustar)) →\n      QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq ((U - Ustar).conjTranspose * (U - Ustar)) ≤\n          (σr / 4) ^ 2 * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq (U - Ustar) →\n        1 / 4 *\n                QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq\n                  (U * U.conjTranspose - Ustar * Ustar.conjTranspose) +\n              1 / 20 * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq ((U - Ustar) * U.conjTranspose) +\n            σr ^ 2 / 4 * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq (U - Ustar) ≤\n          (QatlibQuantumMeasurement.Papers.PauliAlloc24.hsInner\n              ((U * U.conjTranspose - Ustar * Ustar.conjTranspose) * U) (U - Ustar)).re",
+    "statement_sha256": "676e1c0b13971b4e9a300f0be484d0f6f102f61127be181203c9881561ca4e4d"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliAlloc24.multinomial_pauli_variance_lemma1_lemma4": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliAlloc24/PauliAllocationLandscape.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+    "note": "**Lemma 1 (Eq. 15, p. 5) & Appendix E Lemma 4 (Eqs. 63–65, pp. 19–20) of arXiv:2411.04452v1**:\nfor any `D`-outcome probability distribution `p` (`p_q ≥ 0, ∑ p_q = 1`), any sign vector `α`\n(`α_q² = 1`), and `M ≥ 1` i.i.d. multinomial shots with covariance\n`Σ_{q, q'} = (p_q (1 - p_q))/M` (`q = q'`) and `-p_q p_{q'}/M` (`q ≠ q'`):\n1. The exact variance of `∑_q α_q p̂_q` equals `(1 - (∑_q α_q p_q)²) / M ≤ 1 / M`;\n2. The paper's covariance-magnitude bound (Eq. 65) equals `2 (1 - ∑_q p_q²) / M`, which satisfies\n   `exact_var ≤ 2 (1 - ∑_q p_q²) / M ≤ (2 - 2 / D) / M ≤ (2 - 1 / D) / M ≤ 2 / M`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PauliAlloc24"
+      }
+    ],
+    "statement": "theorem multinomial_pauli_variance_lemma1_lemma4 : ∀ {D : ℕ},\n  0 < D →\n    ∀ {M : ℝ},\n      0 < M →\n        ∀ (p α : Fin D → ℝ),\n          (∀ (q : Fin D), 0 ≤ p q) →\n            ∑ q, p q = 1 →\n              (∀ (q : Fin D), α q ^ 2 = 1) →\n                have cov := fun q q' => if q = q' then p q * (1 - p q) / M else -(p q * p q') / M;\n                have exactVar := ∑ q, ∑ q', α q * α q' * cov q q';\n                have absCovBound := ∑ q, ∑ q', |cov q q'|;\n                exactVar = (1 - (∑ q, α q * p q) ^ 2) / M ∧\n                  exactVar ≤ 1 / M ∧\n                    absCovBound = 2 * (1 - ∑ q, p q ^ 2) / M ∧\n                      exactVar ≤ absCovBound ∧\n                        absCovBound ≤ (2 - 2 / ↑D) / M ∧ (2 - 2 / ↑D) / M ≤ (2 - 1 / ↑D) / M ∧ (2 - 1 / ↑D) / M ≤ 2 / M",
+    "statement_sha256": "192fdf4a5dabc40ad4f5f51f479b4428c005afeb4b07dec9e0beb0a3693642e0"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliAlloc24.optimal_km_allocation_and_projection_eq32": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliAlloc24/PauliAllocationLandscape.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+    "note": "**Theorem 4 & Sec. 3.2 Optimal `K–M` Allocation Trade-Off & Sample Complexity (Eqs. 31–32, p. 10)**:\nfor a fixed total state-copy budget `N = K M > 0`, dimension `D = 2^n ≥ 2`, rank `r ≥ 1`, and\nRIP scaling `δ(K) = √(C D r (log D)^6 / K)`:\n1. Increasing the number of Pauli measurement settings `K₁ < K₂` (decreasing repetitions per\n   setting `M₁ > M₂` while keeping `K₁ M₁ = K₂ M₂ = N` fixed) strictly shrinks `δ(K₂) < δ(K₁)`\n   and strictly decreases BOTH the exact and paper recovery error bounds `h(δ(K)) √(D² r log D / N)`,\n   so the single-shot allocation `M = 1, K = N` uniquely minimizes the recovery error bound;\n2. Choosing `N ≥ (c · h(δ))² · D² r log D / ε²` achieves Frobenius error `≤ ε`, and choosing\n   `N ≥ 2 r · (c · h(δ))² · D² r log D / ε²` achieves trace-distance error `≤ ε` (via\n   `‖ρ̂ - ρ⋆‖_1 ≤ √(2r) ‖ρ̂ - ρ⋆‖_F`);\n3. **Physical-state convex projection nonexpansiveness (Eq. 32)**: for any matrix `X`, any target\n   `ρ⋆` in a convex set `S`, and its Euclidean/Frobenius projection `P ∈ S` satisfying the\n   variational inequality `Re ⟨X - P, ρ⋆ - P⟩ ≤ 0`, we have `‖P - ρ⋆‖_F ≤ ‖X - ρ⋆‖_F`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliAlloc24"
+      }
+    ],
+    "statement": "theorem optimal_km_allocation_and_projection_eq32 : ∀ {ι : Type u_1} [inst : Fintype ι],\n  (∀ (C_rip D r logD N K₁ K₂ : ℝ),\n      0 < C_rip →\n        0 < D →\n          0 < r →\n            0 < logD →\n              0 < N →\n                0 < K₁ →\n                  K₁ < K₂ →\n                    √(C_rip * D * r * logD ^ 6 / K₁) ≤ 9e-2 →\n                      have δ₁ := √(C_rip * D * r * logD ^ 6 / K₁);\n                      have δ₂ := √(C_rip * D * r * logD ^ 6 / K₂);\n                      δ₂ < δ₁ ∧\n                        QatlibQuantumMeasurement.Papers.PauliAlloc24.hExact δ₂ * √(D ^ 2 * logD * r / N) <\n                            QatlibQuantumMeasurement.Papers.PauliAlloc24.hExact δ₁ * √(D ^ 2 * logD * r / N) ∧\n                          QatlibQuantumMeasurement.Papers.PauliAlloc24.hPaper δ₂ * √(D ^ 2 * logD * r / N) <\n                            QatlibQuantumMeasurement.Papers.PauliAlloc24.hPaper δ₁ * √(D ^ 2 * logD * r / N)) ∧\n    (∀ (c h_val D r logD N ε : ℝ),\n        0 < c →\n          0 < h_val →\n            0 < D →\n              0 < r →\n                0 < logD →\n                  0 < N →\n                    0 < ε → (c * h_val) ^ 2 * D ^ 2 * logD * r / ε ^ 2 ≤ N → c * h_val * √(D ^ 2 * logD * r / N) ≤ ε) ∧\n      ∀ (X P ρstar : Matrix ι ι ℂ),\n        (QatlibQuantumMeasurement.Papers.PauliAlloc24.hsInner (X - P) (ρstar - P)).re ≤ 0 →\n          QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNorm (P - ρstar) ≤\n            QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNorm (X - ρstar)",
+    "statement_sha256": "7e7957a14c0e0eec53d9e1d4e3adc6535b47cf25a664c133727d2bc9878c5868"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1_povm_and_orthonormal": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliAlloc24/PauliAllocationLandscape.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+    "note": "**Eqs. (4)–(9) of arXiv:2411.04452v1 (pp. 4–5)**:\n1. Every `σ_k` is Hermitian, involutive (`σ_k² = I`), and `{σ_k / √2}` is orthonormal under `hsInner`;\n2. Every `{E_k^+, E_k^-}` is a complete orthogonal projector POVM (`E_k^+ + E_k^- = I`,\n   `(E_k^±)² = E_k^±`, `E_k^+ E_k^- = 0`) satisfying the unified decomposition `σ_k = E_k^+ + α̂_k E_k^-`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PauliAlloc24"
+      }
+    ],
+    "statement": "theorem pauli1_povm_and_orthonormal : (∀ (k : Fin 4),\n    (QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 k).conjTranspose =\n        QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 k ∧\n      QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 k * QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 k =\n        1) ∧\n  (∀ (j k : Fin 4),\n      QatlibQuantumMeasurement.Papers.PauliAlloc24.hsInner (QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 j)\n          (QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 k) =\n        if j = k then 2 else 0) ∧\n    ∀ (k : Fin 4),\n      QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjPlus k +\n            QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjMinus k =\n          1 ∧\n        QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjPlus k *\n              QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjPlus k =\n            QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjPlus k ∧\n          QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjMinus k *\n                QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjMinus k =\n              QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjMinus k ∧\n            QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjPlus k *\n                  QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjMinus k =\n                0 ∧\n              QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 k =\n                QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjPlus k +\n                  QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliSign k •\n                    QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjMinus k",
+    "statement_sha256": "f6afc4a532b3458d12e32fc10d30dace88a8e48c2f11a28813048218f77302bb"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliAlloc24.rip_polarization_lemma5": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliAlloc24/PauliAllocationLandscape.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+    "note": "**Appendix E Lemma 5 of arXiv:2411.04452v1 (Eqs. 66–70, pp. 20–21)**:\nif a `ℂ`-linear measurement map `A : Matrix ι ι ℂ → (Fin K → ℂ)` obeys the `(2r, δ)`-RIP\n`|(D/K) ‖A(X)‖₂² - ‖X‖_F²| ≤ δ ‖X‖_F²` on the span `{c₁ • ρ₁ + c₂ • ρ₂}` (every element of which\nhas rank `≤ 2r` whenever `rank(ρ₁), rank(ρ₂) ≤ r`), then\n`‖(D/K) ⟨A(ρ₁), A(ρ₂)⟩ - ⟨ρ₁, ρ₂⟩‖ ≤ 2 δ ‖ρ₁‖_F ‖ρ₂‖_F`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PauliAlloc24"
+      }
+    ],
+    "statement": "theorem rip_polarization_lemma5 : ∀ {ι : Type u_1} [inst : Fintype ι] {K : ℕ} (scale δ : ℝ),\n  0 ≤ δ →\n    ∀ (A : Matrix ι ι ℂ → Fin K → ℂ),\n      (∀ (X Y : Matrix ι ι ℂ), A (X + Y) = fun k => A X k + A Y k) →\n        (∀ (c : ℂ) (X : Matrix ι ι ℂ), A (c • X) = fun k => c * A X k) →\n          ∀ (ρ₁ ρ₂ : Matrix ι ι ℂ),\n            (∀ (c₁ c₂ : ℂ),\n                have X := c₁ • ρ₁ + c₂ • ρ₂;\n                |scale * ∑ k, ‖A X k‖ ^ 2 - QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq X| ≤\n                  δ * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq X) →\n              ‖↑scale * ∑ k, star (A ρ₁ k) * A ρ₂ k - QatlibQuantumMeasurement.Papers.PauliAlloc24.hsInner ρ₁ ρ₂‖ ≤\n                2 * δ * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNorm ρ₁ *\n                  QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNorm ρ₂",
+    "statement_sha256": "87b96b44bbfaa967fc8dcb5c07cb15c432f34809a961d90c59b8ccb61f30ff1f"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliAlloc24.thm3_landscape_solver_monotone_and_erratum_e001": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliAlloc24/PauliAllocationLandscape.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+    "note": "**Theorem 3 Quadratic Landscape Solver & Confirmed Erratum `e001` (Eqs. 28–29, 47–48, pp. 9 & 16)**:\n1. `landscapeAlpha = (7 + √2) / 2` and `16 * landscapeAlpha = 56 + 8√2`;\n2. On `[0, 0.09]`, `landscapeQuadCoeff δ > 0`, `landscapeNoiseCoeff δ > 0`, and any `E ≥ 0, η ≥ 0`\n   satisfying the second-order optimality inequality Eq. (47)\n   `0 ≤ -landscapeQuadCoeff δ * E² + 2√2 * η * E + landscapeNoiseCoeff δ * η²`\n   must obey `E ≤ hExact δ * η` (Theorem 3, Eq. 28);\n3. **Strict monotonicity**: both `hExact` and `hPaper` are strictly increasing on `[0, 0.09]`;\n4. **Confirmed Erratum `e001`**: the paper's numerical simplification from line 5 to line 6 of\n   Eq. (47) (p. 16) under-approximates BOTH constants:\n   - `16 (3 + 1/(2(√2 - 1))) = 56 + 8√2 > 67.3 > 53.7` (printed as `53.7`), and\n   - at `δ = 0.09`, `landscapeQuadCoeff 0.09 < 1.5 - 15.7 * 0.09` (since\n     `5/2 + 32 * 1.09 * 0.09 * landscapeAlpha > 15.706 > 15.7`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliAlloc24"
+      }
+    ],
+    "statement": "theorem thm3_landscape_solver_monotone_and_erratum_e001 : (QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeAlpha = (7 + √2) / 2 ∧\n    16 * QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeAlpha = 56 + 8 * √2) ∧\n  (∀ (δ : ℝ),\n      0 ≤ δ →\n        δ ≤ 9e-2 →\n          0 < QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeQuadCoeff δ ∧\n            0 < QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeNoiseCoeff δ ∧\n              ∀ (E η : ℝ),\n                0 ≤ E →\n                  0 ≤ η →\n                    0 ≤\n                        -QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeQuadCoeff δ * E ^ 2 + 2 * √2 * η * E +\n                          QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeNoiseCoeff δ * η ^ 2 →\n                      E ≤ QatlibQuantumMeasurement.Papers.PauliAlloc24.hExact δ * η) ∧\n    (∀ (δ₁ δ₂ : ℝ),\n        0 ≤ δ₁ →\n          δ₁ < δ₂ →\n            δ₂ ≤ 9e-2 →\n              QatlibQuantumMeasurement.Papers.PauliAlloc24.hExact δ₁ <\n                  QatlibQuantumMeasurement.Papers.PauliAlloc24.hExact δ₂ ∧\n                QatlibQuantumMeasurement.Papers.PauliAlloc24.hPaper δ₁ <\n                  QatlibQuantumMeasurement.Papers.PauliAlloc24.hPaper δ₂) ∧\n      53.7 < 16 * QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeAlpha ∧\n        67.3 < 16 * QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeAlpha ∧\n          QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeQuadCoeff 9e-2 < 1.5 - 15.7 * 9e-2",
+    "statement_sha256": "b14de2113118536e27d054f77e8851b3641b8ae1bacb468fc020501347706ff3"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliAlloc24.wirtinger_gd_linear_convergence_cor1": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliAlloc24/PauliAllocationLandscape.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+    "note": "**Corollary 1 (Eqs. 35–39, pp. 10–12) — Wirtinger Gradient Descent Linear Convergence**:\nif a sequence `d_t² = dist²(U_t, U⋆)` satisfies the one-step decrease inequality Eq. (35) and the\nRegularity Condition Lemma 3 (Eq. 36) with `0 < μ ≤ 4(1 - 4δ)/(25(1 + 2δ)²)`, `0 < σ_r`, and\n`(σ_r² / 2) μ ≤ 1`, then for every iteration `t : ℕ`:\n`d_t² ≤ (1 - (σ_r² / 2) μ)^t d_0² + (44 D² r / (σ_r² K²)) ‖A*(e)‖²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliAlloc24"
+      }
+    ],
+    "statement": "theorem wirtinger_gd_linear_convergence_cor1 : ∀ {σr μ δ noiseSq : ℝ},\n  0 < σr →\n    0 < μ →\n      μ ≤ 4 * (1 - 4 * δ) / (25 * (1 + 2 * δ) ^ 2) →\n        σr ^ 2 / 2 * μ ≤ 1 →\n          0 ≤ noiseSq →\n            ∀ (distSq gradSq innerRe : ℕ → ℝ),\n              (∀ (t : ℕ), distSq (t + 1) ≤ distSq t + μ ^ 2 * gradSq t - 2 * μ * innerRe t) →\n                (∀ (t : ℕ),\n                    innerRe t ≥\n                      σr ^ 2 / 4 * distSq t + 2 * (1 - 4 * δ) / (25 * (1 + 2 * δ) ^ 2) * gradSq t - 11 * noiseSq) →\n                  (∀ (t : ℕ), 0 ≤ gradSq t) →\n                    have q := 1 - σr ^ 2 / 2 * μ;\n                    (∀ (t : ℕ), distSq (t + 1) ≤ q * distSq t + 22 * μ * noiseSq) ∧\n                      ∀ (t : ℕ), distSq t ≤ q ^ t * distSq 0 + 44 / σr ^ 2 * noiseSq",
+    "statement_sha256": "4c7bce5374818b33eb0a5a560cceedb650718d89b7543251e5a6bc2934fb05c9"
+  },
   "QatlibQuantumMeasurement.Papers.PauliEvol16.coordinates_generator": {
     "file": "QatlibQuantumMeasurement/Papers/PauliEvol16/Generator.lean",
     "module": "QatlibQuantumMeasurement.Papers.PauliEvol16.Generator",
@@ -49276,6 +49980,166 @@
     ],
     "statement": "theorem pureProj_expansion_normalized : ∀ (ψ : QatlibQuantumMeasurement.Papers.PauliPure16.Qubit → ℂ),\n  QatlibQuantumMeasurement.Papers.PauliPure16.IsNormalized ψ →\n    QatlibQuantumMeasurement.Papers.PauliPure16.pureProj ψ =\n      QatlibQuantumMeasurement.Papers.PauliPure16.reconstruction 1\n        (QatlibQuantumMeasurement.Papers.PauliPure16.ev ψ QatlibQuantumMeasurement.Papers.PauliPure16.pauliX)\n        (QatlibQuantumMeasurement.Papers.PauliPure16.ev ψ QatlibQuantumMeasurement.Papers.PauliPure16.pauliY)\n        (QatlibQuantumMeasurement.Papers.PauliPure16.ev ψ QatlibQuantumMeasurement.Papers.PauliPure16.pauliZ)",
     "statement_sha256": "4007c929b23d2d33bb4d99ed28fdf447abc5dca551f81a429db995211ebb08f7"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPureOpt26.alg3_queries_and_level_check_lemma12": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPureOpt26/PauliPureTreeTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPureOpt26.PauliPureTreeTomography",
+    "note": "**Algorithm 3 Query Complexity & Lemma 12 Deterministic Interval (pp. 12–14)**:\n1. **Algorithm 3 Total Queries**: with `T_j = α^(-2) / 4^j` and `m_j = 4^j m_0`, every scale\n   uses identical budget `T_j m_j = m_0 / α²`, so total queries equal `(J + 1) m_0 / α²`;\n2. **Lemma 12 Deterministic Interval**: for any `x ∈ [-1, 1]` and any `Xbar : ℕ → ℝ` satisfying\n   the Hoeffding event Eq. (8) `∀ b ≤ J, |Xbar b - x| ≤ 0.1 · 2^(-b)`:\n   * If `L = levelCheckIndex J Xbar ≤ J`, then `0.9 · 2^(-L) ≤ |x| ≤ 2.2 · 2^(-L)`;\n   * If `L = J + 1`, then `|x| ≤ 1.1 · 2^(-J) ≤ 2.2 · 2^(-J)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPureOpt26"
+      }
+    ],
+    "statement": "theorem alg3_queries_and_level_check_lemma12 : ∀ (J : ℕ),\n  (∀ (α m0 : ℝ), 0 < α → ∑ j ∈ Finset.range (J + 1), 1 / α ^ 2 / 4 ^ j * (4 ^ j * m0) = ↑(J + 1) * m0 / α ^ 2) ∧\n    ∀ (x : ℝ) (Xbar : ℕ → ℝ),\n      |x| ≤ 1 →\n        (∀ b ≤ J, |Xbar b - x| ≤ 0.1 * 2 ^ (-↑b)) →\n          have L := QatlibQuantumMeasurement.Papers.PauliPureOpt26.levelCheckIndex J Xbar;\n          (L ≤ J → 0.9 * 2 ^ (-↑L) ≤ |x| ∧ |x| ≤ 2.2 * 2 ^ (-↑L)) ∧\n            (L = J + 1 → |x| ≤ 1.1 * 2 ^ (-↑J) ∧ |x| ≤ 2.2 * 2 ^ (-↑J))",
+    "statement_sha256": "c6afe10821c9d8e9460ddfb36a5d4aec0e3aef069e0b4d253c73f2deb475eb1d"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPureOpt26.algorithmic_net_gluing_lemma5": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPureOpt26/PauliPureTreeTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPureOpt26.PauliPureTreeTomography",
+    "note": "**Lemma 5 (Eqs. 4–7, p. 8) — Child-Error Weighting & Algorithmic Net Gluing**:\n1. With `ε_x = ε / (2^ℓ p_x)` and `ε_{xb} = ε / (2^(ℓ+1) p_{xb})`, the weighted average of child\n   tolerances satisfies `(p_{x0}/p_x) ε_{x0} + (p_{x1}/p_x) ε_{x1} = ε_x` identically!\n2. If `D(β*) ≤ k √ε_x`, a net point `β₀ ∈ N` satisfies `D(β₀) ≤ D(β*) + √ε*`, every net point\n   has estimate `|D̂(β) - D(β)| ≤ √ε*`, and `β̂ ∈ N` minimizes `D̂`, then for any `ε* ≤ 0.1 ε_x`:\n   `D(β̂) ≤ D(β*) + 3 √ε* ≤ (k + 1) √ε_x` (since `3 √0.1 = √0.9 < 1`, closing Eq. (7) rigorously\n   including the net discretization term `√ε*`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PauliPureOpt26"
+      }
+    ],
+    "statement": "theorem algorithmic_net_gluing_lemma5 : ∀ {ε px px0 px1 : ℝ},\n  0 < px →\n    0 < px0 →\n      0 < px1 →\n        ∀ (ℓ : ℕ),\n          have εx := ε / (2 ^ ℓ * px);\n          have εx0 := ε / (2 ^ (ℓ + 1) * px0);\n          have εx1 := ε / (2 ^ (ℓ + 1) * px1);\n          px0 / px * εx0 + px1 / px * εx1 = εx ∧\n            ∀ (k ε_star D_star D_net D_hat Dhat_net Dhat_hat : ℝ),\n              0 ≤ ε_star →\n                0 ≤ εx →\n                  ε_star ≤ 1 / 10 * εx →\n                    D_star ≤ k * √εx →\n                      D_net ≤ D_star + √ε_star →\n                        |Dhat_net - D_net| ≤ √ε_star →\n                          |Dhat_hat - D_hat| ≤ √ε_star → Dhat_hat ≤ Dhat_net → D_hat ≤ (k + 1) * √εx",
+    "statement_sha256": "0e3d9a0faca52e586256001b907465d7f1c2422ece7bd1394f4bca74cc9f5109"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPureOpt26.bernstein_variance_and_exponent_lemma3": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPureOpt26/PauliPureTreeTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPureOpt26.PauliPureTreeTomography",
+    "note": "**Lemma 3 (p. 6) — Variance Bound & Bernstein Exponent Reduction**:\n1. For any discrete distribution `w` (`w_i ≥ 0, ∑ w_i = 1`) and any random variable `X_i ∈ [0, B]`,\n   the variance satisfies `Var(X) ≤ E[X²] ≤ B · E[X]`.\n2. For all `B > 0`, `μ ≥ 0`, `γ ≥ 1`, setting `t = γ (√(B μ) + B)`, the Bernstein exponent satisfies\n   `t² / (2 (B μ + B t / 3)) ≥ γ / 2` (in fact `≥ (3/5) γ ≥ γ / 2`), hence\n   `exp(-t² / (2 (B μ + B t / 3))) ≤ exp(-γ / 2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PauliPureOpt26"
+      }
+    ],
+    "statement": "theorem bernstein_variance_and_exponent_lemma3 : (∀ {ι : Type u_1} [inst : Fintype ι] (w X : ι → ℝ) (B : ℝ),\n    (∀ (i : ι), 0 ≤ w i) →\n      ∑ i, w i = 1 →\n        (∀ (i : ι), 0 ≤ X i ∧ X i ≤ B) →\n          have μ := ∑ i, w i * X i;\n          ∑ i, w i * (X i - μ) ^ 2 ≤ B * μ) ∧\n  ∀ (B μ γ : ℝ),\n    0 < B →\n      0 ≤ μ →\n        1 ≤ γ →\n          have t := γ * (√(B * μ) + B);\n          γ / 2 ≤ t ^ 2 / (2 * (B * μ + B * t / 3)) ∧\n            Real.exp (-(t ^ 2 / (2 * (B * μ + B * t / 3)))) ≤ Real.exp (-(γ / 2))",
+    "statement_sha256": "4beffaad47b459f9786938902a1e276325be11879c25031dd503f3d3f8168754"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPureOpt26.multiscale_aggregation_and_sqrt_transfer_lemma17_thm11": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPureOpt26/PauliPureTreeTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPureOpt26.PauliPureTreeTomography",
+    "note": "**Lemma 17 & Theorem 11 Final Aggregation & Square-Root Transfer (pp. 15–16)**:\n1. **Bernstein Scale Cancellation**: with `B_j = 16 · 4^(-j)` and `T_j = α^(-2) / 4^j`, we have\n   `B_j / T_j = 16 α²`, hence `(γ / T_j) (√(B_j T_j μ_j) + B_j) = γ (4 α √μ_j + 16 α²)`;\n2. **Bias-inside-Square-Root**: for `r_j ≥ 0`, `c ≥ 0`, `α ≥ 0`,\n   `√(r_j + c α²) ≤ √r_j + √c · α`;\n3. **Multiscale Aggregation (Cauchy–Schwarz across `j = 0, …, J`)**: if `r_j ≥ 0`,\n   `r = (∑_{j=0}^J r_j) + r_{J+1}` with `0 ≤ r_{J+1} ≤ C₂ α²`, and\n   `∀ j ≤ J, |r̂_j - r_j| ≤ C₁ (α √r_j + α²)`, then\n   `|∑_{j=0}^J r̂_j - r| ≤ C₁ √(J + 1) · α √r + (C₁ (J + 1) + C₂) α²`;\n4. **Square-Root Error Transfer (p. 16)**: for any `q̂ ≥ 0, r ≥ 0, α ≥ 0, A ≥ 0, B ≥ 0`,\n   if `|q̂² - r| ≤ A α √r + B α²`, then `|q̂ - √r| ≤ (A + √B) α`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPureOpt26"
+      }
+    ],
+    "statement": "theorem multiscale_aggregation_and_sqrt_transfer_lemma17_thm11 : (∀ (j : ℕ) (α γ μj : ℝ),\n    0 < α →\n      0 ≤ μj →\n        have Bj := 16 * 4 ^ (-↑j);\n        have Tj := 1 / α ^ 2 / 4 ^ j;\n        Bj / Tj = 16 * α ^ 2 ∧ γ / Tj * (√(Bj * Tj * μj) + Bj) = γ * (4 * α * √μj + 16 * α ^ 2)) ∧\n  (∀ (rj c α : ℝ), 0 ≤ rj → 0 ≤ c → 0 ≤ α → √(rj + c * α ^ 2) ≤ √rj + √c * α) ∧\n    (∀ (J : ℕ) (r rhat : ℕ → ℝ) (rTail α C1 C2 : ℝ),\n        0 ≤ α →\n          0 ≤ C1 →\n            0 ≤ rTail →\n              rTail ≤ C2 * α ^ 2 →\n                (∀ j ∈ Finset.range (J + 1), 0 ≤ r j) →\n                  (∀ j ∈ Finset.range (J + 1), |rhat j - r j| ≤ C1 * (α * √(r j) + α ^ 2)) →\n                    have rTot := ∑ j ∈ Finset.range (J + 1), r j + rTail;\n                    |∑ j ∈ Finset.range (J + 1), rhat j - rTot| ≤\n                      C1 * √↑(J + 1) * α * √rTot + (C1 * ↑(J + 1) + C2) * α ^ 2) ∧\n      ∀ (qh r α A B : ℝ),\n        0 ≤ qh → 0 ≤ r → 0 ≤ α → 0 ≤ A → 0 ≤ B → |qh ^ 2 - r| ≤ A * α * √r + B * α ^ 2 → |qh - √r| ≤ (A + √B) * α",
+    "statement_sha256": "e9bb46a150a813da5b6742ce92235d79ae0dde85be1b9a88c25e10ca732f7210"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPureOpt26.node_sample_hit_prob_lemma7": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPureOpt26/PauliPureTreeTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPureOpt26.PauliPureTreeTomography",
+    "note": "**Lemma 7 (p. 10) — Node Hit Rate & Exponential Failure Probability**:\nif `ε_x = 2^{-ℓ} ε / p_x`, `0 < ε'`, `0.005 ε_x ≤ ε'`, and `N = C (ε' / ε) 2^ℓ n²` (`C > 0`),\nthen `N p_x = C (ε' / ε_x) n² ≥ 0.005 C n²` and for any `m : ℕ` with `(m : ℝ) ≥ N` and `p_x ∈ [0, 1]`,\n`(1 - p_x)^m ≤ exp(-p_x m) ≤ exp(-0.005 C n²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PauliPureOpt26"
+      }
+    ],
+    "statement": "theorem node_sample_hit_prob_lemma7 : ∀ {ε px ε' C : ℝ} {ℓ n m : ℕ},\n  0 < ε →\n    0 < px →\n      px ≤ 1 →\n        0 < C →\n          5e-3 * (ε / (2 ^ ℓ * px)) ≤ ε' →\n            C * (ε' / ε) * 2 ^ ℓ * ↑n ^ 2 ≤ ↑m →\n              have εx := ε / (2 ^ ℓ * px);\n              have N := C * (ε' / ε) * 2 ^ ℓ * ↑n ^ 2;\n              N * px = C * (ε' / εx) * ↑n ^ 2 ∧\n                5e-3 * C * ↑n ^ 2 ≤ N * px ∧ (1 - px) ^ m ≤ Real.exp (-(5e-3 * C * ↑n ^ 2))",
+    "statement_sha256": "d57b1e25d54ad2c168c39478e58a7930cca081648417f84ffe458cffa16e8c44"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPureOpt26.optimal_branch_gluing_lemma4": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPureOpt26/PauliPureTreeTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPureOpt26.PauliPureTreeTomography",
+    "note": "**Lemma 4 (p. 7) — Optimal Branch Gluing (proved for the true Frobenius distance `d_F² = 2(1 - |⟨φ|ψ⟩|²)`)**:\ngiven normalized conditional states `|ψ_{x0}⟩, |ψ_{x1}⟩` with weights `w₀, w₁ ≥ 0`, `w₀ + w₁ = 1`,\nparent state `|ψ_x⟩ = √w₀ |0⟩⊗|ψ_{x0}⟩ + √w₁ |1⟩⊗|ψ_{x1}⟩`, and normalized estimates `|ψ̂_{x0}⟩, |ψ̂_{x1}⟩`\nsatisfying `d_F(|ψ̂_{xb}⟩, |ψ_{xb}⟩) ≤ √a_b` (`a₀, a₁ ≥ 0`), there exist normalized gluing\ncoefficients `(α₀, α₁)` (`‖α₀‖² + ‖α₁‖² = 1`) such that\n`d_F(α₀ |0⟩⊗|ψ̂_{x0}⟩ + α₁ |1⟩⊗|ψ̂_{x1}⟩, |ψ_x⟩) ≤ √(w₀ a₀ + w₁ a₁)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PauliPureOpt26"
+      }
+    ],
+    "statement": "theorem optimal_branch_gluing_lemma4 : ∀ {d : Type u_1} [inst : Fintype d] (ψ0 ψ1 ψh0 ψh1 : d → ℂ),\n  QatlibQuantumMeasurement.Papers.PauliPureOpt26.ketNormSq ψ0 = 1 →\n    QatlibQuantumMeasurement.Papers.PauliPureOpt26.ketNormSq ψ1 = 1 →\n      QatlibQuantumMeasurement.Papers.PauliPureOpt26.ketNormSq ψh0 = 1 →\n        QatlibQuantumMeasurement.Papers.PauliPureOpt26.ketNormSq ψh1 = 1 →\n          ∀ {w0 w1 a0 a1 : ℝ},\n            0 ≤ w0 →\n              0 ≤ w1 →\n                w0 + w1 = 1 →\n                  0 ≤ a0 →\n                    0 ≤ a1 →\n                      QatlibQuantumMeasurement.Papers.PauliPureOpt26.pureFrobDist ψh0 ψ0 ≤ √a0 →\n                        QatlibQuantumMeasurement.Papers.PauliPureOpt26.pureFrobDist ψh1 ψ1 ≤ √a1 →\n                          ∃ α0 α1,\n                            ‖α0‖ ^ 2 + ‖α1‖ ^ 2 = 1 ∧\n                              QatlibQuantumMeasurement.Papers.PauliPureOpt26.ketNormSq\n                                    (QatlibQuantumMeasurement.Papers.PauliPureOpt26.glueKet α0 α1 ψh0 ψh1) =\n                                  1 ∧\n                                QatlibQuantumMeasurement.Papers.PauliPureOpt26.pureFrobDist\n                                    (QatlibQuantumMeasurement.Papers.PauliPureOpt26.glueKet α0 α1 ψh0 ψh1)\n                                    (QatlibQuantumMeasurement.Papers.PauliPureOpt26.glueKet (↑√w0) (↑√w1) ψ0 ψ1) ≤\n                                  √(w0 * a0 + w1 * a1)",
+    "statement_sha256": "5f36a4bb385b2b6741b837ee44194f43e0770824b29721c91be3741d1f6a4f0d"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPureOpt26.pauli_frobenius_isometry_and_rademacher_reduction_thm10": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPureOpt26/PauliPureTreeTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPureOpt26.PauliPureTreeTomography",
+    "note": "**Theorem 10 → Theorem 11 Reduction (Sec. 5, pp. 11–12)**:\n1. **Exact `n`-qubit Pauli Parseval / Frobenius Isometry**: for every Hermitian matrix\n   `Δ ∈ ℂ^{2^n × 2^n}` (in particular `Δ = ρ - σ`), setting `δ_P = (Tr(Δ P)).re` and\n   `v_P = δ_P / 2`, we have:\n   `‖Δ‖_F² = 2^(-n) ∑_P δ_P² = 4 · 2^n · ((1 / 4^n) ∑_P v_P²)` and\n   `‖Δ‖_F = 2 √(2^n) √((1 / 4^n) ∑_P v_P²)`.\n2. **Mixed Rademacher Expectation**: choosing `Z = X` or `Z = -Y` with probability `1/2` each\n   where `E[X] = Tr(ρ P)` and `E[Y] = Tr(σ P)` satisfies `E[Z] = (1/2) (Tr(ρ P) - Tr(σ P)) = v_P`.\n3. **Reduction Error & Sample Scaling**: with `d = 2^n`, `α = γ / (2 √d)`, `D̂ = 2 √d q̂`,\n   `|q̂ - √(E_P[v_P²])| ≤ α` implies `|D̂ - ‖Δ‖_F| ≤ γ`, with `1 / α² = 4 d / γ²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPureOpt26"
+      }
+    ],
+    "statement": "theorem pauli_frobenius_isometry_and_rademacher_reduction_thm10 : ∀ {n : ℕ} (Δ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ),\n  Δ.conjTranspose = Δ →\n    have d := 2 ^ n;\n    have v := fun a => (Δ * QatlibQuantumMeasurement.Papers.PauliPureOpt26.pauliN a).trace.re / 2;\n    have meanSq := 1 / 4 ^ n * ∑ a, v a ^ 2;\n    QatlibQuantumMeasurement.Papers.PauliPureOpt26.frobNormSq Δ = 4 * d * meanSq ∧\n      √(QatlibQuantumMeasurement.Papers.PauliPureOpt26.frobNormSq Δ) = 2 * √d * √meanSq ∧\n        (∀ (μρ μσ : ℝ), 1 / 2 * μρ + 1 / 2 * -μσ = (μρ - μσ) / 2) ∧\n          ∀ (γ qh : ℝ),\n            0 < γ →\n              |qh - √meanSq| ≤ γ / (2 * √d) →\n                |2 * √d * qh - √(QatlibQuantumMeasurement.Papers.PauliPureOpt26.frobNormSq Δ)| ≤ γ ∧\n                  1 / (γ / (2 * √d)) ^ 2 = 4 * d / γ ^ 2",
+    "statement_sha256": "48e2cfc074ab24b4a5600374e7a19ac8ae0c3939277c857c51acbedbe52d0c1e"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPureOpt26.pure_frob_dist_sq_identity_and_erratum_e001": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPureOpt26/PauliPureTreeTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPureOpt26.PauliPureTreeTomography",
+    "note": "**Pure-State Frobenius Identity & Confirmed Erratum `e001` (Sec. 3.1 p. 5, Lemma 4 p. 7, p. 10)**:\n1. For any two unit vectors `φ, ψ ∈ ℂ^d`, the exact squared Frobenius distance is\n   `d_F(|φ⟩, |ψ⟩)² = ‖|φ⟩⟨φ| - |ψ⟩⟨ψ|‖_F² = 2 (1 - ‖⟨φ|ψ⟩‖²)` (matching p. 10);\n2. **Confirmed Erratum `e001`**: Lemma 4's proof (p. 7, line 4) writes `d_F(|φ⟩, |ψ⟩)² = 1 - |⟨φ|ψ⟩|²`,\n   omitting the factor of `2` — for orthogonal unit vectors (`⟨φ|ψ⟩ = 0`), the true value is `2`, not `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PauliPureOpt26"
+      }
+    ],
+    "statement": "theorem pure_frob_dist_sq_identity_and_erratum_e001 : ∀ {d : Type u_1} [inst : Fintype d] (φ ψ : d → ℂ),\n  QatlibQuantumMeasurement.Papers.PauliPureOpt26.ketNormSq φ = 1 →\n    QatlibQuantumMeasurement.Papers.PauliPureOpt26.ketNormSq ψ = 1 →\n      QatlibQuantumMeasurement.Papers.PauliPureOpt26.frobNormSq\n            (QatlibQuantumMeasurement.Papers.PauliPureOpt26.pureDensity φ -\n              QatlibQuantumMeasurement.Papers.PauliPureOpt26.pureDensity ψ) =\n          2 * (1 - ‖QatlibQuantumMeasurement.Papers.PauliPureOpt26.ketInner φ ψ‖ ^ 2) ∧\n        QatlibQuantumMeasurement.Papers.PauliPureOpt26.pureFrobDist φ ψ ^ 2 =\n            2 * (1 - ‖QatlibQuantumMeasurement.Papers.PauliPureOpt26.ketInner φ ψ‖ ^ 2) ∧\n          (QatlibQuantumMeasurement.Papers.PauliPureOpt26.ketInner φ ψ = 0 →\n            QatlibQuantumMeasurement.Papers.PauliPureOpt26.frobNormSq\n                  (QatlibQuantumMeasurement.Papers.PauliPureOpt26.pureDensity φ -\n                    QatlibQuantumMeasurement.Papers.PauliPureOpt26.pureDensity ψ) =\n                2 ∧\n              QatlibQuantumMeasurement.Papers.PauliPureOpt26.frobNormSq\n                  (QatlibQuantumMeasurement.Papers.PauliPureOpt26.pureDensity φ -\n                    QatlibQuantumMeasurement.Papers.PauliPureOpt26.pureDensity ψ) ≠\n                1)",
+    "statement_sha256": "3318870bba6007883ae70b97eadbc4dd55730cef6ac628ae2f2119006f0883f4"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPureOpt26.tree_induction_root_fidelity_and_copy_complexity_thm6": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPureOpt26/PauliPureTreeTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPureOpt26.PauliPureTreeTomography",
+    "note": "**Lemma 8 & Theorem 6 / Theorem 1 (pp. 9–10) — Complete Binary-Tree Induction, Root Fidelity\n& Copy Complexity**:\n1. **Bottom-up tree induction**: if leaf nodes at level `ℓ = n` satisfy `err(n, x) ≤ 0` and each\n   internal node step `(ℓ + 1 → ℓ)` satisfies `err(ℓ, x) ≤ (n - ℓ) √ε_x` whenever children satisfy\n   `err(ℓ + 1, x b) ≤ (n - (ℓ + 1)) √ε_{xb}` (or with `+1` slack `≤ (n - ℓ + 1) √ε_x`), then at the\n   root `ℓ = 0` (`p_∅ = 1, ε_∅ = ε`), `d_F(|ψ⟩, |ψ̂⟩) ≤ (n + 1) √ε` (and `≤ n √ε` from exact leaves);\n2. **Root fidelity conversion (p. 10)**: for any normalized `|ψ⟩, |ψ̂⟩` with\n   `d_F(|ψ⟩, |ψ̂⟩) ≤ (n + 1) √ε_scaled` where `ε_scaled = 2 ε / (n + 1)²`, we have\n   `‖⟨ψ|ψ̂⟩‖² ≥ 1 - ε` (and with `d_F ≤ n √(2 ε / n²)` for `n ≥ 1`, likewise `‖⟨ψ|ψ̂⟩‖² ≥ 1 - ε`);\n3. **Algorithm 1 exact copy count**: summing `N_{ℓ,ε'} · Q_{ℓ,ε'} = (C (ε'/ε) 2^ℓ n²) · (C₀ 2^(n - ℓ) / ε')`\n   over all `n` levels `ℓ = 0, …, n - 1` and `K` dyadic grid scales `ε' ∈ E` cancels both `2^ℓ`\n   and `ε'` identically, giving total copies `= C · C₀ · n³ · K · 2^n / ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PauliPureOpt26"
+      }
+    ],
+    "statement": "theorem tree_induction_root_fidelity_and_copy_complexity_thm6 : ∀ (n K : ℕ) {ε C C0 : ℝ},\n  0 < ε →\n    (∀ (e : ℕ → ℝ),\n        e n ≤ √ε → (∀ ℓ < n, e (ℓ + 1) ≤ ↑(n - (ℓ + 1) + 1) * √ε → e ℓ ≤ ↑(n - ℓ + 1) * √ε) → e 0 ≤ ↑(n + 1) * √ε) ∧\n      (∀ {d : Type u_1} [inst : Fintype d] (ψ ψh : d → ℂ),\n          QatlibQuantumMeasurement.Papers.PauliPureOpt26.ketNormSq ψ = 1 →\n            QatlibQuantumMeasurement.Papers.PauliPureOpt26.ketNormSq ψh = 1 →\n              QatlibQuantumMeasurement.Papers.PauliPureOpt26.pureFrobDist ψ ψh ≤ ↑(n + 1) * √(2 * ε / ↑(n + 1) ^ 2) →\n                1 - ε ≤ ‖QatlibQuantumMeasurement.Papers.PauliPureOpt26.ketInner ψ ψh‖ ^ 2) ∧\n        ∀ (grid : Fin K → ℝ),\n          (∀ (g : Fin K), 0 < grid g) →\n            ∑ ℓ, ∑ g, C * (grid g / ε) * 2 ^ ↑ℓ * ↑n ^ 2 * (C0 * 2 ^ (n - ↑ℓ) / grid g) =\n              C * C0 * ↑n ^ 3 * ↑K * 2 ^ n / ε",
+    "statement_sha256": "10c7dc2072131b9b9eb66ef171d05bdb2caf335bc3d61ed219b88547cabfbccf"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPureOpt26.truncation_lemma14_lemma15_and_erratum_e002": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPureOpt26/PauliPureTreeTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPureOpt26.PauliPureTreeTomography",
+    "note": "**Lemmas 14–15 & Confirmed Erratum `e002` (Alg. 4 line 23 / Lemma 17, pp. 13–15)**:\n1. **Good-event agreement (Lemma 14) & strict positivity**: if `0.9 · 2^(-j) ≤ |x| ≤ 2.2 · 2^(-j)`\n   and `|μ₁ - x|, |μ₂ - x| ≤ 0.05 · 2^(-j)` (Lemmas 12–13), then `μ₁` and `μ₂` have the same sign,\n   `0 < 0.7225 · 4^(-j) ≤ μ₁ μ₂ ≤ 5.0625 · 4^(-j) < 16 · 4^(-j)`, so BOTH one-sided truncation\n   `min(μ₁ μ₂, 16 · 4^(-j))` AND corrected two-sided truncation `max(0, min(μ₁ μ₂, 16 · 4^(-j)))`\n   equal `μ₁ μ₂` identically!\n2. **Confirmed Erratum `e002`**: Algorithm 4 line 23 defines only `Ũ = min(U, 16 · 4^(-j))`,\n   allowing negative values (witness: `μ₁ = 1, μ₂ = -1, j = 0` gives `min(-1, 16) = -1 < 0`),\n   which violates the `0 ≤ r̂_{j,t} ≤ B_j` hypothesis of Lemma 3 invoked in Lemma 17's proof.\n   Replacing line 23 by `max(0, min(U, 16 · 4^(-j)))` unconditionally guarantees\n   `0 ≤ max(0, min(U, 16 · 4^(-j))) ≤ 16 · 4^(-j)` while keeping Lemma 14 exact.\n3. **Lemma 15 Truncation Bias Bound**: for any finite probability distribution `w` (`w_i ≥ 0, ∑ w_i = 1`)\n   and variables `A, B` with `|A_i| ≤ 1, |B_i| ≤ 1`,\n   `|∑ w_i A_i - ∑ w_i B_i| ≤ 2 · ∑_{A_i ≠ B_i} w_i`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPureOpt26"
+      }
+    ],
+    "statement": "theorem truncation_lemma14_lemma15_and_erratum_e002 : (∀ (j : ℕ) (x μ1 μ2 : ℝ),\n    0.9 * 2 ^ (-↑j) ≤ |x| →\n      |x| ≤ 2.2 * 2 ^ (-↑j) →\n        |μ1 - x| ≤ 5e-2 * 2 ^ (-↑j) →\n          |μ2 - x| ≤ 5e-2 * 2 ^ (-↑j) →\n            0 ≤ μ1 * μ2 ∧\n              μ1 * μ2 ≤ 16 * 4 ^ (-↑j) ∧\n                min (μ1 * μ2) (16 * 4 ^ (-↑j)) = μ1 * μ2 ∧ max 0 (min (μ1 * μ2) (16 * 4 ^ (-↑j))) = μ1 * μ2) ∧\n  (min (1 * -1) (16 * 4 ^ (-0)) < 0 ∧\n      ∀ (j : ℕ) (U : ℝ), 0 ≤ max 0 (min U (16 * 4 ^ (-↑j))) ∧ max 0 (min U (16 * 4 ^ (-↑j))) ≤ 16 * 4 ^ (-↑j)) ∧\n    ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (w A B : ι → ℝ),\n      (∀ (i : ι), 0 ≤ w i) →\n        (∀ (i : ι), |A i| ≤ 1) →\n          (∀ (i : ι), |B i| ≤ 1) → |∑ i, w i * A i - ∑ i, w i * B i| ≤ 2 * ∑ i with A i ≠ B i, w i",
+    "statement_sha256": "33eb52266577119e952e94a09cc1f3ff4311f56b3fc291e9d2da14f566f9af27"
   },
   "QatlibQuantumMeasurement.Papers.PauliSample20.exp_neg_log_one_div": {
     "file": "QatlibQuantumMeasurement/Papers/PauliSample20/PauliSampleComplexity.lean",
@@ -65849,6 +66713,214 @@
     ],
     "statement": "theorem trace_smoothedState : ∀ {n : Type u_1} [inst : Fintype n] {ι : Type u_2} [inst_1 : Fintype ι] (joint : ι → ℂ) (ρ : ι → Matrix n n ℂ),\n  ∑ u, joint u ≠ 0 →\n    (∀ (u : ι), (ρ u).trace = 1) →\n      (QatlibQuantumMeasurement.Papers.SmoothMeas19.convexState\n            (QatlibQuantumMeasurement.Papers.SmoothMeas19.conditionedWeightC joint) ρ).trace =\n        1",
     "statement_sha256": "8110d3bbd55474b8fa5aa543fc173ef018100da7c12276cb6354bd53ef0cd267"
+  },
+  "QatlibQuantumMeasurement.Papers.SparseCircuit24.cnot_hamming_reduction": {
+    "file": "QatlibQuantumMeasurement/Papers/SparseCircuit24/SparseEntryTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+    "note": "**CNOT Hamming-Distance Reduction Lemma (Prop. 2.2 core, p. 4)**:\nfor any two distinct `n`-bit strings `i ≠ j` at Hamming distance `m = h(i, j) ≥ 1`, there exist a\nlist `L` of `m - 1` valid CNOT gates (`ctrl ≠ tgt`) and a qubit `u : Fin n` such that\n`evalCnotChain L j = flipBit u (evalCnotChain L i)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SparseCircuit24"
+      }
+    ],
+    "statement": "theorem cnot_hamming_reduction : ∀ {n : ℕ} {i j : Fin n → Bool},\n  i ≠ j →\n    ∃ L u,\n      L.length = QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist i j - 1 ∧\n        (∀ g ∈ L, g.1 ≠ g.2) ∧\n          QatlibQuantumMeasurement.Papers.SparseCircuit24.evalCnotChain L j =\n            QatlibQuantumMeasurement.Papers.SparseCircuit24.flipBit u\n              (QatlibQuantumMeasurement.Papers.SparseCircuit24.evalCnotChain L i)",
+    "statement_sha256": "a105c13bc14b57dad90d4cd312f404f11de1561f89e1da3cb4ba918c9b243008"
+  },
+  "QatlibQuantumMeasurement.Papers.SparseCircuit24.gates_preserve_norm": {
+    "file": "QatlibQuantumMeasurement/Papers/SparseCircuit24/SparseEntryTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+    "note": "**Unitarity of `H_k`, `V_k`, and CNOT Chains**:\nall tomography circuits `(H_k, V_k, R_L)` preserve the squared `ℓ²`-norm of every `n`-qubit state,\nand `(R_L ψ)(evalCnotChain L x) = ψ x`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SparseCircuit24"
+      }
+    ],
+    "statement": "theorem gates_preserve_norm : ∀ {n : ℕ} (k : Fin n) (L : List (Fin n × Fin n)),\n  (∀ g ∈ L, g.1 ≠ g.2) →\n    ∀ (ψ : (Fin n → Bool) → ℂ),\n      ∑ x, ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k ψ x‖ ^ 2 = ∑ x, ‖ψ x‖ ^ 2 ∧\n        ∑ x, ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k ψ x‖ ^ 2 = ∑ x, ‖ψ x‖ ^ 2 ∧\n          ∑ x, ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L ψ x‖ ^ 2 = ∑ x, ‖ψ x‖ ^ 2 ∧\n            ∀ (x : Fin n → Bool),\n              QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L ψ\n                  (QatlibQuantumMeasurement.Papers.SparseCircuit24.evalCnotChain L x) =\n                ψ x",
+    "statement_sha256": "01325272a0ecb59f89d0afc5165b7a8f7051384d0ac77d38b2cb5f822ec29066"
+  },
+  "QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingBall_card": {
+    "file": "QatlibQuantumMeasurement/Papers/SparseCircuit24/SparseEntryTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+    "note": "Cardinality of the Hamming ball of radius `t` in `{0,1}^n`:\n`|{x : Fin n → Bool | h(c, x) ≤ t}| = ∑_{j=0}^t C(n, j)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SparseCircuit24"
+      }
+    ],
+    "statement": "theorem hammingBall_card : ∀ {n : ℕ} (c : Fin n → Bool) (t : ℕ),\n  {x | QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist c x ≤ t}.card =\n    ∑ j ∈ Finset.range (t + 1), n.choose j",
+    "statement_sha256": "02d3eb2cdf04f89d9bf6d9558932f0793162eb9a96ce41ad7d72b7f71183ca59"
+  },
+  "QatlibQuantumMeasurement.Papers.SparseCircuit24.pairwise_interference_recovery_and_erratum_e001": {
+    "file": "QatlibQuantumMeasurement/Papers/SparseCircuit24/SparseEntryTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+    "note": "**Exact Interference Identities & Corrected Appendix A.1.3 Recovery (pp. 3 & 18)**:\nfor any `n`-qubit state `ψ`, qubit `k`, and basis state `x₀` with `x₀ k = false` (`x₁ = flipBit k x₀`),\nwriting `d = ψ x₀`, `kval = ψ x₁`, and measurement probabilities\n`mH0 = ‖(H_k ψ) x₀‖²`, `mH1 = ‖(H_k ψ) x₁‖²`, `mV0 = ‖(V_k ψ) x₀‖²`, `mV1 = ‖(V_k ψ) x₁‖²`:\n1. The four probabilities equal `((d_r ± k_r)² + (d_c ± k_c)²)/2` and\n   `((d_r ∓ k_c)² + (d_c ± k_r)²)/2`;\n2. `mH0 - mH1 = 2 (d* k).re` and `mV1 - mV0 = 2 (d* k).im`;\n3. Whenever `d ≠ 0`, `k_r` and `k_c` are recovered exactly by\n   `k_r = (d_r (mH0 - mH1) - d_c (mV1 - mV0)) / (2 (d_r² + d_c²))` and\n   `k_c = (d_c (mH0 - mH1) + d_r (mV1 - mV0)) / (2 (d_r² + d_c²))`;\n4. **Confirmed Erratum `e001`**: on `(d, k) = (i, 1)`, the paper's printed Appendix A.1.3 formula\n   `(d_c (mV1 - mV0) + d_r (mH0 - mH1)) / (2 (d_r² + d_c²))` returns `-1 ≠ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SparseCircuit24"
+      }
+    ],
+    "statement": "theorem pairwise_interference_recovery_and_erratum_e001 : ∀ {n : ℕ} (k : Fin n) (ψ : (Fin n → Bool) → ℂ) (x₀ : Fin n → Bool),\n  x₀ k = false →\n    have x₁ := QatlibQuantumMeasurement.Papers.SparseCircuit24.flipBit k x₀;\n    have d := ψ x₀;\n    have kv := ψ x₁;\n    have mH0 := ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k ψ x₀‖ ^ 2;\n    have mH1 := ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k ψ x₁‖ ^ 2;\n    have mV0 := ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k ψ x₀‖ ^ 2;\n    have mV1 := ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k ψ x₁‖ ^ 2;\n    (mH0 = ((d.re + kv.re) ^ 2 + (d.im + kv.im) ^ 2) / 2 ∧\n        mH1 = ((d.re - kv.re) ^ 2 + (d.im - kv.im) ^ 2) / 2 ∧\n          mV0 = ((d.re - kv.im) ^ 2 + (d.im + kv.re) ^ 2) / 2 ∧ mV1 = ((d.re + kv.im) ^ 2 + (d.im - kv.re) ^ 2) / 2) ∧\n      (mH0 - mH1 = 2 * (star d * kv).re ∧ mV1 - mV0 = 2 * (star d * kv).im) ∧\n        (d ≠ 0 →\n            kv.re = (d.re * (mH0 - mH1) - d.im * (mV1 - mV0)) / (2 * (d.re ^ 2 + d.im ^ 2)) ∧\n              kv.im = (d.im * (mH0 - mH1) + d.re * (mV1 - mV0)) / (2 * (d.re ^ 2 + d.im ^ 2))) ∧\n          have mH0' := ((0 + 1) ^ 2 + (1 + 0) ^ 2) / 2;\n          have mH1' := ((0 - 1) ^ 2 + (1 - 0) ^ 2) / 2;\n          have mV0' := ((0 - 0) ^ 2 + (1 + 1) ^ 2) / 2;\n          have mV1' := ((0 + 0) ^ 2 + (1 - 1) ^ 2) / 2;\n          (1 * (mV1' - mV0') + 0 * (mH0' - mH1')) / (2 * (0 ^ 2 + 1 ^ 2)) = -1 ∧\n            (0 * (mH0' - mH1') - 1 * (mV1' - mV0')) / (2 * (0 ^ 2 + 1 ^ 2)) = 1",
+    "statement_sha256": "643563128be1cdc793e72bd8633e12353fb9784a601617402b34c23e282afe9b"
+  },
+  "QatlibQuantumMeasurement.Papers.SparseCircuit24.process_tomography_choi_state_and_prep": {
+    "file": "QatlibQuantumMeasurement/Papers/SparseCircuit24/SparseEntryTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+    "note": "**Sec. 4 (p. 10) Maximally Entangled State Preparation & Choi–Jamiołkowski Process Tomography**:\n1. Starting from `|0⟩^{⊗2n}`, applying `H^{⊗n} ⊗ I_N` followed by the `n` parallel CNOT gates\n   `C(i, n + i)` (`(x, y) ↦ (x, y ⊕ x)`) prepares `|Ψ_n⟩ = 2^{-n/2} ∑_x |x, x⟩` with unit norm;\n2. Applying `I_N ⊗ W` to `|Ψ_n⟩` produces the pure state `(x, y) ↦ 2^{-n/2} W y x`, so recovering\n   `(I_N ⊗ W)|Ψ_n⟩` up to global phase `u` (`‖u‖ = 1`) uniquely recovers the process matrix `W`\n   up to the same global phase `u`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "SparseCircuit24"
+      }
+    ],
+    "statement": "theorem process_tomography_choi_state_and_prep : ∀ (n : ℕ),\n  (∀ (xy : (Fin n → Bool) × (Fin n → Bool)),\n      have prep0 := fun ab =>\n        QatlibQuantumMeasurement.Papers.SparseCircuit24.hadamardAllZero n ab.1 * if ab.2 = fun x => false then 1 else 0;\n      have cnotInv := fun ab => (ab.1, fun i => ab.2 i ^^ ab.1 i);\n      prep0 (cnotInv xy) = QatlibQuantumMeasurement.Papers.SparseCircuit24.maxEntangledState n xy) ∧\n    ∑ xy, ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.maxEntangledState n xy‖ ^ 2 = 1 ∧\n      ∀ (W₁ W₂ : Matrix (Fin n → Bool) (Fin n → Bool) ℂ),\n        have choi := fun W xy =>\n          ∑ z, W xy.2 z * QatlibQuantumMeasurement.Papers.SparseCircuit24.maxEntangledState n (xy.1, z);\n        (∀ (xy : (Fin n → Bool) × (Fin n → Bool)), choi W₁ xy = (↑√2)⁻¹ ^ n * W₁ xy.2 xy.1) ∧\n          ∀ (u : ℂ), (∀ (xy : (Fin n → Bool) × (Fin n → Bool)), choi W₁ xy = u * choi W₂ xy) → W₁ = u • W₂",
+    "statement_sha256": "6bcbe0ae060aac4e27180ca45ae5fc600c2ea15072a1b36d61c57537450a3bfb"
+  },
+  "QatlibQuantumMeasurement.Papers.SparseCircuit24.prop2_1_no_zero_entries_uniqueness": {
+    "file": "QatlibQuantumMeasurement/Papers/SparseCircuit24/SparseEntryTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+    "note": "**Proposition 2.1 of arXiv:2407.20298v1 (pp. 3–4)**:\nany `n`-qubit pure state `ψ` with no zero entries is uniquely determined up to a unit global phase\n`u` (`‖u‖ = 1`) by the computational-basis measurement probabilities of `ψ`, `H_0 ψ, …, H_{n-1} ψ`,\nand `V_0 ψ, …, V_{n-1} ψ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SparseCircuit24"
+      }
+    ],
+    "statement": "theorem prop2_1_no_zero_entries_uniqueness : ∀ {n : ℕ} (ψ φ : (Fin n → Bool) → ℂ),\n  (∀ (x : Fin n → Bool), φ x ≠ 0) →\n    (∀ (x : Fin n → Bool), ‖ψ x‖ ^ 2 = ‖φ x‖ ^ 2) →\n      (∀ (k : Fin n) (x : Fin n → Bool),\n          ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k ψ x‖ ^ 2 =\n            ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k φ x‖ ^ 2) →\n        (∀ (k : Fin n) (x : Fin n → Bool),\n            ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k ψ x‖ ^ 2 =\n              ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k φ x‖ ^ 2) →\n          ∃ u, ‖u‖ = 1 ∧ ∀ (x : Fin n → Bool), ψ x = u * φ x",
+    "statement_sha256": "c7815a7db0754921113eeef4dd292e0f06fb9e15bb1c024f270af45601c22ca2"
+  },
+  "QatlibQuantumMeasurement.Papers.SparseCircuit24.prop2_2_two_entry_cnot_recovery_and_impossibility": {
+    "file": "QatlibQuantumMeasurement/Papers/SparseCircuit24/SparseEntryTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+    "note": "**Proposition 2.2 of arXiv:2407.20298v1 (p. 4) & Single-Qubit Impossibility**:\n1. For ANY two distinct basis strings `i ≠ j` at Hamming distance `m`, there is a circuit `R_L` of\n   `m - 1` CNOT gates and qubit `u` (total `2(m - 1)` CNOTs across `(H_u R_L, V_u R_L)`) whose\n   measurements uniquely determine `star (ψ i) * ψ j` — even in the presence of arbitrarily many\n   other nonzero amplitudes;\n2. In particular, any two-nonzero-entry state supported on `{i, j}` is uniquely determined up to\n   global phase from `|ψ⟩`, `H_u R_L |ψ⟩`, and `V_u R_L |ψ⟩`;\n3. Conversely, whenever `h(i, j) ≥ 2`, rotating the relative phase between `|i⟩` and `|j⟩`\n   (`ψ_θ = a |i⟩ + e^{iθ} b |j⟩`) leaves the probabilities of `|ψ_θ⟩`, `H_k |ψ_θ⟩`, and `V_k |ψ_θ⟩`\n   identically independent of `θ` for every qubit `k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SparseCircuit24"
+      }
+    ],
+    "statement": "theorem prop2_2_two_entry_cnot_recovery_and_impossibility : ∀ {n : ℕ} {i j : Fin n → Bool},\n  i ≠ j →\n    (∃ L u,\n        L.length = QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist i j - 1 ∧\n          (∀ g ∈ L, g.1 ≠ g.2) ∧\n            (∀ (ψ φ : (Fin n → Bool) → ℂ),\n                (∀ (x : Fin n → Bool),\n                    ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH u\n                            (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L ψ) x‖ ^\n                        2 =\n                      ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH u\n                            (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L φ) x‖ ^\n                        2) →\n                  (∀ (x : Fin n → Bool),\n                      ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV u\n                              (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L ψ) x‖ ^\n                          2 =\n                        ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV u\n                              (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L φ) x‖ ^\n                          2) →\n                    star (ψ i) * ψ j = star (φ i) * φ j) ∧\n              ∀ (ψ φ : (Fin n → Bool) → ℂ),\n                (∀ (x : Fin n → Bool), x ≠ i → x ≠ j → ψ x = 0 ∧ φ x = 0) →\n                  ψ i ≠ 0 →\n                    φ i ≠ 0 →\n                      (∀ (x : Fin n → Bool), ‖ψ x‖ ^ 2 = ‖φ x‖ ^ 2) →\n                        (∀ (x : Fin n → Bool),\n                            ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH u\n                                    (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L ψ) x‖ ^\n                                2 =\n                              ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH u\n                                    (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L φ) x‖ ^\n                                2) →\n                          (∀ (x : Fin n → Bool),\n                              ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV u\n                                      (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L ψ) x‖ ^\n                                  2 =\n                                ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV u\n                                      (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L φ) x‖ ^\n                                  2) →\n                            ∃ w, ‖w‖ = 1 ∧ ∀ (x : Fin n → Bool), ψ x = w * φ x) ∧\n      (2 ≤ QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist i j →\n        ∀ (a b : ℂ) (θ₁ θ₂ : ℝ) (k : Fin n) (x : Fin n → Bool),\n          have state := fun θ y => if y = i then a else if y = j then Complex.exp (↑θ * Complex.I) * b else 0;\n          ‖state θ₁ x‖ ^ 2 = ‖state θ₂ x‖ ^ 2 ∧\n            ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k (state θ₁) x‖ ^ 2 =\n                ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k (state θ₂) x‖ ^ 2 ∧\n              ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k (state θ₁) x‖ ^ 2 =\n                ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k (state θ₂) x‖ ^ 2)",
+    "statement_sha256": "2e3ee4e3bd7a860bb7d6f8bac75025c45728f432cacf9174041ecdb72351fecc"
+  },
+  "QatlibQuantumMeasurement.Papers.SparseCircuit24.prop2_3_spanning_tree_tomography_and_cnot_count": {
+    "file": "QatlibQuantumMeasurement/Papers/SparseCircuit24/SparseEntryTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+    "note": "**Proposition 2.3 of arXiv:2407.20298v1 (p. 5) — Spanning-Tree Sparse Tomography & Exact CNOT Budget**:\nlet `S ⊆ {0,1}^n` be a nonempty support of `k = |S|` basis strings and `E` any spanning edge list on\n`S` (such as an MST `T` with `k - 1` edges and `p_j` edges of Hamming weight `j`).\nThen there exists a family of `m = E.length` measurement pairs `{(H_{u_e} R_e, V_{u_e} R_e)}_{e ∈ E}`\nsuch that:\n1. Any two states `ψ, φ` supported on `S` with matching computational-basis probabilities on\n   `ψ, H_{u_e} R_e ψ, V_{u_e} R_e ψ` agree up to a single unit global phase `u` (`‖u‖ = 1`);\n2. The exact total number of CNOT gates across all `2m` circuits equals\n   `2 * ∑_{e ∈ E} (h(e.1, e.2) - 1) = 2 * ((∑_{e ∈ E} h(e.1, e.2)) - m) = 2 * ∑_{j=1}^n (j - 1) p_j`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SparseCircuit24"
+      }
+    ],
+    "statement": "theorem prop2_3_spanning_tree_tomography_and_cnot_count : ∀ {n : ℕ} (S : Finset (Fin n → Bool)),\n  S.Nonempty →\n    ∀ (E : List ((Fin n → Bool) × (Fin n → Bool))),\n      (∀ e ∈ E, e.1 ∈ S ∧ e.2 ∈ S ∧ e.1 ≠ e.2) →\n        (∀ x ∈ S, ∀ y ∈ S, Relation.ReflTransGen (fun a b => (a, b) ∈ E ∨ (b, a) ∈ E) x y) →\n          ∃ circuits,\n            (∀ (idx : Fin E.length),\n                (circuits idx).1.length =\n                    QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist (E.get idx).1 (E.get idx).2 - 1 ∧\n                  ∀ g ∈ (circuits idx).1, g.1 ≠ g.2) ∧\n              (2 * ∑ idx, (circuits idx).1.length =\n                    2 *\n                      ((List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2) E).sum -\n                        E.length) ∧\n                  2 * ∑ idx, (circuits idx).1.length =\n                    2 *\n                      ∑ j ∈ Finset.Icc 1 n,\n                        (j - 1) *\n                          (List.filter\n                              (fun e =>\n                                decide (QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2 = j))\n                              E).length) ∧\n                ∀ (ψ φ : (Fin n → Bool) → ℂ),\n                  (∀ (x : Fin n → Bool), x ∈ S ↔ ψ x ≠ 0) →\n                    (∀ (x : Fin n → Bool), ‖ψ x‖ ^ 2 = ‖φ x‖ ^ 2) →\n                      (∀ (idx : Fin E.length) (x : Fin n → Bool),\n                          ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH (circuits idx).2\n                                  (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain (circuits idx).1 ψ)\n                                  x‖ ^\n                              2 =\n                            ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH (circuits idx).2\n                                  (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain (circuits idx).1 φ)\n                                  x‖ ^\n                              2) →\n                        (∀ (idx : Fin E.length) (x : Fin n → Bool),\n                            ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV (circuits idx).2\n                                    (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain (circuits idx).1 ψ)\n                                    x‖ ^\n                                2 =\n                              ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV (circuits idx).2\n                                    (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain (circuits idx).1 φ)\n                                    x‖ ^\n                                2) →\n                          ∃ u, ‖u‖ = 1 ∧ ∀ (x : Fin n → Bool), ψ x = u * φ x",
+    "statement_sha256": "b05e81dc8e9dfba319c3feff8559cdaa7a48e632fe866fc6844f635a75bf27ff"
+  },
+  "QatlibQuantumMeasurement.Papers.SparseCircuit24.prop2_5_hamming_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/SparseCircuit24/SparseEntryTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+    "note": "**Proposition 2.5 (Part 1, Sphere-Packing Bound & MST Lower Bound, p. 8)**:\nfor any subset `S ⊆ {0,1}^n` of cardinality `k` with minimum pairwise Hamming distance `≥ d`\n(`d ≥ 1`), setting `t = (d - 1) / 2`:\n1. `k · (∑_{j=0}^t C(n, j)) ≤ 2^n` (Hamming bound);\n2. Every spanning edge list `E` of `k - 1` distinct edges in `S` has total Hamming weight `≥ d(k - 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SparseCircuit24"
+      }
+    ],
+    "statement": "theorem prop2_5_hamming_bound : ∀ {n d : ℕ} (S : Finset (Fin n → Bool)),\n  (∀ x ∈ S, ∀ y ∈ S, x ≠ y → d ≤ QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist x y) →\n    S.card * ∑ j ∈ Finset.range ((d - 1) / 2 + 1), n.choose j ≤ 2 ^ n ∧\n      ∀ (E : List ((Fin n → Bool) × (Fin n → Bool))),\n        E.length = S.card - 1 →\n          (∀ e ∈ E, e.1 ∈ S ∧ e.2 ∈ S ∧ e.1 ≠ e.2) →\n            d * (S.card - 1) ≤\n              (List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2) E).sum",
+    "statement_sha256": "8bf9fad94e835f8661fb4936c478e22d65025e506c2e2a3805380fc3116c902e"
+  },
+  "QatlibQuantumMeasurement.Papers.SparseCircuit24.prop2_5_hamming_code_attains_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/SparseCircuit24/SparseEntryTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+    "note": "**Proposition 2.5 (Part 2, Binary Hamming Code Attainment & MST Weight `3(k - 1)`, p. 8)**:\nfor every `r ≥ 2`, setting `n = 2^r - 1` and `H_r = binaryHammingCode r`:\n1. `|H_r| = 2^{n - r}`, achieving **exact equality** `|H_r| · (1 + n) = 2^n` in the Hamming bound;\n2. Every two distinct codewords `x ≠ y ∈ H_r` satisfy `3 ≤ h(x, y)`;\n3. `H_r` is connected by Hamming-distance-3 edges, hence admits a spanning tree `E` of `|H_r| - 1`\n   edges with **exact MST weight `3(|H_r| - 1)`** (and no spanning tree has smaller weight).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SparseCircuit24"
+      }
+    ],
+    "statement": "theorem prop2_5_hamming_code_attains_bound : ∀ {r : ℕ},\n  2 ≤ r →\n    let n := 2 ^ r - 1;\n    have H := QatlibQuantumMeasurement.Papers.SparseCircuit24.binaryHammingCode r;\n    H.card = 2 ^ (n - r) ∧\n      H.card * ∑ j ∈ Finset.range ((3 - 1) / 2 + 1), n.choose j = 2 ^ n ∧\n        (∀ x ∈ H, ∀ y ∈ H, x ≠ y → 3 ≤ QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist x y) ∧\n          ∃ E,\n            E.length = H.card - 1 ∧\n              (∀ e ∈ E, e.1 ∈ H ∧ e.2 ∈ H ∧ QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2 = 3) ∧\n                (List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2) E).sum =\n                    3 * (H.card - 1) ∧\n                  ∀ x ∈ H, ∀ y ∈ H, Relation.ReflTransGen (fun a b => (a, b) ∈ E ∨ (b, a) ∈ E) x y",
+    "statement_sha256": "f66de382e401ac6ebb950a12cfa94207339886ad5312cbff7bfbb20c00014a18"
+  },
+  "QatlibQuantumMeasurement.Papers.SparseCircuit24.pure_state_frobenius_sq_eq_two_one_sub_fidelity": {
+    "file": "QatlibQuantumMeasurement/Papers/SparseCircuit24/SparseEntryTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+    "note": "**Sec. 5 (p. 11) Pure-State Fidelity vs Hilbert–Schmidt Matrix Error Identity**:\nfor any two unit pure states `ψ, φ : ι → ℂ`, the squared Frobenius (Euclidean) distance between\n`|ψ⟩⟨ψ|` and `|φ⟩⟨φ|` equals `2 (1 - |⟨φ|ψ⟩|²)`; hence if `|⟨φ|ψ⟩|² = cos² θ`, then\n`‖|ψ⟩⟨ψ| - |φ⟩⟨φ|‖_F = √2 |sin θ|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "SparseCircuit24"
+      }
+    ],
+    "statement": "theorem pure_state_frobenius_sq_eq_two_one_sub_fidelity : ∀ {ι : Type u_1} [inst : Fintype ι] (ψ φ : ι → ℂ),\n  ∑ i, ‖ψ i‖ ^ 2 = 1 →\n    ∑ i, ‖φ i‖ ^ 2 = 1 → ∑ r, ∑ c, ‖ψ r * star (ψ c) - φ r * star (φ c)‖ ^ 2 = 2 * (1 - ‖∑ i, star (φ i) * ψ i‖ ^ 2)",
+    "statement_sha256": "fa5dd9afd7700e5984f9f819498fad521a6526e3a6a9f606e8a0b24505086f82"
+  },
+  "QatlibQuantumMeasurement.Papers.SparseCircuit24.thm2_4a_high_support_hamming1_connected": {
+    "file": "QatlibQuantumMeasurement/Papers/SparseCircuit24/SparseEntryTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+    "note": "**Theorem 2.4(a) of arXiv:2407.20298v1 (pp. 6–7)**:\nfor any `n ≥ 1` and any subset `S ⊆ {0,1}^n` of cardinality `k > 2^n - n`, the induced\nHamming-distance-1 subgraph on `S` is connected, so `S` admits a spanning tree `E` of `k - 1` edges\nall having Hamming weight `1` (total MST weight `k - 1`, requiring **0 CNOT gates** under Prop. 2.3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SparseCircuit24"
+      }
+    ],
+    "statement": "theorem thm2_4a_high_support_hamming1_connected : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ (S : Finset (Fin n → Bool)),\n      2 ^ n < S.card + n →\n        (∀ x ∈ S,\n            ∀ y ∈ S,\n              Relation.ReflTransGen\n                (fun a b => a ∈ S ∧ b ∈ S ∧ QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist a b = 1) x y) ∧\n          ∃ E,\n            E.length = S.card - 1 ∧\n              (∀ e ∈ E, e.1 ∈ S ∧ e.2 ∈ S ∧ QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2 = 1) ∧\n                (List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2) E).sum =\n                    S.card - 1 ∧\n                  ∀ x ∈ S, ∀ y ∈ S, Relation.ReflTransGen (fun a b => (a, b) ∈ E ∨ (b, a) ∈ E) x y",
+    "statement_sha256": "6f8945206dd3b89cce8066451c8a374b0576381fb8aa0ad71f7e80591a1d81e5"
+  },
+  "QatlibQuantumMeasurement.Papers.SparseCircuit24.thm2_4b_worst_case_mst_and_erratum_e002": {
+    "file": "QatlibQuantumMeasurement/Papers/SparseCircuit24/SparseEntryTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+    "note": "**Theorem 2.4(b) of arXiv:2407.20298v1 (pp. 6–7) & Confirmed Erratum `e002` (p. 6)**:\nfor any `3 ≤ k ≤ n` with `n = k * q + r` (`q = n / k ≥ 1`, `r = n % k < k`), the explicit\ndisjoint-block `k`-vertex family `ℓ_0, …, ℓ_{k-1} ∈ {0,1}^n` (with `ℓ_j` having `q` ones on\n`[jq, (j+1)q)` for `j < k - 1`, and `ℓ_{k-1}` having `q + r` ones on `[(k-1)q, n)`, correcting\nthe paper's `(q-1)k` typo) satisfies:\n1. `|S| = k`, `h(ℓ_u, ℓ_v) = 2q` for `u ≠ v < k - 1`, and `h(ℓ_u, ℓ_{k-1}) = 2q + r` for `u < k - 1`;\n2. Every spanning edge list `E` of `k - 1` edges connecting `S` has total weight `≥ 2q(k - 1) + r`;\n3. There exists a spanning tree `E*` of `k - 1` edges (`k - 2` of weight `2q`, `1` of weight `2q + r`)\n   achieving exact MST weight `2q(k - 1) + r`;\n4. **Confirmed Erratum `e002`**: under Prop. 2.3, the exact CNOT gate count for `E*` is\n   `2(weight(E*) - (k - 1)) = 4(k - 1)q - 2(k - 1) + 2r`, which is strictly less than the paper's\n   p. 6 lower-bound claim `4(k - 1)q` whenever `r < k - 1` (e.g., at `n = k = 3`: `4 < 8`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SparseCircuit24"
+      }
+    ],
+    "statement": "theorem thm2_4b_worst_case_mst_and_erratum_e002 : ∀ {n k : ℕ} (hk : 3 ≤ k),\n  k ≤ n →\n    have q := n / k;\n    have r := n % k;\n    have ℓ := fun j i => if ↑j < k - 1 then decide (↑j * q ≤ ↑i ∧ ↑i < (↑j + 1) * q) else decide ((k - 1) * q ≤ ↑i);\n    have S := Finset.image ℓ Finset.univ;\n    S.card = k ∧\n      (∀ (u v : Fin k),\n          u ≠ v →\n            ↑u < k - 1 → ↑v < k - 1 → QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist (ℓ u) (ℓ v) = 2 * q) ∧\n        (∀ (u : Fin k),\n            ↑u < k - 1 → QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist (ℓ u) (ℓ ⟨k - 1, ⋯⟩) = 2 * q + r) ∧\n          (∀ (E : List ((Fin n → Bool) × (Fin n → Bool))),\n              E.length = k - 1 →\n                (∀ e ∈ E, e.1 ∈ S ∧ e.2 ∈ S ∧ e.1 ≠ e.2) →\n                  (∀ x ∈ S, ∀ y ∈ S, Relation.ReflTransGen (fun a b => (a, b) ∈ E ∨ (b, a) ∈ E) x y) →\n                    2 * q * (k - 1) + r ≤\n                      (List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2) E).sum) ∧\n            ∃ E,\n              E.length = k - 1 ∧\n                (∀ e ∈ E, e.1 ∈ S ∧ e.2 ∈ S ∧ e.1 ≠ e.2) ∧\n                  (∀ x ∈ S, ∀ y ∈ S, Relation.ReflTransGen (fun a b => (a, b) ∈ E ∨ (b, a) ∈ E) x y) ∧\n                    (List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2) E).sum =\n                        2 * q * (k - 1) + r ∧\n                      (r < k - 1 →\n                        2 *\n                            ((List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2)\n                                  E).sum -\n                              E.length) <\n                          4 * (k - 1) * q)",
+    "statement_sha256": "73e001cc3feb344ccee5b49f3d6bc2643cefa503b75e69f3e341f644d09a1bd8"
   },
   "QatlibQuantumMeasurement.Papers.SparseState26.bucket_weight_pair": {
     "file": "QatlibQuantumMeasurement/Papers/SparseState26/LinearPhaseHash.lean",

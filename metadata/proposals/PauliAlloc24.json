@@ -1,0 +1,90 @@
+{
+  "paper_id": "2411.04452v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2411.04452v1",
+    "sha256": "68f65e6442b606eddd52acbfb0579a5a807e8a2302aef4dbb0ee8070dea30207"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 4–8 & 14–19, Sec. 2–3 & Appendix A–B, Lemmas 1, 4, 5, 6, and 9",
+      "statement": "Single-qubit Pauli observables form an orthonormal Hermitian POVM basis; multinomial Pauli count estimators have exact variance bounded by 1/M (Lemmas 1 & 4); the rank-2r RIP implies exact polarization |(1/K)∑ A(X)A(Y) - ⟨X,Y⟩| ≤ δ ‖X‖_F ‖Y‖_F (Lemma 5); aligned Burer–Monteiro factors obey 2(√2 - 1) ‖(U - Y)U†‖_F² ≤ ‖UU† - YY†‖_F² (Lemma 6); and within the local basin around U*, the gradient satisfies the local regularity inequality (Lemma 9).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1_povm_and_orthonormal",
+          "statement": "theorem pauli1_povm_and_orthonormal : (∀ (k : Fin 4),\n    (QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 k).conjTranspose =\n        QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 k ∧\n      QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 k * QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 k =\n        1) ∧\n  (∀ (j k : Fin 4),\n      QatlibQuantumMeasurement.Papers.PauliAlloc24.hsInner (QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 j)\n          (QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 k) =\n        if j = k then 2 else 0) ∧\n    ∀ (k : Fin 4),\n      QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjPlus k +\n            QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjMinus k =\n          1 ∧\n        QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjPlus k *\n              QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjPlus k =\n            QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjPlus k ∧\n          QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjMinus k *\n                QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjMinus k =\n              QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjMinus k ∧\n            QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjPlus k *\n                  QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjMinus k =\n                0 ∧\n              QatlibQuantumMeasurement.Papers.PauliAlloc24.pauli1 k =\n                QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjPlus k +\n                  QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliSign k •\n                    QatlibQuantumMeasurement.Papers.PauliAlloc24.pauliProjMinus k",
+          "note": "Single-qubit Pauli Hermitian/involution, HS orthonormality, and ±1 projector POVM."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliAlloc24.multinomial_pauli_variance_lemma1_lemma4",
+          "statement": "theorem multinomial_pauli_variance_lemma1_lemma4 : ∀ {D : ℕ},\n  0 < D →\n    ∀ {M : ℝ},\n      0 < M →\n        ∀ (p α : Fin D → ℝ),\n          (∀ (q : Fin D), 0 ≤ p q) →\n            ∑ q, p q = 1 →\n              (∀ (q : Fin D), α q ^ 2 = 1) →\n                have cov := fun q q' => if q = q' then p q * (1 - p q) / M else -(p q * p q') / M;\n                have exactVar := ∑ q, ∑ q', α q * α q' * cov q q';\n                have absCovBound := ∑ q, ∑ q', |cov q q'|;\n                exactVar = (1 - (∑ q, α q * p q) ^ 2) / M ∧\n                  exactVar ≤ 1 / M ∧\n                    absCovBound = 2 * (1 - ∑ q, p q ^ 2) / M ∧\n                      exactVar ≤ absCovBound ∧\n                        absCovBound ≤ (2 - 2 / ↑D) / M ∧ (2 - 2 / ↑D) / M ≤ (2 - 1 / ↑D) / M ∧ (2 - 1 / ↑D) / M ≤ 2 / M",
+          "note": "Lemmas 1 & 4: exact multinomial Pauli covariance and variance bound."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliAlloc24.rip_polarization_lemma5",
+          "statement": "theorem rip_polarization_lemma5 : ∀ {ι : Type u_1} [inst : Fintype ι] {K : ℕ} (scale δ : ℝ),\n  0 ≤ δ →\n    ∀ (A : Matrix ι ι ℂ → Fin K → ℂ),\n      (∀ (X Y : Matrix ι ι ℂ), A (X + Y) = fun k => A X k + A Y k) →\n        (∀ (c : ℂ) (X : Matrix ι ι ℂ), A (c • X) = fun k => c * A X k) →\n          ∀ (ρ₁ ρ₂ : Matrix ι ι ℂ),\n            (∀ (c₁ c₂ : ℂ),\n                have X := c₁ • ρ₁ + c₂ • ρ₂;\n                |scale * ∑ k, ‖A X k‖ ^ 2 - QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq X| ≤\n                  δ * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq X) →\n              ‖↑scale * ∑ k, star (A ρ₁ k) * A ρ₂ k - QatlibQuantumMeasurement.Papers.PauliAlloc24.hsInner ρ₁ ρ₂‖ ≤\n                2 * δ * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNorm ρ₁ *\n                  QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNorm ρ₂",
+          "note": "Lemma 5: RIP polarization inequality."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliAlloc24.factor_geometry_lemma6",
+          "statement": "theorem factor_geometry_lemma6 : ∀ {D : Type u_1} {r : Type u_2} [inst : Fintype D] [inst_1 : Fintype r] (U Y : Matrix D r ℂ),\n  QatlibQuantumMeasurement.Papers.PauliAlloc24.IsHermPSD (U.conjTranspose * Y) →\n    2 * (√2 - 1) * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq ((U - Y) * U.conjTranspose) ≤\n        QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq (U * U.conjTranspose - Y * Y.conjTranspose) ∧\n      QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq ((U - Y) * U.conjTranspose) ≤\n        1 / (2 * (√2 - 1)) *\n          QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq (U * U.conjTranspose - Y * Y.conjTranspose)",
+          "note": "Lemma 6: Burer–Monteiro factor geometry 2(√2-1)‖(U-Y)U†‖_F² ≤ ‖UU†-YY†‖_F²."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliAlloc24.local_regularity_lemma9",
+          "statement": "theorem local_regularity_lemma9 : ∀ {D : Type u_1} {r : Type u_2} [inst : Fintype D] [inst_1 : Fintype r] (U Ustar : Matrix D r ℂ) (σr : ℝ),\n  (U - Ustar).conjTranspose * Ustar = Ustar.conjTranspose * (U - Ustar) →\n    σr ^ 2 * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq (U - Ustar) ≤\n        QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq (Ustar.conjTranspose * (U - Ustar)) →\n      QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq ((U - Ustar).conjTranspose * (U - Ustar)) ≤\n          (σr / 4) ^ 2 * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq (U - Ustar) →\n        1 / 4 *\n                QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq\n                  (U * U.conjTranspose - Ustar * Ustar.conjTranspose) +\n              1 / 20 * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq ((U - Ustar) * U.conjTranspose) +\n            σr ^ 2 / 4 * QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNormSq (U - Ustar) ≤\n          (QatlibQuantumMeasurement.Papers.PauliAlloc24.hsInner\n              ((U * U.conjTranspose - Ustar * Ustar.conjTranspose) * U) (U - Ustar)).re",
+          "note": "Lemma 9: local regularity inequality for Wirtinger gradient descent."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 9–11 & 16–20, Theorems 3–4, Corollary 1, Eqs. (28)–(32), (47)–(48)",
+      "statement": "Every nonnegative error E satisfying the second-order critical-point quadratic inequality obeys E ≤ hExact(δ) η on [0, 0.09] with hExact strictly increasing in δ (Theorem 3, correcting Eq. 47→29 erratum e001 where 16α = 56+8√2 ≈ 67.31 was simplified to 53.7); under local regularity, Wirtinger gradient descent converges linearly to the statistical error neighborhood (Corollary 1); consequently, at fixed total copies N = KM, maximizing K strictly tightens δ and reduces the error bound, achieving error ≤ ε for N ≥ (c h)^2 D^2 r log D / ε^2, and projection onto the density-matrix set is non-expansive (Theorem 4 & Eq. 32).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliAlloc24.thm3_landscape_solver_monotone_and_erratum_e001",
+          "statement": "theorem thm3_landscape_solver_monotone_and_erratum_e001 : (QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeAlpha = (7 + √2) / 2 ∧\n    16 * QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeAlpha = 56 + 8 * √2) ∧\n  (∀ (δ : ℝ),\n      0 ≤ δ →\n        δ ≤ 9e-2 →\n          0 < QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeQuadCoeff δ ∧\n            0 < QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeNoiseCoeff δ ∧\n              ∀ (E η : ℝ),\n                0 ≤ E →\n                  0 ≤ η →\n                    0 ≤\n                        -QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeQuadCoeff δ * E ^ 2 + 2 * √2 * η * E +\n                          QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeNoiseCoeff δ * η ^ 2 →\n                      E ≤ QatlibQuantumMeasurement.Papers.PauliAlloc24.hExact δ * η) ∧\n    (∀ (δ₁ δ₂ : ℝ),\n        0 ≤ δ₁ →\n          δ₁ < δ₂ →\n            δ₂ ≤ 9e-2 →\n              QatlibQuantumMeasurement.Papers.PauliAlloc24.hExact δ₁ <\n                  QatlibQuantumMeasurement.Papers.PauliAlloc24.hExact δ₂ ∧\n                QatlibQuantumMeasurement.Papers.PauliAlloc24.hPaper δ₁ <\n                  QatlibQuantumMeasurement.Papers.PauliAlloc24.hPaper δ₂) ∧\n      53.7 < 16 * QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeAlpha ∧\n        67.3 < 16 * QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeAlpha ∧\n          QatlibQuantumMeasurement.Papers.PauliAlloc24.landscapeQuadCoeff 9e-2 < 1.5 - 15.7 * 9e-2",
+          "note": "Theorem 3: quadratic landscape solver, strict monotonicity of hExact/hPaper, and confirmed erratum e001."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliAlloc24.wirtinger_gd_linear_convergence_cor1",
+          "statement": "theorem wirtinger_gd_linear_convergence_cor1 : ∀ {σr μ δ noiseSq : ℝ},\n  0 < σr →\n    0 < μ →\n      μ ≤ 4 * (1 - 4 * δ) / (25 * (1 + 2 * δ) ^ 2) →\n        σr ^ 2 / 2 * μ ≤ 1 →\n          0 ≤ noiseSq →\n            ∀ (distSq gradSq innerRe : ℕ → ℝ),\n              (∀ (t : ℕ), distSq (t + 1) ≤ distSq t + μ ^ 2 * gradSq t - 2 * μ * innerRe t) →\n                (∀ (t : ℕ),\n                    innerRe t ≥\n                      σr ^ 2 / 4 * distSq t + 2 * (1 - 4 * δ) / (25 * (1 + 2 * δ) ^ 2) * gradSq t - 11 * noiseSq) →\n                  (∀ (t : ℕ), 0 ≤ gradSq t) →\n                    have q := 1 - σr ^ 2 / 2 * μ;\n                    (∀ (t : ℕ), distSq (t + 1) ≤ q * distSq t + 22 * μ * noiseSq) ∧\n                      ∀ (t : ℕ), distSq t ≤ q ^ t * distSq 0 + 44 / σr ^ 2 * noiseSq",
+          "note": "Corollary 1: linear convergence of Wirtinger gradient descent to the statistical error ball."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliAlloc24.PauliAllocationLandscape",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliAlloc24.optimal_km_allocation_and_projection_eq32",
+          "statement": "theorem optimal_km_allocation_and_projection_eq32 : ∀ {ι : Type u_1} [inst : Fintype ι],\n  (∀ (C_rip D r logD N K₁ K₂ : ℝ),\n      0 < C_rip →\n        0 < D →\n          0 < r →\n            0 < logD →\n              0 < N →\n                0 < K₁ →\n                  K₁ < K₂ →\n                    √(C_rip * D * r * logD ^ 6 / K₁) ≤ 9e-2 →\n                      have δ₁ := √(C_rip * D * r * logD ^ 6 / K₁);\n                      have δ₂ := √(C_rip * D * r * logD ^ 6 / K₂);\n                      δ₂ < δ₁ ∧\n                        QatlibQuantumMeasurement.Papers.PauliAlloc24.hExact δ₂ * √(D ^ 2 * logD * r / N) <\n                            QatlibQuantumMeasurement.Papers.PauliAlloc24.hExact δ₁ * √(D ^ 2 * logD * r / N) ∧\n                          QatlibQuantumMeasurement.Papers.PauliAlloc24.hPaper δ₂ * √(D ^ 2 * logD * r / N) <\n                            QatlibQuantumMeasurement.Papers.PauliAlloc24.hPaper δ₁ * √(D ^ 2 * logD * r / N)) ∧\n    (∀ (c h_val D r logD N ε : ℝ),\n        0 < c →\n          0 < h_val →\n            0 < D →\n              0 < r →\n                0 < logD →\n                  0 < N →\n                    0 < ε → (c * h_val) ^ 2 * D ^ 2 * logD * r / ε ^ 2 ≤ N → c * h_val * √(D ^ 2 * logD * r / N) ≤ ε) ∧\n      ∀ (X P ρstar : Matrix ι ι ℂ),\n        (QatlibQuantumMeasurement.Papers.PauliAlloc24.hsInner (X - P) (ρstar - P)).re ≤ 0 →\n          QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNorm (P - ρstar) ≤\n            QatlibQuantumMeasurement.Papers.PauliAlloc24.frobNorm (X - ρstar)",
+          "note": "Theorem 4 & Eq. (32): strict improvement of larger K at fixed N = KM, sample scaling, and projection contraction."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 6–10 & 14–17, Theorems 1–3, Lemmas 2–3",
+      "statement": "Random Pauli measurement settings satisfy rank-2r RIP with constant δ with high probability when K = Ω(D r log^6 D / δ²) (Theorem 1 / Lemma 3), the multinomial noise matrix operator norm concentrates at O(√(D² r log D / (KM))) (Theorem 2 / Lemma 2), and every second-order critical point of the nonconvex objective satisfies the quadratic inequality of Theorem 3.",
+      "status": "open",
+      "gap": "High-probability probabilistic RIP for random K Pauli settings (Theorem 1 / Lemma 3), empirical multinomial noise operator-norm concentration (Theorem 2 / Lemma 2), and full global saddle-point classification for Theorem 3 remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "Candidate Verify run 49032504620 (artifact 16642487275) and inventory-receipt run 49032504576 passed on candidate commit 1e23db5cd1f162079040882901478e1318915b5c (Lean evidence snapshot c4f4861c437a9b585f66ae35bc0c45d597372a58)."
+  }
+}

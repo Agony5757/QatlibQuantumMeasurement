@@ -1,0 +1,130 @@
+{
+  "paper_id": "2407.20298v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2407.20298v1",
+    "sha256": "1082b5e924c1b7f3415d7f750ef540c1b383e4d3998edf6814b2e5aaf1f8e55a"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "complete_for_scope",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 2–5 & 18, Sec. 2, Propositions 2.1–2.2, and Appendix A.1.3",
+      "statement": "Hadamard H_k, phase-Hadamard V_k = H_k D_k, and CNOT chains preserve state norm; H_k and V_k computational-basis probabilities recover exact Re(ψ_{x₀}* ψ_{x₁}) and Im(ψ_{x₀}* ψ_{x₁}) for Hamming-1 neighbors (correcting Appendix A.1.3 p. 18 erratum e001); any n-qubit pure state with no zero entries is uniquely determined up to global phase by Z plus 2n single-qubit H/V circuits using 0 CNOTs (Prop. 2.1); and any two-entry state with nonzero entries at i ≠ j is recovered using a CNOT chain of length d_H(i,j) - 1 plus H_u/V_u, while single-qubit H/V measurements alone cannot distinguish relative phase when d_H(i,j) ≥ 2 (Prop. 2.2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+          "fqn": "QatlibQuantumMeasurement.Papers.SparseCircuit24.gates_preserve_norm",
+          "statement": "theorem gates_preserve_norm : ∀ {n : ℕ} (k : Fin n) (L : List (Fin n × Fin n)),\n  (∀ g ∈ L, g.1 ≠ g.2) →\n    ∀ (ψ : (Fin n → Bool) → ℂ),\n      ∑ x, ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k ψ x‖ ^ 2 = ∑ x, ‖ψ x‖ ^ 2 ∧\n        ∑ x, ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k ψ x‖ ^ 2 = ∑ x, ‖ψ x‖ ^ 2 ∧\n          ∑ x, ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L ψ x‖ ^ 2 = ∑ x, ‖ψ x‖ ^ 2 ∧\n            ∀ (x : Fin n → Bool),\n              QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L ψ\n                  (QatlibQuantumMeasurement.Papers.SparseCircuit24.evalCnotChain L x) =\n                ψ x",
+          "note": "Unitary norm preservation of H_k, V_k, and CNOT chains plus permutation action."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+          "fqn": "QatlibQuantumMeasurement.Papers.SparseCircuit24.pairwise_interference_recovery_and_erratum_e001",
+          "statement": "theorem pairwise_interference_recovery_and_erratum_e001 : ∀ {n : ℕ} (k : Fin n) (ψ : (Fin n → Bool) → ℂ) (x₀ : Fin n → Bool),\n  x₀ k = false →\n    have x₁ := QatlibQuantumMeasurement.Papers.SparseCircuit24.flipBit k x₀;\n    have d := ψ x₀;\n    have kv := ψ x₁;\n    have mH0 := ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k ψ x₀‖ ^ 2;\n    have mH1 := ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k ψ x₁‖ ^ 2;\n    have mV0 := ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k ψ x₀‖ ^ 2;\n    have mV1 := ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k ψ x₁‖ ^ 2;\n    (mH0 = ((d.re + kv.re) ^ 2 + (d.im + kv.im) ^ 2) / 2 ∧\n        mH1 = ((d.re - kv.re) ^ 2 + (d.im - kv.im) ^ 2) / 2 ∧\n          mV0 = ((d.re - kv.im) ^ 2 + (d.im + kv.re) ^ 2) / 2 ∧ mV1 = ((d.re + kv.im) ^ 2 + (d.im - kv.re) ^ 2) / 2) ∧\n      (mH0 - mH1 = 2 * (star d * kv).re ∧ mV1 - mV0 = 2 * (star d * kv).im) ∧\n        (d ≠ 0 →\n            kv.re = (d.re * (mH0 - mH1) - d.im * (mV1 - mV0)) / (2 * (d.re ^ 2 + d.im ^ 2)) ∧\n              kv.im = (d.im * (mH0 - mH1) + d.re * (mV1 - mV0)) / (2 * (d.re ^ 2 + d.im ^ 2))) ∧\n          have mH0' := ((0 + 1) ^ 2 + (1 + 0) ^ 2) / 2;\n          have mH1' := ((0 - 1) ^ 2 + (1 - 0) ^ 2) / 2;\n          have mV0' := ((0 - 0) ^ 2 + (1 + 1) ^ 2) / 2;\n          have mV1' := ((0 + 0) ^ 2 + (1 - 1) ^ 2) / 2;\n          (1 * (mV1' - mV0') + 0 * (mH0' - mH1')) / (2 * (0 ^ 2 + 1 ^ 2)) = -1 ∧\n            (0 * (mH0' - mH1') - 1 * (mV1' - mV0')) / (2 * (0 ^ 2 + 1 ^ 2)) = 1",
+          "note": "Exact pairwise interference recovery of Re/Im(ψ_{x₀}* ψ_{x₁}) and Appendix A.1.3 erratum e001."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+          "fqn": "QatlibQuantumMeasurement.Papers.SparseCircuit24.prop2_1_no_zero_entries_uniqueness",
+          "statement": "theorem prop2_1_no_zero_entries_uniqueness : ∀ {n : ℕ} (ψ φ : (Fin n → Bool) → ℂ),\n  (∀ (x : Fin n → Bool), φ x ≠ 0) →\n    (∀ (x : Fin n → Bool), ‖ψ x‖ ^ 2 = ‖φ x‖ ^ 2) →\n      (∀ (k : Fin n) (x : Fin n → Bool),\n          ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k ψ x‖ ^ 2 =\n            ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k φ x‖ ^ 2) →\n        (∀ (k : Fin n) (x : Fin n → Bool),\n            ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k ψ x‖ ^ 2 =\n              ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k φ x‖ ^ 2) →\n          ∃ u, ‖u‖ = 1 ∧ ∀ (x : Fin n → Bool), ψ x = u * φ x",
+          "note": "Proposition 2.1: full-support pure state uniqueness up to global phase using Z/H/V (0 CNOTs)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+          "fqn": "QatlibQuantumMeasurement.Papers.SparseCircuit24.cnot_hamming_reduction",
+          "statement": "theorem cnot_hamming_reduction : ∀ {n : ℕ} {i j : Fin n → Bool},\n  i ≠ j →\n    ∃ L u,\n      L.length = QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist i j - 1 ∧\n        (∀ g ∈ L, g.1 ≠ g.2) ∧\n          QatlibQuantumMeasurement.Papers.SparseCircuit24.evalCnotChain L j =\n            QatlibQuantumMeasurement.Papers.SparseCircuit24.flipBit u\n              (QatlibQuantumMeasurement.Papers.SparseCircuit24.evalCnotChain L i)",
+          "note": "Explicit length-(d_H(i,j)-1) CNOT chain reducing i, j to Hamming distance 1."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+          "fqn": "QatlibQuantumMeasurement.Papers.SparseCircuit24.prop2_2_two_entry_cnot_recovery_and_impossibility",
+          "statement": "theorem prop2_2_two_entry_cnot_recovery_and_impossibility : ∀ {n : ℕ} {i j : Fin n → Bool},\n  i ≠ j →\n    (∃ L u,\n        L.length = QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist i j - 1 ∧\n          (∀ g ∈ L, g.1 ≠ g.2) ∧\n            (∀ (ψ φ : (Fin n → Bool) → ℂ),\n                (∀ (x : Fin n → Bool),\n                    ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH u\n                            (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L ψ) x‖ ^\n                        2 =\n                      ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH u\n                            (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L φ) x‖ ^\n                        2) →\n                  (∀ (x : Fin n → Bool),\n                      ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV u\n                              (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L ψ) x‖ ^\n                          2 =\n                        ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV u\n                              (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L φ) x‖ ^\n                          2) →\n                    star (ψ i) * ψ j = star (φ i) * φ j) ∧\n              ∀ (ψ φ : (Fin n → Bool) → ℂ),\n                (∀ (x : Fin n → Bool), x ≠ i → x ≠ j → ψ x = 0 ∧ φ x = 0) →\n                  ψ i ≠ 0 →\n                    φ i ≠ 0 →\n                      (∀ (x : Fin n → Bool), ‖ψ x‖ ^ 2 = ‖φ x‖ ^ 2) →\n                        (∀ (x : Fin n → Bool),\n                            ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH u\n                                    (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L ψ) x‖ ^\n                                2 =\n                              ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH u\n                                    (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L φ) x‖ ^\n                                2) →\n                          (∀ (x : Fin n → Bool),\n                              ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV u\n                                      (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L ψ) x‖ ^\n                                  2 =\n                                ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV u\n                                      (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain L φ) x‖ ^\n                                  2) →\n                            ∃ w, ‖w‖ = 1 ∧ ∀ (x : Fin n → Bool), ψ x = w * φ x) ∧\n      (2 ≤ QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist i j →\n        ∀ (a b : ℂ) (θ₁ θ₂ : ℝ) (k : Fin n) (x : Fin n → Bool),\n          have state := fun θ y => if y = i then a else if y = j then Complex.exp (↑θ * Complex.I) * b else 0;\n          ‖state θ₁ x‖ ^ 2 = ‖state θ₂ x‖ ^ 2 ∧\n            ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k (state θ₁) x‖ ^ 2 =\n                ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH k (state θ₂) x‖ ^ 2 ∧\n              ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k (state θ₁) x‖ ^ 2 =\n                ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV k (state θ₂) x‖ ^ 2)",
+          "note": "Proposition 2.2: two-entry recovery via d_H(i,j)-1 CNOTs and local-only impossibility for d_H ≥ 2."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 5–6, Sec. 2, Proposition 2.3",
+      "statement": "For any n-qubit pure state with nonempty support S of size k and any spanning edge list E on S, there exist explicit CNOT-plus-H/V circuits (length d_H(e) - 1 per edge) uniquely determining |ψ⟩ up to global phase, with exact total CNOT count 2 ∑_{e∈E} (d_H(e) - 1) = 2 ∑_{j=1}^n (j - 1) m_j across the 2|E| interference circuits.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+          "fqn": "QatlibQuantumMeasurement.Papers.SparseCircuit24.prop2_3_spanning_tree_tomography_and_cnot_count",
+          "statement": "theorem prop2_3_spanning_tree_tomography_and_cnot_count : ∀ {n : ℕ} (S : Finset (Fin n → Bool)),\n  S.Nonempty →\n    ∀ (E : List ((Fin n → Bool) × (Fin n → Bool))),\n      (∀ e ∈ E, e.1 ∈ S ∧ e.2 ∈ S ∧ e.1 ≠ e.2) →\n        (∀ x ∈ S, ∀ y ∈ S, Relation.ReflTransGen (fun a b => (a, b) ∈ E ∨ (b, a) ∈ E) x y) →\n          ∃ circuits,\n            (∀ (idx : Fin E.length),\n                (circuits idx).1.length =\n                    QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist (E.get idx).1 (E.get idx).2 - 1 ∧\n                  ∀ g ∈ (circuits idx).1, g.1 ≠ g.2) ∧\n              (2 * ∑ idx, (circuits idx).1.length =\n                    2 *\n                      ((List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2) E).sum -\n                        E.length) ∧\n                  2 * ∑ idx, (circuits idx).1.length =\n                    2 *\n                      ∑ j ∈ Finset.Icc 1 n,\n                        (j - 1) *\n                          (List.filter\n                              (fun e =>\n                                decide (QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2 = j))\n                              E).length) ∧\n                ∀ (ψ φ : (Fin n → Bool) → ℂ),\n                  (∀ (x : Fin n → Bool), x ∈ S ↔ ψ x ≠ 0) →\n                    (∀ (x : Fin n → Bool), ‖ψ x‖ ^ 2 = ‖φ x‖ ^ 2) →\n                      (∀ (idx : Fin E.length) (x : Fin n → Bool),\n                          ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH (circuits idx).2\n                                  (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain (circuits idx).1 ψ)\n                                  x‖ ^\n                              2 =\n                            ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyH (circuits idx).2\n                                  (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain (circuits idx).1 φ)\n                                  x‖ ^\n                              2) →\n                        (∀ (idx : Fin E.length) (x : Fin n → Bool),\n                            ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV (circuits idx).2\n                                    (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain (circuits idx).1 ψ)\n                                    x‖ ^\n                                2 =\n                              ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.applyV (circuits idx).2\n                                    (QatlibQuantumMeasurement.Papers.SparseCircuit24.applyCnotChain (circuits idx).1 φ)\n                                    x‖ ^\n                                2) →\n                          ∃ u, ‖u‖ = 1 ∧ ∀ (x : Fin n → Bool), ψ x = u * φ x",
+          "note": "Proposition 2.3: spanning-tree sparse reconstruction and exact total CNOT count 2 ∑ (j-1) m_j."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 6–10, Sec. 2, Theorem 2.4(a)/(b) and Proposition 2.5",
+      "statement": "If n ≥ 1 and |S| > 2^n - n then S is connected by Hamming-1 edges and admits a spanning tree of weight |S| - 1 requiring 0 CNOTs (Thm. 2.4(a)); for 3 ≤ k ≤ n with n = k q + r, an explicit k-vertex support achieves exact MST weight 2q(k-1) + r (Thm. 2.4(b), while correcting p. 6 erratum e002 where the exact CNOT count 4(k-1)q - 2(k-1) + 2r is strictly below 4(k-1)q whenever r < k-1); and any support with minimum pairwise distance d obeys the Hamming sphere-packing bound |S| ∑_{j=0}^{⌊(d-1)/2⌋} C(n,j) ≤ 2^n and MST lower bound d(|S|-1), attained with equality at d = 3 by binary Hamming codes [2^r-1, 2^r-1-r, 3] for all r ≥ 2 with exact MST weight 3(|S|-1) (Prop. 2.5).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+          "fqn": "QatlibQuantumMeasurement.Papers.SparseCircuit24.thm2_4a_high_support_hamming1_connected",
+          "statement": "theorem thm2_4a_high_support_hamming1_connected : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ (S : Finset (Fin n → Bool)),\n      2 ^ n < S.card + n →\n        (∀ x ∈ S,\n            ∀ y ∈ S,\n              Relation.ReflTransGen\n                (fun a b => a ∈ S ∧ b ∈ S ∧ QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist a b = 1) x y) ∧\n          ∃ E,\n            E.length = S.card - 1 ∧\n              (∀ e ∈ E, e.1 ∈ S ∧ e.2 ∈ S ∧ QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2 = 1) ∧\n                (List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2) E).sum =\n                    S.card - 1 ∧\n                  ∀ x ∈ S, ∀ y ∈ S, Relation.ReflTransGen (fun a b => (a, b) ∈ E ∨ (b, a) ∈ E) x y",
+          "note": "Theorem 2.4(a): |S| > 2^n - n implies Hamming-1 spanning tree of weight |S|-1 (0 CNOTs)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+          "fqn": "QatlibQuantumMeasurement.Papers.SparseCircuit24.thm2_4b_worst_case_mst_and_erratum_e002",
+          "statement": "theorem thm2_4b_worst_case_mst_and_erratum_e002 : ∀ {n k : ℕ} (hk : 3 ≤ k),\n  k ≤ n →\n    have q := n / k;\n    have r := n % k;\n    have ℓ := fun j i => if ↑j < k - 1 then decide (↑j * q ≤ ↑i ∧ ↑i < (↑j + 1) * q) else decide ((k - 1) * q ≤ ↑i);\n    have S := Finset.image ℓ Finset.univ;\n    S.card = k ∧\n      (∀ (u v : Fin k),\n          u ≠ v →\n            ↑u < k - 1 → ↑v < k - 1 → QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist (ℓ u) (ℓ v) = 2 * q) ∧\n        (∀ (u : Fin k),\n            ↑u < k - 1 → QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist (ℓ u) (ℓ ⟨k - 1, ⋯⟩) = 2 * q + r) ∧\n          (∀ (E : List ((Fin n → Bool) × (Fin n → Bool))),\n              E.length = k - 1 →\n                (∀ e ∈ E, e.1 ∈ S ∧ e.2 ∈ S ∧ e.1 ≠ e.2) →\n                  (∀ x ∈ S, ∀ y ∈ S, Relation.ReflTransGen (fun a b => (a, b) ∈ E ∨ (b, a) ∈ E) x y) →\n                    2 * q * (k - 1) + r ≤\n                      (List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2) E).sum) ∧\n            ∃ E,\n              E.length = k - 1 ∧\n                (∀ e ∈ E, e.1 ∈ S ∧ e.2 ∈ S ∧ e.1 ≠ e.2) ∧\n                  (∀ x ∈ S, ∀ y ∈ S, Relation.ReflTransGen (fun a b => (a, b) ∈ E ∨ (b, a) ∈ E) x y) ∧\n                    (List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2) E).sum =\n                        2 * q * (k - 1) + r ∧\n                      (r < k - 1 →\n                        2 *\n                            ((List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2)\n                                  E).sum -\n                              E.length) <\n                          4 * (k - 1) * q)",
+          "note": "Theorem 2.4(b): exact worst-case MST weight 2q(k-1) + r and p. 6 CNOT lower-bound erratum e002."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+          "fqn": "QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingBall_card",
+          "statement": "theorem hammingBall_card : ∀ {n : ℕ} (c : Fin n → Bool) (t : ℕ),\n  {x | QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist c x ≤ t}.card =\n    ∑ j ∈ Finset.range (t + 1), n.choose j",
+          "note": "Exact cardinality ∑_{j=0}^t C(n,j) of the Hamming ball of radius t."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+          "fqn": "QatlibQuantumMeasurement.Papers.SparseCircuit24.prop2_5_hamming_bound",
+          "statement": "theorem prop2_5_hamming_bound : ∀ {n d : ℕ} (S : Finset (Fin n → Bool)),\n  (∀ x ∈ S, ∀ y ∈ S, x ≠ y → d ≤ QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist x y) →\n    S.card * ∑ j ∈ Finset.range ((d - 1) / 2 + 1), n.choose j ≤ 2 ^ n ∧\n      ∀ (E : List ((Fin n → Bool) × (Fin n → Bool))),\n        E.length = S.card - 1 →\n          (∀ e ∈ E, e.1 ∈ S ∧ e.2 ∈ S ∧ e.1 ≠ e.2) →\n            d * (S.card - 1) ≤\n              (List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2) E).sum",
+          "note": "Proposition 2.5: Hamming sphere-packing bound and MST weight lower bound d(|S|-1)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+          "fqn": "QatlibQuantumMeasurement.Papers.SparseCircuit24.prop2_5_hamming_code_attains_bound",
+          "statement": "theorem prop2_5_hamming_code_attains_bound : ∀ {r : ℕ},\n  2 ≤ r →\n    let n := 2 ^ r - 1;\n    have H := QatlibQuantumMeasurement.Papers.SparseCircuit24.binaryHammingCode r;\n    H.card = 2 ^ (n - r) ∧\n      H.card * ∑ j ∈ Finset.range ((3 - 1) / 2 + 1), n.choose j = 2 ^ n ∧\n        (∀ x ∈ H, ∀ y ∈ H, x ≠ y → 3 ≤ QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist x y) ∧\n          ∃ E,\n            E.length = H.card - 1 ∧\n              (∀ e ∈ E, e.1 ∈ H ∧ e.2 ∈ H ∧ QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2 = 3) ∧\n                (List.map (fun e => QatlibQuantumMeasurement.Papers.SparseCircuit24.hammingDist e.1 e.2) E).sum =\n                    3 * (H.card - 1) ∧\n                  ∀ x ∈ H, ∀ y ∈ H, Relation.ReflTransGen (fun a b => (a, b) ∈ E ∨ (b, a) ∈ E) x y",
+          "note": "Proposition 2.5: binary Hamming code [2^r-1, 2^r-1-r, 3] attains equality and exact MST weight 3(|S|-1) for all r ≥ 2."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 11–13, Sec. 4 (Quantum Process Tomography) and Sec. 5 (Frobenius–fidelity metric)",
+      "statement": "Applying H^{⊗n} followed by n transversal CNOTs to |0⟩^{⊗2n} prepares the maximally entangled state |Φ^+⟩, reducing n-qubit unitary process tomography to 2n-qubit sparse Choi state tomography |Φ_U⟩ = (I ⊗ U)|Φ^+⟩; and for any two unit pure states, the squared Frobenius distance satisfies ‖|ψ⟩⟨ψ| - |φ⟩⟨φ|‖_F² = 2(1 - |⟨φ|ψ⟩|²).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+          "fqn": "QatlibQuantumMeasurement.Papers.SparseCircuit24.process_tomography_choi_state_and_prep",
+          "statement": "theorem process_tomography_choi_state_and_prep : ∀ (n : ℕ),\n  (∀ (xy : (Fin n → Bool) × (Fin n → Bool)),\n      have prep0 := fun ab =>\n        QatlibQuantumMeasurement.Papers.SparseCircuit24.hadamardAllZero n ab.1 * if ab.2 = fun x => false then 1 else 0;\n      have cnotInv := fun ab => (ab.1, fun i => ab.2 i ^^ ab.1 i);\n      prep0 (cnotInv xy) = QatlibQuantumMeasurement.Papers.SparseCircuit24.maxEntangledState n xy) ∧\n    ∑ xy, ‖QatlibQuantumMeasurement.Papers.SparseCircuit24.maxEntangledState n xy‖ ^ 2 = 1 ∧\n      ∀ (W₁ W₂ : Matrix (Fin n → Bool) (Fin n → Bool) ℂ),\n        have choi := fun W xy =>\n          ∑ z, W xy.2 z * QatlibQuantumMeasurement.Papers.SparseCircuit24.maxEntangledState n (xy.1, z);\n        (∀ (xy : (Fin n → Bool) × (Fin n → Bool)), choi W₁ xy = (↑√2)⁻¹ ^ n * W₁ xy.2 xy.1) ∧\n          ∀ (u : ℂ), (∀ (xy : (Fin n → Bool) × (Fin n → Bool)), choi W₁ xy = u * choi W₂ xy) → W₁ = u • W₂",
+          "note": "Section 4: H^{⊗n} + n CNOTs prepares |Φ^+⟩ and Choi state for sparse process tomography."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomography",
+          "fqn": "QatlibQuantumMeasurement.Papers.SparseCircuit24.pure_state_frobenius_sq_eq_two_one_sub_fidelity",
+          "statement": "theorem pure_state_frobenius_sq_eq_two_one_sub_fidelity : ∀ {ι : Type u_1} [inst : Fintype ι] (ψ φ : ι → ℂ),\n  ∑ i, ‖ψ i‖ ^ 2 = 1 →\n    ∑ i, ‖φ i‖ ^ 2 = 1 → ∑ r, ∑ c, ‖ψ r * star (ψ c) - φ r * star (φ c)‖ ^ 2 = 2 * (1 - ‖∑ i, star (φ i) * ψ i‖ ^ 2)",
+          "note": "Section 5: exact pure-state Frobenius–fidelity identity 2(1 - |⟨φ|ψ⟩|²)."
+        }
+      ]
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "Candidate Verify run 49032504620 (artifact 16642487275) and inventory-receipt run 49032504576 passed on candidate commit 1e23db5cd1f162079040882901478e1318915b5c (Lean evidence snapshot c4f4861c437a9b585f66ae35bc0c45d597372a58)."
+  }
+}
