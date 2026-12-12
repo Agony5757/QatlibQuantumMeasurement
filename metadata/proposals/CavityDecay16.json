@@ -1,0 +1,99 @@
+{
+  "paper_id": "1610.03036v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1610.03036v1",
+    "sha256": "98063609880ff4ed018ad42c777a7c77b67b8ac9cf7768173bbb7c39717cbb0f"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 9, Eqs. (39)–(41), and p. 10, Eq. (42)",
+      "statement": "For each fixed displaced photon index k and nonzero γ+iχ, sum the k+1 binomial contributions with complex decay z to obtain ((γ+iχz)/(γ+iχ))^k. In polar coordinates μ exp(iφ) its real part is μ^k cos(kφ).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CavityDecay16.collapse_block",
+          "module": "QatlibQuantumMeasurement.Papers.CavityDecay16.DisplacedSeries",
+          "statement": "theorem collapse_block : ∀ (γ χ z : ℂ),\n  γ + Complex.I * χ ≠ 0 →\n    ∀ (k : ℕ),\n      ∑ n ∈ Finset.range (k + 1), z ^ n * (γ / (γ + Complex.I * χ) * (1 - z)) ^ (k - n) * ↑(k.choose n) =\n        ((γ + Complex.I * χ * z) / (γ + Complex.I * χ)) ^ k",
+          "note": "Sum the n = 0,…,k contributions in Eq. (39) at fixed photon number k. Here z is the complex decay factor exp(−2(γ+iχ)t)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CavityDecay16.polar_weight",
+          "module": "QatlibQuantumMeasurement.Papers.CavityDecay16.DisplacedSeries",
+          "statement": "theorem polar_weight : ∀ (μ φ : ℝ) (k : ℕ), ((↑μ * Complex.exp (↑φ * Complex.I)) ^ k).re = μ ^ k * Real.cos (↑k * φ)",
+          "note": "Taking the real part of the complex power in Eq. (40) gives the cosine harmonic in Eq. (42) for any specified polar coordinates."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 2 and 10, Eqs. (2) and (42)–(44)",
+      "statement": "For any nonnegative normalized displaced populations, the moment converges absolutely for |r| ≤ 1. At φ=π and 0 ≤ μ ≤ 1 the polarization equals (1−s)π sin(2θ) exp(−Γt) F(α,s)/2 with s=(μ−1)/(μ+1) and the normalization of Eq. (2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CavityDecay16.moment_summable",
+          "module": "QatlibQuantumMeasurement.Papers.CavityDecay16.DisplacedSeries",
+          "statement": "theorem moment_summable : ∀ {p : ℕ → ℝ}, (∀ (k : ℕ), 0 ≤ p k) → HasSum p 1 → ∀ {r : ℝ}, |r| ≤ 1 → Summable fun k => r ^ k * p k",
+          "note": "For a normalized population and |r| ≤ 1 the defining series is absolutely summable, including the Wigner parity endpoint."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CavityDecay16.parity_readout",
+          "module": "QatlibQuantumMeasurement.Papers.CavityDecay16.DisplacedSeries",
+          "statement": "theorem parity_readout : ∀ (p : ℕ → ℝ) (μ θ Γ t : ℝ),\n  QatlibQuantumMeasurement.Papers.CavityDecay16.polarization p μ Real.pi θ Γ t =\n    Real.sin (2 * θ) * Real.exp (-Γ * t) / 2 * QatlibQuantumMeasurement.Papers.CavityDecay16.moment p (-μ)",
+          "note": "At phase π the cosine harmonic in Eq. (42) contributes (−1)^k."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CavityDecay16.ratio_corrected",
+          "module": "QatlibQuantumMeasurement.Papers.CavityDecay16.DisplacedSeries",
+          "statement": "theorem ratio_corrected : ∀ {μ : ℝ},\n  0 ≤ μ →\n    QatlibQuantumMeasurement.Papers.CavityDecay16.corrected μ < 1 ∧\n      (QatlibQuantumMeasurement.Papers.CavityDecay16.corrected μ + 1) /\n          (QatlibQuantumMeasurement.Papers.CavityDecay16.corrected μ - 1) =\n        -μ",
+          "note": "The corrected ordering is nonsingular and gives the alternating ratio."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CavityDecay16.reconstructed",
+          "module": "QatlibQuantumMeasurement.Papers.CavityDecay16.DisplacedSeries",
+          "statement": "theorem reconstructed : ∀ {p : ℕ → ℝ},\n  (∀ (k : ℕ), 0 ≤ p k) →\n    HasSum p 1 →\n      ∀ {μ : ℝ},\n        0 ≤ μ →\n          μ ≤ 1 →\n            ∀ (θ Γ t : ℝ),\n              (Summable fun k => (-μ) ^ k * p k) ∧\n                QatlibQuantumMeasurement.Papers.CavityDecay16.polarization p μ Real.pi θ Γ t =\n                  (1 - QatlibQuantumMeasurement.Papers.CavityDecay16.corrected μ) * Real.pi / 2 * Real.sin (2 * θ) *\n                      Real.exp (-Γ * t) *\n                    QatlibQuantumMeasurement.Papers.CavityDecay16.quasi p\n                      (QatlibQuantumMeasurement.Papers.CavityDecay16.corrected μ)",
+          "note": "At φ = π, Eq. (44) holds with the corrected ordering parameter for normalized displaced populations and 0 ≤ μ ≤ 1. Both series converge."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 10, definition immediately before Eq. (43), compared to Eq. (42)",
+      "statement": "With exponents indexed by the summation variable k, the printed choice (μ+1)/(μ−1) yields ratio +μ for μ≠1. A displaced single-photon input gives different moments for +μ and −μ whenever 0<μ<1.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CavityDecay16.printed_ratio",
+          "module": "QatlibQuantumMeasurement.Papers.CavityDecay16.DisplacedSeries",
+          "statement": "theorem printed_ratio : ∀ {μ : ℝ}, μ ≠ 1 → ((μ + 1) / (μ - 1) + 1) / ((μ + 1) / (μ - 1) - 1) = μ",
+          "note": "The ratio from the printed choice of s is +μ for μ ≠ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CavityDecay16.one_photon_gap",
+          "module": "QatlibQuantumMeasurement.Papers.CavityDecay16.DisplacedSeries",
+          "statement": "theorem one_photon_gap : ∀ {μ : ℝ},\n  0 < μ →\n    μ < 1 →\n      have p := fun k => if k = 1 then 1 else 0;\n      QatlibQuantumMeasurement.Papers.CavityDecay16.moment p (((μ + 1) / (μ - 1) + 1) / ((μ + 1) / (μ - 1) - 1)) ≠\n        QatlibQuantumMeasurement.Papers.CavityDecay16.moment p (-μ)",
+          "note": "A normalized displaced one-photon input has opposite moments in the printed and alternating formulas whenever 0 < μ < 1."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 3–11, Eqs. (3)–(39), (42) and (45)",
+      "statement": "Derive the optical coefficients and displaced populations from the master equation with both decay channels, justify exchanging infinite sums, select the interaction time for phase π and control the small-angle approximation used to infer the field state.",
+      "status": "open",
+      "gap": "Neither the dissipative operator evolution nor the sum exchange and phase selection are verified. The polynomial reduction is for fixed k. Small-angle error and state-level inversion are open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed PDF digest, scoped strict Lean, ordinary consumer, lint, exported signatures and axiom audit passed at da230c5f7e3080b547a50d95ee15ad4f73341d4c. Joint Verify pending."
+  }
+}
