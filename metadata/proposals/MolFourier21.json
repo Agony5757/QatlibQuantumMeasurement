@@ -1,0 +1,99 @@
+{
+  "paper_id": "2107.13310v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2107.13310v1",
+    "sha256": "1f22487ed593ed0d9f2647a226cffe7d5a9c4cc6daf190fa0163be8e3fe3c566"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 4–5, Eqs. (2)–(3), and p. 30, Supplementary Eqs. (22)–(23)",
+      "statement": "For a finite set of magnetic projection pairs at fixed polar angle and time, the normalized azimuthal integral with exp(−ikφ) gives the sum of the block amplitudes with m₁ − m₂ = k in the supplementary convention.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MolFourier21.pair_mode",
+          "module": "QatlibQuantumMeasurement.Papers.MolFourier21.Azimuthal",
+          "statement": "theorem pair_mode : ∀ (p : QatlibQuantumMeasurement.Papers.MolFourier21.Block) (φ : ℝ),\n  QatlibQuantumMeasurement.Papers.MolFourier21.mode p.1 φ *\n      (starRingEnd ℂ) (QatlibQuantumMeasurement.Papers.MolFourier21.mode p.2 φ) =\n    QatlibQuantumMeasurement.Papers.MolFourier21.mode (QatlibQuantumMeasurement.Papers.MolFourier21.order p) φ",
+          "note": "The azimuthal phase of the first harmonic times the conjugate of the second gives their index difference."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MolFourier21.integrate_mode",
+          "module": "QatlibQuantumMeasurement.Papers.MolFourier21.Azimuthal",
+          "statement": "theorem integrate_mode : ∀ (m : ℤ),\n  ∫ (φ : ℝ) in 0..2 * Real.pi, QatlibQuantumMeasurement.Papers.MolFourier21.mode m φ = if m = 0 then 2 * ↑Real.pi else 0",
+          "note": "Integrating an integer exponential over a full period yields 2π at zero and zero otherwise."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MolFourier21.project_block",
+          "module": "QatlibQuantumMeasurement.Papers.MolFourier21.Azimuthal",
+          "statement": "theorem project_block : ∀ (k : ℤ) (p : QatlibQuantumMeasurement.Papers.MolFourier21.Block) (z : ℂ),\n  ∫ (φ : ℝ) in 0..2 * Real.pi,\n      z / (2 * ↑Real.pi) *\n          QatlibQuantumMeasurement.Papers.MolFourier21.mode (QatlibQuantumMeasurement.Papers.MolFourier21.order p) φ *\n        QatlibQuantumMeasurement.Papers.MolFourier21.mode (-k) φ =\n    if QatlibQuantumMeasurement.Papers.MolFourier21.order p = k then z else 0",
+          "note": "For a single block, the 1/(2π) prefactor cancels the full-period integral exactly on the selected difference."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MolFourier21.angular_integral",
+          "module": "QatlibQuantumMeasurement.Papers.MolFourier21.Azimuthal",
+          "statement": "theorem angular_integral : ∀ (s : Finset QatlibQuantumMeasurement.Papers.MolFourier21.Block)\n  (b : QatlibQuantumMeasurement.Papers.MolFourier21.Block → ℂ) (k : ℤ),\n  ∫ (φ : ℝ) in 0..2 * Real.pi,\n      QatlibQuantumMeasurement.Papers.MolFourier21.profile s b φ *\n        QatlibQuantumMeasurement.Papers.MolFourier21.mode (-k) φ =\n    QatlibQuantumMeasurement.Papers.MolFourier21.sector s b k",
+          "note": "Linearity of the finite integral and the single-block identity prove the grouped selection rule."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 5, traceability formula after Eq. (3), compared with p. 30, Supplementary Eq. (22)",
+      "statement": "With the same basis and angular expansion as Supplementary Eq. (22), the positive exponential printed in the main text selects −k. Reversing the exponent or the label restores the stated difference.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MolFourier21.positive_integral",
+          "module": "QatlibQuantumMeasurement.Papers.MolFourier21.Azimuthal",
+          "statement": "theorem positive_integral : ∀ (s : Finset QatlibQuantumMeasurement.Papers.MolFourier21.Block)\n  (b : QatlibQuantumMeasurement.Papers.MolFourier21.Block → ℂ) (k : ℤ),\n  ∫ (φ : ℝ) in 0..2 * Real.pi,\n      QatlibQuantumMeasurement.Papers.MolFourier21.profile s b φ *\n        QatlibQuantumMeasurement.Papers.MolFourier21.mode k φ =\n    QatlibQuantumMeasurement.Papers.MolFourier21.sector s b (-k)",
+          "note": "Changing the sign of the projection mode changes the selected difference from k to −k."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MolFourier21.sign_witness",
+          "module": "QatlibQuantumMeasurement.Papers.MolFourier21.Azimuthal",
+          "statement": "theorem sign_witness : have s := {(0, 0), (0, 1), (1, 0), (1, 1)};\n∫ (φ : ℝ) in 0..2 * Real.pi,\n      QatlibQuantumMeasurement.Papers.MolFourier21.profile s QatlibQuantumMeasurement.Papers.MolFourier21.phaseBlock φ *\n        QatlibQuantumMeasurement.Papers.MolFourier21.mode (-1) φ =\n    Complex.I / 2 ∧\n  ∫ (φ : ℝ) in 0..2 * Real.pi,\n      QatlibQuantumMeasurement.Papers.MolFourier21.profile s QatlibQuantumMeasurement.Papers.MolFourier21.phaseBlock φ *\n        QatlibQuantumMeasurement.Papers.MolFourier21.mode 1 φ =\n    -Complex.I / 2",
+          "note": "For the two-mode outer product of (1, i) divided by two, the negative and positive first-harmonic tests give i/2 and −i/2 respectively."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 5, ambiguity after Eq. (3), and p. 30, Supplementary Eqs. (23) and (25)",
+      "statement": "Different blocks of equal projection difference can have identical angular data after redistributing amplitude. A nonzero current sector sum can be scaled to the measured sum.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MolFourier21.collision",
+          "module": "QatlibQuantumMeasurement.Papers.MolFourier21.Azimuthal",
+          "statement": "theorem collision : ∀ (b : QatlibQuantumMeasurement.Papers.MolFourier21.Block → ℂ)\n  (p q : QatlibQuantumMeasurement.Papers.MolFourier21.Block),\n  p ≠ q →\n    QatlibQuantumMeasurement.Papers.MolFourier21.order p = QatlibQuantumMeasurement.Papers.MolFourier21.order q →\n      ∀ (b' : QatlibQuantumMeasurement.Papers.MolFourier21.Block → ℂ),\n        b p + b q = b' p + b' q →\n          QatlibQuantumMeasurement.Papers.MolFourier21.profile {p, q} b =\n            QatlibQuantumMeasurement.Papers.MolFourier21.profile {p, q} b'",
+          "note": "Two distinct pairs with equal difference give the same whole angular trace whenever their total is preserved."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MolFourier21.scale_sector",
+          "module": "QatlibQuantumMeasurement.Papers.MolFourier21.Azimuthal",
+          "statement": "theorem scale_sector : ∀ (s : Finset QatlibQuantumMeasurement.Papers.MolFourier21.Block)\n  (b : QatlibQuantumMeasurement.Papers.MolFourier21.Block → ℂ) (k : ℤ) (measured : ℂ),\n  QatlibQuantumMeasurement.Papers.MolFourier21.sector s b k ≠ 0 →\n    QatlibQuantumMeasurement.Papers.MolFourier21.sector s\n        (fun p => measured / QatlibQuantumMeasurement.Papers.MolFourier21.sector s b k * b p) k =\n      measured",
+          "note": "Applying the prescribed common ratio on a nonzero sector exactly enforces its measured total."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 4–6, Eqs. (1)–(3), reported resolution requirements and Fig. 3, and Supplementary Information",
+      "statement": "Derive the reduced blocks from the scattering kernel and rotational dynamics, control the inverse transform and physical constraints, and justify angular and temporal sampling requirements and the reported reconstruction errors.",
+      "status": "open",
+      "gap": "The proof keeps finitely many magnetic blocks and treats the polar and temporal amplitudes as inputs. The diffraction kernel inversion, infinite partial waves, physical state constraints, convergence, sampling and experimental error analysis remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed PDF digest, strict leaf and ordinary consumer, root lint, scoped axiom closure and compiled declaration export verified at 9e460de445be03b88720c2267c8c1a4e948ad180. Combined Verify pending."
+  }
+}
