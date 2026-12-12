@@ -1,0 +1,134 @@
+{
+  "paper_id": "quant-ph/0103121v1",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/0103121v1",
+    "sha256": "6573f5680d5d687a1b6810e886f1b66da1228e0f3c552ed77df60c09747401c0"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 6–7, Eqs. (3.6)–(3.17), and pp. 17–18, App. B, Eqs. (B.2)–(B.8)",
+      "statement": "For a supplied Hermitian trace-orthonormal basis with its expansion on complex 4×4 matrices and sixteen normalized two-qubit measurement kets, the actual rank-one responses form the real 16×16 design B_{νμ}=⟨ψ_ν|Γ_μ|ψ_ν⟩. The ideal counts of a positive semidefinite unit-trace state are nonnegative and satisfy n=NBr with r_μ=Tr(Γ_μρ). If B is nonsingular and N>0, the inverse recovers r and ρ=Σ_ν n_ν M_ν/N using M_ν=Σ_μ Γ_μ(B⁻¹)_{μν}. The duals have Kronecker responses, sum to I, and their traces weight the measurement projectors to I, so Σ_ν Tr(M_ν)n_ν=N.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.response_trace",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem response_trace : ∀ (v : Fin 4 → ℂ) (A : QatlibQuantumMeasurement.Papers.JamesQubit01.Operator),\n  QatlibQuantumMeasurement.Papers.JamesQubit01.response v A =\n    (A * QatlibQuantumMeasurement.Papers.JamesQubit01.projector v).trace",
+          "note": "The expectation of an operator in a ket equals the trace pairing with\nthe outer-product projector, as used in Eq. (3.6)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.projector_state",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem projector_state : ∀ (v : Fin 4 → ℂ),\n  star v ⬝ᵥ v = 1 →\n    Matrix.PosSemidef (QatlibQuantumMeasurement.Papers.JamesQubit01.projector v) ∧\n      Matrix.trace (QatlibQuantumMeasurement.Papers.JamesQubit01.projector v) = 1 ∧\n        QatlibQuantumMeasurement.Papers.JamesQubit01.projector v *\n            QatlibQuantumMeasurement.Papers.JamesQubit01.projector v =\n          QatlibQuantumMeasurement.Papers.JamesQubit01.projector v",
+          "note": "A normalized ket has a positive semidefinite, trace-one, idempotent\nmeasurement projector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.response_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem response_nonneg : ∀ (v : Fin 4 → ℂ) {A : QatlibQuantumMeasurement.Papers.JamesQubit01.Operator},\n  Matrix.PosSemidef A → 0 ≤ QatlibQuantumMeasurement.Papers.JamesQubit01.response v A",
+          "note": "The ideal measurement response on a positive semidefinite matrix is\nnonnegative in the real order on complex numbers."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.design_real",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem design_real : ∀ (Γ : Fin 16 → QatlibQuantumMeasurement.Papers.JamesQubit01.Operator) (ψ : Fin 16 → Fin 4 → ℂ),\n  QatlibQuantumMeasurement.Papers.JamesQubit01.IsTraceBasis Γ →\n    ∀ (ν μ : Fin 16),\n      ↑(QatlibQuantumMeasurement.Papers.JamesQubit01.design Γ ψ ν μ).re =\n        QatlibQuantumMeasurement.Papers.JamesQubit01.design Γ ψ ν μ",
+          "note": "For a Hermitian basis, the design entries in Eq. (3.12) are real."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.idealCounts_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem idealCounts_nonneg : ∀ (ψ : Fin 16 → Fin 4 → ℂ) {N : ℝ},\n  0 < N →\n    ∀ {A : QatlibQuantumMeasurement.Papers.JamesQubit01.Operator},\n      Matrix.PosSemidef A → ∀ (ν : Fin 16), 0 ≤ QatlibQuantumMeasurement.Papers.JamesQubit01.idealCounts N ψ A ν",
+          "note": "Positive exposure gives nonnegative ideal counts for a positive\nsemidefinite state."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.count_design",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem count_design : ∀ (Γ : Fin 16 → QatlibQuantumMeasurement.Papers.JamesQubit01.Operator) (ψ : Fin 16 → Fin 4 → ℂ),\n  QatlibQuantumMeasurement.Papers.JamesQubit01.IsTraceBasis Γ →\n    ∀ (N : ℝ) (A : QatlibQuantumMeasurement.Papers.JamesQubit01.Operator),\n      QatlibQuantumMeasurement.Papers.JamesQubit01.idealCounts N ψ A =\n        ↑N •\n          (QatlibQuantumMeasurement.Papers.JamesQubit01.design Γ ψ).mulVec\n            (QatlibQuantumMeasurement.Papers.JamesQubit01.coefficients Γ A)",
+          "note": "Eq. (3.11) follows by measuring the basis expansion with each ket."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.recover_coeff",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem recover_coeff : ∀ (Γ : Fin 16 → QatlibQuantumMeasurement.Papers.JamesQubit01.Operator) (ψ : Fin 16 → Fin 4 → ℂ),\n  QatlibQuantumMeasurement.Papers.JamesQubit01.IsTraceBasis Γ →\n    IsUnit (QatlibQuantumMeasurement.Papers.JamesQubit01.design Γ ψ).det →\n      ∀ {N : ℝ},\n        0 < N →\n          ∀ (A : QatlibQuantumMeasurement.Papers.JamesQubit01.Operator),\n            (↑N)⁻¹ •\n                (QatlibQuantumMeasurement.Papers.JamesQubit01.design Γ ψ)⁻¹.mulVec\n                  (QatlibQuantumMeasurement.Papers.JamesQubit01.idealCounts N ψ A) =\n              QatlibQuantumMeasurement.Papers.JamesQubit01.coefficients Γ A",
+          "note": "Eq. (3.13) recovers the trace coefficients using the inverse of the\nactual design matrix at a positive exposure scale."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.recover_state",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem recover_state : ∀ (Γ : Fin 16 → QatlibQuantumMeasurement.Papers.JamesQubit01.Operator) (ψ : Fin 16 → Fin 4 → ℂ),\n  QatlibQuantumMeasurement.Papers.JamesQubit01.IsTraceBasis Γ →\n    IsUnit (QatlibQuantumMeasurement.Papers.JamesQubit01.design Γ ψ).det →\n      ∀ {N : ℝ},\n        0 < N →\n          ∀ (A : QatlibQuantumMeasurement.Papers.JamesQubit01.Operator),\n            QatlibQuantumMeasurement.Papers.JamesQubit01.reconstruct Γ ψ N\n                (QatlibQuantumMeasurement.Papers.JamesQubit01.idealCounts N ψ A) =\n              A",
+          "note": "With a nonsingular design and positive exposure, reconstruction from\nideal counts recovers the original two-qubit operator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.dual_response",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem dual_response : ∀ (Γ : Fin 16 → QatlibQuantumMeasurement.Papers.JamesQubit01.Operator) (ψ : Fin 16 → Fin 4 → ℂ),\n  IsUnit (QatlibQuantumMeasurement.Papers.JamesQubit01.design Γ ψ).det →\n    ∀ (a b : Fin 16),\n      QatlibQuantumMeasurement.Papers.JamesQubit01.response (ψ a)\n          (QatlibQuantumMeasurement.Papers.JamesQubit01.dual Γ ψ b) =\n        if a = b then 1 else 0",
+          "note": "The dual matrices reproduce the Kronecker responses of Eq. (B.3)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.dual_sum_one",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem dual_sum_one : ∀ (Γ : Fin 16 → QatlibQuantumMeasurement.Papers.JamesQubit01.Operator) (ψ : Fin 16 → Fin 4 → ℂ),\n  QatlibQuantumMeasurement.Papers.JamesQubit01.IsTraceBasis Γ →\n    IsUnit (QatlibQuantumMeasurement.Papers.JamesQubit01.design Γ ψ).det →\n      (∀ (ν : Fin 16), star (ψ ν) ⬝ᵥ ψ ν = 1) → ∑ ν, QatlibQuantumMeasurement.Papers.JamesQubit01.dual Γ ψ ν = 1",
+          "note": "Normalized measurement kets give the identity sum of App. B.8."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.trace_contraction",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem trace_contraction : ∀ (Γ : Fin 16 → QatlibQuantumMeasurement.Papers.JamesQubit01.Operator) (ψ : Fin 16 → Fin 4 → ℂ),\n  QatlibQuantumMeasurement.Papers.JamesQubit01.IsTraceBasis Γ →\n    IsUnit (QatlibQuantumMeasurement.Papers.JamesQubit01.design Γ ψ).det →\n      ∑ ν,\n          Matrix.trace (QatlibQuantumMeasurement.Papers.JamesQubit01.dual Γ ψ ν) •\n            QatlibQuantumMeasurement.Papers.JamesQubit01.projector (ψ ν) =\n        1",
+          "note": "Contracting the Appendix B completeness relation gives the identity\nfrom the dual traces weighting the measurement projectors."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.scale_from_dual",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem scale_from_dual : ∀ (Γ : Fin 16 → QatlibQuantumMeasurement.Papers.JamesQubit01.Operator) (ψ : Fin 16 → Fin 4 → ℂ),\n  QatlibQuantumMeasurement.Papers.JamesQubit01.IsTraceBasis Γ →\n    IsUnit (QatlibQuantumMeasurement.Papers.JamesQubit01.design Γ ψ).det →\n      ∀ {N : ℝ},\n        0 < N →\n          ∀ (A : QatlibQuantumMeasurement.Papers.JamesQubit01.Operator),\n            Matrix.trace A = 1 →\n              ∑ ν,\n                  QatlibQuantumMeasurement.Papers.JamesQubit01.idealCounts N ψ A ν *\n                    Matrix.trace (QatlibQuantumMeasurement.Papers.JamesQubit01.dual Γ ψ ν) =\n                ↑N",
+          "note": "Taking the trace of Eq. (3.14) gives the exposure calibration\nof Eq. (3.17) for a unit-trace state."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 7, Eqs. (3.19)–(3.20)",
+      "statement": "When a supplied subset of measurement projectors sums to I, its ideal counts sum to N for every unit-trace state. Under the same nonsingularity and positivity conditions this sum can replace N in the reconstruction denominator.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.scale_from_subset",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem scale_from_subset : ∀ (ψ : Fin 16 → Fin 4 → ℂ) (S : Finset (Fin 16)),\n  ∑ ν ∈ S, QatlibQuantumMeasurement.Papers.JamesQubit01.projector (ψ ν) = 1 →\n    ∀ (N : ℝ) (A : QatlibQuantumMeasurement.Papers.JamesQubit01.Operator),\n      Matrix.trace A = 1 → ∑ ν ∈ S, QatlibQuantumMeasurement.Papers.JamesQubit01.idealCounts N ψ A ν = ↑N",
+          "note": "If a specified subset of the projectors sums to the identity, its\nideal count sum equals the exposure, as in Eq. (3.19)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.JamesQubit01.recover_state_from_subset",
+          "module": "QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign",
+          "statement": "theorem recover_state_from_subset : ∀ (Γ : Fin 16 → QatlibQuantumMeasurement.Papers.JamesQubit01.Operator) (ψ : Fin 16 → Fin 4 → ℂ),\n  QatlibQuantumMeasurement.Papers.JamesQubit01.IsTraceBasis Γ →\n    IsUnit (QatlibQuantumMeasurement.Papers.JamesQubit01.design Γ ψ).det →\n      ∀ (S : Finset (Fin 16)),\n        ∑ ν ∈ S, QatlibQuantumMeasurement.Papers.JamesQubit01.projector (ψ ν) = 1 →\n          ∀ {N : ℝ},\n            0 < N →\n              ∀ (A : QatlibQuantumMeasurement.Papers.JamesQubit01.Operator),\n                Matrix.trace A = 1 →\n                  (∑ ν ∈ S, QatlibQuantumMeasurement.Papers.JamesQubit01.idealCounts N ψ A ν)⁻¹ •\n                      ∑ ν,\n                        QatlibQuantumMeasurement.Papers.JamesQubit01.idealCounts N ψ A ν •\n                          QatlibQuantumMeasurement.Papers.JamesQubit01.dual Γ ψ ν =\n                    A",
+          "note": "Eq. (3.20) with the count sum of a supplied identity-resolving subset."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 6–7, Table I and Eq. (3.18), and p. 17, App. B",
+      "statement": "For the paper’s sixteen Table I settings, check that the specific design is nonsingular and that Tr(M_ν) equals one for the first four settings and zero for the remaining twelve.",
+      "status": "open",
+      "lean": [],
+      "gap": "The specific Table I settings, determinant, inverse-trace weights, and wave-plate calibration have not been verified. The sum in the printed Eq. (3.18) is read as a statement for each index ν."
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 11–12, Sec. V.A, Eqs. (5.1)–(5.7) and (5.14)–(5.16)",
+      "statement": "Propagate independent Poisson count errors and independent wave-plate setting errors through the count normalization and linear inversion, including the leading diagonal covariance approximation when the exposure is large and the resulting entrywise density-matrix variance.",
+      "status": "open",
+      "lean": [],
+      "gap": "The formal model uses ideal counts. Poisson normalization covariance, statistical propagation through the reconstruction, wave-plate calibration and angle-error propagation remain open."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at c582386afe83405766125f624b92d976dcb71534. Combined source 5f984316aaafc2912eb127dcb4272683822cc3be; joint Verify pending."
+  }
+}
