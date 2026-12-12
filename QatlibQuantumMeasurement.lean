@@ -149,6 +149,7 @@ public import QatlibQuantumMeasurement.Papers.MeanKing05.AffineDesign
 public import QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse
 public import QatlibQuantumMeasurement.Papers.MeleCV24.PhotonTail
 public import QatlibQuantumMeasurement.Papers.MeraLearn12.MERALearning
+public import QatlibQuantumMeasurement.Papers.MinRelEnt13.Feasibility
 public import QatlibQuantumMeasurement.Papers.MinRelEnt13.MinimumRelativeEntropy
 public import QatlibQuantumMeasurement.Papers.MinimalONB23.MinimalPureBases
 public import QatlibQuantumMeasurement.Papers.MixedToPure25.MixedToPureReduction
