@@ -268,6 +268,7 @@ public import QatlibQuantumMeasurement.Papers.OptConstQST13.ConstrainedOptQST
 public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.SequentialWeakMeasurement
 public import QatlibQuantumMeasurement.Papers.OptTwoQubit14.ConditionNumbers
 public import QatlibQuantumMeasurement.Papers.OptWeakPure17.WeakMeasurement
+public import QatlibQuantumMeasurement.Papers.Optomech14.PulsedReadout
 public import QatlibQuantumMeasurement.Papers.OscMarkov11.OscillatorMarkov
 public import QatlibQuantumMeasurement.Papers.OscNetQST11.OscillatorNetworkQST
 public import QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool
