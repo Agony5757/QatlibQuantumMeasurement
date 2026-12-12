@@ -306,6 +306,7 @@ public import QatlibQuantumMeasurement.Papers.VarQST10.VariationalQST
 public import QatlibQuantumMeasurement.Papers.VargasFSM24.PairedBorn
 public import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb
 public import QatlibQuantumMeasurement.Papers.WangScholz19.HalfspaceCoverage
+public import QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable
 public import QatlibQuantumMeasurement.Papers.WeakMeasQST12.WeakMeasurementQST
 public import QatlibQuantumMeasurement.Papers.Wigner2Qubit08.WignerTwoQubit
 public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection
