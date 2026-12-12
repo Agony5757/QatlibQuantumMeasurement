@@ -14,8 +14,8 @@ on:
       - 'scripts/test_upstream_metadata.py'
       - 'workflow/baseline.json'
       - 'workflow/c01-frozen-roster.json'
-      - 'workflow/c01-wave13-paper-sources.json'
-      - 'workflow/source-reviews/C01-Wave13-*-score.json'
+      - 'workflow/c01-wave*-paper-sources.json'
+      - 'workflow/source-reviews/C01-Wave*-*-score.json'
       - 'metadata/proposals/**'
       - 'metadata/papers/**'
       - 'metadata/papers.json'
@@ -50,7 +50,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Check the selected paper sources
-        run: python3 -B scripts/fetch_papers.py --list
+        run: |
+          python3 -B scripts/fetch_papers.py --wave 13 --list
+          python3 -B scripts/fetch_papers.py --wave 14 --list
       - run: python3 -B scripts/check.py lint
       - name: Prepare Metadata Python environment
         run: |
