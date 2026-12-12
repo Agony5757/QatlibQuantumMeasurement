@@ -362,6 +362,7 @@ public import QatlibQuantumMeasurement.Papers.Sugiyama13.LossyInverse
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.PauliDesign
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.PauliENM
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.Projection
+public import QatlibQuantumMeasurement.Papers.SymMaxEnt21.Auxiliary
 public import QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors
 public import QatlibQuantumMeasurement.Papers.TMatForm14.TMatrixForms
 public import QatlibQuantumMeasurement.Papers.TTCrossQST22.MatrixCross
