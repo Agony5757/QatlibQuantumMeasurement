@@ -43,17 +43,36 @@
     {
       "id": "c002",
       "locator": "p. 4, Sec. III-A, Proposition 3.1 (with Problem 4, Eq. 11-12)",
-      "statement": "Let c = (0,...,0,1) and H(v) = rho_tilde_0 + sum_i v_i Y_i + v_{n^2-m+1} X_1, and let mu = min_{v: H(v) >= 0} c^T v. Then mu > 0 implies the constraint set S is empty, mu < 0 implies S contains a positive definite matrix, and mu = 0 implies S is nonempty but every element of S is singular. Scope: Finite dimension n; data are f_i = tr(rho Z_i) with Z_1 = I and arbitrary Hermitian Z_i; X_1,...,X_m is the Gram-Schmidt orthonormalization of the Z_i and Y_i its traceless orthonormal completion, so v -> H(v) is injective; rho_tilde_0 = sum_i f_bar_i X_i is the pseudo-state fixed by the data; the feasible set is the sublevel set I = {v : H(v) >= 0}, and the infimum is attained (Lemma 3.1).",
-      "status": "open",
-      "gap": "The feasibility trichotomy, dual attainment and uniqueness for the noncommuting problem, and continuity in measurement data remain open.",
-      "lean": []
+      "statement": "In finite dimension n > 0, represent the Hermitian matrices satisfying the prescribed data by the affine family A(u) = rho_tilde_0 + Σᵢ uᵢYᵢ of Eq. (9), with real coefficients. Assume the auxiliary problem has an attained minimum μ over shifts s for which A(u) + (s/√n) I is positive semidefinite for some u. If μ > 0, no unshifted member is positive semidefinite. If μ < 0, at least one unshifted member is positive definite. If μ = 0, an unshifted positive semidefinite member exists and every such member has determinant zero.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MinRelEnt13.affine_moment",
+          "module": "QatlibQuantumMeasurement.Papers.MinRelEnt13.Feasibility",
+          "statement": "theorem affine_moment : ∀ {n k : ℕ} (rho₀ X : Matrix (Fin n) (Fin n) ℂ) (Y : Fin k → Matrix (Fin n) (Fin n) ℂ) (u : Fin k → ℝ),\n  (∀ (i : Fin k), (Y i * X).trace = 0) →\n    (QatlibQuantumMeasurement.Papers.MinRelEnt13.affineState rho₀ Y u * X).trace = (rho₀ * X).trace",
+          "note": "An unmeasured direction orthogonal to an observed operator in the trace\npairing preserves its prescribed moment throughout the affine family."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MinRelEnt13.exists_psd_sub",
+          "module": "QatlibQuantumMeasurement.Papers.MinRelEnt13.Feasibility",
+          "statement": "theorem exists_psd_sub : ∀ {n : ℕ}, 0 < n → ∀ {A : Matrix (Fin n) (Fin n) ℂ}, A.PosDef → ∃ ε, 0 < ε ∧ (A - ↑ε • 1).PosSemidef",
+          "note": "A finite positive definite matrix has a strictly positive spectral lower\nbound. Subtracting this multiple of the identity preserves semidefiniteness."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MinRelEnt13.feasibility31",
+          "module": "QatlibQuantumMeasurement.Papers.MinRelEnt13.Feasibility",
+          "statement": "theorem feasibility31 : ∀ {n k : ℕ},\n  0 < n →\n    ∀ (rho₀ : Matrix (Fin n) (Fin n) ℂ) (Y : Fin k → Matrix (Fin n) (Fin n) ℂ) (μ : ℝ),\n      QatlibQuantumMeasurement.Papers.MinRelEnt13.IsMinShift rho₀ Y μ →\n        (0 < μ → ∀ (u : Fin k → ℝ), ¬(QatlibQuantumMeasurement.Papers.MinRelEnt13.affineState rho₀ Y u).PosSemidef) ∧\n          (μ < 0 → ∃ u, (QatlibQuantumMeasurement.Papers.MinRelEnt13.affineState rho₀ Y u).PosDef) ∧\n            (μ = 0 →\n              (∃ u, (QatlibQuantumMeasurement.Papers.MinRelEnt13.affineState rho₀ Y u).PosSemidef) ∧\n                ∀ (u : Fin k → ℝ),\n                  (QatlibQuantumMeasurement.Papers.MinRelEnt13.affineState rho₀ Y u).PosSemidef →\n                    (QatlibQuantumMeasurement.Papers.MinRelEnt13.affineState rho₀ Y u).det = 0)",
+          "note": "Proposition 3.1 for the affine family of Eq. (9), given an attained minimum\nof the auxiliary shift problem. A positive minimum rules out feasible states,\na negative minimum gives a positive definite state, and a zero minimum gives\nfeasibility with every feasible state singular."
+        }
+      ]
     },
     {
       "id": "c003",
       "locator": "pp. 6-7, Sec. IV-B-IV-C, Eq. (29), Eq. (33), Propositions 4.1-4.2, and Appendix B",
       "statement": "For prior tau > 0, the dual function J(lambda) = tr(exp(log tau - I - L*(lambda))) + <lambda, f_bar> is strictly convex on Range L and attains a minimum at a unique lambda_0; the matrix rho(lambda_0) = exp(log tau - I - L*(lambda_0)) then satisfies the constraints and is the unique minimizer of S(rho||tau) over the constraint set, and lambda_0, hence rho(lambda_0), is continuous in the data f_bar. Scope: tau is full rank (tau in int(D_n)), otherwise the relative entropy is unbounded; the constraint set contains a positive definite matrix (guaranteed when mu < 0, or obtained by restricting to the support of the minimal-kernel solution when mu = 0), which is exactly the Slater condition noted as failing in Remark 4.1; X_i orthonormal and L(rho) = (tr(rho X_1),...,tr(rho X_m)); continuity uses Theorem A.1 from Ramponi-Ferrante-Pavon as cited, not reproved.",
       "status": "open",
-      "gap": "The feasibility trichotomy, dual attainment and uniqueness for the noncommuting problem, and continuity in measurement data remain open.",
+      "gap": "Dual attainment and uniqueness for the noncommuting problem, and continuity in measurement data, remain open.",
       "lean": []
     }
   ],
@@ -151,6 +170,6 @@
   ],
   "validation": {
     "status": "not_run",
-    "evidence": "Fixed-source identity, claim boundaries, FQNs, modules and compiled signatures were reviewed. Wave09C01Consumer with proof applications for all 24 papers passed locally at Lean commit 8108a738c083daaec85b5e35c8c63d1f7e0e09d1. The full joint candidate Verify is pending."
+    "evidence": "The original fixed-source review and Wave09C01Consumer were checked on Lean commit 8108a738c083daaec85b5e35c8c63d1f7e0e09d1. Local build, lint, scoped axiom audit, MinRelEntFeasibilityConsumer, and the pinned declaration export for this follow-up passed on Lean commit c376f3e4401492a5b541aaacc8d41fcc29ced9e1. Candidate and main GitHub Actions Verify remain pending for this follow-up."
   }
 }
