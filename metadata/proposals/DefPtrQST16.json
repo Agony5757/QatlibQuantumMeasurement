@@ -1,0 +1,123 @@
+{
+  "paper_id": "DefPtrQST16",
+  "source": {
+    "url": "https://arxiv.org/abs/1512.03652v1",
+    "sha256": "6900a8843ae15269b93dc82c9e5aaa9a8447029603a1545f9151e320e6ee0b9f"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 4, Sec. III, Eqs. (9), (12)–(16)",
+      "statement": "For an invertible finite complex matrix S whose columns contain the coordinates of the evolved pointer kets in an orthonormal pointer basis, C=(S†)⁻¹ Q S⁻¹ satisfies S†CS=Q and is Hermitian when Q is. The bra label gives the matrix row, so the component with ket m and bra n pairs Qₙₘ with the coefficient Hₘₙ. The exact conditional pointer is SHS†/P, yielding Tr(HQ)/P at a nonzero postselection weight P.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DefPtrQST16.deformedObservable_gram",
+          "module": "QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer",
+          "statement": "theorem deformedObservable_gram : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (S Q : Matrix ι ι ℂ),\n  IsUnit S.det → S.conjTranspose * QatlibQuantumMeasurement.Papers.DefPtrQST16.deformedObservable S Q * S = Q",
+          "note": "Verifies Eqs. (14) and (16) using the actual matrix inverse and conjugate transpose."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DefPtrQST16.deformedObservable_hermitian",
+          "module": "QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer",
+          "statement": "theorem deformedObservable_hermitian : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (S Q : Matrix ι ι ℂ),\n  Q.IsHermitian → (QatlibQuantumMeasurement.Papers.DefPtrQST16.deformedObservable S Q).IsHermitian",
+          "note": "The congruence uses adjoints and preserves Hermiticity of the target."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DefPtrQST16.pointer_gram_entry",
+          "module": "QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer",
+          "statement": "theorem pointer_gram_entry : ∀ {ι : Type u_1} [inst : Fintype ι] (S C : Matrix ι ι ℂ) (n m : ι),\n  (S.conjTranspose * C * S) n m = star (S.col n) ⬝ᵥ C.mulVec (S.col m)",
+          "note": "Derives the bra-row/ket-column matrix entry in Eq. (13) from the pointer-coordinate columns."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DefPtrQST16.deformedObservable_trace",
+          "module": "QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer",
+          "statement": "theorem deformedObservable_trace : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (S H Q : Matrix ι ι ℂ),\n  IsUnit S.det →\n    ∀ (p : ℂ),\n      (QatlibQuantumMeasurement.Papers.DefPtrQST16.conditionedPointer S H p *\n            QatlibQuantumMeasurement.Papers.DefPtrQST16.deformedObservable S Q).trace =\n        (H * Q).trace / p",
+          "note": "Pairs the exact conditional pointer with the reconstructed observable using cyclicity of trace."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 4–5, Sec. III, Eqs. (10), (17)–(21)",
+      "statement": "For the prescribed Pauli-X coupling and initial |0⟩ pointer coordinates, S has rows (1, cos g) and (0, −i sin g). If sin g ≠ 0, S is invertible. The paper’s Cᵧ and Cₓ with prefactor g/sin g recover the two linear target matrices including the half-angle diagonal correction in Cᵧ. Their expectations on the exact conditional pointer are equal to the respective Pauli expectations on the explicit first-order pointer matrix, with the same nonzero postselection weight.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates_isUnit",
+          "module": "QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer",
+          "statement": "theorem qubitCoordinates_isUnit : ∀ (g : ℝ), Real.sin g ≠ 0 → IsUnit (QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates g).det",
+          "note": "Proves nonsingularity of the coordinate matrix in Eq. (17) at nonzero sine."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledY_gram",
+          "module": "QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer",
+          "statement": "theorem scaledY_gram : ∀ (g : ℝ),\n  Real.sin g ≠ 0 →\n    (QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates g).conjTranspose *\n          QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledY g *\n        QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates g =\n      QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledTargetY g",
+          "note": "Verifies the scaled form of Eq. (19) with the tan(g/2) correction."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledX_gram",
+          "module": "QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer",
+          "statement": "theorem scaledX_gram : ∀ (g : ℝ),\n  (QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates g).conjTranspose *\n        QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledX *\n      QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates g =\n    QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledTargetX g",
+          "note": "Verifies Eq. (20) with the correct opposite imaginary signs in the target."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DefPtrQST16.qubit_observables_gram",
+          "module": "QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer",
+          "statement": "theorem qubit_observables_gram : ∀ (g : ℝ),\n  Real.sin g ≠ 0 →\n    (QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates g).conjTranspose *\n            QatlibQuantumMeasurement.Papers.DefPtrQST16.rescaleReadout g\n              (QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledY g) *\n          QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates g =\n        -↑g • !![0, 1; 1, 2] ∧\n      (QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates g).conjTranspose *\n            QatlibQuantumMeasurement.Papers.DefPtrQST16.rescaleReadout g\n              QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledX *\n          QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates g =\n        ↑g • !![0, -Complex.I; Complex.I, 0]",
+          "note": "Restores the factor g/sin g in the two displayed observables."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DefPtrQST16.qubit_observables_trace",
+          "module": "QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer",
+          "statement": "theorem qubit_observables_trace : ∀ (g : ℝ),\n  Real.sin g ≠ 0 →\n    ∀ (H : Matrix (Fin 2) (Fin 2) ℂ) (p : ℂ),\n      have D :=\n        QatlibQuantumMeasurement.Papers.DefPtrQST16.conditionedPointer\n          (QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates g) H p;\n      (D *\n              QatlibQuantumMeasurement.Papers.DefPtrQST16.rescaleReadout g\n                (QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledY g)).trace =\n          (H * -↑g • !![0, 1; 1, 2]).trace / p ∧\n        (D *\n              QatlibQuantumMeasurement.Papers.DefPtrQST16.rescaleReadout g\n                QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledX).trace =\n          (H * ↑g • !![0, -Complex.I; Complex.I, 0]).trace / p",
+          "note": "Verifies the two conditional trace pairings against their linear target matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DefPtrQST16.pauli_traces_match_linearized",
+          "module": "QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer",
+          "statement": "theorem pauli_traces_match_linearized : ∀ (g : ℝ),\n  Real.sin g ≠ 0 →\n    ∀ (H : Matrix (Fin 2) (Fin 2) ℂ) (p : ℂ),\n      have D :=\n        QatlibQuantumMeasurement.Papers.DefPtrQST16.conditionedPointer\n          (QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates g) H p;\n      (D *\n              QatlibQuantumMeasurement.Papers.DefPtrQST16.rescaleReadout g\n                (QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledY g)).trace =\n          (QatlibQuantumMeasurement.Papers.DefPtrQST16.linearizedPointer g H p *\n              !![0, -Complex.I; Complex.I, 0]).trace ∧\n        (D *\n              QatlibQuantumMeasurement.Papers.DefPtrQST16.rescaleReadout g\n                QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledX).trace =\n          (QatlibQuantumMeasurement.Papers.DefPtrQST16.linearizedPointer g H p *\n              QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledX).trace",
+          "note": "Derives Eq. (21) by comparing the exact deformed reads to the Pauli traces of the explicit first-order matrix."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 3, Sec. II.B, Eqs. (3)–(4), and p. 5, Sec. III, Eq. (22)",
+      "statement": "For a finite system, use the projector onto a measured coordinate and a complete orthonormal postselection basis. Group the exact conditional coefficients by the projector eigenvalues 0 and 1. When sin g, every used postselection weight and every relevant postselection overlap are nonzero, the Eq. (22) weighted sum of −Tr(D E₁)+i Tr(D E₂) reconstructs the specified system density matrix entry, with overall factor 1/(2 sin g).",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DefPtrQST16.qubit_readout",
+          "module": "QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer",
+          "statement": "theorem qubit_readout : ∀ (g : ℝ),\n  Real.sin g ≠ 0 →\n    ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (ρ : Matrix ι ι ℂ) (c : ι → ℂ) (n : ι) (p : ℂ),\n      have D :=\n        QatlibQuantumMeasurement.Papers.DefPtrQST16.conditionedPointer\n          (QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates g)\n          (QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitPostselectionCoefficients ρ c n) p;\n      -(D * QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledY g).trace +\n          Complex.I * (D * QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledX).trace =\n        2 * ↑(Real.sin g) * (star (c n) * ρ.mulVec c n) / p",
+          "note": "Derives the single postselection summand with the measured projector’s actual two sectors."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DefPtrQST16.qubit_reconstruct_entry",
+          "module": "QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer",
+          "statement": "theorem qubit_reconstruct_entry : ∀ (g : ℝ),\n  Real.sin g ≠ 0 →\n    ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (ρ B : Matrix ι ι ℂ),\n      B.conjTranspose * B = 1 →\n        ∀ (n m : ι),\n          (∀ (j : ι), B n j ≠ 0) →\n            ∀ (p : ι → ℂ),\n              (∀ (j : ι), p j ≠ 0) →\n                have D := fun j =>\n                  QatlibQuantumMeasurement.Papers.DefPtrQST16.conditionedPointer\n                    (QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitCoordinates g)\n                    (QatlibQuantumMeasurement.Papers.DefPtrQST16.qubitPostselectionCoefficients ρ (B.col j) n) (p j);\n                ρ n m =\n                  (∑ j,\n                      p j * (star (B m j) / star (B n j)) *\n                        (-(D j * QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledY g).trace +\n                          Complex.I * (D j * QatlibQuantumMeasurement.Papers.DefPtrQST16.scaledX).trace)) /\n                    (2 * ↑(Real.sin g))",
+          "note": "Reconstructs the entry by summing over a complete orthonormal postselection basis with the exact overlap ratio and sine factor."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 5–8, Secs. IV–V and Figs. 1–4",
+      "statement": "The fixed edition estimates high-efficiency couplings and relative copy requirements for specified state families by mutual-information analysis and Monte Carlo comparisons in trace distance.",
+      "status": "open",
+      "lean": [],
+      "gap": "The finite pointer trace model does not implement calibrated apparatus, noisy outcomes or the reported simulations. Coupling optimization and finite-sample trace-distance and copy guarantees remain open."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at c608e513853ce6baf68e933978601fb445725686. Combined source 5f984316aaafc2912eb127dcb4272683822cc3be; joint Verify pending."
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "paper_id": "2107.05691v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2107.05691v1",
+    "sha256": "7319977cae8a1d0512b95450d8497fabd34802e9f725ea867c0b1814e64348a6"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 3, Sec. II, Eqs. (3)–(9), first phase-matching level with two settings",
+      "statement": "For a fixed computational prefix, use two normalized analyzers with nonzero mixing coefficients to measure the two amplitudes of a finite pure ket. If both computational magnitudes are nonzero, the exact Born probabilities give the normalized cosine-sine equations of Eqs. (5)–(7). The determinant of the two-setting matrix is sin(ϕ₂−ϕ₁). When this sine is nonzero the explicit inversion in Eq. (8) recovers cos δ and sin δ and determines the reduced pair up to its common phase. The angles 0 and π/2 give determinant one.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.Setting.unit",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem unit : ∀ (self : QatlibQuantumMeasurement.Papers.PereiraPure21.Setting), self.u ^ 2 + self.v ^ 2 = 1",
+          "note": "Each supplied analyzer setting includes the source normalization u²+v²=1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.Setting.mixes",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem mixes : ∀ (self : QatlibQuantumMeasurement.Papers.PereiraPure21.Setting), self.u * self.v ≠ 0",
+          "note": "Each supplied setting has nonzero u·v, as required by the normalized interference datum."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.plusKet_normalized",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem plusKet_normalized : ∀ (s : QatlibQuantumMeasurement.Papers.PereiraPure21.Setting),\n  star (QatlibQuantumMeasurement.Papers.PereiraPure21.plusKet s) ⬝ᵥ\n      QatlibQuantumMeasurement.Papers.PereiraPure21.plusKet s =\n    1",
+          "note": "Normalization of the physical projection analyzer."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.prefix_probability",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem prefix_probability : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (b : ι)\n  (s : QatlibQuantumMeasurement.Papers.PereiraPure21.Setting) (c θ : ι × Fin 2 → ℝ),\n  (QatlibQuantumMeasurement.Papers.PereiraPure21.projectionProbability\n      (QatlibQuantumMeasurement.Papers.PereiraPure21.prefixKet b s) fun k =>\n      ↑(c k) * QatlibQuantumMeasurement.Papers.PereiraPure21.phase (θ k)) =\n    QatlibQuantumMeasurement.Papers.PereiraPure21.pairProbability s (c (b, 0)) (c (b, 1)) (θ (b, 0)) (θ (b, 1))",
+          "note": "Projecting the full ket with a fixed prefix reduces exactly to\nprojecting that prefix's two amplitudes."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.pair_probability_formula",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem pair_probability_formula : ∀ (s : QatlibQuantumMeasurement.Papers.PereiraPure21.Setting) (c₀ c₁ α β : ℝ),\n  QatlibQuantumMeasurement.Papers.PereiraPure21.pairProbability s c₀ c₁ α β =\n    s.u ^ 2 * c₀ ^ 2 + s.v ^ 2 * c₁ ^ 2 +\n      2 * s.u * s.v * c₀ * c₁ * (Real.cos s.angle * Real.cos (β - α) + Real.sin s.angle * Real.sin (β - α))",
+          "note": "Eq. (5) is the expansion of the actual squared projection overlap."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.normalized_probability",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem normalized_probability : ∀ (s : QatlibQuantumMeasurement.Papers.PereiraPure21.Setting) (c₀ c₁ α β : ℝ),\n  c₀ ≠ 0 →\n    c₁ ≠ 0 →\n      QatlibQuantumMeasurement.Papers.PereiraPure21.normalized s c₀ c₁\n          (QatlibQuantumMeasurement.Papers.PereiraPure21.pairProbability s c₀ c₁ α β) =\n        Real.cos s.angle * Real.cos (β - α) + Real.sin s.angle * Real.sin (β - α)",
+          "note": "The trigonometric data after subtracting the diagonal contributions\nand dividing by the nonzero interference factor."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.measured_system",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem measured_system : ∀ (s : Fin 2 → QatlibQuantumMeasurement.Papers.PereiraPure21.Setting) (c₀ c₁ α β : ℝ),\n  c₀ ≠ 0 →\n    c₁ ≠ 0 →\n      (QatlibQuantumMeasurement.Papers.PereiraPure21.design s).mulVec\n          (QatlibQuantumMeasurement.Papers.PereiraPure21.coordinates (β - α)) =\n        fun a =>\n        QatlibQuantumMeasurement.Papers.PereiraPure21.normalized (s a) c₀ c₁\n          (QatlibQuantumMeasurement.Papers.PereiraPure21.pairProbability (s a) c₀ c₁ α β)",
+          "note": "The two actual interference measurements satisfy Eq. (6)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.design_det",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem design_det : ∀ (s : Fin 2 → QatlibQuantumMeasurement.Papers.PereiraPure21.Setting),\n  (QatlibQuantumMeasurement.Papers.PereiraPure21.design s).det = Real.sin ((s 1).angle - (s 0).angle)",
+          "note": "The determinant in Eq. (8) is the sine of the analyzer angle difference."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.design_nonsingular",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem design_nonsingular : ∀ (s : Fin 2 → QatlibQuantumMeasurement.Papers.PereiraPure21.Setting),\n  IsUnit (QatlibQuantumMeasurement.Papers.PereiraPure21.design s).det ↔ Real.sin ((s 1).angle - (s 0).angle) ≠ 0",
+          "note": "The two-design case is nonsingular precisely when the phase\ndifference has nonzero sine."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.solve_design",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem solve_design : ∀ (s : Fin 2 → QatlibQuantumMeasurement.Papers.PereiraPure21.Setting),\n  (QatlibQuantumMeasurement.Papers.PereiraPure21.design s).det ≠ 0 →\n    ∀ (x : Fin 2 → ℝ),\n      QatlibQuantumMeasurement.Papers.PereiraPure21.solve s\n          ((QatlibQuantumMeasurement.Papers.PereiraPure21.design s).mulVec x) =\n        x",
+          "note": "Eq. (8) is an exact left inverse to the nonsingular real design."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.recover_pair_phase",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem recover_pair_phase : ∀ (s : Fin 2 → QatlibQuantumMeasurement.Papers.PereiraPure21.Setting) (c₀ c₁ α β : ℝ),\n  c₀ ≠ 0 →\n    c₁ ≠ 0 →\n      (QatlibQuantumMeasurement.Papers.PereiraPure21.design s).det ≠ 0 →\n        (QatlibQuantumMeasurement.Papers.PereiraPure21.solve s fun a =>\n            QatlibQuantumMeasurement.Papers.PereiraPure21.normalized (s a) c₀ c₁\n              (QatlibQuantumMeasurement.Papers.PereiraPure21.pairProbability (s a) c₀ c₁ α β)) =\n          QatlibQuantumMeasurement.Papers.PereiraPure21.coordinates (β - α)",
+          "note": "The explicit nonsingular two-phase inversion recovers the true\nrelative phase coordinates from the actual first-level Born probabilities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.recover_prefix_phase",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem recover_prefix_phase : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (b : ι)\n  (s : Fin 2 → QatlibQuantumMeasurement.Papers.PereiraPure21.Setting) (c θ : ι × Fin 2 → ℝ),\n  c (b, 0) ≠ 0 →\n    c (b, 1) ≠ 0 →\n      (QatlibQuantumMeasurement.Papers.PereiraPure21.design s).det ≠ 0 →\n        have state := fun k => ↑(c k) * QatlibQuantumMeasurement.Papers.PereiraPure21.phase (θ k);\n        have data := fun a =>\n          QatlibQuantumMeasurement.Papers.PereiraPure21.normalized (s a) (c (b, 0)) (c (b, 1))\n            (QatlibQuantumMeasurement.Papers.PereiraPure21.projectionProbability\n              (QatlibQuantumMeasurement.Papers.PereiraPure21.prefixKet b (s a)) state);\n        QatlibQuantumMeasurement.Papers.PereiraPure21.solve s data =\n          QatlibQuantumMeasurement.Papers.PereiraPure21.coordinates (θ (b, 1) - θ (b, 0))",
+          "note": "The first-level relative phase is recovered by measuring the two\nprefix analyzers on the full finite pure ket."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.quarter_turn_det",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem quarter_turn_det : ∀ (s : Fin 2 → QatlibQuantumMeasurement.Papers.PereiraPure21.Setting),\n  (s 0).angle = 0 → (s 1).angle = Real.pi / 2 → (QatlibQuantumMeasurement.Papers.PereiraPure21.design s).det = 1",
+          "note": "The angles chosen after Eq. (8) yield determinant one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PereiraPure21.recover_pair_ket",
+          "module": "QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase",
+          "statement": "theorem recover_pair_ket : ∀ (s : Fin 2 → QatlibQuantumMeasurement.Papers.PereiraPure21.Setting) (c₀ c₁ α β : ℝ),\n  c₀ ≠ 0 →\n    c₁ ≠ 0 →\n      (QatlibQuantumMeasurement.Papers.PereiraPure21.design s).det ≠ 0 →\n        have data := fun a =>\n          QatlibQuantumMeasurement.Papers.PereiraPure21.normalized (s a) c₀ c₁\n            (QatlibQuantumMeasurement.Papers.PereiraPure21.pairProbability (s a) c₀ c₁ α β);\n        have x := QatlibQuantumMeasurement.Papers.PereiraPure21.solve s data;\n        QatlibQuantumMeasurement.Papers.PereiraPure21.phase α • ![↑c₀, ↑c₁ * (↑(x 0) + ↑(x 1) * Complex.I)] =\n          QatlibQuantumMeasurement.Papers.PereiraPure21.pairKet c₀ c₁ α β",
+          "note": "Reassemble the pair up to global phase, as in Eq. (9), directly\nfrom its two ideal projection weights and the computational magnitudes."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 4, paragraphs after Eq. (9) and Eqs. (10)–(15)",
+      "statement": "Handle null computational coefficients and reduced states, and glue the reduced states at subsequent phase-matching levels through the source’s higher-level projection systems and its treatment of singular systems.",
+      "status": "open",
+      "lean": [],
+      "gap": "The proof covers only nonzero first-level pairs. Null support, higher-level overlap systems, determinant conditions and singular-system disambiguation remain open."
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 4–5, Sec. II, Eqs. (16)–(17) and Fig. 1",
+      "statement": "Verify the full protocol’s implementation using the specified families of separable or entangled bases and its claimed count of measurement bases as the qubit number grows.",
+      "status": "open",
+      "lean": [],
+      "gap": "The full basis families, circuit implementation and measurement resource counts have not been verified."
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 5–9, Secs. III–IV",
+      "statement": "Account for finite-sample errors, conditioning and observed reconstruction fidelity in the reported simulations and quantum-processor examples.",
+      "status": "open",
+      "lean": [],
+      "gap": "The formal inversion uses ideal Born probabilities. Finite-shot conditioning and the simulated and experimental fidelity results remain open."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at db74af58c82fd1dd385b0c3be6c3611a273ea776. Combined source 5f984316aaafc2912eb127dcb4272683822cc3be; joint Verify pending."
+  }
+}
