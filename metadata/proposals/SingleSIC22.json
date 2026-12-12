@@ -1,0 +1,99 @@
+{
+  "paper_id": "2206.00019v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2206.00019v1",
+    "sha256": "74cd6493211056b9ae2c37820fe38f2d2683a3baa556b4a164e2a9e68b633e40"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 20 and 25, rotated tetrahedron in Fig. A10(b) and Eqs. (A13)–(A14)",
+      "statement": "For the Pauli-aligned tetrahedral directions (a,b,ab)/√3 with a,b equal to ±1, the four single-qubit weights sum to one and the corresponding signed √3 estimator averages to the selected Bloch component. On product input laws its full K-site Pauli word averages to the product of those components.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleSIC22.weight_sum",
+          "module": "QatlibQuantumMeasurement.Papers.SingleSIC22.PauliShadows",
+          "statement": "theorem weight_sum : ∀ (r : QatlibQuantumMeasurement.Papers.SingleSIC22.Axis → ℝ),\n  ∑ o, QatlibQuantumMeasurement.Papers.SingleSIC22.weight r o = 1",
+          "note": "The four Born weights sum to one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleSIC22.local_mean",
+          "module": "QatlibQuantumMeasurement.Papers.SingleSIC22.PauliShadows",
+          "statement": "theorem local_mean : ∀ (r : QatlibQuantumMeasurement.Papers.SingleSIC22.Axis → ℝ) (j : QatlibQuantumMeasurement.Papers.SingleSIC22.Axis),\n  ∑ o,\n      QatlibQuantumMeasurement.Papers.SingleSIC22.weight r o *\n        QatlibQuantumMeasurement.Papers.SingleSIC22.localScore j o =\n    r j",
+          "note": "The four signed scores return the input Bloch coordinate in expectation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleSIC22.product_mean",
+          "module": "QatlibQuantumMeasurement.Papers.SingleSIC22.PauliShadows",
+          "statement": "theorem product_mean : ∀ {K : ℕ} (r : Fin K → QatlibQuantumMeasurement.Papers.SingleSIC22.Axis → ℝ)\n  (w : Fin K → QatlibQuantumMeasurement.Papers.SingleSIC22.Axis),\n  ∑ o,\n      (∏ j, QatlibQuantumMeasurement.Papers.SingleSIC22.weight (r j) (o j)) *\n        QatlibQuantumMeasurement.Papers.SingleSIC22.score w o =\n    ∏ j, r j (w j)",
+          "note": "For product input Bloch vectors the expected score is the product of the selected coordinates."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 25–26, Eqs. (A13)–(A18), restricted to aligned Pauli words",
+      "statement": "On every K-site outcome the absolute score equals (√3)^K. For M positive independent shots, the probability of absolute deviation at least ε from the mean expectation is at most 2 exp(−M ε²/(2·3^K)). If one-shot means agree this is precisely deviation from that common value.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleSIC22.score_abs",
+          "module": "QatlibQuantumMeasurement.Papers.SingleSIC22.PauliShadows",
+          "statement": "theorem score_abs : ∀ {K : ℕ} (w : Fin K → QatlibQuantumMeasurement.Papers.SingleSIC22.Axis)\n  (o : QatlibQuantumMeasurement.Papers.SingleSIC22.Shot K),\n  |QatlibQuantumMeasurement.Papers.SingleSIC22.score w o| = √3 ^ K",
+          "note": "Every sample has the same absolute score, regardless of its outcome probabilities or correlations across qubits."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleSIC22.error_eq",
+          "module": "QatlibQuantumMeasurement.Papers.SingleSIC22.PauliShadows",
+          "statement": "theorem error_eq : ∀ {K M : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}\n  {Y : Fin M → Ω → QatlibQuantumMeasurement.Papers.SingleSIC22.Shot K},\n  0 < M →\n    ∀ (w : Fin K → QatlibQuantumMeasurement.Papers.SingleSIC22.Axis) (v : ℝ),\n      (∀ (i : Fin M), ∫ (a : Ω), QatlibQuantumMeasurement.Papers.SingleSIC22.score w (Y i a) ∂μ = v) →\n        ∀ (ω : Ω),\n          QatlibQuantumMeasurement.Papers.SingleSIC22.error μ Y w ω =\n            (∑ i, QatlibQuantumMeasurement.Papers.SingleSIC22.score w (Y i ω)) / ↑M - v",
+          "note": "When all one-shot means equal v this is precisely the deviation of the empirical average appearing in Theorem 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleSIC22.pauli_tail",
+          "module": "QatlibQuantumMeasurement.Papers.SingleSIC22.PauliShadows",
+          "statement": "theorem pauli_tail : ∀ {K M : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure μ] {Y : Fin M → Ω → QatlibQuantumMeasurement.Papers.SingleSIC22.Shot K},\n  0 < M →\n    (∀ (i : Fin M), Measurable (Y i)) →\n      ProbabilityTheory.iIndepFun Y μ →\n        ∀ (w : Fin K → QatlibQuantumMeasurement.Papers.SingleSIC22.Axis) {ε : ℝ},\n          0 < ε →\n            μ.real {ω | ε ≤ |QatlibQuantumMeasurement.Papers.SingleSIC22.error μ Y w ω|} ≤\n              2 * Real.exp (-↑M * ε ^ 2 / (2 * 3 ^ K))",
+          "note": "An independent-shot tail bound for an aligned Pauli word, obtained directly from the bounded tetrahedral scores."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 27, Appendix VIII.B, Theorem 1 and Eq. (A19)",
+      "statement": "For L≥1 full Pauli words on a common K-qubit subsystem and independent shots in this orientation, M≥(8/3)·3^K·2^K·log(2L/δ)/ε² suffices to control all mean deviations with total failure probability at most δ. Here 2^K is the squared local Hilbert–Schmidt norm. Under the product Bloch law the estimates target the true Pauli products. No independence among the L predictions is required.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleSIC22.simultaneous",
+          "module": "QatlibQuantumMeasurement.Papers.SingleSIC22.PauliShadows",
+          "statement": "theorem simultaneous : ∀ {K L M : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure μ] {Y : Fin M → Ω → QatlibQuantumMeasurement.Papers.SingleSIC22.Shot K},\n  0 < M →\n    (∀ (i : Fin M), Measurable (Y i)) →\n      ProbabilityTheory.iIndepFun Y μ →\n        ∀ (W : Fin L → Fin K → QatlibQuantumMeasurement.Papers.SingleSIC22.Axis),\n          0 < L →\n            ∀ {ε δ : ℝ},\n              0 < ε →\n                0 < δ →\n                  δ < 1 →\n                    8 / 3 * 3 ^ K * 2 ^ K * Real.log (2 * ↑L / δ) / ε ^ 2 ≤ ↑M →\n                      μ.real {ω | ∃ l, ε ≤ |QatlibQuantumMeasurement.Papers.SingleSIC22.error μ Y (W l) ω|} ≤ δ",
+          "note": "The simultaneous A19 guarantee for L full Pauli words with local squared Hilbert–Schmidt norm 2^K. This sufficient budget is obtained without assuming independence between predictions made on the same shots."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SingleSIC22.product_prediction",
+          "module": "QatlibQuantumMeasurement.Papers.SingleSIC22.PauliShadows",
+          "statement": "theorem product_prediction : ∀ {K L M : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure μ] {Y : Fin M → Ω → QatlibQuantumMeasurement.Papers.SingleSIC22.Shot K},\n  0 < M →\n    (∀ (i : Fin M), Measurable (Y i)) →\n      ProbabilityTheory.iIndepFun Y μ →\n        ∀ (r : Fin K → QatlibQuantumMeasurement.Papers.SingleSIC22.Axis → ℝ),\n          (∀ (i : Fin M) (o : QatlibQuantumMeasurement.Papers.SingleSIC22.Shot K),\n              (MeasureTheory.Measure.map (Y i) μ).real {o} =\n                ∏ j, QatlibQuantumMeasurement.Papers.SingleSIC22.weight (r j) (o j)) →\n            ∀ (W : Fin L → Fin K → QatlibQuantumMeasurement.Papers.SingleSIC22.Axis),\n              0 < L →\n                ∀ {ε δ : ℝ},\n                  0 < ε →\n                    0 < δ →\n                      δ < 1 →\n                        8 / 3 * 3 ^ K * 2 ^ K * Real.log (2 * ↑L / δ) / ε ^ 2 ≤ ↑M →\n                          μ.real\n                              {ω |\n                                ∃ l,\n                                  ε ≤\n                                    |(∑ i, QatlibQuantumMeasurement.Papers.SingleSIC22.score (W l) (Y i ω)) / ↑M -\n                                        ∏ j, r j (W l j)|} ≤\n                            δ",
+          "note": "With the product Born law fixed, the A19 budget controls deviations from the true Pauli values themselves for the entire observable list."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 2–6 and 25–31, local SIC mapping, Theorem 1, Lemma 1 and Eq. (A20)",
+      "statement": "Implement the local readout circuit and derive matrix-shadow unbiasedness and the Bernstein argument for general entangled states, differently supported local observables and the purity estimator, with their measurement budgets.",
+      "status": "open",
+      "gap": "The abstract score bias for arbitrary entangled inputs, general local Hilbert–Schmidt bounds, purity estimation and physical mapping to the ion readout are open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed PDF digest, scoped strict Lean, ordinary consumer, lint, exported signatures and axiom audit passed at 056141559dacc5643339fc2529953ea07144bbfb. Joint Verify pending."
+  }
+}
