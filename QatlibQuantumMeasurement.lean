@@ -36,10 +36,12 @@ public import QatlibQuantumMeasurement.Papers.ConfRegion23.BernsteinRadius
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.Estimator
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.ProjectedResidual
 public import QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy
+public import QatlibQuantumMeasurement.Papers.CouplingQST20.ProductSettings
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.EnergyCertificate
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.FidelityWitness
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.LocalWitness
 public import QatlibQuantumMeasurement.Papers.CryptoDisting99.Helstrom
+public import QatlibQuantumMeasurement.Papers.DarkPulsed19.PulsedProbeReadout
 public import QatlibQuantumMeasurement.Papers.DeBurgh08.TetraEffects
 public import QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti
 public import QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability
@@ -242,6 +244,7 @@ public import QatlibQuantumMeasurement.Papers.RankModel12.RankModelSelection
 public import QatlibQuantumMeasurement.Papers.Rehacek13.SimplexInverse
 public import QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance
 public import QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM
+public import QatlibQuantumMeasurement.Papers.ReservoirQST20.ReservoirReadout
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk
 public import QatlibQuantumMeasurement.Papers.SDistRecon09.SDistReconstruction
@@ -298,6 +301,7 @@ public import QatlibQuantumMeasurement.Papers.TasksPrem13.TasksAndPremises
 public import QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean
 public import QatlibQuantumMeasurement.Papers.TelepBench10.TeleportationBenchmark
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
+public import QatlibQuantumMeasurement.Papers.TimeDomain20.TimeDomainQST
 public import QatlibQuantumMeasurement.Papers.TomoPicture10.TomographicPicture
 public import QatlibQuantumMeasurement.Papers.Toth10.PauliCounts
 public import QatlibQuantumMeasurement.Papers.TransportQST25.Inversion
