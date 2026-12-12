@@ -9,7 +9,7 @@ The candidate lists and execution record live in [workflow](workflow/). A propos
 
 ## Original papers
 
-The source manifests list the selected papers for [Wave 13](workflow/c01-wave13-paper-sources.json), [Wave 14](workflow/c01-wave14-paper-sources.json), [Wave 15](workflow/c01-wave15-paper-sources.json), [Wave 16](workflow/c01-wave16-paper-sources.json), [Wave 17](workflow/c01-wave17-paper-sources.json), [Wave 18](workflow/c01-wave18-paper-sources.json), [Wave 19](workflow/c01-wave19-paper-sources.json), [Wave 20](workflow/c01-wave20-paper-sources.json), [Wave 21](workflow/c01-wave21-paper-sources.json), and [Wave 22](workflow/c01-wave22-paper-sources.json). Each entry records the Paper and arXiv work IDs, exact edition, original PDF URL, SHA-256, and reading locator. The QAtlas work ID is included when the registry hosts the work. The manifest records the original PDF title and includes the frozen catalogue title when it differs. Listing works offline and checks each selection against the [admitted C01 roster](workflow/c01-frozen-roster.json), available wave reviews, and available Metadata Paper records.
+The source manifests list the selected papers for [Wave 13](workflow/c01-wave13-paper-sources.json), [Wave 14](workflow/c01-wave14-paper-sources.json), [Wave 15](workflow/c01-wave15-paper-sources.json), [Wave 16](workflow/c01-wave16-paper-sources.json), [Wave 17](workflow/c01-wave17-paper-sources.json), [Wave 18](workflow/c01-wave18-paper-sources.json), [Wave 19](workflow/c01-wave19-paper-sources.json), [Wave 20](workflow/c01-wave20-paper-sources.json), [Wave 21](workflow/c01-wave21-paper-sources.json), [Wave 22](workflow/c01-wave22-paper-sources.json), and [Wave 23](workflow/c01-wave23-paper-sources.json). Each entry records the Paper and arXiv work IDs, exact edition, original PDF URL, SHA-256, and reading locator. The QAtlas work ID is included when the registry hosts the work. The manifest records the original PDF title and includes the frozen catalogue title when it differs. Listing works offline and checks each selection against the [admitted C01 roster](workflow/c01-frozen-roster.json), available wave reviews, and available Metadata Paper records.
 
 Run these commands from the repository root with Python 3.11 or newer. Listing works before installing the CLI. The default is Wave 13. Use `--wave` to reproduce a particular selection.
 
@@ -24,10 +24,11 @@ python3 scripts/fetch_papers.py --wave 19 --list
 python3 scripts/fetch_papers.py --wave 20 --list
 python3 scripts/fetch_papers.py --wave 21 --list
 python3 scripts/fetch_papers.py --wave 22 --list
+python3 scripts/fetch_papers.py --wave 23 --list
 python3 -m venv .paper-tools
 . .paper-tools/bin/activate
 python -m pip install 'qatlas-cli==0.34.0'
-python scripts/fetch_papers.py --wave 22 --download .papers
+python scripts/fetch_papers.py --wave 23 --download .papers
 ```
 
 The downloader first calls `qatlas parser <versioned-arxiv-id> -o <temporary-directory>`. If the parser fails to provide the pinned bytes, the downloader retries via the manifest's versioned PDF URL. This covers cases such as `quant-ph/0611244v1`, where CLI 0.34.0 can follow arXiv metadata to v2. Both routes verify the PDF header and frozen SHA-256 before moving the file into the download directory. Subsequent runs verify cached copies. For example, `quant-ph/9703026v1` is saved as `quant-ph__9703026v1.pdf`. Failed editions are reported individually and can be retried with the same command.
@@ -37,5 +38,5 @@ The original PDF downloads use public arXiv access. To check the registry's work
 ```sh
 qatlas config set server_url https://qatlas.chenzhaoyun.com
 qatlas auth login
-python scripts/fetch_papers.py --wave 22 --check-registry
+python scripts/fetch_papers.py --wave 23 --check-registry
 ```
