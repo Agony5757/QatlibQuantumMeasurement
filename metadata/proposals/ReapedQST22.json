@@ -1,0 +1,66 @@
+{
+  "paper_id": "2206.09562v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2206.09562v1",
+    "sha256": "2186218e9867ad2152bb38c84c791393d3b31421f8bbe7199a6f02b2f25f6747"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 3, Eqs. (4)–(5), ideal single-pointer probabilities",
+      "statement": "For the Pauli pointer outcome model with system-row amplitudes a and b, the X and Y probability differences give the actual complex coherence. Dividing by twice the reference Z probability recovers b/a whenever the reference amplitude is nonzero.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReapedQST22.coherence_eq",
+          "module": "QatlibQuantumMeasurement.Papers.ReapedQST22.ExactReadout",
+          "statement": "theorem coherence_eq : ∀ (a b : ℂ), QatlibQuantumMeasurement.Papers.ReapedQST22.pointerCoherence a b = star a * b / 3",
+          "note": "Eq. (4) gives the full complex coherence from actual Pauli pointer probabilities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReapedQST22.pointer_ratio",
+          "module": "QatlibQuantumMeasurement.Papers.ReapedQST22.ExactReadout",
+          "statement": "theorem pointer_ratio : ∀ (a b : ℂ),\n  a ≠ 0 →\n    QatlibQuantumMeasurement.Papers.ReapedQST22.pointerCoherence a b /\n        (2 * ↑(QatlibQuantumMeasurement.Papers.ReapedQST22.zProbability a)) =\n      b / a",
+          "note": "Dividing the two readout differences by twice the reference Z probability\nrecovers the complex coefficient ratio in Eq. (5) whenever the reference is nonzero."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 3, Eq. (6), linear recovery of the ratio vector",
+      "statement": "For the controlled system operation V and its measured pointer coherences, the exact relative amplitudes satisfy the row-normalized form of the original linear equations. A nonsingular coefficient matrix gives the exact inverse reconstruction.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReapedQST22.relative_amplitudes_satisfy",
+          "module": "QatlibQuantumMeasurement.Papers.ReapedQST22.ExactReadout",
+          "statement": "theorem relative_amplitudes_satisfy : ∀ {N : ℕ} (V : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ) (ψ : Fin (N + 1) → ℂ),\n  (∀ (x : Fin (N + 1)), ψ x ≠ 0) →\n    ((QatlibQuantumMeasurement.Papers.ReapedQST22.ratioMatrix V ψ).mulVec fun y => ψ y.succ / ψ 0) = fun x => V x.succ 0",
+          "note": "In the actual ideal readout model the true relative amplitudes satisfy\nEq. (6) in the equivalent row-normalized form."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ReapedQST22.inverse_relative_amplitudes",
+          "module": "QatlibQuantumMeasurement.Papers.ReapedQST22.ExactReadout",
+          "statement": "theorem inverse_relative_amplitudes : ∀ {N : ℕ} (V : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ) (ψ : Fin (N + 1) → ℂ),\n  (∀ (x : Fin (N + 1)), ψ x ≠ 0) →\n    IsUnit (QatlibQuantumMeasurement.Papers.ReapedQST22.ratioMatrix V ψ).det →\n      ((QatlibQuantumMeasurement.Papers.ReapedQST22.ratioMatrix V ψ)⁻¹.mulVec fun x => V x.succ 0) = fun y =>\n        ψ y.succ / ψ 0",
+          "note": "An invertible Eq. (6) coefficient matrix uniquely determines the relative\namplitudes, with explicit reconstruction by its actual inverse."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 3–9, maximum-likelihood reconstruction, Methods and implementation",
+      "statement": "Establish remedies at singular or zero-support rows and the claimed stable empirical likelihood, MPO reconstruction, and scaling.",
+      "status": "open",
+      "gap": "The proof treats exact ideal probabilities and nonzero reference amplitudes, with nonsingularity supplied for reconstruction. Physical implementation, finite repetitions and the full nonlinear estimation stage remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "GitHub Actions Verify 48924722412 at candidate 71a2ede4b39643dedde046925f0812571910fec8 passed Lean build, lint, axiom audit, ordinary consumers, proposal schema and compiled FQN/module checks, and Metadata publication artifact 16596123318. The fixed-source and exact signature comparison uses Lean commit e4840118aea8acf5fb4e6e7595212d5bdad6802f."
+  }
+}
