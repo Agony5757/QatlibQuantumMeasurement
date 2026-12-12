@@ -1,0 +1,192 @@
+{
+  "paper_id": "1808.05038v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1808.05038v1",
+    "sha256": "f31391fda839c8bbf2feb22bdff851022b58478b5d436fc31b6915a5c604432a"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 2–3, Eqs. (4)–(5), coincidence rows and necessary detector bound",
+      "statement": "For the source parameter count S = choose(N+3,N) and a positive photon number N, the N-fold unresolved-click subsets index exactly choose(M,N) rows. If the Eq. (4) real coefficient map is injective, M is at least N+3, and this bound is equivalent to the row-count inequality alone.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.card_coincidence",
+          "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.DetectorBound",
+          "statement": "theorem card_coincidence : ∀ (M N : ℕ), Fintype.card (QatlibQuantumMeasurement.Papers.InlinePhoton18.Coincidence M N) = M.choose N",
+          "note": "The coincidence index has exactly the source count `P = choose M N`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.parameterCount_le_card_iff",
+          "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.DetectorBound",
+          "statement": "theorem parameterCount_le_card_iff : ∀ {M N : ℕ},\n  0 < N →\n    (QatlibQuantumMeasurement.Papers.InlinePhoton18.parameterCount N ≤\n        Fintype.card (QatlibQuantumMeasurement.Papers.InlinePhoton18.Coincidence M N) ↔\n      N + 3 ≤ M)",
+          "note": "For a positive photon number, the source row-count condition is equivalent to Eq. (5)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.detector_bound",
+          "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.DetectorBound",
+          "statement": "theorem detector_bound : ∀ {M N : ℕ},\n  0 < N →\n    ∀\n      (B :\n        Matrix (QatlibQuantumMeasurement.Papers.InlinePhoton18.Coincidence M N)\n          (Fin (QatlibQuantumMeasurement.Papers.InlinePhoton18.parameterCount N)) ℝ),\n      Function.Injective ⇑B.mulVecLin → N + 3 ≤ M",
+          "note": "An injective source-shaped linear map from Eq. (4) needs at least `N + 3` detectors."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 1, Eq. (2) and the following revival paragraph",
+      "statement": "The printed lossless two-waveguide transfer at the revival length L=2π/η is the identity for nonzero propagation scale η.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.transfer_zero_phase",
+          "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts",
+          "statement": "theorem transfer_zero_phase : ∀ (b c : ℝ), QatlibQuantumMeasurement.Papers.InlinePhoton18.transfer b c 0 = 1",
+          "note": "The actual Eq. (2) matrix at normalized phase zero is the identity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.coupler_revives",
+          "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts",
+          "statement": "theorem coupler_revives : ∀ (β C : ℝ),\n  QatlibQuantumMeasurement.Papers.InlinePhoton18.frequency β C ≠ 0 →\n    QatlibQuantumMeasurement.Papers.InlinePhoton18.coupler β C\n        (QatlibQuantumMeasurement.Papers.InlinePhoton18.revivalLength β C) =\n      1",
+          "note": "At a full printed revival length the lossless waveguide transfer is exactly the identity."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 2–3, Eq. (3), Fig. 2(a), and the discussion of zero detuning",
+      "statement": "At zero detuning, the two-waveguide single-photon click record is insufficient to reconstruct an arbitrary state, even with data from both waveguides at every position.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.signState_density",
+          "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts",
+          "statement": "theorem signState_density : ∀ (b : Bool),\n  Matrix.PosSemidef (QatlibQuantumMeasurement.Papers.InlinePhoton18.signState b) ∧\n    Matrix.trace (QatlibQuantumMeasurement.Papers.InlinePhoton18.signState b) = 1",
+          "note": "Both sign-state witnesses are actual density matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.signState_distinct",
+          "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts",
+          "statement": "theorem signState_distinct : QatlibQuantumMeasurement.Papers.InlinePhoton18.signState true ≠\n  QatlibQuantumMeasurement.Papers.InlinePhoton18.signState false",
+          "note": "The two witnesses have opposite real coherence."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.resonant_signState_eq",
+          "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts",
+          "statement": "theorem resonant_signState_eq : ∀ (c θ : ℝ) (q : Fin 2),\n  QatlibQuantumMeasurement.Papers.InlinePhoton18.detectorCount 0 c θ q\n      (QatlibQuantumMeasurement.Papers.InlinePhoton18.signState true) =\n    QatlibQuantumMeasurement.Papers.InlinePhoton18.detectorCount 0 c θ q\n      (QatlibQuantumMeasurement.Papers.InlinePhoton18.signState false)",
+          "note": "With zero detuning the two sign states have identical Eq. (3) readouts at every position."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF p. 2, Eqs. (3)–(4) and the two-photon NOON example of Fig. 1(b)",
+      "statement": "Verify the actual multiphoton coincidence model, identify the independent real density coordinates in the stated indistinguishable measurement convention, and account for the displayed two-photon readouts.",
+      "status": "open",
+      "gap": "The detector obstruction assumes the source's count S. The verified optical count and physical preparations are for one photon. The multiphoton sector, counting operators and NOON data remain open.",
+      "lean": []
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 1–3, Figs. 1–2, the revival paragraph, and the symmetric-layout condition-number analysis",
+      "statement": "Verify the claimed symmetric-layout recovery under loss and the detuned condition-number and noise behavior for the selected multiphoton configurations.",
+      "status": "open",
+      "gap": "The source transfer has exact lossless revival and the resonant single-photon model has a proved ambiguity. Loss, full rank at nonzero detuning for the specified configurations, and conditioning remain open.",
+      "lean": []
+    },
+    {
+      "id": "c006",
+      "locator": "PDF p. 4, Fig. 4 and the single-photon shifted layout discussion",
+      "statement": "The paper asserts that shifting the four detectors into the zig-zag arrangement at β/C=1/√2 gives an inverse condition number of 1/√3 for a single photon.",
+      "status": "open",
+      "gap": "With the printed transfer and the specified spacing 2L/M within each waveguide, the four rows reduce to at most two independent settings. See the checked model inconsistency in e001. Layouts that change this spacing and detailed experimental perturbations remain open.",
+      "lean": []
+    },
+    {
+      "id": "c007",
+      "locator": "PDF p. 4, Fig. 4 and the discussion of N=2, 3 and N≥4",
+      "statement": "Verify the reported useful shifted layouts at M=N+3 for two and three photons and assess the higher-photon feasibility and modulation statements.",
+      "status": "open",
+      "gap": "The detector inequality is necessary for all positive photon numbers. Full rank, numerical condition values and the higher-photon suggestions remain open.",
+      "lean": []
+    },
+    {
+      "id": "c008",
+      "locator": "PDF pp. 3–4, Fig. 3 and its fluorescence reconstruction discussion",
+      "statement": "Verify the reported proof-of-principle reconstruction from classical fluorescence measurements and the stated average fidelity.",
+      "status": "open",
+      "gap": "The checked model concerns exact single-photon click expectations. The fabricated-device, fluorescence and fidelity results remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "A detector's observable receives no sign from the half-revival transfer.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.analysisProjector_add_pi",
+        "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts",
+        "statement": "theorem analysisProjector_add_pi : ∀ (b c θ : ℝ) (q : Fin 2),\n  QatlibQuantumMeasurement.Papers.InlinePhoton18.analysisProjector b c (θ + Real.pi) q =\n    QatlibQuantumMeasurement.Papers.InlinePhoton18.analysisProjector b c θ q",
+        "note": "A detector's observable receives no sign from the half-revival transfer."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Single-photon counts in one waveguide repeat after a half revival, for every state.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.detectorCount_add_pi",
+        "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts",
+        "statement": "theorem detectorCount_add_pi : ∀ (b c θ : ℝ) (q : Fin 2) (ρ : QatlibQuantumMeasurement.Papers.InlinePhoton18.ModeMatrix),\n  QatlibQuantumMeasurement.Papers.InlinePhoton18.detectorCount b c (θ + Real.pi) q ρ =\n    QatlibQuantumMeasurement.Papers.InlinePhoton18.detectorCount b c θ q ρ",
+        "note": "Single-photon counts in one waveguide repeat after a half revival, for every state."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "The exact Eq. (2) click map for four detectors at Fig. 4's printed spacing cannot\nhave full column rank in Eq. (4), even when either waveguide is shifted.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.fourReadout_not_injective",
+        "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.FourDetectorLayout",
+        "statement": "theorem fourReadout_not_injective : ∀ (β C : ℝ),\n  QatlibQuantumMeasurement.Papers.InlinePhoton18.frequency β C ≠ 0 →\n    ∀ (start : Fin 2 → ℝ), ¬Function.Injective (QatlibQuantumMeasurement.Papers.InlinePhoton18.fourReadout β C start)",
+        "note": "The exact Eq. (2) click map for four detectors at Fig. 4's printed spacing cannot\nhave full column rank in Eq. (4), even when either waveguide is shifted."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Under the printed transfer and within-waveguide spacing, both rows of each\nwaveguide agree, regardless of the offset between the waveguides.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.fourReadout_repeat",
+        "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.FourDetectorLayout",
+        "statement": "theorem fourReadout_repeat : ∀ (β C : ℝ),\n  QatlibQuantumMeasurement.Papers.InlinePhoton18.frequency β C ≠ 0 →\n    ∀ (start : Fin 2 → ℝ) (u : Fin 4 → ℝ) (q : Fin 2),\n      QatlibQuantumMeasurement.Papers.InlinePhoton18.fourReadout β C start u (q, true) =\n        QatlibQuantumMeasurement.Papers.InlinePhoton18.fourReadout β C start u (q, false)",
+        "note": "Under the printed transfer and within-waveguide spacing, both rows of each\nwaveguide agree, regardless of the offset between the waveguides."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "The repeat is at the spacing `L/2 = 2L/4` printed for four detectors.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.physicalCount_add_half_revival",
+        "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts",
+        "statement": "theorem physicalCount_add_half_revival : ∀ (β C z : ℝ),\n  QatlibQuantumMeasurement.Papers.InlinePhoton18.frequency β C ≠ 0 →\n    ∀ (q : Fin 2) (ρ : QatlibQuantumMeasurement.Papers.InlinePhoton18.ModeMatrix),\n      QatlibQuantumMeasurement.Papers.InlinePhoton18.physicalCount β C\n          (z + QatlibQuantumMeasurement.Papers.InlinePhoton18.revivalLength β C / 2) q ρ =\n        QatlibQuantumMeasurement.Papers.InlinePhoton18.physicalCount β C z q ρ",
+        "note": "The repeat is at the spacing `L/2 = 2L/4` printed for four detectors."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "A phase increment of π changes the source transfer by a uniform sign.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.InlinePhoton18.transfer_add_pi",
+        "module": "QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts",
+        "statement": "theorem transfer_add_pi : ∀ (b c θ : ℝ),\n  QatlibQuantumMeasurement.Papers.InlinePhoton18.transfer b c (θ + Real.pi) =\n    -QatlibQuantumMeasurement.Papers.InlinePhoton18.transfer b c θ",
+        "note": "A phase increment of π changes the source transfer by a uniform sign."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at 01adcc9d7b744b61b2a3ca0c68e2a25776ec2091. Combined source b41fe70eb8d9c0436e5f976d8f310468285e35d3; joint Verify pending."
+  }
+}

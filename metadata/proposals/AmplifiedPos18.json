@@ -1,0 +1,143 @@
+{
+  "paper_id": "1811.08444v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1811.08444v1",
+    "sha256": "8358cfd377c55c334bd6617202e0ca3b866dd4fcc2d86521d02456ab1ba5947b"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 11–12, Eqs. (4)–(8), two-step protocol with aligned quadratures",
+      "statement": "Under the stated two-step scalar drift, thermal diffusion and independent heterodyne noise, the mean and variance trajectories satisfy Eqs. (4)–(7). The initially coherent anti-squeezed quadrature is recovered in mean by inverse gain and its calibrated measured variance is the printed Eq. (8).",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.meanGain_solves",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain",
+          "statement": "theorem meanGain_solves : ∀ (χ γ y₀ τ : ℝ),\n  HasDerivAt (fun t => y₀ * QatlibQuantumMeasurement.Papers.AmplifiedPos18.meanGain χ γ t)\n    ((χ - γ) / 2 * (y₀ * QatlibQuantumMeasurement.Papers.AmplifiedPos18.meanGain χ γ τ)) τ",
+          "note": "The source's amplified mean solves Eq. (4)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.amplifiedVariance_solves",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain",
+          "statement": "theorem amplifiedVariance_solves : ∀ (χ γ nth initial τ : ℝ),\n  HasDerivAt (QatlibQuantumMeasurement.Papers.AmplifiedPos18.amplifiedVariance χ γ nth initial)\n    ((χ - γ) * QatlibQuantumMeasurement.Papers.AmplifiedPos18.amplifiedVariance χ γ nth initial τ +\n      QatlibQuantumMeasurement.Papers.AmplifiedPos18.thermalDiffusion γ nth)\n    τ",
+          "note": "The source's amplified variance solves Eq. (5), including the\noscillation threshold where the diffusion contribution grows linearly."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.inverseGain_mul_meanGain",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain",
+          "statement": "theorem inverseGain_mul_meanGain : ∀ (χ γ τ : ℝ),\n  QatlibQuantumMeasurement.Papers.AmplifiedPos18.inverseGain χ γ τ *\n      QatlibQuantumMeasurement.Papers.AmplifiedPos18.meanGain χ γ τ =\n    1",
+          "note": "Inverse calibration exactly cancels the mean gain."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.inverseGain_squared",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain",
+          "statement": "theorem inverseGain_squared : ∀ (χ γ τ : ℝ), QatlibQuantumMeasurement.Papers.AmplifiedPos18.inverseGain χ γ τ ^ 2 = Real.exp (-(χ - γ) * τ)",
+          "note": "The square of the calibration has the full exponent used in the\nvariance equation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance_eq",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain",
+          "statement": "theorem estimateVariance_eq : ∀ (χ γ nth η τ : ℝ),\n  χ ≠ γ →\n    QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance χ γ nth η τ =\n      (χ + 2 * γ * nth) / (2 * (χ - γ)) +\n        Real.exp (-(χ - γ) * τ) * ((2 - η) / (2 * η) - γ * (1 + 2 * nth) / (2 * (χ - γ)))",
+          "note": "Source Eq. (8), obtained from the dynamics, the heterodyne noise and\nthe squared inverse mean gain."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateFromRecord_mean",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.MeasuredVariance",
+          "statement": "theorem estimateFromRecord_mean : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (χ γ τ y₀ : ℝ) (Y noise : Ω → ℝ),\n  MeasureTheory.Integrable Y μ →\n    MeasureTheory.Integrable noise μ →\n      ∫ (ω : Ω), Y ω ∂μ = QatlibQuantumMeasurement.Papers.AmplifiedPos18.meanGain χ γ τ * y₀ →\n        ∫ (ω : Ω), noise ω ∂μ = 0 →\n          ∫ (ω : Ω), QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateFromRecord χ γ τ Y noise ω ∂μ = y₀",
+          "note": "Gain calibration is unbiased when the noisy detector contribution\nis centered and the amplified mean obeys Eq. (6)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateFromRecord_variance",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.MeasuredVariance",
+          "statement": "theorem estimateFromRecord_variance : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (χ γ nth η τ : ℝ) (Y noise : Ω → ℝ),\n  MeasureTheory.MemLp Y 2 μ →\n    MeasureTheory.MemLp noise 2 μ →\n      ProbabilityTheory.IndepFun Y noise μ →\n        ProbabilityTheory.variance Y μ =\n            QatlibQuantumMeasurement.Papers.AmplifiedPos18.amplifiedVariance χ γ nth (1 / 2) τ →\n          ProbabilityTheory.variance noise μ = QatlibQuantumMeasurement.Papers.AmplifiedPos18.heterodyneNoise η →\n            ProbabilityTheory.variance (QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateFromRecord χ γ τ Y noise)\n                μ =\n              QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance χ γ nth η τ",
+          "note": "Actual variance of the calibrated measured variable for independent\nheterodyne noise and an amplified coherent-state quadrature."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateFromRecord_variance_eq",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.MeasuredVariance",
+          "statement": "theorem estimateFromRecord_variance_eq : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (χ γ nth η τ : ℝ) (Y noise : Ω → ℝ),\n  MeasureTheory.MemLp Y 2 μ →\n    MeasureTheory.MemLp noise 2 μ →\n      ProbabilityTheory.IndepFun Y noise μ →\n        ProbabilityTheory.variance Y μ =\n            QatlibQuantumMeasurement.Papers.AmplifiedPos18.amplifiedVariance χ γ nth (1 / 2) τ →\n          ProbabilityTheory.variance noise μ = QatlibQuantumMeasurement.Papers.AmplifiedPos18.heterodyneNoise η →\n            χ ≠ γ →\n              ProbabilityTheory.variance\n                  (QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateFromRecord χ γ τ Y noise) μ =\n                (χ + 2 * γ * nth) / (2 * (χ - γ)) +\n                  Real.exp (-(χ - γ) * τ) * ((2 - η) / (2 * η) - γ * (1 + 2 * nth) / (2 * (χ - γ)))",
+          "note": "The stated Eq. (8) is the variance of the actually rescaled noisy\nrecord given the supplied two-step model and a nonsingular gain parameter."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 12–13, Eq. (9) and preceding coherent-state heterodyne baseline",
+      "statement": "At zero delay the estimate variance is 1/η. At χ = γ the detector noise adds to the linearly growing thermal variance. At positive duration and χ > γ, delaying the measurement improves this baseline exactly when χ exceeds χ_del.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance_at_threshold",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain",
+          "statement": "theorem estimateVariance_at_threshold : ∀ (γ nth η τ : ℝ),\n  η ≠ 0 →\n    QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance γ γ nth η τ =\n      1 / η + QatlibQuantumMeasurement.Papers.AmplifiedPos18.thermalDiffusion γ nth * τ",
+          "note": "At χ = γ there is no exponential gain, and the referred variance\nis the heterodyne variance plus the linear thermal diffusion."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance_at_zero",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain",
+          "statement": "theorem estimateVariance_at_zero : ∀ (χ γ nth η : ℝ), η ≠ 0 → QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance χ γ nth η 0 = 1 / η",
+          "note": "Without preamplification time the source reduces exactly to inefficient\nheterodyne variance 1/η."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance_delay_iff",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain",
+          "statement": "theorem estimateVariance_delay_iff : ∀ (χ γ nth η τ : ℝ),\n  γ < χ →\n    0 < η →\n      η ≤ 1 →\n        0 < τ →\n          (QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance χ γ nth η τ < 1 / η ↔\n            QatlibQuantumMeasurement.Papers.AmplifiedPos18.delayThreshold γ nth η < χ)",
+          "note": "At any positive squeezing duration above the oscillation threshold,\npre-amplification improves the initial estimate exactly above χ_del."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 12–14, Eq. (8), Eq. (9) and the discussion of Figures 2–3",
+      "statement": "Above χ = γ the long-duration referred variance has the stated η-independent thermal floor. This floor falls below ideal heterodyne variance exactly above χ_het and tends to coherent-state homodyne variance 1/2 in the subsequent large-drive limit.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance_long_time",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain",
+          "statement": "theorem estimateVariance_long_time : ∀ (χ γ nth η : ℝ),\n  γ < χ →\n    Filter.Tendsto (QatlibQuantumMeasurement.Papers.AmplifiedPos18.estimateVariance χ γ nth η) Filter.atTop\n      (nhds ((χ + 2 * γ * nth) / (2 * (χ - γ))))",
+          "note": "Above the oscillation threshold, the thermal floor is the long-time\nlimit of Eq. (8). The detector contribution decays out of this limit."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.thermalFloor_lt_heterodyne_iff",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain",
+          "statement": "theorem thermalFloor_lt_heterodyne_iff : ∀ (χ γ nth : ℝ), γ < χ → ((χ + 2 * γ * nth) / (2 * (χ - γ)) < 1 ↔ 2 * γ * (1 + nth) < χ)",
+          "note": "The long-time variance beats ideal heterodyne precisely above the\nhigher drive threshold χ_het in Eq. (9)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.thermalFloor_large_drive",
+          "module": "QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain",
+          "statement": "theorem thermalFloor_large_drive : ∀ (γ nth : ℝ), Filter.Tendsto (fun χ => (χ + 2 * γ * nth) / (2 * (χ - γ))) Filter.atTop (nhds (1 / 2))",
+          "note": "The ordered limit of long amplification followed by strong drive gives\nthe coherent-state homodyne variance stated after Eq. (9)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "PDF Secs. 3–5, Eq. (10), phase misalignment and simultaneous amplification and measurement",
+      "statement": "Derive the effective generalized measurement for imperfect phase alignment and simultaneous amplification and readout, with the cavity and measurement dynamics included.",
+      "status": "open",
+      "lean": [],
+      "gap": "The aligned two-step scalar model assumes independent readout noise. The full quantum measurement, phase misalignment and simultaneous intracavity dynamics remain open."
+    },
+    {
+      "id": "c005",
+      "locator": "PDF Sec. 6, numerical state reconstruction and sample sizes",
+      "statement": "Establish the comparative reconstruction precision and sample budgets studied numerically for the source measurement protocols.",
+      "status": "open",
+      "lean": [],
+      "gap": "Numerical reconstruction performance and empirical sample budgets remain open."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at 8c409aa402e8f69f9b3c8f6dd48683cb6c723054. Combined source b41fe70eb8d9c0436e5f976d8f310468285e35d3; joint Verify pending."
+  }
+}
