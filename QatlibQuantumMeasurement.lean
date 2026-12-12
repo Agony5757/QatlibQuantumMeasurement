@@ -280,9 +280,12 @@ public import QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB
 public import QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval
 public import QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState
 public import QatlibQuantumMeasurement.Papers.PauliSample20.PauliSampleComplexity
+public import QatlibQuantumMeasurement.Papers.Pepstomo25.GridContraction
+public import QatlibQuantumMeasurement.Papers.Pepstomo25.MeasurementDifference
 public import QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase
 public import QatlibQuantumMeasurement.Papers.PetzMatrix17.LocalReconstruction
 public import QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet
+public import QatlibQuantumMeasurement.Papers.PetzSmooth25.FiniteSmoothing
 public import QatlibQuantumMeasurement.Papers.PhotonEffQST13.PhotonDetectionEff
 public import QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed
 public import QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap
