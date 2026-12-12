@@ -91,6 +91,7 @@ public import QatlibQuantumMeasurement.Papers.FiveBasesPure14.PureStateBases
 public import QatlibQuantumMeasurement.Papers.FourDMin3P19.BandedTomography
 public import QatlibQuantumMeasurement.Papers.FourierPure20.FourierTomography
 public import QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity
+public import QatlibQuantumMeasurement.Papers.FrameLip21.SecantSpectrum
 public import QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction
 public import QatlibQuantumMeasurement.Papers.Fujiwara16.Logit
 public import QatlibQuantumMeasurement.Papers.GaussJam26.PoissonTrace
