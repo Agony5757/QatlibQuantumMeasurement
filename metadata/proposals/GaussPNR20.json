@@ -1,0 +1,109 @@
+{
+  "paper_id": "GaussPNR20",
+  "source": {
+    "url": "https://arxiv.org/abs/2004.06649v1",
+    "sha256": "c416b37dd28b8057cb40e8d99eb03729d31bfa3dc399ee8ee65ecc5b90da3a97"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 3–4, Eqs. (29)–(31) and Sec. III.A Eqs. (35)–(37)",
+      "statement": "From the ideal total photon-number mean, a unit displacement along a quadrature adds the corresponding mean coordinate plus one half. Each coordinate is recovered by subtracting its own undisplaced number mean and one half. The same undisplaced mean and the resulting quadrature mean vector give the covariance trace by Eq. (37).",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussPNR20.displacedMean_eq",
+          "module": "QatlibQuantumMeasurement.Papers.GaussPNR20.PhotonProbe",
+          "statement": "theorem displacedMean_eq : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (n : ℕ) (d : ι → ℝ) (V : Matrix ι ι ℝ) (j : ι),\n  QatlibQuantumMeasurement.Papers.GaussPNR20.displacedMean n d V j =\n    QatlibQuantumMeasurement.Papers.GaussPNR20.numberMean n d V + d j + 1 / 2",
+          "note": "Derives the exact unit-coordinate identity from Eqs. (29)–(30) on all finite quadrature coordinates."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussPNR20.recover_mean",
+          "module": "QatlibQuantumMeasurement.Papers.GaussPNR20.PhotonProbe",
+          "statement": "theorem recover_mean : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (n : ℕ) (d : ι → ℝ) (V : Matrix ι ι ℝ) (j : ι),\n  QatlibQuantumMeasurement.Papers.GaussPNR20.displacedMean n d V j -\n        QatlibQuantumMeasurement.Papers.GaussPNR20.numberMean n d V -\n      1 / 2 =\n    d j",
+          "note": "Recovers exactly the corresponding quadrature mean with its own undisplaced baseline, including the one-half term."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussPNR20.recover_trace",
+          "module": "QatlibQuantumMeasurement.Papers.GaussPNR20.PhotonProbe",
+          "statement": "theorem recover_trace : ∀ {ι : Type u_1} [inst : Fintype ι] (n : ℕ) (d : ι → ℝ) (V : Matrix ι ι ℝ),\n  2 * QatlibQuantumMeasurement.Papers.GaussPNR20.numberMean n d V - ∑ i, d i ^ 2 + ↑n = V.trace",
+          "note": "Rearranges the exact total number mean to obtain the covariance trace in Eq. (37)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 7–8, Sec. IV Eqs. (62)–(66) and (68)–(70), first and final channel identification paragraphs",
+      "statement": "The coherent probes with input means equal to the standard unit vectors and input covariance I/2 give output means equal to the columns of A with the common covariance (AAᵀ+B)/2. The full table of those means and one full output covariance determine A and B.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussPNR20.coherentMean_apply",
+          "module": "QatlibQuantumMeasurement.Papers.GaussPNR20.PhotonProbe",
+          "statement": "theorem coherentMean_apply : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : Matrix ι ι ℝ) (j i : ι),\n  QatlibQuantumMeasurement.Papers.GaussPNR20.coherentMean A j i = A i j",
+          "note": "Reads the exact column of the channel matrix using the paper's actual standard coherent probes."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.GaussPNR20.channel_eq_of_moments",
+          "module": "QatlibQuantumMeasurement.Papers.GaussPNR20.PhotonProbe",
+          "statement": "theorem channel_eq_of_moments : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A B A' B' : Matrix ι ι ℝ),\n  (∀ (j : ι),\n      QatlibQuantumMeasurement.Papers.GaussPNR20.coherentMean A j =\n        QatlibQuantumMeasurement.Papers.GaussPNR20.coherentMean A' j) →\n    QatlibQuantumMeasurement.Papers.GaussPNR20.coherentCov A B =\n        QatlibQuantumMeasurement.Papers.GaussPNR20.coherentCov A' B' →\n      A = A' ∧ B = B'",
+          "note": "Shows unique A and B given all coherent output means and one common output covariance."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 7–8, Sec. IV, Eq. (67), discussion after Eqs. (66) and (67), and Table II",
+      "statement": "With the first output fully tomographed, equal unit probe displacements allow reuse of its undisplaced total photon-number mean for the remaining outputs. The same remaining coordinate-wise displaced photon-number means also suffice using the common covariance trace and the quadratic equation described below Eq. (67). These reductions give the stated 6n²+n setting count for process tomography.",
+      "status": "open",
+      "lean": [],
+      "gap": "The fixed source's reuse and quadratic uniqueness both fail for the stated mean-only data. See the confirmed one-mode counterexample e001. Full photon-count laws, alternative optical designs, and universal measurement lower bounds are outside this result."
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 4–7, Sec. III.B–C, Eqs. (38)–(60), Table I and Figs. 2–3",
+      "statement": "Phase rotations, local squeezing, and two-mode beam-splitter settings recover the within-mode covariance entries and between-mode covariance blocks. Together with the means, the source design uses 2n²+3n photon-number settings and the listed optical elements under the source's setting-count criterion.",
+      "status": "open",
+      "lean": [],
+      "gap": "The covariance-block optics, measurement enumeration and optical element bounds remain open."
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 8–10, Sec. V Eqs. (71) onward and the transformed-number variance comparisons",
+      "statement": "For the Gaussian moment model the number operator and the transformed numbers have the stated variances. The source compares their variance curves and the estimation figures arising from the considered gate and quadrature settings.",
+      "status": "open",
+      "lean": [],
+      "gap": "Fourth and higher Gaussian moment evaluation, transformed-number variances, uncertainty comparison and estimation performance remain open."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "The positive semidefinite real noises and Eq. (61) matrices are verified for both witness channels. The common first output and two remaining Eq. (67) mean readings leave the second probe undetermined.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.GaussPNR20.reduced_protocol_collision",
+        "module": "QatlibQuantumMeasurement.Papers.GaussPNR20.PhotonProbe",
+        "statement": "theorem reduced_protocol_collision : ∃ A B A' B',\n  QatlibQuantumMeasurement.Papers.GaussPNR20.admissible A B ∧\n    QatlibQuantumMeasurement.Papers.GaussPNR20.admissible A' B' ∧\n      QatlibQuantumMeasurement.Papers.GaussPNR20.reducedData A B =\n          QatlibQuantumMeasurement.Papers.GaussPNR20.reducedData A' B' ∧\n        QatlibQuantumMeasurement.Papers.GaussPNR20.coherentMean A 1 ≠\n            QatlibQuantumMeasurement.Papers.GaussPNR20.coherentMean A' 1 ∧\n          QatlibQuantumMeasurement.Papers.GaussPNR20.numberMean 1\n              (QatlibQuantumMeasurement.Papers.GaussPNR20.coherentMean A 1)\n              (QatlibQuantumMeasurement.Papers.GaussPNR20.coherentCov A B) ≠\n            QatlibQuantumMeasurement.Papers.GaussPNR20.numberMean 1\n              (QatlibQuantumMeasurement.Papers.GaussPNR20.coherentMean A' 1)\n              (QatlibQuantumMeasurement.Papers.GaussPNR20.coherentCov A' B')",
+        "note": "The positive semidefinite real noises and Eq. (61) matrices are verified for both witness channels. The common first output and two remaining Eq. (67) mean readings leave the second probe undetermined."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Uses one genuinely independent baseline per probe to recover the exact means and then both channel matrices. This is a conditional repair of the information pattern.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.GaussPNR20.channel_eq_of_numbers",
+        "module": "QatlibQuantumMeasurement.Papers.GaussPNR20.PhotonProbe",
+        "statement": "theorem channel_eq_of_numbers : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (n : ℕ) (A B A' B' : Matrix ι ι ℝ),\n  QatlibQuantumMeasurement.Papers.GaussPNR20.coherentCov A B =\n      QatlibQuantumMeasurement.Papers.GaussPNR20.coherentCov A' B' →\n    (∀ (j : ι),\n        QatlibQuantumMeasurement.Papers.GaussPNR20.numberMean n\n            (QatlibQuantumMeasurement.Papers.GaussPNR20.coherentMean A j)\n            (QatlibQuantumMeasurement.Papers.GaussPNR20.coherentCov A B) =\n          QatlibQuantumMeasurement.Papers.GaussPNR20.numberMean n\n            (QatlibQuantumMeasurement.Papers.GaussPNR20.coherentMean A' j)\n            (QatlibQuantumMeasurement.Papers.GaussPNR20.coherentCov A' B')) →\n      (∀ (j i : ι),\n          QatlibQuantumMeasurement.Papers.GaussPNR20.displacedMean n\n              (QatlibQuantumMeasurement.Papers.GaussPNR20.coherentMean A j)\n              (QatlibQuantumMeasurement.Papers.GaussPNR20.coherentCov A B) i =\n            QatlibQuantumMeasurement.Papers.GaussPNR20.displacedMean n\n              (QatlibQuantumMeasurement.Papers.GaussPNR20.coherentMean A' j)\n              (QatlibQuantumMeasurement.Papers.GaussPNR20.coherentCov A' B') i) →\n        A = A' ∧ B = B'",
+        "note": "Uses one genuinely independent baseline per probe to recover the exact means and then both channel matrices. This is a conditional repair of the information pattern."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at 598dde1e5a09fa882dd3c99d7a8fa9768b593594. Combined source 52772cae457eb181c9ba5d01531f42a8cc3fcbc7; joint Verify pending."
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "paper_id": "1810.12540v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1810.12540v1",
+    "sha256": "47726abb4c3a821fd8677ab1de72e0a545c33282fbcd0fc317be034cc1026143"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Secs. II A–B, Eqs. (4)–(6), (8)–(10), finite bath-positive decomposition",
+      "statement": "For a supplied finite dual system frame, applying its reconstruction to each bath block gives the joint state expansion and its system marginal. The actual partial-trace coefficient of a factorized positive effect is positive, has the stated marginal weight, admits the normalized density when that weight is positive, and vanishes at zero weight.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BathPositive18.coefficient_apply",
+          "module": "QatlibQuantumMeasurement.Papers.BathPositive18.FiniteFrame",
+          "statement": "theorem coefficient_apply : ∀ {S : Type u_1} {B : Type u_2} [inst : Fintype S] [inst_1 : Fintype B] [inst_2 : DecidableEq B] (E : Matrix S S ℂ)\n  (ρ : Matrix (S × B) (S × B) ℂ) (b b' : B),\n  QatlibQuantumMeasurement.Papers.BathPositive18.bathCoefficient E ρ b b' =\n    (E * QatlibQuantumMeasurement.Papers.BathPositive18.systemBlock ρ b b').trace",
+          "note": "Exact bath-entry form of the system trace in Eq. (9)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BathPositive18.coefficient_positive",
+          "module": "QatlibQuantumMeasurement.Papers.BathPositive18.FiniteFrame",
+          "statement": "theorem coefficient_positive : ∀ {S : Type u_1} {B : Type u_2} [inst : Fintype S] [inst_1 : Fintype B] [inst_2 : DecidableEq B] [DecidableEq S]\n  (A : Matrix S S ℂ) {ρ : Matrix (S × B) (S × B) ℂ},\n  ρ.PosSemidef → (QatlibQuantumMeasurement.Papers.BathPositive18.bathCoefficient (A.conjTranspose * A) ρ).PosSemidef",
+          "note": "The bath coefficient of a factorized positive effect is positive.\nCyclicity identifies the Eq. (9) trace with the physical Kraus sandwich."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BathPositive18.coefficient_weight",
+          "module": "QatlibQuantumMeasurement.Papers.BathPositive18.FiniteFrame",
+          "statement": "theorem coefficient_weight : ∀ {S : Type u_1} {B : Type u_2} [inst : Fintype S] [inst_1 : Fintype B] [inst_2 : DecidableEq B] (E : Matrix S S ℂ)\n  (ρ : Matrix (S × B) (S × B) ℂ),\n  (QatlibQuantumMeasurement.Papers.BathPositive18.bathCoefficient E ρ).trace = (E * ρ.traceRight).trace",
+          "note": "The coefficient weight is computed from the system marginal, Eq. (10)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BathPositive18.coefficient_normalize",
+          "module": "QatlibQuantumMeasurement.Papers.BathPositive18.FiniteFrame",
+          "statement": "theorem coefficient_normalize : ∀ {S : Type u_1} {B : Type u_2} [inst : Fintype S] [inst_1 : Fintype B] [inst_2 : DecidableEq B] [DecidableEq S]\n  (A : Matrix S S ℂ) {ρ : Matrix (S × B) (S × B) ℂ},\n  ρ.PosSemidef →\n    0 < (QatlibQuantumMeasurement.Papers.BathPositive18.bathCoefficient (A.conjTranspose * A) ρ).trace.re →\n      have C := QatlibQuantumMeasurement.Papers.BathPositive18.bathCoefficient (A.conjTranspose * A) ρ;\n      have w := ↑C.trace.re;\n      have σ := w⁻¹ • C;\n      σ.PosSemidef ∧ σ.trace = 1 ∧ w • σ = C",
+          "note": "A positive-weight bath coefficient yields an actual normalized density\nmatrix and rescaling by its weight reconstructs Eq. (9)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BathPositive18.zero_coefficient_of_zero_weight",
+          "module": "QatlibQuantumMeasurement.Papers.BathPositive18.FiniteFrame",
+          "statement": "theorem zero_coefficient_of_zero_weight : ∀ {S : Type u_1} {B : Type u_2} [inst : Fintype S] [inst_1 : Fintype B] [inst_2 : DecidableEq B] [DecidableEq S]\n  (A : Matrix S S ℂ) {ρ : Matrix (S × B) (S × B) ℂ},\n  ρ.PosSemidef →\n    (QatlibQuantumMeasurement.Papers.BathPositive18.bathCoefficient (A.conjTranspose * A) ρ).trace = 0 →\n      QatlibQuantumMeasurement.Papers.BathPositive18.bathCoefficient (A.conjTranspose * A) ρ = 0",
+          "note": "A zero-weight outcome contributes the zero operator in Eq. (9)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BathPositive18.bath_decomposition",
+          "module": "QatlibQuantumMeasurement.Papers.BathPositive18.FiniteFrame",
+          "statement": "theorem bath_decomposition : ∀ {S : Type u_1} {B : Type u_2} [inst : Fintype S] [inst_1 : Fintype B] [inst_2 : DecidableEq B] {J : Type u_3}\n  [inst_3 : Fintype J] (E Q : J → Matrix S S ℂ),\n  (∀ (X : Matrix S S ℂ), X = ∑ j, (E j * X).trace • Q j) →\n    ∀ (ρ : Matrix (S × B) (S × B) ℂ),\n      ρ =\n        ∑ j,\n          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Q j)\n            (QatlibQuantumMeasurement.Papers.BathPositive18.bathCoefficient (E j) ρ)",
+          "note": "Applying the dual system frame to every bath block reconstructs\nthe actual joint operator as the sum in Eq. (8)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BathPositive18.system_marginal",
+          "module": "QatlibQuantumMeasurement.Papers.BathPositive18.FiniteFrame",
+          "statement": "theorem system_marginal : ∀ {S : Type u_1} {B : Type u_2} [inst : Fintype S] [inst_1 : Fintype B] [inst_2 : DecidableEq B] {J : Type u_3}\n  [inst_3 : Fintype J] (E Q : J → Matrix S S ℂ),\n  (∀ (X : Matrix S S ℂ), X = ∑ j, (E j * X).trace • Q j) →\n    ∀ (ρ : Matrix (S × B) (S × B) ℂ),\n      ρ.traceRight = ∑ j, (QatlibQuantumMeasurement.Papers.BathPositive18.bathCoefficient (E j) ρ).trace • Q j",
+          "note": "The system marginal retains just the coefficients' weights, Eq. (5)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. III A, Theorem 1, Eqs. (17)–(18), finite single-branch specialization",
+      "statement": "One explicit local preparation Kraus sandwich transforms only the system dual operators. After joint evolution, the unnormalized system output is the sum of the corresponding fixed-bath contributions.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BathPositive18.preparation_decomposition",
+          "module": "QatlibQuantumMeasurement.Papers.BathPositive18.FiniteFrame",
+          "statement": "theorem preparation_decomposition : ∀ {S : Type u_1} {B : Type u_2} [inst : Fintype S] [inst_1 : Fintype B] [inst_2 : DecidableEq B] {J : Type u_3}\n  [inst_3 : Fintype J] (E Q : J → Matrix S S ℂ),\n  (∀ (X : Matrix S S ℂ), X = ∑ j, (E j * X).trace • Q j) →\n    ∀ (A : Matrix S S ℂ) (ρ : Matrix (S × B) (S × B) ℂ),\n      QatlibQuantumMeasurement.Papers.BathPositive18.prepared A ρ =\n        ∑ j,\n          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A * Q j * A.conjTranspose)\n            (QatlibQuantumMeasurement.Papers.BathPositive18.bathCoefficient (E j) ρ)",
+          "note": "Eq. (17) for a single local operation branch, on the same bath frame."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BathPositive18.conditional_dynamics",
+          "module": "QatlibQuantumMeasurement.Papers.BathPositive18.FiniteFrame",
+          "statement": "theorem conditional_dynamics : ∀ {S : Type u_1} {B : Type u_2} [inst : Fintype S] [inst_1 : Fintype B] [inst_2 : DecidableEq B] {J : Type u_3}\n  [inst_3 : Fintype J] (E Q : J → Matrix S S ℂ),\n  (∀ (X : Matrix S S ℂ), X = ∑ j, (E j * X).trace • Q j) →\n    ∀ (A : Matrix S S ℂ) (U ρ : Matrix (S × B) (S × B) ℂ),\n      (U * QatlibQuantumMeasurement.Papers.BathPositive18.prepared A ρ * U.conjTranspose).traceRight =\n        ∑ j,\n          (U *\n                Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A * Q j * A.conjTranspose)\n                  (QatlibQuantumMeasurement.Papers.BathPositive18.bathCoefficient (E j) ρ) *\n              U.conjTranspose).traceRight",
+          "note": "The reduced evolution of the prepared branch is the sum of the\nindividual fixed-bath contributions, as in Eq. (18) before normalization."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Secs. II–III, arbitrary frame existence and operational dynamics",
+      "statement": "Construct the positive canonical frame and its dual for arbitrary system dimension, prove the full family of channel and preparation statements, and derive spectroscopy, dynamical-control and finite-resource guarantees.",
+      "status": "open",
+      "gap": "The finite result takes the dual identity as input and formalizes a single preparation Kraus branch before trace normalization. Canonical frame construction, completely positive trace-preserving map packaging, arbitrary instruments, infinite bath extensions and spectroscopy remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at a9d7e3b71413341cea118ffb0b417233980168f3. Combined source 52772cae457eb181c9ba5d01531f42a8cc3fcbc7; joint Verify pending."
+  }
+}
