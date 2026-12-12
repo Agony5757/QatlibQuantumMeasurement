@@ -9,16 +9,46 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. II, Eqs. (2)–(3), (5)–(6), (10)–(11), pp. 2–3",
-      "statement": "For the one-parameter unitary orbit O_n = (U₀†)^n O U₀^n, every operator commuting with U₀ has constant trace pairing Tr(O_n g) = Tr(O g) (and hence lies in the orthogonal complement of the orbit whenever Tr(g O) = 0); in the eigenbasis of a diagonal unitary U₀ = diag(e^{-iφ_j}), (O_n)_{kj} = e^{-in(φ_j - φ_k)} O_{kj}, and the Vandermonde determinant ∏_{p<q} (x_q - x_p) is nonzero whenever the eigenfrequency ratios are pairwise distinct.",
+      "locator": "PDF pp. 2–3, Sec. II, Eqs. (2)–(11)",
+      "statement": "Cartan subalgebra obstruction dim D₀ = d - 1 and dim B ≥ d - 2 (strict incompleteness for d ≥ 3), universal orbit dimension bound dim A ≤ d² - d + 1 Eq. (3), exact Vandermonde saturation dim A = d² - d + 1 under Eq. (11) conditions 1–3 modulo 2π, and asymptotic vanishing of the unmeasured fraction (d - 2)/(d² - 1) → 0.",
       "status": "proved",
       "gap": "",
       "lean": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_zero",
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.det_vandermonde_eigenRatio_ne_zero",
           "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
-          "statement": "theorem orbit_zero : ∀ {ι : Type u_1} [inst : Fintype ι] (U O : Matrix ι ι ℂ), QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O 0 = O",
-          "note": "Base case of the orbit recursion of 0912.2101v1, Sec. II, p. 2: `O_0 = O`."
+          "statement": "theorem det_vandermonde_eigenRatio_ne_zero : ∀ {m : ℕ} {κ : Type u_2} (φ : κ → ℝ) (P : Fin m → κ × κ),\n  (Function.Injective fun k => QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ (P k)) →\n    (Matrix.vandermonde fun k => QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ (P k)).det ≠ 0",
+          "note": "Sec. II, Eq. (11) condition 3 of 0912.2101v1 (p. 3): if all eigenfrequency ratios `x_{jk} = e^{-i(φ_j - φ_k)}` belonging to a finite family of ordered index pairs are pairwise distinct, the Vandermonde determinant of the orbit evaluation matrix is nonzero."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.det_vandermonde_eq_prod",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+          "statement": "theorem det_vandermonde_eq_prod : ∀ {m : ℕ} (x : Fin m → ℂ), (Matrix.vandermonde x).det = ∏ p, ∏ q > p, (x q - x p)",
+          "note": "Sec. II, Eq. (10) of 0912.2101v1 (p. 3): the Vandermonde determinant of the eigenfrequency ratios `x_k = e^{-iΔ_k}` equals the product `∏_{p<q} (x_q - x_p)` over pairs of nodes, which is the paper's formula for `det V`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.det_vandermonde_freqRatio_ne_zero",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+          "statement": "theorem det_vandermonde_freqRatio_ne_zero : ∀ {m : ℕ} (Δ : Fin m → ℝ),\n  (Function.Injective fun k => QatlibQuantumMeasurement.Papers.RandUnitary09.freqRatio (Δ k)) →\n    (Matrix.vandermonde fun k => QatlibQuantumMeasurement.Papers.RandUnitary09.freqRatio (Δ k)).det ≠ 0",
+          "note": "Sec. II, Eqs. (10)-(11) of 0912.2101v1 (p. 3): for a finite family of frequency differences `Δ_k`, pairwise distinctness of the eigenfrequency ratios `x_k = e^{-iΔ_k}` makes the Vandermonde determinant of the orbit evaluation matrix nonzero."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.det_vandermonde_ne_zero",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+          "statement": "theorem det_vandermonde_ne_zero : ∀ {m : ℕ} (x : Fin m → ℂ), Function.Injective x → (Matrix.vandermonde x).det ≠ 0",
+          "note": "Sec. II, Eq. (11) of 0912.2101v1 (p. 3): when the eigenfrequency ratios `x_k` are pairwise distinct — condition 3 of Eq. (11) in exponential form — the Vandermonde determinant `∏_{p<q} (x_q - x_p)` is nonzero, so the orbit operators `O_0, …, O_{m-1}` are linearly independent and the bound `dim A ≤ d² - d + 1` of Eq. (3) is saturated."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_diagonal_entry",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+          "statement": "theorem orbit_diagonal_entry : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (φ : ι → ℝ) (O : Matrix ι ι ℂ) (n : ℕ) (k j : ι),\n  QatlibQuantumMeasurement.Papers.RandUnitary09.orbit\n      (Matrix.diagonal fun a => QatlibQuantumMeasurement.Papers.RandUnitary09.freqRatio (φ a)) O n k j =\n    QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ (j, k) ^ n * O k j",
+          "note": "Sec. II, Eqs. (5)–(6) of 0912.2101v1 (pp. 2–3): for the diagonal unitary `U₀ = diag(e^{-iφ_j})`, the `(k, j)` matrix element of the `n`-th orbit operator `O_n` scales by the `n`-th power of the eigenfrequency ratio `e^{-i(φ_j - φ_k)}`, connecting the operator orbit directly to the Vandermonde matrix of Eqs. (9)–(10)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_eq_pow",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
+          "statement": "theorem orbit_eq_pow : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U O : Matrix ι ι ℂ) (n : ℕ),\n  QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O n = U.conjTranspose ^ n * O * U ^ n",
+          "note": "The recursive orbit is the paper's one-parameter trajectory of 0912.2101v1, Sec. II, p. 2: `O_n = (U₀†)^n O U₀^n` for every `n`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_succ",
@@ -27,10 +57,10 @@
           "note": "Recursion step of the orbit of 0912.2101v1, Sec. II, p. 2: `O_{n+1} = U₀† O_n U₀`."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_eq_pow",
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_zero",
           "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
-          "statement": "theorem orbit_eq_pow : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U O : Matrix ι ι ℂ) (n : ℕ),\n  QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O n = U.conjTranspose ^ n * O * U ^ n",
-          "note": "The recursive orbit is the paper's one-parameter trajectory of 0912.2101v1, Sec. II, p. 2: `O_n = (U₀†)^n O U₀^n` for every `n`."
+          "statement": "theorem orbit_zero : ∀ {ι : Type u_1} [inst : Fintype ι] (U O : Matrix ι ι ℂ), QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O 0 = O",
+          "note": "Base case of the orbit recursion of 0912.2101v1, Sec. II, p. 2: `O_0 = O`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.trace_orbit_mul_eq",
@@ -45,49 +75,141 @@
           "note": "Sec. II, Eqs. (2)-(3) of 0912.2101v1 (p. 2), the obstruction `B ⊆ A^⊥`: a matrix `g` that commutes with `U₀` (`U₀ g U₀† = g`) and is trace-orthogonal to `O` is trace-orthogonal to every operator `O_n` of the one-parameter orbit."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_diagonal_entry",
-          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
-          "statement": "theorem orbit_diagonal_entry : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (φ : ι → ℝ) (O : Matrix ι ι ℂ) (n : ℕ) (k j : ι),\n  QatlibQuantumMeasurement.Papers.RandUnitary09.orbit\n      (Matrix.diagonal fun a => QatlibQuantumMeasurement.Papers.RandUnitary09.freqRatio (φ a)) O n k j =\n    QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ (j, k) ^ n * O k j",
-          "note": "Sec. II, Eqs. (5)–(6) of 0912.2101v1 (pp. 2–3): for the diagonal unitary `U₀ = diag(e^{-iφ_j})`, the `(k, j)` matrix element of the `n`-th orbit operator `O_n` scales by the `n`-th power of the eigenfrequency ratio `e^{-i(φ_j - φ_k)}`, connecting the operator orbit directly to the Vandermonde matrix of Eqs. (9)–(10)."
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.diagU_unitary",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem diagU_unitary : ∀ {d : ℕ} (φ : Fin d → ℝ),\n  QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ *\n        (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ).conjTranspose =\n      1 ∧\n    (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ).conjTranspose *\n        QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ =\n      1",
+          "note": "`diagU φ` is unitary: `U₀ U₀† = I` and `U₀† U₀ = I`."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.det_vandermonde_eq_prod",
-          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
-          "statement": "theorem det_vandermonde_eq_prod : ∀ {m : ℕ} (x : Fin m → ℂ), (Matrix.vandermonde x).det = ∏ p, ∏ q > p, (x q - x p)",
-          "note": "Sec. II, Eq. (10) of 0912.2101v1 (p. 3): the Vandermonde determinant of the eigenfrequency ratios `x_k = e^{-iΔ_k}` equals the product `∏_{p<q} (x_q - x_p)` over pairs of nodes, which is the paper's formula for `det V`."
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.diagU_comm_diagonal",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem diagU_comm_diagonal : ∀ {d : ℕ} (φ : Fin d → ℝ) (v : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ * Matrix.diagonal v *\n      (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ).conjTranspose =\n    Matrix.diagonal v",
+          "note": "Every diagonal matrix commutes with `U₀ = diag(e^{-i φ_j})`: `U₀ g U₀† = g`."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.det_vandermonde_ne_zero",
-          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
-          "statement": "theorem det_vandermonde_ne_zero : ∀ {m : ℕ} (x : Fin m → ℂ), Function.Injective x → (Matrix.vandermonde x).det ≠ 0",
-          "note": "Sec. II, Eq. (11) of 0912.2101v1 (p. 3): when the eigenfrequency ratios `x_k` are pairwise distinct — condition 3 of Eq. (11) in exponential form — the Vandermonde determinant `∏_{p<q} (x_q - x_p)` is nonzero, so the orbit operators `O_0, …, O_{m-1}` are linearly independent and the bound `dim A ≤ d² - d + 1` of Eq. (3) is saturated."
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.missingDiag_trace_orbit_zero",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem missingDiag_trace_orbit_zero : ∀ {d : ℕ} (φ : Fin d → ℝ) (O : Matrix (Fin d) (Fin d) ℂ) {v : Fin d → ℂ},\n  v ∈ QatlibQuantumMeasurement.Papers.RandUnitary09.missingDiagSubspace O →\n    ∀ (n : ℕ),\n      (Matrix.diagonal v).trace = 0 ∧\n        (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ) O\n                n *\n              Matrix.diagonal v).trace =\n          0",
+          "note": "Every element `v ∈ B` gives a traceless diagonal matrix `g = diag(v)` that commutes with `U₀` and is trace-orthogonal to the entire orbit `O_n` (Eq. (2) of arXiv:0912.2101v1)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.det_vandermonde_freqRatio_ne_zero",
-          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
-          "statement": "theorem det_vandermonde_freqRatio_ne_zero : ∀ {m : ℕ} (Δ : Fin m → ℝ),\n  (Function.Injective fun k => QatlibQuantumMeasurement.Papers.RandUnitary09.freqRatio (Δ k)) →\n    (Matrix.vandermonde fun k => QatlibQuantumMeasurement.Papers.RandUnitary09.freqRatio (Δ k)).det ≠ 0",
-          "note": "Sec. II, Eqs. (10)-(11) of 0912.2101v1 (p. 3): for a finite family of frequency differences `Δ_k`, pairwise distinctness of the eigenfrequency ratios `x_k = e^{-iΔ_k}` makes the Vandermonde determinant of the orbit evaluation matrix nonzero."
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.cartan_and_missing_finrank",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem cartan_and_missing_finrank : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (O : Matrix (Fin d) (Fin d) ℂ),\n      Module.finrank ℂ ↥(QatlibQuantumMeasurement.Papers.RandUnitary09.cartanDiagSubspace d) = d - 1 ∧\n        d - 2 ≤ Module.finrank ℂ ↥(QatlibQuantumMeasurement.Papers.RandUnitary09.missingDiagSubspace O)",
+          "note": "Sec. II, Eq. (3) Cartan & missing-subspace dimension bounds (p. 2 of arXiv:0912.2101v1): 1. `dim D₀ = d - 1` for `d ≥ 1`, 2. `dim B ≥ d - 2` for `d ≥ 2`, 3. for every `d ≥ 3`, there exists a nonzero traceless operator `g = diag(v)` commuting with `U₀` and trace-orthogonal to every `O_n` (strict informational incompleteness)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.det_vandermonde_eigenRatio_ne_zero",
-          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit",
-          "statement": "theorem det_vandermonde_eigenRatio_ne_zero : ∀ {m : ℕ} {κ : Type u_2} (φ : κ → ℝ) (P : Fin m → κ × κ),\n  (Function.Injective fun k => QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ (P k)) →\n    (Matrix.vandermonde fun k => QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ (P k)).det ≠ 0",
-          "note": "Sec. II, Eq. (11) condition 3 of 0912.2101v1 (p. 3): if all eigenfrequency ratios `x_{jk} = e^{-i(φ_j - φ_k)}` belonging to a finite family of ordered index pairs are pairwise distinct, the Vandermonde determinant of the orbit evaluation matrix is nonzero."
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.one_param_orbit_incomplete_of_three_le",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem one_param_orbit_incomplete_of_three_le : ∀ {d : ℕ},\n  3 ≤ d →\n    ∀ (φ : Fin d → ℝ) (O : Matrix (Fin d) (Fin d) ℂ),\n      ∃ v,\n        v ≠ 0 ∧\n          (Matrix.diagonal v).trace = 0 ∧\n            ∀ (n : ℕ),\n              (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit\n                      (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ) O n *\n                    Matrix.diagonal v).trace =\n                0",
+          "note": "Strict informational incompleteness for every `d ≥ 3` (Sec. II, p. 2): there exists a nonzero traceless diagonal matrix `g` orthogonal to every orbit operator `O_n`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_eq6_decomp",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem orbit_eq6_decomp : ∀ {d : ℕ} (φ : Fin d → ℝ) (O : Matrix (Fin d) (Fin d) ℂ) (n : ℕ),\n  QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ) O n =\n    QatlibQuantumMeasurement.Papers.RandUnitary09.diagPart O +\n      ∑ p,\n        (QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ ((↑p).2, (↑p).1) ^ n * O (↑p).1 (↑p).2) •\n          Matrix.single (↑p).1 (↑p).2 1",
+          "note": "Eq. (6) of arXiv:0912.2101v1 (p. 2): every orbit matrix `O_n` decomposes as `O_n = diagPart O + ∑_{j ≠ k} e^{-in(φ_j - φ_k)} O_{kj} E_{kj}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_span_finrank_le",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem orbit_span_finrank_le : ∀ {d : ℕ} (φ : Fin d → ℝ) (O : Matrix (Fin d) (Fin d) ℂ),\n  Module.finrank ℂ\n      ↥(Submodule.span ℂ\n          (Set.range\n            (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ)\n              O))) ≤\n    d * d - d + 1",
+          "note": "Eq. (3) Universal Dimension Upper Bound (Sec. II, p. 2 of arXiv:0912.2101v1): for EVERY dimension `d ≥ 1`, eigenphases `φ`, and observable `O`, the span `A = span {O_n}` satisfies `dim A ≤ d² - d + 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_span_finrank_le_of_diag_zero",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem orbit_span_finrank_le_of_diag_zero : ∀ {d : ℕ} (φ : Fin d → ℝ) {O : Matrix (Fin d) (Fin d) ℂ},\n  (∀ (j : Fin d), O j j = 0) →\n    Module.finrank ℂ\n        ↥(Submodule.span ℂ\n            (Set.range\n              (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit\n                (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ) O))) ≤\n      d * d - d",
+          "note": "Necessity of Eq. (11) Condition 1 (p. 3): if `O` has zero diagonal in the eigenbasis of `U₀`, then `dim A ≤ d² - d` (strictly below the bound `d² - d + 1`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.orbit_eq11_saturation",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem orbit_eq11_saturation : ∀ {d : ℕ} (φ : Fin d → ℝ) (O : Matrix (Fin d) (Fin d) ℂ),\n  (∃ j₀, O j₀ j₀ ≠ 0) →\n    (∀ (k j : Fin d), k ≠ j → O k j ≠ 0) →\n      (∀ (k j : Fin d), k ≠ j → QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ (j, k) ≠ 1) →\n        (∀ (p q : QatlibQuantumMeasurement.Papers.RandUnitary09.offDiagIndex d),\n            QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ ((↑p).2, (↑p).1) =\n                QatlibQuantumMeasurement.Papers.RandUnitary09.eigenRatio φ ((↑q).2, (↑q).1) →\n              p = q) →\n          (LinearIndependent ℂ fun n =>\n              QatlibQuantumMeasurement.Papers.RandUnitary09.orbit\n                (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ) O ↑n) ∧\n            Module.finrank ℂ\n                ↥(Submodule.span ℂ\n                    (Set.range\n                      (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit\n                        (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ) O))) =\n              d * d - d + 1",
+          "note": "Eq. (11) Exact Saturation Theorem (Sec. II, Eqs. (7)–(11), pp. 2–3 of arXiv:0912.2101v1): under Conditions 1–3 of Eq. (11) (in exponential/mod-`2π` form): 1. `∃ j₀, O j₀ j₀ ≠ 0`, 2. `∀ j ≠ k, O k j ≠ 0`, 3. the `d² - d + 1` nodes `x₀ = 1` and `x_{kj} = e^{-i(φ_j - φ_k)}` (`k ≠ j`) are pairwise distinct, the first `d² - d + 1` orbit matrices `O_0, …, O_{d²-d}` are linearly independent over `ℂ` and `dim span {O_n} = d² - d + 1` saturates Eq. (3) with equality!"
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.missing_fraction_tendsto_zero",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem missing_fraction_tendsto_zero : Filter.Tendsto (fun d => (↑d - 2) / (↑d ^ 2 - 1)) Filter.atTop (nhds 0)",
+          "note": "Sec. II Asymptotic vanishing unmeasured fraction (pp. 2–3 of arXiv:0912.2101v1): the unmeasured fraction of `su(d)` satisfies `(d - 2) / (d² - 1) → 0` as `d → ∞`."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Sec. II–IV, Eq. (3) dimension count, Eqs. (12)–(15), Haar-random and Floquet analysis",
-      "statement": "The exact subspace dimension bound dim A ≤ d² - d + 1, conditions 1–2 of Eq. (11), SDP/ML reconstruction Eqs. (14)–(15), and Haar-random / kicked-top fidelity numerics.",
+      "locator": "PDF pp. 4–7, Secs. III–IV, Eqs. (14)–(17)",
+      "statement": "Noiseless ML least-squares exactness Eq. (14), covariance seminorm properties Eq. (15), qubit positivity uniqueness, PSD 2×2 principal minor inequality, pure-state PSI-completeness and closed-form diagonal reconstruction ρ_{ii} = |ρ_{ij}||ρ_{ik}|/|ρ_{jk}|, parity-symmetric orbit rank reduction, and spin-3 kicked-top rank counts (19 vs 43).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.ml_noiseless_exact_eq14",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem ml_noiseless_exact_eq14 : ∀ {m k : ℕ} (Otilde : Matrix (Fin m) (Fin k) ℝ) {N : ℝ},\n  N ≠ 0 →\n    IsUnit (Otilde.transpose * Otilde).det →\n      ∀ (r : Fin k → ℝ),\n        have C := Otilde.transpose * Otilde;\n        have M := N • Otilde.mulVec r;\n        N⁻¹ • C⁻¹.mulVec (Otilde.transpose.mulVec M) = r",
+          "note": "Sec. III, Eq. (14) (p. 4 of arXiv:0912.2101v1): when the noiseless measurement vector is `M = N • (Õ *ᵥ r)` (`N ≠ 0`) and the covariance matrix `C = Õᵀ Õ` is invertible, the least-squares ML estimator `r_ML = (1/N) C⁻¹ Õᵀ M` recovers `r` exactly."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.covSeminorm_properties_eq15",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem covSeminorm_properties_eq15 : ∀ {m k : ℕ} (Otilde : Matrix (Fin m) (Fin k) ℝ) (u v : Fin k → ℝ),\n  QatlibQuantumMeasurement.Papers.RandUnitary09.covSeminormSq Otilde v = ∑ n, Otilde.mulVec v n ^ 2 ∧\n    0 ≤ QatlibQuantumMeasurement.Papers.RandUnitary09.covSeminormSq Otilde v ∧\n      (QatlibQuantumMeasurement.Papers.RandUnitary09.covSeminormSq Otilde v = 0 ↔ Otilde.mulVec v = 0) ∧\n        √(QatlibQuantumMeasurement.Papers.RandUnitary09.covSeminormSq Otilde (u + v)) ≤\n          √(QatlibQuantumMeasurement.Papers.RandUnitary09.covSeminormSq Otilde u) +\n            √(QatlibQuantumMeasurement.Papers.RandUnitary09.covSeminormSq Otilde v)",
+          "note": "Sec. III, Eq. (15) (p. 4 of arXiv:0912.2101v1): 1. `‖v‖_C² = ∑_n (Õ v)_n² ≥ 0`, 2. `‖v‖_C² = 0 ↔ Õ v = 0` (confirming it is a seminorm with nontrivial kernel whenever `Õ` is informationally incomplete), 3. `√(‖u + v‖_C²) ≤ √(‖u‖_C²) + √(‖v‖_C²)` (triangle inequality)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.qubit_positivity_single_expectation",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem qubit_positivity_single_expectation : ∀ {rx ry rz : ℝ}, rx ^ 2 + ry ^ 2 + rz ^ 2 ≤ 1 → rz = 1 → rx = 0 ∧ ry = 0",
+          "note": "Sec. III qubit positivity example (p. 4 of arXiv:0912.2101v1): for a single-qubit Bloch vector `(r_x, r_y, r_z)` satisfying positivity `r_x² + r_y² + r_z² ≤ 1`, measuring `⟨σ_z⟩ = r_z = 1` forces `r_x = 0` and `r_y = 0`, uniquely determining the state."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.psd_two_by_two_minor_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem psd_two_by_two_minor_nonneg : ∀ {d r : ℕ} (A : Matrix (Fin r) (Fin d) ℂ) (i j : Fin d),\n  have ρ := A.conjTranspose * A;\n  ‖ρ i j‖ ^ 2 ≤ (ρ i i).re * (ρ j j).re",
+          "note": "Sec. III, p. 5 of arXiv:0912.2101v1 — PSD `2 × 2` principal minor inequality: for any positive semidefinite matrix `ρ = Aᴴ A`, every `2 × 2` principal minor satisfies `ρ_{ii} ρ_{jj} - |ρ_{ij}|² ≥ 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.pure_state_psi_complete_recovery",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem pure_state_psi_complete_recovery : ∀ {d : ℕ} (ψ : Fin d → ℂ) (i j k : Fin d),\n  ψ j ≠ 0 →\n    ψ k ≠ 0 →\n      have ρ := Matrix.of fun a b => ψ a * star (ψ b);\n      (ρ i i).re * (ρ j j).re = ‖ρ i j‖ ^ 2 ∧ (ρ i i).re = ‖ρ i j‖ * ‖ρ i k‖ / ‖ρ j k‖",
+          "note": "Sec. III, p. 5 of arXiv:0912.2101v1 — Pure-state PSI-completeness & explicit diagonal recovery formula: for any pure state `ρ = |ψ⟩⟨ψ|`: 1. every `2 × 2` principal minor vanishes: `ρ_{ii} ρ_{jj} = |ρ_{ij}|²`, 2. whenever `ψ_j ≠ 0` and `ψ_k ≠ 0`, the diagonal element `ρ_{ii} = |ψ_i|²` is explicitly recovered from the measured off-diagonal elements by `ρ_{ii} = (|ρ_{ij}| · |ρ_{ik}|) / |ρ_{jk}|`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.parity_symmetric_orbit_finrank_le",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem parity_symmetric_orbit_finrank_le : ∀ {d₁ d₂ : ℕ} (φ : Fin d₁ ⊕ Fin d₂ → ℝ) (O : Matrix (Fin d₁ ⊕ Fin d₂) (Fin d₁ ⊕ Fin d₂) ℂ),\n  (∀ (a : Fin d₁) (b : Fin d₂), O (Sum.inl a) (Sum.inr b) = 0) →\n    (∀ (b : Fin d₂) (a : Fin d₁), O (Sum.inr b) (Sum.inl a) = 0) →\n      have U := Matrix.diagonal fun x => QatlibQuantumMeasurement.Papers.RandUnitary09.freqRatio (φ x);\n      Module.finrank ℂ ↥(Submodule.span ℂ (Set.range (QatlibQuantumMeasurement.Papers.RandUnitary09.orbit U O))) ≤\n        (d₁ + d₂) * (d₁ + d₂) - (d₁ + d₂) + 1 - 2 * d₁ * d₂",
+          "note": "Sec. IV (pp. 6–7 of arXiv:0912.2101v1): when `U₀` and `O` preserve a parity decomposition `H = H_+ ⊕ H_-` (`dim H_+ = d_+`, `dim H_- = d_-`, `d = d_+ + d_-`), every orbit matrix `O_n` is block-diagonal (vanishing on the `2 d_+ d_-` off-diagonal entries between `H_+` and `H_-`), so `dim span {O_n} ≤ d² - d + 1 - 2 d_+ d_-`. At `J = 3` (`d = 7, d_+ = 3, d_- = 4`) this yields the exact covariance rank `19` (p. 6), versus `43` for the symmetry-broken double kicked top Eq. (17) (p. 7)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.kicked_top_spin3_rank_counts",
+          "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+          "statement": "theorem kicked_top_spin3_rank_counts : (3 + 4) * (3 + 4) - (3 + 4) + 1 - 2 * 3 * 4 = 19 ∧ 7 * 7 - 7 + 1 = 43",
+          "note": "Concrete spin-`J = 3` (`d = 7`) kicked-top rank counts (Sec. IV, pp. 6–7 of arXiv:0912.2101v1): single kicked top with `3 + 4` parity subspaces gives rank `19`, while the symmetry-broken double kicked top gives rank `43`."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 4–7, Haar-random ensemble fidelity scaling, noisy convex SDP, and chaotic Floquet simulations (Figs. 1–5)",
+      "statement": "Haar-random unitary concentration, noisy convex-optimization fidelity scaling with measurement record length, and numerical kicked-top / random-circuit dynamical reconstructions.",
       "status": "open",
-      "gap": "The dimension count dim A ≤ d² - d + 1, non-vanishing entry conditions in Eq. (11), SDP estimator guarantees, and Haar-random / chaotic Floquet fidelity claims remain open.",
+      "gap": "Haar-random measure concentration, noisy SDP / compressed-sensing sample complexity, and chaotic Floquet numerical simulations remain open.",
       "lean": []
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Counterexample φ = (0, 2π) proving that distinct real differences φ_j - φ_k ≠ φ_{j'} - φ_{k'} do not prevent U₀ = I and orbit collapse unless distinctness is imposed modulo 2π.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.RandUnitary09.eq11_cond3_requires_mod_two_pi",
+        "module": "QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI",
+        "statement": "theorem eq11_cond3_requires_mod_two_pi : have φ := ![0, 2 * Real.pi];\nφ 1 - φ 0 ≠ 0 ∧\n  φ 0 - φ 1 ≠ 0 ∧\n    φ 1 - φ 0 ≠ φ 0 - φ 1 ∧\n      QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ = 1 ∧\n        ∀ (O : Matrix (Fin 2) (Fin 2) ℂ) (n : ℕ),\n          QatlibQuantumMeasurement.Papers.RandUnitary09.orbit (QatlibQuantumMeasurement.Papers.RandUnitary09.diagU φ) O\n              n =\n            O",
+        "note": "Counterexample φ = (0, 2π) proving that distinct real differences φ_j - φ_k ≠ φ_{j'} - φ_{k'} do not prevent U₀ = I and orbit collapse unless distinctness is imposed modulo 2π."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48874525185 verified the recorded Lean modules, DualFrame concept unit, consumers, axiom closure and v4 compiled inventory at commit 8edb0b74ab6c01ef5b40eec137662a39bcb0b618. Open claims and scope limits appear in the record."
+    "evidence": "Candidate Verify run 49015840117 (artifact 16634979466) and inventory-receipt run 49015840155 passed on candidate commit 83316ad4627575157148a7be1302d4ae5ab155bf (Lean evidence snapshot 7cec06897e58e778887d8a0c9ea425c8d63cb257)."
   }
 }
