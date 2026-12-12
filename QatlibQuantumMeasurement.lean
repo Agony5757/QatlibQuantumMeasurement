@@ -97,6 +97,8 @@ public import QatlibQuantumMeasurement.Papers.GenTomoMap12.GeneralizedTomogram
 public import QatlibQuantumMeasurement.Papers.GenericPure17.ReducedDensityMatrices
 public import QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound
 public import QatlibQuantumMeasurement.Papers.HaarBayes23.BayesianFidelity
+public import QatlibQuantumMeasurement.Papers.HamiltonShadow21.FiniteQubitChannel
+public import QatlibQuantumMeasurement.Papers.HamiltonShadow21.QubitEvolution
 public import QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram
 public import QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS
 public import QatlibQuantumMeasurement.Papers.HighEffQST10.QNDTomography
