@@ -1,0 +1,93 @@
+{
+  "paper_id": "2112.13052v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2112.13052v1",
+    "sha256": "8307377cad1a73c4b14800861ac793650275574059931e0da7e23207faa4df2b"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 2, discussion preceding Definition 1",
+      "statement": "In dimension n ≥ 2, complete settings each with n labeled outcomes whose effects span the full complex matrix space require at least n+1 settings. Zero projectors may pad shorter lists.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.measured_le",
+          "module": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis",
+          "statement": "theorem measured_le : ∀ {d m : ℕ} (M : Fin m → QatlibQuantumMeasurement.Papers.ProjectiveIC21.Setting d),\n  QatlibQuantumMeasurement.Papers.ProjectiveIC21.measured M ≤\n    Submodule.span ℂ (Set.range (QatlibQuantumMeasurement.Papers.ProjectiveIC21.family M))",
+          "note": "Recover all projectors from the shared identity and n−1 retained reflections per setting, using completeness for the omitted projector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.setting_count",
+          "module": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis",
+          "statement": "theorem setting_count : ∀ {d m : ℕ},\n  0 < d →\n    ∀ (M : Fin m → QatlibQuantumMeasurement.Papers.ProjectiveIC21.Setting d),\n      QatlibQuantumMeasurement.Papers.ProjectiveIC21.measured M = ⊤ → d + 2 ≤ m",
+          "note": "A spanning family has cardinality at least n². The shared identity leaves n−1 independent slots per setting."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 2 and 6, Theorem 2, implication (2) to (3) and Appendix B",
+      "statement": "For n+1 projective settings with n outcomes whose joint complex span is the full matrix space, there is a unitary basis partitioned as the identity and n+1 internally commuting blocks of size n−1.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.reflect_unitary",
+          "module": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis",
+          "statement": "theorem reflect_unitary : ∀ {d : ℕ} (M : QatlibQuantumMeasurement.Papers.ProjectiveIC21.Setting d) (j : Fin (d + 1)),\n  Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.ProjectiveIC21.reflect (↑M j)) *\n        QatlibQuantumMeasurement.Papers.ProjectiveIC21.reflect (↑M j) =\n      1 ∧\n    QatlibQuantumMeasurement.Papers.ProjectiveIC21.reflect (↑M j) *\n        Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.ProjectiveIC21.reflect (↑M j)) =\n      1",
+          "note": "Self-adjoint idempotence gives both unitary identities for I−2P."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.reflect_commute",
+          "module": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis",
+          "statement": "theorem reflect_commute : ∀ {d : ℕ} (M : QatlibQuantumMeasurement.Papers.ProjectiveIC21.Setting d) (i j : Fin (d + 1)),\n  Commute (QatlibQuantumMeasurement.Papers.ProjectiveIC21.reflect (↑M i))\n    (QatlibQuantumMeasurement.Papers.ProjectiveIC21.reflect (↑M j))",
+          "note": "Orthogonality gives commutation of distinct reflections in a single block."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.span_eq",
+          "module": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis",
+          "statement": "theorem span_eq : ∀ {d m : ℕ} (M : Fin (m + 1) → QatlibQuantumMeasurement.Papers.ProjectiveIC21.Setting d),\n  Submodule.span ℂ (Set.range (QatlibQuantumMeasurement.Papers.ProjectiveIC21.family M)) =\n    QatlibQuantumMeasurement.Papers.ProjectiveIC21.measured M",
+          "note": "The span of the identity and reflections equals that of the complete projective settings."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.unitary_basis",
+          "module": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis",
+          "statement": "theorem unitary_basis : ∀ {d : ℕ} (M : Fin (d + 2) → QatlibQuantumMeasurement.Papers.ProjectiveIC21.Setting d),\n  QatlibQuantumMeasurement.Papers.ProjectiveIC21.measured M = ⊤ →\n    LinearIndependent ℂ (QatlibQuantumMeasurement.Papers.ProjectiveIC21.family M) ∧\n      Submodule.span ℂ (Set.range (QatlibQuantumMeasurement.Papers.ProjectiveIC21.family M)) = ⊤ ∧\n        (∀ (i : Option (Fin (d + 2) × Fin d)),\n            Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.ProjectiveIC21.family M i) *\n                  QatlibQuantumMeasurement.Papers.ProjectiveIC21.family M i =\n                1 ∧\n              QatlibQuantumMeasurement.Papers.ProjectiveIC21.family M i *\n                  Matrix.conjTranspose (QatlibQuantumMeasurement.Papers.ProjectiveIC21.family M i) =\n                1) ∧\n          ∀ (s : Fin (d + 2)) (i j : Fin d),\n            Commute (QatlibQuantumMeasurement.Papers.ProjectiveIC21.family M (some (s, i)))\n              (QatlibQuantumMeasurement.Papers.ProjectiveIC21.family M (some (s, j)))",
+          "note": "Independence follows from spanning and the exact count n². Reflections give an alternative proof of the existence assertion."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 6, Appendix B, implication (3) to (2)",
+      "statement": "Given a common projective spectral resolution for each block of a spanning operator family containing the identity, the associated settings jointly span the matrix space.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.spectral_sufficient",
+          "module": "QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis",
+          "statement": "theorem spectral_sufficient : ∀ {d : ℕ} (M : Fin (d + 2) → QatlibQuantumMeasurement.Papers.ProjectiveIC21.Setting d)\n  (B : Option (Fin (d + 2) × Fin d) → QatlibQuantumMeasurement.Papers.ProjectiveIC21.Op d),\n  B none = 1 →\n    Submodule.span ℂ (Set.range B) = ⊤ →\n      (∀ (s : Fin (d + 2)) (i : Fin d), ∃ c, B (some (s, i)) = ∑ j, c j • ↑(M s) j) →\n        QatlibQuantumMeasurement.Papers.ProjectiveIC21.measured M = ⊤",
+          "note": "The resolution of each operator in its block transfers every basis vector into the joint measurement span."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 2–4, Theorems 1–4, Section III, Appendices A–E",
+      "statement": "Obtain rank-one resolutions from commuting unitary blocks, derive the equivalence between state distinguishability and the span criterion, verify the even-dimensional constructions and establish the enlarged-space trace and frame-potential optimality results.",
+      "status": "open",
+      "gap": "The input uses the complex span characterization of completeness. The forward basis construction is explicit. The reverse direction assumes the common projective resolutions. The state-space criterion, general spectral refinement, even-dimensional examples and optimal dilation costs remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed PDF digest, strict leaf and ordinary consumer, root lint, scoped axiom closure and compiled declaration export verified at ecb2442acc49dd9a9e24966b3a62799907caccb3. Combined Verify pending."
+  }
+}
