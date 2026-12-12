@@ -54,6 +54,9 @@ public import QatlibQuantumMeasurement.Papers.CouplingQST20.ProductSettings
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.EnergyCertificate
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.FidelityWitness
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.LocalWitness
+public import QatlibQuantumMeasurement.Papers.CriticalMERA14.AscendingOverhead
+public import QatlibQuantumMeasurement.Papers.CriticalMERA14.FrozenEnvironment
+public import QatlibQuantumMeasurement.Papers.CriticalMERA14.LayerCertificate
 public import QatlibQuantumMeasurement.Papers.CryptoDisting99.Helstrom
 public import QatlibQuantumMeasurement.Papers.DarkPulsed19.PulsedProbeReadout
 public import QatlibQuantumMeasurement.Papers.DeBurgh08.TetraEffects
@@ -243,6 +246,8 @@ public import QatlibQuantumMeasurement.Papers.MpoTomog24.TwoDesignRecovery
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.UniformTail
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.VolumeCover
 public import QatlibQuantumMeasurement.Papers.Mu19.TraceRegression
+public import QatlibQuantumMeasurement.Papers.MubRing14.FieldCircuit
+public import QatlibQuantumMeasurement.Papers.MubRing14.MutualUnbiasedness
 public import QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity
 public import QatlibQuantumMeasurement.Papers.NanoEmitter12.LocalizedResponse
 public import QatlibQuantumMeasurement.Papers.NanoEmitter12.SpectralFilter
@@ -310,6 +315,7 @@ public import QatlibQuantumMeasurement.Papers.RandMeas18.TwoDesignPurity
 public import QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit
 public import QatlibQuantumMeasurement.Papers.RankModel12.RankModelSelection
 public import QatlibQuantumMeasurement.Papers.ReapedQST22.ExactReadout
+public import QatlibQuantumMeasurement.Papers.ReducedTomo16.MarginalAmbiguity
 public import QatlibQuantumMeasurement.Papers.Rehacek13.SimplexInverse
 public import QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance
 public import QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM
