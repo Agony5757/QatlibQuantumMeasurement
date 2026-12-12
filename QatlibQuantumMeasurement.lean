@@ -287,6 +287,7 @@ public import QatlibQuantumMeasurement.Papers.RankModel12.RankModelSelection
 public import QatlibQuantumMeasurement.Papers.Rehacek13.SimplexInverse
 public import QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance
 public import QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM
+public import QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread
 public import QatlibQuantumMeasurement.Papers.ReservoirQST20.ReservoirReadout
 public import QatlibQuantumMeasurement.Papers.RigMLE25.TracePenalizedMLE
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood
@@ -323,6 +324,7 @@ public import QatlibQuantumMeasurement.Papers.SmoothMeas19.SmoothedEstimation
 public import QatlibQuantumMeasurement.Papers.SpinQudit20.AxisLowerBound
 public import QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC
 public import QatlibQuantumMeasurement.Papers.SternGerlach99.CoherentGrid
+public import QatlibQuantumMeasurement.Papers.StochMLE22.BurgStep
 public import QatlibQuantumMeasurement.Papers.StokesQST14.StokesTomography
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.Amplification
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.DiscretePOVM
