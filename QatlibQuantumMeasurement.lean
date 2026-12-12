@@ -12,7 +12,6 @@ public import QatlibQuantumMeasurement.Concepts.SchattenBounds
 public import QatlibQuantumMeasurement.Concepts.StrictComplete
 public import QatlibQuantumMeasurement.Concepts.UnitReport
 public import QatlibQuantumMeasurement.Concepts.UnitaryOverlap
-
 public import QatlibQuantumMeasurement.Papers.AbstainQST12.AbstentionEstimation
 public import QatlibQuantumMeasurement.Papers.AchariaGuta17.Hellinger
 public import QatlibQuantumMeasurement.Papers.Acharya25.MICTrace
@@ -162,6 +161,7 @@ public import QatlibQuantumMeasurement.Papers.Medlock20.FrameInverse
 public import QatlibQuantumMeasurement.Papers.MeleCV24.PhotonTail
 public import QatlibQuantumMeasurement.Papers.MeraLearn12.MERALearning
 public import QatlibQuantumMeasurement.Papers.MinPureQudit17.PureQuditTomography
+public import QatlibQuantumMeasurement.Papers.MinRelEnt13.Feasibility
 public import QatlibQuantumMeasurement.Papers.MinRelEnt13.MinimumRelativeEntropy
 public import QatlibQuantumMeasurement.Papers.MinimalONB23.MinimalPureBases
 public import QatlibQuantumMeasurement.Papers.MinimaxQST15.MinimaxBounds
