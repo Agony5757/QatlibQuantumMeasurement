@@ -48,6 +48,8 @@ public import QatlibQuantumMeasurement.Papers.ConfRegion23.BernsteinRadius
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.Estimator
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.ProjectedResidual
 public import QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy
+public import QatlibQuantumMeasurement.Papers.CookProj13.BlochFilter
+public import QatlibQuantumMeasurement.Papers.CookProj13.ProductInnovation
 public import QatlibQuantumMeasurement.Papers.CouplingQST20.ProductSettings
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.EnergyCertificate
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.FidelityWitness
@@ -304,6 +306,7 @@ public import QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM
 public import QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread
 public import QatlibQuantumMeasurement.Papers.ReservoirQST20.ReservoirReadout
 public import QatlibQuantumMeasurement.Papers.RigMLE25.TracePenalizedMLE
+public import QatlibQuantumMeasurement.Papers.RootEst03.ComplementaryLikelihood
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk
 public import QatlibQuantumMeasurement.Papers.SDistRecon09.SDistReconstruction
