@@ -1,0 +1,100 @@
+{
+  "paper_id": "0804.2434v2",
+  "source": {
+    "url": "https://arxiv.org/abs/0804.2434v2",
+    "sha256": "46dc5ab30c12855a3974ca32c3ac57a29b90a98744103cdfa7e5faedff1eefec"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 4, Sec. 1.2, Eqs. (7)–(8)",
+      "statement": "For a fixed-angle clean quadrature law and independent standard Gaussian noise, the observed quadrature Y=√η X+√((1−η)/2) ξ has the source convolution law. Its characteristic function is the clean characteristic function at √η t multiplied by exp(−(1−η)t²/4). At positive efficiency and with exact noisy laws, the clean finite measure is identifiable.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.noisy_law_eq7",
+          "module": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise",
+          "statement": "theorem noisy_law_eq7 : ∀ η ≤ 1,\n  ∀ (μ : MeasureTheory.Measure ℝ),\n    QatlibQuantumMeasurement.Papers.AubryHomodyne08.noisyLaw η μ =\n      MeasureTheory.Measure.map (fun p => √η * p.1 + √((1 - η) / 2) * p.2) (μ.prod (ProbabilityTheory.gaussianReal 0 1))",
+          "note": "Eq. (7) with independent standard Gaussian noise has exactly the\nconvolution law used in the source, including the ideal endpoint."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.noisy_char_eq8",
+          "module": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise",
+          "statement": "theorem noisy_char_eq8 : ∀ η ≤ 1,\n  ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ] (t : ℝ),\n    MeasureTheory.charFun (QatlibQuantumMeasurement.Papers.AubryHomodyne08.noisyLaw η μ) t =\n      MeasureTheory.charFun μ (√η * t) * Complex.exp (-((1 - ↑η) * ↑t ^ 2 / 4))",
+          "note": "In the Fourier domain the actual Gaussian noise multiplies the clean\ncharacteristic function at √η t by exp(−(1−η)t²/4), as in Eq. (8)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.noisy_law_injective",
+          "module": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise",
+          "statement": "theorem noisy_law_injective : ∀ (η : ℝ),\n  0 < η →\n    η ≤ 1 →\n      ∀ (μ ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ] [MeasureTheory.IsFiniteMeasure ν],\n        QatlibQuantumMeasurement.Papers.AubryHomodyne08.noisyLaw η μ =\n            QatlibQuantumMeasurement.Papers.AubryHomodyne08.noisyLaw η ν →\n          μ = ν",
+          "note": "At positive efficiency, exact noisy quadrature laws at a fixed angle\nidentify the clean finite measure."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 10–11, Eqs. (26)–(28), fixed-angle Fourier correction",
+      "statement": "For 0<η≤1, the rescaled quadrature Y/√η has attenuation exp(−γt²) with γ=(1−η)/(4η). The multiplier exp(γt²) cancels the attenuation at each frequency. With an integrable joint Fourier test formed from a supplied frequency kernel, the expectation under the rescaled law equals the clean Fourier pairing, restricted to |t|≤1/δ when the kernel uses the cutoff of Eq. (27).",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.rescaled_char",
+          "module": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise",
+          "statement": "theorem rescaled_char : ∀ (η : ℝ),\n  0 < η →\n    η ≤ 1 →\n      ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ] (t : ℝ),\n        MeasureTheory.charFun (QatlibQuantumMeasurement.Papers.AubryHomodyne08.rescaledLaw η μ) t =\n          MeasureTheory.charFun μ t *\n            Complex.exp (-(↑(QatlibQuantumMeasurement.Papers.AubryHomodyne08.gamma η) * ↑t ^ 2))",
+          "note": "Dividing the observed quadrature by √η cancels the frequency scaling\nand leaves only the Gaussian attenuation with exponent γ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.corrected_char",
+          "module": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise",
+          "statement": "theorem corrected_char : ∀ (η : ℝ),\n  0 < η →\n    η ≤ 1 →\n      ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ] (t : ℝ),\n        QatlibQuantumMeasurement.Papers.AubryHomodyne08.multiplier η t *\n            MeasureTheory.charFun (QatlibQuantumMeasurement.Papers.AubryHomodyne08.rescaledLaw η μ) t =\n          MeasureTheory.charFun μ t",
+          "note": "The multiplier in (26) exactly cancels the Gaussian attenuation\nat each frequency after the prescribed rescaling."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.corrected_test_expectation",
+          "module": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise",
+          "statement": "theorem corrected_test_expectation : ∀ (η : ℝ),\n  0 < η →\n    η ≤ 1 →\n      ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ] (K : ℝ → ℂ),\n        MeasureTheory.Integrable\n            (fun p =>\n              K p.2 * QatlibQuantumMeasurement.Papers.AubryHomodyne08.multiplier η p.2 *\n                Complex.exp (↑p.2 * ↑p.1 * Complex.I))\n            ((QatlibQuantumMeasurement.Papers.AubryHomodyne08.rescaledLaw η μ).prod MeasureTheory.volume) →\n          ∫ (x : ℝ),\n              QatlibQuantumMeasurement.Papers.AubryHomodyne08.correctedTest η K\n                x ∂QatlibQuantumMeasurement.Papers.AubryHomodyne08.rescaledLaw η μ =\n            ∫ (t : ℝ), K t * MeasureTheory.charFun μ t",
+          "note": "With integrable joint Fourier test, one noisy shot gives the exact\nclean Fourier pairing of its frequency kernel. This also applies to the\ncutoff kernel in Eq. (27), which targets the cutoff clean pairing."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.truncated_test_expectation",
+          "module": "QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise",
+          "statement": "theorem truncated_test_expectation : ∀ (η : ℝ),\n  0 < η →\n    η ≤ 1 →\n      ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ] (δ : ℝ) (K : ℝ → ℂ),\n        MeasureTheory.Integrable\n            (fun p =>\n              QatlibQuantumMeasurement.Papers.AubryHomodyne08.truncate δ K p.2 *\n                  QatlibQuantumMeasurement.Papers.AubryHomodyne08.multiplier η p.2 *\n                Complex.exp (↑p.2 * ↑p.1 * Complex.I))\n            ((QatlibQuantumMeasurement.Papers.AubryHomodyne08.rescaledLaw η μ).prod MeasureTheory.volume) →\n          ∫ (x : ℝ),\n              QatlibQuantumMeasurement.Papers.AubryHomodyne08.correctedTest η\n                (QatlibQuantumMeasurement.Papers.AubryHomodyne08.truncate δ K)\n                x ∂QatlibQuantumMeasurement.Papers.AubryHomodyne08.rescaledLaw η μ =\n            ∫ (t : ℝ) in {t | |t| ≤ δ⁻¹}, K t * MeasureTheory.charFun μ t",
+          "note": "With the frequency cutoff of Eq. (27), the expectation is the same\nclean Fourier pairing restricted to the retained frequencies."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 12–13, Eq. (34) and Theorem 1",
+      "statement": "At ideal efficiency η=1, prove the stated integrated squared density-matrix risk bound for the estimator (28) and exponential decay class R(B,r), with the prescribed N(n).",
+      "status": "open",
+      "lean": [],
+      "gap": "Exact ideal-channel behavior is available. The Fock-space truncation and estimator variance needed for Theorem 1 remain open."
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 13–14, Theorem 2",
+      "statement": "At 1/2<η<1, prove the stated risk upper bounds for R(B,r) and the separate N(n) choices in the r=2 and 0<r<2 cases.",
+      "status": "open",
+      "lean": [],
+      "gap": "The Fourier correction is exact under integrability. Bounds for the individual pattern functions, variance and the two decay cases of Theorem 2 remain open."
+    },
+    {
+      "id": "c005",
+      "locator": "PDF p. 14, Theorem 3 and Eqs. (35)–(36)",
+      "statement": "At 0<η≤1/2, prove the regularized estimator’s risk upper bound for R(B,r) with joint N,δ tuning from the distinct r=2 and 0<r<2 systems.",
+      "status": "open",
+      "lean": [],
+      "gap": "The cutoff expectation is exact for an integrable supplied kernel. Its regularization and truncation bias, variance and the cutoff systems for Theorem 3 remain open."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at 3b13552bc37e1608bd6b783dbe6d49569492690a. Combined source 2a2c44bf2de6a0490a68b385014f3ec686e2aea1; joint Verify pending."
+  }
+}

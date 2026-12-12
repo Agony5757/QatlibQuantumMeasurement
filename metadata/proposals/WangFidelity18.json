@@ -1,0 +1,110 @@
+{
+  "paper_id": "1712.03213v3",
+  "source": {
+    "url": "https://arxiv.org/abs/1712.03213v3",
+    "sha256": "a6a64f1c12b7d212a1b922f5f6e49c0210aef598e13374c88cf10fbbd993e91b"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 2, Sec. II.A, Eq. (1)",
+      "statement": "For a finite choice of direction representatives and signs at each site, suppose the opposite-direction label permutation preserves each local eigenray. The actual product-projective Born law summed over signed settings is the canonical product-state response multiplied by the sum of signed basis weights. It is a probability distribution for a positive trace-one state, complete local bases, and a normalized nonnegative choice of signed settings.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangFidelity18.product_effect_projector",
+          "module": "QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture",
+          "statement": "theorem product_effect_projector : ∀ {S : Type u_1} {D : Type u_2} {K : Type u_3} [inst : Fintype S]\n  (v : QatlibQuantumMeasurement.Papers.WangFidelity18.LocalKets S D K) (n : S → D) (c : S → Bool) (m : S → K),\n  QatlibQuantumMeasurement.Papers.WangFidelity18.productEffect v n c m =\n    QatlibQuantumMeasurement.Papers.WangFidelity18.projector fun x => ∏ j, v j (n j) (c j) (m j) (x j)",
+          "note": "An outcome effect is precisely the projector onto the tensor product\nket of the local measured eigenstates."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangFidelity18.product_born",
+          "module": "QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture",
+          "statement": "theorem product_born : ∀ {S : Type u_1} {D : Type u_2} {K : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype K]\n  (v : QatlibQuantumMeasurement.Papers.WangFidelity18.LocalKets S D K) (n : S → D) (c : S → Bool) (m : S → K)\n  (ρ : QatlibQuantumMeasurement.Papers.WangFidelity18.Operator S K),\n  have u := fun x => ∏ j, v j (n j) (c j) (m j) (x j);\n  QatlibQuantumMeasurement.Papers.WangFidelity18.born\n      (QatlibQuantumMeasurement.Papers.WangFidelity18.productEffect v n c m) ρ =\n    (star u ⬝ᵥ Matrix.mulVec ρ u).re",
+          "note": "For rank-one product effects the trace is the expected quadratic form\nin the product ket, as in Eq. (1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangFidelity18.outcome_law_factor",
+          "module": "QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture",
+          "statement": "theorem outcome_law_factor : ∀ {S : Type u_1} {D : Type u_2} {K : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype K]\n  (v : QatlibQuantumMeasurement.Papers.WangFidelity18.LocalKets S D K) (r : S → Bool → K ≃ K),\n  (∀ (j : S) (n : D) (c : Bool) (m : K),\n      QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j n c ((r j c) m)) =\n        QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j n false m)) →\n    ∀ (f : (S → D) → (S → Bool) → ℝ) (ρ : QatlibQuantumMeasurement.Papers.WangFidelity18.Operator S K)\n      (z : QatlibQuantumMeasurement.Papers.WangFidelity18.Sample S D K),\n      QatlibQuantumMeasurement.Papers.WangFidelity18.outcomeLaw v r f ρ z =\n        (QatlibQuantumMeasurement.Papers.WangFidelity18.orbitWeight f fun j => (z j).1) *\n          QatlibQuantumMeasurement.Papers.WangFidelity18.born\n            (QatlibQuantumMeasurement.Papers.WangFidelity18.canonicalEffect v z) ρ",
+          "note": "The local reversal and outcome-label flip preserve the eigenray.\nWith this source condition, the actual marginal is exactly Eq. (1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangFidelity18.product_complete",
+          "module": "QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture",
+          "statement": "theorem product_complete : ∀ {S : Type u_1} {D : Type u_2} {K : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (v : QatlibQuantumMeasurement.Papers.WangFidelity18.LocalKets S D K) (n : S → D)\n  (c : S → Bool),\n  (∀ (j : S), ∑ m, QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j (n j) (c j) m) = 1) →\n    ∑ m, QatlibQuantumMeasurement.Papers.WangFidelity18.productEffect v n c m = 1",
+          "note": "Products of complete local bases are complete as global measurements."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangFidelity18.outcome_law_sum",
+          "module": "QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture",
+          "statement": "theorem outcome_law_sum : ∀ {S : Type u_1} {D : Type u_2} {K : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] [inst_4 : Fintype D] (v : QatlibQuantumMeasurement.Papers.WangFidelity18.LocalKets S D K)\n  (r : S → Bool → K ≃ K),\n  (∀ (j : S) (n : D) (c : Bool) (m : K),\n      QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j n c ((r j c) m)) =\n        QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j n false m)) →\n    (∀ (j : S) (n : D), ∑ m, QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j n false m) = 1) →\n      ∀ (f : (S → D) → (S → Bool) → ℝ),\n        ∑ n, ∑ c, f n c = 1 →\n          ∀ (ρ : QatlibQuantumMeasurement.Papers.WangFidelity18.Operator S K),\n            Matrix.trace ρ = 1 → ∑ z, QatlibQuantumMeasurement.Papers.WangFidelity18.outcomeLaw v r f ρ z = 1",
+          "note": "The finite representative model is normalized when the signed basis\nchoices are normalized and each canonical local basis is complete."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangFidelity18.outcome_law_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture",
+          "statement": "theorem outcome_law_nonneg : ∀ {S : Type u_1} {D : Type u_2} {K : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype K]\n  (v : QatlibQuantumMeasurement.Papers.WangFidelity18.LocalKets S D K) (r : S → Bool → K ≃ K)\n  (f : (S → D) → (S → Bool) → ℝ),\n  (∀ (n : S → D) (c : S → Bool), 0 ≤ f n c) →\n    ∀ (ρ : QatlibQuantumMeasurement.Papers.WangFidelity18.Operator S K),\n      Matrix.PosSemidef ρ →\n        ∀ (z : QatlibQuantumMeasurement.Papers.WangFidelity18.Sample S D K),\n          0 ≤ QatlibQuantumMeasurement.Papers.WangFidelity18.outcomeLaw v r f ρ z",
+          "note": "Nonnegative signed basis masses and a positive semidefinite state\ngive nonnegative probabilities for the relabeled outcome."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 7, Appendix A, Eq. (A1), p. 8, Eq. (A6), and p. 9, Appendix A.2",
+      "statement": "If the finite local projector families span the matrix units, their tensor products span the global matrix units. With strictly positive aggregated direction weights the outcome law then identifies the Hermitian state from exact data. On normalized finite Born laws with strictly positive reference probabilities, vanishing KL divergence identifies the same state.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangFidelity18.tensor_matrix_unit",
+          "module": "QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture",
+          "statement": "theorem tensor_matrix_unit : ∀ {S : Type u_1} {D : Type u_2} {K : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] [inst_4 : Fintype D] (v : QatlibQuantumMeasurement.Papers.WangFidelity18.LocalKets S D K),\n  QatlibQuantumMeasurement.Papers.WangFidelity18.HasLocalExpansion v →\n    ∀ (a b : S → K),\n      ∃ g, Matrix.single a b 1 = ∑ z, g z • QatlibQuantumMeasurement.Papers.WangFidelity18.canonicalEffect v z",
+          "note": "Tensoring the local expansion gives every global matrix unit from\nthe product effects, as in the finite version of Appendix A.2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangFidelity18.product_born_injective",
+          "module": "QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture",
+          "statement": "theorem product_born_injective : ∀ {S : Type u_1} {D : Type u_2} {K : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] [inst_4 : Fintype D] (v : QatlibQuantumMeasurement.Papers.WangFidelity18.LocalKets S D K),\n  QatlibQuantumMeasurement.Papers.WangFidelity18.HasLocalExpansion v →\n    ∀ (ρ σ : QatlibQuantumMeasurement.Papers.WangFidelity18.Operator S K),\n      Matrix.IsHermitian ρ →\n        Matrix.IsHermitian σ →\n          (∀ (z : QatlibQuantumMeasurement.Papers.WangFidelity18.Sample S D K),\n              QatlibQuantumMeasurement.Papers.WangFidelity18.born\n                  (QatlibQuantumMeasurement.Papers.WangFidelity18.canonicalEffect v z) ρ =\n                QatlibQuantumMeasurement.Papers.WangFidelity18.born\n                  (QatlibQuantumMeasurement.Papers.WangFidelity18.canonicalEffect v z) σ) →\n            ρ = σ",
+          "note": "Exact equality of the real product Born responses identifies\nHermitian operators under the finite local expansion hypothesis."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangFidelity18.outcome_law_injective",
+          "module": "QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture",
+          "statement": "theorem outcome_law_injective : ∀ {S : Type u_1} {D : Type u_2} {K : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] [inst_4 : Fintype D] (v : QatlibQuantumMeasurement.Papers.WangFidelity18.LocalKets S D K)\n  (r : S → Bool → K ≃ K),\n  (∀ (j : S) (n : D) (c : Bool) (m : K),\n      QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j n c ((r j c) m)) =\n        QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j n false m)) →\n    QatlibQuantumMeasurement.Papers.WangFidelity18.HasLocalExpansion v →\n      ∀ (f : (S → D) → (S → Bool) → ℝ),\n        (∀ (n : S → D), 0 < QatlibQuantumMeasurement.Papers.WangFidelity18.orbitWeight f n) →\n          ∀ (ρ σ : QatlibQuantumMeasurement.Papers.WangFidelity18.Operator S K),\n            Matrix.IsHermitian ρ →\n              Matrix.IsHermitian σ →\n                QatlibQuantumMeasurement.Papers.WangFidelity18.outcomeLaw v r f ρ =\n                    QatlibQuantumMeasurement.Papers.WangFidelity18.outcomeLaw v r f σ →\n                  ρ = σ",
+          "note": "Positive orientation-orbit weights preserve the information in the\nproduct Born law after the sign marginalization of Eq. (1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WangFidelity18.zero_kl_identifies",
+          "module": "QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture",
+          "statement": "theorem zero_kl_identifies : ∀ {S : Type u_1} {D : Type u_2} {K : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] [inst_4 : Fintype D] (v : QatlibQuantumMeasurement.Papers.WangFidelity18.LocalKets S D K)\n  (r : S → Bool → K ≃ K),\n  (∀ (j : S) (n : D) (c : Bool) (m : K),\n      QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j n c ((r j c) m)) =\n        QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j n false m)) →\n    QatlibQuantumMeasurement.Papers.WangFidelity18.HasLocalExpansion v →\n      (∀ (j : S) (n : D), ∑ m, QatlibQuantumMeasurement.Papers.WangFidelity18.projector (v j n false m) = 1) →\n        ∀ (f : (S → D) → (S → Bool) → ℝ),\n          (∀ (n : S → D) (c : S → Bool), 0 ≤ f n c) →\n            ∑ n, ∑ c, f n c = 1 →\n              (∀ (n : S → D), 0 < QatlibQuantumMeasurement.Papers.WangFidelity18.orbitWeight f n) →\n                ∀ (ρ σ : QatlibQuantumMeasurement.Papers.WangFidelity18.Operator S K),\n                  Matrix.PosSemidef ρ →\n                    Matrix.PosSemidef σ →\n                      Matrix.trace ρ = 1 →\n                        Matrix.trace σ = 1 →\n                          (∀ (z : QatlibQuantumMeasurement.Papers.WangFidelity18.Sample S D K),\n                              0 < QatlibQuantumMeasurement.Papers.WangFidelity18.outcomeLaw v r f σ z) →\n                            QatlibQuantumMeasurement.Concepts.RelativeEntropy.relEntropy\n                                  (QatlibQuantumMeasurement.Papers.WangFidelity18.outcomeLaw v r f ρ)\n                                  (QatlibQuantumMeasurement.Papers.WangFidelity18.outcomeLaw v r f σ) =\n                                0 →\n                              ρ = σ",
+          "note": "Finite exact-data version of Appendix A: zero KL identifies the\nstate under the local expansion, positive orbit weights and positive\nreference probabilities."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 7–9, Appendix A, Eqs. (A2)–(A16)",
+      "statement": "Establish the continuous spin-direction completeness and the weighted measurement-norm conditioning that convert the Pinsker bound for the measured distribution to a Schatten norm bound for the matrix difference.",
+      "status": "open",
+      "lean": [],
+      "gap": "The Lean model uses supplied finite local spanning certificates. The continuous Wigner expansion, weighted norm conditioning, Pinsker bound and comparison to a Schatten norm remain open."
+    },
+    {
+      "id": "c004",
+      "locator": "PDF Secs. II.B–II.C and III",
+      "statement": "Verify the fidelity estimation and generative MPS training analysis, including the sample and computational scaling studied in the numerical examples.",
+      "status": "open",
+      "lean": [],
+      "gap": "The proof concerns exact stationary measurement laws. Learning dynamics, the fidelity estimation guarantee and finite-sample or empirical MPS scaling remain open."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at f80641ac48123ceaa961ea817cc51beb9c6d97b1. Combined source 2a2c44bf2de6a0490a68b385014f3ec686e2aea1; joint Verify pending."
+  }
+}
