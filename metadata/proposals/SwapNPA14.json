@@ -1,0 +1,106 @@
+{
+  "paper_id": "1407.5911v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1407.5911v1",
+    "sha256": "a849657e837cd2541816e2d0b1ef1b9ee4b125bf8b1e3da70b44f529517e8e72"
+  },
+  "state": "partial",
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 6, Section III (ii), just before Eq. (26)",
+      "statement": "For finite operators Mᵢ and a state vector ψ, the moment entries ⟨ψ, Mᵢ† Mⱼ ψ⟩ form a positive semidefinite Gram matrix. With the linear relations and observed Bell value it is feasible for the SDP.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SwapNPA14.gram_entry",
+          "module": "QatlibQuantumMeasurement.Papers.SwapNPA14.MomentBound",
+          "statement": "theorem gram_entry : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype κ] (M : ι → Matrix κ κ ℂ) (ψ : κ → ℂ) (i j : ι),\n  ((QatlibQuantumMeasurement.Papers.SwapNPA14.columns M ψ).conjTranspose *\n        QatlibQuantumMeasurement.Papers.SwapNPA14.columns M ψ)\n      i j =\n    star ψ ⬝ᵥ ((M i).conjTranspose * M j).mulVec ψ",
+          "note": "The columns Mᵢψ produce exactly the prescribed operator moments."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SwapNPA14.moment_feasible",
+          "module": "QatlibQuantumMeasurement.Papers.SwapNPA14.MomentBound",
+          "statement": "theorem moment_feasible : ∀ {ι : Type u_1} {κ : Type u_2} {α : Type u_3} [inst : Fintype ι] [inst_1 : Fintype κ] (V : Matrix κ ι ℂ)\n  (A : α → Matrix ι ι ℂ) (δ : α → ℝ) (B : Matrix ι ι ℂ) (q : ℝ),\n  (∀ (i : α), QatlibQuantumMeasurement.Papers.SwapNPA14.value (A i) (V.conjTranspose * V) = δ i) →\n    QatlibQuantumMeasurement.Papers.SwapNPA14.value B (V.conjTranspose * V) = q →\n      QatlibQuantumMeasurement.Papers.SwapNPA14.feasible A δ B q (V.conjTranspose * V)",
+          "note": "The Gram product establishes positivity independently of the observed linear constraints."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 6, Section III, Eqs. (25)–(26)",
+      "statement": "Given the matrix F encoding the extracted fidelity, the attained SDP minimum bounds the objective of any Gram realization matching the linear equalities and Bell observation.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SwapNPA14.relaxation_bound",
+          "module": "QatlibQuantumMeasurement.Papers.SwapNPA14.MomentBound",
+          "statement": "theorem relaxation_bound : ∀ {ι : Type u_1} {κ : Type u_2} {α : Type u_3} [inst : Fintype ι] [inst_1 : Fintype κ] (V : Matrix κ ι ℂ)\n  (A : α → Matrix ι ι ℂ) (δ : α → ℝ) (B F : Matrix ι ι ℂ) (q : ℝ),\n  (∀ (i : α), QatlibQuantumMeasurement.Papers.SwapNPA14.value (A i) (V.conjTranspose * V) = δ i) →\n    QatlibQuantumMeasurement.Papers.SwapNPA14.value B (V.conjTranspose * V) = q →\n      ∀ {f : ℝ},\n        IsLeast\n            (QatlibQuantumMeasurement.Papers.SwapNPA14.value F ''\n              {Γ | QatlibQuantumMeasurement.Papers.SwapNPA14.feasible A δ B q Γ})\n            f →\n          f ≤ QatlibQuantumMeasurement.Papers.SwapNPA14.value F (V.conjTranspose * V)",
+          "note": "The minimum is compared to a feasible Gram point with its supplied extraction objective."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 6, Section III, three-party operator words",
+      "statement": "The Cartesian product of the three five-word lists has 125 indices.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SwapNPA14.three_party_size",
+          "module": "QatlibQuantumMeasurement.Papers.SwapNPA14.MomentBound",
+          "statement": "theorem three_party_size : Fintype.card (Fin 5 × Fin 5 × Fin 5) = 125",
+          "note": "Counts the primary three-party list, before any extension or symmetry reduction."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 4–8, Eq. (22), Eqs. (24)–(26), Table I and self-testing curves",
+      "statement": "Construct the Bell polynomials and the local SWAP unitaries, derive their fidelity matrices and certify the reported W, GHZ and cluster-state curves. Account for additional word lists, independent constraints and solver costs.",
+      "status": "open",
+      "gap": "The proof takes the extracted fidelity matrix and measured equalities as inputs. Constructing the virtual SWAP, reproducing the LP and numerical fidelity curves, and validating solver precision and runtime remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "A Gram-form slack pairs nonnegatively with every positive semidefinite moment matrix.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.SwapNPA14.slack_nonneg",
+        "module": "QatlibQuantumMeasurement.Papers.SwapNPA14.MomentBound",
+        "statement": "theorem slack_nonneg : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] {Γ : Matrix ι ι ℂ},\n  Γ.PosSemidef → ∀ (C : Matrix κ ι ℂ), 0 ≤ QatlibQuantumMeasurement.Papers.SwapNPA14.value (C.conjTranspose * C) Γ",
+        "note": "A Gram-form slack pairs nonnegatively with every positive semidefinite moment matrix."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "The real trace pairing of a weighted linear combination evaluates to the same combination of constraint values.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.SwapNPA14.constraint_sum",
+        "module": "QatlibQuantumMeasurement.Papers.SwapNPA14.MomentBound",
+        "statement": "theorem constraint_sum : ∀ {ι : Type u_1} {α : Type u_3} [inst : Fintype ι] [inst_1 : Fintype α] (A : α → Matrix ι ι ℂ) (δ y : α → ℝ)\n  (Γ : Matrix ι ι ℂ),\n  (∀ (i : α), QatlibQuantumMeasurement.Papers.SwapNPA14.value (A i) Γ = δ i) →\n    QatlibQuantumMeasurement.Papers.SwapNPA14.value (∑ i, ↑(y i) • A i) Γ = ∑ i, y i * δ i",
+        "note": "The real trace pairing of a weighted linear combination evaluates to the same combination of constraint values."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "A factorized slack and real equality multipliers certify an affine lower bound even without a computed minimum.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.SwapNPA14.dual_bound",
+        "module": "QatlibQuantumMeasurement.Papers.SwapNPA14.MomentBound",
+        "statement": "theorem dual_bound : ∀ {ι : Type u_1} {κ : Type u_2} {α : Type u_3} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : Fintype α]\n  (A : α → Matrix ι ι ℂ) (δ y : α → ℝ) (B F Γ : Matrix ι ι ℂ) (q t : ℝ) (C : Matrix κ ι ℂ),\n  QatlibQuantumMeasurement.Papers.SwapNPA14.feasible A δ B q Γ →\n    F = C.conjTranspose * C + ↑t • B + ∑ i, ↑(y i) • A i →\n      t * q + ∑ i, y i * δ i ≤ QatlibQuantumMeasurement.Papers.SwapNPA14.value F Γ",
+        "note": "A factorized slack and real equality multipliers certify an affine lower bound even without a computed minimum."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Fixed PDF digest, strict leaf and ordinary consumer, root lint, scoped axiom closure and compiled declaration export verified at ac490ac7ee05df47082f02b422f41dfe4e991e59. Combined Verify pending."
+  }
+}
