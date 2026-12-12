@@ -22,6 +22,7 @@ public import QatlibQuantumMeasurement.Papers.AdaptPurity18.PurityAdaptiveTomogr
 public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign
 public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance
 public import QatlibQuantumMeasurement.Papers.ApproxRecov17.ApproximateRecovery
+public import QatlibQuantumMeasurement.Papers.AubryHomodyne08.GaussianNoise
 public import QatlibQuantumMeasurement.Papers.AuxHilbert19.FiniteDilation
 public import QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess
 public import QatlibQuantumMeasurement.Papers.BayesCredCert19.CredibleRegions
@@ -33,6 +34,8 @@ public import QatlibQuantumMeasurement.Papers.BlindQST20.TensorDemixing
 public import QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner
 public import QatlibQuantumMeasurement.Papers.BlumeKohout10.DeterminantHedge
 public import QatlibQuantumMeasurement.Papers.BlumeKohout12.RegionCoverage
+public import QatlibQuantumMeasurement.Papers.BoundedJoint26.MomentContraction
+public import QatlibQuantumMeasurement.Papers.BoundedJoint26.SupportGraphs
 public import QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank
 public import QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit
 public import QatlibQuantumMeasurement.Papers.CSBounds12.CompressedBounds
@@ -87,6 +90,7 @@ public import QatlibQuantumMeasurement.Papers.FourierPure20.FourierTomography
 public import QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity
 public import QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction
 public import QatlibQuantumMeasurement.Papers.Fujiwara16.Logit
+public import QatlibQuantumMeasurement.Papers.GaussJam26.PoissonTrace
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneExceptions
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneGenericity
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneIdentifiability
@@ -324,6 +328,7 @@ public import QatlibQuantumMeasurement.Papers.SingleParty17.SinglePartyTomograph
 public import QatlibQuantumMeasurement.Papers.SingleShotQST14.SingleShotContinuous
 public import QatlibQuantumMeasurement.Papers.SketchTomo25.SketchTomography
 public import QatlibQuantumMeasurement.Papers.SmoothMeas19.SmoothedEstimation
+public import QatlibQuantumMeasurement.Papers.SparseState26.LinearPhaseHash
 public import QatlibQuantumMeasurement.Papers.SpinQudit20.AxisLowerBound
 public import QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC
 public import QatlibQuantumMeasurement.Papers.SternGerlach99.CoherentGrid
@@ -372,6 +377,7 @@ public import QatlibQuantumMeasurement.Papers.VarQST10.RelaxedSDP
 public import QatlibQuantumMeasurement.Papers.VarQST10.VariationalQST
 public import QatlibQuantumMeasurement.Papers.VargasFSM24.PairedBorn
 public import QatlibQuantumMeasurement.Papers.VerdeilPure22.OutcomeProb
+public import QatlibQuantumMeasurement.Papers.WangFidelity18.ProductMixture
 public import QatlibQuantumMeasurement.Papers.WangScholz19.HalfspaceCoverage
 public import QatlibQuantumMeasurement.Papers.WavePrec19.WavefunctionPrecision
 public import QatlibQuantumMeasurement.Papers.WeakMeasQST12.PureStateTable
