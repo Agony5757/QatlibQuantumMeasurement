@@ -1,0 +1,111 @@
+{
+  "paper_id": "quant-ph/0307199v1",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/0307199v1",
+    "sha256": "2cfb367cae92a1825babf0d2083c24469274270cb286fda07b17ea8fff6cf5f0"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 1–3, Sec. II, Eqs. (1)–(2) and (7)–(9)",
+      "statement": "Lifting each Bloch vector r (‖r‖ ≤ 1) to the upper unit hemisphere r̃ = (√(1-‖r‖²), r) ∈ S³ expresses qubit Bures fidelity as f(r, R) = (1 + r̃·R̃)/2 ∈ [(1-‖r‖)/2, 1] (Eqs. 1–2); for any prior probability measure μ and finite POVM with outcome probabilities p_x(r), the average fidelity is F = (1/2)(1 + ∑_x V_x · R_x) (Eq. 7) and is uniquely maximized over all physical guesses by R*_x = V_x / ‖V_x‖, attaining F_max = (1/2)(1 + ∑_x ‖V_x‖) (Eqs. 8–9).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+          "fqn": "QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot_le_eucNorm_mul",
+          "statement": "theorem eucDot_le_eucNorm_mul : ∀ {n : ℕ} (u v : Fin n → ℝ),\n  QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot u v ≤\n      QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm u * QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm v ∧\n    |QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot u v| ≤\n      QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm u * QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm v",
+          "note": "Cauchy–Schwarz inequality for finite Euclidean inner product."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+          "fqn": "QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift_unit_and_fidelity_eq",
+          "statement": "theorem blochLift_unit_and_fidelity_eq : ∀ {r R : Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq r ≤ 1 →\n    QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq (QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r) =\n        1 ∧\n      QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm (QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r) =\n          1 ∧\n        0 ≤ QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r 0 ∧\n          QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity r R =\n            (1 +\n                QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot\n                  (QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r)\n                  (QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift R)) /\n              2",
+          "note": "Eqs. (1)–(2): 4-vector Bloch lift unit-sphere property and exact Bures fidelity identity."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+          "fqn": "QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity_bounds",
+          "statement": "theorem qubitBuresFidelity_bounds : ∀ {r R : Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq r ≤ 1 →\n    QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq R ≤ 1 →\n      (1 - QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm r) / 2 ≤\n          QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity r R ∧\n        QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity r R ≤ 1 ∧\n          QatlibQuantumMeasurement.Papers.BaganMixed03.qubitBuresFidelity r r = 1",
+          "note": "Exact Bures fidelity bounds (1 - ‖r‖)/2 ≤ f ≤ 1 and f(r,r) = 1."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+          "fqn": "QatlibQuantumMeasurement.Papers.BaganMixed03.optimalGuess4_physical",
+          "statement": "theorem optimalGuess4_physical : ∀ {X : Type u_1} (μ : MeasureTheory.Measure (Fin 3 → ℝ)) (p : X → (Fin 3 → ℝ) → ℝ),\n  (∀ (x : X) (r : Fin 3 → ℝ), 0 ≤ p x r) →\n    ∀ (x : X),\n      0 ≤ QatlibQuantumMeasurement.Papers.BaganMixed03.posteriorVec μ p x 0 ∧\n        QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq\n              (QatlibQuantumMeasurement.Papers.BaganMixed03.optimalGuess4 μ p x) =\n            1 ∧\n          0 ≤ QatlibQuantumMeasurement.Papers.BaganMixed03.optimalGuess4 μ p x 0",
+          "note": "Physicality (unit norm and nonnegative 0-th coordinate) of R*_x = V_x / ‖V_x‖."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+          "fqn": "QatlibQuantumMeasurement.Papers.BaganMixed03.averageFidelity_eq_half_one_add_sum_dot",
+          "statement": "theorem averageFidelity_eq_half_one_add_sum_dot : ∀ {X : Type u_1} [inst : Fintype X] (μ : MeasureTheory.Measure (Fin 3 → ℝ)) [MeasureTheory.IsProbabilityMeasure μ]\n  (p : X → (Fin 3 → ℝ) → ℝ),\n  (∀ (r : Fin 3 → ℝ), ∑ x, p x r = 1) →\n    (∀ (x : X), MeasureTheory.Integrable (p x) μ) →\n      (∀ (x : X) (j : Fin 4),\n          MeasureTheory.Integrable (fun r => QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r j * p x r) μ) →\n        ∀ (R : X → Fin 4 → ℝ),\n          QatlibQuantumMeasurement.Papers.BaganMixed03.averageFidelity μ p R =\n            1 / 2 *\n              (1 +\n                ∑ x,\n                  QatlibQuantumMeasurement.Papers.BaganMixed03.eucDot\n                    (QatlibQuantumMeasurement.Papers.BaganMixed03.posteriorVec μ p x) (R x))",
+          "note": "Eq. (7): exact average fidelity F = (1/2)(1 + ∑ V_x · R_x)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+          "fqn": "QatlibQuantumMeasurement.Papers.BaganMixed03.optimal_guess_maximizes_fidelity_eq8_eq9",
+          "statement": "theorem optimal_guess_maximizes_fidelity_eq8_eq9 : ∀ {X : Type u_1} [inst : Fintype X] (μ : MeasureTheory.Measure (Fin 3 → ℝ)) [MeasureTheory.IsProbabilityMeasure μ]\n  (p : X → (Fin 3 → ℝ) → ℝ),\n  (∀ (x : X) (r : Fin 3 → ℝ), 0 ≤ p x r) →\n    (∀ (r : Fin 3 → ℝ), ∑ x, p x r = 1) →\n      (∀ (x : X), MeasureTheory.Integrable (p x) μ) →\n        (∀ (x : X) (j : Fin 4),\n            MeasureTheory.Integrable (fun r => QatlibQuantumMeasurement.Papers.BaganMixed03.blochLift r j * p x r) μ) →\n          (∀ (R : X → Fin 4 → ℝ),\n              (∀ (x : X), QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq (R x) ≤ 1) →\n                QatlibQuantumMeasurement.Papers.BaganMixed03.averageFidelity μ p R ≤\n                  1 / 2 *\n                    (1 +\n                      ∑ x,\n                        QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm\n                          (QatlibQuantumMeasurement.Papers.BaganMixed03.posteriorVec μ p x))) ∧\n            QatlibQuantumMeasurement.Papers.BaganMixed03.averageFidelity μ p\n                  (QatlibQuantumMeasurement.Papers.BaganMixed03.optimalGuess4 μ p) =\n                1 / 2 *\n                  (1 +\n                    ∑ x,\n                      QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm\n                        (QatlibQuantumMeasurement.Papers.BaganMixed03.posteriorVec μ p x)) ∧\n              ∀ (R : X → Fin 4 → ℝ),\n                (∀ (x : X), QatlibQuantumMeasurement.Papers.BaganMixed03.eucNormSq (R x) ≤ 1) →\n                  QatlibQuantumMeasurement.Papers.BaganMixed03.averageFidelity μ p R =\n                      1 / 2 *\n                        (1 +\n                          ∑ x,\n                            QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm\n                              (QatlibQuantumMeasurement.Papers.BaganMixed03.posteriorVec μ p x)) →\n                    ∀ (x : X),\n                      QatlibQuantumMeasurement.Papers.BaganMixed03.eucNorm\n                            (QatlibQuantumMeasurement.Papers.BaganMixed03.posteriorVec μ p x) ≠\n                          0 →\n                        R x = QatlibQuantumMeasurement.Papers.BaganMixed03.optimalGuess4 μ p x",
+          "note": "Eqs. (8)–(9): global optimality and uniqueness of R*_x = V_x / ‖V_x‖ for arbitrary prior and POVM."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 2–6, Sec. II Eqs. (3)–(4) and Sec. IV–V Eqs. (13) & (16)",
+      "statement": "The 2D equatorial Bures prior normalization is (4/π) ∫_0^{π/2} sin²θ dθ = 1 (correcting Eq. 3 erratum e001 which prints 2/π), the 3D Bures radial normalization satisfies ∫_0^{π/2} sin θ dθ = 1 (Eq. 4), the equatorial random-guess fidelity equals F_rand = 1/2 + 8/(9π²) > 1/2, the N-copy orthogonal local measurement binomial distribution sums to 1 (Eq. 13), and the maximum-likelihood boundary stationarity conditions hold at Eq. (16).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+          "fqn": "QatlibQuantumMeasurement.Papers.BaganMixed03.bures_priors_eq3_erratum_eq4_and_frand",
+          "statement": "theorem bures_priors_eq3_erratum_eq4_and_frand : 4 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ ^ 2 = 1 ∧\n  (2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ ^ 2 = 1 / 2 ∧\n      2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ ^ 2 ≠ 1) ∧\n    ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ = 1 ∧\n      4 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi / 2, Real.sin θ ^ 2 * Real.cos θ = 4 / (3 * Real.pi) ∧\n        1 / 2 * (1 + (4 / (3 * Real.pi)) ^ 2) = 1 / 2 + 8 / (9 * Real.pi ^ 2) ∧ 1 / 2 < 1 / 2 + 8 / (9 * Real.pi ^ 2)",
+          "note": "Eqs. (3)–(4), erratum e001 (4/π vs printed 2/π), and exact F_rand = 1/2 + 8/(9π²)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+          "fqn": "QatlibQuantumMeasurement.Papers.BaganMixed03.local_binomial_dist_sum_eq_one",
+          "statement": "theorem local_binomial_dist_sum_eq_one : ∀ (N : ℕ) (rx ry : ℝ),\n  ∑ kx ∈ Finset.range (N + 1),\n      ∑ ky ∈ Finset.range (N + 1),\n        ↑(N.choose kx) * ((1 + rx) / 2) ^ kx * ((1 - rx) / 2) ^ (N - kx) *\n          (↑(N.choose ky) * ((1 + ry) / 2) ^ ky * ((1 - ry) / 2) ^ (N - ky)) =\n    1",
+          "note": "Eq. (13): exact binomial normalization for local N-copy orthogonal measurements."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+          "fqn": "QatlibQuantumMeasurement.Papers.BaganMixed03.ml_boundary_stationarity_eq16",
+          "statement": "theorem ml_boundary_stationarity_eq16 : ∀ {R γ Φ : ℝ},\n  Real.sin Φ ≠ 0 →\n    Real.cos Φ ≠ 0 →\n      have αx := (1 + R * Real.cos γ) / 2;\n      have αy := (1 + R * Real.sin γ) / 2;\n      have logLik := fun φ =>\n        αx * Real.log ((1 + Real.cos φ) / 2) + (1 - αx) * Real.log ((1 - Real.cos φ) / 2) +\n            αy * Real.log ((1 + Real.sin φ) / 2) +\n          (1 - αy) * Real.log ((1 - Real.sin φ) / 2);\n      HasDerivAt logLik ((Real.cos (2 * Φ) - R * Real.cos (γ + Φ)) / (Real.sin Φ * Real.cos Φ)) Φ ∧\n        ((Real.cos (2 * Φ) - R * Real.cos (γ + Φ)) / (Real.sin Φ * Real.cos Φ) = 0 ↔\n          Real.cos (2 * Φ) = R * Real.cos (γ + Φ))",
+          "note": "Eq. (16): maximum-likelihood boundary stationarity equations."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 6–7, Sec. V (asymptotic error-rate comparison)",
+      "statement": "For any nonzero asymptotic prefactors ξ_C, ξ_L, ξ_T, the collective error rate ξ_C / N vanishes strictly faster than the local optimal rate ξ_L / N^{3/4}, which in turn vanishes strictly faster than the standard tomographic rate ξ_T / N^{1/4} as N → ∞.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.BaganMixed03.BuresOptimalGuess",
+          "fqn": "QatlibQuantumMeasurement.Papers.BaganMixed03.collective_vs_local_asymptotic_hierarchy",
+          "statement": "theorem collective_vs_local_asymptotic_hierarchy : ∀ {ξC ξL ξT : ℝ},\n  ξL ≠ 0 →\n    ξT ≠ 0 →\n      Filter.Tendsto (fun N => ξC / ↑N / (ξL / ↑N ^ (3 / 4))) Filter.atTop (nhds 0) ∧\n        Filter.Tendsto (fun N => ξL / ↑N ^ (3 / 4) / (ξT / ↑N ^ (1 / 4))) Filter.atTop (nhds 0)",
+          "note": "Sec. V: strict asymptotic rate hierarchy O(1/N) ≪ O(N^{-3/4}) ≪ O(N^{-1/4})."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 3–7, Secs. III–V, Eqs. (10)–(12), (14)–(15), and (17)–(18)",
+      "statement": "Explicit N → ∞ SU(2) Clebsch–Gordan and Laplace saddle-point derivations establish the collective optimal infidelity 1 - F_C ~ ξ_C / N (Sec. III), the local equatorial optimal infidelity 1 - F_L ~ ξ_L / N^{3/4} (Sec. IV), and the standard tomographic infidelity 1 - F_T ~ ξ_T / N^{1/4} (Sec. V).",
+      "status": "open",
+      "gap": "Explicit N → ∞ SU(2) Clebsch–Gordan and Laplace saddle-point derivations of the leading collective (ξ_C / N), local optimal (ξ_L / N^{3/4}), and tomographic (ξ_T / N^{1/4}) infidelity coefficients remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "Local lake build (0 warnings), scripts/check.py lint, scripts/check.py audit, ordinary consumer checks, and Metadata v4 validation passed on Lean snapshot c4f4861c437a9b585f66ae35bc0c45d597372a58; awaiting candidate GitHub Actions Verify and inventory-receipt runs."
+  }
+}
