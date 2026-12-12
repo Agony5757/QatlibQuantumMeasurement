@@ -1,0 +1,114 @@
+{
+  "paper_id": "1606.07007v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1606.07007v1",
+    "sha256": "d950dfcd6b9d5924b86ec30049fe2beb30531b81bffbdf3525a84db773b06b27"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 3, Sec. II B, Eqs. (12), (15)–(16); PDF p. 5, Sec. III B, Eqs. (36)–(37)",
+      "statement": "Given the phase-free cavity quadrature from Eq. (36), a product cavity and mechanical state gives the exact binomial moment relation between the cavity momentum and the selected mechanical combination. This is Eq. (15) when one normal mode is addressed. The centered vacuum removes the cross term in the second moment, leaving the mechanical second moment and the optical variance.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptOscNet16.readout_aggregate_moments",
+          "module": "QatlibQuantumMeasurement.Papers.OptOscNet16.ReadoutMoments",
+          "statement": "theorem readout_aggregate_moments : ∀ {C : Type u_1} {M : Type u_2} {Mode : Type u_3} [inst : Fintype C] [inst_1 : Fintype M] [inst_2 : Fintype Mode]\n  [inst_3 : DecidableEq C] [inst_4 : DecidableEq M] (V : Matrix C C ℂ) (ρ : Matrix M M ℂ) (P : Matrix C C ℂ)\n  (Q : Mode → Matrix M M ℂ) (gain : Mode → ℝ) (n : ℕ),\n  QatlibQuantumMeasurement.Papers.OptOscNet16.readoutMoment V ρ P Q gain n =\n    ∑ k ∈ Finset.antidiagonal n,\n      n.choose k.1 •\n        ((V * P ^ k.1).trace *\n          (ρ * (-QatlibQuantumMeasurement.Papers.OptOscNet16.mechanicalReadout Q gain) ^ k.2).trace)",
+          "note": "The exact binomial moment relation in Eq. (15) for a single addressed\nmode, and its network form before expanding the selected mechanical sum\ninto the individual multinomial terms of Eq. (37)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptOscNet16.readout_first",
+          "module": "QatlibQuantumMeasurement.Papers.OptOscNet16.ReadoutMoments",
+          "statement": "theorem readout_first : ∀ {C : Type u_1} {M : Type u_2} {Mode : Type u_3} [inst : Fintype C] [inst_1 : Fintype M] [inst_2 : Fintype Mode]\n  [inst_3 : DecidableEq C] [inst_4 : DecidableEq M] (V : Matrix C C ℂ) (ρ : Matrix M M ℂ) (P : Matrix C C ℂ)\n  (Q : Mode → Matrix M M ℂ) (gain : Mode → ℝ),\n  V.trace = 1 →\n    ρ.trace = 1 →\n      (V * P).trace = 0 →\n        QatlibQuantumMeasurement.Papers.OptOscNet16.readoutMoment V ρ P Q gain 1 =\n          -(ρ * QatlibQuantumMeasurement.Papers.OptOscNet16.mechanicalReadout Q gain).trace",
+          "note": "The first moment in Eq. (37): for centered optical vacuum, the measured\nmoment is the negative of the selected mechanical first moment."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptOscNet16.readout_second",
+          "module": "QatlibQuantumMeasurement.Papers.OptOscNet16.ReadoutMoments",
+          "statement": "theorem readout_second : ∀ {C : Type u_1} {M : Type u_2} {Mode : Type u_3} [inst : Fintype C] [inst_1 : Fintype M] [inst_2 : Fintype Mode]\n  [inst_3 : DecidableEq C] [inst_4 : DecidableEq M] (V : Matrix C C ℂ) (ρ : Matrix M M ℂ) (P : Matrix C C ℂ)\n  (Q : Mode → Matrix M M ℂ) (gain : Mode → ℝ),\n  V.trace = 1 →\n    ρ.trace = 1 →\n      (V * P).trace = 0 →\n        QatlibQuantumMeasurement.Papers.OptOscNet16.readoutMoment V ρ P Q gain 2 =\n          (V * P ^ 2).trace + (ρ * QatlibQuantumMeasurement.Papers.OptOscNet16.mechanicalReadout Q gain ^ 2).trace",
+          "note": "The second moment in Eq. (37) separates the calibrated optical\nvacuum variance from the squared mechanical readout. No product assumption\non the state of the mechanical modes is needed."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 5, Sec. III B, paragraph after Eq. (37); PDF pp. 6–7, Sec. IV",
+      "statement": "At fixed normal-mode quadrature phases, known gains allow direct recovery of each first and second mode moment. The two individual settings and their one joint setting give the symmetrized cross moment, which is the ordinary cross moment for commuting operators on distinct modes.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptOscNet16.displacementGain_normalized",
+          "module": "QatlibQuantumMeasurement.Papers.OptOscNet16.ReadoutMoments",
+          "statement": "theorem displacementGain_normalized : ∀ {Mode : Type u_3} (gain : Mode → ℝ) (j : Mode),\n  QatlibQuantumMeasurement.Papers.OptOscNet16.displacementGain (fun i => gain i / √2) j = gain j",
+          "note": "The square-root displacement convention allows a prescribed nonnegative\ngain to be specified by its magnitude, independently of the choice of phase."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptOscNet16.reconstruct_mode_mean",
+          "module": "QatlibQuantumMeasurement.Papers.OptOscNet16.ModeReconstruction",
+          "statement": "theorem reconstruct_mode_mean : ∀ {C : Type u_1} {M : Type u_2} {Mode : Type u_3} [inst : Fintype C] [inst_1 : Fintype M] [inst_2 : Fintype Mode]\n  [inst_3 : DecidableEq C] [inst_4 : DecidableEq M] [inst_5 : DecidableEq Mode] (V : Matrix C C ℂ) (ρ : Matrix M M ℂ)\n  (P : Matrix C C ℂ) (Q : Mode → Matrix M M ℂ) (j : Mode),\n  V.trace = 1 →\n    ρ.trace = 1 →\n      (V * P).trace = 0 →\n        (ρ * Q j).trace =\n          -QatlibQuantumMeasurement.Papers.OptOscNet16.readoutMoment V ρ P Q\n              (QatlibQuantumMeasurement.Papers.OptOscNet16.singleSetting j) 1",
+          "note": "One single-mode setting gives the mode's expectation, with the sign\nfrom Eq. (36)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptOscNet16.reconstruct_mode_square",
+          "module": "QatlibQuantumMeasurement.Papers.OptOscNet16.ModeReconstruction",
+          "statement": "theorem reconstruct_mode_square : ∀ {C : Type u_1} {M : Type u_2} {Mode : Type u_3} [inst : Fintype C] [inst_1 : Fintype M] [inst_2 : Fintype Mode]\n  [inst_3 : DecidableEq C] [inst_4 : DecidableEq M] [inst_5 : DecidableEq Mode] (V : Matrix C C ℂ) (ρ : Matrix M M ℂ)\n  (P : Matrix C C ℂ) (Q : Mode → Matrix M M ℂ) (j : Mode),\n  V.trace = 1 →\n    ρ.trace = 1 →\n      (V * P).trace = 0 →\n        (ρ * Q j ^ 2).trace =\n          QatlibQuantumMeasurement.Papers.OptOscNet16.readoutMoment V ρ P Q\n              (QatlibQuantumMeasurement.Papers.OptOscNet16.singleSetting j) 2 -\n            (V * P ^ 2).trace",
+          "note": "The diagonal second moment is the measured second moment minus the\noptical vacuum contribution."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptOscNet16.reconstruct_mode_cross",
+          "module": "QatlibQuantumMeasurement.Papers.OptOscNet16.ModeReconstruction",
+          "statement": "theorem reconstruct_mode_cross : ∀ {C : Type u_1} {M : Type u_2} {Mode : Type u_3} [inst : Fintype C] [inst_1 : Fintype M] [inst_2 : Fintype Mode]\n  [inst_3 : DecidableEq C] [inst_4 : DecidableEq M] [inst_5 : DecidableEq Mode] (V : Matrix C C ℂ) (ρ : Matrix M M ℂ)\n  (P : Matrix C C ℂ) (Q : Mode → Matrix M M ℂ) (i j : Mode),\n  V.trace = 1 →\n    ρ.trace = 1 →\n      (V * P).trace = 0 →\n        ((ρ * (Q i * Q j)).trace + (ρ * (Q j * Q i)).trace) / 2 =\n          (QatlibQuantumMeasurement.Papers.OptOscNet16.readoutMoment V ρ P Q\n                    (QatlibQuantumMeasurement.Papers.OptOscNet16.pairSetting i j) 2 -\n                  QatlibQuantumMeasurement.Papers.OptOscNet16.readoutMoment V ρ P Q\n                    (QatlibQuantumMeasurement.Papers.OptOscNet16.singleSetting i) 2 -\n                QatlibQuantumMeasurement.Papers.OptOscNet16.readoutMoment V ρ P Q\n                  (QatlibQuantumMeasurement.Papers.OptOscNet16.singleSetting j) 2 +\n              (V * P ^ 2).trace) /\n            2",
+          "note": "Two single-mode settings and their joint setting recover the\nsymmetrized cross moment. The calibrated optical variance is added once\nbecause two single-mode second moments are subtracted."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OptOscNet16.reconstruct_commuting_modes",
+          "module": "QatlibQuantumMeasurement.Papers.OptOscNet16.ModeReconstruction",
+          "statement": "theorem reconstruct_commuting_modes : ∀ {C : Type u_1} {M : Type u_2} {Mode : Type u_3} [inst : Fintype C] [inst_1 : Fintype M] [inst_2 : Fintype Mode]\n  [inst_3 : DecidableEq C] [inst_4 : DecidableEq M] [inst_5 : DecidableEq Mode] (V : Matrix C C ℂ) (ρ : Matrix M M ℂ)\n  (P : Matrix C C ℂ) (Q : Mode → Matrix M M ℂ) (i j : Mode),\n  V.trace = 1 →\n    ρ.trace = 1 →\n      (V * P).trace = 0 →\n        Commute (Q i) (Q j) →\n          (ρ * (Q i * Q j)).trace =\n            (QatlibQuantumMeasurement.Papers.OptOscNet16.readoutMoment V ρ P Q\n                      (QatlibQuantumMeasurement.Papers.OptOscNet16.pairSetting i j) 2 -\n                    QatlibQuantumMeasurement.Papers.OptOscNet16.readoutMoment V ρ P Q\n                      (QatlibQuantumMeasurement.Papers.OptOscNet16.singleSetting i) 2 -\n                  QatlibQuantumMeasurement.Papers.OptOscNet16.readoutMoment V ρ P Q\n                    (QatlibQuantumMeasurement.Papers.OptOscNet16.singleSetting j) 2 +\n                (V * P ^ 2).trace) /\n              2",
+          "note": "For quadratures on distinct commuting normal modes, Eq. (37)'s\ncross moment is recovered directly by the same three settings."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 2–3, Sec. II A–B, Eqs. (3)–(12), and pp. 4–5, Sec. III A–B, Eqs. (23)–(36)",
+      "statement": "Derive the oscillator Hamiltonian evolution, the conditional Weyl displacement and its effect on the cavity momentum. Derive the mapping from the original oscillator sites through the symplectic normal modes.",
+      "status": "open",
+      "lean": [],
+      "gap": "The finite matrix proof assumes the supplied calibrated Eq. (36) and leaves its bosonic and continuous-time derivation open."
+    },
+    {
+      "id": "c004",
+      "locator": "PDF p. 6, Eqs. (38)–(48), and Appendix A",
+      "statement": "Show how the physical interaction profile realizes general complex mode displacements, including invertibility for sufficiently long times and cancellation of the accumulated optical phase.",
+      "status": "open",
+      "lean": [],
+      "gap": "The explicit phase-fixed mode gains are sensitivity settings. Constructing the driving field, proving long-time invertibility, and solving the zero-phase condition remain open."
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 3–5, Eqs. (14), (18)–(22) and (37), and surrounding discussion",
+      "statement": "Establish full individual higher-order moment inversion or distribution deconvolution, and accounting for cavity output and optical loss in the detected mode.",
+      "status": "open",
+      "lean": [],
+      "gap": "The optical-plus-aggregate polynomial does not expand or invert all individual-mode powers. Continuous deconvolution and the input-output loss channel remain open."
+    },
+    {
+      "id": "c006",
+      "locator": "PDF pp. 6–7, Sec. IV, Figs. 2–3 and discussion of numerical fidelities",
+      "statement": "Validate full Gaussian identifiability with all required phase and coupling settings and quantify the performance and measurement budgets in the source simulations.",
+      "status": "open",
+      "lean": [],
+      "gap": "The fixed-phase first/second identities are verified. A complete canonical Gaussian reconstruction theorem and the thermal simulation fidelities and sample counts remain open."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at 4ece40fd7576ad050b70aafa22fa5634c0d3163e. Combined source b10bdc5095a569494add1d06d14217adbfb071a9; joint Verify pending."
+  }
+}

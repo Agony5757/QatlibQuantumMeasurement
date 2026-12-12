@@ -1,0 +1,108 @@
+{
+  "paper_id": "DirectErr16",
+  "source": {
+    "url": "https://arxiv.org/abs/1607.07764v1",
+    "sha256": "54b61520e494a7f6116dad88d595861b79ebce57adc801c7f0ad93120c9528e4"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 2, Sec. II, Eqs. (3)–(6)",
+      "statement": "In the trace-one qubit chart with diagonal entries x and 1−x and upper off-diagonal entry z+i w, the two nonorthogonal settings have outcome weights a²x+b²(1−x)∓2ab w and a²x+b²(1−x)±2ab z in the source order. When a²=(1+λ)/2 and b²=(1−λ)/2, each pair sums to S=1−λ+2λx, as in Eq. (6). The three outcome-zero projections supply the paper's measured coordinates.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DirectErr16.effective_projection_mass",
+          "module": "QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher",
+          "statement": "theorem effective_projection_mass : ∀ (lam a b x z w : ℝ),\n  a ^ 2 = (1 + lam) / 2 →\n    b ^ 2 = (1 - lam) / 2 →\n      ∀ (t : Fin 2),\n        QatlibQuantumMeasurement.Papers.DirectErr16.projection (QatlibQuantumMeasurement.Papers.DirectErr16.qubit x z w)\n              (QatlibQuantumMeasurement.Papers.DirectErr16.effectiveKets a b t 0) +\n            QatlibQuantumMeasurement.Papers.DirectErr16.projection\n              (QatlibQuantumMeasurement.Papers.DirectErr16.qubit x z w)\n              (QatlibQuantumMeasurement.Papers.DirectErr16.effectiveKets a b t 1) =\n          QatlibQuantumMeasurement.Papers.DirectErr16.settingMass lam x",
+          "note": "Computes the common nonorthogonal setting mass from the actual effective kets and the system Born products."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DirectErr16.measuredCoordinates_eq",
+          "module": "QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher",
+          "statement": "theorem measuredCoordinates_eq : ∀ (a b x z w : ℝ),\n  QatlibQuantumMeasurement.Papers.DirectErr16.measuredCoordinates a b x z w =\n    ![x, a ^ 2 * x + b ^ 2 * (1 - x) - 2 * a * b * w, a ^ 2 * x + b ^ 2 * (1 - x) + 2 * a * b * z]",
+          "note": "Expands the actual three outcome-zero projections in the trace-one qubit chart with the source's two setting orders."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 2–3, Sec. III, Eqs. (8), (10)–(14), and p. 5, Sec. V",
+      "statement": "For the three regular pairs of measured probabilities of a qubit, the two nonorthogonal setting laws divide their weights by S. The derivative therefore includes the variation of S with the computational coordinate p₀₀. The Hilbert–Schmidt quadratic form in (p₀₀,p₀₁,p₀₂) is Q of the appendix when 1−λ² is nonzero. The inverse per-trial conditional Fisher matrix then gives Tr(QF⁻¹)=2[(1+λ²)p₀₀p₁₀+p₀₁p₁₁+p₀₂p₁₂−4λ²p₀₀p₁₀(p₀₁p₁₁+p₀₂p₁₂)/S²]/(1−λ²), the expression in Eq. (14).",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DirectErr16.hilbertSchmidt_eq_metric",
+          "module": "QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher",
+          "statement": "theorem hilbertSchmidt_eq_metric : ∀ (lam a b x z w x' z' w' : ℝ),\n  a ^ 2 = (1 + lam) / 2 →\n    b ^ 2 = (1 - lam) / 2 →\n      1 - lam ^ 2 ≠ 0 →\n        ((QatlibQuantumMeasurement.Papers.DirectErr16.qubit x z w -\n                  QatlibQuantumMeasurement.Papers.DirectErr16.qubit x' z' w') ^\n                2).trace.re =\n          have delta :=\n            QatlibQuantumMeasurement.Papers.DirectErr16.measuredCoordinates a b x z w -\n              QatlibQuantumMeasurement.Papers.DirectErr16.measuredCoordinates a b x' z' w';\n          delta ⬝ᵥ (QatlibQuantumMeasurement.Papers.DirectErr16.metric lam).mulVec delta",
+          "note": "Derives the appendix Q quadratic form from the trace of the squared difference of two Hermitian trace-one qubit matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DirectErr16.conditional_normalizes",
+          "module": "QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher",
+          "statement": "theorem conditional_normalizes : ∀ (p S : ℝ),\n  S ≠ 0 →\n    QatlibQuantumMeasurement.Papers.DirectErr16.conditional p S +\n        QatlibQuantumMeasurement.Papers.DirectErr16.conditional (S - p) S =\n      1",
+          "note": "Confirms the two normalized conditional probabilities sum to one for any nonzero setting mass."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DirectErr16.conditional_hasDerivAt",
+          "module": "QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher",
+          "statement": "theorem conditional_hasDerivAt : ∀ (p S dp dS : ℝ),\n  S ≠ 0 →\n    HasDerivAt (fun t => QatlibQuantumMeasurement.Papers.DirectErr16.conditional (p + t * dp) (S + t * dS))\n      (QatlibQuantumMeasurement.Papers.DirectErr16.conditionalSlope p S dp dS) 0",
+          "note": "Computes the change of the actual conditional probability when both the outcome weight and the total weight vary."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DirectErr16.fisher_inv_eq",
+          "module": "QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher",
+          "statement": "theorem fisher_inv_eq : ∀ (lam x y z : ℝ),\n  QatlibQuantumMeasurement.Papers.DirectErr16.Regular lam x y z →\n    (QatlibQuantumMeasurement.Papers.DirectErr16.fisher lam x y z)⁻¹ =\n      QatlibQuantumMeasurement.Papers.DirectErr16.inverseInformation lam x y z",
+          "note": "Proves a right inverse of the exact conditional Fisher matrix obtained from the two binary score contributions per setting."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DirectErr16.fisher_trace_eq",
+          "module": "QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher",
+          "statement": "theorem fisher_trace_eq : ∀ (lam x y z : ℝ),\n  QatlibQuantumMeasurement.Papers.DirectErr16.Regular lam x y z →\n    1 - lam ^ 2 ≠ 0 →\n      (QatlibQuantumMeasurement.Papers.DirectErr16.metric lam *\n            (QatlibQuantumMeasurement.Papers.DirectErr16.fisher lam x y z)⁻¹).trace =\n        2 / (1 - lam ^ 2) *\n          ((1 + lam ^ 2) * x * (1 - x) + y * (QatlibQuantumMeasurement.Papers.DirectErr16.settingMass lam x - y) +\n              z * (QatlibQuantumMeasurement.Papers.DirectErr16.settingMass lam x - z) -\n            4 * lam ^ 2 / QatlibQuantumMeasurement.Papers.DirectErr16.settingMass lam x ^ 2 * x * (1 - x) *\n              (y * (QatlibQuantumMeasurement.Papers.DirectErr16.settingMass lam x - y) +\n                z * (QatlibQuantumMeasurement.Papers.DirectErr16.settingMass lam x - z)))",
+          "note": "Evaluates the exact Eq. (14) Hilbert–Schmidt Fisher trace for regular data with nonzero 1−λ²."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 2–3, Secs. II–III, Eqs. (7)–(12)",
+      "statement": "The paper gives the dual-basis reconstruction, the two conditional count moments in Eq. (9), and the Cramér–Rao lower comparison of the mean squared Hilbert–Schmidt error with Tr(QF⁻¹) under the stated local regularity and fixed allocation.",
+      "status": "open",
+      "lean": [],
+      "gap": "The literal dual-basis reconstruction, finite count moments, and the estimator-level Cramér–Rao inequality and attainment remain open."
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 3–4, Sec. III, Eq. (15), Bures averaging and Fig. 1",
+      "statement": "Averaging the bound over pure qubit states gives the closed expression in Eq. (15). The paper also specifies a mixed-state Bures average and compares simulations of the two averages with the SIC-POVM benchmark.",
+      "status": "open",
+      "lean": [],
+      "gap": "The analytic pure-state integral, mixed-state Bures average, numerical comparison, and the SIC-POVM threshold remain open."
+    },
+    {
+      "id": "c005",
+      "locator": "PDF p. 4, Sec. III, paragraph following Eq. (15)",
+      "statement": "The pure-state average diverges on approach to the parallel-state weak-measurement limit λ→1 at the rate (1−λ²)⁻¹.",
+      "status": "open",
+      "lean": [],
+      "gap": "The analytic state average and its weak-limit asymptotics remain open."
+    },
+    {
+      "id": "c006",
+      "locator": "PDF pp. 1–2, Sec. II, interaction U(θ), pointer bases and Eqs. (1)–(4)",
+      "statement": "The system-pointer interaction exp(−iθ X⊗X), pointer preparation in |0⟩, system postselection onto |0⟩, and the displayed pointer basis measurements yield the effective system projections.",
+      "status": "open",
+      "lean": [],
+      "gap": "The tensor-unitary, pointer-preparation and postselection implementation of the effective projections remains open."
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at 4c98cc9bc22ebda2f7d8a7446b0ddc096c2c78f6. Combined source 59d81e31a5646c030f3552a0f676b3ff2320fc62; joint Verify pending."
+  }
+}

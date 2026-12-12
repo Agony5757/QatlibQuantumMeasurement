@@ -1,0 +1,235 @@
+{
+  "paper_id": "2009.09000v1",
+  "source": {
+    "url": "https://arxiv.org/abs/2009.09000v1",
+    "sha256": "943a8e4b32c830412adc8460ba4240c7682a0641709a9004e7f6712ef4a146af"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF p. 3, Eq. (2) longitudinal fields, p. 6, Appendix A and Eq. (A1), and p. 7, Eq. (C3) two-spin ZZ term",
+      "statement": "The two-spin longitudinal field and ZZ sector of the entanglement Hamiltonian gives a positive trace-one state via the normalized matrix exponential in Appendix A. Its entries are the four normalized Boltzmann populations.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.hamiltonian_pauli",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs",
+          "statement": "theorem hamiltonian_pauli : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings),\n  QatlibQuantumMeasurement.Papers.EntHamTom20.hamiltonian c g =\n    ↑c • 1 + ↑g.left • Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.EntHamTom20.spinZ 1 +\n        ↑g.right • Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 QatlibQuantumMeasurement.Papers.EntHamTom20.spinZ +\n      ↑g.pair •\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.EntHamTom20.spinZ\n          QatlibQuantumMeasurement.Papers.EntHamTom20.spinZ",
+          "note": "The chosen sector is the actual sum of local `Z` generators and the `ZZ` correction."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.trace_exponential_eq_partition",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs",
+          "statement": "theorem trace_exponential_eq_partition : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings),\n  Matrix.trace (NormedSpace.exp (-QatlibQuantumMeasurement.Papers.EntHamTom20.hamiltonian c g)) =\n    ↑(QatlibQuantumMeasurement.Papers.EntHamTom20.partition c g)",
+          "note": "The trace of the Gibbs numerator agrees with the scalar partition function."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.gibbsState_diagonal",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs",
+          "statement": "theorem gibbsState_diagonal : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings),\n  QatlibQuantumMeasurement.Papers.EntHamTom20.gibbsState c g =\n    Matrix.diagonal fun s => ↑(QatlibQuantumMeasurement.Papers.EntHamTom20.population c g s)",
+          "note": "The prescribed matrix exponential has the exact four Boltzmann populations."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.gibbsState_density",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs",
+          "statement": "theorem gibbsState_density : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings),\n  Matrix.PosSemidef (QatlibQuantumMeasurement.Papers.EntHamTom20.gibbsState c g) ∧\n    Matrix.trace (QatlibQuantumMeasurement.Papers.EntHamTom20.gibbsState c g) = 1",
+          "note": "This Gibbs sector produces a legitimate density matrix for every real parameter."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 6, Appendix A, Eq. (A1), local measurement prediction",
+      "statement": "For the two-spin longitudinal sector, the actual local-product rotated projective readout in Eq. (A1) is the Boltzmann-weighted sum of local transition probabilities. The unitary readout is normalized and its finite square-loss vanishes exactly when every observed frequency equals the predicted one.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.prediction_weighted",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout",
+          "statement": "theorem prediction_weighted : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings)\n  (U : QatlibQuantumMeasurement.Papers.EntHamTom20.RegisterMatrix)\n  (s : QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration),\n  QatlibQuantumMeasurement.Papers.EntHamTom20.prediction c g U s =\n    ∑ t, QatlibQuantumMeasurement.Papers.EntHamTom20.population c g t * Complex.normSq (U t s)",
+          "note": "Eq. (A1)'s trace reduces to a weighted sum of transition probabilities in the commuting\nsector. The stated identity holds in particular for every product of local unitary matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.prediction_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout",
+          "statement": "theorem prediction_nonneg : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings)\n  (U : QatlibQuantumMeasurement.Papers.EntHamTom20.RegisterMatrix)\n  (s : QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration),\n  0 ≤ QatlibQuantumMeasurement.Papers.EntHamTom20.prediction c g U s",
+          "note": "Each of the Eq. (A1) probabilities is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.prediction_sum",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout",
+          "statement": "theorem prediction_sum : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings)\n  (U : QatlibQuantumMeasurement.Papers.EntHamTom20.RegisterMatrix),\n  U * Matrix.conjTranspose U = 1 → ∑ s, QatlibQuantumMeasurement.Papers.EntHamTom20.prediction c g U s = 1",
+          "note": "The Eq. (A1) record is normalized for every unitary basis."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.prediction_local",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout",
+          "statement": "theorem prediction_local : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings)\n  (V W : QatlibQuantumMeasurement.Papers.EntHamTom20.SpinMatrix)\n  (s : QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration),\n  QatlibQuantumMeasurement.Papers.EntHamTom20.prediction c g (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) V W) s =\n    ∑ t,\n      QatlibQuantumMeasurement.Papers.EntHamTom20.population c g t *\n        (Complex.normSq (V t.1 s.1) * Complex.normSq (W t.2 s.2))",
+          "note": "For the paper's local tensor-product rotations, the transition factor at each occupied\ncomputational label is the product of the two local transition probabilities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.leastSquares_zero_iff",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout",
+          "statement": "theorem leastSquares_zero_iff : ∀ {R : Type u_1} [inst : Fintype R] (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings)\n  (basis : R → QatlibQuantumMeasurement.Papers.EntHamTom20.RegisterMatrix)\n  (observed : R → QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration → ℝ),\n  QatlibQuantumMeasurement.Papers.EntHamTom20.leastSquares c g basis observed = 0 ↔\n    ∀ (u : R) (s : QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration),\n      observed u s = QatlibQuantumMeasurement.Papers.EntHamTom20.prediction c g (basis u) s",
+          "note": "The exact Eq. (A1) criterion for zero residual on the finite observed record."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 6, Appendix A, Eq. (A1), fitting within the chosen commuting sector",
+      "statement": "In the two-spin longitudinal sector the computational-basis instrument yields exactly the four populations. Strictly positive normalized data have an exact zero-loss fit in this saturated model. For exact data the three couplings are uniquely identified and the scalar energy offset cancels.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.prediction_computational",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout",
+          "statement": "theorem prediction_computational : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings)\n  (s : QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration),\n  QatlibQuantumMeasurement.Papers.EntHamTom20.prediction c g 1 s =\n    QatlibQuantumMeasurement.Papers.EntHamTom20.population c g s",
+          "note": "Computational-basis readout gives exactly the four Gibbs populations."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.recover_population",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout",
+          "statement": "theorem recover_population : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings),\n  QatlibQuantumMeasurement.Papers.EntHamTom20.recover (QatlibQuantumMeasurement.Papers.EntHamTom20.population c g) = g",
+          "note": "Exact noiseless computational readout identifies each coupling and discards the gauge."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.population_recover_of_positive",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout",
+          "statement": "theorem population_recover_of_positive : ∀ (p : QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration → ℝ),\n  (∀ (s : QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration), 0 < p s) →\n    ∑ s, p s = 1 →\n      ∀ (s : QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration),\n        QatlibQuantumMeasurement.Papers.EntHamTom20.population 0 (QatlibQuantumMeasurement.Papers.EntHamTom20.recover p)\n            s =\n          p s",
+          "note": "Every strictly positive normalized empirical distribution in the computational basis\nis fitted exactly by the recovered couplings of this saturated four-population sector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.computationalLeastSquares_fit",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout",
+          "statement": "theorem computationalLeastSquares_fit : ∀ (p : QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration → ℝ),\n  (∀ (s : QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration), 0 < p s) →\n    ∑ s, p s = 1 →\n      (QatlibQuantumMeasurement.Papers.EntHamTom20.leastSquares 0\n          (QatlibQuantumMeasurement.Papers.EntHamTom20.recover p) (fun x => 1) fun x => p) =\n        0",
+          "note": "The actual Eq. (A1) objective attains zero for positive normalized computational counts."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.computationalLeastSquares_identifies",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout",
+          "statement": "theorem computationalLeastSquares_identifies : ∀ (c d : ℝ) (g h : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings),\n  (QatlibQuantumMeasurement.Papers.EntHamTom20.leastSquares c g (fun x => 1) fun x =>\n        QatlibQuantumMeasurement.Papers.EntHamTom20.population d h) =\n      0 ↔\n    g = h",
+          "note": "On exact data from the same sector, a zero residual requires all three physical\ncouplings to agree, independently of the two scalar offsets."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF p. 6, Appendix A, Eq. (A2), depolarization model in the two-spin sector",
+      "statement": "For two spins the Eq. (A2) operator mixture adds a uniform population of p/4 to each of the coherent Gibbs populations weighted by 1−p.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.mixedGibbs_diagonal",
+          "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout",
+          "statement": "theorem mixedGibbs_diagonal : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings) (p : ℝ),\n  QatlibQuantumMeasurement.Papers.EntHamTom20.mixedGibbs c g p =\n    Matrix.diagonal fun s => ↑(QatlibQuantumMeasurement.Papers.EntHamTom20.mixedPopulation c g p s)",
+          "note": "For two spins the Eq. (A2) operator mixture adds a uniform population of p/4 to each of the coherent Gibbs populations weighted by 1−p."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 2–5 and 7–8, Figs. 1–5 and Appendices C and E, broader physical ansatz",
+      "statement": "Verify the noncommuting long-range Ising fits, the BW and CFT comparisons, and the dynamical entanglement spectra using the proposed momentum and higher-order correction terms.",
+      "status": "open",
+      "gap": "The checked two-spin longitudinal family uses two Z fields and one ZZ term. The full noncommuting dynamics with the additional operators, and the continuum comparisons, remain open.",
+      "lean": []
+    },
+    {
+      "id": "c006",
+      "locator": "PDF pp. 6–7, Appendix B, Eqs. (B1)–(B2), independent randomized verification",
+      "statement": "Verify the randomized cross-correlation calculation of state overlap and purity and the independent validation procedure for the stated fidelity ratio.",
+      "status": "open",
+      "gap": "The checked calculation gives the exact Born probabilities for each selected basis. The ensemble design identity, overlap estimator, independence and statistical fidelity validation remain open.",
+      "lean": []
+    },
+    {
+      "id": "c007",
+      "locator": "PDF pp. 2, 5–6, Figs. 1 and 5, and Eq. (A2), trapped-ion experiments and depolarization fit",
+      "statement": "Verify the empirical reconstruction of the coherent entanglement spectrum and depolarization separately in the reported experimental models, including the confidence and fidelity comparisons.",
+      "status": "open",
+      "gap": "The Eq. (A2) mixture is checked in a saturated commuting sector, in which coherent and depolarized representations can coincide. The experiment-specific identifiability, raw ion data fits and confidence calculations remain open.",
+      "lean": []
+    },
+    {
+      "id": "c008",
+      "locator": "PDF pp. 1 and 3–6, Figs. 2–3, and Appendix D, measurement and classical scaling",
+      "statement": "Verify the reported measurement budgets and their scaling in subsystem size and effective rank, the comparison with PLS and LRLS, and the resource claims of the broader experimental method.",
+      "status": "open",
+      "gap": "The exact ten-shot consumer illustrates a two-spin noiseless fit to a synthetic positive frequency table. The original sampling budgets, noise tolerance, scaling and classical cost comparisons remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "In this sector the probability log is the energy plus one common normalization offset.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.log_population",
+        "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs",
+        "statement": "theorem log_population : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings)\n  (s : QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration),\n  Real.log (QatlibQuantumMeasurement.Papers.EntHamTom20.population c g s) =\n    -QatlibQuantumMeasurement.Papers.EntHamTom20.energy c g s -\n      Real.log (QatlibQuantumMeasurement.Papers.EntHamTom20.partition c g)",
+        "note": "In this sector the probability log is the energy plus one common normalization offset."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "In the saturated commuting sector every depolarized Gibbs state also has a coherent-only\nGibbs representation. Thus the state alone cannot distinguish the amount of depolarization\nwithin this sector, even if all outcome probabilities are known.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.mixedGibbs_eq_coherent",
+        "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout",
+        "statement": "theorem mixedGibbs_eq_coherent : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings) (p : ℝ),\n  0 ≤ p →\n    p ≤ 1 →\n      QatlibQuantumMeasurement.Papers.EntHamTom20.mixedGibbs c g p =\n        QatlibQuantumMeasurement.Papers.EntHamTom20.gibbsState 0\n          (QatlibQuantumMeasurement.Papers.EntHamTom20.recover\n            (QatlibQuantumMeasurement.Papers.EntHamTom20.mixedPopulation c g p))",
+        "note": "In the saturated commuting sector every depolarized Gibbs state also has a coherent-only\nGibbs representation. Thus the state alone cannot distinguish the amount of depolarization\nwithin this sector, even if all outcome probabilities are known."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "The finite partition function is strictly positive.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.partition_pos",
+        "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs",
+        "statement": "theorem partition_pos : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings),\n  0 < QatlibQuantumMeasurement.Papers.EntHamTom20.partition c g",
+        "note": "The finite partition function is strictly positive."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Each normalized Gibbs population is strictly positive.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.population_pos",
+        "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs",
+        "statement": "theorem population_pos : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings)\n  (s : QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration),\n  0 < QatlibQuantumMeasurement.Papers.EntHamTom20.population c g s",
+        "note": "Each normalized Gibbs population is strictly positive."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "The scalar energy offset is a gauge in the normalized Gibbs populations.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.population_shift",
+        "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs",
+        "statement": "theorem population_shift : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings)\n  (s : QatlibQuantumMeasurement.Papers.EntHamTom20.Configuration),\n  QatlibQuantumMeasurement.Papers.EntHamTom20.population c g s =\n    QatlibQuantumMeasurement.Papers.EntHamTom20.population 0 g s",
+        "note": "The scalar energy offset is a gauge in the normalized Gibbs populations."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "The exact populations sum to one.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.EntHamTom20.sum_population",
+        "module": "QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs",
+        "statement": "theorem sum_population : ∀ (c : ℝ) (g : QatlibQuantumMeasurement.Papers.EntHamTom20.Couplings),\n  ∑ s, QatlibQuantumMeasurement.Papers.EntHamTom20.population c g s = 1",
+        "note": "The exact populations sum to one."
+      }
+    }
+  ],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at 6894ac57f87500cc921dde3db5c37ff71f1c0608. Combined source 69e7fe4f0f34e65f0be0f9687b0a66a8cf940eec; joint Verify pending."
+  }
+}

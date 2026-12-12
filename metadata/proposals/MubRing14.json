@@ -1,0 +1,127 @@
+{
+  "paper_id": "1412.4358v1",
+  "source": {
+    "url": "https://arxiv.org/abs/1412.4358v1",
+    "sha256": "516fb4a84cf15736dedde0e9598ca355e89d0b8fe43ecc0344848e308d87fee4"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 2–3, Eqs. (2.1), (2.6), (3.2), and the left panel of Fig. 1",
+      "statement": "The powers of the left field-based three-qubit circuit starting at the computational basis give nine orthonormal bases. Distinct bases have squared overlap 1/8 at every pair of columns, and the ninth power returns to the original basis up to a scalar phase.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MubRing14.generator_orthonormal",
+          "module": "QatlibQuantumMeasurement.Papers.MubRing14.MutualUnbiasedness",
+          "statement": "theorem generator_orthonormal : QatlibQuantumMeasurement.Papers.MubRing14.generator.conjTranspose *\n    QatlibQuantumMeasurement.Papers.MubRing14.generator =\n  1",
+          "note": "The field-based Fig. 1 generator has orthonormal columns."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MubRing14.generator_cycle",
+          "module": "QatlibQuantumMeasurement.Papers.MubRing14.MutualUnbiasedness",
+          "statement": "theorem generator_cycle : ∃ ζ, Complex.normSq ζ = 1 ∧ QatlibQuantumMeasurement.Papers.MubRing14.generator ^ 9 = ζ • 1",
+          "note": "The circuit returns to the starting basis after nine steps, up to scalar phase."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MubRing14.basisMatrix_orthonormal",
+          "module": "QatlibQuantumMeasurement.Papers.MubRing14.MutualUnbiasedness",
+          "statement": "theorem basisMatrix_orthonormal : ∀ (k : Fin 9),\n  (QatlibQuantumMeasurement.Papers.MubRing14.basisMatrix k).conjTranspose *\n      QatlibQuantumMeasurement.Papers.MubRing14.basisMatrix k =\n    1",
+          "note": "Every basis in the cyclic construction is orthonormal."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MubRing14.basisMatrix_mutuallyUnbiased",
+          "module": "QatlibQuantumMeasurement.Papers.MubRing14.MutualUnbiasedness",
+          "statement": "theorem basisMatrix_mutuallyUnbiased : ∀ (a b : Fin 9),\n  a ≠ b →\n    ∀ (i j : QatlibQuantumMeasurement.Papers.MubRing14.Register),\n      Complex.normSq\n          (((QatlibQuantumMeasurement.Papers.MubRing14.basisMatrix a).conjTranspose *\n              QatlibQuantumMeasurement.Papers.MubRing14.basisMatrix b)\n            i j) =\n        1 / 8",
+          "note": "Eq. (2.1) for all nine field-based bases of Fig. 1, with exact overlap `1/8`."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 3, Fig. 1 left panel, and p. 4, generator circuit discussion",
+      "statement": "The left figure circuit implements the normalized field-based generator by applying one Hadamard on each wire, controlled-Z from the top wire to each other wire, and the phase diag(1,i) on the top two wires, in the displayed order.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MubRing14.evaluate_fieldCircuit",
+          "module": "QatlibQuantumMeasurement.Papers.MubRing14.FieldCircuit",
+          "statement": "theorem evaluate_fieldCircuit : QatlibQuantumMeasurement.Papers.MubRing14.evaluate QatlibQuantumMeasurement.Papers.MubRing14.fieldCircuit =\n  QatlibQuantumMeasurement.Papers.MubRing14.generator",
+          "note": "The left figure circuit implements the normalized field-based generator by applying one Hadamard on each wire, controlled-Z from the top wire to each other wire, and the phase diag(1,i) on the top two wires, in the displayed order."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF p. 3, Fig. 1 left panel, gate counts",
+      "statement": "One application of the displayed left generator circuit uses three one-wire Hadamards, two controlled-Z gates, and two one-wire phase gates.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MubRing14.fieldCircuit_gate_counts",
+          "module": "QatlibQuantumMeasurement.Papers.MubRing14.FieldCircuit",
+          "statement": "theorem fieldCircuit_gate_counts : List.countP\n      (fun g =>\n        match g with\n        | QatlibQuantumMeasurement.Papers.MubRing14.Gate.hadamard w => true\n        | x => false)\n      QatlibQuantumMeasurement.Papers.MubRing14.fieldCircuit =\n    3 ∧\n  List.countP\n        (fun g =>\n          match g with\n          | QatlibQuantumMeasurement.Papers.MubRing14.Gate.controlledZ u v => true\n          | x => false)\n        QatlibQuantumMeasurement.Papers.MubRing14.fieldCircuit =\n      2 ∧\n    List.countP\n        (fun g =>\n          match g with\n          | QatlibQuantumMeasurement.Papers.MubRing14.Gate.phase w => true\n          | x => false)\n        QatlibQuantumMeasurement.Papers.MubRing14.fieldCircuit =\n      2",
+          "note": "One application of the displayed left generator circuit uses three one-wire Hadamards, two controlled-Z gates, and two one-wire phase gates."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 2–3, Eqs. (2.5)–(2.10), (3.1)–(3.2), field-based algebra and entanglement",
+      "statement": "Verify the Fibonacci-index and symplectic-generator construction from the stated binary matrices and classify the field-based set's three separable and six fully entangled bases.",
+      "status": "open",
+      "gap": "The checked unitary powers give the nine unbiased bases directly. The binary-matrix construction and entanglement count remain open.",
+      "lean": []
+    },
+    {
+      "id": "c005",
+      "locator": "PDF p. 3, Eqs. (3.3)–(3.4) and the center panel of Fig. 1",
+      "statement": "Verify the group-based generator, its nine bases and the stated (2,3,4) entanglement classification, including its displayed gate circuit.",
+      "status": "open",
+      "gap": "The exact gate and basis calculations cover the left field-based circuit. The group-based case remains open.",
+      "lean": []
+    },
+    {
+      "id": "c006",
+      "locator": "PDF p. 3, Eqs. (3.5)–(3.6) and the right panel of Fig. 1",
+      "statement": "Verify the semigroup-based matrices, the specified cyclic bases and their entanglement classification, and the displayed generator circuit.",
+      "status": "open",
+      "gap": "The semigroup construction, its circuit and the classification remain open.",
+      "lean": []
+    },
+    {
+      "id": "c007",
+      "locator": "PDF p. 4, Eqs. (3.7)–(3.8) and Fig. 2, offset construction",
+      "statement": "Verify the offset operation and the associated generator circuit that give the nine biseparable bases of the (0,9,0) structure.",
+      "status": "open",
+      "gap": "The verified circuit starts from the computational basis. The separate offset circuit and its entanglement claim remain open.",
+      "lean": []
+    },
+    {
+      "id": "c008",
+      "locator": "PDF pp. 1 and 4, four-qubit construction referred to the Supplemental Material",
+      "statement": "Verify the four-qubit constructions and gate-level conclusions cited in the fixed paper.",
+      "status": "open",
+      "gap": "The registered result is the fixed paper's displayed three-qubit circuit. The referred supplementary constructions remain open.",
+      "lean": []
+    },
+    {
+      "id": "c009",
+      "locator": "PDF pp. 1 and 4, introduction and concluding discussion, general gate scaling",
+      "statement": "Establish the claimed general scaling and optimality of the generator gate count as the number of qubits grows.",
+      "status": "open",
+      "gap": "The exact gate counts are for a single three-qubit generator. The scaling and optimality assertions remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "not_run",
+    "evidence": "Original source, exact export, ordinary proof uses and scoped audit at 2fd3c4f2352b7c203f72cf6e4ee4001767431c6f. Combined source ec6ab45f3a60fc41b78838009e16308d1bd294d8; joint Verify pending."
+  }
+}
