@@ -71,6 +71,7 @@ public import QatlibQuantumMeasurement.Papers.CriticalMERA14.FrozenEnvironment
 public import QatlibQuantumMeasurement.Papers.CriticalMERA14.LayerCertificate
 public import QatlibQuantumMeasurement.Papers.CryptoDisting99.Helstrom
 public import QatlibQuantumMeasurement.Papers.DarkPulsed19.PulsedProbeReadout
+public import QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher
 public import QatlibQuantumMeasurement.Papers.DeBurgh08.TetraEffects
 public import QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti
 public import QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer
@@ -153,6 +154,7 @@ public import QatlibQuantumMeasurement.Papers.InterferoQST20.InterferometricReco
 public import QatlibQuantumMeasurement.Papers.IntrinBayes19.CredibleRegionLayerIntegral
 public import QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse
 public import QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet
+public import QatlibQuantumMeasurement.Papers.IterState07.RayImposition
 public import QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign
 public import QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation
 public import QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC
@@ -170,6 +172,7 @@ public import QatlibQuantumMeasurement.Papers.LinRegTomog13.LeastSquares
 public import QatlibQuantumMeasurement.Papers.LinearPhoton18.TwoModePhases
 public import QatlibQuantumMeasurement.Papers.LinearPhoton18.VacuumInterferometer
 public import QatlibQuantumMeasurement.Papers.Ling08.CountLikelihood
+public import QatlibQuantumMeasurement.Papers.Ling08.MultinomialAccuracy
 public import QatlibQuantumMeasurement.Papers.LocalDataQST14.LocalDataReconstruction
 public import QatlibQuantumMeasurement.Papers.LocalMLE11.LocalMaxLikelihood
 public import QatlibQuantumMeasurement.Papers.LocalMinimax26.BlockNorm
@@ -330,6 +333,7 @@ public import QatlibQuantumMeasurement.Papers.OverlapTomo17.CoherentProbe
 public import QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool
 public import QatlibQuantumMeasurement.Papers.PACChannel18.ProductAmplification
 public import QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame
+public import QatlibQuantumMeasurement.Papers.PartialMUB08.GaloisFieldMUB
 public import QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB
 public import QatlibQuantumMeasurement.Papers.PathStokes23.PathBlocks
 public import QatlibQuantumMeasurement.Papers.PauliEvol16.Generator
@@ -354,6 +358,7 @@ public import QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed
 public import QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
 public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis
+public import QatlibQuantumMeasurement.Papers.PureEntEst07.BellSDPLocc
 public import QatlibQuantumMeasurement.Papers.PureEntEst07.PureEntanglementEst
 public import QatlibQuantumMeasurement.Papers.PureMinPOVM25.VitalBound
 public import QatlibQuantumMeasurement.Papers.PureNoRegret24.PureNoRegret
@@ -386,6 +391,7 @@ public import QatlibQuantumMeasurement.Papers.SDistRecon09.SDistReconstruction
 public import QatlibQuantumMeasurement.Papers.Saini25.Tangent
 public import QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal
 public import QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography
+public import QatlibQuantumMeasurement.Papers.SchattenConv07.NonCommAndRates
 public import QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates
 public import QatlibQuantumMeasurement.Papers.Schwemmer13.OverlapBias
 public import QatlibQuantumMeasurement.Papers.SelEffQST25.EntryClasses
@@ -406,6 +412,7 @@ public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNecessity
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNormalize
 public import QatlibQuantumMeasurement.Papers.Shang13.Superlevel
 public import QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM
+public import QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet
 public import QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy
 public import QatlibQuantumMeasurement.Papers.SingleParty17.SinglePartyTomography
 public import QatlibQuantumMeasurement.Papers.SingleSIC22.PauliShadows
@@ -453,6 +460,7 @@ public import QatlibQuantumMeasurement.Papers.TMatForm14.TMatrixForms
 public import QatlibQuantumMeasurement.Papers.TTCrossQST22.MatrixCross
 public import QatlibQuantumMeasurement.Papers.TasksPrem13.TasksAndPremises
 public import QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean
+public import QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMoments
 public import QatlibQuantumMeasurement.Papers.TelepBench10.TeleportationBenchmark
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
 public import QatlibQuantumMeasurement.Papers.TimeBin20.PointwiseDensity
