@@ -113,6 +113,7 @@ public import QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerificati
 public import QatlibQuantumMeasurement.Papers.Innocenti23.ShadowMean
 public import QatlibQuantumMeasurement.Papers.InterferoQST20.InterferometricRecovery
 public import QatlibQuantumMeasurement.Papers.IntrinBayes19.CredibleRegionLayerIntegral
+public import QatlibQuantumMeasurement.Papers.IonSideband22.JointResponse
 public import QatlibQuantumMeasurement.Papers.IterState07.IterativeStateDet
 public import QatlibQuantumMeasurement.Papers.JamesQubit01.TraceDesign
 public import QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation
