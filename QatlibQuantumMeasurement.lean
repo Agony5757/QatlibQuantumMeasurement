@@ -67,6 +67,8 @@ public import QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle
 public import QatlibQuantumMeasurement.Papers.DispPhoton09.DisplacedPhoton
 public import QatlibQuantumMeasurement.Papers.DynChannel24.ICNormalization
 public import QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography
+public import QatlibQuantumMeasurement.Papers.EdgeBlock08.RepeatedMeasurement
+public import QatlibQuantumMeasurement.Papers.EdgeBlock08.SpectralReconstruction
 public import QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum
 public import QatlibQuantumMeasurement.Papers.EffQSTII16.SpectrumLearning
 public import QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization
@@ -286,6 +288,7 @@ public import QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase
 public import QatlibQuantumMeasurement.Papers.PetzMatrix17.LocalReconstruction
 public import QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet
 public import QatlibQuantumMeasurement.Papers.PetzSmooth25.FiniteSmoothing
+public import QatlibQuantumMeasurement.Papers.PhaseDamp15.TimedObservations
 public import QatlibQuantumMeasurement.Papers.PhotonEffQST13.PhotonDetectionEff
 public import QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed
 public import QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap
