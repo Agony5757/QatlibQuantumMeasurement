@@ -39,6 +39,7 @@ public import QatlibQuantumMeasurement.Papers.BifurcTomog14.PhysicalImposition
 public import QatlibQuantumMeasurement.Papers.BlindQST20.TensorDemixing
 public import QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner
 public import QatlibQuantumMeasurement.Papers.BlumeKohout10.DeterminantHedge
+public import QatlibQuantumMeasurement.Papers.BlumeKohout10.HedgedLikelihoodBounds
 public import QatlibQuantumMeasurement.Papers.BlumeKohout12.RegionCoverage
 public import QatlibQuantumMeasurement.Papers.BoundedJoint26.MomentContraction
 public import QatlibQuantumMeasurement.Papers.BoundedJoint26.SupportGraphs
@@ -46,6 +47,7 @@ public import QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank
 public import QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit
 public import QatlibQuantumMeasurement.Papers.CSBounds12.CompressedBounds
 public import QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing
+public import QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness
 public import QatlibQuantumMeasurement.Papers.CVCompSens11.CVCompressedSensing
 public import QatlibQuantumMeasurement.Papers.CVShadow22.CVClassicalShadow
 public import QatlibQuantumMeasurement.Papers.CavityDecay16.DisplacedSeries
@@ -82,6 +84,7 @@ public import QatlibQuantumMeasurement.Papers.DetectorNoise26.Probability
 public import QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle
 public import QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher
 public import QatlibQuantumMeasurement.Papers.DispPhoton09.DisplacedPhoton
+public import QatlibQuantumMeasurement.Papers.DispPhoton09.InfiniteToeplitzAndReconstruction
 public import QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter
 public import QatlibQuantumMeasurement.Papers.DynChannel24.ICNormalization
 public import QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography
@@ -95,6 +98,7 @@ public import QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs
 public import QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout
 public import QatlibQuantumMeasurement.Papers.EntTradeoff24.EntanglementTradeoff
 public import QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock
+public import QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion
 public import QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability
 public import QatlibQuantumMeasurement.Papers.ExcRing16.FockRingGram
 public import QatlibQuantumMeasurement.Papers.FastOptQST18.ProjectedLeastSquares
@@ -183,6 +187,7 @@ public import QatlibQuantumMeasurement.Papers.LocalMinimax26.RectBlock
 public import QatlibQuantumMeasurement.Papers.LocalMinimax26.TwoPoint
 public import QatlibQuantumMeasurement.Papers.LocalPOVM23.Tetrahedron
 public import QatlibQuantumMeasurement.Papers.LocalProj09.LocalProjection
+public import QatlibQuantumMeasurement.Papers.LocalProj09.MultipartiteLocalProj
 public import QatlibQuantumMeasurement.Papers.LocalRandQST19.LocalRandomInversion
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornNormalize
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.BornPairing
@@ -299,6 +304,7 @@ public import QatlibQuantumMeasurement.Papers.NoisyFour21.MUBReadout
 public import QatlibQuantumMeasurement.Papers.NonConvexQST17.FactoredGradientDescent
 public import QatlibQuantumMeasurement.Papers.Norkin24.QuadraticError
 public import QatlibQuantumMeasurement.Papers.Nunn09.DesignFisher
+public import QatlibQuantumMeasurement.Papers.Nunn09.MinimalOEDAndAveraging
 public import QatlibQuantumMeasurement.Papers.NussCher09.ChernoffMoment
 public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalLimit
 public import QatlibQuantumMeasurement.Papers.NussCher09.ClassicalRisk
@@ -373,6 +379,7 @@ public import QatlibQuantumMeasurement.Papers.QuartitNmr14.Conditioning
 public import QatlibQuantumMeasurement.Papers.QuartitNmr14.IdealReadout
 public import QatlibQuantumMeasurement.Papers.QutritOpt21.OpticalSignals
 public import QatlibQuantumMeasurement.Papers.RandMeas18.TwoDesignPurity
+public import QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI
 public import QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit
 public import QatlibQuantumMeasurement.Papers.RankModel12.RankModelSelection
 public import QatlibQuantumMeasurement.Papers.ReapedQST22.ExactReadout
@@ -414,6 +421,7 @@ public import QatlibQuantumMeasurement.Papers.Shang13.Superlevel
 public import QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM
 public import QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet
 public import QatlibQuantumMeasurement.Papers.SingleCopy09.SingleCopy
+public import QatlibQuantumMeasurement.Papers.SingleCopy09.StateRestorationAndTomography
 public import QatlibQuantumMeasurement.Papers.SingleParty17.SinglePartyTomography
 public import QatlibQuantumMeasurement.Papers.SinglePrep21.SinglePrepEstimation
 public import QatlibQuantumMeasurement.Papers.SingleSIC22.PauliShadows
