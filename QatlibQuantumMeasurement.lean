@@ -339,6 +339,7 @@ public import QatlibQuantumMeasurement.Papers.TasksPrem13.TasksAndPremises
 public import QatlibQuantumMeasurement.Papers.Tasnadi08.SphereMean
 public import QatlibQuantumMeasurement.Papers.TelepBench10.TeleportationBenchmark
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
+public import QatlibQuantumMeasurement.Papers.TimeBin20.PointwiseDensity
 public import QatlibQuantumMeasurement.Papers.TimeDomain20.TimeDomainQST
 public import QatlibQuantumMeasurement.Papers.TomoPicture10.TomographicPicture
 public import QatlibQuantumMeasurement.Papers.Toth10.PauliCounts
