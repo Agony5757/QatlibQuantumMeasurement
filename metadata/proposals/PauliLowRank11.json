@@ -9,121 +9,232 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Secs. 1 and 3, Eqs. (1)–(2), (6), (14)–(16), and (23)–(24)",
-      "statement": "Hilbert–Schmidt trace pairing and Frobenius energy identities, Pauli basis orthogonality and Parseval energy conservation ∑_P |Tr(P X)|^2 = d Tr(X† X), equivalence between quadratic-form bounds and the restricted isometry property Eqs. (14)–(16), the quadratic inequality step Eqs. (23)–(24), and deterministic cone/null-space recovery uniqueness under RIP Eq. (6).",
+      "locator": "Secs. 1, 2.2, 3.1, Eqs. (1)–(2), (6), (14)–(16), (23)–(24)",
+      "statement": "Hilbert–Schmidt pairing and Pauli basis orthogonality/Parseval identity ∑_P |Tr(P X)|² = d Tr(X† X), RIP quadratic-form equivalence Eqs. (14)–(16), quadratic inequality bound Eqs. (23)–(24), and deterministic RIP cone/null-space uniqueness Eq. (6).",
       "status": "proved",
       "gap": "",
       "lean": [
         {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
           "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.mtrace_eq_trace",
-          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
           "statement": "theorem mtrace_eq_trace : ∀ {ι : Type u_1} [inst : Fintype ι] (M : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.PauliLowRank11.mtrace M = M.trace",
-          "note": "The matrix trace `Tr M = ∑ i, M i i`, the trace appearing in the measurement coefficients `Tr(S_i* X)` of Eq. (2) of 1103.2816v1. -/ public def mtrace {ι : Type*} [Fintype ι] (M : Matrix ι ι ℂ) : ℂ := ∑ i, M i i /-- The formal trace `mtrace` is Mathlib's `Matrix.trace`, so it is the matrix trace `Tr` of Sec. 1 of 1103.2816v1."
+          "note": "The formal trace `mtrace` is Mathlib's `Matrix.trace`, so it is the matrix trace `Tr` of Sec. 1 of 1103.2816v1."
         },
         {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
           "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair_apply",
-          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
           "statement": "theorem hsPair_apply : ∀ {ι : Type u_1} [inst : Fintype ι] (A B : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair A B = ∑ i, ∑ j, star (A i j) * B i j",
-          "note": "The Hilbert–Schmidt inner product `(A, B) = Tr(A† B) = ∑ i j, conj(A i j) * B i j` of Sec. 1 of 1103.2816v1, the inner product of the measurement coefficients of Eq. (2) and of the RIP condition (6). -/ public def hsPair {ι : Type*} [Fintype ι] (A B : Matrix ι ι ℂ) : ℂ := ∑ i, ∑ j, star (A i j) * B i j /-- Entry form of the Hilbert–Schmidt inner product of Sec. 1 of 1103.2816v1."
+          "note": "Entry form of the Hilbert–Schmidt inner product of Sec. 1 of 1103.2816v1."
         },
         {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
           "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq_apply",
-          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
           "statement": "theorem frobSq_apply : ∀ {ι : Type u_1} [inst : Fintype ι] (X : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq X = ∑ i, ∑ j, star (X i j) * X i j",
-          "note": "The squared Frobenius norm `‖X‖₂² = (X, X) = Tr(X† X)` of Sec. 1 of 1103.2816v1. -/ public def frobSq {ι : Type*} [Fintype ι] (X : Matrix ι ι ℂ) : ℂ := hsPair X X /-- Entry form of the squared Frobenius norm of Sec. 1 of 1103.2816v1."
+          "note": "Entry form of the squared Frobenius norm of Sec. 1 of 1103.2816v1."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair_eq_mtrace",
           "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair_eq_mtrace",
           "statement": "theorem hsPair_eq_mtrace : ∀ {ι : Type u_1} [inst : Fintype ι] (A B : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair A B =\n    QatlibQuantumMeasurement.Papers.PauliLowRank11.mtrace (A.conjTranspose * B)",
           "note": "The Hilbert–Schmidt inner product is `Tr(A† B)`, the trace form of Sec. 1 of 1103.2816v1."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair_conj_symm",
           "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair_conj_symm",
           "statement": "theorem hsPair_conj_symm : ∀ {ι : Type u_1} [inst : Fintype ι] (A B : Matrix ι ι ℂ),\n  star (QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair A B) =\n    QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair B A",
           "note": "The Hilbert–Schmidt inner product is conjugate-symmetric, `conj (A, B) = (B, A)`; this is the Hermiticity of `(A, B) = Tr(A† B)` used in Sec. 1 and Sec. 3.1 of 1103.2816v1."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq_conj",
           "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq_conj",
           "statement": "theorem frobSq_conj : ∀ {ι : Type u_1} [inst : Fintype ι] (X : Matrix ι ι ℂ),\n  star (QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq X) =\n    QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq X",
           "note": "The Frobenius energy `(X, X)` is real, `conj (X, X) = (X, X)`; this is the real-valued squared 2-norm `‖X‖₂²` entering the RIP condition (6) of 1103.2816v1."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq_eq_mtrace",
           "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq_eq_mtrace",
           "statement": "theorem frobSq_eq_mtrace : ∀ {ι : Type u_1} [inst : Fintype ι] (X : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq X =\n    QatlibQuantumMeasurement.Papers.PauliLowRank11.mtrace (X.conjTranspose * X)",
           "note": "`Tr(X† X) = ‖X‖₂²`, the energy on the right-hand side of the Parseval identity of Sec. 1 of 1103.2816v1."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.basis_element_energy",
           "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.basis_element_energy",
           "statement": "theorem basis_element_energy : ∀ {ι : Type u_1} {σ : Type u_2} [inst : Fintype ι] (P : σ → Matrix ι ι ℂ) (d : ℂ),\n  (∀ (a : σ), QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (P a) (P a) = d) →\n    ∀ (a : σ), QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq (P a) = d",
           "note": "Eq. (1) of 1103.2816v1 in the extremal incoherent case `K = 1`: every element of a scaled-orthonormal Pauli-type basis has Hilbert–Schmidt energy `Tr(P_a† P_a) = d`, so the normalized elements `P_a/√d` have unit Frobenius norm."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.coeff_orthogonality",
           "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.coeff_orthogonality",
           "statement": "theorem coeff_orthogonality : ∀ {ι : Type u_1} {σ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype σ] (P : σ → Matrix ι ι ℂ) (d : ℂ),\n  (∀ (a : σ), QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (P a) (P a) = d) →\n    (∀ (a b : σ), a ≠ b → QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (P a) (P b) = 0) →\n      ∀ (X : Matrix ι ι ℂ) (a : σ),\n        ∑ b,\n            QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (P a) (P b) *\n              QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (P b) X =\n          d * QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (P a) X",
           "note": "The orthogonality relations `Tr(P_a† P_b) = d δ_ab` of the Pauli basis (Sec. 1 of 1103.2816v1) in coefficient form: `∑ b, (P_a, P_b) * (P_b, X) = d * (P_a, X)`."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.parseval_pauli",
           "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.parseval_pauli",
           "statement": "theorem parseval_pauli : ∀ {ι : Type u_1} {σ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype σ] (P : σ → Matrix ι ι ℂ) (d : ℂ),\n  star d = d →\n    (∀ (X : Matrix ι ι ℂ) (i j : ι),\n        ∑ a, QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (P a) X * P a i j = d * X i j) →\n      ∀ (X : Matrix ι ι ℂ),\n        ∑ a,\n            QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (P a) X *\n              star (QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (P a) X) =\n          d * QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq X",
           "note": "Parseval / energy conservation for a complete scaled-orthonormal Pauli-type basis: `∑ a, |(P a, X)|² = d * (X, X)`, i.e. `∑_P |Tr(P X)|² = d Tr(X† X)` for the Pauli basis of `C^{d×d}`. This is the Hilbert–Schmidt energy identity of Sec. 1 and Sec. 3 of 1103.2816v1."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.rip_of_quadratic_bound",
           "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.rip_of_quadratic_bound",
           "statement": "theorem rip_of_quadratic_bound : ∀ {e q δ : ℝ}, 0 ≤ e → |q| ≤ (2 * δ - δ ^ 2) * e → (1 - δ) ^ 2 * e ≤ e + q ∧ e + q ≤ (1 + δ) ^ 2 * e",
           "note": "Eqs. (14)–(16) of 1103.2816v1: if the quadratic form `q = (X, (A*A - I) X)` of the sampling operator satisfies `|q| ≤ (2δ - δ²) ‖X‖₂²`, then the two-sided RIP bound `(1-δ)² ‖X‖₂² ≤ ‖A X‖₂² ≤ (1+δ)² ‖X‖₂²` of Eq. (14) holds."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.quadratic_bound_of_rip",
           "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.quadratic_bound_of_rip",
           "statement": "theorem quadratic_bound_of_rip : ∀ {e q δ : ℝ},\n  0 ≤ e → (1 - δ) ^ 2 * e ≤ e + q ∧ e + q ≤ (1 + δ) ^ 2 * e → -((2 * δ + δ ^ 2) * e) ≤ q ∧ q ≤ (2 * δ + δ ^ 2) * e",
           "note": "Eq. (14) implies Eq. (15) of 1103.2816v1: the two-sided RIP bound `(1-δ)² e ≤ e + q ≤ (1+δ)² e` implies the quadratic-form bounds `-(2δ + δ²) e ≤ q ≤ (2δ + δ²) e` for the error form `q` and the energy `e ≥ 0`."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.quadratic_ineq_bound",
           "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.quadratic_ineq_bound",
           "statement": "theorem quadratic_ineq_bound : ∀ {E0 C0 : ℝ}, 0 ≤ E0 → 0 ≤ C0 → E0 ^ 2 - C0 ^ 2 * E0 - C0 ^ 2 ≤ 0 → E0 ≤ C0 ^ 2 + C0",
           "note": "Eqs. (23)–(24) of 1103.2816v1: the quadratic inequality `E₀² - C₀² E₀ - C₀² ≤ 0` for the mean restricted-isometry error `E₀` forces `E₀ ≤ C₀² + C₀`, the simplified upper bound for the larger root `α₊`."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.eq_zero_of_rip_nullspace",
           "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.eq_zero_of_rip_nullspace",
           "statement": "theorem eq_zero_of_rip_nullspace : ∀ {ι : Type u_1} {σ : Type u_2} (A : Matrix ι ι ℂ → σ → ℂ) (nrm : Matrix ι ι ℂ → ℝ) (nrmY : (σ → ℂ) → ℝ)\n  (U : Matrix ι ι ℂ → Prop),\n  ∀ δ < 1,\n    nrmY 0 = 0 →\n      (∀ (H : Matrix ι ι ℂ), nrm H = 0 → H = 0) →\n        (∀ (H : Matrix ι ι ℂ), 0 ≤ nrm H) →\n          (∀ (H : Matrix ι ι ℂ), U H → (1 - δ) * nrm H ≤ nrmY (A H) ∧ nrmY (A H) ≤ (1 + δ) * nrm H) →\n            ∀ (H : Matrix ι ι ℂ), U H → A H = 0 → H = 0",
           "note": "The null-space step of the RIP uniqueness argument (Eq. (6) and Sec. 2.2 of 1103.2816v1): if the measurement map annihilates `H`, `H` lies in the RIP cone `U` where the lower bound of Eq. (6) holds with `δ < 1`, and the energy `nrm` vanishes only at the zero matrix, then `H = 0`."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.recovery_unique_of_rip",
           "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.recovery_unique_of_rip",
           "statement": "theorem recovery_unique_of_rip : ∀ {ι : Type u_1} {σ : Type u_2} (A : Matrix ι ι ℂ → σ → ℂ) (nrm : Matrix ι ι ℂ → ℝ) (nrmY : (σ → ℂ) → ℝ)\n  (U : Matrix ι ι ℂ → Prop),\n  ∀ δ < 1,\n    nrmY 0 = 0 →\n      (∀ (H : Matrix ι ι ℂ), nrm H = 0 → H = 0) →\n        (∀ (H : Matrix ι ι ℂ), 0 ≤ nrm H) →\n          (∀ (X Y : Matrix ι ι ℂ), A (X - Y) = A X - A Y) →\n            (∀ (H : Matrix ι ι ℂ), U H → (1 - δ) * nrm H ≤ nrmY (A H) ∧ nrmY (A H) ≤ (1 + δ) * nrm H) →\n              ∀ (M X : Matrix ι ι ℂ), A X = A M → U (X - M) → X = M",
           "note": "Sec. 2.2 of 1103.2816v1: finite-dimensional uniqueness of low-rank matrix recovery under the RIP cone condition. If `X` and `M` give the same measurements `A X = A M` and the error `X - M` lies in the cone `U` on which the RIP lower bound of Eq. (6) holds with `δ < 1`, then `X = M`."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.samplingCoeff_zero",
           "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.PauliParseval",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.samplingCoeff_zero",
           "statement": "theorem samplingCoeff_zero : ∀ {ι : Type u_1} {σ : Type u_2} [inst : Fintype ι] (S : σ → Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.PauliLowRank11.samplingCoeff S 0 = 0",
-          "note": "Eq. (2) of 1103.2816v1: the sampling coefficients `(A(X))_i = (S_i, X)` of the measurement operators `S_i`, before the paper's scalar normalization by `√(d/m)`. -/ public def samplingCoeff {ι σ : Type*} [Fintype ι] (S : σ → Matrix ι ι ℂ) (X : Matrix ι ι ℂ) : σ → ℂ := fun i => hsPair (S i) X /-- Eq. (2) of 1103.2816v1: the sampling operator annihilates the zero matrix, `A(0) = 0`."
+          "note": "Eq. (2) of 1103.2816v1: the sampling operator annihilates the zero matrix, `A(0) = 0`."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Secs. 2–4, Dudley entropy-integral / chaining proof that O(r d log^6 d) random Pauli measurements satisfy rank-r RIP",
-      "statement": "Probabilistic Rudelson–Vershynin / Dudley chaining proof establishing universal rank-r RIP for O(r d log^6 d) random Pauli observables and noisy nuclear-norm recovery bounds.",
+      "locator": "Sec. 2.2, Propositions 2.2–2.3, Eqs. (7)–(10), Footnote 3",
+      "statement": "Density-matrix tail trace-norm bound ‖M_c‖₁ ≤ 1 - r/d deriving Eq. (8) from Eq. (7), derivation of Eq. (10) from Proposition 2.3 Eq. (9), and Footnote 3 flat-spectrum comparison.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.density_tail_trace_norm_and_eq8",
+          "statement": "theorem density_tail_trace_norm_and_eq8 : ∀ {d r : ℕ},\n  0 < d →\n    0 < r →\n      r ≤ d →\n        ∀ (σ : Fin d → ℝ),\n          Antitone σ →\n            ∑ i, σ i = 1 →\n              ∀ {err C0 C1 noise : ℝ},\n                0 ≤ C1 →\n                  err ≤ C0 * √↑(r * d) * noise + (C1 * ∑ i, if ↑i < r then 0 else σ i) / ↑r →\n                    (∑ i, if ↑i < r then 0 else σ i) ≤ 1 - ↑r / ↑d ∧ err ≤ C0 * √↑(r * d) * noise + C1 / ↑r - C1 / ↑d",
+          "note": "**Sec. 2.2, Eq. (8) Tail Trace-Norm Bound (p. 5)**:\nFor any `d`-dimensional density matrix with non-increasing eigenvalues\n`σ : Fin d → ℝ` (`Antitone σ`, `σ i ≥ 0`, `∑ σ = 1`) and any rank cutoff `r ≤ d`,\nthe residual tail `M_c` satisfies `‖M_c‖₁ = ∑_{i ≥ r} σ_i ≤ 1 - r / d`.\nCombining with Proposition 2.2 Eq. (7) yields Eq. (8):\n`err ≤ C₀ √(r d) σ_noise + C₁ / r - C₁ / d`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.prop2_3_eq9_implies_eq10",
+          "statement": "theorem prop2_3_eq9_implies_eq10 : ∀ {d r : ℕ},\n  r ≤ d →\n    ∀ (σ : Fin d → ℝ) {err C0 C2 noise : ℝ},\n      0 ≤ C0 →\n        0 ≤ C2 →\n          0 ≤ noise →\n            1 ≤ d →\n              (err ^ 2 ≤\n                  (C0 * ∑ i, if ↑i < r then min (σ i ^ 2) (↑d * noise ^ 2) else 0) +\n                    C2 * Real.log ↑d ^ 6 * ∑ i, if ↑i < r then 0 else σ i ^ 2) →\n                have tail2 := √(∑ i, if ↑i < r then 0 else σ i ^ 2);\n                err ≤ √C0 * √↑(r * d) * noise + √C2 * Real.log ↑d ^ 3 * tail2",
+          "note": "**Sec. 2.2, Proposition 2.3 Eq. (9) → Eq. (10) (p. 6)**:\nFrom the squared error bound Eq. (9),\n`err² ≤ C₀ ∑_{i < r} min(σ_i², d σ_noise²) + C₂ (log d)^6 ‖M_c‖₂²`,\ndeduce the simplified error bound Eq. (10):\n`err ≤ √C₀ · √(r d) · σ_noise + √C₂ · (log d)^3 · ‖M_c‖₂`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.footnote3_flat_spectrum",
+          "statement": "theorem footnote3_flat_spectrum : ∀ {c r : ℕ},\n  1 ≤ c →\n    1 ≤ r →\n      have tail1 := ↑((c - 1) * r) * (1 / ↑(c * r));\n      have tail2 := √(↑((c - 1) * r) * (1 / ↑(c * r)) ^ 2);\n      tail2 = √↑((c - 1) * r) / ↑(c * r) ∧ tail1 / ↑r = (↑c - 1) / (↑c * ↑r) ∧ tail1 / ↑r < 1 / ↑r",
+          "note": "**Footnote 3 (p. 6) Flat Rank-`c r` Spectrum**:\nFor `c ≥ 1, r ≥ 1` and a flat spectrum with `c r` nonzero singular values equal to `1 / (c r)`,\nthe tail `M_c` has Frobenius norm `√((c - 1) r) / (c r)` and trace-norm ratio\n`‖M_c‖₁ / r = (c - 1) / (c r) < 1 / r`."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Secs. 2, 3.1–3.3, Eqs. (2), (22)–(34), (40)–(59)",
+      "statement": "Sampling unbiasedness E[A*A] = I, mean RIP error threshold m ≥ λ·4 C₄² d r K² log^6 d ⇒ E ε_r(A) ≤ 1/λ + 1/√λ Eqs. (25)–(26), per-summand (r)-norm bound Eq. (27), Ledoux–Talagrand tail assembly Eqs. (32)–(34), Gaussian metric bound d_G ≤ 2 R ‖·‖_X Eqs. (40)–(43), exact improper/interval Dudley entropy integrals L₁ + L₂ Eqs. (50)–(55), and Schatten p,q duality parameters Eqs. (58)–(59).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.sampling_unbiased_expectation_eq2",
+          "statement": "theorem sampling_unbiased_expectation_eq2 : ∀ {ι : Type u_1} {σ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype σ] (W : σ → Matrix ι ι ℂ) (d : ℕ),\n  0 < d →\n    (∀ (X : Matrix ι ι ℂ) (i j : ι),\n        ∑ a, QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (W a) X * W a i j = X i j) →\n      ∀ (X : Matrix ι ι ℂ),\n        (↑d ^ 2)⁻¹ *\n              ∑ a,\n                ↑d ^ 2 *\n                  (QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (W a) X *\n                    star (QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (W a) X)) =\n            QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq X ∧\n          (↑d ^ 2)⁻¹ • ∑ a, (↑d ^ 2 * QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (W a) X) • W a = X",
+          "note": "**Sec. 2, Eq. (2) Unbiasedness `E[A* A] = I` (p. 3)**:\nFor any complete orthonormal basis `{W_a}` of `ℂ^{d×d}` (`|σ| = d²`,\n`∑_a (W_a, X) • W_a = X`), uniform sampling over `{W_a}` with scaling `d / √m` gives\n`(1 / d²) ∑_a d² * |(W_a, X)|² = ‖X‖₂²` and `(1 / d²) ∑_a d² * (W_a, X) • W_a = X`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.mean_rip_error_bound_eq25_eq26",
+          "statement": "theorem mean_rip_error_bound_eq25_eq26 : ∀ {d r : ℕ},\n  2 ≤ d →\n    1 ≤ r →\n      ∀ {m E0 C4 K lam : ℝ},\n        0 ≤ E0 →\n          0 < C4 →\n            0 < K →\n              1 ≤ lam →\n                lam * (4 * C4 ^ 2 * ↑d * ↑r * K ^ 2 * Real.log ↑d ^ 6) ≤ m →\n                  E0 ≤ 2 * √(E0 + 1) * (√↑r * C4 * K * Real.log ↑d ^ 3) * √(↑d / m) →\n                    have C5 := √↑r * C4 * K * Real.log ↑d ^ 3;\n                    have C0 := 2 * C5 * √(↑d / m);\n                    C0 ≤ 1 / √lam ∧ E0 ^ 2 - C0 ^ 2 * E0 - C0 ^ 2 ≤ 0 ∧ E0 ≤ 1 / lam + 1 / √lam",
+          "note": "**Sec. 3.1, Eqs. (22)–(26) Sample Complexity `m = Ω(λ K² r d log^6 d)` & Mean RIP Error**:\nSuppose `0 ≤ E₀` satisfies Eq. (22), `E₀ ≤ 2 * √(E₀ + 1) * C₅ * √(d / m)`, where\n`C₅ = √r * C₄ * K * (log d)^3` (`C₄ > 0, K > 0, d ≥ 2, r ≥ 1`).\nIf `m ≥ λ * 4 * C₄² * d * r * K² * (log d)^6` (`λ ≥ 1`), then:\n1. `C₀ := 2 * C₅ * √(d / m) ≤ 1 / √λ`;\n2. `E₀² - C₀² E₀ - C₀² ≤ 0` (Eq. 23);\n3. **`E₀ ≤ 1 / λ + 1 / √λ`** (Eq. 26)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.summand_r_norm_bound_eq27",
+          "statement": "theorem summand_r_norm_bound_eq27 : ∀ {d r : ℕ},\n  1 ≤ d →\n    ∀ {m K lam C4 x2 x1 ip : ℝ},\n      0 < m →\n        0 ≤ K →\n          0 < lam →\n            0 < C4 →\n              0 ≤ x2 →\n                x2 ≤ 1 →\n                  x1 ≤ √↑r * x2 →\n                    ip ≤ K / √↑d * x1 →\n                      0 ≤ ip →\n                        |↑d ^ 2 / m * ip ^ 2 - 1 / m * x2 ^ 2| ≤ (↑d * ↑r * K ^ 2 + 1) / m ∧\n                          (1 ≤ ↑d * ↑r * K ^ 2 →\n                            2 ≤ Real.log ↑d ^ 6 →\n                              lam * (4 * C4 ^ 2 * ↑d * ↑r * K ^ 2 * Real.log ↑d ^ 6) ≤ m →\n                                (↑d * ↑r * K ^ 2 + 1) / m ≤ 1 / (lam * (4 * C4 ^ 2)))",
+          "note": "**Sec. 3.1, Eq. (27) Per-Summand `(r)`-Norm Bound (p. 8)**:\nFor any `X ∈ U₂` (`‖X‖₂ ≤ 1`, `‖X‖₁ ≤ √r ‖X‖₂`) and any incoherent measurement matrix `S_j`\nwith `|(S_j, X)| ≤ (K / √d) ‖X‖₁`,\n`|(d² / m) |(S_j, X)|² - (1 / m) ‖X‖₂²| ≤ (d r K² + 1) / m`.\nWhen `m ≥ λ · 4 C₄² d r K² (log d)^6`, `d r K² ≥ 1`, and `(log d)^6 ≥ 2`,\nthis is at most `1 / (λ · 4 C₄²)`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.concentration_tail_assembly_eq32_eq34",
+          "statement": "theorem concentration_tail_assembly_eq32_eq34 : ∀ {C7 : ℝ},\n  0 ≤ C7 →\n    ∀ {q s : ℕ},\n      Real.exp 1 * C7 ≤ ↑q →\n        1 ≤ q →\n          have t := 16 * √↑q * ↑s;\n          (C7 / ↑q) ^ (q + s ^ 2) + 2 * Real.exp (-t ^ 2 / (256 * ↑q)) ≤ (2 + Real.exp (-↑q)) * Real.exp (-↑s ^ 2)",
+          "note": "**Sec. 3.1, Eqs. (31)–(34) Concentration Parameter Assembly (pp. 8–9)**:\nUnder Ledoux-Talagrand's Theorem 3.2 Eq. (31) with `q ≥ e C₇`, `t = 16 √q · s`, and\n`ℓ = q + s²` (`s : ℕ`), prove the exact probability simplification Eq. (32):\n`(C₇ / q)^(q + s²) + 2 exp(-t² / (256 q)) ≤ (2 + exp(-q)) exp(-s²)`,\nand verify that choosing `s = c √λ` yields an exponentially small failure probability\n`2 (2 + exp(-q)) exp(-c² λ)` with deviation threshold `< 1/10` for all sufficiently large `λ`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.maxInnerNorm_spec",
+          "statement": "theorem maxInnerNorm_spec : ∀ {ι : Type u_1} [inst : Fintype ι] {m : ℕ} (V : Fin m → Matrix ι ι ℂ) (M : Matrix ι ι ℂ),\n  0 ≤ QatlibQuantumMeasurement.Papers.PauliLowRank11.maxInnerNorm V M ∧\n    ∀ (i : Fin m),\n      ‖QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (V i) M‖ ≤\n        QatlibQuantumMeasurement.Papers.PauliLowRank11.maxInnerNorm V M",
+          "note": "Nonnegativity and pointwise domination of `maxInnerNorm`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.gaussianMetric_le_two_R_maxInnerNorm_eq42_eq43",
+          "statement": "theorem gaussianMetric_le_two_R_maxInnerNorm_eq42_eq43 : ∀ {ι : Type u_1} [inst : Fintype ι] {m : ℕ} (V : Fin m → Matrix ι ι ℂ) (X Y : Matrix ι ι ℂ),\n  QatlibQuantumMeasurement.Papers.PauliLowRank11.gaussianMetric V X Y ≤\n      (√(∑ i, ‖QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (V i) X‖ ^ 2) +\n          √(∑ i, ‖QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (V i) Y‖ ^ 2)) *\n        QatlibQuantumMeasurement.Papers.PauliLowRank11.maxInnerNorm V (X - Y) ∧\n    ∀ (R : ℝ),\n      √(∑ i, ‖QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (V i) X‖ ^ 2) ≤ R →\n        √(∑ i, ‖QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (V i) Y‖ ^ 2) ≤ R →\n          QatlibQuantumMeasurement.Papers.PauliLowRank11.gaussianMetric V X Y ≤\n            2 * R * QatlibQuantumMeasurement.Papers.PauliLowRank11.maxInnerNorm V (X - Y)",
+          "note": "**Sec. 3.2, Eqs. (40)–(43) Gaussian Metric Bound `d_G(X, Y) ≤ 2 R ‖X - Y‖_X` (p. 10)**:\nFor any finite family `V : Fin m → Matrix ι ι ℂ` and any matrices `X, Y : Matrix ι ι ℂ`,\n1. `d_G(X, Y) ≤ (√(∑_i |(V_i, X)|²) + √(∑_i |(V_i, Y)|²)) * maxInnerNorm V (X - Y)`;\n2. If both `√(∑_i |(V_i, X)|²) ≤ R` and `√(∑_i |(V_i, Y)|²) ≤ R` (e.g. `X, Y ∈ U₂` with\n   `R = ‖∑_i |V_i⟩⟩⟨⟨V_i|‖_{(r)}^{1/2}`), then **`d_G(X, Y) ≤ 2 R ‖X - Y‖_X`**."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.dudley_small_scale_integrals_eq50_eq53",
+          "statement": "theorem dudley_small_scale_integrals_eq50_eq53 : ∀ {A K : ℝ},\n  0 < A →\n    0 < K →\n      ∫ (y : ℝ) in Set.Ioi (1 / A), 1 / y ^ 2 = A ∧\n        ∫ (y : ℝ) in Set.Ioi (1 / A), Real.log y / y ^ 2 = A * Real.log (1 / A) + A ∧\n          ∫ (y : ℝ) in Set.Ioi (1 / A), Real.log (1 + 2 * K * y) / y ^ 2 ≤ A * Real.log (1 + 2 * K / A) + A ∧\n            ∀ (d : ℕ),\n              1 ≤ d →\n                √2 * ↑d * (K / ↑d + (K / ↑d * Real.log (1 + 2 * K / (K / ↑d)) + K / ↑d)) =\n                  √2 * K * (2 + Real.log (1 + 2 * ↑d))",
+          "note": "**Sec. 3.2, Eqs. (50)–(53) Exact Small-Scale Improper Integral Bound for `L₁` (p. 11)**:\nFor any `A > 0` and `K > 0`:\n1. `∫ y in Set.Ioi (1 / A), 1 / y² = A`;\n2. `∫ y in Set.Ioi (1 / A), log y / y² = A * log (1 / A) + A`;\n3. `∫ y in Set.Ioi (1 / A), log (1 + 2 K y) / y² ≤ A * log (1 + 2 K / A) + A` (Eq. 52);\n4. Setting `A = K / d` (`d ≥ 1`), `√2 · d · (A + (A log (1 + 2 K / A) + A)) = √2 · K · (2 + log (1 + 2 d))`\n   (Eq. 53)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.dudley_large_scale_integral_eq54_eq55",
+          "statement": "theorem dudley_large_scale_integral_eq54_eq55 : ∀ {d m : ℕ},\n  2 ≤ d →\n    1 ≤ m →\n      ∀ {C1 K : ℝ},\n        0 < K →\n          ∫ (ε : ℝ) in K / ↑d..K, C1 * K / ε * Real.log ↑d ^ (3 / 2) * √(Real.log ↑m) =\n              C1 * K * Real.log ↑d ^ (5 / 2) * √(Real.log ↑m) ∧\n            (m ≤ d ^ 2 → Real.log ↑d ^ (5 / 2) * √(Real.log ↑m) ≤ √2 * Real.log ↑d ^ 3)",
+          "note": "**Sec. 3.2, Eqs. (54)–(55) Exact Large-Scale Dudley Integral `L₂` & Assembly (p. 11)**:\nFor `d ≥ 2`, `K > 0`, `C₁ ≥ 0`, `m ≥ 1`:\n1. `∫ ε in (K / d)..K, (C₁ * K / ε) * (log d)^(3/2) * √(log m) = C₁ * K * (log d)^(5/2) * √(log m)`;\n2. When `m ≤ d²`, `(log d)^(5/2) * √(log m) ≤ √2 * (log d)^3` (giving `C₅ = √r · C₄ K log³ d`\n   in Eq. 22)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.schatten_duality_parameters_eq58_eq59",
+          "statement": "theorem schatten_duality_parameters_eq58_eq59 : ∀ {d : ℕ},\n  3 ≤ d →\n    have q := Real.log ↑d;\n    have p := Real.log ↑d / (Real.log ↑d - 1);\n    1 / p + 1 / q = 1 ∧\n      1 / √(p - 1) = √(Real.log ↑d - 1) ∧\n        (1 / √(p - 1)) ^ 2 * √(q - 1) ≤ Real.log ↑d ^ (3 / 2) ∧ ↑d ^ (1 / q) = Real.exp 1",
+          "note": "**Sec. 3.3, Eqs. (58)–(59) Schatten Duality Parameter Identities (p. 12)**:\nFor `d ≥ 3` (so `log d > 1`), setting `p = log d / (log d - 1)` and `q = log d`:\n1. `1 / p + 1 / q = 1` (exact Hölder conjugates);\n2. `1 / √(p - 1) = √(log d - 1)` and `(1 / √(p - 1))² * √(q - 1) ≤ (log d)^(3/2)`;\n3. `d ^ (1 / q) = Real.exp 1` (`e`), justifying `‖V_j‖_q ≤ d^(1/q) ‖V_j‖_∞ = e K`."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Sec. 4, Theorem 4.1 & Proposition 2.3, Eqs. (60)–(63)",
+      "statement": "Concrete matrix proof that m distinct orthonormal Pauli-type observables satisfy the nuclear-norm quotient property NNQ(√(d/m)) Eq. (60), and assembly of Theorem 4.1 Eq. (62) at m = C r d log^6 d into Proposition 2.3 Eqs. (9) and (63).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.pauli_sampling_nnq_property_eq60",
+          "statement": "theorem pauli_sampling_nnq_property_eq60 : ∀ {d m : ℕ},\n  1 ≤ d →\n    1 ≤ m →\n      ∀ (S : Fin m → Matrix (Fin d) (Fin d) ℂ),\n        (∀ (i j : Fin m), QatlibQuantumMeasurement.Papers.PauliLowRank11.hsPair (S i) (S j) = if i = j then 1 else 0) →\n          ∀ (y : Fin m → ℂ),\n            ∑ i, ‖y i‖ ^ 2 ≤ ↑d / ↑m →\n              have X := ↑(√↑m / ↑d) • ∑ i, y i • S i;\n              QatlibQuantumMeasurement.Papers.PauliLowRank11.scaledSamplingOp d S X = y ∧\n                (QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq X).re = ↑m / ↑d ^ 2 * ∑ i, ‖y i‖ ^ 2 ∧\n                  √↑d * √(QatlibQuantumMeasurement.Papers.PauliLowRank11.frobSq X).re ≤ 1",
+          "note": "**Sec. 4, Eq. (60) Nuclear Norm Quotient Property `NNQ(√(d / m))` (p. 12 — Complete Matrix Proof)**:\nLet `S : Fin m → Matrix (Fin d) (Fin d) ℂ` (`d ≥ 1`, `m ≥ 1`) be ANY `m` pairwise-orthonormal\nmeasurement matrices (`hsPair (S i) (S j) = if i = j then 1 else 0`, such as `m` distinct\nnormalized Pauli observables `W_i = P_i / √d`).\nThen for EVERY `y : Fin m → ℂ` in the `√(d / m)`-radius Euclidean ball\n(`∑ i, ‖y i‖² ≤ d / m`), the explicit witness matrix\n`X = ((√m / d : ℝ) : ℂ) • ∑ i : Fin m, y i • S i` satisfies:\n1. `scaledSamplingOp d S X = y` (exact surjectivity `A(X) = y`);\n2. `(frobSq X).re = ((m : ℝ) / (d : ℝ)²) * (∑ i, ‖y i‖²) ≤ 1 / d`;\n3. `√d * √((frobSq X).re) ≤ 1` (hence `‖X‖₁ ≤ √d ‖X‖₂ ≤ 1`, i.e., `X ∈ B₁` and\n   **`A(B₁) ⊇ √(d / m) B₂`**)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.PauliLowRank11.RecoveryAndNNQ",
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliLowRank11.thm4_1_implies_prop2_3_eq62_eq63",
+          "statement": "theorem thm4_1_implies_prop2_3_eq62_eq63 : ∀ {d r : ℕ},\n  2 ≤ d →\n    1 ≤ r →\n      ∀ {m C C0 C1 C2 err_sq err head_term tail_sq tail2 noise normAMc : ℝ},\n        0 ≤ C →\n          0 ≤ C1 →\n            0 ≤ C2 →\n              0 ≤ tail_sq →\n                m = C * ↑r * ↑d * Real.log ↑d ^ 6 →\n                  err_sq ≤ C0 * head_term + (C1 + C2 * m / (1 ^ 2 * (↑r * ↑d))) * tail_sq →\n                    normAMc ≤ √(3 / 2) * tail2 →\n                      err ≤ C0 * (16 * √↑d * noise) * √↑r + (C1 + C2 / 1 * √(m / (↑r * ↑d))) * normAMc + tail2 →\n                        err_sq ≤ C0 * head_term + (C1 / Real.log 2 ^ 6 + C2 * C) * Real.log ↑d ^ 6 * tail_sq ∧\n                          err ≤ 16 * C0 * √↑(r * d) * noise + ((C1 + C2 * √C * Real.log ↑d ^ 3) * √(3 / 2) + 1) * tail2",
+          "note": "**Sec. 4, Theorem 4.1 → Proposition 2.3 Assembly (Eqs. 9, 62–63, p. 13)**:\n1. Inserting `μ = 1` (from `NNQ(√(d/m))`) and `m = C r d (log d)^6` (`d ≥ 2`) into Theorem 4.1\n   Eq. (62) yields Proposition 2.3 Eq. (9) with `C'₂ = C₁ / (log 2)^6 + C₂ * C`;\n2. Inserting `‖A(M_c)‖₂ ≤ √(3 / 2) ‖M_c‖₂` (Eq. 61), `λ = 16 √d σ`, `μ = 1`, and\n   `m = C r d (log d)^6` into Eq. (63) bounds the recovery error by\n   `(16 C₀) √(r d) σ + (1 + √(3 / 2) * (C₁ + C₂ √C (log d)^3)) ‖M_c‖₂`."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Secs. 2–4, Theorems 2.1, 3.2, 4.1 & Lemma 3.3 (probabilistic & Banach-space primitives)",
+      "statement": "Unconditional probabilistic chaining proof of universal rank-r RIP from random Pauli measurements via Banach-space symmetrization, Dudley's entropy integral inequality, Guédon–Mendelson–Pajor–Tomczak-Jaegermann Lemma 3.3 covering numbers, Ledoux–Talagrand Theorem 3.2 concentration, and Candès–Plan nuclear-norm stability.",
       "status": "open",
-      "gap": "Probabilistic Dudley entropy-integral chaining for O(r d log^6 d) random Pauli measurements and noisy nuclear-norm stability remain open.",
+      "gap": "Banach-space symmetrization, Dudley's Gaussian chaining inequality itself, Guédon–Mendelson–Pajor–Tomczak-Jaegermann covering-number Lemma 3.3, Ledoux–Talagrand Theorem 3.2 concentration inequality, and Candès–Plan noisy nuclear-norm stability theorem remain open.",
       "lean": []
     }
   ],
   "supplemental_results": [],
   "validation": {
     "status": "passed",
-    "evidence": "https://github.com/Agony5757/QatlibQuantumMeasurement/actions/runs/48884673369"
+    "evidence": "Candidate Verify run 49146282749 (artifact 16692170678) and inventory-receipt run 49146282525 passed on candidate commit 183f9775b37087e08aacdc59a2e16d0a64cc8a33 (Lean evidence snapshot 1f0be13f8412858bc36b160f6850f5f5f7e7eacb)."
   }
 }

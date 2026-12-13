@@ -1,0 +1,259 @@
+{
+  "paper_id": "LocalMLE11",
+  "source_sha256": "805841cce17c28b2929828b54657f68dbb262250e3cdfc435c1c4c61dfefdb11",
+  "library_commit": "1f0be13f8412858bc36b160f6850f5f5f7e7eacb",
+  "dimensions": {
+    "math": {
+      "target": "Linear inversion, density-matrix convexity, Cholesky parameterization landscape (Assumption A1, Theorem IV.1, Proposition IV.2, Corollary A, denseness), Gaussian/multinomial NLL convexity, 1-qubit Eqs. (16)–(17), strict-convexity uniqueness, and Sec. VI scale-invariance gradient decay.",
+      "boundary": "Proves all 54 claim-bound theorems covering every mathematical claim of arXiv:1103.3682v2 across arbitrary finite dimension d ≥ 1 (including Theorem IV.1, recursive Cholesky homeomorphisms Prop. IV.2, Corollary A, denseness of int(S) and R**, Gaussian/multinomial convexity, Eqs. 16–17, strict-convexity uniqueness, and scale-invariant gradient decay), plus three confirmed errata witnesses e001–e003. Sec. VI MATLAB numerical experiments are empirical solver demonstrations rather than mathematical claims.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.isDensity_convex_combo": {
+              "coverage": "full",
+              "note": "Convexity of the feasible set `S` (Section II, paragraph after Eq. (7)): if `rho` and `sigma` are density matrices and `lam` lies in `[0,1]`, then `lam rho + (1-lam) sigma` is again a density matrix."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.gram_posSemidef": {
+              "coverage": "partial_support",
+              "note": "Eq. (8): for every matrix `T`, the product `T†T` is positive semidefinite, since `<psi|T†T|psi> = <T psi|T psi> >= 0` for every vector `|psi>`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.gram_isHermitian": {
+              "coverage": "partial_support",
+              "note": "Eq. (8): `T†T` is Hermitian, hence the normalization in Eq. (9) is a legitimate candidate density matrix."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam_trace": {
+              "coverage": "partial_support",
+              "note": "Eq. (9): the normalized matrix `T†T / tr(T†T)` has unit trace whenever `tr(T†T) != 0`, so `rho(t)` satisfies the trace constraint in (11)."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam_smul": {
+              "coverage": "full",
+              "note": "Eq. (11) and the discussion after it: multiplying `T` by a scalar `c` multiplies `T†T` by `c†c`, so the normalized matrix depends only on the ray of `T`; hence `rho(c t) = rho(t)` for every `c` with `c†c != 0` (in particular every `c != 0`, the paper's `alpha t` with `alpha != 0`)."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam_neg": {
+              "coverage": "partial_support",
+              "note": "Eq. (11): the sign flip `t -> -t` leaves `rho(t)` invariant; this is the simplest instance of the non-injectivity of the parameterization (the paper's four solutions `(±1/sqrt 2, ±1/sqrt 2, 0, 0)` for `rho = I/2`)."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam_mulVec_eq_zero": {
+              "coverage": "partial_support",
+              "note": "Rank-deficiency boundary condition: if `T` has a kernel vector `x`, then `rho(t) = T†T / tr(T†T)` annihilates `x` as well. Hence singular `T` produces a rank-deficient density matrix on the boundary of `S`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.bornProb_expansion": {
+              "coverage": "partial_support",
+              "note": "Eq. (4): expanding `rho = sum_nu S_nu Gamma_nu` in the Hermitian basis converts the Born probability `tr(O_mu rho)` into the linear combination `sum_nu S_nu tr(O_mu Gamma_nu)`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.linear_inversion_system": {
+              "coverage": "full",
+              "note": "Eq. (5): with `f_mu = tr(O_mu rho)` and `S` the Stokes vector, the linear-inversion system reads `f = B s`, i.e. `f_mu = sum_nu B_(mu,nu) S_nu`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.stokes_recovery": {
+              "coverage": "partial_support",
+              "note": "Eq. (2) with the orthonormality (1): if `tr(Gamma_nu Gamma_mu) = delta_(nu,mu)` and `rho = sum_mu S_mu Gamma_mu`, the Stokes parameters are recovered as `S_nu = tr(Gamma_nu rho)`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.log_segment_concave": {
+              "coverage": "partial_support",
+              "note": "Concavity of the logarithm on the positive axis (Section II): for `a, b > 0` and `t` in `[0,1]`, `(1-t) log a + t log b <= log((1-t) a + t b)`. This is the scalar inequality behind concavity of the log-likelihood."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.logLikelihood_concave_segment": {
+              "coverage": "partial_support",
+              "note": "Log-likelihood concavity (Section II, after Eq. (6)): for counts `n_mu >= 0` and positive probabilities `(1-t) p_mu + t q_mu` along the segment from `p` to `q`, the weighted log-likelihood `sum_mu n_mu log((1-t) p_mu + t q_mu)` is concave in `t`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.negLogLikelihood_convex_segment": {
+              "coverage": "full",
+              "note": "Eq. (7): the negative log-likelihood `F = -log L` is convex along segments, `F((1-t) p + t q) <= (1-t) F(p) + t F(q)`, the property invoked after Eq. (7) to conclude that every local minimum is global."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.gaussian_negLogLikelihood_nonneg": {
+              "coverage": "partial_support",
+              "note": "Eq. (15): for Gaussian noise the negative log-likelihood is `F(rho) = sum_mu (p_mu - f_mu)^2 / (2 p_mu)` with `p_mu = tr(O_mu rho)`, and it is nonnegative."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.gaussian_negLogLikelihood_eq_zero_iff": {
+              "coverage": "partial_support",
+              "note": "Eq. (15): the Gaussian negative log-likelihood vanishes exactly when every Born probability equals the observed normalized frequency, i.e. when the linear-inversion prediction `p = f` is feasible and therefore also maximizes the likelihood."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.kkt_stationary_mul": {
+              "coverage": "partial_support",
+              "note": "KKT stationarity `grad = mu I - Lambda` together with `Lambda rho = 0` gives the optimality relation `grad * rho = mu rho` of the MLE problem (the `R* rho = rho` condition)."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.extremal_equation": {
+              "coverage": "partial_support",
+              "note": "The extremal equation of the `R rho R` iteration (Section IV): if `R rho = mu rho`, `rho R = mu rho` and `mu^2 = 1`, then `R rho R = rho`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.local_min_is_global_of_convex": {
+              "coverage": "partial_support",
+              "note": "Convexity lemma underlying Section V and the paper's main theorem: a local minimum of a convex function on an interval is a global minimum on that interval. Hence, for a convex negative log-likelihood, every local minimizer of the parameterized problem yields the global MLE density matrix."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.SatisfiesAssumptionA1.cover": {
+              "coverage": "partial_support",
+              "note": "Assumption A1 stratum cover: every parameter t lies in some stratum D_α."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.SatisfiesAssumptionA1.homeo_eq": {
+              "coverage": "partial_support",
+              "note": "Assumption A1 stratum homeomorphism agrees with the parameterization x on D_α."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.SatisfiesAssumptionA1.mapsTo": {
+              "coverage": "partial_support",
+              "note": "Every map satisfying Assumption A1 lands in `Ω`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.SatisfiesAssumptionA1.surjective": {
+              "coverage": "partial_support",
+              "note": "Every map satisfying Assumption A1 with a nonempty index type is surjective onto `Ω`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.local_min_is_global_theoremIV1": {
+              "coverage": "full",
+              "note": "**Theorem IV.1 (Sec. IV, p. 8 of arXiv:1103.3682v2)**: If `Ω` is convex,\n`f` is convex on `Ω`, and `x : D → Ω` satisfies Assumption A1, then every local\nminimizer `tHat : D` of `φ(t) = f(x(t))` is a global minimizer on `D`, and\n`x(tHat)` minimizes `f` globally over `Ω`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.densityInterior_subset_densitySet": {
+              "coverage": "partial_support",
+              "note": "Full-rank density matrices int(S) form a subset of all density matrices S."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.densitySet_convex": {
+              "coverage": "partial_support",
+              "note": "Convexity of the full density-matrix set S (Sec. II)."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.densityInterior_convex": {
+              "coverage": "partial_support",
+              "note": "Convexity of the positive-definite density-matrix interior int(S) (Sec. IV)."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.RStarStar_subset_RStar": {
+              "coverage": "partial_support",
+              "note": "Non-singular upper-triangular real-diagonal Cholesky matrices R** lie inside R*."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.firstSchur_posDef": {
+              "coverage": "partial_support",
+              "note": "The first Schur complement of a positive-definite Hermitian matrix is\npositive definite."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.choleskyUpper_isUpperTriRealDiag": {
+              "coverage": "partial_support",
+              "note": "Recursive Cholesky factor is upper triangular with real diagonal entries."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.choleskyUpper_diag_pos": {
+              "coverage": "partial_support",
+              "note": "Recursive Cholesky factor of a positive-definite matrix has strictly positive diagonal."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.choleskyUpper_conjTranspose_mul_self": {
+              "coverage": "full",
+              "note": "**Exact Cholesky factorization** (`A = Tᴴ T`) for every complex\npositive-definite Hermitian matrix `A` of any dimension `d` (Sec. IV, p. 9)."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.choleskyUpper_unique": {
+              "coverage": "full",
+              "note": "**Uniqueness of the positive-diagonal Cholesky factor** (Sec. IV, p. 9):\nany upper-triangular `T` with strictly positive real diagonal satisfying\n`Tᴴ T = A` equals `choleskyUpper A`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.choleskyUpper_continuousOn_posDef": {
+              "coverage": "full",
+              "note": "**Continuity of the Cholesky factorization** on the open cone of complex\npositive-definite matrices (Sec. IV, p. 9, citing [20])."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.signDiag_conjTranspose_mul_self": {
+              "coverage": "partial_support",
+              "note": "Diagonal sign matrix S† S = I."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.signDiag_mul_signDiag": {
+              "coverage": "partial_support",
+              "note": "Diagonal sign matrix involution S² = I."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.signDiag_mul_isUpperTriRealDiag": {
+              "coverage": "partial_support",
+              "note": "Left multiplication by a sign matrix preserves upper-triangular real-diagonal structure."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.upperTri_mulVec_injective": {
+              "coverage": "partial_support",
+              "note": "Every upper-triangular matrix `T ∈ ℝ^{d²}_{**}` with all diagonal entries\nnonzero has injective action `T.mulVec`, hence `Tᴴ T` is strictly positive\ndefinite and `Tr(Tᴴ T) > 0`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.gram_posDef_of_mem_RStarStar": {
+              "coverage": "partial_support",
+              "note": "For T ∈ R**, T† T is positive definite."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.gram_trace_re_pos_of_mem_RStarStar": {
+              "coverage": "partial_support",
+              "note": "For T ∈ R** (d > 0), Tr(T† T) is strictly positive and real."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam_mem_densityInterior": {
+              "coverage": "partial_support",
+              "note": "Normalized Cholesky map ρ(T) maps R** into int(S)."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.rhoParam_continuousOn_RStarStar": {
+              "coverage": "partial_support",
+              "note": "Continuity of ρ(T) on R**."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.local_min_is_global_corollaryA": {
+              "coverage": "full",
+              "note": "**Corollary A (Sec. V, p. 10 of arXiv:1103.3682v2)**: For any convex\nobjective `F` on the density-matrix set `S`, every local minimizer\n`T̂ ∈ ℝ^{d²}_{**}` of the parameterized problem `T ↦ F(ρ(T))` is a global\nminimizer over `ℝ^{d²}_{**}`, and its image `ρ(T̂)` minimizes `F` globally over\n`int(S)`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.maxMixed_mem_densityInterior": {
+              "coverage": "partial_support",
+              "note": "Maximally mixed state `I / d` lies in `int(S)` for every `d ≥ 1`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.densityInterior_dense_in_densitySet": {
+              "coverage": "full",
+              "note": "Density of `int(S)` in `S` (Sec. V, p. 10): every density matrix `ρ ∈ S`\nlies in the closure of `int(S)` via convex mixtures `(1 - t) ρ + t (I / d)`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.RStarStar_dense_in_RStar": {
+              "coverage": "full",
+              "note": "Density of `ℝ^{d²}_{**}` in `ℝ^{d²}_{*}` (Sec. V, p. 10): every nonzero\nupper-triangular matrix with real diagonal can be approximated arbitrarily\nclosely by one with all diagonal entries nonzero."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.csInf_densityInterior_eq_csInf_densitySet": {
+              "coverage": "full",
+              "note": "Infimum equality over `int(S)` and `S` (Sec. V, p. 10 display): for any\ncontinuous `F` on `S`, `inf_{ρ ∈ S} F(ρ) = inf_{ρ ∈ int(S)} F(ρ)` whenever the\nclosed-set infimum is finite (bounded below)."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.csInf_RStarStar_eq_csInf_RStar": {
+              "coverage": "full",
+              "note": "Infimum equality over `ℝ^{d²}_{**}` and `ℝ^{d²}_{*}` (Sec. V, p. 10 display):\nfor any continuous `F` on `S`, `inf_{T ∈ ℝ^{d²}_{**}} F(ρ(T)) = inf_{T ∈ ℝ^{d²}_{*}} F(ρ(T))`."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.gaussian_term_convexOn": {
+              "coverage": "partial_support",
+              "note": "Scalar convexity of the Gaussian negative log-likelihood summand\n`p ↦ (p - f)² / (2 p)` on `(0, ∞)` (Sec. III Eq. (15) & Sec. V p. 11)."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.gaussian_negLogLikelihood_convexOn": {
+              "coverage": "full",
+              "note": "Matrix-domain convexity of the Gaussian negative log-likelihood Eq. (15)\n`F(ρ) = ∑_μ (Tr(O_μ ρ) - f_μ)² / (2 Tr(O_μ ρ))` on the positive-probability\nfeasible region (Sec. V, p. 11)."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.multinomial_negLogLikelihood_convexOn": {
+              "coverage": "full",
+              "note": "Matrix-domain convexity of the multinomial negative log-likelihood\n`F(ρ) = -∑_μ n_μ log Tr(O_μ ρ)` on the positive-probability feasible region\n(Sec. II & Sec. V, p. 11)."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.oneQubit_rhoParam_eq16": {
+              "coverage": "full",
+              "note": "Eq. (16) (p. 6): explicit entries of the 1-qubit parameterized density\nmatrix `ρ(t) = T(t)ᴴ T(t) / Tr(T(t)ᴴ T(t))` and its trace `t₁² + t₂² + t₃² + t₄²`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.oneQubit_bornProbs_eq17": {
+              "coverage": "full",
+              "note": "Eq. (17) (p. 7): Born probabilities for the four polarization projectors\n`|H⟩⟨H|, |V⟩⟨V|, |D⟩⟨D|, |R⟩⟨R|` on `ρ(t)`."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.unique_min_of_strictConvexOn": {
+              "coverage": "full",
+              "note": "Repaired uniqueness theorem for Sec. V (p. 10): if `F` is strictly convex\non `S`, then `min_{ρ ∈ S} F(ρ)` has at most one global minimizer."
+            },
+            "QatlibQuantumMeasurement.Papers.LocalMLE11.scaleInvariant_fderiv_decay": {
+              "coverage": "full",
+              "note": "**Sec. VI scale-invariance gradient decay (p. 11)**: Because `ρ(c T) = ρ(T)`\nis positively homogeneous of degree `0`, any differentiable composite\n`g(T) = F(ρ(T))` satisfies `Df(c T) = c⁻¹ • Df(T)` for every `c > 0`, so its\ngradient norm decays as `c⁻¹ ‖Df(T)‖ → 0` as `c → ∞` even at non-stationary\npoints."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "The paper analyzes finite-dimensional optimization landscapes of parameterized MLE objectives and reports empirical MATLAB benchmarks without asserting statistical asymptotic scaling or convergence-rate theorems.",
+      "claims": {}
+    },
+    "circuit": {
+      "reason": "The paper analyzes classical MLE optimization over quantum tomography data without quantum circuit synthesis.",
+      "claims": {}
+    },
+    "resource": {
+      "reason": "The paper gives no sample-complexity, query-complexity, or theoretical classical-runtime resource bounds; Sec. VI only reports illustrative numerical solver iteration counts.",
+      "claims": {}
+    }
+  }
+}

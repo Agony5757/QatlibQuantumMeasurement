@@ -9,31 +9,487 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Fact 1, Eq. (18), finite scalar posterior",
-      "statement": "For finite posterior weights and scalar squared loss, the posterior risk decomposes as risk at the posterior mean plus squared distance to that mean. The posterior mean minimizes the risk.",
+      "locator": "Secs. 2.3–2.5, Facts 1–2, Eqs. (9), (14)–(19), Apps. A–B",
+      "statement": "Fact 1: Under Hilbert–Schmidt squared error tr[(ρ̂ - ρ)²] (and Euclidean vector squared error), the posterior mean estimator is physical and uniquely minimizes the average Bayes risk. Fact 2: Every constant-risk Bayes estimator is minimax, and a unique constant-risk Bayes estimator is uniquely minimax.",
       "status": "proved",
       "gap": "",
       "lean": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean_minimizes_posteriorRisk",
           "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MeanRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean_minimizes_posteriorRisk",
           "statement": "theorem posteriorMean_minimizes_posteriorRisk : ∀ {ι : Type u_1} [inst : Fintype ι] (w x : ι → ℝ) (a : ℝ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights w →\n    QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk w x\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean w x) ≤\n      QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk w x a",
           "note": "The posterior mean minimizes posterior weighted squared error among all scalar estimates `a`. This proves attainment of the minimum; uniqueness is not asserted here."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk_decomposition",
           "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MeanRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk_decomposition",
           "statement": "theorem posteriorRisk_decomposition : ∀ {ι : Type u_1} [inst : Fintype ι] (w x : ι → ℝ) (a : ℝ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights w →\n    QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk w x a =\n      QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorRisk w x\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean w x) +\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean w x - a) ^ 2",
           "note": "Weighted squared-error decomposition around the posterior mean: for any scalar estimate `a`, the posterior risk at `a` equals the posterior risk at the posterior mean plus the squared distance from the mean to `a`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner_self_eq_sum_normSq",
+          "statement": "theorem hsInner_self_eq_sum_normSq : ∀ {n : Type u_1} [inst : Fintype n] {A : Matrix n n ℂ},\n  A.IsHermitian → QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A A = ∑ i, ∑ j, ‖A i j‖ ^ 2",
+          "note": "For Hermitian matrices, `tr(A²)` equals the sum of squared entry moduli `∑_{i,j} ‖A_{i,j}‖²`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner_self_nonneg",
+          "statement": "theorem hsInner_self_nonneg : ∀ {n : Type u_1} [inst : Fintype n] {A : Matrix n n ℂ},\n  A.IsHermitian → 0 ≤ QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A A",
+          "note": "For a Hermitian matrix `A`, `tr(A²) ≥ 0`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner_self_eq_zero_iff",
+          "statement": "theorem hsInner_self_eq_zero_iff : ∀ {n : Type u_1} [inst : Fintype n] {A : Matrix n n ℂ},\n  A.IsHermitian → (QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A A = 0 ↔ A = 0)",
+          "note": "For a Hermitian matrix `A`, `tr(A²) = 0` iff `A = 0`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner_comm",
+          "statement": "theorem hsInner_comm : ∀ {n : Type u_1} [inst : Fintype n] (A B : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A B = QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner B A",
+          "note": "Symmetry of `hsInner`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner_add_left",
+          "statement": "theorem hsInner_add_left : ∀ {n : Type u_1} [inst : Fintype n] (A B C : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner (A + B) C =\n    QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A C + QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner B C",
+          "note": "Left linearity of `hsInner`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner_add_right",
+          "statement": "theorem hsInner_add_right : ∀ {n : Type u_1} [inst : Fintype n] (A B C : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A (B + C) =\n    QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A B + QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A C",
+          "note": "Right linearity of `hsInner`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner_sub_left",
+          "statement": "theorem hsInner_sub_left : ∀ {n : Type u_1} [inst : Fintype n] (A B C : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner (A - B) C =\n    QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A C - QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner B C",
+          "note": "Left subtraction for `hsInner`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner_smul_left",
+          "statement": "theorem hsInner_smul_left : ∀ {n : Type u_1} [inst : Fintype n] (c : ℝ) (A B : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner (↑c • A) B =\n    c * QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner A B",
+          "note": "Real scalar linearity of `hsInner` on the left."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr_split",
+          "statement": "theorem sqErr_split : ∀ {n : Type u_1} [inst : Fintype n] (ρHat ρ M : Matrix n n ℂ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr ρHat ρ =\n    QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr M ρ + QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr ρHat M +\n      2 * QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner (M - ρ) (ρHat - M)",
+          "note": "Exact algebraic expansion of `tr[(ρ̂ - ρ)²]` around any reference matrix `M`.\nNote the cross-term sign is `+2 tr[(M - ρ)(ρ̂ - M)] = +2 tr[(ρ - M)(M - ρ̂)]`\n(recording erratum `e001`: Appendix A, p. 21 prints `-2` instead of `+2`)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr_nonneg",
+          "statement": "theorem sqErr_nonneg : ∀ {n : Type u_1} [inst : Fintype n] {ρHat ρ : Matrix n n ℂ},\n  ρHat.IsHermitian → ρ.IsHermitian → 0 ≤ QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr ρHat ρ",
+          "note": "Nonnegativity of `sqErr` for Hermitian matrices."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr_eq_zero_iff",
+          "statement": "theorem sqErr_eq_zero_iff : ∀ {n : Type u_1} [inst : Fintype n] {ρHat ρ : Matrix n n ℂ},\n  ρHat.IsHermitian → ρ.IsHermitian → (QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr ρHat ρ = 0 ↔ ρHat = ρ)",
+          "note": "`sqErr ρ̂ ρ = 0` iff `ρ̂ = ρ` for Hermitian matrices."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator_apply",
+          "statement": "theorem matrixMeanEstimator_apply : ∀ {Ω : Type u_1} {D : Type u_2} {n : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype n]\n  (μ : MeasureTheory.Measure Ω) (L : D → Ω → ℝ) (state : Ω → Matrix n n ℂ) (d : D) (i j : n),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d i j =\n    (↑(QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d))⁻¹ * ∫ (ω : Ω), ↑(L d ω) * state ω i j ∂μ",
+          "note": "Entrywise integral formula for the mean estimator."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator_isHermitian",
+          "statement": "theorem matrixMeanEstimator_isHermitian : ∀ {Ω : Type u_1} {D : Type u_2} {n : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype n]\n  (μ : MeasureTheory.Measure Ω) (L : D → Ω → ℝ) (state : Ω → Matrix n n ℂ),\n  (∀ (ω : Ω), (state ω).IsHermitian) →\n    ∀ (d : D),\n      (∀ (i j : n), MeasureTheory.Integrable (fun ω => ↑(L d ω) * state ω i j) μ) →\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d).IsHermitian",
+          "note": "The matrix mean estimator is Hermitian whenever every `state ω` is Hermitian."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator_isDensityMatrix",
+          "statement": "theorem matrixMeanEstimator_isDensityMatrix : ∀ {Ω : Type u_1} {D : Type u_2} {n : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype n] [inst_2 : DecidableEq n]\n  (μ : MeasureTheory.Measure Ω) (L : D → Ω → ℝ) (state : Ω → Matrix n n ℂ),\n  (∀ (d : D) (ω : Ω), 0 ≤ L d ω) →\n    (∀ (ω : Ω), QatlibQuantumMeasurement.Papers.NgEnglert12.IsDensityMatrix (state ω)) →\n      (∀ (d : D) (i j : n), MeasureTheory.Integrable (fun ω => ↑(L d ω) * state ω i j) μ) →\n        ∀ (d : D),\n          0 < QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d →\n            QatlibQuantumMeasurement.Papers.NgEnglert12.IsDensityMatrix\n              (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d)",
+          "note": "The matrix mean estimator `ρ̂_ME[μ](d)` (Eq. 9) is always a physical density matrix\nwhenever every `state ω` is a density matrix, `L d ω ≥ 0`, and `Z(d) > 0`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator_orthogonal",
+          "statement": "theorem matrixMeanEstimator_orthogonal : ∀ {Ω : Type u_1} {D : Type u_2} {n : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype n]\n  (μ : MeasureTheory.Measure Ω) (L : D → Ω → ℝ) (state : Ω → Matrix n n ℂ) (d : D),\n  MeasureTheory.Integrable (L d) μ →\n    (∀ (i j : n), MeasureTheory.Integrable (fun ω => ↑(L d ω) * state ω i j) μ) →\n      QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d ≠ 0 →\n        ∀ (B : Matrix n n ℂ),\n          ∫ (ω : Ω),\n              L d ω *\n                QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d - state ω) B ∂μ =\n            0",
+          "note": "Orthogonal centering identity for the matrix mean estimator: for every data outcome `d`\nwith `Z(d) ≠ 0` and any matrix `B`,\n`∫ L(d | ω) Re(tr((ρ̂_ME(d) - ρ(ω)) B)) dμ(ω) = 0`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.matrixAvgRisk_decomposition",
+          "statement": "theorem matrixAvgRisk_decomposition : ∀ {Ω : Type u_1} {D : Type u_2} {n : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype D] [inst_2 : Fintype n]\n  (μ : MeasureTheory.Measure Ω) (L : D → Ω → ℝ) (state : Ω → Matrix n n ℂ),\n  (∀ (d : D), MeasureTheory.Integrable (L d) μ) →\n    (∀ (d : D) (i j : n), MeasureTheory.Integrable (fun ω => ↑(L d ω) * state ω i j) μ) →\n      (∀ (d : D),\n          MeasureTheory.Integrable\n            (fun ω =>\n              L d ω *\n                QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d) (state ω))\n            μ) →\n        (∀ (d : D), QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d ≠ 0) →\n          ∀ (ρHat : D → Matrix n n ℂ),\n            QatlibQuantumMeasurement.Papers.NgEnglert12.matrixAvgRisk μ L state ρHat =\n              QatlibQuantumMeasurement.Papers.NgEnglert12.matrixAvgRisk μ L state\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state) +\n                ∑ d,\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d *\n                    QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr (ρHat d)\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d)",
+          "note": "**Fact 1 — Exact Average-Risk Decomposition (Sec. 2.4 Eq. 18, App. A Eq. A.1)**:\nFor any estimator `ρ̂ : D → Matrix n n ℂ`,\n`F(ρ̂, μ) = F(ρ̂_ME[μ], μ) + ∑ d, Z(d) * tr[(ρ̂(d) - ρ̂_ME[μ](d))²]`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.fact1_matrix_uniqueBayes",
+          "statement": "theorem fact1_matrix_uniqueBayes : ∀ {Ω : Type u_1} {D : Type u_2} {n : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype D] [inst_2 : Fintype n]\n  (μ : MeasureTheory.Measure Ω) (L : D → Ω → ℝ) (state : Ω → Matrix n n ℂ),\n  (∀ (ω : Ω), (state ω).IsHermitian) →\n    (∀ (d : D), MeasureTheory.Integrable (L d) μ) →\n      (∀ (d : D) (i j : n), MeasureTheory.Integrable (fun ω => ↑(L d ω) * state ω i j) μ) →\n        (∀ (d : D),\n            MeasureTheory.Integrable\n              (fun ω =>\n                L d ω *\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr\n                    (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state d) (state ω))\n              μ) →\n          (∀ (d : D), 0 < QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d) →\n            ∀ (ρHat : D → Matrix n n ℂ),\n              (∀ (d : D), (ρHat d).IsHermitian) →\n                QatlibQuantumMeasurement.Papers.NgEnglert12.matrixAvgRisk μ L state\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state) ≤\n                    QatlibQuantumMeasurement.Papers.NgEnglert12.matrixAvgRisk μ L state ρHat ∧\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixAvgRisk μ L state ρHat =\n                      QatlibQuantumMeasurement.Papers.NgEnglert12.matrixAvgRisk μ L state\n                        (QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state) ↔\n                    ρHat = QatlibQuantumMeasurement.Papers.NgEnglert12.matrixMeanEstimator μ L state)",
+          "note": "**Fact 1 — Unique Bayes Optimality for Matrix Squared Error (Sec. 2.4 Eq. 18, App. A)**:\nUnder positive marginal likelihoods `Z(d) > 0`, the likelihood-weighted mean estimator\n`ρ̂_ME[μ]` minimizes average risk over all Hermitian estimators, and is the unique minimizer."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.fact1_vec_uniqueBayes",
+          "statement": "theorem fact1_vec_uniqueBayes : ∀ {D : Type u_1} [inst : Fintype D] {K : ℕ} (μ : MeasureTheory.Measure (Fin K → ℝ)) (L : D → (Fin K → ℝ) → ℝ),\n  (∀ (d : D), MeasureTheory.Integrable (L d) μ) →\n    (∀ (d : D) (k : Fin K), MeasureTheory.Integrable (fun p => L d p * p k) μ) →\n      (∀ (d : D) (k : Fin K), MeasureTheory.Integrable (fun p => L d p * p k ^ 2) μ) →\n        (∀ (d : D), 0 < QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d) →\n          ∀ (pHat : D → Fin K → ℝ),\n            QatlibQuantumMeasurement.Papers.NgEnglert12.vecAvgRisk μ L pHat =\n                QatlibQuantumMeasurement.Papers.NgEnglert12.vecAvgRisk μ L\n                    (QatlibQuantumMeasurement.Papers.NgEnglert12.vecMeanEstimator μ L) +\n                  ∑ d,\n                    QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ L d *\n                      QatlibQuantumMeasurement.Papers.NgEnglert12.vecSqErr (pHat d)\n                        (QatlibQuantumMeasurement.Papers.NgEnglert12.vecMeanEstimator μ L d) ∧\n              QatlibQuantumMeasurement.Papers.NgEnglert12.vecAvgRisk μ L\n                    (QatlibQuantumMeasurement.Papers.NgEnglert12.vecMeanEstimator μ L) ≤\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.vecAvgRisk μ L pHat ∧\n                (QatlibQuantumMeasurement.Papers.NgEnglert12.vecAvgRisk μ L pHat =\n                    QatlibQuantumMeasurement.Papers.NgEnglert12.vecAvgRisk μ L\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.vecMeanEstimator μ L) ↔\n                  pHat = QatlibQuantumMeasurement.Papers.NgEnglert12.vecMeanEstimator μ L)",
+          "note": "**Fact 1 (Vector / Simplex Version, Sec. 2.4 & App. A)**:\nExact orthogonal decomposition and unique Bayes optimality of `vecMeanEstimator`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.fact2_constantRisk_bayes_isMinimax",
+          "statement": "theorem fact2_constantRisk_bayes_isMinimax : ∀ {Ω : Type u_1} {E : Type u_2} [inst : MeasurableSpace Ω] (S : Set Ω),\n  S.Nonempty →\n    ∀ (Est : Set E) (R : E → Ω → ℝ) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ],\n      (∀ᵐ (ω : Ω) ∂μ, ω ∈ S) →\n        ∀ {e₀ : E} {R₀ : ℝ},\n          (∀ ω ∈ S, R e₀ ω = R₀) →\n            (∀ e ∈ Est, MeasureTheory.Integrable (R e) μ → ∫ (ω : Ω), R e₀ ω ∂μ ≤ ∫ (ω : Ω), R e ω ∂μ) →\n              ∀ {e : E},\n                e ∈ Est → MeasureTheory.Integrable (R e) μ → BddAbove (R e '' S) → sSup (R e₀ '' S) ≤ sSup (R e '' S)",
+          "note": "**Fact 2 (Existence / Minimaxity, Sec. 2.5 Eq. 19, App. B Eqs. B.1–B.2)**:\nIf `e₀` has constant risk `R₀` on a state set `S` and minimizes the `μ`-average risk\nover an estimator class `Est` for a probability measure `μ` supported on `S`, then `e₀`\nis minimax over `Est` (recording erratum `e002`: Eq. B.2 prints `R(ρ, ρ̂)` instead of\n`R(ρ, ρ̂₀)` on the right-hand side)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.fact2_constantRisk_uniqueBayes_isUniqueMinimax",
+          "statement": "theorem fact2_constantRisk_uniqueBayes_isUniqueMinimax : ∀ {Ω : Type u_1} {E : Type u_2} [inst : MeasurableSpace Ω] (S : Set Ω),\n  S.Nonempty →\n    ∀ (Est : Set E) (R : E → Ω → ℝ) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ],\n      (∀ᵐ (ω : Ω) ∂μ, ω ∈ S) →\n        ∀ {e₀ : E} {R₀ : ℝ},\n          (∀ ω ∈ S, R e₀ ω = R₀) →\n            (∀ e ∈ Est, e ≠ e₀ → MeasureTheory.Integrable (R e) μ → ∫ (ω : Ω), R e₀ ω ∂μ < ∫ (ω : Ω), R e ω ∂μ) →\n              ∀ {e : E},\n                e ∈ Est →\n                  e ≠ e₀ → MeasureTheory.Integrable (R e) μ → BddAbove (R e '' S) → sSup (R e₀ '' S) < sSup (R e '' S)",
+          "note": "**Fact 2 (Unique Minimaxity, Sec. 2.5, App. B)**:\nIf in addition `e₀` is the *unique* Bayes estimator for `μ` inside `Est`, then `e₀` is the\n*unique* minimax estimator inside `Est`: every distinct `e ∈ Est` has strictly larger\nworst-case risk on `S`."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Remaining main results of the fixed edition",
-      "statement": "Minimaxity within the paper’s estimator class, matrix-valued loss and the coverage of finite-sample comparisons.",
+      "locator": "Secs. 2.2, 2.6, Eqs. (6)–(8), (11)–(13), (22)–(25)",
+      "statement": "For a classical K-sided die measured N times, the add-β estimator with β = √N/K is the exact Bayes posterior mean for the symmetric Dirichlet(β) prior, has constant MSE risk (1 - 1/K)/(√N + 1)², is the unique minimax estimator over all estimators, is strictly positive/full-rank (Eqs. 24–25), strictly beats the ML worst-case risk (1 - 1/K)/N for every finite N ≥ 1, and converges at rate O(1/√N) to ML with N·R_MM → 1 - 1/K.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.sum_clickCount",
+          "statement": "theorem sum_clickCount : ∀ {N K : ℕ} (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K),\n  ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.clickCount D k = N",
+          "note": "Total click count equals `N`: `∑_k n_k(D) = N`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.relFreq_isProbabilityWeights",
+          "statement": "theorem relFreq_isProbabilityWeights : ∀ {N K : ℕ},\n  0 < N →\n    ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K),\n      QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.relFreq D)",
+          "note": "Relative frequencies form a probability vector whenever `N ≥ 1`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik_eq_prod_pow",
+          "statement": "theorem multinomLik_eq_prod_pow : ∀ {N K : ℕ} (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K) (p : Fin K → ℝ),\n  QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik D p =\n    ∏ k, p k ^ QatlibQuantumMeasurement.Papers.NgEnglert12.clickCount D k",
+          "note": "**Eq. (6)**: Sequence likelihood equals the count-power product `∏_k p_k^{n_k}`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.sum_multinomLik_eq_one",
+          "statement": "theorem sum_multinomLik_eq_one : ∀ {N K : ℕ} {p : Fin K → ℝ}, ∑ k, p k = 1 → ∑ D, QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik D p = 1",
+          "note": "Normalization of the multinomial sequence likelihood: `∑_{D ∈ D_N} L(D | p) = 1`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.multinom_mean_count",
+          "statement": "theorem multinom_mean_count : ∀ {N K : ℕ} {p : Fin K → ℝ},\n  ∑ k, p k = 1 →\n    ∀ (k : Fin K),\n      ∑ D,\n          QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik D p *\n            ↑(QatlibQuantumMeasurement.Papers.NgEnglert12.clickCount D k) =\n        ↑N * p k",
+          "note": "Exact multinomial first moment: `𝔼_p[n_k] = N p_k`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.multinom_second_moment_count",
+          "statement": "theorem multinom_second_moment_count : ∀ {N K : ℕ} {p : Fin K → ℝ},\n  ∑ k, p k = 1 →\n    ∀ (k : Fin K),\n      ∑ D,\n          QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik D p *\n            ↑(QatlibQuantumMeasurement.Papers.NgEnglert12.clickCount D k) ^ 2 =\n        ↑N * p k + ↑N * (↑N - 1) * p k ^ 2",
+          "note": "Exact multinomial second moment: `𝔼_p[n_k²] = N p_k + N (N - 1) p_k²`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.addBeta_risk_eq",
+          "statement": "theorem addBeta_risk_eq : ∀ {N K : ℕ} (β : ℝ),\n  ↑N + ↑K * β ≠ 0 →\n    ∀ {p : Fin K → ℝ},\n      ∑ k, p k = 1 →\n        QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n            (QatlibQuantumMeasurement.Papers.NgEnglert12.addBetaEst N K β) p =\n          (↑N - ↑K * β ^ 2 + (↑K ^ 2 * β ^ 2 - ↑N) * ∑ k, p k ^ 2) / (↑N + ↑K * β) ^ 2",
+          "note": "Exact MSE risk formula for the add-`β` estimator (Sec. 2.6):\n`R(p̂^{(β)}, p) = ((N - K β²) + (K² β² - N) ∑ p_k²) / (N + K β)²`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.addBeta_constantRisk_iff",
+          "statement": "theorem addBeta_constantRisk_iff : ∀ {N K : ℕ},\n  0 < N →\n    2 ≤ K →\n      ∀ {β : ℝ},\n        0 ≤ β →\n          ((∃ R₀,\n              ∀ (p : Fin K → ℝ),\n                QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights p →\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk\n                      QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.addBetaEst N K β) p =\n                    R₀) ↔\n            β = √↑N / ↑K)",
+          "note": "**Eq. (22) Constant-Risk Uniqueness**: For `N ≥ 1`, `K ≥ 2`, and `β ≥ 0`, the add-`β`\nestimator has constant MSE risk across the simplex `Δ_K` iff `β = √N / K`, in which case\nthe constant risk equals `(1 - 1 / K) / (√N + 1)²`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.betaMeasure_poly_moment",
+          "statement": "theorem betaMeasure_poly_moment : ∀ {α β : ℝ},\n  0 < α →\n    0 < β →\n      ∀ (a b : ℕ),\n        ∫ (u : ℝ), min (max u 0) 1 ^ a * (1 - min (max u 0) 1) ^ b ∂ProbabilityTheory.betaMeasure α β =\n          ProbabilityTheory.beta (↑a + α) (↑b + β) / ProbabilityTheory.beta α β",
+          "note": "Exact polynomial moment of the `Beta(α, β)` distribution on `(0, 1)`:\n`∫ u, u^a * (1 - u)^b d(betaMeasure α β) = beta (a + α) (b + β) / beta α β`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.stickBreak_isProbabilityWeights",
+          "statement": "theorem stickBreak_isProbabilityWeights : ∀ {m : ℕ} (u : ℝ) {q : Fin (m + 1) → ℝ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights q →\n    QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights\n      (QatlibQuantumMeasurement.Papers.NgEnglert12.stickBreak u q)",
+          "note": "Stick-breaking preserves the probability simplex pointwise for every `u ∈ ℝ`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.isProbabilityMeasure_dirichletMeasure",
+          "statement": "theorem isProbabilityMeasure_dirichletMeasure : ∀ (m : ℕ) (α : Fin (m + 1) → ℝ),\n  (∀ (k : Fin (m + 1)), 0 < α k) →\n    MeasureTheory.IsProbabilityMeasure (QatlibQuantumMeasurement.Papers.NgEnglert12.dirichletMeasure m α)",
+          "note": "`dirichletMeasure m α` is a probability measure whenever every `α_k > 0`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.dirichletMeasure_ae_simplex",
+          "statement": "theorem dirichletMeasure_ae_simplex : ∀ (m : ℕ) (α : Fin (m + 1) → ℝ),\n  (∀ (k : Fin (m + 1)), 0 < α k) →\n    ∀ᵐ (p : Fin (m + 1) → ℝ) ∂QatlibQuantumMeasurement.Papers.NgEnglert12.dirichletMeasure m α,\n      QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights p",
+          "note": "`dirichletMeasure m α` is supported almost everywhere on the probability simplex `Δ_{m+1}`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.dirichletMeasure_moment",
+          "statement": "theorem dirichletMeasure_moment : ∀ (m : ℕ) (α : Fin (m + 1) → ℝ),\n  (∀ (k : Fin (m + 1)), 0 < α k) →\n    ∀ (n : Fin (m + 1) → ℕ),\n      ∫ (p : Fin (m + 1) → ℝ), ∏ k, p k ^ n k ∂QatlibQuantumMeasurement.Papers.NgEnglert12.dirichletMeasure m α =\n        Real.Gamma (∑ k, α k) / Real.Gamma (∑ k, (↑(n k) + α k)) * ∏ k, Real.Gamma (↑(n k) + α k) / Real.Gamma (α k)",
+          "note": "**Exact Dirichlet Polynomial Moment Formula**:\nFor every positive parameter vector `α : Fin (m + 1) → ℝ` and multi-index `n : Fin (m + 1) → ℕ`,\n`∫ p, (∏_k p_k^{n_k}) d(Dirichlet(α)) = (Γ(∑ α_k) / Γ(∑ (n_k + α_k))) · ∏_k (Γ(n_k + α_k) / Γ(α_k))`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.dirichlet_posterior_mean_eq_addBeta",
+          "statement": "theorem dirichlet_posterior_mean_eq_addBeta : ∀ {N m : ℕ} {β : ℝ},\n  0 < β →\n    have μ := QatlibQuantumMeasurement.Papers.NgEnglert12.dirichletMeasure m fun x => β;\n    (∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N (m + 1)),\n        0 <\n          QatlibQuantumMeasurement.Papers.NgEnglert12.marginalLikelihood μ\n            QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik D) ∧\n      QatlibQuantumMeasurement.Papers.NgEnglert12.vecMeanEstimator μ\n          QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik =\n        QatlibQuantumMeasurement.Papers.NgEnglert12.addBetaEst N (m + 1) β",
+          "note": "**Eqs. (11)–(13) Exact Dirichlet Posterior Mean**:\nUnder the symmetric Dirichlet prior `Dirichlet(β, …, β)` (`β > 0`), for every click sequence\n`D_N` of `N` tosses of a `(m + 1)`-sided die:\n1. the marginal likelihood `Z(D_N) = ∫ L(D_N | p) dμ_β(p)` is strictly positive;\n2. the likelihood-weighted mean estimator `vecMeanEstimator μ_β L D_N k` equals the\n   add-`β` estimator `(n_k(D_N) + β) / (N + (m + 1) β)` identically."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.aN_bN_properties",
+          "statement": "theorem aN_bN_properties : ∀ {N : ℕ},\n  0 < N →\n    QatlibQuantumMeasurement.Papers.NgEnglert12.aN N = 1 / (√↑N + 1) ∧\n      QatlibQuantumMeasurement.Papers.NgEnglert12.bN N = √↑N / (√↑N + 1) ∧\n        QatlibQuantumMeasurement.Papers.NgEnglert12.aN N + QatlibQuantumMeasurement.Papers.NgEnglert12.bN N = 1 ∧\n          0 < QatlibQuantumMeasurement.Papers.NgEnglert12.aN N ∧\n            0 < QatlibQuantumMeasurement.Papers.NgEnglert12.bN N ∧ QatlibQuantumMeasurement.Papers.NgEnglert12.bN N < 1",
+          "note": "Closed-form simplifications and normalization `a_N + b_N = 1` (Eq. 23)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst_eq_addBeta",
+          "statement": "theorem minimaxDieEst_eq_addBeta : ∀ {N K : ℕ},\n  0 < N →\n    0 < K →\n      QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K =\n        QatlibQuantumMeasurement.Papers.NgEnglert12.addBetaEst N K (√↑N / ↑K)",
+          "note": "Equivalence between Eq. (23) and Eq. (13) at `β = √N / K`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.classicalDie_unique_minimax",
+          "statement": "theorem classicalDie_unique_minimax : ∀ {N m : ℕ},\n  0 < N →\n    have K := m + 1;\n    have S := {p | QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights p};\n    (∀ p ∈ S,\n        QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n            (QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K) p =\n          (1 - 1 / ↑K) / (√↑N + 1) ^ 2) ∧\n      ∀ (pHat : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K → Fin K → ℝ),\n        pHat ≠ QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K →\n          sSup\n              (QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K) ''\n                S) <\n            sSup\n              (QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik pHat ''\n                S)",
+          "note": "**Main Theorem of Section 2.6 (Unique Minimax Estimator for the `K`-Sided Classical Die)**:\nFor every `N ≥ 1` and `K ≥ 1`, over the full class of ALL point estimators\n`p̂ : ClickSeq N K → Fin K → ℝ`:\n1. `minimaxDieEst N K` has constant MSE risk `(1 - 1 / K) / (√N + 1)²` on the simplex `Δ_K`;\n2. `minimaxDieEst N K` is the **unique minimax estimator** on `Δ_K`: for every estimator\n   `p̂ ≠ minimaxDieEst N K`, `sup_{p ∈ Δ_K} R(p̂_MM, p) < sup_{p ∈ Δ_K} R(p̂, p)`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst_fullRank_eq24",
+          "statement": "theorem minimaxDieEst_fullRank_eq24 : ∀ {N K : ℕ},\n  0 < N →\n    0 < K →\n      ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K) (ψ : Fin K → ℂ),\n        ∑ k, Complex.normSq (ψ k) = 1 →\n          ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K D k * Complex.normSq (ψ k) =\n              1 / ↑K * QatlibQuantumMeasurement.Papers.NgEnglert12.aN N +\n                QatlibQuantumMeasurement.Papers.NgEnglert12.bN N *\n                  ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.relFreq D k * Complex.normSq (ψ k) ∧\n            1 / ↑K * QatlibQuantumMeasurement.Papers.NgEnglert12.aN N ≤\n                ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K D k * Complex.normSq (ψ k) ∧\n              0 < 1 / ↑K * QatlibQuantumMeasurement.Papers.NgEnglert12.aN N",
+          "note": "**Eq. (24) Full-Rank Lower Bound**: For any finite `N ≥ 1`, any `K ≥ 1`, any click data\n`D_N`, and any unit vector `ψ : Fin K → ℂ` (`∑ |ψ_k|² = 1`),\n`⟨ψ|ρ̂_MM|ψ⟩ = (1/K) a_N + b_N ∑ ν_k |ψ_k|² ≥ (1/K) a_N > 0`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst_purity_eq25",
+          "statement": "theorem minimaxDieEst_purity_eq25 : ∀ {N K : ℕ},\n  0 < N →\n    2 ≤ K →\n      ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K),\n        ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K D k ^ 2 =\n            1 / ↑K +\n              QatlibQuantumMeasurement.Papers.NgEnglert12.bN N ^ 2 *\n                (∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.relFreq D k ^ 2 - 1 / ↑K) ∧\n          ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K D k ^ 2 ≤\n              1 - (1 - 1 / ↑K) * (1 - QatlibQuantumMeasurement.Papers.NgEnglert12.bN N ^ 2) ∧\n            1 - (1 - 1 / ↑K) * (1 - QatlibQuantumMeasurement.Papers.NgEnglert12.bN N ^ 2) < 1 ∧\n              ((∃ k₀, ∀ (l : Fin N), D l = k₀) →\n                ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K D k ^ 2 =\n                  1 - (1 - 1 / ↑K) * (1 - QatlibQuantumMeasurement.Papers.NgEnglert12.bN N ^ 2))",
+          "note": "**Eq. (25) Purity Formula, Strict Upper Bound, and Attainment**:\n`tr(ρ̂_MM²) = 1/K + b_N² (∑ ν_k² - 1/K) ≤ 1 - (1 - 1/K)(1 - b_N²) < 1`,\nwith equality whenever all `N` clicks fall in a single detector."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDie_vs_ML_and_asymptotics",
+          "statement": "theorem minimaxDie_vs_ML_and_asymptotics : ∀ {K : ℕ},\n  2 ≤ K →\n    have S := {p | QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights p};\n    (∀ {N : ℕ},\n        0 < N →\n          ∀ {p : Fin K → ℝ},\n            p ∈ S →\n              QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.classicalMLE N K) p =\n                (1 - ∑ k, p k ^ 2) / ↑N) ∧\n      (∀ {N : ℕ},\n          0 < N →\n            sSup\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk\n                      QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.classicalMLE N K) ''\n                    S) =\n                (1 - 1 / ↑K) / ↑N ∧\n              (1 - 1 / ↑K) / (√↑N + 1) ^ 2 <\n                sSup\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk\n                      QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.classicalMLE N K) ''\n                    S)) ∧\n        (∀ {N : ℕ},\n            0 < N →\n              ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N K) (k : Fin K),\n                |QatlibQuantumMeasurement.Papers.NgEnglert12.minimaxDieEst N K D k -\n                      QatlibQuantumMeasurement.Papers.NgEnglert12.relFreq D k| ≤\n                  1 / (√↑N + 1)) ∧\n          Filter.Tendsto (fun N => ↑N * ((1 - 1 / ↑K) / (√↑N + 1) ^ 2)) Filter.atTop (nhds (1 - 1 / ↑K))",
+          "note": "**Finite-Sample & Asymptotic Comparison between Classical Minimax and ML (Secs. 2.2 & 2.6)**:\n1. Exact ML MSE risk: `R(p̂_ML, p) = (1 - ∑ p_k²) / N`, with worst-case risk `(1 - 1/K) / N`\n   attained at the uniform distribution;\n2. Strict finite-sample minimax advantage for all `N ≥ 1, K ≥ 2`:\n   `R_MM = (1 - 1/K) / (√N + 1)² < (1 - 1/K) / N = max_p R(p̂_ML, p)` (4× smaller at `N = 1`);\n3. Pointwise `O(1 / √N)` convergence to ML: `|p̂_MM(D)_k - ν_k| ≤ 1 / (√N + 1)`;\n4. Matching `Θ(1 / N)` asymptotic risk rate: `N * R_MM → 1 - 1 / K` as `N → ∞`."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Secs. 2.1, 2.6, 3.1–3.4, Eqs. (1)–(5), (20)–(21), (26)–(30), (32)–(39)",
+      "statement": "General SIC-POM dual frame and purity/MSE proportionality Eqs. (20)–(21), (27)–(29), explicit qubit tetrahedral SIC-POM physicality characterization ∑ p_k² ≤ 1/3 Eq. (30), unprojected estimator unphysicality witness Eq. (34), convex maximally-mixed admixture Eq. (35), qubit physicality threshold Eq. (37), strict full-rankness Eq. (38), and existence of an optimal restricted-minimax parameter ε_N^* ∈ [0, 1/4] for Eq. (39).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS.hd",
+          "statement": "theorem hd : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff → 1 < d",
+          "note": "SIC-POM Hilbert-space dimension satisfies d > 1."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS.hK_eq",
+          "statement": "theorem hK_eq : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff → ↑K * t = ↑d",
+          "note": "SIC-POM effect count satisfies K·t = d."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS.ht_pos",
+          "statement": "theorem ht_pos : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff → 0 < t",
+          "note": "SIC-POM effect trace parameter t > 0."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS.ht_le",
+          "statement": "theorem ht_le : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff → t ≤ 1",
+          "note": "SIC-POM effect trace parameter t ≤ 1."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS.hw_eq",
+          "statement": "theorem hw_eq : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff → w = (1 - t) / (↑d - t)",
+          "note": "SIC-POM overlap weight w = (1 - t)/(d - t)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS.hpsd",
+          "statement": "theorem hpsd : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff → ∀ (k : Fin K), (eff k).PosSemidef",
+          "note": "Each SIC-POM effect Π_k is positive semidefinite."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS.hsum",
+          "statement": "theorem hsum : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff → ∑ k, eff k = 1",
+          "note": "SIC-POM effects resolve the identity: ∑_k Π_k = I."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS.htrace",
+          "statement": "theorem htrace : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff → ∀ (k : Fin K), (eff k).trace = ↑t",
+          "note": "Each SIC-POM effect has constant trace Tr(Π_k) = t."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS.hsq",
+          "statement": "theorem hsq : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff → ∀ (k : Fin K), (eff k * eff k).trace = ↑(t ^ 2)",
+          "note": "Each SIC-POM effect satisfies Tr(Π_k²) = t²."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS.hoff",
+          "statement": "theorem hoff : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff →\n    ∀ (k l : Fin K), k ≠ l → (eff k * eff l).trace = ↑(t ^ 2 * w)",
+          "note": "Distinct SIC-POM effects satisfy constant overlap Tr(Π_k Π_l) = t² w."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.sicDualOp_isHermitian",
+          "statement": "theorem sicDualOp_isHermitian : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff →\n    ∀ (k : Fin K), (QatlibQuantumMeasurement.Papers.NgEnglert12.sicDualOp t eff k).IsHermitian",
+          "note": "Each dual operator `Λ_k` is Hermitian (Sec. 2.1, Eq. 5)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.sicDualOp_trace_one",
+          "statement": "theorem sicDualOp_trace_one : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff →\n    ∀ (k : Fin K), (QatlibQuantumMeasurement.Papers.NgEnglert12.sicDualOp t eff k).trace = 1",
+          "note": "Each dual operator `Λ_k` has unit trace `tr(Λ_k) = 1` (Sec. 2.1, Eq. 5)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.sicDualOp_biorthogonal",
+          "statement": "theorem sicDualOp_biorthogonal : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff →\n    ∀ (k l : Fin K),\n      (eff k * QatlibQuantumMeasurement.Papers.NgEnglert12.sicDualOp t eff l).trace = if k = l then 1 else 0",
+          "note": "Biorthogonality `tr(Π_k Λ_l) = δ_{kl}` (inverting Born's rule Eq. 2 ↔ Eq. 4)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.sicDualOp_trace_prod",
+          "statement": "theorem sicDualOp_trace_prod : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff →\n    ∀ (k l : Fin K),\n      (QatlibQuantumMeasurement.Papers.NgEnglert12.sicDualOp t eff k *\n            QatlibQuantumMeasurement.Papers.NgEnglert12.sicDualOp t eff l).trace =\n        ↑(1 / ((↑d - 1) * t) * (t - 1 + (if k = l then 1 else 0) * (↑d / t - 1)))",
+          "note": "**Eq. (21)**: Exact trace overlap of dual operators:\n`tr(Λ_k Λ_l) = (1 / ((d - 1) t)) * ((t - 1) + δ_{kl} * (d / t - 1))`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.sic_sqErr_eq",
+          "statement": "theorem sic_sqErr_eq : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff →\n    ∀ {pHat p : Fin K → ℝ},\n      ∑ k, pHat k = 1 →\n        ∑ k, p k = 1 →\n          QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr\n              (QatlibQuantumMeasurement.Papers.NgEnglert12.sicState t eff pHat)\n              (QatlibQuantumMeasurement.Papers.NgEnglert12.sicState t eff p) =\n            (↑d - t) / (t ^ 2 * (↑d - 1)) * QatlibQuantumMeasurement.Papers.NgEnglert12.vecSqErr pHat p",
+          "note": "**Eq. (20)**: For any two normalized probability vectors `p̂, p` (`∑ p̂_k = ∑ p_k = 1`),\nthe matrix Hilbert–Schmidt squared error under a SIC-POM is strictly proportional to the\nEuclidean squared probability error:\n`tr[(ρ̂ - ρ)²] = ((d - t) / (t² (d - 1))) * ∑_k (p̂_k - p_k)²`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.sic_purity_eq",
+          "statement": "theorem sic_purity_eq : ∀ {d K : ℕ} {t w : ℝ} {eff : Fin K → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS t w eff →\n    ∀ {p : Fin K → ℝ},\n      ∑ k, p k = 1 →\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.sicState t eff p *\n                QatlibQuantumMeasurement.Papers.NgEnglert12.sicState t eff p).trace.re =\n          (↑d - t) / (t ^ 2 * (↑d - 1)) * ∑ k, p k ^ 2 - (1 - t) / (t * (↑d - 1))",
+          "note": "Exact purity `tr(ρ²)` of a SIC-POM state `ρ = ∑ p_k Λ_k` in terms of `∑ p_k²` (Sec. 3.2)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.sqSum_ge_inv_card",
+          "statement": "theorem sqSum_ge_inv_card : ∀ {K : ℕ}, 0 < K → ∀ {p : Fin K → ℝ}, ∑ k, p k = 1 → 1 / ↑K ≤ ∑ k, p k ^ 2",
+          "note": "**Eq. (27)**: Cauchy–Schwarz lower bound `1 / K ≤ ∑_k p_k²` for every normalized vector\n`∑ p_k = 1`, with equality iff `p_k = 1 / K` for all `k`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.sqSum_le_one_of_prob",
+          "statement": "theorem sqSum_le_one_of_prob : ∀ {K : ℕ} {p : Fin K → ℝ}, QatlibQuantumMeasurement.Papers.NgEnglert12.IsProbabilityWeights p → ∑ k, p k ^ 2 ≤ 1",
+          "note": "**Eq. (28)**: Classical probability simplex upper bound `∑ p_k² ≤ 1`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.quantum_sic_dual_and_bound_eq29",
+          "statement": "theorem quantum_sic_dual_and_bound_eq29 : ∀ {d : ℕ} {eff : Fin (d * d) → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS (1 / ↑d) (1 / (↑d + 1)) eff →\n    (∀ (k : Fin (d * d)),\n        QatlibQuantumMeasurement.Papers.NgEnglert12.sicDualOp (1 / ↑d) eff k = ↑(↑d * (↑d + 1)) • eff k - 1) ∧\n      (∀ (p : Fin (d * d) → ℝ),\n          ∑ k, p k = 1 →\n            (QatlibQuantumMeasurement.Papers.NgEnglert12.sicState (1 / ↑d) eff p *\n                    QatlibQuantumMeasurement.Papers.NgEnglert12.sicState (1 / ↑d) eff p).trace.re =\n              ↑d * (↑d + 1) * ∑ k, p k ^ 2 - 1) ∧\n        ∀ (p : Fin (d * d) → ℝ),\n          ∑ k, p k = 1 →\n            (QatlibQuantumMeasurement.Papers.NgEnglert12.sicState (1 / ↑d) eff p *\n                      QatlibQuantumMeasurement.Papers.NgEnglert12.sicState (1 / ↑d) eff p).trace.re ≤\n                1 →\n              1 / ↑(d * d) ≤ ∑ k, p k ^ 2 ∧ ∑ k, p k ^ 2 ≤ 2 / (↑d * (↑d + 1))",
+          "note": "For a quantum SIC-POM (`t = 1/d`, `K = d²`, `w = 1/(d+1)`), the dual operator simplifies\nto `Λ_k = d(d+1) Π_k - I` (Sec. 3.1), and any physical state (`tr(ρ²) ≤ 1`) satisfies\n**Eq. (29)**: `1 / d² ≤ ∑ p_k² ≤ 2 / (d(d + 1))`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch_hermitian_trace",
+          "statement": "theorem qubitBloch_hermitian_trace : ∀ (s : Fin 3 → ℝ),\n  (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch s).IsHermitian ∧\n    (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch s).trace = 1",
+          "note": "Hermiticity and unit trace of `qubitBloch s`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch_quad_lower_bound",
+          "statement": "theorem qubitBloch_quad_lower_bound : ∀ (s : Fin 3 → ℝ) (v : Fin 2 → ℂ),\n  (star v ⬝ᵥ (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch s).mulVec v).im = 0 ∧\n    (1 - √(QatlibQuantumMeasurement.Papers.NgEnglert12.blochNormSq s)) / 2 *\n        (Complex.normSq (v 0) + Complex.normSq (v 1)) ≤\n      (star v ⬝ᵥ (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch s).mulVec v).re",
+          "note": "Universal eigenvalue lower bound for any single-qubit Bloch matrix `ρ(s)`:\nfor every `v ∈ ℂ²`, `vᴴ ρ(s) v` is real and satisfies\n`Re(vᴴ ρ(s) v) ≥ ((1 - √(‖s‖²)) / 2) * (‖v₀‖² + ‖v₁‖²)`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch_posSemidef_iff",
+          "statement": "theorem qubitBloch_posSemidef_iff : ∀ (s : Fin 3 → ℝ),\n  (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch s).PosSemidef ↔\n    QatlibQuantumMeasurement.Papers.NgEnglert12.blochNormSq s ≤ 1",
+          "note": "Necessary and sufficient positivity condition for a single-qubit Bloch matrix:\n`qubitBloch s` is positive semidefinite iff `‖s‖² ≤ 1`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch_posDef_of_lt_one",
+          "statement": "theorem qubitBloch_posDef_of_lt_one : ∀ {s : Fin 3 → ℝ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.blochNormSq s < 1 →\n    (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch s).PosDef",
+          "note": "Strict full-rank characterization for a single-qubit Bloch matrix:\nif `‖s‖² < 1`, then `qubitBloch s` is strictly positive definite."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.tetraVec_identities",
+          "statement": "theorem tetraVec_identities : (∀ (k l : Fin 4),\n    ∑ i,\n        QatlibQuantumMeasurement.Papers.NgEnglert12.tetraVec k i *\n          QatlibQuantumMeasurement.Papers.NgEnglert12.tetraVec l i =\n      (if k = l then 4 / 3 else 0) - 1 / 3) ∧\n  (∀ (i : Fin 3), ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.tetraVec k i = 0) ∧\n    ∀ (i j : Fin 3),\n      3 / 4 *\n          ∑ k,\n            QatlibQuantumMeasurement.Papers.NgEnglert12.tetraVec k i *\n              QatlibQuantumMeasurement.Papers.NgEnglert12.tetraVec k j =\n        if i = j then 1 else 0",
+          "note": "Geometric identities of the regular tetrahedron vectors (Sec. 3.1, Eq. 26):\n`a_k · a_l = (4/3) δ_{kl} - 1/3`, `∑ a_k = 0`, and `(3/4) ∑ (a_k)_i (a_k)_j = δ_{ij}`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.tetraEffect_isSIC",
+          "statement": "theorem tetraEffect_isSIC : QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS (1 / 2) (1 / 3)\n  QatlibQuantumMeasurement.Papers.NgEnglert12.tetraEffect",
+          "note": "The explicit tetrahedron operators `tetraEffect` form a genuine single-qubit quantum\nSIC-POM with `d = 2, K = 4, t = 1/2, w = 1/3` (Sec. 3.1, Eq. 26)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.tetra_state_eq_bloch",
+          "statement": "theorem tetra_state_eq_bloch : ∀ {p : Fin 4 → ℝ},\n  ∑ k, p k = 1 →\n    QatlibQuantumMeasurement.Papers.NgEnglert12.sicState (1 / 2) QatlibQuantumMeasurement.Papers.NgEnglert12.tetraEffect\n          p =\n        QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.tetraBlochVec p) ∧\n      QatlibQuantumMeasurement.Papers.NgEnglert12.blochNormSq\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.tetraBlochVec p) =\n        12 * ∑ k, p k ^ 2 - 3",
+          "note": "The tetrahedral SIC-POM state `sicState (1/2) tetraEffect p` equals\n`qubitBloch (tetraBlochVec p)` whenever `∑ p_k = 1`, and its squared Bloch norm is\n`‖s(p)‖² = 12 ∑ p_k² - 3` (Sec. 3.2, Eq. 30)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.tetraBornProb_properties",
+          "statement": "theorem tetraBornProb_properties : ∀ (s : Fin 3 → ℝ),\n  ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.tetraBornProb s k = 1 ∧\n    QatlibQuantumMeasurement.Papers.NgEnglert12.tetraBlochVec\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.tetraBornProb s) =\n        s ∧\n      ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.tetraBornProb s k ^ 2 =\n          (3 + QatlibQuantumMeasurement.Papers.NgEnglert12.blochNormSq s) / 12 ∧\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.blochNormSq s ≤ 1 →\n          ∀ (k : Fin 4), 0 ≤ QatlibQuantumMeasurement.Papers.NgEnglert12.tetraBornProb s k)",
+          "note": "Qubit tetrahedron Born probabilities sum to 1, invert cleanly to Bloch vector s, satisfy ∑ p_k² = (3 + ‖s‖²)/12, and are nonnegative on the Bloch ball."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.tetra_physical_iff_eq30",
+          "statement": "theorem tetra_physical_iff_eq30 : ∀ {p : Fin 4 → ℝ},\n  ∑ k, p k = 1 →\n    (QatlibQuantumMeasurement.Papers.NgEnglert12.IsDensityMatrix\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.sicState (1 / 2)\n            QatlibQuantumMeasurement.Papers.NgEnglert12.tetraEffect p) ↔\n        ∑ k, p k ^ 2 ≤ 1 / 3) ∧\n      (∑ k, p k ^ 2 < 1 / 3 →\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.sicState (1 / 2)\n            QatlibQuantumMeasurement.Papers.NgEnglert12.tetraEffect p).PosDef)",
+          "note": "**Eq. (30) Necessary and Sufficient Physicality Condition for a Single Qubit**:\nFor any normalized vector `p : Fin 4 → ℝ` (`∑ p_k = 1`), the reconstructed state\n`sicState (1/2) tetraEffect p` is a physical density matrix iff `∑ p_k² ≤ 1/3`\n(and automatically `1/4 ≤ ∑ p_k²` and `∀ k, 0 ≤ p_k`). Moreover, it is strictly\nfull-rank (`PosDef`) whenever `∑ p_k² < 1/3`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.quantumUnproj_bound_and_unphysical_eq34",
+          "statement": "theorem quantumUnproj_bound_and_unphysical_eq34 : ∀ {N d : ℕ},\n  0 < N →\n    2 ≤ d →\n      ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N (d * d)),\n        ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.quantumUnprojProbs N d D k ^ 2 ≤\n            2 / (↑d * (↑d + 1)) * (1 + (↑d - 1) / (2 * ↑d) * ((↑d + 1) ^ 2 / (1 + 1 / √↑N) ^ 2 - 1)) ∧\n          2 / (↑d * (↑d + 1)) <\n              2 / (↑d * (↑d + 1)) * (1 + (↑d - 1) / (2 * ↑d) * ((↑d + 1) ^ 2 / (1 + 1 / √↑N) ^ 2 - 1)) ∧\n            ∃ D_unphys,\n              2 / (↑d * (↑d + 1)) <\n                ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.quantumUnprojProbs N d D_unphys k ^ 2",
+          "note": "**Eq. (34)**: Upper bound on `p̂_0² = ∑ p̂_{k,0}²` and proof that for every quantum\ndimension `d ≥ 2` and every finite `N ≥ 1`, single-detector click data violates the\nnecessary quantum physicality constraint `p̂_0² ≤ 2 / (d(d + 1))` (Eq. 29)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.admixState_eq_eq35",
+          "statement": "theorem admixState_eq_eq35 : ∀ {d : ℕ} {eff : Fin (d * d) → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.NgEnglert12.IsSICPOMS (1 / ↑d) (1 / (↑d + 1)) eff →\n    ∀ {p₀ : Fin (d * d) → ℝ},\n      ∑ k, p₀ k = 1 →\n        ∀ (lam : ℝ),\n          ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.admixProbs p₀ lam k = 1 ∧\n            QatlibQuantumMeasurement.Papers.NgEnglert12.sicState (1 / ↑d) eff\n                (QatlibQuantumMeasurement.Papers.NgEnglert12.admixProbs p₀ lam) =\n              ↑(1 - lam) • QatlibQuantumMeasurement.Papers.NgEnglert12.sicState (1 / ↑d) eff p₀ + ↑(lam / ↑d) • 1",
+          "note": "Convex admixture Eq. (35): admixing maximally mixed state with weight λ transforms SIC probabilities linearly and maps ρ₀ to (1-λ) ρ₀ + (λ/d) I."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.qubit_unproj_physical_iff_eq37",
+          "statement": "theorem qubit_unproj_physical_iff_eq37 : ∀ {N : ℕ},\n  0 < N →\n    ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N 4),\n      QatlibQuantumMeasurement.Papers.NgEnglert12.IsDensityMatrix\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.sicState (1 / 2)\n            QatlibQuantumMeasurement.Papers.NgEnglert12.tetraEffect\n            (QatlibQuantumMeasurement.Papers.NgEnglert12.quantumUnprojProbs N 2 D)) ↔\n        ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.relFreq D k ^ 2 ≤\n          QatlibQuantumMeasurement.Papers.NgEnglert12.sigmaNuSqPhy N",
+          "note": "Threshold characterization for the unprojected qubit estimator (Eq. 37):\n`ρ̂_0` is physical iff `∑ ν_k² ≤ (Σ ν²)_phy`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixState_physical_and_fullRank_eq38",
+          "statement": "theorem qubitAdmixState_physical_and_fullRank_eq38 : ∀ {N : ℕ},\n  0 < N →\n    ∀ {ε : ℝ},\n      0 ≤ ε →\n        ε ≤ 1 / 4 →\n          ∀ (D : QatlibQuantumMeasurement.Papers.NgEnglert12.ClickSeq N 4),\n            ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixProbs N ε D k = 1 ∧\n              ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixProbs N ε D k ^ 2 ≤ (1 - ε) / 3 ∧\n                ((1 - ε) / 3 < ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.quantumUnprojProbs N 2 D k ^ 2 →\n                    (1 - QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixRate N ε D) ^ 2 *\n                            QatlibQuantumMeasurement.Papers.NgEnglert12.bN N ^ 2 *\n                          (∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.relFreq D k ^ 2 - 1 / 4) =\n                        (1 - 4 * ε) / 12 ∧\n                      ∑ k, QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixProbs N ε D k ^ 2 = (1 - ε) / 3) ∧\n                  QatlibQuantumMeasurement.Papers.NgEnglert12.IsDensityMatrix\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixState N ε D) ∧\n                    (0 < ε →\n                      (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixState N ε D).PosDef ∧\n                        ∀ (v : Fin 2 → ℂ),\n                          (1 - √(1 - 4 * ε)) / 2 * (Complex.normSq (v 0) + Complex.normSq (v 1)) ≤\n                            (star v ⬝ᵥ (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixState N ε D).mulVec v).re)",
+          "note": "**Exact Saturation, Physicality, and Strict Full-Rank Eigenvalue Lower Bound for `Ŝ_ε`\n(Sec. 3.3–3.4, Eqs. 35–38)**:\nFor every `N ≥ 1`, every `ε ∈ [0, 1/4]`, and every click sequence `D`:\n1. `∑_k p̂_k(ε, D) = 1`;\n2. `∑_k p̂_k(ε, D)² = min(p̂_0², (1 - ε)/3) ≤ (1 - ε)/3 ≤ 1/3`, satisfying Eq. (38) with\n   exact equality whenever `p̂_0² > (1 - ε)/3`;\n3. `ρ̂_ε(D)` is always a physical single-qubit density matrix;\n4. whenever `0 < ε ≤ 1/4`, `ρ̂_ε(D)` is strictly full-rank (`PosDef`), with every unit\n   vector `v ∈ ℂ²` satisfying `⟨v|ρ̂_ε(D)|v⟩ ≥ (1 - √(1 - 4ε)) / 2 > 0`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+          "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmix_restricted_minimax_exists_eq39",
+          "statement": "theorem qubitAdmix_restricted_minimax_exists_eq39 : ∀ {N : ℕ},\n  0 < N →\n    have B := {s | QatlibQuantumMeasurement.Papers.NgEnglert12.blochNormSq s ≤ 1};\n    have Rq := fun ε s =>\n      6 *\n        QatlibQuantumMeasurement.Papers.NgEnglert12.vecRisk QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixProbs N ε)\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.tetraBornProb s);\n    (∀ ε ∈ Set.Icc 0 (1 / 4),\n        ∀ s ∈ B,\n          Rq ε s =\n            QatlibQuantumMeasurement.Papers.NgEnglert12.matrixRisk\n              (fun D s' =>\n                QatlibQuantumMeasurement.Papers.NgEnglert12.multinomLik D\n                  (QatlibQuantumMeasurement.Papers.NgEnglert12.tetraBornProb s'))\n              QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch\n              (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitAdmixState N ε) s) ∧\n      ∃ ε_opt ∈ Set.Icc 0 (1 / 4), ∀ ε ∈ Set.Icc 0 (1 / 4), sSup (Rq ε_opt '' B) ≤ sSup (Rq ε '' B)",
+          "note": "**Eq. (39) Existence of a Restricted Minimax Parameter `ε_N^* ∈ [0, 1/4]`**:\nFor every sample size `N ≥ 1`, let `B = {s ∈ ℝ³ | ‖s‖² ≤ 1}` be the compact Bloch ball of\nall physical single-qubit states and `R_qubit(ε, s) = 6 · vecRisk multinomLik (qubitAdmixProbs N ε) (tetraBornProb s)`\nbe the exact matrix MSE risk `∑_D L(D | ρ(s)) tr[(ρ̂_ε(D) - ρ(s))²]` (via Eq. 20).\nThen the worst-case risk `M(ε) = sSup {R_qubit(ε, s) | s ∈ B}` is continuous on `[0, 1/4]`\nand attains its global minimum at some restricted minimax parameter `ε_N^* ∈ [0, 1/4]`."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Secs. 3.3–3.4, Figs. 2–3, p. 20",
+      "statement": "Finite-N worst-case risk domination of the projected qubit admixture estimator ρ̂_N(ε_N^*) over constrained quantum ML (Fig. 2), asymptotic vanishing ε_N^* → 0 as N → ∞ (Fig. 3), and multi-parameter higher-dimensional (d ≥ 3) restricted minimax extensions.",
       "status": "open",
-      "gap": "Minimaxity within the paper’s estimator class, matrix-valued loss and the coverage of finite-sample comparisons.",
+      "gap": "Quantitative qubit projected-estimator vs constrained quantum-ML risk domination (Fig. 2), proof that optimal ε_N^* → 0 as N → ∞ (Fig. 3), and multi-parameter d ≥ 3 restricted minimax extensions remain open.",
       "lean": []
     }
   ],
@@ -42,15 +498,45 @@
       "id": "s001",
       "note": "The posterior mean is a fixed point of the weighted first moment: the weighted sum of deviations from the posterior mean vanishes.",
       "lean": {
-        "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean_centered",
         "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MeanRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean_centered",
         "statement": "theorem posteriorMean_centered : ∀ {ι : Type u_1} [inst : Fintype ι] (w x : ι → ℝ),\n  ∑ i, w i = 1 → ∑ i, w i * (x i - QatlibQuantumMeasurement.Papers.NgEnglert12.posteriorMean w x) = 0",
         "note": "The posterior mean is a fixed point of the weighted first moment: the weighted sum of deviations from the posterior mean vanishes."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Scalar counterexample (ρ=0, M=1, ρ̂=2) refuting the printed '-2' cross-term sign in Appendix A Eq. (A.1) (p. 21), where the true identity has '+2'.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+        "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.erratum_e001_appA_sign_false",
+        "statement": "theorem erratum_e001_appA_sign_false : have ρ := !![0];\nhave M := !![1];\nhave ρHat := !![2];\nQatlibQuantumMeasurement.Papers.NgEnglert12.sqErr ρHat ρ ≠\n  QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr M ρ + QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr ρHat M -\n    2 * QatlibQuantumMeasurement.Papers.NgEnglert12.hsInner (ρ - M) (M - ρHat)",
+        "note": "Counterexample showing Appendix A's printed `-2` sign in the split identity fails\n(erratum `e001`, p. 21)."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Exact qubit identity sqErr(ρ̂, ρ) = (1/2)‖ŝ - s‖² = 2 D_tr(ρ̂, ρ)² (with orthogonal witness giving 2 ≠ 1), refuting p. 14 footnote c.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+        "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.erratum_e003_qubit_traceDist_sq_factor_two",
+        "statement": "theorem erratum_e003_qubit_traceDist_sq_factor_two : ∀ (sHat s : Fin 3 → ℝ),\n  (QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch sHat)\n        (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch s) =\n      1 / 2 * QatlibQuantumMeasurement.Papers.NgEnglert12.blochNormSq fun i => sHat i - s i) ∧\n    QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch sHat)\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch s) =\n        2 * (1 / 2 * √(QatlibQuantumMeasurement.Papers.NgEnglert12.blochNormSq fun i => sHat i - s i)) ^ 2 ∧\n      QatlibQuantumMeasurement.Papers.NgEnglert12.sqErr\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch ![0, 0, 1])\n          (QatlibQuantumMeasurement.Papers.NgEnglert12.qubitBloch ![0, 0, -1]) =\n        2",
+        "note": "**Confirmed Erratum `e003` (p. 14, footnote c)**:\nFootnote c claims that for a single qubit, the square of the trace distance equals the\nsquared error `tr[(ρ̂ - ρ)²]`. In fact, for `ρ̂ = qubitBloch ŝ` and `ρ = qubitBloch s`,\n`tr[(ρ̂ - ρ)²] = (1/2) ‖ŝ - s‖²`, whereas the standard trace distance is\n`D_tr(ρ̂, ρ) = (1/2) tr|ρ̂ - ρ| = (1/2) ‖ŝ - s‖`, so `D_tr² = (1/4) ‖ŝ - s‖²`:\nthe two differ by an exact factor of 2 (explicit witness `|0⟩⟨0|` vs `|1⟩⟨1|` gives\n`sqErr = 2 ≠ 1 = D_tr²`)."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Qubit tetrahedron witness at s = (0, 0, 1) showing ∑_k p_k Π_k has trace 1/2 and differs from ρ = ∑_k p_k Λ_k, refuting Eq. (31) printing Π_k instead of Λ_k.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators",
+        "fqn": "QatlibQuantumMeasurement.Papers.NgEnglert12.erratum_e004_eq31_effect_vs_dual",
+        "statement": "theorem erratum_e004_eq31_effect_vs_dual : have p := QatlibQuantumMeasurement.Papers.NgEnglert12.tetraBornProb ![0, 0, 1];\n∑ k, ↑(p k) • QatlibQuantumMeasurement.Papers.NgEnglert12.tetraEffect k ≠\n    QatlibQuantumMeasurement.Papers.NgEnglert12.sicState (1 / 2) QatlibQuantumMeasurement.Papers.NgEnglert12.tetraEffect\n      p ∧\n  (∑ k, ↑(p k) • QatlibQuantumMeasurement.Papers.NgEnglert12.tetraEffect k).trace = 1 / 2",
+        "note": "**Confirmed Erratum `e004` (p. 15, Eq. 31)**:\nEq. (31) prints `ρ̂_ME ≡ ∑_k (p̂_k)_ME Π_k` using the measurement effects `Π_k` instead of\nthe dual operators `Λ_k` of Eqs. (4) & (11). For the qubit tetrahedron SIC-POM,\n`∑_k p_k Π_k` has Bloch vector `(1/3) s` and trace `1/2`, differing strictly from the\ntrue density matrix `∑_k p_k Λ_k = ρ(s)` (witness at `s = (0, 0, 1)`)."
       }
     }
   ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48738824779 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Candidate Verify run 49146282749 (artifact 16692170678) and inventory-receipt run 49146282525 passed on candidate commit 183f9775b37087e08aacdc59a2e16d0a64cc8a33 (Lean evidence snapshot 1f0be13f8412858bc36b160f6850f5f5f7e7eacb)."
   }
 }

@@ -9,31 +9,180 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Reliable Predictions, Theorem 1, outcome averaging step",
-      "statement": "Given domination of the exact outcome-weighted failures by the scaled normalized reference law and the reference conditional test bounds, the total failure probability is at most ε.",
+      "locator": "Lemma 1 & Theorem 1 (pp. 3, 6–7, 10, Eq. 4)",
+      "statement": "Symmetric-subspace dimension bound dim(n, d) = C(n+d-1, d-1) ≤ (n+1)^{d-1}, doubling domination (1 + dim(2n, D)) dim(n, D) ≤ dim(2n, D)², operator de Finetti domination ρ ≤ c τ on the symmetric subspace (Lemma 1), and measure-theoretic / matrix-operator reliable prediction failure bound ∑_b p_fail(b) ≤ ε (Theorem 1).",
       "status": "proved",
       "gap": "",
       "lean": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.failure_average_le",
           "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.PredictionAverage",
-          "statement": "theorem failure_average_le {I : Type*} [Fintype I]\n    (w q exactFail referenceFail : I → ℝ) {c ε : ℝ} (hc : 0 < c)\n    (hq : ∀ i, 0 ≤ q i) (hqn : (∑ i, q i) = 1)\n    (hdom : ∀ i, w i * exactFail i ≤ q i * (c * referenceFail i))\n    (href : ∀ i, referenceFail i ≤ ε / c) :\n    (∑ i, w i * exactFail i) ≤ ε",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.failure_average_le",
+          "statement": "theorem failure_average_le : ∀ {I : Type u_1} [inst : Fintype I] (w q exactFail referenceFail : I → ℝ) {c ε : ℝ},\n  0 < c →\n    (∀ (i : I), 0 ≤ q i) →\n      ∑ i, q i = 1 →\n        (∀ (i : I), w i * exactFail i ≤ q i * (c * referenceFail i)) →\n          (∀ (i : I), referenceFail i ≤ ε / c) → ∑ i, w i * exactFail i ≤ ε",
           "note": "The final outcome-average step of Theorem 1 in arXiv:1108.5329v2. A reference law normalized to one, a supplied domination inequality, and the reference conditional test bounds yield the total failure bound."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_eq_choose_sub",
+          "statement": "theorem symDim_eq_choose_sub : ∀ (n : ℕ) {d : ℕ}, 1 ≤ d → QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n d = (n + d - 1).choose (d - 1)",
+          "note": "Symmetry identity `dim(n, d) = (n + d - 1 choose d - 1)` for `d ≥ 1` (p. 3, p. 7)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_pos",
+          "statement": "theorem symDim_pos : ∀ (n : ℕ) {d : ℕ}, 1 ≤ d → 0 < QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n d",
+          "note": "Positivity of `symDim n d` for `d ≥ 1`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_le_pow",
+          "statement": "theorem symDim_le_pow : ∀ (n : ℕ) {d : ℕ}, 1 ≤ d → QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n d ≤ (n + 1) ^ (d - 1)",
+          "note": "**Lemma 1 (Combinatorial Bound, p. 6)**:\nFor every `n : ℕ` and `d ≥ 1`, `dim(n, d) = (n + d - 1 choose n) ≤ (n + 1)^(d - 1)`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.symDim_double_dom",
+          "statement": "theorem symDim_double_dom : ∀ {n D : ℕ},\n  1 ≤ n →\n    2 ≤ D →\n      QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n D + 1 ≤\n          QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) D ∧\n        (1 + QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) D) *\n            QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n D ≤\n          QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) D ^ 2",
+          "note": "**p. 10 Line 731 Combinatorial Domination**:\nFor every `n ≥ 1` and `D ≥ 2` (in particular `D = d² ≥ 4` for `d ≥ 2`),\n`symDim n D + 1 ≤ symDim (2 * n) D` and hence\n`(1 + symDim (2 * n) D) * symDim n D ≤ (symDim (2 * n) D) ^ 2`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.trace_mul_posSemidef_re_nonneg",
+          "statement": "theorem trace_mul_posSemidef_re_nonneg : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {A B : Matrix I I ℂ},\n  A.PosSemidef → B.PosSemidef → 0 ≤ (A * B).trace.re",
+          "note": "Helper: for positive semidefinite complex matrices `A` and `B`, `0 ≤ Re(Tr(A B))`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.trace_mul_re_le_of_posSemidef",
+          "statement": "theorem trace_mul_re_le_of_posSemidef : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {M A B : Matrix I I ℂ},\n  M.PosSemidef → (B - A).PosSemidef → (M * A).trace.re ≤ (M * B).trace.re",
+          "note": "Monotonicity of `Re(Tr(M ·))` under the Loewner order for PSD `M`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.operator_deFinetti_domination_lemma1",
+          "statement": "theorem operator_deFinetti_domination_lemma1 : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {P_sym τ ρ : Matrix I I ℂ} {c : ℝ},\n  IsStarProjection P_sym →\n    ↑c • τ = P_sym →\n      ρ.PosSemidef → ρ.trace = 1 → P_sym * ρ * P_sym = ρ → (P_sym - ρ).PosSemidef ∧ (↑c • τ - ρ).PosSemidef",
+          "note": "**Lemma 1 (Operator Domination, p. 6)**:\nLet `P_sym` be the orthogonal projector onto the symmetric subspace (`IsStarProjection P_sym`),\nlet `τ` be the de Finetti operator satisfying the Schur-lemma identity `c • τ = P_sym` (`c > 0`),\nand let `ρ` be any density matrix (`ρ.PosSemidef`, `ρ.trace = 1`) supported on `range P_sym`\n(`P_sym * ρ * P_sym = ρ`). Then `ρ ≤ P_sym = c • τ`, i.e., `(c • τ - ρ).PosSemidef`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.reliable_predictions_theorem1_measure",
+          "statement": "theorem reliable_predictions_theorem1_measure : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) {Outcome : Type u_2}\n  [inst_1 : Fintype Outcome] (ℓ t_fail : Outcome → Ω → ℝ) (p_fail : Outcome → ℝ) {D ε : ℝ},\n  0 < D →\n    (∀ (b : Outcome) (x : Ω), 0 ≤ ℓ b x) →\n      ∑ b, ∫ (x : Ω), ℓ b x ∂μ = 1 →\n        (∀ (b : Outcome), p_fail b ≤ D * ∫ (x : Ω), ℓ b x * t_fail b x ∂μ) →\n          (∀ (b : Outcome),\n              (0 < ∫ (x : Ω), ℓ b x ∂μ → ∫ (x : Ω), (∫ (y : Ω), ℓ b y ∂μ)⁻¹ * ℓ b x * t_fail b x ∂μ ≤ ε / D) ∧\n                (∫ (x : Ω), ℓ b x ∂μ = 0 → ∫ (x : Ω), ℓ b x * t_fail b x ∂μ = 0)) →\n            ∑ b, p_fail b ≤ ε",
+          "note": "**Theorem 1 (Measure-Theoretic Formulation, Letter p. 3 & Supplemental p. 7, Eq. 4)**:\nLet `(Ω, μ)` be a probability measure space (e.g., `P(H ⊗ K)` with Haar measure `dx` or `S(H)`\nwith Hilbert-Schmidt measure `dσ`), `{ℓ b}` a finite family of nonnegative outcome likelihoods\nwith `c b = ∫ x, ℓ b x ∂μ`, `∑ b, c b = 1`, and posterior density `ν b x = (c b)⁻¹ * ℓ b x`.\nSuppose each outcome `b` satisfies:\n1. De Finetti domination `p_fail b ≤ D * ∫ x, ℓ b x * t_fail b x ∂μ` (`D > 0`);\n2. Criterion Eq. (4): for every `b` with `c b > 0`, `∫ x, ν b x * t_fail b x ∂μ ≤ ε / D`\n   (and for `c b = 0`, `∫ x, ℓ b x * t_fail b x ∂μ = 0`).\nThen the outcome-averaged failure probability satisfies **`∑ b, p_fail b ≤ ε`**."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.reliable_predictions_theorem1_matrix",
+          "statement": "theorem reliable_predictions_theorem1_matrix : ∀ {I : Type u_1} {Outcome : Type u_2} [inst : Fintype I] [DecidableEq I] [inst_2 : Fintype Outcome]\n  (M : Outcome → Matrix I I ℂ) (ρ τ : Matrix I I ℂ) (q : Outcome → ℝ) {D ε : ℝ},\n  0 < D →\n    (∀ (b : Outcome), (M b).PosSemidef) →\n      (↑D • τ - ρ).PosSemidef →\n        ∑ b, q b = 1 → (∀ (b : Outcome), (M b * τ).trace.re ≤ q b * (ε / D)) → ∑ b, (M b * ρ).trace.re ≤ ε",
+          "note": "**Theorem 1 (Matrix-Operator Version, p. 3 & p. 7)**:\nLet `{M b}` be positive semidefinite joint measurement-and-test operators on `I`\n(modeling `(B^n ⊗ 1_K^{⊗ n}) ⊗ T_{μ_{B^n}}^{fail}`), let `ρ` be the joint state dominated by\n`D • τ` (`(D • τ - ρ).PosSemidef`, `D > 0`), and let `q : Outcome → ℝ` (`q b ≥ 0`, `∑ q = 1`)\nbe the reference outcome distribution with `Re Tr[M b τ] ≤ q b * (ε / D)`. Then\n`∑ b, Re Tr[M b ρ] ≤ ε`."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Theorem 1, Corollary 1 and supplemental proof",
-      "statement": "The symmetric-state domination and posterior integral construct a reliable test and a uniform enlarged confidence region for the stated general quantum measurements.",
+      "locator": "Corollary 1 (pp. 4, 7–10, Eqs. 2–3, 5–6; repaired radius)",
+      "statement": "Enlarging a credible region Ω_μ with posterior tail ≤ ε / (2 dim(2n, d²)) by purified-distance radius δ satisfying the repaired condition δ² ≥ (4/n)(ln(2/ε) + 2 ln dim(2n, d²)) produces a uniform (and pointwise adversarial) (1 - ε)-confidence region using the exact Uhlmann fidelity bound F^{2k'} ≤ exp(-(δ²/4) k').",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.fidelity_sq_pow_le_exp_quarter",
+          "statement": "theorem fidelity_sq_pow_le_exp_quarter : ∀ {F δ : ℝ},\n  0 ≤ F →\n    F ≤ 1 →\n      0 ≤ δ →\n        δ / 2 ≤ QatlibQuantumMeasurement.Papers.ChrRenner12.purifiedDist F →\n          ∀ (k' : ℕ), F ^ 2 ≤ 1 - δ ^ 2 / 4 ∧ (F ^ 2) ^ k' ≤ Real.exp (-(δ ^ 2 / 4) * ↑k')",
+          "note": "**Exact Repaired Fidelity-Power Exponential Bound**:\nIf root fidelity `F ∈ [0, 1]` has purified distance `P(F) = √(1 - F²) ≥ δ / 2` (`0 ≤ δ`),\nthen `F² ≤ 1 - δ² / 4 ≤ exp(-δ² / 4)` and for every `k' : ℕ`,\n`(F ^ 2) ^ k' ≤ exp(-(δ² / 4) * k')`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.confidence_region_corollary1_repaired",
+          "statement": "theorem confidence_region_corollary1_repaired : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) {Outcome : Type u_2}\n  [inst_1 : Fintype Outcome] {n d : ℕ},\n  1 ≤ n →\n    2 ≤ d →\n      ∀ {ε δ : ℝ},\n        0 < ε →\n          ∀ (ℓ t_fail : Outcome → Ω → ℝ) (Q : Ω → ℝ) (Ω_μ Ω_δ : Outcome → Set Ω),\n            (∀ (b : Outcome), MeasurableSet (Ω_μ b)) →\n              (∀ (b : Outcome), MeasurableSet (Ω_δ b)) →\n                (∀ (x : Ω), 0 ≤ Q x) →\n                  (∀ (b : Outcome) (x : Ω), 0 ≤ ℓ b x) →\n                    (∀ (b : Outcome) (x : Ω), 0 ≤ t_fail b x) →\n                      (∀ (b : Outcome) (x : Ω), t_fail b x ≤ 1) →\n                        (∀ (b : Outcome), MeasureTheory.Integrable (fun x => Q x * ℓ b x) μ) →\n                          (∀ (b : Outcome), MeasureTheory.Integrable (fun x => Q x * ℓ b x * t_fail b x) μ) →\n                            (∀ (b : Outcome), MeasureTheory.Integrable (fun x => ℓ b x) μ) →\n                              (∀ (b : Outcome), MeasureTheory.Integrable (fun x => ℓ b x * t_fail b x) μ) →\n                                ∑ b, ∫ (x : Ω), ℓ b x ∂μ = 1 →\n                                  ∑ b, ∫ (x : Ω), Q x * ℓ b x ∂μ = 1 →\n                                    (∀ (b : Outcome),\n                                        ∀ x ∈ (Ω_δ b)ᶜ,\n                                          1 -\n                                              ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n (d ^ 2)) *\n                                                Real.exp (-(δ ^ 2 / 4) * ↑n) ≤\n                                            t_fail b x) →\n                                      (∀ (b : Outcome),\n                                          ∀ x ∈ Ω_μ b,\n                                            t_fail b x ≤\n                                              ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n (d ^ 2)) *\n                                                Real.exp (-(δ ^ 2 / 4) * ↑n)) →\n                                        ∑ b, ∫ (x : Ω), Q x * ℓ b x * t_fail b x ∂μ ≤\n                                            ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) (d ^ 2)) *\n                                              ∑ b, ∫ (x : Ω), ℓ b x * t_fail b x ∂μ →\n                                          (∀ (b : Outcome),\n                                              ∫ (x : Ω) in (Ω_μ b)ᶜ, ℓ b x ∂μ ≤\n                                                (∫ (x : Ω), ℓ b x ∂μ) *\n                                                  (ε / 2 *\n                                                    (↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n)\n                                                          (d ^ 2)))⁻¹)) →\n                                            4 / ↑n *\n                                                  (Real.log (2 / ε) +\n                                                    2 *\n                                                      Real.log\n                                                        ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n)\n                                                            (d ^ 2))) ≤\n                                                δ ^ 2 →\n                                              have ε'' :=\n                                                ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n (d ^ 2)) *\n                                                  Real.exp (-(δ ^ 2 / 4) * ↑n);\n                                              have P_fail := ∑ b, ∫ (x : Ω) in (Ω_δ b)ᶜ, Q x * ℓ b x ∂μ;\n                                              P_fail ≤\n                                                  ε'' +\n                                                      ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n)\n                                                            (d ^ 2)) *\n                                                        ε'' +\n                                                    ε / 2 ∧\n                                                P_fail ≤ ε",
+          "note": "**Repaired Corollary 1 (Uniform Confidence Regions for Arbitrary Priors, Eqs. 2–3, 5–6,\nwith corrected radius `δ² ≥ (4 / n) (ln(2 / ε) + 2 ln dim(2n, d²))`)**:\nIn the exact measure-theoretic setup of pp. 7–10:\n- `(Ω, μ)` is a measure space (purified pure states `P(H ⊗ K)` with Haar measure);\n- `ℓ b x ≥ 0` are POVM likelihoods with `c b = ∫ x, ℓ b x ∂μ`, `∑ b, c b = 1`, and posterior\n  `ν b x = (c b)⁻¹ * ℓ b x`;\n- `Q : Ω → ℝ` is any prior probability density (`Q ≥ 0`);\n- For each outcome `b`, `Ω_μ b ⊆ Ω_δ b` are measurable subsets and `t_fail b : Ω → ℝ` is the\n  `k' = n`-copy covariant failure test (`0 ≤ t_fail b x ≤ 1`) satisfying:\n  1. `∀ x ∉ Ω_δ b, 1 - ε'' ≤ t_fail b x` (where `ε'' = symDim n (d^2) * exp(-(δ²/4) * n)`);\n  2. `∀ x ∈ Ω_μ b, t_fail b x ≤ ε''`;\n  3. De Finetti domination on `2n` copies:\n     `∑ b, ∫ x, Q x * ℓ b x * t_fail b x ∂μ ≤ symDim (2 * n) (d^2) * ∑ b, ∫ x, ℓ b x * t_fail b x ∂μ`;\n  4. High-probability region criterion Eq. (5):\n     `∀ b, ∫ x in (Ω_μ b)ᶜ, ℓ b x ∂μ ≤ c b * ((ε / 2) * (symDim (2 * n) (d^2) : ℝ)⁻¹)`;\n  5. Prior normalization under the POVM: `∑ b, ∫ x, Q x * ℓ b x ∂μ = 1`.\nThen:\n- `P_fail = ∑ b, ∫ x in (Ω_δ b)ᶜ, Q x * ℓ b x ∂μ ≤ ε'' + symDim (2 * n) (d^2) * ε'' + ε / 2`;\n- For `1 ≤ n`, `2 ≤ d`, `0 < ε`, and the repaired radius\n  `δ² ≥ (4 / n) * (Real.log (2 / ε) + 2 * Real.log (symDim (2 * n) (d^2)))`,\n  **`P_fail ≤ ε`**!"
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.confidence_region_corollary1_pointwise",
+          "statement": "theorem confidence_region_corollary1_pointwise : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) {Outcome : Type u_2}\n  [inst_1 : Fintype Outcome] {n d : ℕ},\n  1 ≤ n →\n    2 ≤ d →\n      ∀ {ε δ : ℝ},\n        0 < ε →\n          ∀ (ℓ t_fail : Outcome → Ω → ℝ) (x₀ : Ω) (Ω_μ Ω_δ : Outcome → Set Ω)\n            [inst_2 : (b : Outcome) → Decidable (x₀ ∈ Ω_δ b)],\n            (∀ (b : Outcome), MeasurableSet (Ω_μ b)) →\n              (∀ (b : Outcome) (x : Ω), 0 ≤ ℓ b x) →\n                (∀ (b : Outcome) (x : Ω), 0 ≤ t_fail b x) →\n                  (∀ (b : Outcome) (x : Ω), t_fail b x ≤ 1) →\n                    (∀ (b : Outcome), MeasureTheory.Integrable (fun x => ℓ b x) μ) →\n                      (∀ (b : Outcome), MeasureTheory.Integrable (fun x => ℓ b x * t_fail b x) μ) →\n                        ∑ b, ∫ (x : Ω), ℓ b x ∂μ = 1 →\n                          ∑ b, ℓ b x₀ = 1 →\n                            (∀ (b : Outcome),\n                                x₀ ∉ Ω_δ b →\n                                  1 -\n                                      ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n (d ^ 2)) *\n                                        Real.exp (-(δ ^ 2 / 4) * ↑n) ≤\n                                    t_fail b x₀) →\n                              (∀ (b : Outcome),\n                                  ∀ x ∈ Ω_μ b,\n                                    t_fail b x ≤\n                                      ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim n (d ^ 2)) *\n                                        Real.exp (-(δ ^ 2 / 4) * ↑n)) →\n                                ∑ b, ℓ b x₀ * t_fail b x₀ ≤\n                                    ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) (d ^ 2)) *\n                                      ∑ b, ∫ (x : Ω), ℓ b x * t_fail b x ∂μ →\n                                  (∀ (b : Outcome),\n                                      ∫ (x : Ω) in (Ω_μ b)ᶜ, ℓ b x ∂μ ≤\n                                        (∫ (x : Ω), ℓ b x ∂μ) *\n                                          (ε / 2 *\n                                            (↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n)\n                                                  (d ^ 2)))⁻¹)) →\n                                    4 / ↑n *\n                                          (Real.log (2 / ε) +\n                                            2 *\n                                              Real.log\n                                                ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) (d ^ 2))) ≤\n                                        δ ^ 2 →\n                                      1 - ε ≤ ∑ b, if x₀ ∈ Ω_δ b then ℓ b x₀ else 0",
+          "note": "**Repaired Corollary 1 (Pointwise / Adversarial Single-State Coverage, p. 4 & p. 10 line 741)**:\nSpecializing to a Dirac delta at ANY fixed (even adversarially chosen) state `x₀ ∈ Ω`,\nthe confidence region `Ω_δ b` contains `x₀` with probability at least `1 - ε`:\n`∑ b, (if x₀ ∈ Ω_δ b then ℓ b x₀ else 0) ≥ 1 - ε`."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Sec. 2 & Appendices A, C–D (pp. 4–5, 10–12, 20–22, Eqs. 7–9, Footnote 45, Cor. 5)",
+      "statement": "Independent-measurement MLE log-likelihood equivalence Eq. (7), Gibbs/KL nonnegativity Eq. (9), discrete Pinsker inequality (1/2)‖p - q‖₁² ≤ D(p ‖ q), POVM-induced 1-norm O(1/√n) error-bar scaling, asymptotic vanishing δ_n = O(√(d² ln n / n)) → 0, Footnote [45] Bloch covering 4/Δ², Appendix C/D Corollary 5 qubit Holevo Fourier convergence, and Appendix A complex polarization uniqueness.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.independent_measurement_mle_equiv_eq7",
+          "statement": "theorem independent_measurement_mle_equiv_eq7 : ∀ {r n : ℕ},\n  0 < n →\n    ∀ (f : Fin r → ℕ) (p₁ p₂ : Fin r → ℝ),\n      (∀ (i : Fin r), 0 < p₁ i) →\n        (∀ (i : Fin r), 0 < p₂ i) →\n          (∏ i, p₂ i ^ f i ≤ ∏ i, p₁ i ^ f i ↔ ∑ i, ↑(f i) / ↑n * Real.log (p₂ i) ≤ ∑ i, ↑(f i) / ↑n * Real.log (p₁ i))",
+          "note": "**Sec. 2, Eq. (7) Maximum-Likelihood Equivalence**:\nFor independent POVM measurements with outcome counts `f : Fin r → ℕ` (`∑ f = n > 0`) and\nrelative frequencies `fbar i = (f i : ℝ) / n`, comparing product likelihoods\n`∏ i, (p₁ i)^(f i)` is equivalent to comparing the normalized log-likelihood\n`∑ i, fbar i * Real.log (p i)`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.klDiv_nonneg_and_eq_zero_iff",
+          "statement": "theorem klDiv_nonneg_and_eq_zero_iff : ∀ {r : ℕ} (p q : Fin r → ℝ),\n  (∀ (i : Fin r), 0 ≤ p i) →\n    (∀ (i : Fin r), 0 < q i) →\n      ∑ i, p i = 1 →\n        ∑ i, q i = 1 →\n          0 ≤ QatlibQuantumMeasurement.Papers.ChrRenner12.klDiv p q ∧\n            (QatlibQuantumMeasurement.Papers.ChrRenner12.klDiv p q = 0 ↔ p = q)",
+          "note": "**Gibbs' Inequality & Eq. (9) Unique Global Minimizer**:\nFor probability distributions `p, q : Fin r → ℝ` (`p i ≥ 0`, `q i > 0`, `∑ p = ∑ q = 1`),\n`0 ≤ klDiv p q`, and `klDiv p q = 0 ↔ p = q`. In particular, `f̄ = E(σ)` (Eq. 9) is the unique\nglobal minimizer of the decay exponent `- ∑ f̄_i ln(tr E_i σ)` (Eq. 8)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.pinsker_inequality_discrete",
+          "statement": "theorem pinsker_inequality_discrete : ∀ {r : ℕ} (p q : Fin r → ℝ),\n  (∀ (i : Fin r), 0 ≤ p i) →\n    (∀ (i : Fin r), 0 < q i) →\n      ∑ i, p i = 1 →\n        ∑ i, q i = 1 → 1 / 2 * (∑ i, |p i - q i|) ^ 2 ≤ QatlibQuantumMeasurement.Papers.ChrRenner12.klDiv p q",
+          "note": "**Sec. 2, p. 11 Discrete Pinsker Inequality**:\nFor any two probability distributions `p, q : Fin r → ℝ` (`p i ≥ 0`, `q i > 0`, `∑ p = ∑ q = 1`),\n`(1 / 2) * (∑ i, |p i - q i|) ^ 2 ≤ klDiv p q`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.independent_decay_and_povm_seminorm_scaling",
+          "statement": "theorem independent_decay_and_povm_seminorm_scaling : ∀ {r n : ℕ},\n  0 < n →\n    ∀ {L_max c_n poly_n C : ℝ},\n      0 < L_max →\n        1 ≤ poly_n →\n          L_max / poly_n ≤ c_n →\n            c_n ≤ L_max →\n              ∀ (fbar Eσ : Fin r → ℝ),\n                (∀ (i : Fin r), 0 ≤ fbar i) →\n                  (∀ (i : Fin r), 0 < Eσ i) →\n                    ∑ i, fbar i = 1 →\n                      ∑ i, Eσ i = 1 →\n                        0 ≤ C →\n                          QatlibQuantumMeasurement.Papers.ChrRenner12.klDiv fbar Eσ ≤ C / ↑n →\n                            (0 ≤ (Real.log L_max - Real.log c_n) / ↑n ∧\n                                (Real.log L_max - Real.log c_n) / ↑n ≤ Real.log poly_n / ↑n) ∧\n                              ∑ i, |fbar i - Eσ i| ≤ √(2 * C) / √↑n",
+          "note": "**Sec. 2, p. 11 Normalization Constant Sandwich & POVM-Induced Seminorm `O(1/√n)` Scaling**:\n1. If `L_max / poly_n ≤ c_n ≤ L_max` (`L_max > 0`, `poly_n ≥ 1`), then\n   `0 ≤ (Real.log L_max - Real.log c_n) / n ≤ Real.log poly_n / n`;\n2. If `klDiv fbar (E σ) ≤ C / n` (`C ≥ 0`, `n > 0`), then the POVM-induced `ℓ₁` distance\n   satisfies `∑ i, |fbar i - E σ i| ≤ √(2 * C) / √n` (i.e., `O(1 / √n)` error bars, pp. 4, 11)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.confidence_radius_asymptotic_vanishes",
+          "statement": "theorem confidence_radius_asymptotic_vanishes : ∀ {d : ℕ},\n  2 ≤ d →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ε ≤ 1 →\n          (∀ (n : ℕ),\n              1 ≤ n →\n                4 / ↑n *\n                    (Real.log (2 / ε) +\n                      2 * Real.log ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) (d ^ 2))) ≤\n                  4 / ↑n * (Real.log (2 / ε) + 2 * ↑(d ^ 2 - 1) * Real.log (2 * ↑n + 1))) ∧\n            Filter.Tendsto\n              (fun n =>\n                √(4 / ↑n *\n                    (Real.log (2 / ε) +\n                      2 * Real.log ↑(QatlibQuantumMeasurement.Papers.ChrRenner12.symDim (2 * n) (d ^ 2)))))\n              Filter.atTop (nhds 0)",
+          "note": "**Asymptotic Confidence-Region Radius Bound & Convergence to Zero**:\nFor any fixed dimension `d ≥ 2` and failure tolerance `ε ∈ (0, 1]`, the repaired Corollary 1\nenlargement radius\n`δ(n) = √((4 / n) * (ln(2 / ε) + 2 ln dim(2n, d²)))`\nsatisfies the explicit `O(√(d² ln n / n))` upper bound and converges to `0` as `n → ∞`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.bloch_sphere_covering_fn45",
+          "statement": "theorem bloch_sphere_covering_fn45 : ∀ {Δ : ℝ},\n  0 < Δ →\n    Δ ≤ Real.pi →\n      2 * Real.pi * (1 - Real.cos Δ) ≤ Real.pi * Δ ^ 2 ∧ 4 / Δ ^ 2 ≤ 4 * Real.pi / (2 * Real.pi * (1 - Real.cos Δ))",
+          "note": "**Footnote [45] (p. 5) Bloch Sphere Disc Area & Covering Number Lower Bound**:\nA spherical cap of great-circle radius `Δ > 0` on the Bloch sphere has area\n`2 π (1 - cos Δ) ≤ π Δ²`, so at least `4 / Δ²` such caps are needed to cover the full Bloch\nsphere of area `4 π`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.qubit_holevo_fourier_coeff_bounds_cor5",
+          "statement": "theorem qubit_holevo_fourier_coeff_bounds_cor5 : ∀ {n ℓ : ℕ},\n  ℓ ≤ n →\n    have c := ↑(n.factorial * (n + 1).factorial) / ↑((n - ℓ).factorial * (n + ℓ + 1).factorial);\n    1 - ↑(ℓ * (ℓ + 1)) / (↑n + 2) ≤ c ∧ c ≤ 1",
+          "note": "**Appendix C/D Corollary 5 (p. 20 line 1534, p. 22 line 1713)**:\nFor qubit Holevo covariant estimation (`d = 2`) and any moment `ℓ ≤ n`, the exact Fourier\ncoefficient `c(n, ℓ) = n! (n + 1)! / ((n - ℓ)! (n + ℓ + 1)!)` satisfies\n`1 - ℓ (ℓ + 1) / (n + 2) ≤ c(n, ℓ) ≤ 1`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.complex_polarization_uniqueness",
+          "statement": "theorem complex_polarization_uniqueness : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (B : Matrix I I ℂ),\n  (∀ (x : I → ℂ), star x ⬝ᵥ B.mulVec x = 0) → B = 0",
+          "note": "**Appendix A, Theorem 2 (Finite-Dimensional Complex Polarization Uniqueness, p. 12)**:\nAny linear operator `B : Matrix I I ℂ` on a finite-dimensional complex Hilbert space whose\ndiagonal expectation `⟨x|B|x⟩` vanishes for all `x : I → ℂ` must be identically zero (`B = 0`),\nby the exact polarization identity\n`4 ⟨x|B|y⟩ = ⟨x+y|B|x+y⟩ - ⟨x-y|B|x-y⟩ - i⟨x+iy|B|x+iy⟩ + i⟨x-iy|B|x-iy⟩`."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Supplemental Sec. 1 & Appendices B–C (continuous U(d²) Schur integral & representation theory)",
+      "statement": "Continuous U(d²)-invariant integral over pure states constructing the de Finetti operator τ = ∫ |φ⟩⟨φ|^{⊗ n} dφ via Schur's lemma, continuous covariant Holevo POVM integral, and high-dimensional U(d) Peter–Weyl / Clebsch–Gordan expansion and numerical integration runtime.",
       "status": "open",
-      "gap": "Operator domination, normalized posterior identity, metric enlargement, uniform coverage and resource analysis remain open.",
+      "gap": "Continuous U(d²)-invariant Schur-lemma integral construction of τ on ℂP^{d²-1}, continuous covariant Holevo POVM integral, high-dimensional U(d) Clebsch–Gordan/Littlewood–Richardson expansion in Appendices B–C, and numerical region-integration runtime remain open.",
       "lean": []
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Refutes F^{k'} ≤ exp(-(δ²/2) k') and printed radius δ² = (2/n)(ln(2/ε) + 2 ln dim(2n, d²)) for purified distance P = √(1-F²) = δ/2 across all 0 < δ ≤ √2 and k' ≥ 1 (witness e^{-1/2} < 3/4 < √(3/4)).",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.ChrRenner12.ConfidenceRegions",
+        "fqn": "QatlibQuantumMeasurement.Papers.ChrRenner12.erratum_e001_corollary1_exponent_and_radius",
+        "statement": "theorem erratum_e001_corollary1_exponent_and_radius : (∀ (δ : ℝ) (k' : ℕ),\n    0 < δ →\n      δ ^ 2 ≤ 2 →\n        1 ≤ k' →\n          have F := √(1 - (δ / 2) ^ 2);\n          QatlibQuantumMeasurement.Papers.ChrRenner12.purifiedDist F = δ / 2 ∧\n            Real.exp (-(δ ^ 2 / 2) * ↑k') < (F ^ 2) ^ k' ∧ (F ^ 2) ^ k' < F ^ k') ∧\n  Real.exp (-(1 / 2)) < 3 / 4 ∧ 3 / 4 < √(3 / 4)",
+        "note": "**Confirmed Erratum `e001` (Letter p. 4 Eq. 3; Supplemental p. 7 Eq. 5, p. 9 lines 628–633\nand 701, p. 10 lines 731–735)**:\nChristandl and Renner define `F(σ, σ') = ‖√σ √σ'‖₁` (root fidelity) and\n`P(σ, σ') = √(1 - F(σ, σ')²)` (purified distance). On p. 9 (lines 628–633 and 701), for states\nseparated by `P(tr_K φ, tr_K ψ) ≥ δ / 2`, they assert\n`max F(tr_K φ, tr_K ψ)^{k'} ≤ exp(-(δ² / 2) k')`, and deduce\n`δ² = (2 / n) (ln(2 / ε) + 2 ln dim(2n, d²))`.\nIn fact, when `P = δ / 2` (so `F = √(1 - δ² / 4)` and `F² = 1 - δ² / 4`), for EVERY `0 < δ ≤ √2`\nand EVERY `k' ≥ 1`:\n1. `exp(-(δ² / 2) * k') < (F ^ 2) ^ k'` (strictly refuting the bound even with the true overlap\n   `tr[φ^{⊗ k'} ψ^{⊗ k'}] = F^{2 k'}`), AND\n2. `(F ^ 2) ^ k' < F ^ k'` (so the printed `F^{k'} ≤ exp(-(δ² / 2) * k')` fails by an even wider\n   margin).\nIn particular, at `δ = 1, k' = 1`, `exp(-1/2) < 3/4 < √(3/4)`."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48722913102 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Candidate Verify run 49146282749 (artifact 16692170678) and inventory-receipt run 49146282525 passed on candidate commit 183f9775b37087e08aacdc59a2e16d0a64cc8a33 (Lean evidence snapshot 1f0be13f8412858bc36b160f6850f5f5f7e7eacb)."
   }
 }

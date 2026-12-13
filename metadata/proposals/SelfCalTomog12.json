@@ -5,91 +5,235 @@
     "sha256": "d8262163f35d3c97ae52d3bb73766e23f1b409544fa37456fd76d73814a08986"
   },
   "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
-  "state": "partial",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. 2.2, Eqs. (7)–(9); Sec. 3.1, Eqs. (16)–(20)",
-      "statement": "For the five laboratory settings with the trusted right-circular projector, exact normalized outcome probabilities are given by the rotated Bloch-coordinate observation equations.",
+      "locator": "Sec. 2.1–2.2, Eqs. (1)–(9); Sec. 3.1, Eqs. (16)–(23); Sec. 4.1, Eq. (26)",
+      "statement": "Pauli/Bloch decomposition, cyclic trace equivalence Eq. (5), complementary-projector normalization, unitarity and rotated Born signal for general equatorial rotations R_φ(θ) Eq. (7) (and RWA generator Eq. 26), specializing to the five optical observation equations Eqs. (16)–(20).",
       "status": "proved",
+      "gap": "",
       "lean": [
         {
           "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery",
           "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings_eq",
-          "statement": "theorem readings_eq (a x y z : ℝ) :\n    readings a x y z =\n      ![z, z * Real.cos a + y * Real.sin a, z * Real.cos a - x * Real.sin a,\n        z * Real.cos (2 * a) - y * Real.sin (2 * a),\n        z * Real.cos (2 * a) + x * Real.sin (2 * a)]",
+          "statement": "theorem readings_eq : ∀ (a x y z : ℝ),\n  QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z =\n    ![z, z * Real.cos a + y * Real.sin a, z * Real.cos a - x * Real.sin a, z * Real.cos (2 * a) - y * Real.sin (2 * a),\n      z * Real.cos (2 * a) + x * Real.sin (2 * a)]",
           "note": "The normalized Born readings of identity, the two single rotations and two reversed double rotations equal the displayed Bloch components."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.bloch_eq_pauli_expansion",
+          "statement": "theorem bloch_eq_pauli_expansion : ∀ (x y z : ℝ),\n  QatlibQuantumMeasurement.Papers.SelfCalTomog12.blochMat x y z =\n    (1 / 2) •\n      (QatlibQuantumMeasurement.Papers.SelfCalTomog12.pauliMat 0 +\n            ↑x • QatlibQuantumMeasurement.Papers.SelfCalTomog12.pauliMat 1 +\n          ↑y • QatlibQuantumMeasurement.Papers.SelfCalTomog12.pauliMat 2 +\n        ↑z • QatlibQuantumMeasurement.Papers.SelfCalTomog12.pauliMat 3)",
+          "note": "Eq. (1): the Bloch matrix `blochMat x y z` equals `(1/2) (σ₀ + x σ₁ + y σ₂ + z σ₃)`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.trace_bloch_pauli",
+          "statement": "theorem trace_bloch_pauli : ∀ (x y z : ℝ),\n  (QatlibQuantumMeasurement.Papers.SelfCalTomog12.blochMat x y z *\n          QatlibQuantumMeasurement.Papers.SelfCalTomog12.pauliMat 0).trace =\n      1 ∧\n    (QatlibQuantumMeasurement.Papers.SelfCalTomog12.blochMat x y z *\n            QatlibQuantumMeasurement.Papers.SelfCalTomog12.pauliMat 1).trace =\n        ↑x ∧\n      (QatlibQuantumMeasurement.Papers.SelfCalTomog12.blochMat x y z *\n              QatlibQuantumMeasurement.Papers.SelfCalTomog12.pauliMat 2).trace =\n          ↑y ∧\n        (QatlibQuantumMeasurement.Papers.SelfCalTomog12.blochMat x y z *\n              QatlibQuantumMeasurement.Papers.SelfCalTomog12.pauliMat 3).trace =\n          ↑z",
+          "note": "Eq. (1) expectation values: `Tr[ρ σ_i] = λ_i` for `i = 0, 1, 2, 3`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.cyclic_trace_eq5",
+          "statement": "theorem cyclic_trace_eq5 : ∀ {d : ℕ} (ρ U μ₀ : Matrix (Fin d) (Fin d) ℂ),\n  (ρ * (U.conjTranspose * μ₀ * U)).trace = (U * ρ * U.conjTranspose * μ₀).trace",
+          "note": "Eq. (5): cyclic trace equivalence `Tr[ρ U† μ₀ U] = Tr[U ρ U† μ₀]`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.complementary_projector_sum",
+          "statement": "theorem complementary_projector_sum : ∀ (U ρ : Matrix (Fin 2) (Fin 2) ℂ),\n  U.conjTranspose * U = 1 →\n    ρ.trace = 1 →\n      have μ₀ := !![1, 0; 0, 0];\n      have μ₀' := !![0, 0; 0, 1];\n      (U * ρ * U.conjTranspose * μ₀).trace + (U * ρ * U.conjTranspose * μ₀').trace = 1",
+          "note": "Complementary projector normalization (Sec. 3.1, p. 7): for any unitary `U`\nand unit-trace `ρ`, the two PBS output ports `μ₀ = |0⟩⟨0|` and `μ'₀ = |1⟩⟨1|`\nhave Born probabilities summing to `1`, so `n_j + n'_j = N_j`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.equatorialRot_unitary",
+          "statement": "theorem equatorialRot_unitary : ∀ (φ θ : ℝ),\n  (QatlibQuantumMeasurement.Papers.SelfCalTomog12.equatorialRot φ θ).conjTranspose *\n        QatlibQuantumMeasurement.Papers.SelfCalTomog12.equatorialRot φ θ =\n      1 ∧\n    QatlibQuantumMeasurement.Papers.SelfCalTomog12.equatorialRot φ θ *\n        (QatlibQuantumMeasurement.Papers.SelfCalTomog12.equatorialRot φ θ).conjTranspose =\n      1",
+          "note": "Unitarity of every equatorial rotation `R_φ(θ)` (Eq. 7)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.signal_equatorialRot",
+          "statement": "theorem signal_equatorialRot : ∀ (φ θ x y z : ℝ),\n  QatlibQuantumMeasurement.Papers.SelfCalTomog12.signalOf\n      (QatlibQuantumMeasurement.Papers.SelfCalTomog12.equatorialRot φ θ)\n      (QatlibQuantumMeasurement.Papers.SelfCalTomog12.blochMat x y z) =\n    z * Real.cos θ + (y * Real.cos φ - x * Real.sin φ) * Real.sin θ",
+          "note": "Exact signal formula for an arbitrary equatorial rotation `R_φ(θ)` acting on\n`blochMat x y z` (Eqs. 7–9): `signalOf (R_φ(θ)) ρ = z cos θ + (y cos φ - x sin φ) sin θ`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.optical_settings_signals_eq_readings",
+          "statement": "theorem optical_settings_signals_eq_readings : ∀ (a x y z : ℝ),\n  have ρ := QatlibQuantumMeasurement.Papers.SelfCalTomog12.blochMat x y z;\n  ![QatlibQuantumMeasurement.Papers.SelfCalTomog12.signalOf\n        (QatlibQuantumMeasurement.Papers.SelfCalTomog12.equatorialRot 0 0) ρ,\n      QatlibQuantumMeasurement.Papers.SelfCalTomog12.signalOf\n        (QatlibQuantumMeasurement.Papers.SelfCalTomog12.equatorialRot 0 a) ρ,\n      QatlibQuantumMeasurement.Papers.SelfCalTomog12.signalOf\n        (QatlibQuantumMeasurement.Papers.SelfCalTomog12.equatorialRot (Real.pi / 2) a) ρ,\n      QatlibQuantumMeasurement.Papers.SelfCalTomog12.signalOf\n        (QatlibQuantumMeasurement.Papers.SelfCalTomog12.equatorialRot Real.pi (2 * a)) ρ,\n      QatlibQuantumMeasurement.Papers.SelfCalTomog12.signalOf\n        (QatlibQuantumMeasurement.Papers.SelfCalTomog12.equatorialRot (3 * Real.pi / 2) (2 * a)) ρ] =\n    QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z",
+          "note": "Identification of the five optical settings Eqs. (16)–(20) as specializations\nof `equatorialRot φ (ν α)` matching `readings a x y z`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.rwaHamiltonian_sq",
+          "statement": "theorem rwaHamiltonian_sq : ∀ (φ θ : ℝ),\n  QatlibQuantumMeasurement.Papers.SelfCalTomog12.rwaHamiltonian φ θ *\n      QatlibQuantumMeasurement.Papers.SelfCalTomog12.rwaHamiltonian φ θ =\n    ↑((θ / 2) ^ 2) • 1",
+          "note": "RWA interaction Hamiltonian square identity H_RWA(φ, θ)² = (θ/2)² I generating equatorial rotations (Sec. 4.1, Eq. 26)."
         }
-      ],
-      "gap": ""
+      ]
     },
     {
       "id": "c002",
       "locator": "Sec. 2.2, after Eq. (9); Sec. 3.1, Eqs. (16)–(20)",
-      "statement": "The exact normalized data from the five settings determine the rotation magnitude and state up to angle reversal and Pauli Z conjugation, provided the two single-angle readings differ and the angles are in the principal interval.",
+      "statement": "Exact five-setting single-qubit recovery of the rotation magnitude |α| and Bloch state up to angle reversal and Pauli-Z conjugation when single-angle readings differ, together with the complete classification of the equal-reading degeneracy (p₁ = p₂ ⇔ (x+y) sin α = 0, unique |α| recovery for z = 0, quadratic/z-axis dichotomy for z ≠ 0, and explicit non-uniqueness witness).",
       "status": "proved",
+      "gap": "",
       "lean": [
         {
           "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery",
           "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.phase_ambiguity",
-          "statement": "theorem phase_ambiguity (a x y z : ℝ) :\n    readings (-a) (-x) (-y) z = readings a x y z",
+          "statement": "theorem phase_ambiguity : ∀ (a x y z : ℝ),\n  QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings (-a) (-x) (-y) z =\n    QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z",
           "note": "Flipping the unknown angle and both transverse Bloch coordinates preserves the full five-setting record."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery",
           "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.recover",
-          "statement": "theorem recover (a b x y z X Y Z : ℝ) (ha : |a| ≤ Real.pi) (hb : |b| ≤ Real.pi)\n    (hgap : readings a x y z 2 ≠ readings a x y z 1) :\n    readings b X Y Z = readings a x y z ↔\n      (b = a ∧ X = x ∧ Y = y ∧ Z = z) ∨\n      (b = -a ∧ X = -x ∧ Y = -y ∧ Z = z)",
+          "statement": "theorem recover : ∀ (a b x y z X Y Z : ℝ),\n  |a| ≤ Real.pi →\n    |b| ≤ Real.pi →\n      QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 2 ≠\n          QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 1 →\n        (QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings b X Y Z =\n            QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z ↔\n          b = a ∧ X = x ∧ Y = y ∧ Z = z ∨ b = -a ∧ X = -x ∧ Y = -y ∧ Z = z)",
           "note": "Every principal-angle state giving the same exact record is one of the two phase-related solutions when the two single-angle readings differ."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery",
           "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.phase_flip",
-          "statement": "theorem phase_flip (x y z : ℝ) :\n    let Z : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n    Z * bloch x y z * Z.conjTranspose = bloch (-x) (-y) z",
+          "statement": "theorem phase_flip : ∀ (x y z : ℝ),\n  have Z := !![1, 0; 0, -1];\n  Z * QatlibQuantumMeasurement.Papers.SelfCalTomog12.bloch x y z * Z.conjTranspose =\n    QatlibQuantumMeasurement.Papers.SelfCalTomog12.bloch (-x) (-y) z",
           "note": "The state with both transverse Bloch coordinates negated is exactly the original density matrix conjugated by Pauli Z."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.equal_readings_iff",
+          "statement": "theorem equal_readings_iff : ∀ (a x y z : ℝ),\n  QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 2 =\n      QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 1 ↔\n    (x + y) * Real.sin a = 0",
+          "note": "Algebraic characterization of the equal-reading degeneracy `readings 2 = readings 1`:\nit holds iff `(x + y) sin a = 0`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.recover_equal_readings_z_zero",
+          "statement": "theorem recover_equal_readings_z_zero : ∀ (a b y X Y Z : ℝ),\n  |a| ≤ Real.pi →\n    |b| ≤ Real.pi →\n      y * Real.sin a ≠ 0 →\n        (QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings b X Y Z =\n            QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a (-y) y 0 ↔\n          b = a ∧ X = -y ∧ Y = y ∧ Z = 0 ∨ b = -a ∧ X = y ∧ Y = -y ∧ Z = 0)",
+          "note": "Equal-reading Case 1 (`z = 0, x = -y ≠ 0, sin a ≠ 0`): even when\n`readings 2 = readings 1`, the ratio `-readings 3 / (2 * readings 1)` still\nrecovers `cos a`, hence `|a|` and `(x, y, 0)` up to simultaneous sign flip."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.equal_readings_quadratic",
+          "statement": "theorem equal_readings_quadratic : ∀ (a b x y z X Y Z : ℝ),\n  QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 2 =\n      QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 1 →\n    QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings b X Y Z =\n        QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z →\n      Z = z ∧\n        4 * z * Real.cos b ^ 2 - 2 * QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 1 * Real.cos b -\n            (z + QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 3) =\n          0",
+          "note": "Complete algebraic equation governing every equal-reading solution\n(`readings b X Y Z = readings a x y z` when `readings a x y z 2 = readings a x y z 1`):\n`Z = z` and `4 z cos² b - 2 r₁ cos b - (z + r₃) = 0`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.equal_readings_z_axis_dichotomy",
+          "statement": "theorem equal_readings_z_axis_dichotomy : ∀ (a b z X Y Z : ℝ),\n  z ≠ 0 →\n    QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings b X Y Z =\n        QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a 0 0 z →\n      Z = z ∧ (Real.cos b = Real.cos a ∨ 2 * Real.cos b = -Real.cos a)",
+          "note": "Equal-reading Case 2 (`z`-axis state `x = y = 0, z ≠ 0`):\n1. If the candidate state is also diagonal (`X = Y = 0`), then `cos b = cos a`\n   and `|b| = |a|` uniquely on `|a|, |b| ≤ π`.\n2. Without assuming `X = Y = 0`, the quadratic factors as\n   `2 z (cos b - cos a) (2 cos b + cos a) = 0`, admitting the secondary branch\n   `cos b = -cos a / 2`!"
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.equal_readings_nonunique_witness",
+          "statement": "theorem equal_readings_nonunique_witness : have a₁ := Real.pi / 2;\nhave a₂ := Real.pi / 3;\nhave x₁ := -(1 / 2);\nhave y₁ := 1 / 2;\nhave x₂ := -(1 / (2 * √3));\nhave y₂ := 1 / (2 * √3);\nhave z := 1 / 2;\n|a₁| ≠ |a₂| ∧\n  x₁ ^ 2 + y₁ ^ 2 + z ^ 2 ≤ 1 ∧\n    x₂ ^ 2 + y₂ ^ 2 + z ^ 2 ≤ 1 ∧\n      QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a₁ x₁ y₁ z =\n        QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a₂ x₂ y₂ z",
+          "note": "Equal-reading Case 3 (`z ≠ 0, x = -y ≠ 0`) genuine non-identifiability witness:\ntwo distinct valid physical states (`x² + y² + z² ≤ 1`) and two distinct principal\nangles `π/2 ≠ π/3` produce the exact same 5-setting measurement record\n`![1/2, 1/2, 1/2, -1/2, -1/2]`."
         }
-      ],
-      "gap": ""
+      ]
     },
     {
       "id": "c003",
       "locator": "Abstract; Sec. 2.2, multi-qubit extension; Sec. 3.4",
-      "statement": "Extend self-calibration to multiqubit measurements, recovering the state up to local Pauli Z rotations and the magnitudes of the uncalibrated angles where the measurements identify the remaining parameters.",
-      "status": "open",
-      "lean": [],
-      "gap": "The theorem only covers one qubit with the five fixed settings. Composite settings and their identifiability conditions are open."
+      "statement": "Multi-qubit self-calibrating tomography on arbitrary n qubits: exact 2^n local Pauli-Z phase-flip invariance, exact Pauli-expectation decoding, full recovery of all angle magnitudes |α_q| and 4^n Pauli coefficients up to local σ_z conjugation under conditional non-degeneracy, explicit 2-qubit matrix conjugation equivalence, and entangled two-qubit non-degeneracy witness.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.multiqubit_localZ_phase_ambiguity",
+          "statement": "theorem multiqubit_localZ_phase_ambiguity : ∀ {n : ℕ} (σ : Fin n → Bool) (α : Fin n → ℝ) (c : (Fin n → Fin 4) → ℝ) (s : Fin n → Option (Fin 5)),\n  QatlibQuantumMeasurement.Papers.SelfCalTomog12.multiqubitSignal\n      (QatlibQuantumMeasurement.Papers.SelfCalTomog12.localFlipAngles σ α)\n      (QatlibQuantumMeasurement.Papers.SelfCalTomog12.localZFlipTable σ c) s =\n    QatlibQuantumMeasurement.Papers.SelfCalTomog12.multiqubitSignal α c s",
+          "note": "**Multi-qubit `2^n` local `σ_z` phase-flip invariance** (Abstract & Sec. 2.2):\nfor arbitrary `n` qubits and every choice `σ : Fin n → Bool` of local Pauli-`Z`\nconjugations, flipping `(α, c) ↦ (localFlipAngles σ α, localZFlipTable σ c)`\nleaves the entire multi-qubit measurement record invariant."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.multiqubit_decode_pauli",
+          "statement": "theorem multiqubit_decode_pauli : ∀ {n : ℕ} (α : Fin n → ℝ),\n  (∀ (q : Fin n), Real.sin (α q) ≠ 0) →\n    ∀ (c : (Fin n → Fin 4) → ℝ) (p : Fin n → Fin 4),\n      ∑ s,\n          (∏ q, QatlibQuantumMeasurement.Papers.SelfCalTomog12.decodeWeight (α q) (p q) (s q)) *\n            QatlibQuantumMeasurement.Papers.SelfCalTomog12.multiqubitSignal α c s =\n        c p",
+          "note": "Exact multi-qubit inversion formula: when `sin (α q) ≠ 0` for every qubit `q`,\nthe tensor-product decoder recovers every `n`-qubit Pauli expectation `c p`\ndirectly from `multiqubitSignal α c`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.multiqubit_recover_up_to_localZ",
+          "statement": "theorem multiqubit_recover_up_to_localZ : ∀ {n : ℕ} (α β : Fin n → ℝ) (c c' : (Fin n → Fin 4) → ℝ),\n  (∀ (q : Fin n), |α q| ≤ Real.pi) →\n    (∀ (q : Fin n), |β q| ≤ Real.pi) →\n      (∀ (q : Fin n),\n          ∃ s,\n            QatlibQuantumMeasurement.Papers.SelfCalTomog12.multiqubitSignal α c (Function.update s q (some 2)) ≠\n              QatlibQuantumMeasurement.Papers.SelfCalTomog12.multiqubitSignal α c (Function.update s q (some 1))) →\n        ((∀ (s : Fin n → Option (Fin 5)),\n            QatlibQuantumMeasurement.Papers.SelfCalTomog12.multiqubitSignal β c' s =\n              QatlibQuantumMeasurement.Papers.SelfCalTomog12.multiqubitSignal α c s) ↔\n          ∃ σ,\n            β = QatlibQuantumMeasurement.Papers.SelfCalTomog12.localFlipAngles σ α ∧\n              c' = QatlibQuantumMeasurement.Papers.SelfCalTomog12.localZFlipTable σ c)",
+          "note": "**Multi-qubit self-calibrating recovery theorem (`c003`: Abstract, Sec. 2.2,\nSec. 3.4)**: On the principal hypercube `∀ q, |α q| ≤ π, |β q| ≤ π`, if for each\nqubit `q` there exists a context `s_q` on the remaining qubits whose two\nsingle-angle readings on qubit `q` differ (`gap ≠ 0` — covering both product\nstates and maximally entangled states like `a|00⟩ + b|11⟩`), then two\n`n`-qubit configurations `(β, c')` and `(α, c)` produce the same multi-qubit\ndata if and only if there exists a local Pauli-`Z` flip vector `σ : Fin n → Bool`\nsuch that `β = localFlipAngles σ α` and `c' = localZFlipTable σ c`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.twoQubitMatrix_localZFlip",
+          "statement": "theorem twoQubitMatrix_localZFlip : ∀ (σ : Fin 2 → Bool) (c : (Fin 2 → Fin 4) → ℝ),\n  have Z₀ := if σ 0 = true then QatlibQuantumMeasurement.Papers.SelfCalTomog12.pauliMat 3 else 1;\n  have Z₁ := if σ 1 = true then QatlibQuantumMeasurement.Papers.SelfCalTomog12.pauliMat 3 else 1;\n  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Z₀ Z₁ * QatlibQuantumMeasurement.Papers.SelfCalTomog12.twoQubitMatrix c *\n      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Z₀ Z₁).conjTranspose =\n    QatlibQuantumMeasurement.Papers.SelfCalTomog12.twoQubitMatrix\n      (QatlibQuantumMeasurement.Papers.SelfCalTomog12.localZFlipTable σ c)",
+          "note": "Two-qubit matrix conjugation equivalence (Sec. 3.4): applying `localZFlipTable σ`\nto the 2-qubit Pauli table equals conjugating `twoQubitMatrix c` by\n`σ_z^{σ₀} ⊗ σ_z^{σ₁}`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.entangled_twoQubit_nondegenerate",
+          "statement": "theorem entangled_twoQubit_nondegenerate : ∀ (a b α₀ α₁ : ℝ),\n  a * b ≠ 0 →\n    Real.sin α₀ ≠ 0 →\n      Real.sin α₁ ≠ 0 →\n        have c := fun p =>\n          if p 0 = 0 ∧ p 1 = 0 then a ^ 2 + b ^ 2\n          else\n            if p 0 = 3 ∧ p 1 = 3 then a ^ 2 + b ^ 2\n            else\n              if p 0 = 3 ∧ p 1 = 0 then a ^ 2 - b ^ 2\n              else\n                if p 0 = 0 ∧ p 1 = 3 then a ^ 2 - b ^ 2\n                else if p 0 = 1 ∧ p 1 = 1 then 2 * a * b else if p 0 = 2 ∧ p 1 = 2 then -(2 * a * b) else 0;\n        ∀ (q : Fin 2),\n          ∃ s,\n            QatlibQuantumMeasurement.Papers.SelfCalTomog12.multiqubitSignal ![α₀, α₁] c (Function.update s q (some 2)) ≠\n              QatlibQuantumMeasurement.Papers.SelfCalTomog12.multiqubitSignal ![α₀, α₁] c (Function.update s q (some 1))",
+          "note": "Sec. 3.4 entangled two-qubit state `|ψ⟩ = a|00⟩ + b|11⟩` (`a² + b² = 1, a b ≠ 0`):\nits Pauli expectations have maximally mixed 1-qubit marginals (`c(X, I) = c(Y, I) = 0`)\nwhen `a = b = 1/√2`, yet still satisfy the conditional non-degeneracy hypothesis\nof `multiqubit_recover_up_to_localZ` whenever `sin α₀ ≠ 0` and `sin α₁ ≠ 0`!"
+        }
+      ]
     },
     {
       "id": "c004",
       "locator": "Sec. 2.3, Eqs. (10)–(15)",
-      "statement": "Fit the state and unknown rotations to the Gaussian count model while imposing positivity, Hermiticity and unit trace through the normalized Gram parametrization.",
-      "status": "open",
-      "lean": [],
-      "gap": "The exact probability proof does not cover the statistical model, likelihood objective or density matrix parametrization."
+      "statement": "Normalized Gram/Cholesky density-matrix parameterization physicality (Hermiticity, positive semidefiniteness, unit trace) and 1-qubit Bloch surjectivity, equivalence between maximizing the Gaussian count likelihood Eq. (10) and minimizing the weighted least-squares objective Eq. (15), and phase-flip invariance of the objective.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.gramDensity_isPhysical",
+          "statement": "theorem gramDensity_isPhysical : ∀ {d : ℕ} {T : Matrix (Fin d) (Fin d) ℂ},\n  T ≠ 0 →\n    (QatlibQuantumMeasurement.Papers.SelfCalTomog12.gramDensity T).IsHermitian ∧\n      (QatlibQuantumMeasurement.Papers.SelfCalTomog12.gramDensity T).PosSemidef ∧\n        (QatlibQuantumMeasurement.Papers.SelfCalTomog12.gramDensity T).trace = 1",
+          "note": "Eq. (12)–(14): for any nonzero matrix `T` (in particular any nonzero\n`cholesky1Q` or `cholesky2Q`), `gramDensity T` is Hermitian, positive\nsemidefinite, and has unit trace."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.cholesky1Q_surjective_bloch",
+          "statement": "theorem cholesky1Q_surjective_bloch : ∀ (x y z : ℝ),\n  x ^ 2 + y ^ 2 + z ^ 2 ≤ 1 →\n    ∃ t₁ t₂ t₃ t₄,\n      QatlibQuantumMeasurement.Papers.SelfCalTomog12.gramDensity\n          (QatlibQuantumMeasurement.Papers.SelfCalTomog12.cholesky1Q t₁ t₂ t₃ t₄) =\n        QatlibQuantumMeasurement.Papers.SelfCalTomog12.blochMat x y z",
+          "note": "Surjectivity of Eq. (13) `cholesky1Q` onto every physical 1-qubit Bloch state\n`blochMat x y z` (`x² + y² + z² ≤ 1`): explicit closed-form Cholesky parameters."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.gaussianLikelihood_le_iff_objective_ge",
+          "statement": "theorem gaussianLikelihood_le_iff_objective_ge : ∀ {ι : Type u_1} [inst : Fintype ι] {A : ℝ},\n  0 < A →\n    ∀ (n nbar₁ nbar₂ σ : ι → ℝ),\n      QatlibQuantumMeasurement.Papers.SelfCalTomog12.gaussianLikelihood A n nbar₁ σ ≤\n          QatlibQuantumMeasurement.Papers.SelfCalTomog12.gaussianLikelihood A n nbar₂ σ ↔\n        QatlibQuantumMeasurement.Papers.SelfCalTomog12.gaussianObjective n nbar₂ σ ≤\n          QatlibQuantumMeasurement.Papers.SelfCalTomog12.gaussianObjective n nbar₁ σ",
+          "note": "Exact equivalence of maximizing Gaussian likelihood Eq. (10) and minimizing\n`L` Eq. (15): for `A > 0`, `P(nbar₁) ≤ P(nbar₂) ↔ L(nbar₂) ≤ L(nbar₁)`."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+          "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.gaussianObjective_phase_flip_symm",
+          "statement": "theorem gaussianObjective_phase_flip_symm : ∀ (N n σ : Fin 5 → ℝ) (a x y z : ℝ),\n  QatlibQuantumMeasurement.Papers.SelfCalTomog12.gaussianObjective n\n      (fun j => N j * ((QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings (-a) (-x) (-y) z j + 1) / 2)) σ =\n    QatlibQuantumMeasurement.Papers.SelfCalTomog12.gaussianObjective n\n      (fun j => N j * ((QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z j + 1) / 2)) σ",
+          "note": "Phase-flip twin symmetry of the SCT Gaussian objective `L` (Sec. 2.3 & 3.3):\nfor the 5 optical settings, `(σ_z ρ σ_z, -α)` achieves the exact same value of\n`L` as `(ρ, α)`, confirming the paired minima of the likelihood landscape."
+        }
+      ]
     }
   ],
   "supplemental_results": [
     {
       "id": "s001",
-      "note": "When the two single-angle readings differ, the ratio of the reversed double-angle difference to twice the single-angle difference gives the cosine.",
+      "note": "When the two single-angle readings differ, the ratio of the reversed double-angle difference to twice the single-angle difference gives cos α.",
       "lean": {
         "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery",
         "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.cos_eq_readings",
-        "statement": "theorem cos_eq_readings (a x y z : ℝ)\n    (hgap : readings a x y z 2 ≠ readings a x y z 1) :\n    Real.cos a =\n      (readings a x y z 3 - readings a x y z 4) /\n        (2 * (readings a x y z 2 - readings a x y z 1))",
+        "statement": "theorem cos_eq_readings : ∀ (a x y z : ℝ),\n  QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 2 ≠\n      QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 1 →\n    Real.cos a =\n      (QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 3 -\n          QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 4) /\n        (2 *\n          (QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 2 -\n            QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a x y z 1))",
         "note": "When the two single-angle readings differ, the ratio of the reversed double-angle difference to twice the single-angle difference gives the cosine."
       }
     },
     {
       "id": "s002",
-      "note": "The maximally mixed input gives the same normalized readings at every candidate rotation angle.",
+      "note": "The maximally mixed input gives zero normalized readings at every candidate rotation angle.",
       "lean": {
         "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.Recovery",
         "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.mixed_readings",
-        "statement": "theorem mixed_readings (a : ℝ) : readings a 0 0 0 = 0",
+        "statement": "theorem mixed_readings : ∀ (a : ℝ), QatlibQuantumMeasurement.Papers.SelfCalTomog12.readings a 0 0 0 = 0",
         "note": "The maximally mixed input gives the same normalized readings at every candidate rotation angle."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Proof that |b|² < |b| for every 0 < |b| < 1 (explicit witness |b| = 1/√2 giving 1/2 < 1/√2), refuting the Sec. 4.2 p. 11 statement that a superposition a|g⟩ + b|e⟩ emits a photon with probability |b|.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.MultiqubitAndMLE",
+        "fqn": "QatlibQuantumMeasurement.Papers.SelfCalTomog12.erratum_sec4_born_prob_missing_square",
+        "statement": "theorem erratum_sec4_born_prob_missing_square : (∀ (b : ℂ), 0 < ‖b‖ → ‖b‖ < 1 → ‖b‖ ^ 2 < ‖b‖) ∧ ‖↑(1 / √2)‖ ^ 2 = 1 / 2 ∧ ‖↑(1 / √2)‖ ^ 2 < ‖↑(1 / √2)‖",
+        "note": "**Confirmed Erratum `e001` (Sec. 4.2, p. 11 of arXiv:1112.4492v2)**:\nThe text states that a molecule in superposition `a|g⟩ + b|e⟩` emits a photon\nwith probability `|b|`, omitting the Born-rule square `|b|²`. For every\nnontrivial superposition `0 < |b| < 1` (e.g., `|b| = 1/√2`), `|b|² < |b|`."
       }
     }
   ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48627010397 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Candidate Verify run 49146282749 (artifact 16692170678) and inventory-receipt run 49146282525 passed on candidate commit 183f9775b37087e08aacdc59a2e16d0a64cc8a33 (Lean evidence snapshot 1f0be13f8412858bc36b160f6850f5f5f7e7eacb)."
   }
 }
