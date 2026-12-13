@@ -19,42 +19,30 @@
     {
       "id": "c001",
       "locator": "Sec. III–IV, Eqs. (5)–(23), and Lemma 6 algebraic & information-theoretic core",
-      "statement": "Loss/semi-distance/distance/pseudo-distance hierarchy and pullback closure, finite-sample risk and error probability monotonicity plus Markov bound, KL divergence nonnegativity and strict separation (pseudo-distance), Lemma 6 equivalence between statistical identifiability and informational completeness, parameter-space dimensions across tomography types, Euclidean/KL rate specializations, eigenvalue comparison bounds, and explicit 1-qubit separation witness showing equal risk rate does not imply equal error-probability rate.",
+      "statement": "Loss/semi-distance/distance/pseudo-distance hierarchy and pullback closure, finite-sample risk and error probability monotonicity plus Markov bound, KL divergence nonnegativity and strict separation (pseudo-distance), Lemma 6 three-way equivalence between statistical identifiability, informational completeness, and positive-definite Fisher matrix, parameter-space dimensions, Euclidean/KL rate specializations, eigenvalue comparison bounds, and explicit 1-qubit separation witness showing equal risk rate does not imply equal error-probability rate.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c002",
-      "locator": "Theorem 1 Sanov large-deviation lower bound and MLE exponential rate achievability (Eqs. (15)–(16), Lemmas 1–5)",
-      "statement": "Asymptotic large-deviation exponential lower bound lim lim (1/(eps^2 N)) log P_s^{(N)} >= -1/sigma_1(sqrt(H_s) F_s^{-1} sqrt(H_s)) and its achievability by maximum likelihood estimation.",
+      "locator": "Secs. IV–VI & Appendix A: Theorem 1, Lemmas 1–5, Eqs. (15)–(41), six-state qubit trace/fidelity/QFI specializations",
+      "statement": "Method of Types and non-asymptotic Sanov upper bound, Lemma 1 Bahadur converse, Lemma 2 generalized Rayleigh quotient, Lemma 3 ε → 0 rate limit, Lemma 4 MLE exponential consistency, repaired Lemma 5 & Theorem 1 exact MLE exponential error-probability rate -1/σ₁(√H F⁻¹ √H) via score projection, Eq. (A.45) Fisher reparametrization, six-state qubit Born/Fisher/trace/fidelity Eqs. (25)–(33), scalar rank-1 Eqs. (35)–(36), and QFI monotonicity Eqs. (39)–(41).",
       "aspects": [
-        "math"
+        "math",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Sec. IV & Appendix A: finite-sample trial-count inversion for target error probability δ",
+      "statement": "Explicit non-asymptotic sample-size threshold N ≥ (2/R) log(1/δ) + (8(|Ω|+1)/R)² + 1 guaranteeing error probability sanovProb p N A ≤ δ from Sanov's Method-of-Types bound.",
+      "aspects": [
+        "resource"
       ]
     }
   ],
   "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.isPseudoDistance_of_isDistance",
-      "claims": [
-        "c001"
-      ],
-      "note": "A loss function `D : Γ × Γ → ℝ` satisfies (i) `D(a, b) ≥ 0` and (ii) `D(a, a) = 0` (Sec. III, p. 3). -/ public def IsLossFunction {Γ : Type*} (D : Γ → Γ → ℝ) : Prop := (∀ a b, 0 ≤ D a b) ∧ (∀ a, D a a = 0) /-- A semi-distance is a loss function satisfying (iii) symmetry and (iv) the triangle inequality (Sec. III, p. 3). -/ public def IsSemiDistance {Γ : Type*} (D : Γ → Γ → ℝ) : Prop := IsLossFunction D ∧ (∀ a b, D a b = D b a) ∧ (∀ a b c, D a b ≤ D a c + D c b) /-- A pseudo-distance is a loss function satisfying (v) `D(a, b) = 0 → a = b` (Sec. III, p. 3). -/ public def IsPseudoDistance {Γ : Type*} (D : Γ → Γ → ℝ) : Prop := IsLossFunction D ∧ (∀ a b, D a b = 0 → a = b) /-- A distance is a semi-distance satisfying (v) separation (Sec. III, p. 3). -/ public def IsDistance {Γ : Type*} (D : Γ → Γ → ℝ) : Prop := IsSemiDistance D ∧ (∀ a b, D a b = 0 → a = b) /-- Every distance is in particular a pseudo-distance (Sec. III, p. 3)."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.pullback_isSemiDistance",
-      "claims": [
-        "c001"
-      ],
-      "note": "Pulling back a semi-distance `D` along any map `g : Θ → Γ` produces a semi-distance `(θ, θ') ↦ D (g θ) (g θ')` (Sec. III, example `|g(θ) - g(θ')|`)."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.pullback_isPseudoDistance_of_injective",
-      "claims": [
-        "c001"
-      ],
-      "note": "Pulling back a pseudo-distance along an injective map `g` remains a pseudo-distance (Sec. III, p. 3–4)."
-    },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.abs_sub_isDistance",
       "claims": [
@@ -63,109 +51,25 @@
       "note": "The absolute value `|a - b|` is a distance on `ℝ` (Sec. III, p. 3)."
     },
     {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.riskFunction_nonneg",
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.binary_kl_data_processing",
       "claims": [
-        "c001"
+        "c002"
       ],
-      "note": "A discrete probability distribution on a finite sample space `Ω`. -/ public def IsProbDist {Ω : Type*} [Fintype Ω] (p : Ω → ℝ) : Prop := (∀ x, 0 ≤ p x) ∧ (∑ x, p x = 1) /-- The finite-sample risk function `D̄^(N) = ∑_{x} p(x) D(φ(x), g)` (Eq. (5)). -/ public def riskFunction {Ω : Type*} [Fintype Ω] (p : Ω → ℝ) (loss : Ω → ℝ) : ℝ := ∑ x, p x * loss x /-- The error probability `P_ε^(N) = ∑_{x : loss x > ε} p(x)` with threshold `ε` (Eqs. (7)–(8)). -/ public noncomputable def errorProb {Ω : Type*} [Fintype Ω] (p : Ω → ℝ) (loss : Ω → ℝ) (eps : ℝ) : ℝ := by classical exact ∑ x ∈ Finset.univ.filter (fun x => eps < loss x), p x /-- Nonnegativity of the risk function for any nonnegative loss function (Eq. (5))."
+      "note": "**Binary KL Data-Processing Inequality**: for any finite sample space `α`, probability distributions `q, p` with `p > 0`, and event `S : Finset α`, letting `a = ∑_{x ∈ S} q x` and `b = ∑_{x ∈ S} p x` with `0 < b`: `-Real.log 2 - a * Real.log b ≤ K(q ‖ p)`."
     },
     {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_nonneg",
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.eigenvalues_le_maxEig",
       "claims": [
-        "c001"
+        "c002"
       ],
-      "note": "Nonnegativity of the error probability `P_ε^(N) ≥ 0` (Eqs. (7)–(8))."
+      "note": "Every eigenvalue of a real symmetric matrix is bounded above by `maxEig`."
     },
     {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_le_one",
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.empDist_isProbDist",
       "claims": [
-        "c001"
+        "c002"
       ],
-      "note": "The error probability is bounded above by one for any probability distribution (Eqs. (7)–(8))."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_antitone_threshold",
-      "claims": [
-        "c001"
-      ],
-      "note": "Monotonicity of error probability in the threshold: larger thresholds `ε₁ ≤ ε₂` yield smaller error probability `P_{ε₂} ≤ P_{ε₁}` (Eqs. (7)–(8))."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.mul_errorProb_le_riskFunction",
-      "claims": [
-        "c001"
-      ],
-      "note": "Markov's inequality linking risk and error probability: for any threshold `ε > 0` and nonnegative loss, `ε · P_ε^(N) ≤ D̄^(N)` (Eqs. (5) and (7)–(8))."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_le_riskFunction_div",
-      "claims": [
-        "c001"
-      ],
-      "note": "Risk-to-error-probability upper bound: `P_ε^(N) ≤ D̄^(N) / ε` for `ε > 0` (consequence of Eqs. (5) and (7)–(8))."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_self",
-      "claims": [
-        "c001"
-      ],
-      "note": "Kullback–Leibler divergence `K(q ‖ p) = ∑_{x} q(x) log(q(x) / p(x))` entering the Sanov error exponent `R_ε(θ)` of Eq. (10) (p. 4). -/ public noncomputable def klDiv {Ω : Type*} [Fintype Ω] (q p : Ω → ℝ) : ℝ := ∑ x, q x * Real.log (q x / p x) /-- `K(p ‖ p) = 0` for any strictly positive distribution `p` (loss condition (ii), p. 4)."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_nonneg",
-      "claims": [
-        "c001"
-      ],
-      "note": "Gibbs' inequality: `K(q ‖ p) ≥ 0` for probability distributions with `p > 0` (loss condition (i), p. 4)."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_eq_zero_imp",
-      "claims": [
-        "c001"
-      ],
-      "note": "Strict separation of KL divergence (`K(q ‖ p) = 0 → q = p`): the Kullback–Leibler divergence is a pseudo-distance on strictly positive distributions (Sec. III, p. 3–4)."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.identifiable_iff_infoComplete",
-      "claims": [
-        "c001"
-      ],
-      "note": "A linear tomographic tester on parameter space `Fin k → ℝ` with outcomes `Ω`: `p_x(s) = c_x + ∑_α A_{x,α} s_α` (Sec. II & Lemma 6). -/ public structure LinearTester (Ω : Type*) (k : ℕ) where offset : Ω → ℝ coeff : Ω → Fin k → ℝ /-- Outcome probability predicted by a linear tester at parameter vector `s`. -/ public def LinearTester.prob {Ω : Type*} {k : ℕ} (T : LinearTester Ω k) (s : Fin k → ℝ) (x : Ω) : ℝ := T.offset x + ∑ a : Fin k, T.coeff x a * s a /-- Statistical identifiability on parameter vectors: distinct parameters yield distinct outcome distributions (Sec. III, p. 3). -/ public def IsIdentifiable {Ω : Type*} {k : ℕ} (T : LinearTester Ω k) : Prop := ∀ s s' : Fin k → ℝ, s ≠ s' → ∃ x : Ω, T.prob s x ≠ T.prob s' x /-- Informational completeness of the linear tester: the only parameter displacement orthogonal to every measurement vector `A_x` is zero (Lemma 6, Sec. IV.A). -/ public def IsInfoComplete {Ω : Type*} {k : ℕ} (T : LinearTester Ω k) : Prop := ∀ v : Fin k → ℝ, (∀ x : Ω, ∑ a : Fin k, T.coeff x a * v a = 0) → v = 0 /-- Lemma 6 (Sec. IV.A): in linear quantum tomography, statistical identifiability is equivalent to informational completeness of the tester."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.processParamDim_eq",
-      "claims": [
-        "c001"
-      ],
-      "note": "Parameter dimension of quantum state tomography on `ℂ^d`: `k = d² - 1` (Sec. IV.A, p. 5). -/ public def stateParamDim (d : ℕ) : ℕ := d ^ 2 - 1 /-- Parameter dimension of quantum process tomography on `ℂ^d`: `k = d⁴ - d²` (Sec. IV.A, p. 5). -/ public def processParamDim (d : ℕ) : ℕ := d ^ 4 - d ^ 2 /-- Parameter dimension of `M`-outcome POVM tomography on `ℂ^d`: `k = (M - 1) d²` (Sec. IV.A, p. 5). -/ public def povmParamDim (d M : ℕ) : ℕ := (M - 1) * d ^ 2 /-- Parameter dimension of `M`-outcome instrument tomography on `ℂ^d`: `k = M d⁴ - d²` (Sec. IV.A, p. 5). -/ public def instrumentParamDim (d M : ℕ) : ℕ := M * d ^ 4 - d ^ 2 /-- Process tomography dimension factors as `d² · (d² - 1)` (Sec. IV.A, p. 5)."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.instrumentParamDim_one",
-      "claims": [
-        "c001"
-      ],
-      "note": "For a single-outcome instrument (`M = 1`), instrument tomography reduces to process tomography: `instrumentParamDim d 1 = processParamDim d` (Sec. IV.A, p. 5)."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.euclidean_errorProbRate",
-      "claims": [
-        "c001"
-      ],
-      "note": "Asymptotic error-probability exponential rate `1 / σ₁(G_s)` from Theorem 1 (Eqs. (15)–(17)), where `sigmaMax` is the maximal eigenvalue `σ₁(G_s)` of `G_s = √H_s F_s⁻¹ √H_s`. -/ public noncomputable def errorProbRate (sigmaMax : ℝ) : ℝ := 1 / sigmaMax /-- Asymptotic Cramér–Rao risk-function rate `tr(G_s) = ∑_{α=1}^k σ_α(G_s)` (Eqs. (21)–(23)). -/ public def riskRate {k : ℕ} (eigs : Fin k → ℝ) : ℝ := ∑ a, eigs a /-- Euclidean loss specialization (Eqs. (18)–(19)): when `H_s = 2 I` and `σ₁(F_s⁻¹) = 1 / σ_k(F_s)`, `σ₁(G_s) = 2 / σ_k(F_s)` so the error-probability rate equals `σ_k(F_s) / 2`."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.kl_loss_rates",
-      "claims": [
-        "c001"
-      ],
-      "note": "Kullback–Leibler loss specialization (Sec. IV.C, p. 5): when `H_s = F_s`, all `k` eigenvalues of `G_s` equal `1`, giving `errorProbRate 1 = 1` and `riskRate = k`."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.maxEig_bounds_riskRate",
-      "claims": [
-        "c001"
-      ],
-      "note": "Comparison between the maximal eigenvalue `σ₁(G_s)` and the trace `∑ σ_α(G_s)` (Eqs. (17) and (23)): if `eigs ≥ 0` and `eigs 0` is the maximal eigenvalue (`∀ α, eigs α ≤ eigs 0`), then `eigs 0 ≤ riskRate eigs ≤ k · eigs 0`."
+      "note": "For `N ≥ 1`, the empirical distribution `empDist x` is a valid probability distribution."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProbRate_bounds_via_riskRate",
@@ -182,152 +86,601 @@
       "note": "Tester comparison monotonicity (Sec. IV.B): a tester with strictly smaller maximal eigenvalue `0 < σ₁(G_s') < σ₁(G_s)` achieves a strictly larger error-probability decay rate."
     },
     {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_antitone_threshold",
+      "claims": [
+        "c001"
+      ],
+      "note": "Monotonicity of error probability in the threshold: larger thresholds `ε₁ ≤ ε₂` yield smaller error probability `P_{ε₂} ≤ P_{ε₁}` (Eqs. (7)–(8))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_le_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "The error probability is bounded above by one for any probability distribution (Eqs. (7)–(8))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_le_riskFunction_div",
+      "claims": [
+        "c001"
+      ],
+      "note": "Risk-to-error-probability upper bound: `P_ε^(N) ≤ D̄^(N) / ε` for `ε > 0` (consequence of Eqs. (5) and (7)–(8))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Nonnegativity of the error probability `P_ε^(N) ≥ 0` (Eqs. (7)–(8))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.euclidean_errorProbRate",
+      "claims": [
+        "c001"
+      ],
+      "note": "Asymptotic error-probability exponential rate `1 / σ₁(G_s)` from Theorem 1 (Eqs. (15)–(17)), where `sigmaMax` is the maximal eigenvalue `σ₁(G_s)` of `G_s = √H_s F_s⁻¹ √H_s`. -/ public noncomputable def errorProbRate (sigmaMax : ℝ) : ℝ := 1 / sigmaMax /-- Asymptotic Cramér–Rao risk-function rate `tr(G_s) = ∑_{α=1}^k σ_α(G_s)` (Eqs. (21)–(23)). -/ public def riskRate {k : ℕ} (eigs : Fin k → ℝ) : ℝ := ∑ a, eigs a /-- Euclidean loss specialization (Eqs. (18)–(19)): when `H_s = 2 I` and `σ₁(F_s⁻¹) = 1 / σ_k(F_s)`, `σ₁(G_s) = 2 / σ_k(F_s)` so the error-probability rate equals `σ_k(F_s) / 2`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.exists_eigenvalue_eq_maxEig",
+      "claims": [
+        "c002"
+      ],
+      "note": "There exists an index attaining `maxEig`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.exists_pos_lower_quadForm_of_posDef",
+      "claims": [
+        "c002"
+      ],
+      "note": "Minimum eigenvalue lower bound for a positive definite matrix `F`: there exists `c > 0` such that `c * (v ⬝ᵥ v) ≤ v ⬝ᵥ F *ᵥ v` for all `v`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.exists_unit_eigenvector_maxEig",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Rayleigh–Ritz Attainability**: there exists a unit eigenvector `v` (`v ⬝ᵥ v = 1`) satisfying `M *ᵥ v = σ₁(M) • v` and `v ⬝ᵥ M *ᵥ v = σ₁(M)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.fisherMatrixLinear_posSemidef",
+      "claims": [
+        "c002"
+      ],
+      "note": "`fisherMatrixLinear` is symmetric and positive semidefinite whenever `p_s(x) > 0`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.fisherMatrix_reparam_covariance_eqA45",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Reparametrization Covariance of the Fisher Matrix (Appendix Eq. A.45, p. 12)**: Under any invertible Jacobian `J : Matrix (Fin k) (Fin k) ℝ` (with `J * J_inv = 1`), `F̃ = J * F * Jᵀ` is positive definite if and only if `F` is positive definite."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.identifiable_iff_infoComplete",
+      "claims": [
+        "c001"
+      ],
+      "note": "A linear tomographic tester on parameter space `Fin k → ℝ` with outcomes `Ω`: `p_x(s) = c_x + ∑_α A_{x,α} s_α` (Sec. II & Lemma 6). -/ public structure LinearTester (Ω : Type*) (k : ℕ) where offset : Ω → ℝ coeff : Ω → Fin k → ℝ /-- Outcome probability predicted by a linear tester at parameter vector `s`. -/ public def LinearTester.prob {Ω : Type*} {k : ℕ} (T : LinearTester Ω k) (s : Fin k → ℝ) (x : Ω) : ℝ := T.offset x + ∑ a : Fin k, T.coeff x a * s a /-- Statistical identifiability on parameter vectors: distinct parameters yield distinct outcome distributions (Sec. III, p. 3). -/ public def IsIdentifiable {Ω : Type*} {k : ℕ} (T : LinearTester Ω k) : Prop := ∀ s s' : Fin k → ℝ, s ≠ s' → ∃ x : Ω, T.prob s x ≠ T.prob s' x /-- Informational completeness of the linear tester: the only parameter displacement orthogonal to every measurement vector `A_x` is zero (Lemma 6, Sec. IV.A). -/ public def IsInfoComplete {Ω : Type*} {k : ℕ} (T : LinearTester Ω k) : Prop := ∀ v : Fin k → ℝ, (∀ x : Ω, ∑ a : Fin k, T.coeff x a * v a = 0) → v = 0 /-- Lemma 6 (Sec. IV.A): in linear quantum tomography, statistical identifiability is equivalent to informational completeness of the tester."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.instrumentParamDim_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "For a single-outcome instrument (`M = 1`), instrument tomography reduces to process tomography: `instrumentParamDim d 1 = processParamDim d` (Sec. IV.A, p. 5)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.isPseudoDistance_of_isDistance",
+      "claims": [
+        "c001"
+      ],
+      "note": "A loss function `D : Γ × Γ → ℝ` satisfies (i) `D(a, b) ≥ 0` and (ii) `D(a, a) = 0` (Sec. III, p. 3). -/ public def IsLossFunction {Γ : Type*} (D : Γ → Γ → ℝ) : Prop := (∀ a b, 0 ≤ D a b) ∧ (∀ a, D a a = 0) /-- A semi-distance is a loss function satisfying (iii) symmetry and (iv) the triangle inequality (Sec. III, p. 3). -/ public def IsSemiDistance {Γ : Type*} (D : Γ → Γ → ℝ) : Prop := IsLossFunction D ∧ (∀ a b, D a b = D b a) ∧ (∀ a b c, D a b ≤ D a c + D c b) /-- A pseudo-distance is a loss function satisfying (v) `D(a, b) = 0 → a = b` (Sec. III, p. 3). -/ public def IsPseudoDistance {Γ : Type*} (D : Γ → Γ → ℝ) : Prop := IsLossFunction D ∧ (∀ a b, D a b = 0 → a = b) /-- A distance is a semi-distance satisfying (v) separation (Sec. III, p. 3). -/ public def IsDistance {Γ : Type*} (D : Γ → Γ → ℝ) : Prop := IsSemiDistance D ∧ (∀ a b, D a b = 0 → a = b) /-- Every distance is in particular a pseudo-distance (Sec. III, p. 3)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_eq_zero_imp",
+      "claims": [
+        "c001"
+      ],
+      "note": "Strict separation of KL divergence (`K(q ‖ p) = 0 → q = p`): the Kullback–Leibler divergence is a pseudo-distance on strictly positive distributions (Sec. III, p. 3–4)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_ge_half_sum_sq",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Global `L²` Pinsker-type Lower Bound**: for all probability distributions `q, p` with `p > 0`, `(1/2) * ∑ x, (q x - p x)² ≤ K(q ‖ p)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_local_quadratic_bounds",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Local Quadratic Upper and Lower Bounds for KL Divergence in Terms of `χ²(q ‖ p)`**: 1. If `q x ≤ (1 + δ) * p x` (`0 ≤ δ`), then `(1 / (2 (1 + δ))) * ∑ (q x - p x)² / p x ≤ K(q ‖ p)`; 2. If `(1 - δ) * p x ≤ q x` (`0 ≤ δ < 1`), then `K(q ‖ p) ≤ (1 / (2 (1 - δ))) * ∑ (q x - p x)² / p x`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Gibbs' inequality: `K(q ‖ p) ≥ 0` for probability distributions with `p > 0` (loss condition (i), p. 4)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_prodProb",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact product additivity of KL divergence: `K(p₁^⊗N ‖ p₂^⊗N) = N * K(p₁ ‖ p₂)` on `Fin N → Ω`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_self",
+      "claims": [
+        "c001"
+      ],
+      "note": "Kullback–Leibler divergence `K(q ‖ p) = ∑_{x} q(x) log(q(x) / p(x))` entering the Sanov error exponent `R_ε(θ)` of Eq. (10) (p. 4). -/ public noncomputable def klDiv {Ω : Type*} [Fintype Ω] (q p : Ω → ℝ) : ℝ := ∑ x, q x * Real.log (q x / p x) /-- `K(p ‖ p) = 0` for any strictly positive distribution `p` (loss condition (ii), p. 4)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.kl_loss_rates",
+      "claims": [
+        "c001"
+      ],
+      "note": "Kullback–Leibler loss specialization (Sec. IV.C, p. 5): when `H_s = F_s`, all `k` eigenvalues of `G_s` equal `1`, giving `errorProbRate 1 = 1` and `riskRate = k`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma1_bahadur_converse",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Lemma 1 (Appendix Eq. A.1, p. 9 of arXiv:1009.2164v2 — Bahadur's Converse Bound)**: For any parameter family `p` (`p θ > 0`), any estimator sequence `θ_est`, and any alternative parameter `θ'` whose error event `E_N = {x^N | Δ(θ_est N x^N, θ) > ε²}` has probability `P_{θ'}^{(N)}(E_N) → 1` (guaranteed whenever `θ_est` is consistent in a continuous pseudo-distance `Δ` and `Δ(θ', θ) > ε²`): for every `η > 0`, eventually `-K(p_{θ'} ‖ p_θ) - η ≤ ..."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma2_generalized_rayleigh_inf",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Lemma 2 (Appendix Eqs. A.3–A.9, p. 10 of arXiv:1009.2164v2)**: Let `A` and `B` be real symmetric `k × k` positive semidefinite matrices (`k ≥ 1`) with `supp A ⊇ supp B` (i.e. `ker A ⊆ ker B`) and `B ≠ 0`. Let `G := √B A⁺ √B` and `G' := √A⁺ B √A⁺` where `A⁺ = mpInv A hA` is the Moore–Penrose generalized inverse. Then: 1. Spectral equality (Eqs. A.6–A.9): `σ₁(√A⁺ B √A⁺) = σ₁(√B A⁺ √B) > 0`; 2. Universal Rayleigh lower bound: for every `a` with..."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma3_asymptotic_rate_limit",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Lemma 3 (Appendix Eqs. A.10–A.15, p. 10 of arXiv:1009.2164v2)**: Given an interior parameter `θ₀` (with Euclidean ball `{θ | sqNorm (θ - θ₀) < r₀²} ⊆ Θ`), a positive definite Fisher matrix `F` (`F.PosDef`), a nonzero symmetric PSD loss Hessian `H` (`H.PosSemidef`, `H ≠ 0`), and functions `K_fn` and `Δ` satisfying the local second-order expansions * `|K_fn θ - (1/2) (θ - θ₀)ᵀ F (θ - θ₀)| ≤ C_K * (sqNorm (θ - θ₀))^(3/2)` and * `|Δ θ θ₀ - (1/2)..."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma4_mle_exponential_consistency",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Lemma 4 (Appendix Eqs. A.21–A.33, p. 11 of arXiv:1009.2164v2)**: If every empirical distribution `q ∈ D_{θ, ε}` (i.e. `Δ(θ_q, θ) > ε²`) satisfies `K(q ‖ p_θ) ≥ c_ε > 0`, then: 1. Non-asymptotic Sanov bound: `P_θ^{(N)}(Δ(θ_N^{ml}, θ) > ε²) ≤ (N+1)^{|Ω|} exp(-N c_ε)`; 2. Exponential decay (Eq. A.33): `∃ ν ∈ (0, 1), ∃ N₀, ∀ N ≥ N₀, P_θ^{(N)}(...) < ν^N`; 3. Weak consistency (Eq. A.21): `P_θ^{(N)}(Δ(θ_N^{ml}, θ) > ε²) → 0` as `N → ∞`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma5_and_theorem1_repaired_mle_rate",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Repaired Lemma 5 & Theorem 1 / Theorem 2 (Eqs. 15–16, A.34, A.52–A.53 of arXiv:1009.2164v2)**: For any informationally complete linear quantum tomographic model `p_s(x) = v(x) + s · w(x)` on a parameter set `S ⊆ ℝ^k` with interior point `s₀ ∈ S^o`, positive probabilities `p_{s₀}(x) > 0`, positive definite Fisher matrix `F_{s₀}`, smooth loss `Δ` with nonzero PSD Hessian `H` at `s₀`, and an MLE map `s_ml : P(Ω) → S` that satisfies the interior..."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma6_three_way_equivalence",
+      "claims": [
+        "c001"
+      ],
+      "note": "**Lemma 6 (Appendix Eqs. A.42–A.51, p. 12 of arXiv:1009.2164v2)**: For a linear quantum tomographic probability model `p_s(x) = v(x) + s · w(x)` on a parameter domain `S` with nonempty interior `S_int ⊆ S` (every `s ∈ S_int` admits a small open ball in `S`) and `p_s(x) > 0` for all `s ∈ S_int`, the following three conditions are equivalent: 1. **Identifiability**: `∀ s ∈ S_int, ∀ s' ∈ S, s ≠ s' → ∃ x : Ω, p_s(x) ≠ p_{s'}(x)`; 2. **Full-rank (p..."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.linear_model_klDiv_second_order",
+      "claims": [
+        "c002"
+      ],
+      "note": "Automatic second-order Taylor expansion of `K(p_s ‖ p_{s₀})` for any linear quantum tomographic model `p_s(x) = v(x) + s · w(x)` (proved directly from `klDiv_local_quadratic_bounds`, requiring no external smoothness hypothesis!)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.log_prodProb_eq_neg_kl_add_entropy",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Exact Log-Likelihood = Negative KL + Negative Entropy Identity (Eqs. A.22–A.23, p. 11)**: for any `N ≥ 1` and `p > 0`, `log (∏ p(x_i)) = N * (∑_a f_N(a) log f_N(a) - K(f_N ‖ p))`. Thus maximizing `∏ p_θ(x_i)` over `θ ∈ Θ` is exactly equivalent to minimizing `K(f_N ‖ p_θ)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.log_succ_div_le_four_div_sqrt",
+      "claims": [
+        "c002"
+      ],
+      "note": "Elementary sublinear growth of `log(N + 1) / N → 0` as `N → ∞`: `log(N + 1) / N ≤ 4 / √N` for all `N ≥ 1`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.maxEig_bounds_riskRate",
+      "claims": [
+        "c001"
+      ],
+      "note": "Comparison between the maximal eigenvalue `σ₁(G_s)` and the trace `∑ σ_α(G_s)` (Eqs. (17) and (23)): if `eigs ≥ 0` and `eigs 0` is the maximal eigenvalue (`∀ α, eigs α ≤ eigs 0`), then `eigs 0 ≤ riskRate eigs ≤ k · eigs 0`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.maxEig_mul_transpose_eq",
+      "claims": [
+        "c002"
+      ],
+      "note": "**SVD Spectral Equality (Appendix Eqs. A.6–A.9, p. 10)**: For every real `k × k` matrix `X`, the largest eigenvalues of `X * Xᵀ` and `Xᵀ * X` coincide: `σ₁(X * Xᵀ) = σ₁(Xᵀ * X)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.maxEig_nonneg_of_posSemidef",
+      "claims": [
+        "c002"
+      ],
+      "note": "Positive semidefiniteness implies `maxEig ≥ 0`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.maxEig_pos_of_posSemidef_ne_zero",
+      "claims": [
+        "c002"
+      ],
+      "note": "For a nonzero real PSD matrix, `maxEig > 0`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.mle_score_projection_lower_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Exact Score-Projection Inequality (Repaired Proof of Lemma 5 / Theorem 1)**: For any linear tomographic model `p_s(x) = v(x) + s · w(x)` with `∑_x w(x) = 0`, any true parameter `s` with `p_s(x) > 0`, and any empirical distribution `q` whose interior MLE `s_q` satisfies the exact first-order score equation `∑_x q(x) w(x) / p_{s_q}(x) = 0` together with relative closeness `|p_{s_q}(x)/p_s(x) - 1| ≤ δ` (`0 ≤ δ < 1`) and `q(x) ≤ (1 + δ') p_s(x)`..."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.mpInv_eq_inv_of_posDef",
+      "claims": [
+        "c002"
+      ],
+      "note": "When `A` is positive definite, `mpInv A hA` is the exact matrix inverse (`A * mpInv A hA = 1` and `mpInv A hA * A = 1`), and `suppProj A hA = 1`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.mul_errorProb_le_riskFunction",
+      "claims": [
+        "c001"
+      ],
+      "note": "Markov's inequality linking risk and error probability: for any threshold `ε > 0` and nonnegative loss, `ε · P_ε^(N) ≤ D̄^(N)` (Eqs. (5) and (7)–(8))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.mul_log_sub_add_one_bounds",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Master Convexity Inequality for `t log t - t + 1`**: 1. For any `1 ≤ M` and `0 ≤ t ≤ M`, `(t - 1)² / (2 M) ≤ t log t - t + 1`; 2. For any `0 < m ≤ 1` and `m ≤ t`, `t log t - t + 1 ≤ (t - 1)² / (2 m)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.processParamDim_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Parameter dimension of quantum state tomography on `ℂ^d`: `k = d² - 1` (Sec. IV.A, p. 5). -/ public def stateParamDim (d : ℕ) : ℕ := d ^ 2 - 1 /-- Parameter dimension of quantum process tomography on `ℂ^d`: `k = d⁴ - d²` (Sec. IV.A, p. 5). -/ public def processParamDim (d : ℕ) : ℕ := d ^ 4 - d ^ 2 /-- Parameter dimension of `M`-outcome POVM tomography on `ℂ^d`: `k = (M - 1) d²` (Sec. IV.A, p. 5). -/ public def povmParamDim (d M : ℕ) : ℕ := (M - 1) * d ^ 2 /-- Parameter dimension of `M`-outcome instrument tomography on `ℂ^d`: `k = M d⁴ - d²` (Sec. IV.A, p. 5). -/ public def instrumentParamDim (d M : ℕ) : ℕ := M * d ^ 4 - d ^ 2 /-- Process tomography dimension factors as `d² · (d² - 1)` (Sec. IV.A, p. 5)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.prodProb_eq_empDist_mul_exp_kl",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Exact Type-Class Identity**: for any sequence `x : Fin N → Ω` (`N ≥ 1`) and `p > 0`, `prodProb p x = prodProb (empDist x) x * exp (-N * K(empDist x ‖ p))`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.prodProb_eq_prod_pow_empCount",
+      "claims": [
+        "c002"
+      ],
+      "note": "Product probability factors by empirical symbol counts: `∏_{i=1}^N p(x_i) = ∏_{a ∈ Ω} p(a)^{empCount x a}`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.pullback_isPseudoDistance_of_injective",
+      "claims": [
+        "c001"
+      ],
+      "note": "Pulling back a pseudo-distance along an injective map `g` remains a pseudo-distance (Sec. III, p. 3–4)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.pullback_isSemiDistance",
+      "claims": [
+        "c001"
+      ],
+      "note": "Pulling back a semi-distance `D` along any map `g : Θ → Γ` produces a semi-distance `(θ, θ') ↦ D (g θ) (g θ')` (Sec. III, example `|g(θ) - g(θ')|`)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.qfi_monotonicity_eqs39_41",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Loewner Inverse Antitonicity & Sec. V.D Quantum Fisher Information Monotonicity (Eqs. 39–41, pp. 8–9 of arXiv:1009.2164v2)**: Whenever a quantum Fisher matrix `F_Q` dominates a classical POVM Fisher matrix `F_Π > 0` in the Loewner order (`(F_Q - F_Π).PosSemidef`, Eq. 39): 1. `F_Q` is positive definite and `(F_Π⁻¹ - F_Q⁻¹).PosSemidef` (Loewner inverse reversal); 2. Risk-rate dominance (Eq. 40): `tr[√H F_Q⁻¹ √H] ≤ tr[√H F_Π⁻¹ √H]`; 3. Error-pr..."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.quadForm_fisherMatrixLinear",
+      "claims": [
+        "c002"
+      ],
+      "note": "Quadratic form identity for `fisherMatrixLinear`: `u ⬝ᵥ F_s *ᵥ u = ∑_{x ∈ Ω} (u · w(x))² / p_s(x)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.quadForm_le_maxEig_mul",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Rayleigh–Ritz Upper Bound**: for any real symmetric matrix `M`, `v ⬝ᵥ M *ᵥ v ≤ σ₁(M) * (v ⬝ᵥ v)` for every vector `v : Fin k → ℝ`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.riskFunction_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "A discrete probability distribution on a finite sample space `Ω`. -/ public def IsProbDist {Ω : Type*} [Fintype Ω] (p : Ω → ℝ) : Prop := (∀ x, 0 ≤ p x) ∧ (∑ x, p x = 1) /-- The finite-sample risk function `D̄^(N) = ∑_{x} p(x) D(φ(x), g)` (Eq. (5)). -/ public def riskFunction {Ω : Type*} [Fintype Ω] (p : Ω → ℝ) (loss : Ω → ℝ) : ℝ := ∑ x, p x * loss x /-- The error probability `P_ε^(N) = ∑_{x : loss x > ε} p(x)` with threshold `ε` (Eqs. (7)–(8)). -/ public noncomputable def errorProb {Ω : Type*} [Fintype Ω] (p : Ω → ℝ) (loss : Ω → ℝ) (eps : ℝ) : ℝ := by classical exact ∑ x ∈ Finset.univ.filter (fun x => eps < loss x), p x /-- Nonnegativity of the risk function for any nonnegative loss function (Eq. (5))."
+    },
+    {
       "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.same_riskRate_different_errorProbRate",
       "claims": [
         "c001"
       ],
       "note": "Core separation theorem (Abstract & Sec. IV.C): in 1-qubit state tomography (`k = 3`), two testers can have identical risk-function rate `∑ σ_α(G_s)` yet strictly different error-probability rates `1 / σ₁(G_s)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sample_complexity_error_prob_inversion",
+      "claims": [
+        "c003"
+      ],
+      "note": "**Finite-Sample Trial Complexity Inversion (Resource Scaling for Error Probability `≤ δ`)**: From the non-asymptotic Sanov upper bound `P_p^{(N)}(L_{X^N} ∈ A) ≤ (N + 1)^{|Ω|} exp(-N R)` with rate `R > 0` and alphabet size `m = |Ω|`, any sample size `N ≥ (2 / R) * log (1 / δ) + (8 * (m + 1) / R)² + 1` guarantees `sanovProb p N A ≤ δ`. In particular, when `R = Θ(1 / (σ₁(G_s) / ε²)) = Θ(ε² / σ₁(G_s))`, `N = O((σ₁(G_s) / ε²) * log(1 / δ) + (m σ₁(G..."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sanov_nonasymp_upper_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Non-Asymptotic Sanov Upper Bound (Finite Alphabet, Eq. A.20)**: For any finite alphabet `Ω`, `N ≥ 1`, positive distribution `p > 0`, event `A ⊆ P(Ω)`, and any lower bound `R ≤ inf_{q ∈ A ∩ P(Ω)} K(q ‖ p)`: `P_p^{(N)}(L_{X^N} ∈ A) ≤ (N + 1)^{|Ω|} * exp (-N * R)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.scalar_rank1_hessian_eqs35_36",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Sec. IV.E Scalar Parameter Estimation (`l = 1`, Eqs. 35–36, p. 7 of arXiv:1009.2164v2)**: For a scalar target `g : S → ℝ` with loss `Δ(s, s') = (g(s) - g(s'))²`, gradient `∇g ≠ 0`, and rank-1 Hessian `H_s = 2 (∇g)(∇g)ᵀ` (Eq. 35), for any positive definite Fisher matrix `F_s`: 1. `H_s` is symmetric PSD with exact PSD square root `(√2 / ‖∇g‖) (∇g)(∇g)ᵀ`; 2. The modified information matrix `G_s = √H_s F_s⁻¹ √H_s` has exact maximal eigenvalue `σ..."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sixState_born_and_fisher_inv_eq25",
+      "claims": [
+        "c002"
+      ],
+      "note": "**6-State POVM Validity, Exact Born Rule, and Eq. (25) Inverse Fisher Matrix**: 1. Completeness `∑_{x : Fin 6} Π_x = 1`; 2. Exact Born probabilities `(ρ̂(s) * Π_x).trace = (sixStateProb s x : ℂ)` for all `x : Fin 6`; 3. Exact Fisher matrix `F_s = (1/3) diag(1/(1 - s₁²), 1/(1 - s₂²), 1/(1 - s₃²))` and exact inverse `F_s⁻¹ = 3 diag(1 - s₁², 1 - s₂², 1 - s₃²)` (Eq. 25, p. 6) for all interior Bloch vectors `‖s‖² < 1`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sixState_fidelity_eqs30_to_33",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Sec. IV.D Eqs. (30)–(33) (p. 6 of arXiv:1009.2164v2) for Squared Fidelity Loss**: For any interior Bloch vector `s` (`‖s‖² < 1`): 1. `H_s^F` (Eq. 31) is symmetric positive definite and gives the exact 2nd-order Taylor expansion of `1 - f(s, s')²` (Eq. 30) around `s' = s`; 2. For `s ≠ 0`, `√H_s^F` (Eq. 32) is symmetric PSD and satisfies `(√H_s^F)² = H_s^F`; 3. Exact trace Eq. (33): `tr[G_s^F] = tr[H_s^F F_s⁻¹] = 9/2 + (3 / (1 - ‖s‖²)) * ((s₁ ..."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sixState_hs_vs_trace_erratum_e001",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Exact qubit identity Tr[(ρ(s) - ρ(s'))²] = (1/2)‖s - s'‖² = 2 Δ_T(s, s')² and orthogonal witness (|0⟩ vs |1⟩ giving 2 ≠ 1), refuting the p. 6 assertion that Δ_HS² = Δ_T² = (1/4)‖s - s'‖²."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sixState_overcomplete_mle_erratum_e002",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Explicit 1-parameter family of strictly positive empirical distributions q ∉ P_S on the 6-state Pauli POVM for every 0 < ε ≤ 1/10 whose unique MLE s* lies strictly inside the Bloch ball S° with Δ_T(s*, s₀)² > ε² and K(q ‖ p_{s₀}) < inf_{s' ∈ S°, Δ_T > ε²} K(p_{s'} ‖ p_{s₀}), refuting both p. 11 line 786 and Eq. (A.35) (j=3) / footnote [44]."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sixState_trace_distance_eqs26_to_29",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Sec. IV.D Eqs. (26)–(29) (p. 6 of arXiv:1009.2164v2) for Squared Trace Distance `Δ_T²`** (and normalized squared Hilbert–Schmidt distance `(1/2) Tr[(Δρ)²]`): With `H_s^T = (1/2) I` and `G_s^T = (1/2) F_s⁻¹ = (3/2) diag(1 - s₁², 1 - s₂², 1 - s₃²)`: 1. Eq. (26): `tr[G_s^T] = (3/2)(3 - ‖s‖²)`; 2. Eq. (27): `σ₁(G_s^T) = (3/2)(1 - min{s₁², s₂², s₃²})`; 3. Eq. (28): `3 ≤ tr[G_s^T] ≤ 9/2`; 4. Eq. (29): `3/2 - ‖s‖² / 2 ≤ σ₁(G_s^T) ≤ 3/2`, with equal..."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.spectral_sqrt_mpInv_identities",
+      "claims": [
+        "c002"
+      ],
+      "note": "Algebraic identities for `psdSqrt`, `mpInv`, `mpInvSqrt`, and `suppProj`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sum_prodProb_eq_one",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact sum of i.i.d. product probabilities equals `(∑ a, p a)^N = 1`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.typeClass_prob_bounds",
+      "claims": [
+        "c002"
+      ],
+      "note": "**Non-Asymptotic Type-Class Probability Bounds (Method of Types)**: For any finite alphabet `Ω`, `N ≥ 1`, positive distribution `p > 0`, and any sequence `x₀ : Fin N → Ω` with empirical distribution `q = empDist x₀`: 1. Upper bound: `P_p^{(N)}(empDist = q) ≤ exp (-N * K(q ‖ p))`; 2. Lower bound: `(N + 1)^{-|Ω|} * exp (-N * K(q ‖ p)) ≤ P_p^{(N)}(empDist = q)`."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Exact qubit identity Tr[(ρ(s) - ρ(s'))²] = (1/2)‖s - s'‖² = 2 Δ_T(s, s')² and orthogonal witness (|0⟩ vs |1⟩ giving 2 ≠ 1), refuting the p. 6 assertion that Δ_HS² = Δ_T² = (1/4)‖s - s'‖².",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "PDF p. 6, lines 404–412",
+        "note": "Confirmed erratum witness e001; excluded from coverage grades."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Explicit 1-parameter family of strictly positive empirical distributions q ∉ P_S on the 6-state Pauli POVM for every 0 < ε ≤ 1/10 whose unique MLE s* lies strictly inside the Bloch ball S° with Δ_T(s*, s₀)² > ε² and K(q ‖ p_{s₀}) < inf_{s' ∈ S°, Δ_T > ε²} K(p_{s'} ‖ p_{s₀}), refuting both p. 11 line 786 and Eq. (A.35) (j=3) / footnote [44].",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "PDF p. 11 line 786, Eq. (A.35) for j = 3, and footnote [44]",
+        "note": "Confirmed erratum witness e002; excluded from coverage grades (Theorem 1 itself is repaired and proved via score projection in lemma5_and_theorem1_repaired_mle_rate)."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "On PDF p. 6 (lines 404–412), the paper defines Δ_HS(s, s')² := Tr[(ρ(s) - ρ(s'))²] and Δ_T(s, s')² := (1/4)(Tr|ρ(s) - ρ(s')|)² and claims Δ_HS² = Δ_T² = (1/4)‖s - s'‖² on qubits. Exact calculation gives Δ_HS² = (1/2)‖s - s'‖² = 2 Δ_T² (factor of 2 discrepancy; witness |0⟩ vs |1⟩ gives 2 vs 1).",
+      "source": {
+        "locator": "Fixed PDF p. 6, Sec. V.A",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1009.2164v2#page=6"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Proved in sixState_hs_vs_trace_erratum_e001 for all Bloch vectors s, s' ∈ ℝ³ and explicitly at s₀ = (0,0,1), s₁ = (0,0,-1)."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sixState_hs_vs_trace_erratum_e001",
+          "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/RayleighAndSixState.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "In Appendix A (PDF p. 11 line 786, Eq. A.35 for j = 3, and footnote [44]), the proof of Lemma 5 asserts that any empirical distribution outside the linear model manifold (f_N ∈ A_3) produces a boundary MLE (p_{θ_ML} ∈ ∂Θ) and that inf_{A_1 ∩ D} K < inf_{A_3 ∩ D} K for small ε. Both fail on the paper's own overcomplete 6-state Pauli POVM at interior state s₀ = (1/2, 0, 0) for EVERY 0 < ε ≤ 1/10. Theorem 1 itself holds and is proved via the repaired score-projection KL bound.",
+      "source": {
+        "locator": "Fixed PDF p. 11, line 786, Eq. (A.35) (j = 3), and footnote [44]",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1009.2164v2#page=11"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Proved in sixState_overcomplete_mle_erratum_e002 for every 0 < ε ≤ 1/10; repaired proof of Lemma 5 & Theorem 1 via score projection is proved in mle_score_projection_lower_bound and lemma5_and_theorem1_repaired_mle_rate."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sixState_overcomplete_mle_erratum_e002",
+          "file": "QatlibQuantumMeasurement/Papers/ErrorProb10/RayleighAndSixState.lean"
+        }
+      ]
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Loss-function hierarchy, KL pseudo-distance separation, Lemma 6 identifiability-IC equivalence, and risk-vs-error-probability rate separation.",
-      "boundary": "Proves loss-function closure, Markov risk-to-error bound, KL Gibbs/separation theorem, Lemma 6 identifiability equivalence, tomography parameter dimensions, and explicit risk-vs-error-rate separation; Sanov large-deviation asymptotics remain open.",
+      "rank": "A",
+      "target": "Loss-function hierarchy, KL divergence, Lemma 6 three-way equivalence, Method of Types / Sanov bound, Lemmas 1–5 & Theorem 1 (converse and repaired MLE rate), six-state qubit trace/fidelity Eqs. (25)–(33), rank-1 scalar Eqs. (35)–(36), and QFI monotonicity Eqs. (39)–(41).",
+      "boundary": "Proves all 62 claim-bound theorems covering Lemmas 1–6, Theorem 1 converse and repaired score-projection MLE achievability, six-state qubit trace/fidelity/QFI specializations Eqs. (25)–(41), plus confirmed errata e001 (p. 6 HS vs trace) and e002 (p. 11 / Eq. A.35 overcomplete MLE).",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.isPseudoDistance_of_isDistance",
-          "coverage": "partial_support",
-          "note": "A loss function `D : Γ × Γ → ℝ` satisfies (i) `D(a, b) ≥ 0` and (ii) `D(a, a) = 0` (Sec. III, p. 3). -/ public def IsLossFunction {Γ : Type*} (D : Γ → Γ → ℝ) : Prop := (∀ a b, 0 ≤ D a b) ∧ (∀ a, D a a = 0) /-- A semi-distance is a loss function satisfying (iii) symmetry and (iv) the triangle inequality (Sec. III, p. 3). -/ public def IsSemiDistance {Γ : Type*} (D : Γ → Γ → ℝ) : Prop := IsLossFunction D ∧ (∀ a b, D a b = D b a) ∧ (∀ a b c, D a b ≤ D a c + D c b) /-- A pseudo-distance is a loss function satisfying (v) `D(a, b) = 0 → a = b` (Sec. III, p. 3). -/ public def IsPseudoDistance {Γ : Type*} (D : Γ → Γ → ℝ) : Prop := IsLossFunction D ∧ (∀ a b, D a b = 0 → a = b) /-- A distance is a semi-distance satisfying (v) separation (Sec. III, p. 3). -/ public def IsDistance {Γ : Type*} (D : Γ → Γ → ℝ) : Prop := IsSemiDistance D ∧ (∀ a b, D a b = 0 → a = b) /-- Every distance is in particular a pseudo-distance (Sec. III, p. 3)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.pullback_isSemiDistance",
-          "coverage": "partial_support",
-          "note": "Pulling back a semi-distance `D` along any map `g : Θ → Γ` produces a semi-distance `(θ, θ') ↦ D (g θ) (g θ')` (Sec. III, example `|g(θ) - g(θ')|`)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.pullback_isPseudoDistance_of_injective",
-          "coverage": "partial_support",
-          "note": "Pulling back a pseudo-distance along an injective map `g` remains a pseudo-distance (Sec. III, p. 3–4)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.abs_sub_isDistance",
-          "coverage": "partial_support",
-          "note": "The absolute value `|a - b|` is a distance on `ℝ` (Sec. III, p. 3)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.riskFunction_nonneg",
-          "coverage": "partial_support",
-          "note": "A discrete probability distribution on a finite sample space `Ω`. -/ public def IsProbDist {Ω : Type*} [Fintype Ω] (p : Ω → ℝ) : Prop := (∀ x, 0 ≤ p x) ∧ (∑ x, p x = 1) /-- The finite-sample risk function `D̄^(N) = ∑_{x} p(x) D(φ(x), g)` (Eq. (5)). -/ public def riskFunction {Ω : Type*} [Fintype Ω] (p : Ω → ℝ) (loss : Ω → ℝ) : ℝ := ∑ x, p x * loss x /-- The error probability `P_ε^(N) = ∑_{x : loss x > ε} p(x)` with threshold `ε` (Eqs. (7)–(8)). -/ public noncomputable def errorProb {Ω : Type*} [Fintype Ω] (p : Ω → ℝ) (loss : Ω → ℝ) (eps : ℝ) : ℝ := by classical exact ∑ x ∈ Finset.univ.filter (fun x => eps < loss x), p x /-- Nonnegativity of the risk function for any nonnegative loss function (Eq. (5))."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_nonneg",
-          "coverage": "partial_support",
-          "note": "Nonnegativity of the error probability `P_ε^(N) ≥ 0` (Eqs. (7)–(8))."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_le_one",
-          "coverage": "partial_support",
-          "note": "The error probability is bounded above by one for any probability distribution (Eqs. (7)–(8))."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_antitone_threshold",
-          "coverage": "partial_support",
-          "note": "Monotonicity of error probability in the threshold: larger thresholds `ε₁ ≤ ε₂` yield smaller error probability `P_{ε₂} ≤ P_{ε₁}` (Eqs. (7)–(8))."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.mul_errorProb_le_riskFunction",
-          "coverage": "partial_support",
-          "note": "Markov's inequality linking risk and error probability: for any threshold `ε > 0` and nonnegative loss, `ε · P_ε^(N) ≤ D̄^(N)` (Eqs. (5) and (7)–(8))."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProb_le_riskFunction_div",
-          "coverage": "partial_support",
-          "note": "Risk-to-error-probability upper bound: `P_ε^(N) ≤ D̄^(N) / ε` for `ε > 0` (consequence of Eqs. (5) and (7)–(8))."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_self",
-          "coverage": "partial_support",
-          "note": "Kullback–Leibler divergence `K(q ‖ p) = ∑_{x} q(x) log(q(x) / p(x))` entering the Sanov error exponent `R_ε(θ)` of Eq. (10) (p. 4). -/ public noncomputable def klDiv {Ω : Type*} [Fintype Ω] (q p : Ω → ℝ) : ℝ := ∑ x, q x * Real.log (q x / p x) /-- `K(p ‖ p) = 0` for any strictly positive distribution `p` (loss condition (ii), p. 4)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_nonneg",
-          "coverage": "partial_support",
-          "note": "Gibbs' inequality: `K(q ‖ p) ≥ 0` for probability distributions with `p > 0` (loss condition (i), p. 4)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.klDiv_eq_zero_imp",
-          "coverage": "partial_support",
-          "note": "Strict separation of KL divergence (`K(q ‖ p) = 0 → q = p`): the Kullback–Leibler divergence is a pseudo-distance on strictly positive distributions (Sec. III, p. 3–4)."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.identifiable_iff_infoComplete",
-          "coverage": "partial_support",
-          "note": "A linear tomographic tester on parameter space `Fin k → ℝ` with outcomes `Ω`: `p_x(s) = c_x + ∑_α A_{x,α} s_α` (Sec. II & Lemma 6). -/ public structure LinearTester (Ω : Type*) (k : ℕ) where offset : Ω → ℝ coeff : Ω → Fin k → ℝ /-- Outcome probability predicted by a linear tester at parameter vector `s`. -/ public def LinearTester.prob {Ω : Type*} {k : ℕ} (T : LinearTester Ω k) (s : Fin k → ℝ) (x : Ω) : ℝ := T.offset x + ∑ a : Fin k, T.coeff x a * s a /-- Statistical identifiability on parameter vectors: distinct parameters yield distinct outcome distributions (Sec. III, p. 3). -/ public def IsIdentifiable {Ω : Type*} {k : ℕ} (T : LinearTester Ω k) : Prop := ∀ s s' : Fin k → ℝ, s ≠ s' → ∃ x : Ω, T.prob s x ≠ T.prob s' x /-- Informational completeness of the linear tester: the only parameter displacement orthogonal to every measurement vector `A_x` is zero (Lemma 6, Sec. IV.A). -/ public def IsInfoComplete {Ω : Type*} {k : ℕ} (T : LinearTester Ω k) : Prop := ∀ v : Fin k → ℝ, (∀ x : Ω, ∑ a : Fin k, T.coeff x a * v a = 0) → v = 0 /-- Lemma 6 (Sec. IV.A): in linear quantum tomography, statistical identifiability is equivalent to informational completeness of the tester."
+          "coverage": "full",
+          "note": "Identifiability iff informational completeness."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.processParamDim_eq",
-          "coverage": "partial_support",
-          "note": "Parameter dimension of quantum state tomography on `ℂ^d`: `k = d² - 1` (Sec. IV.A, p. 5). -/ public def stateParamDim (d : ℕ) : ℕ := d ^ 2 - 1 /-- Parameter dimension of quantum process tomography on `ℂ^d`: `k = d⁴ - d²` (Sec. IV.A, p. 5). -/ public def processParamDim (d : ℕ) : ℕ := d ^ 4 - d ^ 2 /-- Parameter dimension of `M`-outcome POVM tomography on `ℂ^d`: `k = (M - 1) d²` (Sec. IV.A, p. 5). -/ public def povmParamDim (d M : ℕ) : ℕ := (M - 1) * d ^ 2 /-- Parameter dimension of `M`-outcome instrument tomography on `ℂ^d`: `k = M d⁴ - d²` (Sec. IV.A, p. 5). -/ public def instrumentParamDim (d M : ℕ) : ℕ := M * d ^ 4 - d ^ 2 /-- Process tomography dimension factors as `d² · (d² - 1)` (Sec. IV.A, p. 5)."
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma1_bahadur_converse",
+          "coverage": "full",
+          "note": "Lemma 1 Bahadur large-deviation converse."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.instrumentParamDim_one",
-          "coverage": "partial_support",
-          "note": "For a single-outcome instrument (`M = 1`), instrument tomography reduces to process tomography: `instrumentParamDim d 1 = processParamDim d` (Sec. IV.A, p. 5)."
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma2_generalized_rayleigh_inf",
+          "coverage": "full",
+          "note": "Lemma 2 generalized Rayleigh quotient infimum."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.euclidean_errorProbRate",
-          "coverage": "partial_support",
-          "note": "Asymptotic error-probability exponential rate `1 / σ₁(G_s)` from Theorem 1 (Eqs. (15)–(17)), where `sigmaMax` is the maximal eigenvalue `σ₁(G_s)` of `G_s = √H_s F_s⁻¹ √H_s`. -/ public noncomputable def errorProbRate (sigmaMax : ℝ) : ℝ := 1 / sigmaMax /-- Asymptotic Cramér–Rao risk-function rate `tr(G_s) = ∑_{α=1}^k σ_α(G_s)` (Eqs. (21)–(23)). -/ public def riskRate {k : ℕ} (eigs : Fin k → ℝ) : ℝ := ∑ a, eigs a /-- Euclidean loss specialization (Eqs. (18)–(19)): when `H_s = 2 I` and `σ₁(F_s⁻¹) = 1 / σ_k(F_s)`, `σ₁(G_s) = 2 / σ_k(F_s)` so the error-probability rate equals `σ_k(F_s) / 2`."
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma3_asymptotic_rate_limit",
+          "coverage": "full",
+          "note": "Lemma 3 small-ε rate limit."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.kl_loss_rates",
-          "coverage": "partial_support",
-          "note": "Kullback–Leibler loss specialization (Sec. IV.C, p. 5): when `H_s = F_s`, all `k` eigenvalues of `G_s` equal `1`, giving `errorProbRate 1 = 1` and `riskRate = k`."
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma4_mle_exponential_consistency",
+          "coverage": "full",
+          "note": "Lemma 4 MLE exponential consistency."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.maxEig_bounds_riskRate",
-          "coverage": "partial_support",
-          "note": "Comparison between the maximal eigenvalue `σ₁(G_s)` and the trace `∑ σ_α(G_s)` (Eqs. (17) and (23)): if `eigs ≥ 0` and `eigs 0` is the maximal eigenvalue (`∀ α, eigs α ≤ eigs 0`), then `eigs 0 ≤ riskRate eigs ≤ k · eigs 0`."
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma5_and_theorem1_repaired_mle_rate",
+          "coverage": "full",
+          "note": "Repaired Lemma 5 & Theorem 1 exact MLE exponential error-probability rate."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProbRate_bounds_via_riskRate",
-          "coverage": "partial_support",
-          "note": "Reciprocal comparison between error-probability rate and risk rate (Sec. IV.C): under `0 < eigs 0` and `∀ α, 0 ≤ eigs α ≤ eigs 0`, `1 / riskRate eigs ≤ errorProbRate (eigs 0) ≤ (k + 1) / riskRate eigs`."
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma6_three_way_equivalence",
+          "coverage": "full",
+          "note": "Lemma 6 full 3-way equivalence (identifiability, IC, posDef Fisher)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.errorProbRate_strict_antitone",
-          "coverage": "partial_support",
-          "note": "Tester comparison monotonicity (Sec. IV.B): a tester with strictly smaller maximal eigenvalue `0 < σ₁(G_s') < σ₁(G_s)` achieves a strictly larger error-probability decay rate."
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.qfi_monotonicity_eqs39_41",
+          "coverage": "full",
+          "note": "Eqs. (39)–(41) quantum Fisher monotonicity."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.same_riskRate_different_errorProbRate",
-          "coverage": "partial_support",
-          "note": "Core separation theorem (Abstract & Sec. IV.C): in 1-qubit state tomography (`k = 3`), two testers can have identical risk-function rate `∑ σ_α(G_s)` yet strictly different error-probability rates `1 / σ₁(G_s)`."
+          "coverage": "full",
+          "note": "1-qubit separation between risk rate and error-probability rate."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sixState_fidelity_eqs30_to_33",
+          "coverage": "full",
+          "note": "Eqs. (30)–(33) six-state qubit fidelity rate."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sixState_trace_distance_eqs26_to_29",
+          "coverage": "full",
+          "note": "Eqs. (26)–(29) six-state qubit trace-distance rate."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Asymptotic scaling and convergence bounds claimed in the paper.",
-      "boundary": "Sanov large-deviation exponential decay rates as N -> infinity and eps -> 0 remain open."
+      "rank": "A",
+      "target": "Asymptotic N → ∞ and ε → 0 Sanov large-deviation lower bound and MLE exponential decay rate -1/σ₁(√H F⁻¹ √H) (Theorem 1, Lemmas 1–5).",
+      "boundary": "Proves the full large-deviation asymptotic pipeline on finite-outcome linear tomography: Method of Types & Sanov upper bound, Lemma 1 Bahadur converse, Lemma 3 ε → 0 rate limit, Lemma 4 exponential consistency, and repaired Lemma 5 / Theorem 1 exact double-limit exponential error rate.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma1_bahadur_converse",
+          "coverage": "full",
+          "note": "Bahadur large-deviation converse."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma3_asymptotic_rate_limit",
+          "coverage": "full",
+          "note": "Small-ε rate limit 1 / σ₁(√H F⁻¹ √H)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.lemma5_and_theorem1_repaired_mle_rate",
+          "coverage": "full",
+          "note": "Full repaired Theorem 1 MLE exponential error-probability rate."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sanov_nonasymp_upper_bound",
+          "coverage": "full",
+          "note": "Non-asymptotic Method-of-Types Sanov upper bound."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper evaluates abstract POVM testers statistically without circuit compilation."
+      "reason": "The paper evaluates abstract POVM testers statistically without gate-level circuit compilation."
     },
     "resource": {
-      "rank": "D",
-      "target": "Measurement, sample, or classical-runtime resource bounds claimed in the paper.",
-      "boundary": "Finite-sample trial-count thresholds for target error probability remain open."
+      "rank": "A",
+      "target": "Finite-sample trial-count threshold N sufficient to guarantee target error probability ≤ δ.",
+      "boundary": "Proves the explicit finite-sample copy-complexity inversion N ≥ (2/R) log(1/δ) + (8(|Ω|+1)/R)² + 1 guaranteeing sanovProb p N A ≤ δ.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ErrorProb10.sample_complexity_error_prob_inversion",
+          "coverage": "full",
+          "note": "Explicit finite-sample trial count N guaranteeing error probability ≤ δ."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "f71836f87885f2f8f867cf38e1f47af0c17e1f55",
-    "note": "Proves loss-function closure, Markov risk-to-error bound, KL Gibbs/separation theorem, Lemma 6 identifiability equivalence, tomography parameter dimensions, and explicit risk-vs-error-rate separation; Sanov large-deviation asymptotics remain open."
+    "library_commit": "fbb522cbdbc41d3acdaac8a5b9815619f8ffa7c2",
+    "note": "Proves all 62 claim-bound theorems covering Lemmas 1–6, Theorem 1 converse and repaired score-projection MLE achievability, six-state qubit trace/fidelity/QFI specializations Eqs. (25)–(41), plus confirmed errata e001 (p. 6 HS vs trace) and e002 (p. 11 / Eq. A.35 overcomplete MLE)."
   }
 }

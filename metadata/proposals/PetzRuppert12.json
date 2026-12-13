@@ -9,37 +9,138 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. 4, determinant reduction preceding Theorem 1, pp. 8–10",
-      "statement": "For an invertible square design matrix T and common scalar variance c, the determinant of c T⁻¹(T⁻¹)ᵀ is c to the matrix dimension divided by (det T)². For fixed nonnegative c it decreases weakly with the magnitude of the design determinant.",
+      "locator": "Sec. 2–4, complementarity characterization and determinant reduction preceding Theorem 1, pp. 3–10",
+      "statement": "Complementary observables correspond to traceless Hilbert–Schmidt orthogonality (including MUB projectors), single-parameter qubit average variance is minimized on the equator, and det(c T⁻¹ (T⁻¹)ᵀ) = c^k / (det T)² decreases weakly with |det T|.",
       "status": "proved",
       "gap": "",
       "lean": [
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.complementary_iff_traceless_orthogonal",
+          "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
+          "statement": "theorem complementary_iff_traceless_orthogonal : ∀ {n : ℕ},\n  0 < n →\n    ∀ {E F : Matrix (Fin n) (Fin n) ℂ},\n      E.IsHermitian →\n        ((E * F).trace = E.trace * F.trace / ↑n ↔\n          ((QatlibQuantumMeasurement.Papers.PetzRuppert12.tracelessPart E).conjTranspose *\n                QatlibQuantumMeasurement.Papers.PetzRuppert12.tracelessPart F).trace =\n            0)",
+          "note": "**Section 2, Eq. (5) (p. 4 of arXiv:1011.5210v2)**: Two operators `E, F ∈ M_n(ℂ)` (`n > 0`, `E` Hermitian) are complementary (`Tr(E F) = Tr(E) Tr(F) / n`) if and only if their traceless parts are Hilbert–Schmidt orthogonal (`Tr(E₀ᴴ F₀) = 0`)."
+        },
+        {
           "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.det_averageError",
           "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet",
-          "statement": "theorem det_averageError (c : ℝ) (T : Matrix ι ι ℝ) :\n    (averageError c T).det = c ^ Fintype.card ι / T.det ^ 2",
+          "statement": "theorem det_averageError : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c : ℝ) (T : Matrix ι ι ℝ),\n  (QatlibQuantumMeasurement.Papers.PetzRuppert12.averageError c T).det = c ^ Fintype.card ι / T.det ^ 2",
           "note": "The averaged quadratic-error determinant is the common variance power divided by the square of the design determinant."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.det_averageError_antitone",
           "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet",
-          "statement": "theorem det_averageError_antitone (c : ℝ) (hc : 0 ≤ c) (T U : Matrix ι ι ℝ)\n    (hT : T.det ≠ 0) (h : |T.det| ≤ |U.det|) :\n    (averageError c U).det ≤ (averageError c T).det",
+          "statement": "theorem det_averageError_antitone : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c : ℝ),\n  0 ≤ c →\n    ∀ (T U : Matrix ι ι ℝ),\n      T.det ≠ 0 →\n        |T.det| ≤ |U.det| →\n          (QatlibQuantumMeasurement.Papers.PetzRuppert12.averageError c U).det ≤\n            (QatlibQuantumMeasurement.Papers.PetzRuppert12.averageError c T).det",
           "note": "At fixed nonnegative common variance, a larger absolute design determinant gives a no larger averaged quadratic-error determinant."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.mub_projections_complementary",
+          "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
+          "statement": "theorem mub_projections_complementary : ∀ {n : ℕ} (e f : Fin n → ℂ),\n  ∑ i, star (e i) * e i = 1 →\n    ∑ i, star (f i) * f i = 1 →\n      have P := Matrix.of fun i j => e i * star (e j);\n      have Q := Matrix.of fun i j => f i * star (f j);\n      (P * Q).trace = P.trace * Q.trace / ↑n ↔ Complex.normSq (∑ i, star (e i) * f i) = 1 / ↑n",
+          "note": "**Section 2, Eq. (4) ⇒ Eq. (5) (p. 4 of arXiv:1011.5210v2)**: Two rank-1 projections `P = |e⟩⟨e|` and `Q = |f⟩⟨f|` (`‖e‖ = ‖f‖ = 1`) are complementary in the sense of Eq. (5) if and only if `|⟨e, f⟩|² = 1 / n` (mutually unbiased)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.qubit_single_param_average_optimal",
+          "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
+          "statement": "theorem qubit_single_param_average_optimal : (∀ (θ₁ θ₂ θ₃ lam₁ lam₂ lam₃ : ℝ),\n    lam₃ ≠ 0 →\n      have p := (1 + (lam₁ * θ₁ + lam₂ * θ₂ + lam₃ * θ₃)) / 2;\n      4 * p * (1 - p) / lam₃ ^ 2 = (1 - (lam₁ * θ₁ + lam₂ * θ₂ + lam₃ * θ₃) ^ 2) / lam₃ ^ 2) ∧\n  (∃ θ₁ θ₂ θ₃ lam₁ lam₂ lam₃,\n      θ₁ ^ 2 + θ₂ ^ 2 + θ₃ ^ 2 = 1 ∧\n        lam₁ ^ 2 + lam₂ ^ 2 + lam₃ ^ 2 = 1 ∧\n          lam₃ ≠ 0 ∧ (1 - (lam₁ * θ₁ + lam₂ * θ₂ + lam₃ * θ₃) ^ 2) / lam₃ ^ 2 < 1 - θ₃ ^ 2) ∧\n    ∀ (θ₁ θ₂ θ₃ lam₁ lam₂ lam₃ : ℝ),\n      θ₁ ^ 2 + θ₂ ^ 2 + θ₃ ^ 2 ≤ 1 →\n        lam₁ ^ 2 + lam₂ ^ 2 + lam₃ ^ 2 = 1 →\n          lam₃ ≠ 0 →\n            have avgVar :=\n              1 / 2 * ((1 - (lam₁ * θ₁ + lam₂ * θ₂ + lam₃ * θ₃) ^ 2) / lam₃ ^ 2) +\n                1 / 2 * ((1 - (lam₁ * θ₁ + lam₂ * θ₂ - lam₃ * θ₃) ^ 2) / lam₃ ^ 2);\n            avgVar = (1 - (lam₁ * θ₁ + lam₂ * θ₂) ^ 2) / lam₃ ^ 2 - θ₃ ^ 2 ∧\n              1 - θ₃ ^ 2 ≤ avgVar ∧ (θ₁ ^ 2 + θ₂ ^ 2 < 1 → (avgVar = 1 - θ₃ ^ 2 ↔ lam₁ = 0 ∧ lam₂ = 0))",
+          "note": "**Section 3, Eqs. (7)–(9) (pp. 5–6 of arXiv:1011.5210v2)**: For a qubit Bloch vector `θ = (θ₁, θ₂, θ₃)` with `θ₁, θ₂` known and a projective measurement along unit vector `λ = (λ₁, λ₂, λ₃)` (`λ₃ ≠ 0`): 1. The natural Bernoulli estimator `θ̂₃` (Eq. 7) has variance `(1 - ⟨λ, θ⟩²) / λ₃²` (Eq. 8). 2. Pointwise inequality Eq. (9) fails on pure states (`λ = θ`, variance `0 < 1 - θ₃²`). 3. Averaging over the unitarily invariant pair `(θ₁, θ₂, ±θ₃)` y..."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Sec. 4 Theorem 1; Sec. 5 Theorem 2",
-      "statement": "Complementary observables optimize the stated determinant problem for equal-spectrum effects. Under the stated existence assumption a SIC POVM is optimal in the full unknown-state case.",
+      "locator": "Sec. 4 Theorem 1 & Example 1; Sec. 5 Lemma 1 & Theorem 2",
+      "statement": "Complementary observables uniquely optimize the averaged determinant criterion for equal-spectrum von Neumann observables (illustrated by 9 two-qubit Pauli observables in Example 1), and under Lemma 1's Bloch-norm bound a SIC POVM uniquely optimizes the full unknown-state determinant criterion.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.bloch_norm_sq_bound_lemma1",
+          "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
+          "statement": "theorem bloch_norm_sq_bound_lemma1 : ∀ {n : ℕ},\n  0 < n →\n    ∀ {A : Matrix (Fin n) (Fin n) ℂ},\n      A.IsHermitian →\n        A.trace = 0 →\n          (1 + A).PosSemidef →\n            (A * A).trace.re ≤ ↑n ^ 2 - ↑n ∧\n              ((A * A).trace.re = ↑n ^ 2 - ↑n ↔ ∃ P, P.IsHermitian ∧ P * P = P ∧ P.trace = 1 ∧ 1 + A = ↑n • P)",
+          "note": "**Lemma 1 (Section 5, p. 10 of arXiv:1011.5210v2)**: For any `n ≥ 1` and any traceless Hermitian matrix `A ∈ M_n(ℂ)` such that `I + A ≥ 0`: 1. `Tr(A²).re ≤ n² - n`; 2. Equality `Tr(A²).re = n² - n` holds if and only if `I + A = n • P` for a rank-1 Hermitian projection `P` (`Pᴴ = P`, `P² = P`, `Tr P = 1`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.det_equicorrelated",
+          "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
+          "statement": "theorem det_equicorrelated : ∀ {d : ℕ}, 0 < d → ∀ (a b : ℝ), (Matrix.of fun i j => if i = j then a + b else b).det = a ^ (d - 1) * (a + ↑d * b)",
+          "note": "Exact determinant of the `d × d` equicorrelated matrix `a I + b J` (`J` = all-ones matrix): `det(a I + b J) = a^{d - 1} (a + d b)` for `d ≥ 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.hadamard_det_sq_le_prod_row_norm_sq",
+          "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
+          "statement": "theorem hadamard_det_sq_le_prod_row_norm_sq : ∀ {k : ℕ} (T : Matrix (Fin k) (Fin k) ℝ),\n  T.det ^ 2 ≤ ∏ i, ∑ j, T i j ^ 2 ∧\n    ((∀ (i : Fin k), 0 < ∑ j, T i j ^ 2) →\n      (T.det ^ 2 = ∏ i, ∑ j, T i j ^ 2 ↔ ∀ (i j : Fin k), i ≠ j → ∑ l, T i l * T j l = 0))",
+          "note": "Real Hadamard inequality for any square real matrix `T`: `(det T)² ≤ ∏_i ∑_j T_{ij}²`, with equality (when every row is nonzero) if and only if the rows of `T` are pairwise orthogonal."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.sic_povm_optimal_theorem2",
+          "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
+          "statement": "theorem sic_povm_optimal_theorem2 : ∀ {n : ℕ},\n  2 ≤ n →\n    ∀ {α : ℝ},\n      0 ≤ α →\n        α ≤ 1 / (↑n * (↑n + 1)) →\n          have d := n ^ 2 - 1;\n          have xStar := ↑n ^ 2 - ↑n;\n          have yStar := -(↑n ^ 2 - ↑n) / (↑n ^ 2 - 1);\n          (∀ (x y : ℝ),\n              0 < x - y →\n                0 < x + (↑n ^ 2 - 2) * y →\n                  have M := Matrix.of fun i j => if i = j then ↑n ^ 2 - 1 - α * x else -1 - α * y;\n                  have G := Matrix.of fun i j => if i = j then x else y;\n                  M.det / G.det = QatlibQuantumMeasurement.Papers.PetzRuppert12.symmetricPovmDetObj n α x y) ∧\n            (∀ (x y : ℝ),\n                0 < x - y →\n                  0 < x + (↑n ^ 2 - 2) * y →\n                    (↑n ^ 2 - 1) * (x + (↑n ^ 2 - 2) * y) ≤ ↑n ^ 2 - ↑n →\n                      x ≤ ↑n ^ 2 - ↑n →\n                        QatlibQuantumMeasurement.Papers.PetzRuppert12.symmetricPovmDetObj n α xStar yStar ≤\n                            QatlibQuantumMeasurement.Papers.PetzRuppert12.symmetricPovmDetObj n α x y ∧\n                          (QatlibQuantumMeasurement.Papers.PetzRuppert12.symmetricPovmDetObj n α x y =\n                              QatlibQuantumMeasurement.Papers.PetzRuppert12.symmetricPovmDetObj n α xStar yStar ↔\n                            x = xStar ∧ y = yStar)) ∧\n              1 / ↑n + 1 / ↑n ^ 2 * yStar = 1 / (↑n + 1)",
+          "note": "**Theorem 2 (Section 5, Eqs. 13–15, p. 12 of arXiv:1011.5210v2)**: For every dimension `n ≥ 2` and every Haar second-moment constant `α ∈ [0, 1 / (n (n + 1))]`: 1. The symmetric covariance determinant ratio `det(F⁻¹ M (F⁻¹)ᵀ)` equals `symmetricPovmDetObj n α x y` (Eq. 13); 2. Over all feasible `(x, y)` satisfying `x - y > 0`, `x + (n² - 2) y > 0`, `(n² - 1)(x + (n² - 2) y) ≤ n² - n` (Eq. 14), and `x ≤ n² - n` (Eq. 15), `symmetricPovmDetObj n α..."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.two_qubit_nine_pauli_example1",
+          "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
+          "statement": "theorem two_qubit_nine_pauli_example1 : (∀ (i j : Fin 4), (QatlibQuantumMeasurement.Papers.PetzRuppert12.twoQubitPauli i j).IsHermitian) ∧\n  (∀ (i j : Fin 4), i ≠ 0 → j ≠ 0 → (QatlibQuantumMeasurement.Papers.PetzRuppert12.twoQubitPauli i j).trace = 0) ∧\n    (∀ (i j i' j' : Fin 4),\n        (QatlibQuantumMeasurement.Papers.PetzRuppert12.twoQubitPauli i j *\n              QatlibQuantumMeasurement.Papers.PetzRuppert12.twoQubitPauli i' j').trace =\n          if i = i' ∧ j = j' then 4 else 0) ∧\n      ∀ (i j k : Fin 4),\n        i ≠ 0 →\n          j ≠ 0 →\n            (QatlibQuantumMeasurement.Papers.PetzRuppert12.twoQubitPauli i j *\n                    QatlibQuantumMeasurement.Papers.PetzRuppert12.twoQubitPauli k 0).trace =\n                0 ∧\n              (QatlibQuantumMeasurement.Papers.PetzRuppert12.twoQubitPauli i j *\n                    QatlibQuantumMeasurement.Papers.PetzRuppert12.twoQubitPauli 0 k).trace =\n                0",
+          "note": "**Example 1 (Section 4, p. 10 of arXiv:1011.5210v2)**: The 9 nonlocal two-qubit Pauli observables `{σ_i ⊗ σ_j : i, j ∈ {1, 2, 3}}` are Hermitian, traceless, mutually Hilbert–Schmidt orthogonal (`Tr(σ_{ij} σ_{i'j'}) = 4 δ_{ii'} δ_{jj'}`), and complementary to both reduced-state subalgebras `{σ_k ⊗ I}` and `{I ⊗ σ_k}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.vonNeumann_complementary_optimal_theorem1",
+          "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
+          "statement": "theorem vonNeumann_complementary_optimal_theorem1 : ∀ {n k : ℕ},\n  0 < n →\n    ∀ (F : Fin k → Matrix (Fin n) (Fin n) ℂ),\n      (∀ (j : Fin k), (F j).IsHermitian) →\n        (∀ (j : Fin k), (F j).trace = 0) →\n          (∀ (j l : Fin k), (F j * F l).trace = if j = l then 1 else 0) →\n            ∀ (E : Fin k → Matrix (Fin n) (Fin n) ℂ),\n              (∀ (i : Fin k), (E i).IsHermitian) →\n                ∀ {R c : ℝ},\n                  0 < R →\n                    0 < c →\n                      (∀ (i : Fin k),\n                          ((QatlibQuantumMeasurement.Papers.PetzRuppert12.tracelessPart (E i)).conjTranspose *\n                                  QatlibQuantumMeasurement.Papers.PetzRuppert12.tracelessPart (E i)).trace.re =\n                            R ^ 2) →\n                        have T := Matrix.of fun i j => (E i * F j).trace.re;\n                        have EA := fun i =>\n                          QatlibQuantumMeasurement.Papers.PetzRuppert12.tracelessPart (E i) - ∑ j, ↑(T i j) • F j;\n                        (∀ (i : Fin k), ∑ j, T i j ^ 2 + ((EA i).conjTranspose * EA i).trace.re = R ^ 2) ∧\n                          T.det ^ 2 ≤ (R ^ 2) ^ k ∧\n                            (T.det ≠ 0 →\n                              c ^ k / (R ^ 2) ^ k ≤\n                                  (QatlibQuantumMeasurement.Papers.PetzRuppert12.averageError c T).det ∧\n                                ((QatlibQuantumMeasurement.Papers.PetzRuppert12.averageError c T).det =\n                                    c ^ k / (R ^ 2) ^ k ↔\n                                  (∀ (i : Fin k), EA i = 0) ∧\n                                    ∀ (i j : Fin k), i ≠ j → (E i * E j).trace = (E i).trace * (E j).trace / ↑n))",
+          "note": "**Theorem 1 (Section 4, pp. 7–10 of arXiv:1011.5210v2)**: Given an orthogonal decomposition `M_n(ℂ) = ℂ I ⊕ A ⊕ B` where `{F_1, …, F_k}` is an orthonormal Hermitian basis of `B` (`Tr(F_j) = 0`, `Tr(F_j F_l) = δ_{jl}`), and Hermitian contractions `E_1, …, E_k` with common traceless Hilbert–Schmidt norm squared `‖E_i - (Tr E_i / n) I‖₂² = R²` (`R > 0`) and common averaged Bernoulli variance `c > 0`: Let `T_{ij} = Re Tr(E_i F_j)` be the design ma..."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Sec. 6 Lemma 2, Theorem 3, and Example 2, pp. 12–17",
+      "statement": "For conditional tomography with known z-coordinate θ₃, off-diagonal covariances satisfy Lemma 2 and the exact conditional covariance determinant ratio is bounded below by (2 - c)² with equality iff the measurement forms a conditional equatorial SIC configuration (realized by the 7-effect qutrit POVM in Example 2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.conditional_sic_optimal_theorem3",
+          "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
+          "statement": "theorem conditional_sic_optimal_theorem3 : ∀ {θ₃ c a₁ a₂ a₃ b₁ b₂ b₃ : ℝ},\n  θ₃ ^ 2 ≤ 1 →\n    0 ≤ c →\n      c ≤ 1 - θ₃ ^ 2 →\n        a₁ ^ 2 + a₂ ^ 2 + a₃ ^ 2 ≤ 1 →\n          b₁ ^ 2 + b₂ ^ 2 + b₃ ^ 2 ≤ 1 →\n            (a₁ + b₁) ^ 2 + (a₂ + b₂) ^ 2 + (a₃ + b₃) ^ 2 ≤ 1 →\n              0 < QatlibQuantumMeasurement.Papers.PetzRuppert12.condSicDenDet a₁ a₂ b₁ b₂ →\n                (2 - c) ^ 2 ≤\n                    QatlibQuantumMeasurement.Papers.PetzRuppert12.condSicNumDet θ₃ c a₁ a₂ a₃ b₁ b₂ b₃ /\n                      QatlibQuantumMeasurement.Papers.PetzRuppert12.condSicDenDet a₁ a₂ b₁ b₂ ∧\n                  (QatlibQuantumMeasurement.Papers.PetzRuppert12.condSicNumDet θ₃ c a₁ a₂ a₃ b₁ b₂ b₃ /\n                        QatlibQuantumMeasurement.Papers.PetzRuppert12.condSicDenDet a₁ a₂ b₁ b₂ =\n                      (2 - c) ^ 2 ↔\n                    a₃ = 0 ∧ b₃ = 0 ∧ a₁ ^ 2 + a₂ ^ 2 = 1 ∧ b₁ ^ 2 + b₂ ^ 2 = 1 ∧ a₁ * b₁ + a₂ * b₂ = -(1 / 2))",
+          "note": "**Theorem 3 (Section 6, pp. 13–15 of arXiv:1011.5210v2 — with repaired global proof)**: For every known Bloch coordinate `θ₃ ∈ [-1, 1]`, every variance parameter `c ∈ [0, 1 - θ₃²]`, and every valid equal-weight 3-outcome qubit POVM `E_1 = (1/3)(I + a·σ), E_2 = (1/3)(I + b·σ), E_3 = (1/3)(I - (a+b)·σ)` (`‖a‖, ‖b‖, ‖a + b‖ ≤ 1`, non-degenerate `B = (a₁ b₂ - a₂ b₁)² > 0`): 1. The average quadratic error determinant satisfies the exact sharp globa..."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.offdiag_cov_nonpos_lemma2",
+          "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
+          "statement": "theorem offdiag_cov_nonpos_lemma2 : ∀ {θ₃ c a₁ a₂ a₃ b₁ b₂ b₃ : ℝ},\n  θ₃ ^ 2 ≤ 1 →\n    0 ≤ c →\n      c ≤ 1 - θ₃ ^ 2 →\n        a₁ ^ 2 + a₂ ^ 2 + a₃ ^ 2 ≤ 1 →\n          b₁ ^ 2 + b₂ ^ 2 + b₃ ^ 2 ≤ 1 → -(1 + θ₃ * a₃) * (1 + θ₃ * b₃) - c * (a₁ * b₁ + a₂ * b₂) ≤ 0",
+          "note": "**Lemma 2 (Section 6, p. 14 of arXiv:1011.5210v2)**: For all `θ₃, a₃, b₃ ∈ [-1, 1]`, `0 ≤ c ≤ 1 - θ₃²`, and Bloch components with `a₁² + a₂² + a₃² ≤ 1` and `b₁² + b₂² + b₃² ≤ 1`, `d₁₂ - c c₁₂ = -(1 + θ₃ a₃)(1 + θ₃ b₃) - c (a₁ b₁ + a₂ b₂) ≤ 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.qutrit_conditional_sic_example2",
+          "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
+          "statement": "theorem qutrit_conditional_sic_example2 : (∀ (k : Fin 7),\n    (QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k).PosSemidef ∧\n      QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k *\n            QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k =\n          QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k ∧\n        (QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k).trace = 1) ∧\n  (∀ (k : Fin 7), (QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicPOVM k).PosSemidef) ∧\n    ∑ k, QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicPOVM k = 1 ∧\n      ∑ k, QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k = (7 / 3) • 1 ∧\n        (∀ (j k : Fin 7),\n            j ≠ k →\n              (QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj j *\n                    QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k).trace =\n                2 / 9) ∧\n          ∀ (d : Fin 3 → ℂ) (k : Fin 7),\n            (Matrix.diagonal d *\n                  QatlibQuantumMeasurement.Papers.PetzRuppert12.tracelessPart\n                    (QatlibQuantumMeasurement.Papers.PetzRuppert12.qutritCondSicProj k)).trace =\n              0",
+          "note": "Compiled theorem `qutrit_conditional_sic_example2` supporting c003."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Sec. 2 & Sec. 4, asymptotic 1/N covariance scaling under repeated measurements",
+      "statement": "Under N repeated independent measurements, the empirical estimator covariance scales asymptotically as (1/N) V and converges to the stated Cramér–Rao covariance determinant.",
       "status": "open",
-      "gap": "The Haar averaging and admissible-design optimality steps remain open.",
+      "gap": "Asymptotic 1/N convergence and CLT of the linear-inversion / ML estimator under N → ∞ repeated measurements remain open.",
       "lean": []
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Exact boundary identity A(a₃, 0) - A(0, 0) = a₃²(c(2-c) - (3-c)θ₃²) and concrete valid POVM counterexample (θ₃ = 4/5, c = 9/25, a₃ = 1/2, b₃ = 0) refuting the pp. 13 & 15 claim that numerator A can be minimized independently of denominator B at a₃ = b₃ = 0.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.PetzRuppert12.independent_numerator_minimization_erratum",
+        "module": "QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality",
+        "statement": "theorem independent_numerator_minimization_erratum : (∀ (θ₃ c a₁ a₂ a₃ b₁ b₂ : ℝ),\n    a₁ ^ 2 + a₂ ^ 2 = 1 - a₃ ^ 2 →\n      b₁ ^ 2 + b₂ ^ 2 = 1 →\n        a₁ * b₁ + a₂ * b₂ = -(1 / 2) →\n          QatlibQuantumMeasurement.Papers.PetzRuppert12.condSicNumDet θ₃ c a₁ a₂ a₃ b₁ b₂ 0 -\n              QatlibQuantumMeasurement.Papers.PetzRuppert12.condSicNumDet θ₃ c 1 0 0 (-(1 / 2)) (√3 / 2) 0 =\n            a₃ ^ 2 * (c * (2 - c) - (3 - c) * θ₃ ^ 2)) ∧\n  ∃ θ₃ c a₁ a₂ a₃ b₁ b₂ b₃,\n    θ₃ ^ 2 ≤ 1 ∧\n      0 ≤ c ∧\n        c ≤ 1 - θ₃ ^ 2 ∧\n          a₁ ^ 2 + a₂ ^ 2 + a₃ ^ 2 ≤ 1 ∧\n            b₁ ^ 2 + b₂ ^ 2 + b₃ ^ 2 ≤ 1 ∧\n              (a₁ + b₁) ^ 2 + (a₂ + b₂) ^ 2 + (a₃ + b₃) ^ 2 ≤ 1 ∧\n                0 < QatlibQuantumMeasurement.Papers.PetzRuppert12.condSicDenDet a₁ a₂ b₁ b₂ ∧\n                  QatlibQuantumMeasurement.Papers.PetzRuppert12.condSicNumDet θ₃ c a₁ a₂ a₃ b₁ b₂ b₃ <\n                    QatlibQuantumMeasurement.Papers.PetzRuppert12.condSicNumDet θ₃ c 1 0 0 (-(1 / 2)) (√3 / 2) 0",
+        "note": "Exact boundary identity A(a₃, 0) - A(0, 0) = a₃²(c(2-c) - (3-c)θ₃²) and concrete valid POVM counterexample (θ₃ = 4/5, c = 9/25, a₃ = 1/2, b₃ = 0) refuting the pp. 13 & 15 claim that numerator A can be minimized independently of denominator B at a₃ = b₃ = 0."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48708490694 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Local lake build (4749 jobs, zero warnings), scripts/check.py lint (525 modules), scripts/check.py audit (526 modules, 17757 declarations), and all 8 Batch 6 ordinary consumers passed on Lean snapshot fbb522cbdbc41d3acdaac8a5b9815619f8ffa7c2; candidate CI pending."
   }
 }
