@@ -1,0 +1,110 @@
+{
+  "paper_id": "quant-ph/0312042v1",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/0312042v1",
+    "sha256": "c01a8c7b0330fc9f71e5067352ac2d7db0a6fff0c2cd7c027c66ab138d2d060b"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "partial",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sec. 1 (PDF pp. 1–3): Eqs. (1)–(8)",
+      "statement": "Basis-independent root Fisher information matrix I_{ij} = 4n (δ_{ij} + c_i c_j / c_0²) (Eq. 3), exact Sherman–Morrison inverse Σ_{ij} = (1/(4n))(δ_{ij} - c_i c_j) (Eqs. 4–5), delta-method extension to c_0, full covariance matrix Σ = (1/(4n))(E - ρ) (Eqs. 5–7), and exact spectrum (0 along c, 1/(4n) on c^⊥, PSD, trace (s-1)/(4n)) (Eq. 8).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootInv03.rootFisher_inverse_and_fullCov_eq3_eq8",
+          "module": "QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography",
+          "statement": "theorem rootFisher_inverse_and_fullCov_eq3_eq8 : ∀ {m : ℕ} {n : ℝ},\n  0 < n →\n    ∀ {c : Fin (m + 1) → ℝ},\n      ∑ k, c k ^ 2 = 1 →\n        c 0 ≠ 0 →\n          QatlibQuantumMeasurement.Papers.RootInv03.rootFisher n c *\n                QatlibQuantumMeasurement.Papers.RootInv03.freeCov n c =\n              1 ∧\n            QatlibQuantumMeasurement.Papers.RootInv03.freeCov n c *\n                  QatlibQuantumMeasurement.Papers.RootInv03.rootFisher n c =\n                1 ∧\n              ∑ i,\n                    ∑ j,\n                      -(c i.succ / c 0) * QatlibQuantumMeasurement.Papers.RootInv03.freeCov n c i j *\n                        -(c j.succ / c 0) =\n                  QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c 0 0 ∧\n                (∀ (i : Fin m),\n                    ∑ j, QatlibQuantumMeasurement.Papers.RootInv03.freeCov n c i j * -(c j.succ / c 0) =\n                      QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c i.succ 0) ∧\n                  QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c =\n                      (1 / (4 * n)) • (1 - QatlibQuantumMeasurement.Papers.RootInv03.realPureDensity c) ∧\n                    (QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c).mulVec c = 0 ∧\n                      (∀ (v : Fin (m + 1) → ℝ),\n                          c ⬝ᵥ v = 0 →\n                            (QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c).mulVec v = (1 / (4 * n)) • v) ∧\n                        (QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c).PosSemidef ∧\n                          (QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c).trace = ↑m / (4 * n)",
+          "note": "Sec. 1 Eqs. (3)–(8): exact Sherman–Morrison inverse of `rootFisher`, delta-method extension to `c_0`, full covariance `Σ = (1/(4n))(I - ρ)`, exact eigenstructure (`0` along `c`, `1/(4n)` on `c^⊥`), PSD, and trace `m/(4n)`."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sec. 1 (PDF pp. 3–4): Eqs. (9)–(13)",
+      "statement": "Confidence-cone sphere geometry sin² θ = 1 - (c · ĉ)² = ‖δ‖²/(1 + ‖δ‖²) ≤ ‖δ‖² (Eqs. 9–10), exact root χ² identity 4(n - (∑ √(n_i p_i))²) = 4n(1 - (∑ √(n_i/n) √p_i)²) ≥ 0 vanishing iff n_i = n p_i (Eq. 11), and exact s = 2 binomial root-form equivalence with Moivre–Laplace numerator (Eqs. 12–13).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootInv03.root_confidence_cone_and_chiSq_eq9_eq13",
+          "module": "QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography",
+          "statement": "theorem root_confidence_cone_and_chiSq_eq9_eq13 : (∀ {s : ℕ} (c δ : Fin s → ℝ),\n    c ⬝ᵥ c = 1 →\n      c ⬝ᵥ δ = 0 →\n        have rSq := δ ⬝ᵥ δ;\n        have cHat := (1 / √(1 + rSq)) • (c + δ);\n        cHat ⬝ᵥ cHat = 1 ∧ 1 - (c ⬝ᵥ cHat) ^ 2 = rSq / (1 + rSq) ∧ 1 - (c ⬝ᵥ cHat) ^ 2 ≤ rSq) ∧\n  (∀ {s : ℕ} (nv p : Fin s → ℝ),\n      (∀ (i : Fin s), 0 ≤ nv i) →\n        (∀ (i : Fin s), 0 ≤ p i) →\n          0 < ∑ i, nv i →\n            ∑ i, p i = 1 →\n              have n := ∑ i, nv i;\n              4 * (n - (∑ i, √(nv i * p i)) ^ 2) = 4 * n * (1 - (∑ i, √(nv i / n) * √(p i)) ^ 2) ∧\n                0 ≤ 4 * (n - (∑ i, √(nv i * p i)) ^ 2) ∧\n                  (4 * (n - (∑ i, √(nv i * p i)) ^ 2) = 0 ↔ ∀ (i : Fin s), nv i = n * p i)) ∧\n    ∀ {n₁ n₂ p₁ p₂ : ℝ},\n      0 ≤ n₁ →\n        0 ≤ n₂ →\n          0 ≤ p₁ →\n            0 ≤ p₂ →\n              p₁ + p₂ = 1 →\n                (2 * (√(n₁ * p₂) - √(n₂ * p₁))) ^ 2 = 4 * (n₁ + n₂ - (√(n₁ * p₁) + √(n₂ * p₂)) ^ 2) ∧\n                  2 * (√(n₁ * p₂) - √(n₂ * p₁)) * (√(n₁ * p₂) + √(n₂ * p₁)) = 2 * (n₁ - (n₁ + n₂) * p₁)",
+          "note": "Sec. 1 Eqs. (9)–(13): confidence-cone geometry `1 - (c · ĉ)² = ‖δ‖²/(1 + ‖δ‖²) ≤ ‖δ‖²`, exact root `χ²` identity & zero characterization, and `s = 2` binomial equivalence with Moivre–Laplace."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Sec. 2 (PDF pp. 5–7): Eqs. (15)–(24)",
+      "statement": "Mutually complementing likelihood matrix R (Eq. 20) is Hermitian and PSD, every normalized solution of the likelihood equation R c = λ c (Eq. 19) has eigenvalue λ = n + m, and the discrete quantum-register likelihood equation Eq. (24) preserves unit normalization whenever total counts are positive.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootInv03.complementR_eigenvalue_and_register_eq19_eq24",
+          "module": "QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography",
+          "statement": "theorem complementR_eigenvalue_and_register_eq19_eq24 : ∀ {s n m : ℕ} (φ : Fin n → Fin s → ℂ) (φt : Fin m → Fin s → ℂ) (c : Fin s → ℂ),\n  star c ⬝ᵥ c = 1 →\n    (∀ (k : Fin n), 0 < Complex.normSq (∑ r, c r * φ k r)) →\n      (∀ (l : Fin m), 0 < Complex.normSq (∑ r, c r * φt l r)) →\n        (QatlibQuantumMeasurement.Papers.RootInv03.complementR φ φt c).IsHermitian ∧\n          (QatlibQuantumMeasurement.Papers.RootInv03.complementR φ φt c).PosSemidef ∧\n            star c ⬝ᵥ (QatlibQuantumMeasurement.Papers.RootInv03.complementR φ φt c).mulVec c = ↑(n + m) ∧\n              (∀ (lam : ℂ),\n                  (QatlibQuantumMeasurement.Papers.RootInv03.complementR φ φt c).mulVec c = lam • c → lam = ↑(n + m)) ∧\n                ∀ (U : Matrix (Fin s) (Fin s) ℂ) (nv mv : Fin s → ℝ) (c0 : Fin s → ℂ),\n                  (∀ (i : Fin s), c0 i ≠ 0) →\n                    (∀ (j : Fin s), U.mulVec c0 j ≠ 0) →\n                      (∀ (i : Fin s),\n                          ↑(nv i) / star (c0 i) + ∑ j, ↑(mv j) * star (U j i) / star (U.mulVec c0 j) =\n                            ↑(∑ i, nv i + ∑ j, mv j) * c0 i) →\n                        ↑(∑ i, nv i + ∑ j, mv j) * star c0 ⬝ᵥ c0 = ↑(∑ i, nv i + ∑ j, mv j)",
+          "note": "Sec. 2 Eqs. (19)–(24): Hermiticity and PSD of mutually complementing likelihood matrix `R`, exact eigenvalue `λ = n + m`, and discrete quantum-register normalization Eq. (24)."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Secs. 3–4 (PDF pp. 7–12): Eqs. (28)–(50)",
+      "statement": "Poisson process Hermitian Fisher matrix I (Eq. 32, PSD), empirical Fisher matrix J (Eq. 33), automatic normalization I c = J c ⟹ ∑ k_ν = ∑ λ_ν t_ν (Eqs. 34–36), complex symmetric matrix K (Eq. 38), complete 2s × 2s real symmetric information matrix H (Eq. 42), quadratic-form equivalence Eq. (37) ↔ Eq. (41), global gauge null mode H(i ε c) = 0 (Eq. 39), exact total state information ξᵀ H ξ = 2n (Eq. 46), and scale invariance of relative informational fluctuation and fidelity (Eqs. 47–49).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootInv03.poisson_completeInfoH_eq32_eq50",
+          "module": "QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography",
+          "statement": "theorem poisson_completeInfoH_eq32_eq50 : ∀ {M s : ℕ} (X : Matrix (Fin M) (Fin s) ℂ) (t k : Fin M → ℝ),\n  (∀ (ν : Fin M), 0 ≤ t ν) →\n    ∀ (c : Fin s → ℂ),\n      (∀ (ν : Fin M), X.mulVec c ν ≠ 0) →\n        have I := QatlibQuantumMeasurement.Papers.RootInv03.poissonFisherI X t;\n        have J := QatlibQuantumMeasurement.Papers.RootInv03.poissonEmpiricalJ X k c;\n        have K := QatlibQuantumMeasurement.Papers.RootInv03.poissonSymK X k c;\n        have H := QatlibQuantumMeasurement.Papers.RootInv03.completeInfoH I K;\n        I.IsHermitian ∧\n          I.PosSemidef ∧\n            K.transpose = K ∧\n              H.transpose = H ∧\n                (I.mulVec c = J.mulVec c → ∑ ν, k ν = ∑ ν, t ν * Complex.normSq (X.mulVec c ν)) ∧\n                  (∀ (δc : Fin s → ℂ),\n                      QatlibQuantumMeasurement.Papers.RootInv03.realEmbed δc ⬝ᵥ\n                          H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed δc) =\n                        (1 / 2 * (δc ⬝ᵥ K.mulVec δc + star δc ⬝ᵥ (K.map star).mulVec (star δc)) +\n                            star δc ⬝ᵥ I.mulVec δc).re) ∧\n                    (I.mulVec c = J.mulVec c →\n                        (∀ (ε : ℝ),\n                            H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed ((↑ε * Complex.I) • c)) = 0 ∧\n                              QatlibQuantumMeasurement.Papers.RootInv03.realEmbed ((↑ε * Complex.I) • c) ⬝ᵥ\n                                  H.mulVec\n                                    (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed ((↑ε * Complex.I) • c)) =\n                                0) ∧\n                          QatlibQuantumMeasurement.Papers.RootInv03.realEmbed c ⬝ᵥ\n                              H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed c) =\n                            2 * ∑ ν, k ν) ∧\n                      ∀ (δc : Fin s → ℂ) {α : ℝ},\n                        α ≠ 0 →\n                          QatlibQuantumMeasurement.Papers.RootInv03.realEmbed (↑α • δc) ⬝ᵥ\n                                H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed (↑α • δc)) /\n                              QatlibQuantumMeasurement.Papers.RootInv03.realEmbed (↑α • c) ⬝ᵥ\n                                H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed (↑α • c)) =\n                            QatlibQuantumMeasurement.Papers.RootInv03.realEmbed δc ⬝ᵥ\n                                H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed δc) /\n                              QatlibQuantumMeasurement.Papers.RootInv03.realEmbed c ⬝ᵥ\n                                H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed c)",
+          "note": "Secs. 3–4 Eqs. (32)–(50): Poisson Fisher matrices `I, J, K`, automatic normalization `∑ k_ν = ∑ λ_ν t_ν`, complete `2s × 2s` real symmetric `H`, quadratic-form equivalence, global gauge null mode `H(i ε c) = 0`, exact total state information `ξᵀ H ξ = 2n`, and scale invariance."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Sec. 5 (PDF pp. 12–13): Eqs. (51)–(63)",
+      "statement": "Quantum Liouville equation ∂ρ/∂t = -(i/ℏ)[H, ρ] (Eq. 63) for harmonic root density matrices (Eqs. 54, 62), and exact double-commutator identity [H, [H, X]]_{kj} = ℏ²(ω_k - ω_j)² X_{kj} yielding repaired Eq. (60) [H, [H, X]] = (ℏ²/m) U' from Eq. (58).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.RootInv03.root_liouville_and_double_commutator_eq58_eq63",
+          "module": "QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography",
+          "statement": "theorem root_liouville_and_double_commutator_eq58_eq63 : ∀ {s L : ℕ} {hbar m : ℝ},\n  hbar ≠ 0 →\n    m ≠ 0 →\n      ∀ (c0 : Fin L → Fin s → ℂ) (ω : Fin s → ℝ),\n        have H := QatlibQuantumMeasurement.Papers.RootInv03.diagHamiltonian hbar ω;\n        (∀ (t : ℝ) (j k : Fin s),\n            HasDerivAt (fun τ => QatlibQuantumMeasurement.Papers.RootInv03.harmonicDensity c0 ω τ j k)\n              (-(Complex.I / ↑hbar) *\n                (H * QatlibQuantumMeasurement.Papers.RootInv03.harmonicDensity c0 ω t -\n                    QatlibQuantumMeasurement.Papers.RootInv03.harmonicDensity c0 ω t * H)\n                  j k)\n              t) ∧\n          (∀ (X : Matrix (Fin s) (Fin s) ℂ) (k j : Fin s),\n              (H * (H * X - X * H) - (H * X - X * H) * H) k j = ↑(hbar ^ 2 * (ω k - ω j) ^ 2) * X k j) ∧\n            ∀ (X dU : Matrix (Fin s) (Fin s) ℂ),\n              (∀ (k j : Fin s), ↑(m * (ω j - ω k) ^ 2) * X k j = dU k j) →\n                H * (H * X - X * H) - (H * X - X * H) * H = ↑(hbar ^ 2 / m) • dU",
+          "note": "Sec. 5 Eqs. (58)–(63): quantum Liouville equation `∂ρ/∂t = -(i/ℏ)[H, ρ]` and double-commutator identity yielding repaired Eq. (60) `[H, [H, X]] = (ℏ²/m) U'`."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Sec. 1 Eqs. (4), (9)–(13) & Sec. 4 Eqs. (43)–(44), (47)–(50) (PDF pp. 2–4, 10–12)",
+      "statement": "Large-sample asymptotic efficiency and normality of the root MLE, weak convergence 4n(1 - (c · ĉ)²) ⇒ χ²_{s-1} and 2 δξᵀ H δξ ⇒ χ²(2s - 1), asymptotic normal approximation Eq. (12) ↔ Moivre–Laplace Eq. (13), asymptotic 1 - α coverage probability of the confidence cone Eq. (10), and O(1/n) convergence of informational loss Eq. (50).",
+      "status": "open",
+      "gap": "Large-sample asymptotic normality/efficiency of the root MLE, weak convergence to χ²_{s-1} / χ²(2s - 1) / N(0, 1), and 1 - α asymptotic confidence-cone coverage (Eqs. 4, 9–13, 44, 47–50) are not yet formalized.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Explicit 2-level counterexample (ℏ = 1, m = 2, ω = ![0, 1], X = σ_x, dU = 2 σ_x) refuting printed Sec. 5 Eq. (60) (ℏ²/m)[H, [H, x]] = ∂U/∂x (which yields 1/2 ≠ 2 on the (0, 1) entry), while confirming repaired [H, [H, X]] = (ℏ²/m) dU.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.RootInv03.erratum_e001_eq60_hbar_sq_div_m_side",
+        "module": "QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography",
+        "statement": "theorem erratum_e001_eq60_hbar_sq_div_m_side : have H := QatlibQuantumMeasurement.Papers.RootInv03.diagHamiltonian 1 ![0, 1];\nhave X := !![0, 1; 1, 0];\nhave dU := !![0, 2; 2, 0];\nhave comm2 := H * (H * X - X * H) - (H * X - X * H) * H;\n(∀ (k j : Fin 2), ↑(2 * (![0, 1] j - ![0, 1] k) ^ 2) * X k j = dU k j) ∧\n  comm2 = ↑(1 ^ 2 / 2) • dU ∧ ↑(1 ^ 2 / 2) • comm2 ≠ dU",
+        "note": "Confirmed erratum `e001` (Sec. 5 Eq. 60, p. 13): explicit 2-level counterexample refuting printed `(ℏ²/m)[H, [H, x]] = ∂U/∂x` (`1/2 ≠ 2` on the `(0, 1)` entry)."
+      }
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "evidence": "Local lake build QatlibQuantumMeasurement (4,776 jobs, zero warnings), scripts/check.py lint (538 modules), scripts/check.py audit (539 modules, 19,310 declarations), and Zapatrin04Consumer, RootInv03Consumer, DistPLS26Consumer passed on Lean snapshot 8ebd9726c04c1c8a09afe83dfcfdd27dd87b5fc9; awaiting candidate Verify CI."
+  }
+}
