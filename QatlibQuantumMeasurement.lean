@@ -347,6 +347,8 @@ public import QatlibQuantumMeasurement.Papers.OverlapTomo17.CoherentProbe
 public import QatlibQuantumMeasurement.Papers.OverlapTomo21.CoveringPool
 public import QatlibQuantumMeasurement.Papers.PACChannel18.ProductAmplification
 public import QatlibQuantumMeasurement.Papers.PainiGrp00.GroupFrame
+public import QatlibQuantumMeasurement.Papers.ParamQST24.InducedNormsAndRecovery
+public import QatlibQuantumMeasurement.Papers.ParamQST24.SupportAndApplications
 public import QatlibQuantumMeasurement.Papers.PartialMUB08.GaloisFieldMUB
 public import QatlibQuantumMeasurement.Papers.PartialMUB08.PartialMUB
 public import QatlibQuantumMeasurement.Papers.PathStokes23.PathBlocks
