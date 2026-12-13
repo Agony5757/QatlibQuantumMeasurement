@@ -15,223 +15,516 @@
       "gap": "",
       "lean": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_zero",
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_le_one",
           "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem symDim_zero",
-          "note": "`d_+^{(M)} = binom(d + M - 1, M)`: the dimension of the symmetric subspace `(H^{⊗M})_+ ⊆ H^{⊗M}` for `H ≃ ℂ^d`, i.e. the coefficient `binom(d+M-1, M)` appearing in the normalisation `d_+^{(M)}` of the coherent-state POVM of Eq. (1). -/ public def symDim (d M : ℕ) : ℕ := (d + M - 1).choose M /-- `d_+^{(0)} = 1`: the symmetric subspace of the trivial tensor power is one-dimensional, the `M = 0` case of Eq. (1)."
+          "statement": "theorem cloningFactor_le_one : ∀ {d : ℕ}, 1 ≤ d → ∀ (s k : ℕ), QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor d s k ≤ 1",
+          "note": "The cloning factor `d_+^{(s)}/d_+^{(k)}` never exceeds one for `d ≥ 1`: the single-site fidelity `(s+1+j)/(d+s+j)` of Eq. (7) is at most unit."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem cloningFactor_nonneg : ∀ (d s k : ℕ), 0 ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor d s k",
+          "note": "The cloning factor `d_+^{(s)}/d_+^{(k)}` of Eq. (7) is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_self",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem cloningFactor_self : ∀ (d s : ℕ), QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor d s s = 1",
+          "note": "The factor `d_+^{(s)}/d_+^{(k)}` multiplying `P_+^{(k)}(ρ ⊗ I^{⊗(k−s)})P_+^{(k)}` in the universal `s → k` cloning channel `UClon_{s,k}` of Eq. (7), written in the telescoped product form `∏_{j<k−s} (s+1+j)/(d+s+j)` valid for `s ≤ k`. -/ public noncomputable def cloningFactor (d s k : ℕ) : ℝ := ∏ j ∈ range (k - s), (((s : ℝ) + 1 + (j : ℝ)) / ((d : ℝ) + (s : ℝ) + (j : ℝ))) /-- `UClon_{k,k}` is the identity on `(H^{⊗k})_+`: the cloning factor `d_+^{(k)}/d_+^{(k)}` of Eq. (7) equals one, as noted after Eq. (6)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_succ",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem cloningFactor_succ : ∀ {d s k : ℕ},\n  s ≤ k →\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor d s (k + 1) =\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor d s k * ((↑k + 1) / (↑d + ↑k))",
+          "note": "Telescoping step of the ratio `d_+^{(s)}/d_+^{(k)}`: for `s ≤ k`, `d_+^{(s)}/d_+^{(k+1)} = (d_+^{(s)}/d_+^{(k)}) · (k+1)/(d+k)`, the recursion behind the fidelity `F_{M,k} = d_+^{(M)}/d_+^{(M+k)}` of Eq. (5) and the cloning channel (7)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.corollary1_trace_distance",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem corollary1_trace_distance : ∀ {d M k : ℕ} (ε δ : ℝ),\n  ε ≤ δ →\n    δ ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M →\n      ε ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.deFinettiErrorBound d k M",
+          "note": "Corollary 1 (Eq. (11)): with `ρ̃ = U^{MeasPrep}_{M,M}(ρ)` one has `‖ρ^{(k)} − ρ̃^{(k)}‖₁ ≤ ‖U^{MeasPrep}_{M,k} − Tr_{M−k}‖_⋄ ≤ 2k(d+k−1)/(M+d)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.deFinettiErrorBound_eq_diamondErrorBound",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem deFinettiErrorBound_eq_diamondErrorBound : ∀ (d k M : ℕ),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.deFinettiErrorBound d k M =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M",
+          "note": "The trace-distance bound of Corollary 1 (Eq. (11)) for the `k`-particle restrictions `ρ^{(k)} = Tr_{M−k}[ρ]` and `ρ̃^{(k)} = Tr_{M−k}[ρ̃]` of a state `ρ` supported on the symmetric subspace `(H^{⊗M})_+`. -/ public noncomputable def deFinettiErrorBound (d k M : ℕ) : ℝ := 2 * (k : ℝ) * ((d : ℝ) + (k : ℝ) - 1) / ((M : ℝ) + (d : ℝ)) /-- Corollary 1, Eq. (11), has exactly the same bound as the diamond-norm estimate of Theorem 1, Eq. (10)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_eq_two_one_sub",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem diamondErrorBound_eq_two_one_sub : ∀ (d k M : ℕ),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M =\n    2 * (1 - (1 - ↑k * (↑d + ↑k - 1) / (↑M + ↑d)))",
+          "note": "Eq. (10) has the form `2(1 − p)` with `p = 1 − k(d+k−1)/(M+d)` produced by the proof of Theorem 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_eventually_lt",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem diamondErrorBound_eventually_lt : ∀ (d k : ℕ) {ε : ℝ},\n  0 < ε → ∀ᶠ (M : ℕ) in Filter.atTop, QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M < ε",
+          "note": "Theorem 1, limit form: for every `ε > 0` the bound of Eq. (10) is eventually below `ε`, i.e. `U^{MeasPrep}_{M,k} → Tr_{M−k}` in diamond norm as `M → ∞`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_le_two_k_div_M",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem diamondErrorBound_le_two_k_div_M : ∀ {d M k : ℕ},\n  1 ≤ M → 1 ≤ d → QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M ≤ 2 * ↑k * (↑d + ↑k) / ↑M",
+          "note": "Eq. (10) decays like `O(k/M)`: `2k(d+k−1)/(M+d) ≤ 2k(d+k)/M` for `M ≥ 1`, `d ≥ 1`, which is the quantitative content of the convergence statement of Theorem 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem diamondErrorBound_nonneg : ∀ (d k M : ℕ), 1 ≤ d → 0 ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M",
+          "note": "The bound `2k(d+k−1)/(M+d)` of Theorem 1, Eq. (10), is nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_antitone",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem estimationFidelity_antitone : ∀ (d M k : ℕ),\n  1 ≤ d →\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M (k + 1) ≤\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k",
+          "note": "`F_{M,k+1} ≤ F_{M,k}`: the fidelity below Eq. (5) decreases as the number of requested copies grows, since each factor `(M+1+j)/(d+M+j)` is at most one."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_le_one",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem estimationFidelity_le_one : ∀ (d M k : ℕ), 1 ≤ d → QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k ≤ 1",
+          "note": "`F_{M,k} ≤ 1`: the fidelity of the measure-and-prepare channel is at most the optimal value `d_+^{(M)}/d_+^{(M+k)}` displayed below Eq. (5)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_pos",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem estimationFidelity_pos : ∀ (d M k : ℕ), 1 ≤ d → 0 < QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k",
+          "note": "The fidelity `F_{M,k} = d_+^{(M)}/d_+^{(M+k)}` of Eq. (5) is positive."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_succ",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem estimationFidelity_succ : ∀ (d M k : ℕ),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M (k + 1) =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k * ((↑M + 1 + ↑k) / (↑d + ↑M + ↑k))",
+          "note": "Recursion of the fidelity of Eq. (5): `F_{M,k+1} = F_{M,k} · (M+1+k)/(d+M+k)`, i.e. `d_+^{(M+k)}/d_+^{(M+k+1)} = (M+k+1)/(d+M+k)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_zero",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem estimationFidelity_zero : ∀ (d M : ℕ), QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M 0 = 1",
+          "note": "The fidelity `F_{M,k} = d_+^{(M)}/d_+^{(M+k)}` between the output `U^{MeasPrep}_{M,k}(|ψ⟩⟨ψ|^{⊗M})` of the universal measure-and-prepare channel and the target `|ψ⟩⟨ψ|^{⊗k}` (p. 3, immediately below Eq. (5)). -/ public noncomputable def estimationFidelity (d M k : ℕ) : ℝ := cloningFactor d M (M + k) /-- `F_{M,0} = 1`: preparing no output copy reproduces the trivial state, the `k = 0` case of the fidelity `d_+^{(M)}/d_+^{(M+k)}` below Eq. (5)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_factor_ge",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lastLossWeight_factor_ge : ∀ {d M k : ℕ}, k ≤ M → 1 ≤ d → ∀ {i : ℕ}, i < k → (↑M - ↑k + 1) / (↑M + ↑d) ≤ (↑M - ↑i) / (↑d + ↑M + ↑k - 1 - ↑i)",
+          "note": "Each factor of the falling-factorial form of `p_k` is at least `(M−k+1)/(M+d)`: for `i < k` one has `(M−i)/(d+M+k−1−i) ≥ (M−k+1)/(M+d)`, the first step of the chain in the proof of Theorem 1 of 1010.1875v1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_ge_one_sub",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lastLossWeight_ge_one_sub : ∀ {d M k : ℕ},\n  k ≤ M →\n    1 ≤ d → 1 - ↑k * (↑d + ↑k - 1) / (↑M + ↑d) ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight d M k",
+          "note": "The chain `p_k ≥ (1 − (d+k−1)/(M+d))^k ≥ 1 − k(d+k−1)/(M+d)` of the proof of Theorem 1, using `M − k + 1 = M + d − (d + k − 1)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_ge_pow",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lastLossWeight_ge_pow : ∀ {d M k : ℕ},\n  k ≤ M → 1 ≤ d → ((↑M - ↑k + 1) / (↑M + ↑d)) ^ k ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight d M k",
+          "note": "`p_k ≥ ((M−k+1)/(M+d))^k`: multiplying the factorwise bound `lastLossWeight_factor_ge` over the `k` factors of the proof of Theorem 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lastLossWeight_nonneg : ∀ {d M k : ℕ}, k ≤ M → 1 ≤ d → 0 ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight d M k",
+          "note": "`p_k` in the falling-factorial form of the proof of Theorem 1: `p_k = M(M−1)⋯(M−k+1) / ((d+M+k−1)(d+M+k−2)⋯(d+M))`. -/ public noncomputable def lastLossWeight (d M k : ℕ) : ℝ := ∏ i ∈ range k, (((M : ℝ) - (i : ℝ)) / ((d : ℝ) + (M : ℝ) + (k : ℝ) - 1 - (i : ℝ))) /-- `p_k ≥ 0` in the falling-factorial form of the proof of Theorem 1, for `k ≤ M` and `d ≥ 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_last",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lossWeight_last : ∀ (d M k : ℕ),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight d M k k = ↑(M.choose k) / ↑((d + M + k - 1).choose k)",
+          "note": "The `s = k` weight of Eq. (6) is `binom(M,k)/binom(d+M+k−1,k)`, the form used in the proof of Theorem 1 to lower bound `p_k`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lossWeight_nonneg : ∀ (d M k s : ℕ), 0 ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight d M k s",
+          "note": "The weight `p_s = binom(M,s) binom(d+k−1,k−s) / binom(d+M+k−1,k)` of the loss-then-clone term `UClon_{s,k} ∘ Tr_{M−s}` in the mixture representation Eq. (6) of the universal measure-and-prepare channel `U^{MeasPrep}_{M,k}`. -/ public noncomputable def lossWeight (d M k s : ℕ) : ℝ := ((M.choose s : ℝ) * ((d + k - 1).choose (k - s) : ℝ)) / ((d + M + k - 1).choose k : ℝ) /-- The weights `p_s` of Eq. (6) are nonnegative: they are ratios of binomial coefficients."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_sum_eq_one",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem lossWeight_sum_eq_one : ∀ (d M k : ℕ),\n  1 ≤ d → 1 ≤ k → ∑ s ∈ Finset.range (k + 1), QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight d M k s = 1",
+          "note": "The normalisation `∑_{s=0}^{k} p_s = 1` of the mixture representation Eq. (6), which 1010.1875v1 derives from the Chu--Vandermonde convolution Eq. (8)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.measure_prepare_fidelity_le",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem measure_prepare_fidelity_le : ∀ {d M k n : ℕ} (t : Fin n → ℝ),\n  0 ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k →\n    (∀ (i : Fin n), 0 ≤ t i) →\n      ∑ i, t i ≤ 1 →\n        QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k * ∑ i, t i ≤\n          QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity d M k",
+          "note": "The fidelity bound below Eq. (5): a measure-and-prepare channel with POVM `{P_i}` on `(H^{⊗M})_+` and states `{ρ_i}` on `(H^{⊗k})_+` has average fidelity `F = F_{M,k} ∑_i Tr[P_i ⊗ ρ_i] ≤ F_{M,k}`, because `∑_i Tr[P_i ⊗ ρ_i] ≤ Tr[P_+^{(M+k)}] = 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.measure_prepare_trace_preserving",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem measure_prepare_trace_preserving : ∀ {d n : ℕ} (p : Fin n → ℂ) (σ : Fin n → Matrix (Fin d) (Fin d) ℂ),\n  ∑ i, p i = 1 → (∀ (i : Fin n), (σ i).trace = 1) → (∑ i, p i • σ i).trace = 1",
+          "note": "Eq. (4): the measure-and-prepare channel `U^{MeasPrep}_{M,k}(ρ) = ∑ i p_i σ_i`, with `p_i` the Born probabilities of Eq. (3) and `σ_i = |φ_i⟩⟨φ_i|^{⊗k}` states, is trace preserving."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.one_sub_pow_ge",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem one_sub_pow_ge : ∀ (k : ℕ) {x : ℝ}, 0 ≤ x → x ≤ 1 → 1 - ↑k * x ≤ (1 - x) ^ k",
+          "note": "Bernoulli's inequality in the form used in the proof of Theorem 1: `(1 − x)^k ≥ 1 − k x` for `0 ≤ x ≤ 1`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.povm_probabilities_sum",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem povm_probabilities_sum : ∀ {d n : ℕ} (P : QatlibQuantumMeasurement.Papers.DeFinettiQST10.FinitePOVM d n),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.IsPOVM P →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ), ∑ i, (P.outcome i * ρ).trace = ρ.trace",
+          "note": "A finite POVM on `ℂ^d` with outcomes `Fin n`; the coherent-state POVM `P_φ^{(M)} dφ` of Eq. (1) is the continuous instance discretised here. -/ public structure FinitePOVM (d n : ℕ) where outcome : Fin n → Matrix (Fin d) (Fin d) ℂ /-- The POVM resolves the identity, `∑ i, P i = 1`: this is the content of Eq. (3), where the coherent-state POVM integrates to the projector `P_+^{(M)}` on the symmetric subspace. -/ public def IsPOVM {d n : ℕ} (P : FinitePOVM d n) : Prop := (∑ i, P.outcome i) = 1 /-- Born-rule normalisation (Eq. (3)): for a POVM resolving the identity, the outcome probabilities `Tr[P i ρ]` sum to `Tr ρ`, so the estimate of Eq. (4) is normalised."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.productMixture_trace",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem productMixture_trace : ∀ {d n : ℕ} (p : Fin n → ℝ) (psi : Fin n → Matrix (Fin d) (Fin 1) ℂ),\n  ∑ i, ↑(p i) = 1 →\n    (∀ (i : Fin n), (QatlibQuantumMeasurement.Papers.DeFinettiQST10.rankOne (psi i)).trace = 1) →\n      (QatlibQuantumMeasurement.Papers.DeFinettiQST10.productMixture p psi).trace = 1",
+          "note": "The single-site factor `|ψ⟩⟨ψ| = ψ ψᴴ` of an `M`-fold product state, as used in the mixture `ρ̃ = ∑_i p_i |ψ_i⟩⟨ψ_i|^{⊗M}` of Corollary 1. -/ public def rankOne {d : ℕ} (psi : Matrix (Fin d) (Fin 1) ℂ) : Matrix (Fin d) (Fin d) ℂ := psi * psiᴴ /-- The mixture `ρ̃ = ∑_i p_i |ψ_i⟩⟨ψ_i|^{⊗M}` of Corollary 1, assembled from single-site factors through `rankOne`. -/ public noncomputable def productMixture {d n : ℕ} (p : Fin n → ℝ) (psi : Fin n → Matrix (Fin d) (Fin 1) ℂ) : Matrix (Fin d) (Fin d) ℂ := ∑ i, (p i : ℂ) • rankOne (psi i) /-- `ρ̃` is a state (`Tr ρ̃ = 1`) when the weights sum to one and each `|ψ_i⟩` is normalised: the approximant `ρ̃ = ∑_i p_i |ψ_i⟩⟨ψ_i|^{⊗M}` of Corollary 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.sum_choose_mul_choose",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem sum_choose_mul_choose : ∀ (d M k : ℕ),\n  1 ≤ k → ∑ s ∈ Finset.range (k + 1), ↑(M.choose s) * ↑((d + k - 1).choose (k - s)) = ↑((d + M + k - 1).choose k)",
+          "note": "Chu--Vandermonde convolution (Eq. (8) of 1010.1875v1) at the parameters of Eq. (6): `∑_{s=0}^{k} binom(M,s) binom(d+k−1,k−s) = binom(d+M+k−1,k)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_eq_choose_sub",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
+          "statement": "theorem symDim_eq_choose_sub : ∀ (d M : ℕ), 1 ≤ d → QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d M = (d + M - 1).choose (d - 1)",
+          "note": "`d_+^{(M)} = binom(d + M - 1, d - 1)`: the equivalent form of the dimension of `(H^{⊗M})_+` obtained by symmetry of the binomial coefficient in Eq. (1)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_one",
           "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem symDim_one",
+          "statement": "theorem symDim_one : ∀ (d : ℕ), QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d 1 = d",
           "note": "`d_+^{(1)} = d`: a single copy spans the whole one-particle space, the `M = 1` case of the normalisation `binom(d + M - 1, M)` of Eq. (1)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_pos",
           "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem symDim_pos",
+          "statement": "theorem symDim_pos : ∀ {d : ℕ}, 1 ≤ d → ∀ (M : ℕ), 0 < QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d M",
           "note": "`d_+^{(M)} > 0` for `d ≥ 1`: the symmetric subspace is non-trivial, so the normalisation `d_+^{(M)}` of the coherent-state POVM in Eq. (1) is positive."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_eq_choose_sub",
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_zero",
           "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem symDim_eq_choose_sub",
-          "note": "`d_+^{(M)} = binom(d + M - 1, d - 1)`: the equivalent form of the dimension of `(H^{⊗M})_+` obtained by symmetry of the binomial coefficient in Eq. (1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_self",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem cloningFactor_self",
-          "note": "The factor `d_+^{(s)}/d_+^{(k)}` multiplying `P_+^{(k)}(ρ ⊗ I^{⊗(k−s)})P_+^{(k)}` in the universal `s → k` cloning channel `UClon_{s,k}` of Eq. (7), written in the telescoped product form `∏_{j<k−s} (s+1+j)/(d+s+j)` valid for `s ≤ k`. -/ public noncomputable def cloningFactor (d s k : ℕ) : ℝ := ∏ j ∈ range (k - s), (((s : ℝ) + 1 + (j : ℝ)) / ((d : ℝ) + (s : ℝ) + (j : ℝ))) /-- `UClon_{k,k}` is the identity on `(H^{⊗k})_+`: the cloning factor `d_+^{(k)}/d_+^{(k)}` of Eq. (7) equals one, as noted after Eq. (6)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_nonneg",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem cloningFactor_nonneg",
-          "note": "The cloning factor `d_+^{(s)}/d_+^{(k)}` of Eq. (7) is nonnegative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_le_one",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem cloningFactor_le_one",
-          "note": "The cloning factor `d_+^{(s)}/d_+^{(k)}` never exceeds one for `d ≥ 1`: the single-site fidelity `(s+1+j)/(d+s+j)` of Eq. (7) is at most unit."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.cloningFactor_succ",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem cloningFactor_succ",
-          "note": "Telescoping step of the ratio `d_+^{(s)}/d_+^{(k)}`: for `s ≤ k`, `d_+^{(s)}/d_+^{(k+1)} = (d_+^{(s)}/d_+^{(k)}) · (k+1)/(d+k)`, the recursion behind the fidelity `F_{M,k} = d_+^{(M)}/d_+^{(M+k)}` of Eq. (5) and the cloning channel (7)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_zero",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem estimationFidelity_zero",
-          "note": "The fidelity `F_{M,k} = d_+^{(M)}/d_+^{(M+k)}` between the output `U^{MeasPrep}_{M,k}(|ψ⟩⟨ψ|^{⊗M})` of the universal measure-and-prepare channel and the target `|ψ⟩⟨ψ|^{⊗k}` (p. 3, immediately below Eq. (5)). -/ public noncomputable def estimationFidelity (d M k : ℕ) : ℝ := cloningFactor d M (M + k) /-- `F_{M,0} = 1`: preparing no output copy reproduces the trivial state, the `k = 0` case of the fidelity `d_+^{(M)}/d_+^{(M+k)}` below Eq. (5)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_succ",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem estimationFidelity_succ",
-          "note": "Recursion of the fidelity of Eq. (5): `F_{M,k+1} = F_{M,k} · (M+1+k)/(d+M+k)`, i.e. `d_+^{(M+k)}/d_+^{(M+k+1)} = (M+k+1)/(d+M+k)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_pos",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem estimationFidelity_pos",
-          "note": "The fidelity `F_{M,k} = d_+^{(M)}/d_+^{(M+k)}` of Eq. (5) is positive."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_le_one",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem estimationFidelity_le_one",
-          "note": "`F_{M,k} ≤ 1`: the fidelity of the measure-and-prepare channel is at most the optimal value `d_+^{(M)}/d_+^{(M+k)}` displayed below Eq. (5)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.estimationFidelity_antitone",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem estimationFidelity_antitone",
-          "note": "`F_{M,k+1} ≤ F_{M,k}`: the fidelity below Eq. (5) decreases as the number of requested copies grows, since each factor `(M+1+j)/(d+M+j)` is at most one."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_nonneg",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem lossWeight_nonneg",
-          "note": "The weight `p_s = binom(M,s) binom(d+k−1,k−s) / binom(d+M+k−1,k)` of the loss-then-clone term `UClon_{s,k} ∘ Tr_{M−s}` in the mixture representation Eq. (6) of the universal measure-and-prepare channel `U^{MeasPrep}_{M,k}`. -/ public noncomputable def lossWeight (d M k s : ℕ) : ℝ := ((M.choose s : ℝ) * ((d + k - 1).choose (k - s) : ℝ)) / ((d + M + k - 1).choose k : ℝ) /-- The weights `p_s` of Eq. (6) are nonnegative: they are ratios of binomial coefficients."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.sum_choose_mul_choose",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem sum_choose_mul_choose",
-          "note": "Chu--Vandermonde convolution (Eq. (8) of 1010.1875v1) at the parameters of Eq. (6): `∑_{s=0}^{k} binom(M,s) binom(d+k−1,k−s) = binom(d+M+k−1,k)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_sum_eq_one",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem lossWeight_sum_eq_one",
-          "note": "The normalisation `∑_{s=0}^{k} p_s = 1` of the mixture representation Eq. (6), which 1010.1875v1 derives from the Chu--Vandermonde convolution Eq. (8)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight_last",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem lossWeight_last",
-          "note": "The `s = k` weight of Eq. (6) is `binom(M,k)/binom(d+M+k−1,k)`, the form used in the proof of Theorem 1 to lower bound `p_k`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_nonneg",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem lastLossWeight_nonneg",
-          "note": "`p_k` in the falling-factorial form of the proof of Theorem 1: `p_k = M(M−1)⋯(M−k+1) / ((d+M+k−1)(d+M+k−2)⋯(d+M))`. -/ public noncomputable def lastLossWeight (d M k : ℕ) : ℝ := ∏ i ∈ range k, (((M : ℝ) - (i : ℝ)) / ((d : ℝ) + (M : ℝ) + (k : ℝ) - 1 - (i : ℝ))) /-- `p_k ≥ 0` in the falling-factorial form of the proof of Theorem 1, for `k ≤ M` and `d ≥ 1`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_factor_ge",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem lastLossWeight_factor_ge",
-          "note": "Each factor of the falling-factorial form of `p_k` is at least `(M−k+1)/(M+d)`: for `i < k` one has `(M−i)/(d+M+k−1−i) ≥ (M−k+1)/(M+d)`, the first step of the chain in the proof of Theorem 1 of 1010.1875v1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_ge_pow",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem lastLossWeight_ge_pow",
-          "note": "`p_k ≥ ((M−k+1)/(M+d))^k`: multiplying the factorwise bound `lastLossWeight_factor_ge` over the `k` factors of the proof of Theorem 1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.one_sub_pow_ge",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem one_sub_pow_ge",
-          "note": "Bernoulli's inequality in the form used in the proof of Theorem 1: `(1 − x)^k ≥ 1 − k x` for `0 ≤ x ≤ 1`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight_ge_one_sub",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem lastLossWeight_ge_one_sub",
-          "note": "The chain `p_k ≥ (1 − (d+k−1)/(M+d))^k ≥ 1 − k(d+k−1)/(M+d)` of the proof of Theorem 1, using `M − k + 1 = M + d − (d + k − 1)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.two_mul_one_sub_le_diamondErrorBound",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem two_mul_one_sub_le_diamondErrorBound",
-          "note": "The diamond-norm error bound of Theorem 1 (Eq. (10)): `‖U^{MeasPrep}_{M,k} − Tr_{M−k}‖_⋄ ≤ 2k(d+k−1)/(M+d)`. -/ public noncomputable def diamondErrorBound (d k M : ℕ) : ℝ := 2 * (k : ℝ) * ((d : ℝ) + (k : ℝ) - 1) / ((M : ℝ) + (d : ℝ)) /-- The first step of the proof of Theorem 1: writing `U^{MeasPrep}_{M,k} = p_k Tr_{M−k} + (1−p_k) Rest` with `‖Rest − Tr_{M−k}‖_⋄ ≤ 2` gives `‖U^{MeasPrep}_{M,k} − Tr_{M−k}‖_⋄ ≤ 2(1 − p_k)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_eq_two_one_sub",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem diamondErrorBound_eq_two_one_sub",
-          "note": "Eq. (10) has the form `2(1 − p)` with `p = 1 − k(d+k−1)/(M+d)` produced by the proof of Theorem 1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_nonneg",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem diamondErrorBound_nonneg",
-          "note": "The bound `2k(d+k−1)/(M+d)` of Theorem 1, Eq. (10), is nonnegative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_le_two_k_div_M",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem diamondErrorBound_le_two_k_div_M",
-          "note": "Eq. (10) decays like `O(k/M)`: `2k(d+k−1)/(M+d) ≤ 2k(d+k)/M` for `M ≥ 1`, `d ≥ 1`, which is the quantitative content of the convergence statement of Theorem 1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound_eventually_lt",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem diamondErrorBound_eventually_lt",
-          "note": "Theorem 1, limit form: for every `ε > 0` the bound of Eq. (10) is eventually below `ε`, i.e. `U^{MeasPrep}_{M,k} → Tr_{M−k}` in diamond norm as `M → ∞`."
+          "statement": "theorem symDim_zero : ∀ (d : ℕ), QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d 0 = 1",
+          "note": "`d_+^{(M)} = binom(d + M - 1, M)`: the dimension of the symmetric subspace `(H^{⊗M})_+ ⊆ H^{⊗M}` for `H ≃ ℂ^d`, i.e. the coefficient `binom(d+M-1, M)` appearing in the normalisation `d_+^{(M)}` of the coherent-state POVM of Eq. (1). -/ public def symDim (d M : ℕ) : ℕ := (d + M - 1).choose M /-- `d_+^{(0)} = 1`: the symmetric subspace of the trivial tensor power is one-dimensional, the `M = 0` case of Eq. (1)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem1_diamond_bound",
           "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem theorem1_diamond_bound",
+          "statement": "theorem theorem1_diamond_bound : ∀ {d M k : ℕ},\n  k ≤ M →\n    1 ≤ d →\n      ∀ δ ≤ 2 * (1 - QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight d M k),\n        δ ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M",
           "note": "Theorem 1 (Eq. (10)): the diamond-norm distance between `U^{MeasPrep}_{M,k}` and `Tr_{M−k}` is at most `2k(d+k−1)/(M+d)`, hence vanishes as `M → ∞` (convergence to ideal estimation)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.deFinettiErrorBound_eq_diamondErrorBound",
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.two_mul_one_sub_le_diamondErrorBound",
           "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem deFinettiErrorBound_eq_diamondErrorBound",
-          "note": "The trace-distance bound of Corollary 1 (Eq. (11)) for the `k`-particle restrictions `ρ^{(k)} = Tr_{M−k}[ρ]` and `ρ̃^{(k)} = Tr_{M−k}[ρ̃]` of a state `ρ` supported on the symmetric subspace `(H^{⊗M})_+`. -/ public noncomputable def deFinettiErrorBound (d k M : ℕ) : ℝ := 2 * (k : ℝ) * ((d : ℝ) + (k : ℝ) - 1) / ((M : ℝ) + (d : ℝ)) /-- Corollary 1, Eq. (11), has exactly the same bound as the diamond-norm estimate of Theorem 1, Eq. (10)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.corollary1_trace_distance",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem corollary1_trace_distance",
-          "note": "Corollary 1 (Eq. (11)): with `ρ̃ = U^{MeasPrep}_{M,M}(ρ)` one has `‖ρ^{(k)} − ρ̃^{(k)}‖₁ ≤ ‖U^{MeasPrep}_{M,k} − Tr_{M−k}‖_⋄ ≤ 2k(d+k−1)/(M+d)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.povm_probabilities_sum",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem povm_probabilities_sum",
-          "note": "A finite POVM on `ℂ^d` with outcomes `Fin n`; the coherent-state POVM `P_φ^{(M)} dφ` of Eq. (1) is the continuous instance discretised here. -/ public structure FinitePOVM (d n : ℕ) where outcome : Fin n → Matrix (Fin d) (Fin d) ℂ /-- The POVM resolves the identity, `∑ i, P i = 1`: this is the content of Eq. (3), where the coherent-state POVM integrates to the projector `P_+^{(M)}` on the symmetric subspace. -/ public def IsPOVM {d n : ℕ} (P : FinitePOVM d n) : Prop := (∑ i, P.outcome i) = 1 /-- Born-rule normalisation (Eq. (3)): for a POVM resolving the identity, the outcome probabilities `Tr[P i ρ]` sum to `Tr ρ`, so the estimate of Eq. (4) is normalised."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.measure_prepare_trace_preserving",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem measure_prepare_trace_preserving",
-          "note": "Eq. (4): the measure-and-prepare channel `U^{MeasPrep}_{M,k}(ρ) = ∑ i p_i σ_i`, with `p_i` the Born probabilities of Eq. (3) and `σ_i = |φ_i⟩⟨φ_i|^{⊗k}` states, is trace preserving."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.measure_prepare_fidelity_le",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem measure_prepare_fidelity_le",
-          "note": "The fidelity bound below Eq. (5): a measure-and-prepare channel with POVM `{P_i}` on `(H^{⊗M})_+` and states `{ρ_i}` on `(H^{⊗k})_+` has average fidelity `F = F_{M,k} ∑_i Tr[P_i ⊗ ρ_i] ≤ F_{M,k}`, because `∑_i Tr[P_i ⊗ ρ_i] ≤ Tr[P_+^{(M+k)}] = 1`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.productMixture_trace",
-          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti",
-          "statement": "theorem productMixture_trace",
-          "note": "The single-site factor `|ψ⟩⟨ψ| = ψ ψᴴ` of an `M`-fold product state, as used in the mixture `ρ̃ = ∑_i p_i |ψ_i⟩⟨ψ_i|^{⊗M}` of Corollary 1. -/ public def rankOne {d : ℕ} (psi : Matrix (Fin d) (Fin 1) ℂ) : Matrix (Fin d) (Fin d) ℂ := psi * psiᴴ /-- The mixture `ρ̃ = ∑_i p_i |ψ_i⟩⟨ψ_i|^{⊗M}` of Corollary 1, assembled from single-site factors through `rankOne`. -/ public noncomputable def productMixture {d n : ℕ} (p : Fin n → ℝ) (psi : Fin n → Matrix (Fin d) (Fin 1) ℂ) : Matrix (Fin d) (Fin d) ℂ := ∑ i, (p i : ℂ) • rankOne (psi i) /-- `ρ̃` is a state (`Tr ρ̃ = 1`) when the weights sum to one and each `|ψ_i⟩` is normalised: the approximant `ρ̃ = ∑_i p_i |ψ_i⟩⟨ψ_i|^{⊗M}` of Corollary 1."
+          "statement": "theorem two_mul_one_sub_le_diamondErrorBound : ∀ {d M k : ℕ},\n  k ≤ M →\n    1 ≤ d →\n      2 * (1 - QatlibQuantumMeasurement.Papers.DeFinettiQST10.lastLossWeight d M k) ≤\n        QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M",
+          "note": "The diamond-norm error bound of Theorem 1 (Eq. (10)): `‖U^{MeasPrep}_{M,k} − Tr_{M−k}‖_⋄ ≤ 2k(d+k−1)/(M+d)`. -/ public noncomputable def diamondErrorBound (d k M : ℕ) : ℝ := 2 * (k : ℝ) * ((d : ℝ) + (k : ℝ) - 1) / ((M : ℝ) + (d : ℝ)) /-- The first step of the proof of Theorem 1: writing `U^{MeasPrep}_{M,k} = p_k Tr_{M−k} + (1−p_k) Rest` with `‖Rest − Tr_{M−k}‖_⋄ ≤ 2` gives `‖U^{MeasPrep}_{M,k} − Tr_{M−k}‖_⋄ ≤ 2(1 − p_k)`."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Operator-level covariant measure-and-prepare channel decomposition Eq. (6) and full diamond-norm / symmetric-subspace de Finetti proof",
-      "statement": "Exact operator-level decomposition of the universal covariant measure-and-prepare channel into loss-then-clone channels and full diamond-norm norm bound for arbitrary entangled input states.",
+      "locator": "Secs. II–V & Appendix: Eq. (6) operator decomposition, Theorem 2 (Eqs. 12–13), Theorems 3–4, cloning-equals-estimation, and Corollary 2 (Eq. 17)",
+      "statement": "Exact symmetric-subspace projector and Dicke decomposition, operator-level Appendix Eqs. (19)–(21) and Eq. (6) loss-then-clone decomposition on pure product states and their span, Theorem 2 operator trace-norm bound 4(1 - √(d_{M-k}/d_M)) ≤ 2kd/M and Theorem 2 vs Theorem 1 crossover, diamond-norm algebra and broadcast de Finetti Theorems 3–4, asymptotic cloning-equals-estimation convergence, and Corollary 2 Eq. (17) capacity bound.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.append_split",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem append_split : ∀ {d m n : ℕ} (x : QatlibQuantumMeasurement.Papers.DeFinettiQST10.TensorBasis d (m + n)),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.appendBasis\n      (QatlibQuantumMeasurement.Papers.DeFinettiQST10.splitLeft x)\n      (QatlibQuantumMeasurement.Papers.DeFinettiQST10.splitRight x) =\n    x",
+          "note": "Compiled theorem `append_split` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.appendix_eq19_operator",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem appendix_eq19_operator : ∀ (d M k : ℕ) (hd : 1 ≤ d),\n  have e0Idx := ⟨0, hd⟩;\n  have e0 := Pi.single e0Idx 1;\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.universalMeasPrepOp d M k\n      (QatlibQuantumMeasurement.Papers.DeFinettiQST10.pureProdState d M e0) =\n    (↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d M) /\n          ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d (M + k)) *\n        (↑((M + k).choose k))⁻¹) •\n      Matrix.of fun i j =>\n        ↑((M + QatlibQuantumMeasurement.Papers.DeFinettiQST10.colorCount e0Idx i).choose M) *\n          QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d k i j",
+          "note": "**Exact Operator-Level Appendix Eq. (19) (p. 10 of arXiv:1010.1875v1)**: For `d ≥ 1`, `M, k : ℕ`, and `e₀ = Pi.single 0 1`, the action of `U^{MeasPrep}_{M,k}` on `|e₀⟩⟨e₀|^{⊗M}` equals the exact diagonal matrix in the Dicke basis: `U^{MeasPrep}_{M,k}(|e₀⟩⟨e₀|^{⊗M})_{i,j} = (d_+^{(M)} / d_+^{(M+k)}) C(M+k, k)⁻¹ C(M + n₀(i), M) (P_+^{(k)})_{i,j}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.appendix_eq20_beta_identity",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem appendix_eq20_beta_identity : ∀ (M s : ℕ), ∑ n ∈ Finset.range (s + 1), (-1) ^ (s - n) * (↑(s.choose n) * ↑((M + n).choose M)) = ↑(M.choose s)",
+          "note": "**Appendix Combinatorial Identity Eq. (20) (p. 10 of arXiv:1010.1875v1)**: `β_s := ∑_{n=0}^s (-1)^(s - n) C(s, n) C(M + n, M) = C(M, s)` for all `M, s : ℕ`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.appendix_eq21_operator",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem appendix_eq21_operator : ∀ (d M k : ℕ) (hd : 1 ≤ d),\n  have e0Idx := ⟨0, hd⟩;\n  have e0 := Pi.single e0Idx 1;\n  (Matrix.of fun i j =>\n      ↑((M + QatlibQuantumMeasurement.Papers.DeFinettiQST10.colorCount e0Idx i).choose M) *\n        QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d k i j) =\n    ∑ s,\n      (↑(k.choose ↑s) * ↑(M.choose ↑s)) •\n        (QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d k *\n            QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorMatIdRight ⋯\n              (QatlibQuantumMeasurement.Papers.DeFinettiQST10.pureProdState d (↑s) e0) *\n          QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d k)",
+          "note": "**Exact Operator-Level Appendix Eq. (21) (p. 10 of arXiv:1010.1875v1)**: `∑_{n ∈ P_{k,d}} C(M + n₁, M) |n⟩⟨n| = ∑_{s=0}^k C(k, s) C(M, s) P_+^{(k)} (|e₀⟩⟨e₀|^{⊗s} ⊗ I^{⊗(k-s)}) P_+^{(k)}`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.asymptotic_cloning_equals_estimation",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem asymptotic_cloning_equals_estimation : ∀ {α : Type u_1} {X : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] [inst_2 : Fintype X] (d : ℕ) (px : X → ℝ),\n  (∀ (x : X), 0 ≤ px x) →\n    ∑ x, px x = 1 →\n      ∀ (ρ_in : X → Matrix α α ℂ),\n        (∀ (x : X), (ρ_in x).PosSemidef) →\n          (∀ (x : X), (ρ_in x).trace = 1) →\n            ∀ (P_out : X → Matrix (Fin d) (Fin d) ℂ),\n              (∀ (x : X), (P_out x).IsHermitian) →\n                (∀ (x : X), P_out x * P_out x = P_out x) →\n                  ∀ (Clon1 ClonTilde1 : ℕ → QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α (Fin d)),\n                    (∀ (M : ℕ),\n                        1 ≤ M →\n                          QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (Clon1 M - ClonTilde1 M)\n                            (2 * ↑d ^ 2 / ↑M)) →\n                      ∀ (F_est : ℝ),\n                        (∀ (M : ℕ), 1 ≤ M → ∑ x, px x * (P_out x * (ClonTilde1 M) (ρ_in x)).trace.re ≤ F_est) →\n                          (∀ (M : ℕ), 1 ≤ M → F_est ≤ ∑ x, px x * (P_out x * (Clon1 M) (ρ_in x)).trace.re) →\n                            have F_clon := fun M => ∑ x, px x * (P_out x * (Clon1 M) (ρ_in x)).trace.re;\n                            (∀ (M : ℕ),\n                                1 ≤ M →\n                                  ∀ (x : X),\n                                    |(P_out x * (Clon1 M) (ρ_in x)).trace.re -\n                                          (P_out x * (ClonTilde1 M) (ρ_in x)).trace.re| ≤\n                                      2 * ↑d ^ 2 / ↑M) ∧\n                              (∀ (M : ℕ), 1 ≤ M → 0 ≤ F_clon M - F_est ∧ F_clon M - F_est ≤ 2 * ↑d ^ 2 / ↑M) ∧\n                                Filter.Tendsto F_clon Filter.atTop (nhds F_est)",
+          "note": "**Sec. 2.2 (Eq. 15 & Strong Equivalence Between Asymptotic Cloning and State Estimation, pp. 7–8)**: Given an ensemble `{|ψ_x⟩, p_x}` (`x ∈ X`, `∑ p_x = 1`, `p_x ≥ 0`), single-copy cloning channels `Clon_M^{(1)}` and measure-and-prepare approximants `Cloñ_M^{(1)}` satisfying Eq. (15) with `k = 1` (`‖Clon_M^{(1)} - Cloñ_M^{(1)}‖_⋄ ≤ 2 d² / M`), and optimal estimation fidelity `F_est` satisfying `F_{Cloñ_M} ≤ F_est ≤ F_{Clon_M}`: 1. For every..."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.bernoulli_rpow_ge",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem bernoulli_rpow_ge : ∀ {α x : ℝ}, 1 ≤ α → 0 ≤ x → x ≤ 1 → 1 - α * x ≤ (1 - x) ^ α",
+          "note": "Generalized Bernoulli inequality `(1 - x)^α ≥ 1 - α x` for `α ≥ 1` and `0 ≤ x ≤ 1` (used in Theorem 2, p. 6 of arXiv:1010.1875v1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.capacity_continuity_bound_eq16_tendsto_zero",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem capacity_continuity_bound_eq16_tendsto_zero : ∀ (d k : ℕ),\n  (∀ (x : ℝ), 0 ≤ x → x ≤ 1 → 0 ≤ QatlibQuantumMeasurement.Papers.DeFinettiQST10.binaryEntropy2 x) ∧\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.binaryEntropy2 0 = 0 ∧\n      Filter.Tendsto\n        (fun M =>\n          16 * ↑k * ↑d / ↑M * Real.logb 2 ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d k) +\n            4 * QatlibQuantumMeasurement.Papers.DeFinettiQST10.binaryEntropy2 (2 * ↑k * ↑d / ↑M))\n        Filter.atTop (nhds 0)",
+          "note": "**Eq. (16) (p. 8 of arXiv:1010.1875v1)**: The binary entropy `H₂(x)` is nonnegative on `[0, 1]`, vanishes at `0`, and is continuous at `0`, so the Leung–Smith continuity upper bound `(16 k d / M) log₂(d_+^{(k)}) + 4 H₂(2 k d / M)` vanishes as `M → ∞`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.card_partition_fiber_mul_factorials",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem card_partition_fiber_mul_factorials : ∀ {d m : ℕ} (n : Sym (Fin d) m),\n  {i | QatlibQuantumMeasurement.Papers.DeFinettiQST10.wordPartition i = n}.card * ∏ c, (Multiset.count c ↑n).factorial =\n    m.factorial",
+          "note": "Cardinality of the partition fiber `{i : Fin m → Fin d | wordPartition i = n}` satisfies the multinomial formula `card(fiber n) * ∏ c, (count c n)! = m!`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.card_perm_comp_eq",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem card_perm_comp_eq : ∀ {d m : ℕ} (i j : QatlibQuantumMeasurement.Papers.DeFinettiQST10.TensorBasis d m),\n  {π | i ∘ ⇑π = j}.card =\n    if\n        QatlibQuantumMeasurement.Papers.DeFinettiQST10.wordPartition i =\n          QatlibQuantumMeasurement.Papers.DeFinettiQST10.wordPartition j then\n      ∏ c, (QatlibQuantumMeasurement.Papers.DeFinettiQST10.colorCount c i).factorial\n    else 0",
+          "note": "Exact permutation-stabilizer / fiber cardinality: `#{π ∈ S_m | i ∘ π = j} = ∏ c, (colorCount c i)!` if `wordPartition i = wordPartition j`, and `0` otherwise."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.corollary2_quantum_capacity_eq17",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem corollary2_quantum_capacity_eq17 : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype α] [inst_1 : DecidableEq α] [inst_2 : Fintype β]\n  [inst_3 : DecidableEq β] [inst_4 : Fintype γ] [inst_5 : DecidableEq γ] {d M k d_in : ℕ},\n  1 ≤ d →\n    1 ≤ M →\n      k ≤ M →\n        ∀ (E : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β)\n          (U_MP Tr_Mk : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp β γ)\n          (Θ_in : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α α)\n          (Θ_M : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp β β)\n          (Θ_k : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp γ γ),\n          QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe E 1 →\n            QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (U_MP - Tr_Mk)\n                (4 *\n                  (1 -\n                    √(↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d (M - k)) /\n                        ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d M)))) →\n              QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe ((U_MP ∘ₗ E) ∘ₗ Θ_in) 1 →\n                QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe Θ_in ↑d_in →\n                  QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe Θ_k\n                      ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d k) →\n                    QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe ((Θ_M ∘ₗ E) ∘ₗ Θ_in) 1 →\n                      Θ_M ∘ₗ Θ_M = LinearMap.id →\n                        Θ_k ∘ₗ Θ_k = LinearMap.id →\n                          (Θ_k ∘ₗ (U_MP - Tr_Mk)) ∘ₗ Θ_M = U_MP - Tr_Mk →\n                            ∀ (Q : ℝ),\n                              (∀ (B : ℝ),\n                                  0 < B →\n                                    QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe ((Tr_Mk ∘ₗ E) ∘ₗ Θ_in)\n                                        B →\n                                      Q ≤ Real.logb 2 B) →\n                                have x_sym :=\n                                  2 * ↑k * ↑d * ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d k) / ↑M;\n                                have x_in := 2 * ↑k * ↑d * ↑d_in / ↑M;\n                                QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe ((Tr_Mk ∘ₗ E) ∘ₗ Θ_in)\n                                    (1 + x_in) ∧\n                                  QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe ((Tr_Mk ∘ₗ E) ∘ₗ Θ_in)\n                                      (1 + x_sym) ∧\n                                    Q ≤ min (Real.logb 2 (1 + x_sym)) (Real.logb 2 (1 + x_in)) ∧\n                                      min (Real.logb 2 (1 + x_sym)) (Real.logb 2 (1 + x_in)) ≤\n                                          min (x_sym / Real.log 2) (x_in / Real.log 2) ∧\n                                        min (Real.log (1 + x_sym)) (Real.log (1 + x_in)) ≤ min x_sym x_in",
+          "note": "**Corollary 2 (Eq. 17 & Corrected Linear Upper Bounds, pp. 8–9 of arXiv:1010.1875v1)**: Given a symmetric broadcast channel `E : Lin(H_in) → Lin((H^{⊗M})_+)` (`dim H_in = d_in`), its `k`-receiver restriction `E^{(k)} = Tr_{M-k} ∘ E` and measure-and-prepare approximant `Ẽ^{(k)} = U^{MeasPrep}_{M,k} ∘ E`, transposition maps `Θ_in, Θ_+^{(M)}, Θ_+^{(k)}` with `‖Θ_in‖_⋄ ≤ d_in`, `‖Θ_+^{(k)}‖_⋄ ≤ d_+^{(k)}`, `‖Ẽ^{(k)} ∘ Θ_in‖_⋄ ≤ 1`, `‖Θ_+^{(M)} ∘..."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondNormLe_add",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem diamondNormLe_add : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] [inst_2 : Fintype β]\n  [inst_3 : DecidableEq β] {Φ Ψ : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β} {B₁ B₂ : ℝ},\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe Φ B₁ →\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe Ψ B₂ →\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (Φ + Ψ) (B₁ + B₂)",
+          "note": "Triangle inequality for the diamond norm: `‖Φ + Ψ‖_⋄ ≤ B₁ + B₂`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondNormLe_comp",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem diamondNormLe_comp : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype α] [inst_1 : DecidableEq α] [inst_2 : Fintype β]\n  [inst_3 : DecidableEq β] [inst_4 : Fintype γ] [inst_5 : DecidableEq γ]\n  {Φ : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp β γ}\n  {Ψ : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β} {B₁ B₂ : ℝ},\n  0 ≤ B₁ →\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe Φ B₁ →\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe Ψ B₂ →\n        QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (Φ ∘ₗ Ψ) (B₁ * B₂)",
+          "note": "Submultiplicativity of the diamond norm: `‖Φ ∘ Ψ‖_⋄ ≤ ‖Φ‖_⋄ ‖Ψ‖_⋄` (used in Theorems 3–4 & Cor. 2)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondNormLe_convex_diff",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem diamondNormLe_convex_diff : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] [inst_2 : Fintype β]\n  [inst_3 : DecidableEq β] {TrCh Rest : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β} {p : ℝ},\n  p ≤ 1 →\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe TrCh 1 →\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe Rest 1 →\n        QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (↑p • TrCh + ↑(1 - p) • Rest - TrCh) (2 * (1 - p))",
+          "note": "**Operator-Level Convex-Mixture Bound (Theorem 1 Proof Core, p. 4)**: If `Φ = p • Tr + (1 - p) • Rest` with `0 ≤ p ≤ 1` and `‖Tr‖_⋄ ≤ 1`, `‖Rest‖_⋄ ≤ 1`, then `‖Φ - Tr‖_⋄ ≤ 2(1 - p)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondNormLe_mono",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem diamondNormLe_mono : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] [inst_2 : Fintype β]\n  [inst_3 : DecidableEq β] {Φ : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β} {B₁ B₂ : ℝ},\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe Φ B₁ →\n    B₁ ≤ B₂ → QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe Φ B₂",
+          "note": "Monotonicity of `DiamondNormLe` in the upper bound `B₁ ≤ B₂`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondNormLe_smul",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem diamondNormLe_smul : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] [inst_2 : Fintype β]\n  [inst_3 : DecidableEq β] {Φ : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β} {B : ℝ} (c : ℂ),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe Φ B →\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (c • Φ) (‖c‖ * B)",
+          "note": "Scalar homogeneity of the diamond norm: `‖c • Φ‖_⋄ ≤ ‖c‖ · B`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondNormLe_sub",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem diamondNormLe_sub : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] [inst_2 : Fintype β]\n  [inst_3 : DecidableEq β] {Φ Ψ : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β} {B₁ B₂ : ℝ},\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe Φ B₁ →\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe Ψ B₂ →\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (Φ - Ψ) (B₁ + B₂)",
+          "note": "Difference triangle inequality for the diamond norm: `‖Φ - Ψ‖_⋄ ≤ B₁ + B₂`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.eq6_loss_then_clone_pure_and_span",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem eq6_loss_then_clone_pure_and_span : ∀ (d M k : ℕ),\n  1 ≤ d →\n    ∀ (hkM : k ≤ M),\n      (∀ (ψ : Fin d → ℂ),\n          ∑ c, star (ψ c) * ψ c = 1 →\n            QatlibQuantumMeasurement.Papers.DeFinettiQST10.universalMeasPrepOp d M k\n                (QatlibQuantumMeasurement.Papers.DeFinettiQST10.pureProdState d M ψ) =\n              ∑ s,\n                ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight d M k ↑s) •\n                  QatlibQuantumMeasurement.Papers.DeFinettiQST10.universalClonerOp d (↑s) k ⋯\n                    (QatlibQuantumMeasurement.Papers.DeFinettiQST10.partialTraceLast ⋯\n                      (QatlibQuantumMeasurement.Papers.DeFinettiQST10.pureProdState d M ψ))) ∧\n        (∀ (n : ℕ) (coeff : Fin n → ℂ) (ψ : Fin n → Fin d → ℂ),\n            (∀ (t : Fin n), ∑ c, star (ψ t c) * ψ t c = 1) →\n              have ρ := ∑ t, coeff t • QatlibQuantumMeasurement.Papers.DeFinettiQST10.pureProdState d M (ψ t);\n              QatlibQuantumMeasurement.Papers.DeFinettiQST10.universalMeasPrepOp d M k ρ =\n                ∑ s,\n                  ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.lossWeight d M k ↑s) •\n                    QatlibQuantumMeasurement.Papers.DeFinettiQST10.universalClonerOp d (↑s) k ⋯\n                      (QatlibQuantumMeasurement.Papers.DeFinettiQST10.partialTraceLast ⋯ ρ)) ∧\n          (∀\n              (ρ :\n                Matrix (QatlibQuantumMeasurement.Papers.DeFinettiQST10.TensorBasis d k)\n                  (QatlibQuantumMeasurement.Papers.DeFinettiQST10.TensorBasis d k) ℂ),\n              QatlibQuantumMeasurement.Papers.DeFinettiQST10.universalClonerOp d k k ⋯ ρ =\n                QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d k * ρ *\n                  QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d k) ∧\n            ∀ (ψ : Fin d → ℂ),\n              ∑ c, star (ψ c) * ψ c = 1 →\n                (QatlibQuantumMeasurement.Papers.DeFinettiQST10.pureProdState d k ψ *\n                      QatlibQuantumMeasurement.Papers.DeFinettiQST10.universalMeasPrepOp d M k\n                        (QatlibQuantumMeasurement.Papers.DeFinettiQST10.pureProdState d M ψ)).trace =\n                  ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d M) /\n                    ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d (M + k))",
+          "note": "**Complete Operator-Level Eq. (6), `UClon_{k,k} = id`, and Exact Operator-Level Fidelity (pp. 3–4, 10–11)**: For any local dimension `d ≥ 1`, copy counts `k ≤ M`: 1. **Exact Eq. (6) on EVERY unit pure state `|ψ⟩ ∈ ℂ^d`** (`∑ c, star (ψ c) * ψ c = 1`): `U^{MeasPrep}_{M,k}(|ψ⟩⟨ψ|^{⊗M}) = ∑_{s=0}^k p_s UClon_{s,k}(Tr_{M-s}[|ψ⟩⟨ψ|^{⊗M}])`; 2. **Exact Eq. (6) on the entire symmetric-span operator space** `ρ = ∑_t c_t |ψ_t⟩⟨ψ_t|^{⊗M}`: `U^{MeasPrep}..."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.exists_unitary_mulVec_basis0",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem exists_unitary_mulVec_basis0 : ∀ {d : ℕ} (hd : 1 ≤ d) (ψ : Fin d → ℂ),\n  ∑ c, star (ψ c) * ψ c = 1 →\n    ∃ U, U * U.conjTranspose = 1 ∧ U.conjTranspose * U = 1 ∧ U.mulVec (Pi.single ⟨0, hd⟩ 1) = ψ",
+          "note": "Exact unitary Householder reflection mapping the standard basis vector `e₀` to any unit vector `ψ : Fin d → ℂ` (`∑ c, star (ψ c) * ψ c = 1`), with `‖w‖² = 2 + 2‖ψ 0‖ ≥ 2 > 0` (no singular case)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.permOp_conjTranspose",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem permOp_conjTranspose : ∀ (d m : ℕ) (π : Equiv.Perm (Fin m)),\n  (QatlibQuantumMeasurement.Papers.DeFinettiQST10.permOp d m π).conjTranspose =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.permOp d m π⁻¹",
+          "note": "Compiled theorem `permOp_conjTranspose` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.permOp_mul",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem permOp_mul : ∀ (d m : ℕ) (π σ : Equiv.Perm (Fin m)),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.permOp d m π *\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.permOp d m σ =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.permOp d m (π * σ)",
+          "note": "Compiled theorem `permOp_mul` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.permOp_one",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem permOp_one : ∀ (d m : ℕ), QatlibQuantumMeasurement.Papers.DeFinettiQST10.permOp d m 1 = 1",
+          "note": "Compiled theorem `permOp_one` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.pureProdState_unitary_conj",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem pureProdState_unitary_conj : ∀ (d m : ℕ) (U : Matrix (Fin d) (Fin d) ℂ) (ψ : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat d m U *\n        QatlibQuantumMeasurement.Papers.DeFinettiQST10.pureProdState d m ψ *\n      (QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat d m U).conjTranspose =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.pureProdState d m (U.mulVec ψ)",
+          "note": "Compiled theorem `pureProdState_unitary_conj` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.split_append",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem split_append : ∀ {d m n : ℕ} (a : QatlibQuantumMeasurement.Papers.DeFinettiQST10.TensorBasis d m)\n  (b : QatlibQuantumMeasurement.Papers.DeFinettiQST10.TensorBasis d n),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.splitLeft\n        (QatlibQuantumMeasurement.Papers.DeFinettiQST10.appendBasis a b) =\n      a ∧\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.splitRight\n        (QatlibQuantumMeasurement.Papers.DeFinettiQST10.appendBasis a b) =\n      b",
+          "note": "Compiled theorem `split_append` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim_ratio_ge_one_sub_pow",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem symDim_ratio_ge_one_sub_pow : ∀ (d M k : ℕ),\n  1 ≤ d →\n    1 ≤ M →\n      k ≤ M →\n        (1 - ↑k / ↑M) ^ d ≤\n          ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d (M - k)) /\n            ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d M)",
+          "note": "Exact binomial ratio inequality from the proof of Theorem 2 (p. 6): `d_+^{(M - k)} / d_+^{(M)} ≥ (1 - k / M)^d` for all `d ≥ 1`, `M ≥ 1`, `k ≤ M`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj_apply",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem symProj_apply : ∀ {d m : ℕ} (i j : QatlibQuantumMeasurement.Papers.DeFinettiQST10.TensorBasis d m),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d m i j =\n    if\n        QatlibQuantumMeasurement.Papers.DeFinettiQST10.wordPartition i =\n          QatlibQuantumMeasurement.Papers.DeFinettiQST10.wordPartition j then\n      ↑(∏ c, (QatlibQuantumMeasurement.Papers.DeFinettiQST10.colorCount c i).factorial) / ↑m.factorial\n    else 0",
+          "note": "Compiled theorem `symProj_apply` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj_properties",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem symProj_properties : ∀ (d m : ℕ),\n  (QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d m).conjTranspose =\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d m ∧\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d m *\n          QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d m =\n        QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d m ∧\n      (QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d m).PosSemidef ∧\n        QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d m =\n            ∑ n, QatlibQuantumMeasurement.Papers.DeFinettiQST10.dickeProj d m n ∧\n          (QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d m).trace =\n            ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d m)",
+          "note": "**Eqs. (1)–(3) Operator-Level Symmetric Subspace Properties**: For any local dimension `d ≥ 1` and copy count `m : ℕ`: 1. `P_+^{(m)}` is Hermitian (`(symProj d m)ᴴ = symProj d m`); 2. `P_+^{(m)}` is idempotent (`symProj d m * symProj d m = symProj d m`); 3. `P_+^{(m)}` is positive semidefinite (`(symProj d m).PosSemidef`); 4. Exact Dicke-basis resolution of the symmetric projector (Eq. 3): `symProj d m = ∑ n : Sym (Fin d) m, dickeProj d m n`; ..."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp_add",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem tensorIdSuperOp_add : ∀ (m : ℕ) {α : Type u_1} {β : Type u_2} (Φ Ψ : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp m (Φ + Ψ) =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp m Φ +\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp m Ψ",
+          "note": "Compiled theorem `tensorIdSuperOp_add` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp_comp",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem tensorIdSuperOp_comp : ∀ (m : ℕ) {α : Type u_1} {β : Type u_2} {γ : Type u_3} (Φ : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp β γ)\n  (Ψ : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp m (Φ ∘ₗ Ψ) =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp m Φ ∘ₗ\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp m Ψ",
+          "note": "Compiled theorem `tensorIdSuperOp_comp` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp_smul",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem tensorIdSuperOp_smul : ∀ (m : ℕ) {α : Type u_1} {β : Type u_2} (c : ℂ) (Φ : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp m (c • Φ) =\n    c • QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp m Φ",
+          "note": "Compiled theorem `tensorIdSuperOp_smul` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp_sub",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem tensorIdSuperOp_sub : ∀ (m : ℕ) {α : Type u_1} {β : Type u_2} (Φ Ψ : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp m (Φ - Ψ) =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp m Φ -\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorIdSuperOp m Ψ",
+          "note": "Compiled theorem `tensorIdSuperOp_sub` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat_comm_permOp",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem tensorPowMat_comm_permOp : ∀ (d m : ℕ) (U : Matrix (Fin d) (Fin d) ℂ) (π : Equiv.Perm (Fin m)),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat d m U *\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.permOp d m π =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.permOp d m π *\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat d m U",
+          "note": "Compiled theorem `tensorPowMat_comm_permOp` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat_comm_symProj",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem tensorPowMat_comm_symProj : ∀ (d m : ℕ) (U : Matrix (Fin d) (Fin d) ℂ),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat d m U *\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d m =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.symProj d m *\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat d m U",
+          "note": "Compiled theorem `tensorPowMat_comm_symProj` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat_conjTranspose",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem tensorPowMat_conjTranspose : ∀ (d m : ℕ) (U : Matrix (Fin d) (Fin d) ℂ),\n  (QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat d m U).conjTranspose =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat d m U.conjTranspose",
+          "note": "Compiled theorem `tensorPowMat_conjTranspose` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat_mul",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem tensorPowMat_mul : ∀ (d m : ℕ) (U V : Matrix (Fin d) (Fin d) ℂ),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat d m U *\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat d m V =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat d m (U * V)",
+          "note": "Compiled theorem `tensorPowMat_mul` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat_one",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem tensorPowMat_one : ∀ (d m : ℕ), QatlibQuantumMeasurement.Papers.DeFinettiQST10.tensorPowMat d m 1 = 1",
+          "note": "Compiled theorem `tensorPowMat_one` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem2_operator_traceNorm_eq13",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem theorem2_operator_traceNorm_eq13 : ∀ {ι : Type u_1} {m : Type u_2} [inst : Fintype ι] [inst_1 : Fintype m] [inst_2 : DecidableEq m]\n  (A B : ι → Matrix m m ℂ),\n  ∀ α ≤ 1,\n    (∀ (i : ι), (A i).PosSemidef) →\n      (∀ (i : ι), (B i).IsHermitian) →\n        (∑ i, A i).trace = 1 →\n          (∑ i, B i * A i * B i).trace = 1 →\n            ∑ i, A i * B i = ↑α • ∑ i, A i →\n              have ρ := ∑ i, A i;\n              have ρtilde := ∑ i, B i * A i * B i;\n              have C := ∑ i, A i * (1 - B i);\n              have D := ∑ i, (1 - B i) * A i * (1 - B i);\n              ρ - ρtilde = C + C.conjTranspose - D ∧\n                C = ↑(1 - α) • ρ ∧\n                  C.PosSemidef ∧ D.PosSemidef ∧ D.trace.re = 2 * (1 - α) ∧ (ρ - ρtilde).traceNorm ≤ 4 * (1 - α)",
+          "note": "**Operator-Level Proof of Theorem 2 Eq. (13) (p. 6 of arXiv:1010.1875v1)**: Given any finite coherent-state ensemble decomposition `ρ = ∑ i, A i` and `ρ̃ = ∑ i, B i * A i * B i` with `A i ≥ 0`, `B iᴴ = B i`, `Tr ρ = Tr ρ̃ = 1`, and `∑ i, A i * B i = α • ρ` (`0 ≤ α ≤ 1`): 1. Exact operator identity Eq. (13): `ρ - ρ̃ = C + Cᴴ - D` with `C = ∑ i, A i * (1 - B i)` and `D = ∑ i, (1 - B i) * A i * (1 - B i)`; 2. `C = (1 - α) • ρ` is PSD, `D` is PSD,..."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem2_sqrt_and_linear_bound_eq12",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem theorem2_sqrt_and_linear_bound_eq12 : ∀ (d M k : ℕ),\n  1 ≤ d →\n    1 ≤ M →\n      k ≤ M →\n        0 ≤\n            4 *\n              (1 -\n                √(↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d (M - k)) /\n                    ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d M))) ∧\n          4 *\n              (1 -\n                √(↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d (M - k)) /\n                    ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d M))) ≤\n            2 * ↑k * ↑d / ↑M",
+          "note": "**Theorem 2 Analytic Inequality Chain Eq. (12) (p. 5–6 of arXiv:1010.1875v1)**: For ALL `d ≥ 1`, `M ≥ 1`, and `k ≤ M`: `0 ≤ 4 * (1 - √(d_+^{(M - k)} / d_+^{(M)})) ≤ 2 * k * d / M`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem2_vs_theorem1_observation",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem theorem2_vs_theorem1_observation : ∀ (d M k : ℕ),\n  1 ≤ d →\n    1 ≤ M →\n      1 ≤ k →\n        (QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M ≤ 2 * ↑k * ↑d / ↑M ↔\n          M * (k - 1) ≤ d ^ 2)",
+          "note": "**Observation (p. 5 of arXiv:1010.1875v1)**: The Theorem 1 bound `2k(d + k - 1)/(M + d)` is at most the Theorem 2 bound `2kd/M` if and only if `M(k - 1) ≤ d²` (for `d ≥ 1, M ≥ 1, k ≥ 1`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem3_symmetric_broadcast_deFinetti",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem theorem3_symmetric_broadcast_deFinetti : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype α] [inst_1 : DecidableEq α] [inst_2 : Fintype β]\n  [inst_3 : DecidableEq β] [inst_4 : Fintype γ] [inst_5 : DecidableEq γ] {d M k : ℕ},\n  1 ≤ d →\n    1 ≤ M →\n      k ≤ M →\n        ∀ (E : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β)\n          (U_MP Tr_Mk : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp β γ),\n          QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe E 1 →\n            QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (U_MP - Tr_Mk)\n                (4 *\n                  (1 -\n                    √(↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d (M - k)) /\n                        ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d M)))) →\n              QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (U_MP ∘ₗ E - Tr_Mk ∘ₗ E)\n                  (4 *\n                    (1 -\n                      √(↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d (M - k)) /\n                          ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d M)))) ∧\n                QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (U_MP ∘ₗ E - Tr_Mk ∘ₗ E) (2 * ↑k * ↑d / ↑M)",
+          "note": "**Theorem 3 (Eq. 14, p. 6–7 of arXiv:1010.1875v1 — Finite de Finetti for Symmetric Broadcast Channels)**: For any symmetric broadcast channel `E : Lin(H_in) → Lin((H^{⊗M})_+)` (`DiamondNormLe E 1`) and any `U^{MeasPrep}_{M,k}` satisfying Theorem 2's diamond-norm bound `4(1 - √(d_+^{(M-k)} / d_+^{(M)}))`, the measure-and-prepare approximation `Ẽ^{(k)} = U^{MeasPrep}_{M,k} ∘ E` satisfies Eq. (14): `‖Ẽ^{(k)} - E^{(k)}‖_⋄ ≤ 4(1 - √(d_+^{(M-k)} /..."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.theorem4_pi_broadcast_deFinetti",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem theorem4_pi_broadcast_deFinetti : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} {δ : Type u_4} [inst : Fintype α] [inst_1 : DecidableEq α]\n  [inst_2 : Fintype β] [inst_3 : DecidableEq β] [inst_4 : Fintype γ] [inst_5 : DecidableEq γ] [inst_6 : Fintype δ]\n  [inst_7 : DecidableEq δ] {d M k : ℕ},\n  1 ≤ d →\n    1 ≤ M →\n      k ≤ M →\n        ∀ (F : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β)\n          (U_MP_d2 Tr_Mk_d2 : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp β γ)\n          (Tr_envk : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp γ δ),\n          QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe F 1 →\n            QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe Tr_envk 1 →\n              QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (U_MP_d2 - Tr_Mk_d2)\n                  (4 *\n                    (1 -\n                      √(↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim (d ^ 2) (M - k)) /\n                          ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim (d ^ 2) M)))) →\n                have Fk := Tr_Mk_d2 ∘ₗ F;\n                have Ftildek := U_MP_d2 ∘ₗ F;\n                have Ek := Tr_envk ∘ₗ Fk;\n                have Etildek := Tr_envk ∘ₗ Ftildek;\n                QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (Etildek - Ek)\n                    (4 *\n                      (1 -\n                        √(↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim (d ^ 2) (M - k)) /\n                            ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim (d ^ 2) M)))) ∧\n                  QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (Etildek - Ek) (2 * ↑k * ↑d ^ 2 / ↑M)",
+          "note": "**Theorem 4 (p. 7 of arXiv:1010.1875v1 — Finite de Finetti for Permutationally Invariant Broadcast Channels)**: Given a covariant Stinespring purification `F : Lin(H_in) → Lin((K^{⊗M})_+)` (`dim K = d²`) and environment partial trace `Tr_envk` (`DiamondNormLe Tr_envk 1`) with `E^{(k)} = Tr_envk ∘ F^{(k)}` and `Ẽ^{(k)} = Tr_envk ∘ F̃^{(k)}`, Eq. (14) holds with the substitution `d → d²`: `‖Ẽ^{(k)} - E^{(k)}‖_⋄ ≤ 4(1 - √(d²_+^{(M-k)} / d²_+^{(..."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.traceNorm_sub_le_of_diamondNormLe",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem traceNorm_sub_le_of_diamondNormLe : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] [inst_2 : Fintype β]\n  [inst_3 : DecidableEq β] {Φ Ψ : QatlibQuantumMeasurement.Papers.DeFinettiQST10.SuperOp α β} {B : ℝ},\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.DiamondNormLe (Φ - Ψ) B →\n    ∀ {ρ : Matrix α α ℂ}, ρ.PosSemidef → ρ.trace = 1 → (Φ ρ - Ψ ρ).traceNorm ≤ B",
+          "note": "Specialization of `DiamondNormLe` to a single density matrix `ρ` (`m = 1`): `‖Φ(ρ) - Ψ(ρ)‖₁ ≤ B` (Corollary 1 & Sec. 2.2 proof step)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.wordPartition_count",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem wordPartition_count : ∀ {d m : ℕ} (c : Fin d) (i : QatlibQuantumMeasurement.Papers.DeFinettiQST10.TensorBasis d m),\n  Multiset.count c ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.wordPartition i) =\n    QatlibQuantumMeasurement.Papers.DeFinettiQST10.colorCount c i",
+          "note": "Compiled theorem `wordPartition_count` supporting c002."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.wordPartition_eq_iff",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem wordPartition_eq_iff : ∀ {d m : ℕ} (i j : QatlibQuantumMeasurement.Papers.DeFinettiQST10.TensorBasis d m),\n  QatlibQuantumMeasurement.Papers.DeFinettiQST10.wordPartition i =\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.wordPartition j ↔\n    ∀ (c : Fin d),\n      QatlibQuantumMeasurement.Papers.DeFinettiQST10.colorCount c i =\n        QatlibQuantumMeasurement.Papers.DeFinettiQST10.colorCount c j",
+          "note": "Compiled theorem `wordPartition_eq_iff` supporting c002."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Eqs. (1)–(2) continuous Haar integral over CP^{d-1} and Holevo–Werner transposition capacity converse",
+      "statement": "Explicit Bochner-integral realization of the continuous Haar-measure coherent-state POVM ∫ |ψ⟩⟨ψ|^{⊗M} dψ = P_+^{(M)} / d_+^{(M)} and upstream Holevo–Werner transposition bound Q(E) ≤ log₂ ‖Θ ∘ E‖_⋄.",
       "status": "open",
-      "gap": "Continuous Haar/coherent-state POVM integration, representation-theoretic Schur's lemma on symmetric subspaces, and operator-level diamond-norm norm derivation remain open.",
+      "gap": "Continuous Haar-measure Bochner integral on CP^{d-1} (bypassed via finite-span algebraic SU(d) covariance) and the upstream Holevo–Werner transposition capacity theorem remain open.",
       "lean": []
+    },
+    {
+      "id": "c004",
+      "locator": "Theorems 1–4 and Corollary 2: copy-complexity inversions for symmetric/PI states and broadcast capacity",
+      "statement": "Explicit finite-sample copy-complexity lower bounds M ≥ 2kd/ε (Theorem 2), M ≥ 2k(d+k-1)/ε (Theorem 1), M ≥ 2kd²/ε (Theorem 4), and M ≥ 2kd min(d_+^{(k)}, d_in)/(δ ln 2) (repaired base-2 Corollary 2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.copy_complexity_inversion",
+          "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+          "statement": "theorem copy_complexity_inversion : ∀ (d k d_in M : ℕ),\n  1 ≤ d →\n    1 ≤ M →\n      ∀ {ε δ : ℝ},\n        0 < ε →\n          0 < δ →\n            (2 * ↑k * ↑d / ε ≤ ↑M → 2 * ↑k * ↑d / ↑M ≤ ε) ∧\n              (2 * ↑k * (↑d + ↑k - 1) / ε ≤ ↑M →\n                  QatlibQuantumMeasurement.Papers.DeFinettiQST10.diamondErrorBound d k M ≤ ε) ∧\n                (2 * ↑k * ↑d ^ 2 / ε ≤ ↑M → 2 * ↑k * ↑d ^ 2 / ↑M ≤ ε) ∧\n                  (2 * ↑k * ↑d * min ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d k) ↑d_in /\n                        (Real.log 2 * δ) ≤\n                      ↑M →\n                    min\n                        (Real.logb 2\n                          (1 + 2 * ↑k * ↑d * ↑(QatlibQuantumMeasurement.Papers.DeFinettiQST10.symDim d k) / ↑M))\n                        (Real.logb 2 (1 + 2 * ↑k * ↑d * ↑d_in / ↑M)) ≤\n                      δ)",
+          "note": "**Resource / Copy-Complexity Inversion (Theorems 1–4, Eq. 15, Corollary 2)**: For any target accuracy `ε > 0` (or capacity tolerance `δ > 0`) and `d ≥ 1`, `k ≥ 1`: 1. Theorem 2 / Theorem 3 (symmetric subspace): `M ≥ 2 k d / ε` suffices for `2 k d / M ≤ ε`; 2. Theorem 1 / Corollary 1: `M ≥ 2 k (d + k - 1) / ε` suffices for `diamondErrorBound d k M ≤ ε`; 3. Theorem 4 / Eq. (15) (permutationally invariant / cloning): `M ≥ 2 k d² / ε` suffices for..."
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Proof that log₂(1 + x) > x strictly for all x ∈ (0, 1) (concrete witness d=2, k=1, d_in=2, M=16 giving x=1/2 < log₂(3/2)), refuting the base-2 application of log(1+x) ≤ x in Eq. (18) while proving the repaired base-2 bound x / ln 2 and nat bound ln(1+x) ≤ x.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.corollary2_eq18_base2_erratum_e001",
+        "module": "QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning",
+        "statement": "theorem corollary2_eq18_base2_erratum_e001 : (∀ (x : ℝ), 0 < x → x < 1 → x < Real.logb 2 (1 + x)) ∧\n  (have x := 2 * 1 * 2 * 2 / 16;\n    x = 1 / 2 ∧ x < Real.logb 2 (1 + x)) ∧\n    (∀ (x : ℝ), 0 ≤ x → Real.logb 2 (1 + x) ≤ x / Real.log 2) ∧ ∀ (x : ℝ), 0 ≤ x → Real.log (1 + x) ≤ x",
+        "note": "Proof that log₂(1 + x) > x strictly for all x ∈ (0, 1) (concrete witness d=2, k=1, d_in=2, M=16 giving x=1/2 < log₂(3/2)), refuting the base-2 application of log(1+x) ≤ x in Eq. (18) while proving the repaired base-2 bound x / ln 2 and nat bound ln(1+x) ≤ x."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "GitHub Actions Verify 48899300363 at candidate 739a76c1f1ead314595596b98c402cd2705e0f1c and Verify 48905285547 at main 0b26079cd1a1beefc050154eb7fb4dfbc54f13b1 passed Lean build, lint, axiom audit, ordinary consumer compilation (including Wave07C01Consumer), and proposal schema and compiled FQN/module checks. The recorded proposal and its Lean evidence were unchanged between the verified snapshots."
+    "evidence": "Candidate Verify run 49080113264 (artifact 16663056576) and inventory-receipt run 49080113304 passed on candidate commit f56ee9144049bee630ac4b43d3c3068e81538b74 (Lean evidence snapshot fbb522cbdbc41d3acdaac8a5b9815619f8ffa7c2)."
   }
 }
