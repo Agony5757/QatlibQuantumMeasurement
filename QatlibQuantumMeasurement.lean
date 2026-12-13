@@ -78,6 +78,7 @@ public import QatlibQuantumMeasurement.Papers.DarkPulsed19.PulsedProbeReadout
 public import QatlibQuantumMeasurement.Papers.DeBurgh08.PlatonicFisher
 public import QatlibQuantumMeasurement.Papers.DeBurgh08.TetraEffects
 public import QatlibQuantumMeasurement.Papers.DeFinettiQST10.FiniteDeFinetti
+public import QatlibQuantumMeasurement.Papers.DeFinettiQST10.ImprovedDeFinettiAndCloning
 public import QatlibQuantumMeasurement.Papers.DefPtrQST16.DeformedPointer
 public import QatlibQuantumMeasurement.Papers.DeltaQuench19.Postselection
 public import QatlibQuantumMeasurement.Papers.DerkaFinite97.AngularDesign
@@ -102,6 +103,7 @@ public import QatlibQuantumMeasurement.Papers.EntTradeoff24.EntanglementTradeoff
 public import QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock
 public import QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion
 public import QatlibQuantumMeasurement.Papers.ErrorProb10.ErrorProbability
+public import QatlibQuantumMeasurement.Papers.ErrorProb10.RayleighAndSixState
 public import QatlibQuantumMeasurement.Papers.ExcRing16.FockRingGram
 public import QatlibQuantumMeasurement.Papers.FastOptQST18.ProjectedLeastSquares
 public import QatlibQuantumMeasurement.Papers.FastSimple19.FastSimpleProjection
@@ -117,6 +119,7 @@ public import QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.TensorTrace
 public import QatlibQuantumMeasurement.Papers.FinitePureEst05.FiniteQuadrature
 public import QatlibQuantumMeasurement.Papers.FirstOrder10.FirstOrderAsymptotic
+public import QatlibQuantumMeasurement.Papers.FirstOrder10.LocalUnbiasedBounds
 public import QatlibQuantumMeasurement.Papers.FiveBases16.FiveBases
 public import QatlibQuantumMeasurement.Papers.FiveBasesPure14.PureStateBases
 public import QatlibQuantumMeasurement.Papers.FourDMin3P19.BandedTomography
@@ -147,7 +150,9 @@ public import QatlibQuantumMeasurement.Papers.HamProtocol21.QubitEvolution
 public import QatlibQuantumMeasurement.Papers.HamProtocol21.TwoRateChannel
 public import QatlibQuantumMeasurement.Papers.HanGuoWang22.Histogram
 public import QatlibQuantumMeasurement.Papers.HeraldedQST10.HeraldedMPS
+public import QatlibQuantumMeasurement.Papers.HeraldedQST10.ParentHamiltonianGap
 public import QatlibQuantumMeasurement.Papers.HighEffQST10.QNDTomography
+public import QatlibQuantumMeasurement.Papers.HighEffQST10.TwoQubitQNDProtocol
 public import QatlibQuantumMeasurement.Papers.HolevoQubit15.HolevoBound
 public import QatlibQuantumMeasurement.Papers.HomRecursion21.PatternScaling
 public import QatlibQuantumMeasurement.Papers.IncompLowRank15.PauliSettingKernel
@@ -358,6 +363,7 @@ public import QatlibQuantumMeasurement.Papers.Pepstomo25.GridContraction
 public import QatlibQuantumMeasurement.Papers.Pepstomo25.MeasurementDifference
 public import QatlibQuantumMeasurement.Papers.PereiraPure21.FirstPhase
 public import QatlibQuantumMeasurement.Papers.PetzMatrix17.LocalReconstruction
+public import QatlibQuantumMeasurement.Papers.PetzRuppert12.ComplementarySICOptimality
 public import QatlibQuantumMeasurement.Papers.PetzRuppert12.CovarianceDet
 public import QatlibQuantumMeasurement.Papers.PetzSmooth25.FiniteSmoothing
 public import QatlibQuantumMeasurement.Papers.PhaseDamp15.TimedObservations
@@ -481,7 +487,9 @@ public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
 public import QatlibQuantumMeasurement.Papers.TimeBin20.PointwiseDensity
 public import QatlibQuantumMeasurement.Papers.TimeDomain20.TimeDomainQST
 public import QatlibQuantumMeasurement.Papers.TomoPicture10.TomographicPicture
+public import QatlibQuantumMeasurement.Papers.Toth10.FidelityAndWitnesses
 public import QatlibQuantumMeasurement.Papers.Toth10.PauliCounts
+public import QatlibQuantumMeasurement.Papers.Toth10.PermutationalInvariance
 public import QatlibQuantumMeasurement.Papers.TransportQST25.Inversion
 public import QatlibQuantumMeasurement.Papers.TrustCV19.FockTailBounds
 public import QatlibQuantumMeasurement.Papers.TwoModeGauss08.TwoModeGaussian
@@ -512,6 +520,7 @@ public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.Marginal
 public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.PairMean
 public import QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryVariance
 public import QatlibQuantumMeasurement.Papers.Yamagata11.PauliFisher
+public import QatlibQuantumMeasurement.Papers.Yamagata11.QubitEfficiency
 public import QatlibQuantumMeasurement.Papers.YoshidaSIC22.COBTrace
 public import QatlibQuantumMeasurement.Papers.Yu21.SamePurity
 public import QatlibQuantumMeasurement.Papers.YueGeZheng16.QFIMDet
