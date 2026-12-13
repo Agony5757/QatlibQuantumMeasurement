@@ -15043,6 +15043,178 @@
     "statement": "theorem upperTriangular_diag_neumann : ∀ {N : ℕ} {A : Matrix (Fin N) (Fin N) ℂ},\n  QatlibQuantumMeasurement.Papers.DispPhoton09.IsUpperTriangular A →\n    (∀ (i : Fin N), A i i ≠ 0) →\n      A *\n          (QatlibQuantumMeasurement.Papers.DispPhoton09.diagRescale A *\n            ∑ k ∈ Finset.range N, (1 - A * QatlibQuantumMeasurement.Papers.DispPhoton09.diagRescale A) ^ k) =\n        1",
     "statement_sha256": "58cdccf46ff4c3ba9bd9e525f0f997ea8d9f14367643c0ccadd96817449b6d2d"
   },
+  "QatlibQuantumMeasurement.Papers.DistPLS26.distributed_pls_concentration_thm1_cor1_cor2": {
+    "file": "QatlibQuantumMeasurement/Papers/DistPLS26/DistributedPLS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS",
+    "note": "**Sec. III, Theorem 1 (Eq. 8), Corollaries 1–2 (Eqs. 9–10) & Scaling Regimes**:\nGiven the Matrix Bernstein operator-norm tail (Theorem 3, Eq. B2) applied with our proved\nparameters `R = d / N` and `σ² = 2^M d̃ / N`, together with Proposition 1 (`‖ρ - ρ̂‖₁ ≤ 4 r ‖ρ - L̂‖_∞`):\n1. **Theorem 1 (Eq. 8)**: for any `0 < ε ≤ 1` and `1 ≤ r`, the quadratic regime `ε / (4r) ≤ σ² / R`\n   holds automatically and the trace-norm tail satisfies\n   `P[‖ρ - ρ̂‖₁ ≥ ε] ≤ d * exp(- 3 ε² N / (128 * 2^M * r² * d̃))`;\n2. **Corollary 1 (Eq. 9)**: for `0 < δ < 1` and `N ≥ (128 * 2^M * r² * d̃ / 3) * log(d / δ)`,\n   setting `ε₀ = √((128 * 2^M * r² * d̃ / (3 N)) * log(d / δ))` gives `ε₀ ≤ 1` and failure\n   probability at most `δ`;\n3. **Corollary 2 (Eq. 10)**: for `0 < ε ≤ 1` and `0 < δ < 1`, any\n   `N ≥ (128 * 2^M * r² * d̃ / (3 ε²)) * log(d / δ)` yields `d * exp(- 3 ε² N / (128 * 2^M * r² * d̃)) ≤ δ`;\n4. **Effective dimension & extreme regimes (pp. 5, 16)**: `d̃ ≤ d`, for `M = 1` we have\n   `2^1 d̃ = 2 d₀ - 1`, and for local Pauli tomography (`∀ j, d_j = 2`) we have `2^M d̃ = 3^M`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DistPLS26"
+      }
+    ],
+    "statement": "theorem distributed_pls_concentration_thm1_cor1_cor2 : ∀ {M : ℕ},\n  1 ≤ M →\n    ∀ {d : Fin M → ℕ},\n      (∀ (j : Fin M), 2 ≤ d j) →\n        ∀ {N r : ℕ},\n          1 ≤ N →\n            1 ≤ r →\n              ∀ (tailOp tailTr : ℝ → ℝ),\n                (∀ (t : ℝ), 0 < t → tailTr (4 * ↑r * t) ≤ tailOp t) →\n                  (∀ (t : ℝ),\n                      0 < t →\n                        t ≤\n                            2 ^ M * QatlibQuantumMeasurement.Papers.DistPLS26.effDim d / ↑N /\n                              (↑(QatlibQuantumMeasurement.Papers.DistPLS26.totalDim d) / ↑N) →\n                          tailOp t ≤\n                            ↑(QatlibQuantumMeasurement.Papers.DistPLS26.totalDim d) *\n                              Real.exp\n                                (-3 * t ^ 2 /\n                                  (8 * (2 ^ M * QatlibQuantumMeasurement.Papers.DistPLS26.effDim d / ↑N)))) →\n                    (∀ (ε : ℝ),\n                        0 < ε →\n                          ε ≤ 1 →\n                            tailTr ε ≤\n                              ↑(QatlibQuantumMeasurement.Papers.DistPLS26.totalDim d) *\n                                Real.exp\n                                  (-3 * ε ^ 2 * ↑N /\n                                    (128 * 2 ^ M * ↑r ^ 2 * QatlibQuantumMeasurement.Papers.DistPLS26.effDim d))) ∧\n                      (∀ (δ : ℝ),\n                          0 < δ →\n                            δ < 1 →\n                              128 * 2 ^ M * ↑r ^ 2 * QatlibQuantumMeasurement.Papers.DistPLS26.effDim d / 3 *\n                                    Real.log (↑(QatlibQuantumMeasurement.Papers.DistPLS26.totalDim d) / δ) ≤\n                                  ↑N →\n                                have ε0 :=\n                                  √(128 * 2 ^ M * ↑r ^ 2 * QatlibQuantumMeasurement.Papers.DistPLS26.effDim d /\n                                        (3 * ↑N) *\n                                      Real.log (↑(QatlibQuantumMeasurement.Papers.DistPLS26.totalDim d) / δ));\n                                ε0 ≤ 1 ∧ tailTr ε0 ≤ δ) ∧\n                        (∀ (ε δ : ℝ),\n                            0 < ε →\n                              ε ≤ 1 →\n                                0 < δ →\n                                  δ < 1 →\n                                    128 * 2 ^ M * ↑r ^ 2 * QatlibQuantumMeasurement.Papers.DistPLS26.effDim d /\n                                            (3 * ε ^ 2) *\n                                          Real.log (↑(QatlibQuantumMeasurement.Papers.DistPLS26.totalDim d) / δ) ≤\n                                        ↑N →\n                                      tailTr ε ≤ δ) ∧\n                          QatlibQuantumMeasurement.Papers.DistPLS26.effDim d ≤\n                              ↑(QatlibQuantumMeasurement.Papers.DistPLS26.totalDim d) ∧\n                            ((∀ (j : Fin M), d j = 2) →\n                              2 ^ M * QatlibQuantumMeasurement.Papers.DistPLS26.effDim d = 3 ^ M)",
+    "statement_sha256": "25208d88768fbb522f9a0282ad3192399ef398cc37051c06d70285fab42dd02f"
+  },
+  "QatlibQuantumMeasurement.Papers.DistPLS26.erratum_e001_thm2_negativity_partial_transpose_counterexample": {
+    "file": "QatlibQuantumMeasurement/Papers/DistPLS26/DistributedPLS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS",
+    "note": "**Confirmed Major Erratum `e001` (Sec. IV, Theorem 2, Eqs. 12–14, p. 6)**:\nTheorem 2 claims that partial transpose preserves the trace norm and concludes\n`|N(ρ) - N(ρ̂)| ≤ ε / 2` whenever `‖ρ - ρ̂‖₁ ≤ ε`. Both claims are false for every local\ndimension `d ≥ 3`: for the maximally entangled state `ρ_d = |Φ_d⟩⟨Φ_d|` and the decohered\ndiagonal state `σ_d = (1/d) ∑_i |i, i⟩⟨i, i|` on `ℂ^d ⊗ ℂ^d`,\n- `‖ρ_d - σ_d‖₁ = 2 (1 - 1 / d)`,\n- `‖(ρ_d - σ_d)^{T_B}‖₁ = d - 1 ≠ 2 (1 - 1 / d)` (partial transpose does NOT preserve trace norm),\n- `N(ρ_d) = (d - 1) / 2` and `N(σ_d) = 0`,\n- `|N(ρ_d) - N(σ_d)| = (d - 1) / 2 > 1 - 1 / d = ‖ρ_d - σ_d‖₁ / 2`.\nIn particular, at `d = 3` (two qutrits): `‖ρ₃ - σ₃‖₁ = 4/3`, `‖(ρ₃ - σ₃)^{T_B}‖₁ = 2 ≠ 4/3`,\nand `|N(ρ₃) - N(σ₃)| = 1 > 2/3`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DistPLS26",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_thm2_negativity_partial_transpose_counterexample : ∀ {d : ℕ},\n  3 ≤ d →\n    have φ := fun p => if p.1 = p.2 then ↑(1 / √↑d) else 0;\n    have ρ := QatlibQuantumMeasurement.Papers.DistPLS26.rankOne φ;\n    have σ := Matrix.diagonal fun p => if p.1 = p.2 then ↑(1 / ↑d) else 0;\n    QatlibQuantumMeasurement.Papers.DistPLS26.IsDensityMatrix ρ ∧\n      QatlibQuantumMeasurement.Papers.DistPLS26.IsDensityMatrix σ ∧\n        (ρ - σ).traceNorm = 2 * (1 - 1 / ↑d) ∧\n          (QatlibQuantumMeasurement.Papers.DistPLS26.partialTransposeB (ρ - σ)).traceNorm = ↑d - 1 ∧\n            (QatlibQuantumMeasurement.Papers.DistPLS26.partialTransposeB (ρ - σ)).traceNorm ≠ (ρ - σ).traceNorm ∧\n              QatlibQuantumMeasurement.Papers.DistPLS26.negativity ρ = (↑d - 1) / 2 ∧\n                QatlibQuantumMeasurement.Papers.DistPLS26.negativity σ = 0 ∧\n                  (ρ - σ).traceNorm / 2 <\n                    |QatlibQuantumMeasurement.Papers.DistPLS26.negativity ρ -\n                        QatlibQuantumMeasurement.Papers.DistPLS26.negativity σ|",
+    "statement_sha256": "36007b89782ecdfec0e1260f59df6de9560c34005ba5fac727f8c6adc76de49f"
+  },
+  "QatlibQuantumMeasurement.Papers.DistPLS26.erratum_e002_eq6_missing_outer_parentheses": {
+    "file": "QatlibQuantumMeasurement/Papers/DistPLS26/DistributedPLS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS",
+    "note": "**Confirmed Erratum `e002` (Sec. II, Eq. 6, p. 4)**:\nEq. (6) omits outer parentheses around `(d_j + 1)`, printing `(d_j + 1)|v⟩⟨v| - I_j/(d_j + 1)`\ninstead of `(d_j + 1)(|v⟩⟨v| - I_j/(d_j + 1)) = (d_j + 1)|v⟩⟨v| - I_j` (Eq. A13 / B5).\nFor a single qubit (`d = 2`) with `v = ![1, 0]`, the misprinted snapshot has trace `7/3 ≠ 1`,\nwhereas the corrected Eq. (A13)/(B5) snapshot has trace `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DistPLS26",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_eq6_missing_outer_parentheses : have v := ![1, 0];\nhave misprinted := 3 • QatlibQuantumMeasurement.Papers.DistPLS26.rankOne v - (1 / 3) • 1;\nhave corrected := 3 • QatlibQuantumMeasurement.Papers.DistPLS26.rankOne v - 1;\nmisprinted.trace = 7 / 3 ∧ misprinted.trace ≠ 1 ∧ corrected.trace = 1",
+    "statement_sha256": "f15dd4c56571732a44e4c9537337db854fadbc75224c9dd8c15ef6c29a9d43e6"
+  },
+  "QatlibQuantumMeasurement.Papers.DistPLS26.erratum_e003_eqB14_entangled_second_moment_counterexample": {
+    "file": "QatlibQuantumMeasurement/Papers/DistPLS26/DistributedPLS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS",
+    "note": "**Confirmed Erratum `e003` (App. B, Eq. B14, p. 15)**:\nEq. (B14) writes the second moment as a product of single-node marginals\n`E[X_k²] = ⊗_j [(d_j - 1)(I_j + ρ_j) + I_j]`, which ignores correlations between nodes.\nFor two qubits (`M = 2, d = ![2, 2]`) in the maximally entangled Bell state\n`|Φ⁺⟩ = (|00⟩ + |11⟩)/√2` (whose marginals are `ρ₁ = ρ₂ = (1/2) I₂`), the exact second-moment\nsubset formula yields `E[X_k²] = ρ + 6 I₄` with `⟨Φ⁺ | E[X_k²] | Φ⁺⟩ = 7`, whereas Eq. (B14)'s\nproduct-of-marginals RHS equals `(25/4) I₄` with `⟨Φ⁺ | RHS | Φ⁺⟩ = 25/4 ≠ 7`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DistPLS26",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e003_eqB14_entangled_second_moment_counterexample : let d := fun x => 2;\nhave bell := fun x => if x 0 = x 1 then ↑(1 / √2) else 0;\nhave ρ := QatlibQuantumMeasurement.Papers.DistPLS26.rankOne bell;\nhave exactSecondMoment :=\n  ∑ S, ↑((∏ j ∈ S, (↑(d j) - 1)) * ∏ j ∈ Sᶜ, ↑(d j)) • QatlibQuantumMeasurement.Papers.DistPLS26.partialTraceEmbed S ρ;\nhave marginal := ↑(1 / 2) • 1;\nhave paperB14RHS := QatlibQuantumMeasurement.Papers.DistPLS26.tensorProd fun j => ↑(↑(d j) - 1) • (1 + marginal) + 1;\nQatlibQuantumMeasurement.Papers.DistPLS26.IsDensityMatrix ρ ∧\n  star bell ⬝ᵥ exactSecondMoment.mulVec bell = 7 ∧\n    star bell ⬝ᵥ paperB14RHS.mulVec bell = ↑(25 / 4) ∧ exactSecondMoment ≠ paperB14RHS",
+    "statement_sha256": "081cd6e9a44d0561b20c5b11ff95da38888e2e4d6d6a25bf6bda2d1d2ea4f92f"
+  },
+  "QatlibQuantumMeasurement.Papers.DistPLS26.erratum_e004_eqB9_min_eigenvalue_counterexample": {
+    "file": "QatlibQuantumMeasurement/Papers/DistPLS26/DistributedPLS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS",
+    "note": "**Confirmed Erratum `e004` (App. B, Eqs. B9–B10, p. 15)**:\nEqs. (B9)–(B10) assert `⟨ψ | A_j | ψ⟩ ≥ -2/N` (i.e. `λ_min ≥ -2/N`) for `A_j = (X_k - ρ)/N`.\nAlready on two qubits (`M = 2, d = fun _ => 2`), with outcome vectors `v₁ = v₂ = |0⟩` and state\n`|ψ⟩ = |0⟩ ⊗ |1⟩`, `X_k |ψ⟩ = -2 |ψ⟩` so for `ρ = |ψ⟩⟨ψ|` we obtain\n`⟨ψ | (X_k - ρ)/N | ψ⟩ = -3 / N < -2 / N` (for every `N ≥ 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "DistPLS26",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem erratum_e004_eqB9_min_eigenvalue_counterexample : ∀ {N : ℕ},\n  1 ≤ N →\n    let d := fun x => 2;\n    let m := fun x => 1;\n    have v := fun x x_1 => ![1, 0];\n    have k0 := fun x => 0;\n    have ψ := fun x => if x 0 = 0 ∧ x 1 = 1 then 1 else 0;\n    have ρ := QatlibQuantumMeasurement.Papers.DistPLS26.rankOne ψ;\n    QatlibQuantumMeasurement.Papers.DistPLS26.IsDensityMatrix ρ ∧\n      star ψ ⬝ᵥ ((1 / ↑N) • (QatlibQuantumMeasurement.Papers.DistPLS26.lsSnapshot v k0 - ρ)).mulVec ψ = ↑(-3 / ↑N) ∧\n        -3 / ↑N < -2 / ↑N",
+    "statement_sha256": "6de646532f73d3ea50c4d620d4ad3f466e0fa8130262d60b7b3c099f28572922"
+  },
+  "QatlibQuantumMeasurement.Papers.DistPLS26.negativity_lip_repaired_thm2": {
+    "file": "QatlibQuantumMeasurement/Papers/DistPLS26/DistributedPLS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS",
+    "note": "**Repaired Sec. IV, Theorem 2 & Eq. (14): Certified Negativity Error Bound**:\nFor any two bipartite matrices `ρ, σ` on `ℂ^{d_A} ⊗ ℂ^{d_B}`,\n1. `|N(ρ) - N(σ)| ≤ (1/2) ‖(ρ - σ)^{T_B}‖₁` (exact reverse triangle inequality, Eq. 13);\n2. **Repaired Theorem 2**: `|N(ρ) - N(σ)| ≤ (min(d_A, d_B) / 2) ‖ρ - σ‖₁` (fixing the missing\n   `min(d_A, d_B)` factor in Eq. 12);\n3. **Repaired Eq. (14)**: whenever `‖ρ - ρ̂‖₁² ≤ (128 * 2^M * r² * d̃ / (3 N)) log(d / δ)`,\n   `|N(ρ) - N(ρ̂)|² ≤ (min(d_A, d_B))² * (32 * r² * 2^M * d̃ / (3 N)) log(d / δ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DistPLS26"
+      }
+    ],
+    "statement": "theorem negativity_lip_repaired_thm2 : ∀ {dA dB : ℕ} (ρ σ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n  |QatlibQuantumMeasurement.Papers.DistPLS26.negativity ρ - QatlibQuantumMeasurement.Papers.DistPLS26.negativity σ| ≤\n      1 / 2 * (QatlibQuantumMeasurement.Papers.DistPLS26.partialTransposeB (ρ - σ)).traceNorm ∧\n    |QatlibQuantumMeasurement.Papers.DistPLS26.negativity ρ - QatlibQuantumMeasurement.Papers.DistPLS26.negativity σ| ≤\n        min ↑dA ↑dB / 2 * (ρ - σ).traceNorm ∧\n      ∀ {B : ℝ},\n        (ρ - σ).traceNorm ^ 2 ≤ B →\n          |QatlibQuantumMeasurement.Papers.DistPLS26.negativity ρ -\n                  QatlibQuantumMeasurement.Papers.DistPLS26.negativity σ| ^\n              2 ≤\n            min ↑dA ↑dB ^ 2 / 4 * B",
+    "statement_sha256": "58a5a7c96832249bb268589eb4780d48a8b56bb475c6d1b24ed5b3cb6dff3133"
+  },
+  "QatlibQuantumMeasurement.Papers.DistPLS26.node_two_design_ls_estimator_eq3_eq6_appA": {
+    "file": "QatlibQuantumMeasurement/Papers/DistPLS26/DistributedPLS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS",
+    "note": "**Sec. II (Eqs. 3–6) & Appendix A (Eqs. A1–A13): Node 2-Design POVM, Channel Inverse,\nClosed-Form LS Estimator, Unique Global Optimality & Exact Unbiasedness**:\nFor any `M` nodes with local projective 2-designs `v j`:\n1. Every POVM element `nodePOVM v k` is PSD and `∑_k nodePOVM v k = 1` (Eq. 3);\n2. Single-node inverse (Eq. A1): `(M_j† M_j) ∘ (M_j† M_j)⁻¹ = id`;\n3. Multi-node channel inverse (Eqs. A6–A10): `(M† M) ∘ lsInverseOp = id` and\n   `lsInverseOp ∘ (M† M) = id` on ALL matrices (including arbitrary entangled states);\n4. Closed-form LS estimator (Eqs. A11–A13, fixed Eq. 6): `lsInverseOp (M† f) = lsEstimator v f`,\n   which is Hermitian with trace `∑_k f_k`, and for every Hermitian `X` satisfies the exact\n   Pythagorean LS decomposition `∑_k ‖f_k - M(X)_k‖² = ∑_k ‖f_k - M(L̂)_k‖² + ∑_k ‖M(X - L̂)_k‖²`\n   (uniquely minimizing Eq. 5);\n5. Exact unbiasedness (App. B, p. 14): `∑_k M(ρ)_k • lsSnapshot v k = ρ` for every matrix `ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DistPLS26"
+      }
+    ],
+    "statement": "theorem node_two_design_ls_estimator_eq3_eq6_appA : ∀ {M : ℕ} {d m : Fin M → ℕ} (v : (j : Fin M) → Fin (m j) → Fin (d j) → ℂ),\n  (∀ (j : Fin M), QatlibQuantumMeasurement.Papers.DistPLS26.IsProjectiveTwoDesign (v j)) →\n    (∀ (k : QatlibQuantumMeasurement.Papers.DistPLS26.TupleIdx m),\n        (QatlibQuantumMeasurement.Papers.DistPLS26.nodePOVM v k).PosSemidef) ∧\n      ∑ k, QatlibQuantumMeasurement.Papers.DistPLS26.nodePOVM v k = 1 ∧\n        (∀ (j : Fin M) (X : Matrix (Fin (d j)) (Fin (d j)) ℂ),\n            (↑(d j) / ↑(m j)) ^ 2 •\n                ∑ kj,\n                  (QatlibQuantumMeasurement.Papers.DistPLS26.rankOne (v j kj) *\n                        (↑(m j) / ↑(d j)) • ((↑(d j) + 1) • X - X.trace • 1)).trace •\n                    QatlibQuantumMeasurement.Papers.DistPLS26.rankOne (v j kj) =\n              X) ∧\n          (∀\n              (Y :\n                Matrix (QatlibQuantumMeasurement.Papers.DistPLS26.TupleIdx d)\n                  (QatlibQuantumMeasurement.Papers.DistPLS26.TupleIdx d) ℂ),\n              QatlibQuantumMeasurement.Papers.DistPLS26.measAdj v\n                  (QatlibQuantumMeasurement.Papers.DistPLS26.measMap v\n                    (QatlibQuantumMeasurement.Papers.DistPLS26.lsInverseOp d m Y)) =\n                Y) ∧\n            (∀\n                (X :\n                  Matrix (QatlibQuantumMeasurement.Papers.DistPLS26.TupleIdx d)\n                    (QatlibQuantumMeasurement.Papers.DistPLS26.TupleIdx d) ℂ),\n                QatlibQuantumMeasurement.Papers.DistPLS26.lsInverseOp d m\n                    (QatlibQuantumMeasurement.Papers.DistPLS26.measAdj v\n                      (QatlibQuantumMeasurement.Papers.DistPLS26.measMap v X)) =\n                  X) ∧\n              (∀ (f : QatlibQuantumMeasurement.Papers.DistPLS26.TupleIdx m → ℝ),\n                  QatlibQuantumMeasurement.Papers.DistPLS26.lsInverseOp d m\n                        (QatlibQuantumMeasurement.Papers.DistPLS26.measAdj v fun k => ↑(f k)) =\n                      QatlibQuantumMeasurement.Papers.DistPLS26.lsEstimator v f ∧\n                    (QatlibQuantumMeasurement.Papers.DistPLS26.lsEstimator v f).IsHermitian ∧\n                      (QatlibQuantumMeasurement.Papers.DistPLS26.lsEstimator v f).trace = ↑(∑ k, f k) ∧\n                        ∀\n                          (X :\n                            Matrix (QatlibQuantumMeasurement.Papers.DistPLS26.TupleIdx d)\n                              (QatlibQuantumMeasurement.Papers.DistPLS26.TupleIdx d) ℂ),\n                          X.IsHermitian →\n                            ∑ k, ‖↑(f k) - QatlibQuantumMeasurement.Papers.DistPLS26.measMap v X k‖ ^ 2 =\n                              ∑ k,\n                                  ‖↑(f k) -\n                                        QatlibQuantumMeasurement.Papers.DistPLS26.measMap v\n                                          (QatlibQuantumMeasurement.Papers.DistPLS26.lsEstimator v f) k‖ ^\n                                    2 +\n                                ∑ k,\n                                  ‖QatlibQuantumMeasurement.Papers.DistPLS26.measMap v\n                                        (X - QatlibQuantumMeasurement.Papers.DistPLS26.lsEstimator v f) k‖ ^\n                                    2) ∧\n                ∀\n                  (ρ :\n                    Matrix (QatlibQuantumMeasurement.Papers.DistPLS26.TupleIdx d)\n                      (QatlibQuantumMeasurement.Papers.DistPLS26.TupleIdx d) ℂ),\n                  ∑ k,\n                      QatlibQuantumMeasurement.Papers.DistPLS26.measMap v ρ k •\n                        QatlibQuantumMeasurement.Papers.DistPLS26.lsSnapshot v k =\n                    ρ",
+    "statement_sha256": "e1c5e4bd237d747cf57a8f5d438fc345e91a79388d8ba3cb3d754ad8a4881e05"
+  },
+  "QatlibQuantumMeasurement.Papers.DistPLS26.noisyGHZ_density_and_rank8_appD": {
+    "file": "QatlibQuantumMeasurement/Papers/DistPLS26/DistributedPLS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS",
+    "note": "**Appendix D (Eqs. D1–D3, p. 19): Validity & Exact Rank 8 of the Noisy Distributed GHZ State**:\nFor any `K = 2^(n - 2) ≥ 2` (i.e. `n ≥ 3` qubits) and depolarizing noise `0 < λ < 1`, the noisy\ndistributed GHZ state `noisyGHZ K hK lam` is a valid density matrix (`PosSemidef`, `trace = 1`)\nwhose exact rank is `8`. (At `n = 2`, `K = 1`, the two states `|0^{⊗0}⟩ = |1^{⊗0}⟩` coincide and\nthe noisy 2-qubit Bell state has rank `4`.)",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "DistPLS26"
+      }
+    ],
+    "statement": "theorem noisyGHZ_density_and_rank8_appD : ∀ {K : ℕ} (hK : 2 ≤ K) {lam : ℝ},\n  0 < lam →\n    lam < 1 →\n      QatlibQuantumMeasurement.Papers.DistPLS26.IsDensityMatrix\n          (QatlibQuantumMeasurement.Papers.DistPLS26.noisyGHZ K hK lam) ∧\n        Module.finrank ℂ ↥(QatlibQuantumMeasurement.Papers.DistPLS26.noisyGHZ K hK lam).mulVecLin.range = 8",
+    "statement_sha256": "9816c1707239752c945f3ad6ba07955bbd8b254c591c9735709a6a6728ded2f2"
+  },
+  "QatlibQuantumMeasurement.Papers.DistPLS26.partialTransposeB_traceNorm_le": {
+    "file": "QatlibQuantumMeasurement/Papers/DistPLS26/DistributedPLS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS",
+    "note": "**Sharp Partial-Transpose Trace-Norm Bound (`‖(id_A ⊗ T_B)‖_{1→1} ≤ min(d_A, d_B)`)**:\nFor every bipartite matrix `X` on `ℂ^{d_A} ⊗ ℂ^{d_B}`,\n`‖X^{T_B}‖₁ ≤ min(d_A, d_B) * ‖X‖₁`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DistPLS26"
+      }
+    ],
+    "statement": "theorem partialTransposeB_traceNorm_le : ∀ {dA dB : ℕ} (X : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n  (QatlibQuantumMeasurement.Papers.DistPLS26.partialTransposeB X).traceNorm ≤ min ↑dA ↑dB * X.traceNorm",
+    "statement_sha256": "282a8e1411f136bdaa29f14df27797fed04c90f48bcf6704fd21557cdd158505"
+  },
+  "QatlibQuantumMeasurement.Papers.DistPLS26.pls_projection_traceNorm_le_four_r_opNorm_prop1": {
+    "file": "QatlibQuantumMeasurement/Papers/DistPLS26/DistributedPLS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS",
+    "note": "**Appendix B, Proposition 1 (Eq. B20, Guță et al. [25])**:\nFor any density matrix `ρ`, Hermitian LS estimator `L`, Hilbert–Schmidt projection `ρ̂` of `L`\nonto the set of density matrices, and `r : ℕ` with `rank(ρ) ≤ r` or `rank(ρ̂) ≤ r`,\n`‖ρ - ρ̂‖₁ ≤ 4 r ‖ρ - L‖_∞`.\n(Also proves that any global minimizer of Hilbert–Schmidt squared distance over density matrices\nsatisfies `IsHSProjection ρ̂ L`.)",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DistPLS26"
+      }
+    ],
+    "statement": "theorem pls_projection_traceNorm_le_four_r_opNorm_prop1 : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (ρ ρHat L : Matrix α α ℂ),\n  QatlibQuantumMeasurement.Papers.DistPLS26.IsDensityMatrix ρ →\n    L.IsHermitian →\n      QatlibQuantumMeasurement.Papers.DistPLS26.IsHSProjection ρHat L →\n        ∀ {r : ℕ},\n          Module.finrank ℂ ↥ρ.mulVecLin.range ≤ r ∨ Module.finrank ℂ ↥ρHat.mulVecLin.range ≤ r →\n            (ρ - ρHat).traceNorm ≤ 4 * ↑r * ‖ρ - L‖",
+    "statement_sha256": "1f9996d7529a7e916edce26a6db0d8c2edcc0a48b457bd4822c70c3cb9515c6c"
+  },
+  "QatlibQuantumMeasurement.Papers.DistPLS26.single_shot_operator_norm_and_second_moment_eqB6_eqB18": {
+    "file": "QatlibQuantumMeasurement/Papers/DistPLS26/DistributedPLS.lean",
+    "module": "QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS",
+    "note": "**Appendix B (Eqs. B4–B18): Operator-Norm Bound `R = d / N`, Exact Entangled Second-Moment\nIdentity & Repaired Variance Bound `σ² = 2^M d̃ / N`**:\nFor any `M ≥ 1` nodes with `d_j ≥ 2`, projective 2-designs `v`, any (possibly entangled) density\nmatrix `ρ`, and sample size `N ≥ 1`:\n1. Single-shot operator-norm bound (repaired Eqs. B6–B11):\n   `‖(ρ - X_k) / N‖_∞ ≤ d / N = R`;\n2. Exact entangled second-moment formula (repaired Eq. B14):\n   `E[X_k²] = ∑_{S ⊆ [M]} (∏_{j∈S} (d_j - 1))(∏_{j∉S} d_j) (ρ_S ⊗ I_{Sᶜ})`;\n3. Exact product identity `2^M d̃ = ∏_j (2 d_j - 1)` and variance bound (Eqs. B12–B18):\n   `‖(E[X_k²] - ρ²) / N‖_∞ ≤ 2^M d̃ / N = σ²`;\n4. Bernstein regime ratio `σ² / R = ∏_j (2 - 1 / d_j) ≥ (3 / 2)^M ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DistPLS26"
+      }
+    ],
+    "statement": "theorem single_shot_operator_norm_and_second_moment_eqB6_eqB18 : ∀ {M : ℕ},\n  1 ≤ M →\n    ∀ {d m : Fin M → ℕ},\n      (∀ (j : Fin M), 2 ≤ d j) →\n        ∀ (v : (j : Fin M) → Fin (m j) → Fin (d j) → ℂ),\n          (∀ (j : Fin M), QatlibQuantumMeasurement.Papers.DistPLS26.IsProjectiveTwoDesign (v j)) →\n            ∀\n              (ρ :\n                Matrix (QatlibQuantumMeasurement.Papers.DistPLS26.TupleIdx d)\n                  (QatlibQuantumMeasurement.Papers.DistPLS26.TupleIdx d) ℂ),\n              QatlibQuantumMeasurement.Papers.DistPLS26.IsDensityMatrix ρ →\n                ∀ {N : ℕ},\n                  1 ≤ N →\n                    (∀ (k : QatlibQuantumMeasurement.Papers.DistPLS26.TupleIdx m),\n                        ‖(1 / ↑N) • (ρ - QatlibQuantumMeasurement.Papers.DistPLS26.lsSnapshot v k)‖ ≤\n                          ↑(QatlibQuantumMeasurement.Papers.DistPLS26.totalDim d) / ↑N) ∧\n                      ∑ k,\n                            QatlibQuantumMeasurement.Papers.DistPLS26.measMap v ρ k •\n                              (QatlibQuantumMeasurement.Papers.DistPLS26.lsSnapshot v k *\n                                QatlibQuantumMeasurement.Papers.DistPLS26.lsSnapshot v k) =\n                          ∑ S,\n                            ↑((∏ j ∈ S, (↑(d j) - 1)) * ∏ j ∈ Sᶜ, ↑(d j)) •\n                              QatlibQuantumMeasurement.Papers.DistPLS26.partialTraceEmbed S ρ ∧\n                        2 ^ M * QatlibQuantumMeasurement.Papers.DistPLS26.effDim d = ∏ j, (2 * ↑(d j) - 1) ∧\n                          ‖(1 / ↑N) •\n                                  (∑ k,\n                                      QatlibQuantumMeasurement.Papers.DistPLS26.measMap v ρ k •\n                                        (QatlibQuantumMeasurement.Papers.DistPLS26.lsSnapshot v k *\n                                          QatlibQuantumMeasurement.Papers.DistPLS26.lsSnapshot v k) -\n                                    ρ * ρ)‖ ≤\n                              2 ^ M * QatlibQuantumMeasurement.Papers.DistPLS26.effDim d / ↑N ∧\n                            2 ^ M * QatlibQuantumMeasurement.Papers.DistPLS26.effDim d / ↑N /\n                                  (↑(QatlibQuantumMeasurement.Papers.DistPLS26.totalDim d) / ↑N) =\n                                ∏ j, (2 - 1 / ↑(d j)) ∧\n                              (3 / 2) ^ M ≤ ∏ j, (2 - 1 / ↑(d j))",
+    "statement_sha256": "8c80aa2ee9dce5248458e61c978df1be644107b6c6c9418b9d889cfd7f827fe4"
+  },
   "QatlibQuantumMeasurement.Papers.DualMeter23.couplingUnitary_conjTranspose_mul_self": {
     "file": "QatlibQuantumMeasurement/Papers/DualMeter23/WeightedMeter.lean",
     "module": "QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter",
@@ -64142,6 +64314,101 @@
     "statement": "theorem unitary_preserves_mass : ∀ {ι : Type u_1} [inst : Fintype ι] (U : Matrix ι ι ℂ) [inst_1 : DecidableEq ι],\n  U.conjTranspose * U = 1 →\n    ∀ (c : ι → ℂ),\n      QatlibQuantumMeasurement.Papers.RootEst03.amplitudeMass (U.mulVec c) =\n        QatlibQuantumMeasurement.Papers.RootEst03.amplitudeMass c",
     "statement_sha256": "522f59ef4d517ac7dbfd5551806eb984ad3e61bfeb6d7c219f3bd3ec5ea80030"
   },
+  "QatlibQuantumMeasurement.Papers.RootInv03.complementR_eigenvalue_and_register_eq19_eq24": {
+    "file": "QatlibQuantumMeasurement/Papers/RootInv03/RootInverseTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography",
+    "note": "**Sec. 2, Eqs. (19)–(24): Mutually Complementing Likelihood Matrix & Eigenvalue `λ = n + m`**:\nFor any normalized state vector `c : Fin s → ℂ` (`∑ |c_i|² = 1`) and any sample evaluations\n`φ, φt` with strictly positive Born densities `P(x_k) > 0, P̃(p_l) > 0`:\n1. `complementR φ φt c` is Hermitian and positive semidefinite;\n2. `star c ⬝ᵥ (complementR φ φt c *ᵥ c) = (n + m : ℂ)`, hence every normalized solution of\n   the likelihood equation `R c = λ c` (Eq. 19) has eigenvalue `λ = n + m`;\n3. **Quantum-register specialization (Eqs. 21–24)**: for unitary `U` (`U† U = 1`), `c̃ = U *ᵥ c`,\n   counts `n_i, m_j` with `c_i ≠ 0, c̃_j ≠ 0`, any solution of Eq. (24) satisfies\n   `∑_i n_i + ∑_j m_j = (∑_i n_i + ∑_j m_j) * ∑_i |c_i|²` (and `∑ |c_i|² = 1` whenever total counts > 0).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RootInv03"
+      }
+    ],
+    "statement": "theorem complementR_eigenvalue_and_register_eq19_eq24 : ∀ {s n m : ℕ} (φ : Fin n → Fin s → ℂ) (φt : Fin m → Fin s → ℂ) (c : Fin s → ℂ),\n  star c ⬝ᵥ c = 1 →\n    (∀ (k : Fin n), 0 < Complex.normSq (∑ r, c r * φ k r)) →\n      (∀ (l : Fin m), 0 < Complex.normSq (∑ r, c r * φt l r)) →\n        (QatlibQuantumMeasurement.Papers.RootInv03.complementR φ φt c).IsHermitian ∧\n          (QatlibQuantumMeasurement.Papers.RootInv03.complementR φ φt c).PosSemidef ∧\n            star c ⬝ᵥ (QatlibQuantumMeasurement.Papers.RootInv03.complementR φ φt c).mulVec c = ↑(n + m) ∧\n              (∀ (lam : ℂ),\n                  (QatlibQuantumMeasurement.Papers.RootInv03.complementR φ φt c).mulVec c = lam • c → lam = ↑(n + m)) ∧\n                ∀ (U : Matrix (Fin s) (Fin s) ℂ) (nv mv : Fin s → ℝ) (c0 : Fin s → ℂ),\n                  (∀ (i : Fin s), c0 i ≠ 0) →\n                    (∀ (j : Fin s), U.mulVec c0 j ≠ 0) →\n                      (∀ (i : Fin s),\n                          ↑(nv i) / star (c0 i) + ∑ j, ↑(mv j) * star (U j i) / star (U.mulVec c0 j) =\n                            ↑(∑ i, nv i + ∑ j, mv j) * c0 i) →\n                        ↑(∑ i, nv i + ∑ j, mv j) * star c0 ⬝ᵥ c0 = ↑(∑ i, nv i + ∑ j, mv j)",
+    "statement_sha256": "300eb0d8a55ed6e27551ef9e281fd73dd77b7874a3184e7b3199cff58c34823e"
+  },
+  "QatlibQuantumMeasurement.Papers.RootInv03.erratum_e001_eq60_hbar_sq_div_m_side": {
+    "file": "QatlibQuantumMeasurement/Papers/RootInv03/RootInverseTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography",
+    "note": "**Confirmed Erratum `e001` (Sec. 5, Eq. 60, p. 13)**:\nEq. (60) prints `(ℏ² / m) [H, [H, x]] = ∂U/∂x` with `ℏ² / m` on the wrong side of the\nequation (the true operator identity following from Eq. 58 `m(ω_j - ω_k)² ⟨k|x|j⟩ = ⟨k|∂U/∂x|j⟩`\nand `H|j⟩ = ℏ ω_j |j⟩` is `[H, [H, x]] = (ℏ² / m) ∂U/∂x`).\nAt `s = 2, ℏ = 1, m = 2, ω = ![0, 1], X = !![0, 1; 1, 0], dU = !![0, 2; 2, 0]`,\nEq. (58) holds and `[H, [H, X]] = (1/2) • dU`, whereas `(1/2) • [H, [H, X]] ≠ dU`\n(`1/2 ≠ 2` on the `(0, 1)` entry).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "RootInv03",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_eq60_hbar_sq_div_m_side : have H := QatlibQuantumMeasurement.Papers.RootInv03.diagHamiltonian 1 ![0, 1];\nhave X := !![0, 1; 1, 0];\nhave dU := !![0, 2; 2, 0];\nhave comm2 := H * (H * X - X * H) - (H * X - X * H) * H;\n(∀ (k j : Fin 2), ↑(2 * (![0, 1] j - ![0, 1] k) ^ 2) * X k j = dU k j) ∧\n  comm2 = ↑(1 ^ 2 / 2) • dU ∧ ↑(1 ^ 2 / 2) • comm2 ≠ dU",
+    "statement_sha256": "d0edffa9ec4fd51f9f3eb9348c203d4980bdaa39cbaad2dbca5e64551587e101"
+  },
+  "QatlibQuantumMeasurement.Papers.RootInv03.poisson_completeInfoH_eq32_eq50": {
+    "file": "QatlibQuantumMeasurement/Papers/RootInv03/RootInverseTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography",
+    "note": "**Sec. 3–4, Eqs. (32)–(50): Poisson Likelihood Equation, Automatic Normalization,\nComplete Information Matrix `H`, Global Gauge Null Mode & Total Information `ξᵀ H ξ = 2n`**:\nFor any instrumental matrix `X`, exposures `t_ν ≥ 0`, counts `k_ν`, and state vector `c`\nwith nonvanishing process amplitudes `M_ν = (X *ᵥ c)_ν ≠ 0`:\n1. `I` is Hermitian and positive semidefinite; `K` is complex symmetric (`Kᵀ = K`);\n2. **Automatic normalization (Eqs. 34–36)**: `I *ᵥ c = J *ᵥ c ⟹ ∑_ν k_ν = ∑_ν t_ν |M_ν|²`;\n3. **Complete information matrix `H` (Eq. 42)** is strictly real symmetric (`Hᵀ = H`);\n4. **Exact quadratic-form identity (Eq. 37 ↔ Eq. 41)**: for every complex fluctuation `δc`,\n   `realEmbed δc ⬝ᵥ (H *ᵥ realEmbed δc) = ((1/2) (δc ⬝ᵥ K δc + star δc ⬝ᵥ (K.map star *ᵥ star δc)) + star δc ⬝ᵥ I δc).re`;\n5. **Exact global gauge null eigenvector (Eq. 39)**: at any stationary point `I *ᵥ c = J *ᵥ c`,\n   for every real `ε`, `H *ᵥ realEmbed ((Complex.I * ε) • c) = 0` and its quadratic form vanishes;\n6. **Exact total state information (Eq. 46)**: at any stationary point `I *ᵥ c = J *ᵥ c`,\n   `realEmbed c ⬝ᵥ (H *ᵥ realEmbed c) = 2 * ∑_ν k_ν`;\n7. **Scale invariance (Eqs. 47–49)**: scaling `c ↦ α c` and `δc ↦ α δc` (`α ≠ 0`) leaves\n   `(δξ ⬝ᵥ H δξ) / (ξ ⬝ᵥ H ξ)` unchanged.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "RootInv03"
+      }
+    ],
+    "statement": "theorem poisson_completeInfoH_eq32_eq50 : ∀ {M s : ℕ} (X : Matrix (Fin M) (Fin s) ℂ) (t k : Fin M → ℝ),\n  (∀ (ν : Fin M), 0 ≤ t ν) →\n    ∀ (c : Fin s → ℂ),\n      (∀ (ν : Fin M), X.mulVec c ν ≠ 0) →\n        have I := QatlibQuantumMeasurement.Papers.RootInv03.poissonFisherI X t;\n        have J := QatlibQuantumMeasurement.Papers.RootInv03.poissonEmpiricalJ X k c;\n        have K := QatlibQuantumMeasurement.Papers.RootInv03.poissonSymK X k c;\n        have H := QatlibQuantumMeasurement.Papers.RootInv03.completeInfoH I K;\n        I.IsHermitian ∧\n          I.PosSemidef ∧\n            K.transpose = K ∧\n              H.transpose = H ∧\n                (I.mulVec c = J.mulVec c → ∑ ν, k ν = ∑ ν, t ν * Complex.normSq (X.mulVec c ν)) ∧\n                  (∀ (δc : Fin s → ℂ),\n                      QatlibQuantumMeasurement.Papers.RootInv03.realEmbed δc ⬝ᵥ\n                          H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed δc) =\n                        (1 / 2 * (δc ⬝ᵥ K.mulVec δc + star δc ⬝ᵥ (K.map star).mulVec (star δc)) +\n                            star δc ⬝ᵥ I.mulVec δc).re) ∧\n                    (I.mulVec c = J.mulVec c →\n                        (∀ (ε : ℝ),\n                            H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed ((↑ε * Complex.I) • c)) = 0 ∧\n                              QatlibQuantumMeasurement.Papers.RootInv03.realEmbed ((↑ε * Complex.I) • c) ⬝ᵥ\n                                  H.mulVec\n                                    (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed ((↑ε * Complex.I) • c)) =\n                                0) ∧\n                          QatlibQuantumMeasurement.Papers.RootInv03.realEmbed c ⬝ᵥ\n                              H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed c) =\n                            2 * ∑ ν, k ν) ∧\n                      ∀ (δc : Fin s → ℂ) {α : ℝ},\n                        α ≠ 0 →\n                          QatlibQuantumMeasurement.Papers.RootInv03.realEmbed (↑α • δc) ⬝ᵥ\n                                H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed (↑α • δc)) /\n                              QatlibQuantumMeasurement.Papers.RootInv03.realEmbed (↑α • c) ⬝ᵥ\n                                H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed (↑α • c)) =\n                            QatlibQuantumMeasurement.Papers.RootInv03.realEmbed δc ⬝ᵥ\n                                H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed δc) /\n                              QatlibQuantumMeasurement.Papers.RootInv03.realEmbed c ⬝ᵥ\n                                H.mulVec (QatlibQuantumMeasurement.Papers.RootInv03.realEmbed c)",
+    "statement_sha256": "1924e347a44db0a5d159de279e9ddfb34d1df3ecb130f6c48d6f7a741dd7026e"
+  },
+  "QatlibQuantumMeasurement.Papers.RootInv03.rootFisher_inverse_and_fullCov_eq3_eq8": {
+    "file": "QatlibQuantumMeasurement/Papers/RootInv03/RootInverseTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography",
+    "note": "**Sec. 1, Eqs. (3)–(8): Exact Root Fisher Inverse, Delta-Method Extension & Spectrum**:\nFor any sample size `n > 0` and any real unit state vector `c : Fin (m + 1) → ℝ`\n(`∑_k (c k)² = 1`, `c 0 ≠ 0`):\n1. `rootFisher n c * freeCov n c = 1` and `freeCov n c * rootFisher n c = 1` (Eqs. 3–5);\n2. Delta-method extension to `c_0` (`J_i = -c_i / c_0`):\n   - `∑_{i,j} (-c_i/c_0) Σ_{ij} (-c_j/c_0) = (1/(4n))(1 - c_0²) = fullCov n c 0 0`;\n   - `∑_j Σ_{ij} (-c_j/c_0) = -(1/(4n)) c_i c_0 = fullCov n c i.succ 0`;\n3. `fullCov n c = (1/(4n)) • (1 - realPureDensity c)` (Eq. 7);\n4. Exact eigenstructure (Eq. 8, p. 3): `fullCov n c *ᵥ c = 0`, every `v ⊥ c` is an eigenvector\n   with eigenvalue `1/(4n)`, `fullCov n c` is symmetric and positive semidefinite, and\n   `Tr(fullCov n c) = m / (4n)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RootInv03"
+      }
+    ],
+    "statement": "theorem rootFisher_inverse_and_fullCov_eq3_eq8 : ∀ {m : ℕ} {n : ℝ},\n  0 < n →\n    ∀ {c : Fin (m + 1) → ℝ},\n      ∑ k, c k ^ 2 = 1 →\n        c 0 ≠ 0 →\n          QatlibQuantumMeasurement.Papers.RootInv03.rootFisher n c *\n                QatlibQuantumMeasurement.Papers.RootInv03.freeCov n c =\n              1 ∧\n            QatlibQuantumMeasurement.Papers.RootInv03.freeCov n c *\n                  QatlibQuantumMeasurement.Papers.RootInv03.rootFisher n c =\n                1 ∧\n              ∑ i,\n                    ∑ j,\n                      -(c i.succ / c 0) * QatlibQuantumMeasurement.Papers.RootInv03.freeCov n c i j *\n                        -(c j.succ / c 0) =\n                  QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c 0 0 ∧\n                (∀ (i : Fin m),\n                    ∑ j, QatlibQuantumMeasurement.Papers.RootInv03.freeCov n c i j * -(c j.succ / c 0) =\n                      QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c i.succ 0) ∧\n                  QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c =\n                      (1 / (4 * n)) • (1 - QatlibQuantumMeasurement.Papers.RootInv03.realPureDensity c) ∧\n                    (QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c).mulVec c = 0 ∧\n                      (∀ (v : Fin (m + 1) → ℝ),\n                          c ⬝ᵥ v = 0 →\n                            (QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c).mulVec v = (1 / (4 * n)) • v) ∧\n                        (QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c).PosSemidef ∧\n                          (QatlibQuantumMeasurement.Papers.RootInv03.fullCov n c).trace = ↑m / (4 * n)",
+    "statement_sha256": "37ff5ce6cb90e928ebee8614d3cdcd818eff40df707aac38e6958eb206a74045"
+  },
+  "QatlibQuantumMeasurement.Papers.RootInv03.root_confidence_cone_and_chiSq_eq9_eq13": {
+    "file": "QatlibQuantumMeasurement/Papers/RootInv03/RootInverseTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography",
+    "note": "**Sec. 1, Eqs. (9)–(13): Confidence Cone Geometry, Root `χ²` Identity & Binomial Equivalence**:\n1. **Confidence cone geometry (Eqs. 9–10)**: for any unit vector `c` and orthogonal perturbation\n   `δ ⊥ c`, the normalized estimate `cHat = (c + δ) / √(1 + ‖δ‖²)` satisfies\n   `1 - (c ⬝ᵥ cHat)² = ‖δ‖² / (1 + ‖δ‖²) ≤ ‖δ‖²`;\n2. **Root `χ²` identity (Eq. 11)**: for counts `n_i ≥ 0` (`∑ n_i = n > 0`) and probabilities\n   `p_i ≥ 0` (`∑ p_i = 1`),\n   `4 (n - (∑ √(n_i p_i))²) = 4 n (1 - (∑ √(n_i / n) √p_i)²) ≥ 0`, vanishing iff `n_i = n p_i`\n   for all `i`;\n3. **Root binomial vs Moivre–Laplace identity (Eqs. 12–13)**: for `s = 2` (`p₁ + p₂ = 1`,\n   `n₁ + n₂ = n`), `(2 (√(n₁ p₂) - √(n₂ p₁)))² = 4 (n - (√(n₁ p₁) + √(n₂ p₂))²)` and\n   `(2 (√(n₁ p₂) - √(n₂ p₁))) * (√(n₁ p₂) + √(n₂ p₁)) = 2 (n₁ - n p₁)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "RootInv03"
+      }
+    ],
+    "statement": "theorem root_confidence_cone_and_chiSq_eq9_eq13 : (∀ {s : ℕ} (c δ : Fin s → ℝ),\n    c ⬝ᵥ c = 1 →\n      c ⬝ᵥ δ = 0 →\n        have rSq := δ ⬝ᵥ δ;\n        have cHat := (1 / √(1 + rSq)) • (c + δ);\n        cHat ⬝ᵥ cHat = 1 ∧ 1 - (c ⬝ᵥ cHat) ^ 2 = rSq / (1 + rSq) ∧ 1 - (c ⬝ᵥ cHat) ^ 2 ≤ rSq) ∧\n  (∀ {s : ℕ} (nv p : Fin s → ℝ),\n      (∀ (i : Fin s), 0 ≤ nv i) →\n        (∀ (i : Fin s), 0 ≤ p i) →\n          0 < ∑ i, nv i →\n            ∑ i, p i = 1 →\n              have n := ∑ i, nv i;\n              4 * (n - (∑ i, √(nv i * p i)) ^ 2) = 4 * n * (1 - (∑ i, √(nv i / n) * √(p i)) ^ 2) ∧\n                0 ≤ 4 * (n - (∑ i, √(nv i * p i)) ^ 2) ∧\n                  (4 * (n - (∑ i, √(nv i * p i)) ^ 2) = 0 ↔ ∀ (i : Fin s), nv i = n * p i)) ∧\n    ∀ {n₁ n₂ p₁ p₂ : ℝ},\n      0 ≤ n₁ →\n        0 ≤ n₂ →\n          0 ≤ p₁ →\n            0 ≤ p₂ →\n              p₁ + p₂ = 1 →\n                (2 * (√(n₁ * p₂) - √(n₂ * p₁))) ^ 2 = 4 * (n₁ + n₂ - (√(n₁ * p₁) + √(n₂ * p₂)) ^ 2) ∧\n                  2 * (√(n₁ * p₂) - √(n₂ * p₁)) * (√(n₁ * p₂) + √(n₂ * p₁)) = 2 * (n₁ - (n₁ + n₂) * p₁)",
+    "statement_sha256": "1777ae477880556485a90d90b61e63854f9af6bfadb9c3c9ddf13b558c7e9e7d"
+  },
+  "QatlibQuantumMeasurement.Papers.RootInv03.root_liouville_and_double_commutator_eq58_eq63": {
+    "file": "QatlibQuantumMeasurement/Papers/RootInv03/RootInverseTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography",
+    "note": "**Sec. 5, Eqs. (58)–(63): Quantum Liouville Equation & Double-Commutator Dynamics**:\nFor any `ℏ ≠ 0`, frequencies `ω : Fin s → ℝ`, and initial amplitudes `c0`:\n1. **Quantum Liouville equation (Eq. 63)**: every entry of `harmonicDensity c0 ω t` satisfies\n   `HasDerivAt (fun t => ρ t j k) (-(i/ℏ) * (H * ρ t - ρ t * H) j k) t`;\n2. **Double-commutator identity (Eq. 58 → repaired Eq. 60)**: for any `s × s` matrix `X`,\n   `[H, [H, X]]_{kj} = ℏ² (ω_k - ω_j)² X_{kj}`, so `m (ω_j - ω_k)² X_{kj} = U'_{kj}` (Eq. 58)\n   is equivalent to **`[H, [H, X]] = (ℏ² / m) • U'`** (with `ℏ² / m` on the RHS).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "RootInv03"
+      }
+    ],
+    "statement": "theorem root_liouville_and_double_commutator_eq58_eq63 : ∀ {s L : ℕ} {hbar m : ℝ},\n  hbar ≠ 0 →\n    m ≠ 0 →\n      ∀ (c0 : Fin L → Fin s → ℂ) (ω : Fin s → ℝ),\n        have H := QatlibQuantumMeasurement.Papers.RootInv03.diagHamiltonian hbar ω;\n        (∀ (t : ℝ) (j k : Fin s),\n            HasDerivAt (fun τ => QatlibQuantumMeasurement.Papers.RootInv03.harmonicDensity c0 ω τ j k)\n              (-(Complex.I / ↑hbar) *\n                (H * QatlibQuantumMeasurement.Papers.RootInv03.harmonicDensity c0 ω t -\n                    QatlibQuantumMeasurement.Papers.RootInv03.harmonicDensity c0 ω t * H)\n                  j k)\n              t) ∧\n          (∀ (X : Matrix (Fin s) (Fin s) ℂ) (k j : Fin s),\n              (H * (H * X - X * H) - (H * X - X * H) * H) k j = ↑(hbar ^ 2 * (ω k - ω j) ^ 2) * X k j) ∧\n            ∀ (X dU : Matrix (Fin s) (Fin s) ℂ),\n              (∀ (k j : Fin s), ↑(m * (ω j - ω k) ^ 2) * X k j = dU k j) →\n                H * (H * X - X * H) - (H * X - X * H) * H = ↑(hbar ^ 2 / m) • dU",
+    "statement_sha256": "7f913e138d31262415f8a1beb2836f5a49d540c2e57b5dd90bd62de9bd64a844"
+  },
   "QatlibQuantumMeasurement.Papers.RotorDiffract20.blockSignal_coefficients": {
     "file": "QatlibQuantumMeasurement/Papers/RotorDiffract20/TwoLevelBlock.lean",
     "module": "QatlibQuantumMeasurement.Papers.RotorDiffract20.TwoLevelBlock",
@@ -87296,6 +87563,179 @@
     ],
     "statement": "theorem conditional_algebra : ∀ {ι : Type u_1} {α : Type u_2} {V : Type u_3} [inst : Fintype α] [inst_1 : AddCommGroup V] [inst_2 : Module ℝ V]\n  (p : ι → α → ℝ) (X : ι → α → V) (state : ι → V) (h : ι),\n  ∑ a, p h a = 1 → ∑ a, p h a • X h a = state h → ∑ a, p h a • (X h a - state h) = 0",
     "statement_sha256": "ffd2ce31e7f4f54d9654f17a8092fa71877aab5b6ad4b8ec4f8794e62d26f1db"
+  },
+  "QatlibQuantumMeasurement.Papers.Zapatrin04.circle_phase_integral_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/Zapatrin04/ContinuousEnsemble.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+    "note": "Elementary circle phase integral: `∫_0^{2π} e^{-i θ} dθ = 0` and `∫_0^{2π} e^{i θ} dθ = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Zapatrin04"
+      }
+    ],
+    "statement": "theorem circle_phase_integral_zero : ∫ (θ : ℝ) in 0..2 * Real.pi, Complex.exp (-Complex.I * ↑θ) = 0 ∧\n  ∫ (θ : ℝ) in 0..2 * Real.pi, Complex.exp (Complex.I * ↑θ) = 0",
+    "statement_sha256": "5d8d1e813d5e7981a2faee9d72f6d7a91e060f3726e550c687a143ade0dd8f17"
+  },
+  "QatlibQuantumMeasurement.Papers.Zapatrin04.erratum_e001_theorem3_eq18_missing_eps_div_n": {
+    "file": "QatlibQuantumMeasurement/Papers/Zapatrin04/ContinuousEnsemble.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+    "note": "**Confirmed Erratum `e001` (Appendix Theorem 3, Eq. 18, p. 7)**:\nEq. (18) omits the prefactor `ε / n` forced when dividing line 352's `(n(1-ε)/ε) ρ + I` by `n / ε`.\nConsequently, for EVERY `N = n + 1 ≥ 1`, every full-rank `ρ = diag(p)`, and every `ε ∈ (0, 1)`,\nthe printed RHS of Eq. (18) equals `(N / ε) • ((1 - ε) ρ + ε Λ)` (having trace `N / ε > 1`),\nstrictly differing from the true LHS `(1 - ε) ρ + ε Λ` (explicitly `2 ≠ 1` at `N = 1, ε = 1/2`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Zapatrin04",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_theorem3_eq18_missing_eps_div_n : (∀ (n : ℕ) (p : Fin (n + 1) → ℝ),\n    (∀ (k : Fin (n + 1)), 0 < p k) →\n      ∑ k, p k = 1 →\n        ∀ (ε : ℝ),\n          0 < ε →\n            ε < 1 →\n              have N := ↑n + 1;\n              have a := fun k => N * (1 - ε) * p k / ε;\n              have K_printed :=\n                Real.Gamma (1 + N / ε) *\n                    Real.exp (-(N * (1 - ε) / ε) * QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p) /\n                  (2 * Real.pi ^ (n + 1) * ∏ k, Real.Gamma (1 + N * (1 - ε) * p k / ε));\n              (↑(K_printed * Real.exp (N * (1 - ε) / ε * QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p)) •\n                      QatlibQuantumMeasurement.Papers.Zapatrin04.opIntegral a).trace =\n                  ↑(N / ε) ∧\n                1 < N / ε ∧\n                  ↑(K_printed * Real.exp (N * (1 - ε) / ε * QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p)) •\n                      QatlibQuantumMeasurement.Papers.Zapatrin04.opIntegral a ≠\n                    ↑(1 - ε) • QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity p +\n                      ↑ε • QatlibQuantumMeasurement.Papers.Zapatrin04.whiteNoise (n + 1)) ∧\n  Real.Gamma (1 + 1 / (1 / 2)) / (2 * Real.pi * Real.Gamma (1 + 1 * (1 - 1 / 2) * 1 / (1 / 2))) * (2 * Real.pi) = 2 ∧\n    2 ≠ 1",
+    "statement_sha256": "765d231ce3ecb1af3c30f26058cb9933abb7a803a0651db9fd2f30092fd07204"
+  },
+  "QatlibQuantumMeasurement.Papers.Zapatrin04.erratum_e002_lemma2_ratio_extra_gamma": {
+    "file": "QatlibQuantumMeasurement/Papers/Zapatrin04/ContinuousEnsemble.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+    "note": "**Confirmed Erratum `e002` (Appendix Lemma 2 proof, p. 6, line 296)**:\nPage 6 prints `I_n^{a_1…(a_k+1)…a_n} = I_n^{a_1…a_n} * (a_k + 1) / Γ(n + 1 + ∑ a_i)`\nwith an extraneous `Γ` around the denominator (the true ratio factor is\n`(a_k + 1) / (n + ∑ a_i)`). At `n = 3, a = 0`, the true ratio is `1/3`, whereas the printed\nformula gives `1 / Γ(4) = 1/6 ≠ 1/3`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Zapatrin04",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_lemma2_ratio_extra_gamma : have a := fun x => 0;\nQatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral 2 (Function.update a 0 (a 0 + 1)) /\n      QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral 2 a =\n    1 / 3 ∧\n  (a 0 + 1) / Real.Gamma (3 + 1 + ∑ i, a i) = 1 / 6 ∧ 1 / 3 ≠ 1 / 6",
+    "statement_sha256": "215303055eb3321d735829e2f634d8d9e21fe1523322fc7e28e4eaa9158a8f32"
+  },
+  "QatlibQuantumMeasurement.Papers.Zapatrin04.erratum_e003_torus_missing_i": {
+    "file": "QatlibQuantumMeasurement/Papers/Zapatrin04/ContinuousEnsemble.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+    "note": "**Confirmed Erratum `e003` (p. 3, line 120)**:\nPage 3 writes `φ_{θ_1,…,θ_n} = ∑_k e^{-θ_k} √p_k |e_k⟩`, omitting the imaginary unit `i`\nin `e^{-i θ_k}`. For any positive angle `θ > 0` (uniformly across `k`), the real exponential\nvector has squared norm `e^{-2θ} < 1` rather than unit norm `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Zapatrin04",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e003_torus_missing_i : ∀ {n : ℕ} {p : Fin n → ℝ},\n  ∑ k, p k = 1 →\n    (∀ (k : Fin n), 0 ≤ p k) →\n      ∀ {θ : ℝ}, 0 < θ → ∑ k, (Real.exp (-θ) * √(p k)) ^ 2 = Real.exp (-2 * θ) ∧ Real.exp (-2 * θ) < 1",
+    "statement_sha256": "d12e42d19c21244eec5aa7ccbc6fd5b6ab7804d33a326274ec0a8ad9f744c80d"
+  },
+  "QatlibQuantumMeasurement.Papers.Zapatrin04.gibbs_ensemble_theorem3_repaired": {
+    "file": "QatlibQuantumMeasurement/Papers/Zapatrin04/ContinuousEnsemble.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+    "note": "**Repaired Theorem 3 (Eqs. 7–9 & repaired Eq. 18, p. 7)**:\nFor every dimension `N = n + 1 ≥ 1`, every full-rank state `ρ = diag(p)` (`p_k > 0`, `∑ p_k = 1`),\nand every `ε ∈ (0, 1)`, setting `a_k = N (1 - ε) p_k / ε`:\n1. **Exact Gibbs-weight factorization**: for every pure state `φ` with `|φ_k|² > 0`,\n   `exp(-(N(1-ε)/ε) S(ρ)) * exp(-(N(1-ε)/ε) L(ρ ‖ φ)) = ∏_k (|φ_k|²)^{a_k}`;\n2. **Exact probability normalization (`∫ μ_ρ(φ) dS = 1`)**:\n   `repairedGibbsNorm p ε * exp((N(1-ε)/ε) S(ρ)) * sphereMomentIntegral n a = 1`;\n3. **Exact Gibbs-ensemble reconstruction (`repaired Eq. 18` = Eq. 9)**:\n   `(repairedGibbsNorm p ε * exp((N(1-ε)/ε) S(ρ))) • opIntegral a = (1 - ε) • diagDensity p + ε • whiteNoise (n + 1)`;\n4. **Small-`ε` limit**: `(1 - ε) • diagDensity p + ε • whiteNoise (n + 1) → diagDensity p` as `ε → 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "Zapatrin04"
+      }
+    ],
+    "statement": "theorem gibbs_ensemble_theorem3_repaired : ∀ {n : ℕ} {p : Fin (n + 1) → ℝ},\n  (∀ (k : Fin (n + 1)), 0 < p k) →\n    ∑ k, p k = 1 →\n      (∀ {ε : ℝ},\n          0 < ε →\n            ε < 1 →\n              have N := ↑n + 1;\n              have a := fun k => N * (1 - ε) * p k / ε;\n              (∀ (φ : Fin (n + 1) → ℂ),\n                  (∀ (k : Fin (n + 1)), 0 < Complex.normSq (φ k)) →\n                    Real.exp (-(N * (1 - ε) / ε) * QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p) *\n                        Real.exp\n                          (-(N * (1 - ε) / ε) * QatlibQuantumMeasurement.Papers.Zapatrin04.aPosterioriRelEnt p φ) =\n                      ∏ k, Complex.normSq (φ k) ^ a k) ∧\n                QatlibQuantumMeasurement.Papers.Zapatrin04.repairedGibbsNorm p ε *\n                        Real.exp (N * (1 - ε) / ε * QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p) *\n                      QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral n a =\n                    1 ∧\n                  ↑(QatlibQuantumMeasurement.Papers.Zapatrin04.repairedGibbsNorm p ε *\n                          Real.exp (N * (1 - ε) / ε * QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p)) •\n                      QatlibQuantumMeasurement.Papers.Zapatrin04.opIntegral a =\n                    ↑(1 - ε) • QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity p +\n                      ↑ε • QatlibQuantumMeasurement.Papers.Zapatrin04.whiteNoise (n + 1)) ∧\n        Filter.Tendsto\n          (fun ε =>\n            ↑(1 - ε) • QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity p +\n              ↑ε • QatlibQuantumMeasurement.Papers.Zapatrin04.whiteNoise (n + 1))\n          (nhds 0) (nhds (QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity p))",
+    "statement_sha256": "16cef49bd09cc3d59b82c489e66b2b4c5579ca5a772cad8e4ec0443a03861cf5"
+  },
+  "QatlibQuantumMeasurement.Papers.Zapatrin04.legendre_beta_integral_eq14": {
+    "file": "QatlibQuantumMeasurement/Papers/Zapatrin04/ContinuousEnsemble.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+    "note": "**Legendre's Integral Formula (Eq. 14, p. 5)**:\nFor all real `α, β ≥ 0`,\n`∫_0^{π/2} (sin x)^{2α + 1} (cos x)^{2β + 1} dx = (1 / 2) * Γ(α + 1) Γ(β + 1) / Γ(α + β + 2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "Zapatrin04"
+      }
+    ],
+    "statement": "theorem legendre_beta_integral_eq14 : ∀ {α β : ℝ},\n  0 ≤ α →\n    0 ≤ β →\n      ∫ (x : ℝ) in 0..Real.pi / 2, Real.sin x ^ (2 * α + 1) * Real.cos x ^ (2 * β + 1) =\n        1 / 2 * (Real.Gamma (α + 1) * Real.Gamma (β + 1) / Real.Gamma (α + β + 2))",
+    "statement_sha256": "6fc9bddc961713432055b65508bd15c20f8248dc674634d56d05d75ff33b5750"
+  },
+  "QatlibQuantumMeasurement.Papers.Zapatrin04.limit_torus_ensemble_eq10_eq11": {
+    "file": "QatlibQuantumMeasurement/Papers/Zapatrin04/ContinuousEnsemble.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+    "note": "**Limit Uniform `n`-Torus Ensemble (Eq. 10, p. 3)** & **2D Real Example (Eq. 11)**:\n1. Every `torusVec p θ` has `|φ_k|² = p_k`, unit norm, and zero a posteriori relative entropy\n   `L(ρ ‖ φ_θ) = 0`;\n2. Averaging `|φ_θ⟩⟨φ_θ|_{j,k}` uniformly over `(θ_j, θ_k) ∈ [0, 2π]²` reproduces `diag(p)`\n   exactly: diagonal entries average to `p_k`, off-diagonal entries vanish identically;\n3. Explicit real 2D example Eq. (11): `ρ = (1/4)|0⟩⟨0| + (3/4)|1⟩⟨1|` equals the discrete\n   uniform ensemble `(1/2)(|φ_+⟩⟨φ_+| + |φ_-⟩⟨φ_-|)` with `|φ_±⟩ = (1/2)|0⟩ ± (√3/2)|1⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Zapatrin04"
+      }
+    ],
+    "statement": "theorem limit_torus_ensemble_eq10_eq11 : ∀ {n : ℕ} {p : Fin n → ℝ},\n  (∀ (k : Fin n), 0 < p k) →\n    ∑ k, p k = 1 →\n      (∀ (θ : Fin n → ℝ),\n          (∀ (k : Fin n), Complex.normSq (QatlibQuantumMeasurement.Papers.Zapatrin04.torusVec p θ k) = p k) ∧\n            ∑ k, Complex.normSq (QatlibQuantumMeasurement.Papers.Zapatrin04.torusVec p θ k) = 1 ∧\n              QatlibQuantumMeasurement.Papers.Zapatrin04.aPosterioriRelEnt p\n                  (QatlibQuantumMeasurement.Papers.Zapatrin04.torusVec p θ) =\n                0) ∧\n        (∀ (j k : Fin n),\n            ↑(1 / (2 * Real.pi)) *\n                ∫ (t : ℝ) in 0..2 * Real.pi,\n                  ↑(1 / (2 * Real.pi)) *\n                    ∫ (s : ℝ) in 0..2 * Real.pi,\n                      Complex.exp (-Complex.I * ↑t) * ↑√(p j) *\n                        star (Complex.exp (-Complex.I * if j = k then ↑t else ↑s) * ↑√(p k)) =\n              QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity p j k) ∧\n          have φp := ![1 / 2, ↑(√3 / 2)];\n          have φm := ![1 / 2, -↑(√3 / 2)];\n          (1 / 2) •\n              (QatlibQuantumMeasurement.Papers.Zapatrin04.pureProj φp +\n                QatlibQuantumMeasurement.Papers.Zapatrin04.pureProj φm) =\n            QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity ![1 / 4, 3 / 4]",
+    "statement_sha256": "4fdac08e58168de24ed7bda4d1d7237a2ba2a7ae5e4ec519cd2b405f99e25f39"
+  },
+  "QatlibQuantumMeasurement.Papers.Zapatrin04.luders_and_aPosterioriRelEnt_eq4_eq6": {
+    "file": "QatlibQuantumMeasurement/Papers/Zapatrin04/ContinuousEnsemble.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+    "note": "**Eqs. (4)–(6) Lüders State & A Posteriori Relative Entropy Properties**:\n1. `ρ_L[|φ⟩⟨φ|] = diag(|φ_k|²)` is Hermitian, positive semidefinite, and has unit trace\n   whenever `φ` is a unit vector;\n2. `L(ρ ‖ φ) = -S(ρ) - ∑_k p_k log |φ_k|²` (connecting Eq. 6 with von Neumann entropy `S(ρ)`);\n3. `L(ρ ‖ φ) ≥ 0`, with equality iff `|φ_k|² = p_k` for every `k`;\n4. Finite-overlap contrast (p. 2): whenever `|φ_k|² > 0` for all `k` (e.g., uniform superposition\n   `φ_k = 1/√n` on `n ≥ 2`), `L(ρ ‖ φ)` is finite while `pureProj φ` has a nontrivial kernel\n   vector orthogonal to `φ` (so `supp ρ ⊈ supp |φ⟩⟨φ|` for full-rank `ρ`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "Zapatrin04"
+      }
+    ],
+    "statement": "theorem luders_and_aPosterioriRelEnt_eq4_eq6 : ∀ {n : ℕ} {p : Fin n → ℝ},\n  (∀ (k : Fin n), 0 ≤ p k) →\n    ∑ k, p k = 1 →\n      ∀ {φ : Fin n → ℂ},\n        ∑ k, Complex.normSq (φ k) = 1 →\n          (∀ (k : Fin n), 0 < Complex.normSq (φ k)) →\n            (QatlibQuantumMeasurement.Papers.Zapatrin04.ludersState\n                  (QatlibQuantumMeasurement.Papers.Zapatrin04.pureProj φ) =\n                QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity fun k => Complex.normSq (φ k)) ∧\n              (QatlibQuantumMeasurement.Papers.Zapatrin04.ludersState\n                    (QatlibQuantumMeasurement.Papers.Zapatrin04.pureProj φ)).PosSemidef ∧\n                (QatlibQuantumMeasurement.Papers.Zapatrin04.ludersState\n                        (QatlibQuantumMeasurement.Papers.Zapatrin04.pureProj φ)).trace =\n                    1 ∧\n                  QatlibQuantumMeasurement.Papers.Zapatrin04.aPosterioriRelEnt p φ =\n                      -QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p -\n                        ∑ k, p k * Real.log (Complex.normSq (φ k)) ∧\n                    0 ≤ QatlibQuantumMeasurement.Papers.Zapatrin04.aPosterioriRelEnt p φ ∧\n                      (QatlibQuantumMeasurement.Papers.Zapatrin04.aPosterioriRelEnt p φ = 0 ↔\n                        ∀ (k : Fin n), p k = Complex.normSq (φ k))",
+    "statement_sha256": "ceb078ad44664ea759aa761a6759b6350474e74ccf9bcf1fbba0c8fc59476e7d"
+  },
+  "QatlibQuantumMeasurement.Papers.Zapatrin04.opIntegral_lemma2_eq17": {
+    "file": "QatlibQuantumMeasurement/Papers/Zapatrin04/ContinuousEnsemble.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+    "note": "**Lemma 2 (Eq. 17, p. 6)**:\nFor every `N = n + 1 ≥ 1` and every positive semidefinite diagonal operator `A = diag(a)`\n(`a_k ≥ 0`):\n1. Every off-diagonal entry of `opIntegral a` vanishes by phase cancellation;\n2. Diagonal ratio: `I_N^{a_1…(a_k+1)…a_N} = I_N^{a_1…a_N} * (a_k + 1) / (N + ∑_i a_i)`;\n3. Exact matrix formula Eq. (17):\n   `I(A) = ((2 π^N ∏ Γ(1 + a_k)) / Γ(1 + N + Tr A)) • (A + I)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "Zapatrin04"
+      }
+    ],
+    "statement": "theorem opIntegral_lemma2_eq17 : ∀ {n : ℕ} (a : Fin (n + 1) → ℝ),\n  (∀ (k : Fin (n + 1)), 0 ≤ a k) →\n    (∀ (j k : Fin (n + 1)), j ≠ k → QatlibQuantumMeasurement.Papers.Zapatrin04.opIntegral a j k = 0) ∧\n      (∀ (k : Fin (n + 1)),\n          QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral n (Function.update a k (a k + 1)) =\n            QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral n a * ((a k + 1) / (↑n + 1 + ∑ i, a i))) ∧\n        QatlibQuantumMeasurement.Papers.Zapatrin04.opIntegral a =\n          ↑((2 * Real.pi ^ (n + 1) * ∏ i, Real.Gamma (a i + 1)) / Real.Gamma (1 + (↑n + 1) + ∑ i, a i)) •\n            ((Matrix.diagonal fun k => ↑(a k)) + 1)",
+    "statement_sha256": "6c502bb6b56c1ae5a03feda3f042d22fcd3a34efa4602a5d68164f376026ba8b"
+  },
+  "QatlibQuantumMeasurement.Papers.Zapatrin04.real_beta_integral": {
+    "file": "QatlibQuantumMeasurement/Papers/Zapatrin04/ContinuousEnsemble.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+    "note": "Exact real Beta integral `∫_0^1 u^α (1 - u)^β du = Γ(α + 1) Γ(β + 1) / Γ(α + β + 2)`\nfor all real `α, β ≥ 0` (derived from `Complex.Gamma_mul_Gamma_eq_betaIntegral`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "Zapatrin04"
+      }
+    ],
+    "statement": "theorem real_beta_integral : ∀ {α β : ℝ},\n  0 ≤ α →\n    0 ≤ β → ∫ (u : ℝ) in 0..1, u ^ α * (1 - u) ^ β = Real.Gamma (α + 1) * Real.Gamma (β + 1) / Real.Gamma (α + β + 2)",
+    "statement_sha256": "b03fd6cab8768cbf4d463df61fd27ce9bfe88814eb7086e8fec8160a23d5e48d"
+  },
+  "QatlibQuantumMeasurement.Papers.Zapatrin04.sphere_moment_lemma1_eq13_eq15": {
+    "file": "QatlibQuantumMeasurement/Papers/Zapatrin04/ContinuousEnsemble.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+    "note": "**Eq. (15) Recurrence & Lemma 1 (Eq. 13, pp. 5–6)**:\nFor every dimension `N = n + 1 ≥ 1` and all real exponents `a_k ≥ 0`:\n1. `sphereMomentIntegral n a = (2 * π^{n+1} * ∏ k, Γ(a k + 1)) / Γ((n + 1) + ∑ k, a k)` (Eq. 13);\n2. Recurrence Eq. (15):\n   `I_{n+2}(a) = π * (Γ(a_last + 1) * Γ(n + 1 + ∑_{k < last} a_k) / Γ(n + 2 + ∑ a_k)) * I_{n+1}(a|_init)`;\n3. Surface-area specialization (`a = 0`): `Vol(ℂS^{n+1}) = 2 π^{n+1} / n!`\n   (`2π` on `ℂS^1` and `2π²` on `ℂS^2`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "Zapatrin04"
+      }
+    ],
+    "statement": "theorem sphere_moment_lemma1_eq13_eq15 : (∀ (n : ℕ) (a : Fin (n + 1) → ℝ),\n    (∀ (k : Fin (n + 1)), 0 ≤ a k) →\n      QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral n a =\n        (2 * Real.pi ^ (n + 1) * ∏ k, Real.Gamma (a k + 1)) / Real.Gamma (↑n + 1 + ∑ k, a k)) ∧\n  (∀ (n : ℕ) (a : Fin (n + 2) → ℝ),\n      (∀ (k : Fin (n + 2)), 0 ≤ a k) →\n        have aInit := fun k => a k.castSucc;\n        have aLast := a (Fin.last (n + 1));\n        QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral (n + 1) a =\n          Real.pi * (Real.Gamma (aLast + 1) * Real.Gamma (↑n + 1 + ∑ k, aInit k) / Real.Gamma (↑n + 2 + ∑ k, a k)) *\n            QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral n aInit) ∧\n    ∀ (n : ℕ),\n      (QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral n fun x => 0) =\n        2 * Real.pi ^ (n + 1) / ↑n.factorial",
+    "statement_sha256": "e239d0b66b9cbc66e7e5f393914a910a18b52c7282c3a532a9d2fe006f6692c8"
   },
   "QatlibQuantumMeasurement.Papers.Zhu14.categorical_covariance_trace": {
     "file": "QatlibQuantumMeasurement/Papers/Zhu14/CategoricalCov.lean",

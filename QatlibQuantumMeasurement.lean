@@ -91,6 +91,7 @@ public import QatlibQuantumMeasurement.Papers.DilutedMLE06.LikelihoodCycle
 public import QatlibQuantumMeasurement.Papers.DirectErr16.DirectFisher
 public import QatlibQuantumMeasurement.Papers.DispPhoton09.DisplacedPhoton
 public import QatlibQuantumMeasurement.Papers.DispPhoton09.InfiniteToeplitzAndReconstruction
+public import QatlibQuantumMeasurement.Papers.DistPLS26.DistributedPLS
 public import QatlibQuantumMeasurement.Papers.DualMeter23.WeightedMeter
 public import QatlibQuantumMeasurement.Papers.DynChannel24.ICNormalization
 public import QatlibQuantumMeasurement.Papers.DynDecohQST20.DynamicTomography
@@ -411,6 +412,7 @@ public import QatlibQuantumMeasurement.Papers.ReliableQST06.PosteriorSpread
 public import QatlibQuantumMeasurement.Papers.ReservoirQST20.ReservoirReadout
 public import QatlibQuantumMeasurement.Papers.RigMLE25.TracePenalizedMLE
 public import QatlibQuantumMeasurement.Papers.RootEst03.ComplementaryLikelihood
+public import QatlibQuantumMeasurement.Papers.RootInv03.RootInverseTomography
 public import QatlibQuantumMeasurement.Papers.RotorDiffract20.TwoLevelBlock
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.LudersLikelihood
 public import QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk
@@ -535,4 +537,5 @@ public import QatlibQuantumMeasurement.Papers.YoshidaSIC22.COBTrace
 public import QatlibQuantumMeasurement.Papers.Yu21.SamePurity
 public import QatlibQuantumMeasurement.Papers.YueGeZheng16.QFIMDet
 public import QatlibQuantumMeasurement.Papers.Zambrano26.ConditionalMean
+public import QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble
 public import QatlibQuantumMeasurement.Papers.Zhu14.CategoricalCov

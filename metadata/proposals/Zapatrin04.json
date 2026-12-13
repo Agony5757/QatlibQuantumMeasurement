@@ -1,0 +1,131 @@
+{
+  "paper_id": "quant-ph/0403105v1",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/0403105v1",
+    "sha256": "4797289e809db6a0867735bed22c79f263fc39052f319a442bce72b8b66b9a36"
+  },
+  "qatlib_commit": "5d52b36c7d971c91b333adb9fa74cdfd7024288c",
+  "state": "complete_for_scope",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sec. 1 & p. 2 (PDF pp. 1–2): Eqs. (4)–(6)",
+      "statement": "Lüders post-measurement state ρ_L[σ] = ∑_k |e_k⟩⟨e_k| σ |e_k⟩⟨e_k| (Eq. 4) is PSD with unit trace for unit |φ⟩, and a posteriori relative quantum entropy L(ρ ‖ φ) = S(ρ ‖ ρ_L[|φ⟩⟨φ|]) = -S(ρ) - ∑_k p_k log |⟨e_k|φ⟩|² (Eqs. 5–6) is nonnegative and vanishes iff |⟨e_k|φ⟩|² = p_k for all k.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zapatrin04.luders_and_aPosterioriRelEnt_eq4_eq6",
+          "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+          "statement": "theorem luders_and_aPosterioriRelEnt_eq4_eq6 : ∀ {n : ℕ} {p : Fin n → ℝ},\n  (∀ (k : Fin n), 0 ≤ p k) →\n    ∑ k, p k = 1 →\n      ∀ {φ : Fin n → ℂ},\n        ∑ k, Complex.normSq (φ k) = 1 →\n          (∀ (k : Fin n), 0 < Complex.normSq (φ k)) →\n            (QatlibQuantumMeasurement.Papers.Zapatrin04.ludersState\n                  (QatlibQuantumMeasurement.Papers.Zapatrin04.pureProj φ) =\n                QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity fun k => Complex.normSq (φ k)) ∧\n              (QatlibQuantumMeasurement.Papers.Zapatrin04.ludersState\n                    (QatlibQuantumMeasurement.Papers.Zapatrin04.pureProj φ)).PosSemidef ∧\n                (QatlibQuantumMeasurement.Papers.Zapatrin04.ludersState\n                        (QatlibQuantumMeasurement.Papers.Zapatrin04.pureProj φ)).trace =\n                    1 ∧\n                  QatlibQuantumMeasurement.Papers.Zapatrin04.aPosterioriRelEnt p φ =\n                      -QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p -\n                        ∑ k, p k * Real.log (Complex.normSq (φ k)) ∧\n                    0 ≤ QatlibQuantumMeasurement.Papers.Zapatrin04.aPosterioriRelEnt p φ ∧\n                      (QatlibQuantumMeasurement.Papers.Zapatrin04.aPosterioriRelEnt p φ = 0 ↔\n                        ∀ (k : Fin n), p k = Complex.normSq (φ k))",
+          "note": "Lüders post-measurement state Eq. (4) and a posteriori relative quantum entropy Eqs. (5)–(6): PSD, unit trace, von Neumann entropy identity, nonnegativity, and zero characterization."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "p. 3 (PDF p. 3): Eqs. (10)–(11)",
+      "statement": "Uniform n-torus limit ensemble reconstruction ρ = (2π)^{-n} ∫_{[0,2π]^n} |φ_θ⟩⟨φ_θ| dθ (Eq. 10) for repaired phase-torus states |φ_θ⟩ = ∑_k e^{-i θ_k} √p_k |e_k⟩ (which satisfy L(ρ ‖ φ_θ) = 0), plus the explicit 2D real example Eq. (11).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zapatrin04.circle_phase_integral_zero",
+          "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+          "statement": "theorem circle_phase_integral_zero : ∫ (θ : ℝ) in 0..2 * Real.pi, Complex.exp (-Complex.I * ↑θ) = 0 ∧\n  ∫ (θ : ℝ) in 0..2 * Real.pi, Complex.exp (Complex.I * ↑θ) = 0",
+          "note": "Elementary circle phase integrals `∫_0^{2π} e^{±iθ} dθ = 0` underlying off-diagonal cancellation in Eq. (10) and Lemma 2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zapatrin04.limit_torus_ensemble_eq10_eq11",
+          "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+          "statement": "theorem limit_torus_ensemble_eq10_eq11 : ∀ {n : ℕ} {p : Fin n → ℝ},\n  (∀ (k : Fin n), 0 < p k) →\n    ∑ k, p k = 1 →\n      (∀ (θ : Fin n → ℝ),\n          (∀ (k : Fin n), Complex.normSq (QatlibQuantumMeasurement.Papers.Zapatrin04.torusVec p θ k) = p k) ∧\n            ∑ k, Complex.normSq (QatlibQuantumMeasurement.Papers.Zapatrin04.torusVec p θ k) = 1 ∧\n              QatlibQuantumMeasurement.Papers.Zapatrin04.aPosterioriRelEnt p\n                  (QatlibQuantumMeasurement.Papers.Zapatrin04.torusVec p θ) =\n                0) ∧\n        (∀ (j k : Fin n),\n            ↑(1 / (2 * Real.pi)) *\n                ∫ (t : ℝ) in 0..2 * Real.pi,\n                  ↑(1 / (2 * Real.pi)) *\n                    ∫ (s : ℝ) in 0..2 * Real.pi,\n                      Complex.exp (-Complex.I * ↑t) * ↑√(p j) *\n                        star (Complex.exp (-Complex.I * if j = k then ↑t else ↑s) * ↑√(p k)) =\n              QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity p j k) ∧\n          have φp := ![1 / 2, ↑(√3 / 2)];\n          have φm := ![1 / 2, -↑(√3 / 2)];\n          (1 / 2) •\n              (QatlibQuantumMeasurement.Papers.Zapatrin04.pureProj φp +\n                QatlibQuantumMeasurement.Papers.Zapatrin04.pureProj φm) =\n            QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity ![1 / 4, 3 / 4]",
+          "note": "Uniform `n`-torus limit ensemble reconstruction Eq. (10) (p. 3), zero a posteriori relative entropy on the torus, and explicit 2D real example Eq. (11)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Appendix (PDF pp. 5–6): Lemma 1, Lemma 2, Eqs. (12)–(17)",
+      "statement": "Legendre's Beta integral Eq. (14), polar sphere-moment recurrence Eq. (15), exact complex unit-sphere moment formula Lemma 1 Eq. (13) (with surface-area specialization 2 π^n / (n-1)!), and exact operator-integral formula Lemma 2 Eq. (17) I(A) = (2 π^n ∏ Γ(1 + a_k) / Γ(1 + n + Tr A)) (A + I) with off-diagonal phase cancellation.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zapatrin04.legendre_beta_integral_eq14",
+          "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+          "statement": "theorem legendre_beta_integral_eq14 : ∀ {α β : ℝ},\n  0 ≤ α →\n    0 ≤ β →\n      ∫ (x : ℝ) in 0..Real.pi / 2, Real.sin x ^ (2 * α + 1) * Real.cos x ^ (2 * β + 1) =\n        1 / 2 * (Real.Gamma (α + 1) * Real.Gamma (β + 1) / Real.Gamma (α + β + 2))",
+          "note": "Legendre's integral formula Eq. (14) (p. 5): `∫_0^{π/2} sin^{2α+1} x cos^{2β+1} x dx = (1/2) Γ(α+1)Γ(β+1)/Γ(α+β+2)` for all real `α, β ≥ 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zapatrin04.opIntegral_lemma2_eq17",
+          "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+          "statement": "theorem opIntegral_lemma2_eq17 : ∀ {n : ℕ} (a : Fin (n + 1) → ℝ),\n  (∀ (k : Fin (n + 1)), 0 ≤ a k) →\n    (∀ (j k : Fin (n + 1)), j ≠ k → QatlibQuantumMeasurement.Papers.Zapatrin04.opIntegral a j k = 0) ∧\n      (∀ (k : Fin (n + 1)),\n          QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral n (Function.update a k (a k + 1)) =\n            QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral n a * ((a k + 1) / (↑n + 1 + ∑ i, a i))) ∧\n        QatlibQuantumMeasurement.Papers.Zapatrin04.opIntegral a =\n          ↑((2 * Real.pi ^ (n + 1) * ∏ i, Real.Gamma (a i + 1)) / Real.Gamma (1 + (↑n + 1) + ∑ i, a i)) •\n            ((Matrix.diagonal fun k => ↑(a k)) + 1)",
+          "note": "Appendix Lemma 2 (Eqs. 16–17, p. 6): off-diagonal phase cancellation, exact diagonal ratio `(a_k + 1) / (n + ∑ a_i)`, and matrix formula `I(A) = (2π^n ∏ Γ(1 + a_k) / Γ(1 + n + Tr A)) (A + I)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zapatrin04.real_beta_integral",
+          "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+          "statement": "theorem real_beta_integral : ∀ {α β : ℝ},\n  0 ≤ α →\n    0 ≤ β → ∫ (u : ℝ) in 0..1, u ^ α * (1 - u) ^ β = Real.Gamma (α + 1) * Real.Gamma (β + 1) / Real.Gamma (α + β + 2)",
+          "note": "Exact real Beta integral `∫_0^1 u^α (1-u)^β du = Γ(α+1)Γ(β+1)/Γ(α+β+2)` for all real `α, β ≥ 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zapatrin04.sphere_moment_lemma1_eq13_eq15",
+          "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+          "statement": "theorem sphere_moment_lemma1_eq13_eq15 : (∀ (n : ℕ) (a : Fin (n + 1) → ℝ),\n    (∀ (k : Fin (n + 1)), 0 ≤ a k) →\n      QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral n a =\n        (2 * Real.pi ^ (n + 1) * ∏ k, Real.Gamma (a k + 1)) / Real.Gamma (↑n + 1 + ∑ k, a k)) ∧\n  (∀ (n : ℕ) (a : Fin (n + 2) → ℝ),\n      (∀ (k : Fin (n + 2)), 0 ≤ a k) →\n        have aInit := fun k => a k.castSucc;\n        have aLast := a (Fin.last (n + 1));\n        QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral (n + 1) a =\n          Real.pi * (Real.Gamma (aLast + 1) * Real.Gamma (↑n + 1 + ∑ k, aInit k) / Real.Gamma (↑n + 2 + ∑ k, a k)) *\n            QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral n aInit) ∧\n    ∀ (n : ℕ),\n      (QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral n fun x => 0) =\n        2 * Real.pi ^ (n + 1) / ↑n.factorial",
+          "note": "Appendix Lemma 1 (Eqs. 13 & 15, pp. 5–6): exact `ℂS^n` moment formula, polar recurrence Eq. (15), and surface-area specialization `2 π^n / (n-1)!`."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "p. 2 & Appendix p. 7 (PDF pp. 2, 7): Theorem 3, Eqs. (7)–(9), repaired Eq. (18)",
+      "statement": "Exact Gibbs-weight factorization, probability normalization ∫ μ_ρ(φ) dS = 1, repaired Theorem 3 Gibbs-ensemble reconstruction (with forced factor ε / n repairing Eq. 18) reproducing (1 - ε) ρ + ε Λ exactly for all n ≥ 1, full-rank ρ, ε ∈ (0, 1), and convergence (1 - ε) ρ + ε Λ → ρ as ε → 0.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zapatrin04.gibbs_ensemble_theorem3_repaired",
+          "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+          "statement": "theorem gibbs_ensemble_theorem3_repaired : ∀ {n : ℕ} {p : Fin (n + 1) → ℝ},\n  (∀ (k : Fin (n + 1)), 0 < p k) →\n    ∑ k, p k = 1 →\n      (∀ {ε : ℝ},\n          0 < ε →\n            ε < 1 →\n              have N := ↑n + 1;\n              have a := fun k => N * (1 - ε) * p k / ε;\n              (∀ (φ : Fin (n + 1) → ℂ),\n                  (∀ (k : Fin (n + 1)), 0 < Complex.normSq (φ k)) →\n                    Real.exp (-(N * (1 - ε) / ε) * QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p) *\n                        Real.exp\n                          (-(N * (1 - ε) / ε) * QatlibQuantumMeasurement.Papers.Zapatrin04.aPosterioriRelEnt p φ) =\n                      ∏ k, Complex.normSq (φ k) ^ a k) ∧\n                QatlibQuantumMeasurement.Papers.Zapatrin04.repairedGibbsNorm p ε *\n                        Real.exp (N * (1 - ε) / ε * QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p) *\n                      QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral n a =\n                    1 ∧\n                  ↑(QatlibQuantumMeasurement.Papers.Zapatrin04.repairedGibbsNorm p ε *\n                          Real.exp (N * (1 - ε) / ε * QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p)) •\n                      QatlibQuantumMeasurement.Papers.Zapatrin04.opIntegral a =\n                    ↑(1 - ε) • QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity p +\n                      ↑ε • QatlibQuantumMeasurement.Papers.Zapatrin04.whiteNoise (n + 1)) ∧\n        Filter.Tendsto\n          (fun ε =>\n            ↑(1 - ε) • QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity p +\n              ↑ε • QatlibQuantumMeasurement.Papers.Zapatrin04.whiteNoise (n + 1))\n          (nhds 0) (nhds (QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity p))",
+          "note": "Repaired Theorem 3 (Eqs. 7–9 & repaired Eq. 18, p. 7): exact Gibbs-weight factorization, unit normalization `∫ μ_ρ dS = 1`, exact reconstruction `(1 - ε) ρ + ε Λ`, and `ε → 0` convergence to `ρ`."
+        }
+      ]
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Refutation of printed Appendix Theorem 3 Eq. (18) omitting the prefactor ε/n: for every n ≥ 1, full-rank ρ, and ε ∈ (0, 1), the printed RHS has trace n/ε > 1 and strictly differs from (1 - ε) ρ + ε Λ (explicitly 2 ≠ 1 at n = 1, ε = 1/2).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.Zapatrin04.erratum_e001_theorem3_eq18_missing_eps_div_n",
+        "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+        "statement": "theorem erratum_e001_theorem3_eq18_missing_eps_div_n : (∀ (n : ℕ) (p : Fin (n + 1) → ℝ),\n    (∀ (k : Fin (n + 1)), 0 < p k) →\n      ∑ k, p k = 1 →\n        ∀ (ε : ℝ),\n          0 < ε →\n            ε < 1 →\n              have N := ↑n + 1;\n              have a := fun k => N * (1 - ε) * p k / ε;\n              have K_printed :=\n                Real.Gamma (1 + N / ε) *\n                    Real.exp (-(N * (1 - ε) / ε) * QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p) /\n                  (2 * Real.pi ^ (n + 1) * ∏ k, Real.Gamma (1 + N * (1 - ε) * p k / ε));\n              (↑(K_printed * Real.exp (N * (1 - ε) / ε * QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p)) •\n                      QatlibQuantumMeasurement.Papers.Zapatrin04.opIntegral a).trace =\n                  ↑(N / ε) ∧\n                1 < N / ε ∧\n                  ↑(K_printed * Real.exp (N * (1 - ε) / ε * QatlibQuantumMeasurement.Papers.Zapatrin04.vnEntropy p)) •\n                      QatlibQuantumMeasurement.Papers.Zapatrin04.opIntegral a ≠\n                    ↑(1 - ε) • QatlibQuantumMeasurement.Papers.Zapatrin04.diagDensity p +\n                      ↑ε • QatlibQuantumMeasurement.Papers.Zapatrin04.whiteNoise (n + 1)) ∧\n  Real.Gamma (1 + 1 / (1 / 2)) / (2 * Real.pi * Real.Gamma (1 + 1 * (1 - 1 / 2) * 1 / (1 / 2))) * (2 * Real.pi) = 2 ∧\n    2 ≠ 1",
+        "note": "Confirmed erratum `e001` (Appendix Theorem 3 Eq. 18, p. 7): refutes printed Eq. (18) omitting `ε/n` for every `n ≥ 1, ε ∈ (0, 1)` (giving trace `n/ε > 1`, explicitly `2 ≠ 1` at `n = 1, ε = 1/2`)."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Refutation of the printed Lemma 2 intermediate ratio denominator Γ(n + 1 + ∑ a_i) on p. 6 line 296: at n = 3, a = 0, the true ratio is 1/3 whereas the printed expression evaluates to 1/Γ(4) = 1/6 ≠ 1/3.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.Zapatrin04.erratum_e002_lemma2_ratio_extra_gamma",
+        "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+        "statement": "theorem erratum_e002_lemma2_ratio_extra_gamma : have a := fun x => 0;\nQatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral 2 (Function.update a 0 (a 0 + 1)) /\n      QatlibQuantumMeasurement.Papers.Zapatrin04.sphereMomentIntegral 2 a =\n    1 / 3 ∧\n  (a 0 + 1) / Real.Gamma (3 + 1 + ∑ i, a i) = 1 / 6 ∧ 1 / 3 ≠ 1 / 6",
+        "note": "Confirmed erratum `e002` (Appendix Lemma 2 proof, p. 6 line 296): refutes printed ratio denominator `Γ(n + 1 + ∑ a_i)` at `n = 3, a = 0` (`1/3 ≠ 1/6`)."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Refutation of printed torus vector e^{-θ_k} √p_k |e_k⟩ on p. 3 line 120 omitting the imaginary unit i: for every uniform θ > 0, the squared norm is e^{-2θ} < 1 rather than 1.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.Zapatrin04.erratum_e003_torus_missing_i",
+        "module": "QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble",
+        "statement": "theorem erratum_e003_torus_missing_i : ∀ {n : ℕ} {p : Fin n → ℝ},\n  ∑ k, p k = 1 →\n    (∀ (k : Fin n), 0 ≤ p k) →\n      ∀ {θ : ℝ}, 0 < θ → ∑ k, (Real.exp (-θ) * √(p k)) ^ 2 = Real.exp (-2 * θ) ∧ Real.exp (-2 * θ) < 1",
+        "note": "Confirmed erratum `e003` (p. 3 line 120): refutes real exponential `e^{-θ_k}` missing `i` (squared norm `e^{-2θ} < 1` for every `θ > 0`)."
+      }
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "evidence": "Candidate Verify run 49166136309 (artifact 16699831247, sha256:ec2ffaf525817f401aa2518d674ffbf812f151e3ab6dd3e0e39fee39f78a8781) and inventory-receipt run 49166136312 passed on candidate commit 0a8203755ec7d7b5eabb10bee306a9e8ac3a6b13 (Lean evidence snapshot 8ebd9726c04c1c8a09afe83dfcfdd27dd87b5fc9)."
+  }
+}
