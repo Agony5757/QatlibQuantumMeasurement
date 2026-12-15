@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Tactic.NoncommRing
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ShadowEstimator
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ShadowEstimator
 
 /-! # The null direction of a missing multiple-ion Pauli setting
 

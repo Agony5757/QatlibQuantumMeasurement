@@ -41,7 +41,7 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import QuantumInfo.ForMathlib.MatrixNorm.TraceNorm
-public import Qatlib.Foundations.MixedFidelity.TraceNormRankBound
+public import Qatlib.Foundations.Information.States.MixedFidelity.TraceNormRankBound
 public import QatlibQuantumMeasurement.Concepts.FiniteEvent
 public import QatlibQuantumMeasurement.Papers.ParamQST24.InducedNormsAndRecovery
 

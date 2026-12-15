@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.LinearAlgebra.UnitaryGroup
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import QatlibQuantumMeasurement.Papers.HamProtocol21.TwoRateChannel
 
 /-! # Born shots and their finite expectation for arXiv:2102.10132v1 -/

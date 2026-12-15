@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.Dimension.Constructions
-public import Qatlib.Concepts.AdaptiveCP.BranchTrace.Instrument
+public import Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.Instrument
 
 @[expose] public section
 
