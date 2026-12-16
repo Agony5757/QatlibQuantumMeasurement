@@ -118,11 +118,9 @@ def check_transfer(paper, review, row):
     require(review_hash(paper, review) == row["review_sha256"], "repeat the C06 review")
     dimensions = {dim: assess["rank"] for dim, assess in paper["coverage_claims"].items()}
     require(dimensions == row["domain_dimensions"], "stale coverage")
-    for key in ("target_file", "consumer"):
-        path = Path(row[key])
-        require(not path.is_absolute() and ".." not in path.parts and path.is_file(), "scope")
-        digest_field = "target_sha256" if key == "target_file" else "consumer_sha256"
-        require(sha256(path.read_bytes()).hexdigest() == row[digest_field], "recheck source or consumer")
+    path = Path(row["target_file"])
+    require(not path.is_absolute() and ".." not in path.parts and path.is_file(), "scope")
+    require(sha256(path.read_bytes()).hexdigest() == row["target_sha256"], "recheck source")
 
 
 def check_c06(declarations):

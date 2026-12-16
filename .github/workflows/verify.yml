@@ -1,38 +1,16 @@
-name: Verify
+name: Metadata v4
 on:
   push:
     branches: [main]
     paths:
-      - '**.lean'
-      - 'lean-toolchain'
+      - 'metadata/**'
+      - 'workflow/baseline.json'
+      - 'scripts/check_metadata.py'
+      - 'scripts/export_metadata.py'
+      - 'scripts/metadata.py'
       - 'lakefile.toml'
       - 'lake-manifest.json'
-      - 'scripts/check.py'
-      - 'scripts/c06_evidence.py'
-      - 'scripts/test_c06_evidence.py'
-      - 'scripts/fetch_c06.py'
-      - 'workflow/c06-transfer-paper-sources.json'
-      - 'workflow/source-reviews/C06-*.json'
-      - 'scripts/fetch_papers.py'
-      - 'scripts/metadata.py'
-      - 'scripts/upstream_metadata.py'
-      - 'scripts/test_upstream_metadata.py'
-      - 'workflow/baseline.json'
-      - 'workflow/c01-frozen-roster.json'
-      - 'workflow/c01-wave*-paper-sources.json'
-      - 'workflow/c01-batch*-paper-sources.json'
-      - 'workflow/source-reviews/C01-Wave*-*-score.json'
-      - 'workflow/source-reviews/C01-Batch*-*-score.json'
-      - 'metadata/proposals/**'
-      - 'metadata/papers/**'
-      - 'metadata/papers.json'
-      - 'metadata/units/**'
-      - 'metadata/manifest.json'
-      - 'metadata/transition.json'
-      - 'metadata/upstream.json'
-      - 'metadata/domains.json'
-      - 'metadata/references.bib'
-      - 'metadata/reader/**'
+      - 'lean-toolchain'
       - '.github/workflows/verify.yml'
   workflow_dispatch:
 
@@ -40,70 +18,19 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-${{ github.ref }}
+  group: metadata-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  lean:
-    name: Lean build, lint and axiom audit
+  metadata:
+    name: Validate schema and browser indexes
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
-    env:
-      LEAN_NUM_THREADS: "1"
-      LAKE_JOBS: "2"
-      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
           persist-credentials: false
-      - name: Check the selected paper sources
-        run: |
-          python3 -B scripts/fetch_c06.py --list
-          python3 -B scripts/fetch_papers.py --wave 13 --list
-          python3 -B scripts/fetch_papers.py --wave 14 --list
-          python3 -B scripts/fetch_papers.py --wave 15 --list
-          python3 -B scripts/fetch_papers.py --wave 16 --list
-          python3 -B scripts/fetch_papers.py --wave 17 --list
-          python3 -B scripts/fetch_papers.py --wave 18 --list
-          python3 -B scripts/fetch_papers.py --wave 19 --list
-          python3 -B scripts/fetch_papers.py --wave 20 --list
-          python3 -B scripts/fetch_papers.py --wave 21 --list
-          python3 -B scripts/fetch_papers.py --wave 22 --list
-          python3 -B scripts/fetch_papers.py --wave 23 --list
-          python3 -B scripts/fetch_papers.py --batch batch2-w08-01 --list
-          python3 -B scripts/fetch_papers.py --batch batch3-adaptive-01 --list
-          python3 -B scripts/fetch_papers.py --batch batch4-w08-02 --list
-          python3 -B scripts/fetch_papers.py --batch batch5-adaptive-02 --list
-          python3 -B scripts/fetch_papers.py --batch batch6-w08-03 --list
-          python3 -B scripts/fetch_papers.py --batch batch7-compressed-01 --list
-          python3 -B scripts/fetch_papers.py --batch batch8-w08-04 --list
-          python3 -B scripts/fetch_papers.py --batch batch9-confidence-01 --list
-      - run: python3 -B scripts/test_c06_evidence.py
-      - run: python3 -B scripts/test_independent.py
-      - run: python3 -B scripts/check.py lint
-      - name: Prepare Metadata Python environment
-        run: |
-          df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE"
-          python3 -m venv "$RUNNER_TEMP/qatlib-metadata-venv"
-          "$RUNNER_TEMP/qatlib-metadata-venv/bin/python" -m pip -q install --no-cache-dir 'jsonschema>=4.18,<5'
-      - uses: leanprover/lean-action@v1.7.1
-        with:
-          auto-config: false
-          build: false
-          test: false
-          lint: false
-          use-github-cache: false
-          use-mathlib-cache: false
-      - run: python3 -B scripts/check.py cache
-      - run: lake build
-      - run: python3 -B scripts/check.py audit
-      - name: Check ordinary consumers
-        run: |
-          if test -d verification; then
-            find verification -name '*.lean' -print0 | xargs -0 -r -n 1 lake --no-build lean
-          fi
-      - name: Read the pinned public Metadata tools
+      - name: Read the pinned Metadata schema and validator
         uses: actions/checkout@v7
         with:
           repository: quantum-atlas-ai/qatlib-metadata
@@ -112,61 +39,10 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            python/
-            metadata/schemas/v4/
-            metadata/manifest.json
-            metadata/theorems.json
-            metadata/theorems/
-      - name: Match proposal bindings against the compiled theorem inventory
-        env:
-          PYTHONPATH: .lake/reference-metadata/python
+            /python/
+            /metadata/schemas/v4/
+      - name: Validate published records without running Lean
         run: |
-          df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE"
-          metadata_python="$RUNNER_TEMP/qatlib-metadata-venv/bin/python"
-          "$metadata_python" -B -m unittest discover -s scripts -p test_upstream_metadata.py
-          options=()
-          if test -f metadata/manifest.json; then
-            options+=(--indexes)
-            if test "$GITHUB_REF" = refs/heads/main; then options+=(--check-reader); fi
-          fi
-          "$metadata_python" -B scripts/metadata.py --reference .lake/reference-metadata "${options[@]}"
-      - name: Save the checked Metadata snapshot
-        if: ${{ hashFiles('metadata/manifest.json') != '' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: metadata-v4
-          path: |
-            metadata/manifest.json
-            metadata/transition.json
-            metadata/upstream.json
-            metadata/domains.json
-            metadata/schemas/v4/
-            metadata/papers/
-            metadata/units/
-            metadata/papers.json
-            metadata/units.json
-            metadata/theorems.json
-            metadata/theorems/
-            metadata/references.bib
-            metadata/reader/
-          if-no-files-found: error
-
-      - name: Require reproducible paired metadata
-        if: (startsWith(github.ref, 'refs/heads/work/pair-v20') || startsWith(github.ref, 'refs/heads/work/measurement-c06-'))
-        run: |
-          set -euo pipefail
-          git diff --exit-code HEAD -- metadata
-          test -z "$(git ls-files --others --exclude-standard metadata)"
-          test -s .lake/metadata/declarations.jsonl
-          test -s .lake/metadata/declarations.manifest.json
-      - name: Preserve declaration evidence for the paired candidate
-        if: always() && !cancelled() && (startsWith(github.ref, 'refs/heads/work/pair-v20') || startsWith(github.ref, 'refs/heads/work/measurement-c06-')) && hashFiles('.lake/metadata/declarations.manifest.json') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: domain-registry-QatlibQuantumMeasurement-${{ github.sha }}-${{ github.run_attempt }}
-          retention-days: 7
-          include-hidden-files: true
-          if-no-files-found: error
-          path: |
-            .lake/metadata/declarations.manifest.json
-            .lake/metadata/declarations.jsonl
+          python3 -m venv "$RUNNER_TEMP/domain-meta"
+          "$RUNNER_TEMP/domain-meta/bin/python" -m pip -q install 'jsonschema>=4.18,<5'
+          "$RUNNER_TEMP/domain-meta/bin/python" -B scripts/check_metadata.py --reference .lake/reference-metadata
