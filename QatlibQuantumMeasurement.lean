@@ -47,6 +47,7 @@ public import QatlibQuantumMeasurement.Papers.BoundedJoint26.MomentContraction
 public import QatlibQuantumMeasurement.Papers.BoundedJoint26.SupportGraphs
 public import QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank
 public import QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit
+public import QatlibQuantumMeasurement.Papers.BuresRank16.MainResults.RankChange
 public import QatlibQuantumMeasurement.Papers.CSBounds12.CompressedBounds
 public import QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing
 public import QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness
@@ -118,6 +119,7 @@ public import QatlibQuantumMeasurement.Papers.FerrieMLE18.PauliPosterior
 public import QatlibQuantumMeasurement.Papers.FerrieMLE18.TiltedPosterior
 public import QatlibQuantumMeasurement.Papers.FewBasisQST20.CoherenceReconstruction
 public import QatlibQuantumMeasurement.Papers.FidLower22.FidelityLowerBound
+public import QatlibQuantumMeasurement.Papers.FidSuscQFI14.MainResults.DensityDerivative
 public import QatlibQuantumMeasurement.Papers.FilterConf12.FilterConfidence
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.RightOverlap
 public import QatlibQuantumMeasurement.Papers.FiniteDisc12.TensorTrace

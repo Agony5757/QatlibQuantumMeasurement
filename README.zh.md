@@ -38,6 +38,13 @@ python -B scripts/fetch_papers.py --list --batch batch9-confidence-01
 python -B scripts/fetch_papers.py --download ../QatlibQuantumMeasurement-papers --batch batch9-confidence-01
 ```
 
+[C06 量子计量清单](workflow/c06-transfer-paper-sources.json)记录两篇待迁入论文的固定版次，独立于 C01 准入名单。沿用上方固定的 Python 环境。
+
+```sh
+python -B scripts/fetch_c06.py --list
+python -B scripts/fetch_c06.py --download ../QatlibQuantumMeasurement-papers
+```
+
 ## 完整验收
 
 首次构建还需准备锁定的上游。以下命令用于整仓验证，完整门禁见 [GitHub Actions](.github/workflows/verify.yml)。

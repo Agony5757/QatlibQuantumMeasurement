@@ -38,6 +38,13 @@ python -B scripts/fetch_papers.py --list --batch batch9-confidence-01
 python -B scripts/fetch_papers.py --download ../QatlibQuantumMeasurement-papers --batch batch9-confidence-01
 ```
 
+The [C06 metrology roster](workflow/c06-transfer-paper-sources.json) records the two editions under transfer review. The C01 selection is unchanged. Use the same pinned Python environment.
+
+```sh
+python -B scripts/fetch_c06.py --list
+python -B scripts/fetch_c06.py --download ../QatlibQuantumMeasurement-papers
+```
+
 ## Full verification
 
 The first build also prepares locked upstream dependencies. For library-wide verification, use the commands below. The full set of checks is in [GitHub Actions](.github/workflows/verify.yml).
