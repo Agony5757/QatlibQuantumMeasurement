@@ -1,0 +1,29 @@
+name: Verify C06 source editions
+on:
+  push:
+    branches: [main, 'work/**']
+    paths:
+      - 'workflow/c06-transfer-paper-sources.json'
+      - 'scripts/fetch_c06.py'
+      - 'scripts/fetch_papers.py'
+      - '.github/workflows/c06-sources.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  editions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Retrieve both fixed PDF editions into an empty directory
+        run: |
+          python3 -m venv "$RUNNER_TEMP/c06-tools"
+          source "$RUNNER_TEMP/c06-tools/bin/activate"
+          python -m pip install --no-cache-dir 'qatlas-cli==0.34.0'
+          python -B scripts/fetch_c06.py --list
+          python -B scripts/fetch_c06.py --download "$RUNNER_TEMP/c06-pdfs"

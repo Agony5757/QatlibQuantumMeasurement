@@ -8,6 +8,11 @@ on:
       - 'lakefile.toml'
       - 'lake-manifest.json'
       - 'scripts/check.py'
+      - 'scripts/c06_evidence.py'
+      - 'scripts/test_c06_evidence.py'
+      - 'scripts/fetch_c06.py'
+      - 'workflow/c06-transfer-paper-sources.json'
+      - 'workflow/source-reviews/C06-*.json'
       - 'scripts/fetch_papers.py'
       - 'scripts/metadata.py'
       - 'scripts/upstream_metadata.py'
@@ -54,6 +59,7 @@ jobs:
           persist-credentials: false
       - name: Check the selected paper sources
         run: |
+          python3 -B scripts/fetch_c06.py --list
           python3 -B scripts/fetch_papers.py --wave 13 --list
           python3 -B scripts/fetch_papers.py --wave 14 --list
           python3 -B scripts/fetch_papers.py --wave 15 --list
@@ -73,6 +79,7 @@ jobs:
           python3 -B scripts/fetch_papers.py --batch batch7-compressed-01 --list
           python3 -B scripts/fetch_papers.py --batch batch8-w08-04 --list
           python3 -B scripts/fetch_papers.py --batch batch9-confidence-01 --list
+      - run: python3 -B scripts/test_c06_evidence.py
       - run: python3 -B scripts/test_independent.py
       - run: python3 -B scripts/check.py lint
       - name: Prepare Metadata Python environment
@@ -145,7 +152,7 @@ jobs:
           if-no-files-found: error
 
       - name: Require reproducible paired metadata
-        if: startsWith(github.ref, 'refs/heads/work/pair-v20')
+        if: (startsWith(github.ref, 'refs/heads/work/pair-v20') || startsWith(github.ref, 'refs/heads/work/measurement-c06-'))
         run: |
           set -euo pipefail
           git diff --exit-code HEAD -- metadata
@@ -153,7 +160,7 @@ jobs:
           test -s .lake/metadata/declarations.jsonl
           test -s .lake/metadata/declarations.manifest.json
       - name: Preserve declaration evidence for the paired candidate
-        if: always() && !cancelled() && startsWith(github.ref, 'refs/heads/work/pair-v20') && hashFiles('.lake/metadata/declarations.manifest.json') != ''
+        if: always() && !cancelled() && (startsWith(github.ref, 'refs/heads/work/pair-v20') || startsWith(github.ref, 'refs/heads/work/measurement-c06-')) && hashFiles('.lake/metadata/declarations.manifest.json') != ''
         uses: actions/upload-artifact@v4
         with:
           name: domain-registry-QatlibQuantumMeasurement-${{ github.sha }}-${{ github.run_attempt }}

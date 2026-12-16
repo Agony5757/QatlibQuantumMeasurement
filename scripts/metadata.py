@@ -66,8 +66,11 @@ def registry(out, reference):
     extra = sorted(path for path in (root / ".lake/packages").glob("*/.lake/build/lib/lean") if path.is_dir())
     modules = sorted(str(path) for path in Path(NAMESPACE).rglob("*.lean"))
     out.parent.mkdir(parents=True, exist_ok=True)
+    from c06_evidence import render_groups
+    plan = out.with_name("render-batches.json")
+    write(plan, render_groups(modules))
     build_declaration_registry(root, build, modules, namespace=NAMESPACE, commit=rev,
-                               out=out, extra_lean_paths=extra)
+                               out=out, extra_lean_paths=extra, render_batches=plan)
     compiled = registry_file(out)
     pin_file = Path("metadata/upstream.json")
     if pin_file.is_file():
@@ -99,10 +102,17 @@ def verify_proposals(compiled):
             raise SystemExit(f"{path}: proposal Qatlib pin differs from this repository")
         bindings = [b for c in proposal["claims"] for b in c["lean"]]
         bindings.extend(d["lean"] for d in proposal["supplemental_results"])
+        for c in proposal["claims"]:
+            bindings.extend(c.get("partial_evidence", []))
+            bindings.extend(c.get("counterevidence", []))
+        for d in proposal["supplemental_results"]:
+            bindings.extend(d.get("additional_lean", []))
         for b in bindings:
             d = declarations.get(b["fqn"])
             if d is None or d["module"] != b["module"]:
                 raise SystemExit(f"{path}: compiled public binding does not match {b['fqn']}")
+    from c06_evidence import check_c06
+    check_c06(declarations)
     print("METADATA_PROPOSALS_OK")
 
 

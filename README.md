@@ -2,7 +2,7 @@
 
 [简体中文](README.zh.md) · [Plan #1](https://github.com/quantum-atlas-ai/QatlibQuantumMeasurement/issues/1) · [Ledger #15](https://github.com/quantum-atlas-ai/QatlibQuantumMeasurement/issues/15) · [Apache-2.0](LICENSE)
 
-This library covers state tomography, state discrimination and hypothesis testing. The [paper index](metadata/papers.json) contains 315 records. Some cover selected results only. Each record describes its scope and open obligations.
+This library covers state tomography, state discrimination, hypothesis testing and quantum metrology. The [paper index](metadata/papers.json) contains 317 records. Some cover selected results only. Each record describes its scope and open obligations.
 
 This domain has 718 candidates in the 10,000-work intake. The independent [C01 screening record](workflow/c01-frozen-roster.json) retains its original scope. [Quantum Dynamics](https://github.com/quantum-atlas-ai/QatlibQuantumDynamics/issues/1) owns C09 batches 118–130. References in earlier surveys do not open new batches. See [assignments to other domains](workflow/assigned-elsewhere.csv). Run `python3 -B scripts/check_assignment.py` to check for duplicate review work.
 
@@ -38,12 +38,14 @@ python -B scripts/fetch_papers.py --list --batch batch9-confidence-01
 python -B scripts/fetch_papers.py --download ../QatlibQuantumMeasurement-papers --batch batch9-confidence-01
 ```
 
-The [C06 metrology roster](workflow/c06-transfer-paper-sources.json) records the two editions under transfer review. The C01 selection is unchanged. Use the same pinned Python environment.
+The [C06 metrology roster](workflow/c06-transfer-paper-sources.json) fixes two editions. [BuresRank16](metadata/papers/BuresRank16.json) treats a diagonal qubit family at a rank change. [FidSuscQFI14](metadata/papers/FidSuscQFI14.json) includes three counterexamples. Both records give the proof limits. The C01 selection is unchanged. Use the same pinned Python environment.
 
 ```sh
 python -B scripts/fetch_c06.py --list
 python -B scripts/fetch_c06.py --download ../QatlibQuantumMeasurement-papers
 ```
+
+Treat surveys, textbooks and other secondary sources as background. Before opening an independent proof task, identify the primary research article, fix its edition and cite the exact claim. [C06 source reviews](workflow/source-reviews/C06-transfer.json) record that check for both papers.
 
 ## Full verification
 

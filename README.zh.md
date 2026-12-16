@@ -2,7 +2,7 @@
 
 [English](README.md) · [规划 #1](https://github.com/quantum-atlas-ai/QatlibQuantumMeasurement/issues/1) · [台账 #15](https://github.com/quantum-atlas-ai/QatlibQuantumMeasurement/issues/15) · [Apache-2.0](LICENSE)
 
-本仓研究量子态层析、态区分与假设检验。 [论文索引](metadata/papers.json)有 315 条登记。部分论文只覆盖选定结论，范围与缺口见各篇记录。
+本仓研究量子态层析、态区分、假设检验与量子计量。 [论文索引](metadata/papers.json)有 317 条登记。部分论文只覆盖选定结论，范围与缺口见各篇记录。
 
 万篇计划中本仓负责 718 篇，[C01 历史筛选清册](workflow/c01-frozen-roster.json)保留其原有范围。C09 由[量子动力学仓](https://github.com/quantum-atlas-ai/QatlibQuantumDynamics/issues/1)第 118–130 批负责。旧综述提到的[调组作品](workflow/assigned-elsewhere.csv)不在本仓另开批次。 执行 `python3 -B scripts/check_assignment.py` 可核对跨仓重复项。
 
@@ -38,12 +38,14 @@ python -B scripts/fetch_papers.py --list --batch batch9-confidence-01
 python -B scripts/fetch_papers.py --download ../QatlibQuantumMeasurement-papers --batch batch9-confidence-01
 ```
 
-[C06 量子计量清单](workflow/c06-transfer-paper-sources.json)记录两篇待迁入论文的固定版次，独立于 C01 准入名单。沿用上方固定的 Python 环境。
+[C06 量子计量清单](workflow/c06-transfer-paper-sources.json)固定两篇原文版次，独立于 C01 准入名单。[BuresRank16](metadata/papers/BuresRank16.json)处理对角量子比特态在秩变化处的特例，[FidSuscQFI14](metadata/papers/FidSuscQFI14.json)保留三个反例。两篇记录均列出证明范围和缺口。沿用上方固定的 Python 环境。
 
 ```sh
 python -B scripts/fetch_c06.py --list
 python -B scripts/fetch_c06.py --download ../QatlibQuantumMeasurement-papers
 ```
+
+综述、教材等二手来源只作背景。独立证明任务应追溯至原始研究，固定原文版次并标注具体主张。[C06 来源审查](workflow/source-reviews/C06-transfer.json)记录了这两篇的核验依据。
 
 ## 完整验收
 
