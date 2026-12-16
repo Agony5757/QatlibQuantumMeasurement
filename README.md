@@ -1,6 +1,6 @@
 # Quantum measurement and inference
 
-[简体中文](README.zh.md) · [Plan #1](../../issues/1) · [Ledger #15](../../issues/15) · [Apache-2.0](LICENSE)
+[简体中文](README.zh.md) · [Plan #1](https://github.com/quantum-atlas-ai/QatlibQuantumMeasurement/issues/1) · [Ledger #15](https://github.com/quantum-atlas-ai/QatlibQuantumMeasurement/issues/15) · [Apache-2.0](LICENSE)
 
 This library covers state tomography, state discrimination and hypothesis testing. The [paper index](metadata/papers.json) contains 315 records. Some cover selected results only. Each record describes its scope and open obligations.
 

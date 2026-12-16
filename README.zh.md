@@ -1,6 +1,6 @@
 # 量子测量与推断
 
-[English](README.md) · [规划 #1](../../issues/1) · [台账 #15](../../issues/15) · [Apache-2.0](LICENSE)
+[English](README.md) · [规划 #1](https://github.com/quantum-atlas-ai/QatlibQuantumMeasurement/issues/1) · [台账 #15](https://github.com/quantum-atlas-ai/QatlibQuantumMeasurement/issues/15) · [Apache-2.0](LICENSE)
 
 本仓研究量子态层析、态区分与假设检验。 [论文索引](metadata/papers.json)有 315 条登记。部分论文只覆盖选定结论，范围与缺口见各篇记录。
 
