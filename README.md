@@ -6,7 +6,7 @@
 
 </div>
 
-The library studies how measurement outcomes constrain an unknown quantum state. It covers state tomography, state discrimination and quantum hypothesis testing.
+The library studies how measurement outcomes constrain an unknown quantum state. It covers state tomography, state discrimination, quantum hypothesis testing and quantum metrology.
 
 The [paper index](metadata/papers.json) links each record to its source edition, Lean declarations and proof coverage. Check the hypotheses and remaining gaps before reusing a result.
 
@@ -48,6 +48,17 @@ python3 -m venv ../QatlibQuantumMeasurement-paper-tools
 python -m pip install 'qatlas-cli==0.34.0'
 python -B scripts/fetch_papers.py --list
 python -B scripts/fetch_papers.py --download ../QatlibQuantumMeasurement-papers
+```
+
+### Quantum metrology sources
+
+The [Bures metric example](metadata/papers/BuresRank16.json) treats a diagonal qubit family at a change in rank. The [fidelity susceptibility record](metadata/papers/FidSuscQFI14.json) includes three counterexamples. Both records describe the scope and limits of their proofs.
+
+See the [source list](workflow/c06-transfer-paper-sources.json) and [edition checks](workflow/source-reviews/C06-transfer.json). Use the same Python environment to retrieve these two papers.
+
+```sh
+python -B scripts/fetch_c06.py --list
+python -B scripts/fetch_c06.py --download ../QatlibQuantumMeasurement-papers
 ```
 
 ## Verification

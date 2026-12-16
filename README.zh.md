@@ -6,7 +6,7 @@
 
 </div>
 
-本库研究如何利用测量结果推断未知量子态，涵盖量子态层析、态区分和量子假设检验。
+本库研究如何利用测量结果推断未知量子态，涵盖量子态层析、态区分、量子假设检验与量子精密测量。
 
 [论文索引](metadata/papers.json)将原文版次、Lean 声明和证明范围关联起来。复用结论前，请核对定理的前提与尚未覆盖的情形。
 
@@ -48,6 +48,17 @@ python3 -m venv ../QatlibQuantumMeasurement-paper-tools
 python -m pip install 'qatlas-cli==0.34.0'
 python -B scripts/fetch_papers.py --list
 python -B scripts/fetch_papers.py --download ../QatlibQuantumMeasurement-papers
+```
+
+### 量子精密测量的原文
+
+[Bures 度量](metadata/papers/BuresRank16.json)的示例讨论对角单量子比特态族在秩变化处的行为。[保真度易感性](metadata/papers/FidSuscQFI14.json)的记录包含三个反例。两份记录分别说明适用条件和证明边界。
+
+可在上面的 Python 环境中查看[原文清单](workflow/c06-transfer-paper-sources.json)和[版次核验记录](workflow/source-reviews/C06-transfer.json)，再运行以下命令获取这两篇论文。
+
+```sh
+python -B scripts/fetch_c06.py --list
+python -B scripts/fetch_c06.py --download ../QatlibQuantumMeasurement-papers
 ```
 
 ## 验证
