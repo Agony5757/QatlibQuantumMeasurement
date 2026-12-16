@@ -73,7 +73,7 @@ def registry(out, reference):
                                out=out, extra_lean_paths=extra, render_batches=plan)
     compiled = registry_file(out)
     pin_file = Path("metadata/upstream.json")
-    if pin_file.is_file():
+    if pin_file.is_file() and read(pin_file):
         from upstream_metadata import export_upstream
 
         upstream = export_upstream(reference, read("workflow/baseline.json"),
@@ -93,12 +93,19 @@ def verify_proposals(compiled):
     pins = [pkg["rev"] for pkg in lock["packages"] if pkg["name"] == "Qatlib" and not pkg["inherited"]]
     if pins != [baseline]:
         raise SystemExit("Qatlib revision does not match the metadata baseline")
+    from verify_transfer import transfer
+    archived = transfer()["historical_proposals"]
     for path in sorted(Path("metadata/proposals").glob("*.json")):
         if path.stem == "schema":
             continue
         proposal = read(path)
         validator.validate(proposal)
-        if proposal["qatlib_commit"] != baseline:
+        relocated = {}
+        if proposal["qatlib_commit"] == archived["qatlib"]:
+            if sha256(path.read_bytes()).hexdigest() != archived["records"].get(path.stem):
+                raise SystemExit(f"{path}: the historical proposal does not match the original run")
+            relocated = archived["module_redirects"]
+        elif proposal["qatlib_commit"] != baseline:
             raise SystemExit(f"{path}: proposal Qatlib pin differs from this repository")
         bindings = [b for c in proposal["claims"] for b in c["lean"]]
         bindings.extend(d["lean"] for d in proposal["supplemental_results"])
@@ -109,7 +116,7 @@ def verify_proposals(compiled):
             bindings.extend(d.get("additional_lean", []))
         for b in bindings:
             d = declarations.get(b["fqn"])
-            if d is None or d["module"] != b["module"]:
+            if d is None or d["module"] != relocated.get(b["module"], b["module"]):
                 raise SystemExit(f"{path}: compiled public binding does not match {b['fqn']}")
     from c06_evidence import check_c06
     check_c06(declarations)
@@ -151,11 +158,15 @@ def verify_retained_reviews(compiled):
                              for path in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"))
     previous_theorems = json.loads(previous("metadata/theorems.json"))
     declarations, _ = registry_map(compiled)
+    from verify_transfer import check_transfer
+    transferred = {row["paper"]: row["target_review_commit"] for row in check_transfer()["papers"].values()}
     reused = {}
     printed_changes = set()
     for path in sorted(Path("metadata/papers").glob("*.json")):
         paper = read(path)
         review = paper["coverage_review"]["library_commit"]
+        if review == transferred.get(paper["id"]):
+            continue
         if review not in bases:
             continue
         data = path.read_bytes()
@@ -194,12 +205,13 @@ def main():
     verify_proposals(compiled)
     if args.indexes:
         from qatlib_metadata.indexes import write_indexes
-        from qatlib_metadata.schema import validate_tree
+        from verify_transfer import validate_export, with_shared
         from qatlib_metadata.web_reader import generate as generate_reader
 
+        with_shared(compiled, args.reference)
         verify_retained_reviews(compiled)
         write_indexes(Path.cwd(), compiled)
-        findings = validate_tree(Path.cwd(), registry=compiled)
+        findings = validate_export(Path.cwd(), compiled)
         if findings:
             raise SystemExit("\n".join(f"{f.code}: {f.message}" for f in findings))
         print("METADATA_V4_OK")
