@@ -1,7 +1,7 @@
 module
 
 public import QatlibQuantumMeasurement.Papers.MpoTomog24.MeasurementIsometry
-public import Qatlib.Foundations.OperatorErrors.OperatorError
+public import Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError
 public import QuantumInfo.ForMathlib.MatrixNorm.TraceNorm
 import Mathlib.Tactic.NoncommRing
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Basic
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 public import QuantumInfo.ForMathlib.MatrixNorm.TraceNorm
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.FidelityWitness
 
