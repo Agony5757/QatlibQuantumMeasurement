@@ -1,0 +1,22 @@
+name: Check review ownership
+on:
+  push:
+    branches: [main, 'work/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify transferred identities and current source selections
+        run: |
+          python3 -B scripts/test_assignment.py
+          python3 -B scripts/check_assignment.py

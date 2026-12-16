@@ -4,6 +4,8 @@
 
 This library covers state tomography, state discrimination and hypothesis testing. The [paper index](metadata/papers.json) contains 315 records. Some cover selected results only. Each record describes its scope and open obligations.
 
+This domain has 718 candidates in the 10,000-work intake. The independent [C01 screening record](workflow/c01-frozen-roster.json) retains its original scope. [Quantum Dynamics](https://github.com/quantum-atlas-ai/QatlibQuantumDynamics/issues/1) owns C09 batches 118–130. References in earlier surveys do not open new batches. See [assignments to other domains](workflow/assigned-elsewhere.csv). Run `python3 -B scripts/check_assignment.py` to check for duplicate review work.
+
 Build this domain library independently. Qatlib provides common definitions, algorithm interfaces and Zoo papers. Domain-specific results and their evidence live here. Consult Metadata for references without installing other domain repositories. [Optional certificates](https://github.com/quantum-atlas-ai/qatlib-certificates) are available separately.
 
 ## Using a result

@@ -4,6 +4,8 @@
 
 本仓研究量子态层析、态区分与假设检验。 [论文索引](metadata/papers.json)有 315 条登记。部分论文只覆盖选定结论，范围与缺口见各篇记录。
 
+万篇计划中本仓负责 718 篇，[C01 历史筛选清册](workflow/c01-frozen-roster.json)保留其原有范围。C09 由[量子动力学仓](https://github.com/quantum-atlas-ai/QatlibQuantumDynamics/issues/1)第 118–130 批负责。旧综述提到的[调组作品](workflow/assigned-elsewhere.csv)不在本仓另开批次。 执行 `python3 -B scripts/check_assignment.py` 可核对跨仓重复项。
+
 各领域仓独立构建。Qatlib 提供通用定义、算法接口与 Zoo 论文。这里保留领域论文的原文主张和证明。跨论文引用可在 Metadata 查询，其他领域仓无需安装。[可选计算证书](https://github.com/quantum-atlas-ai/qatlib-certificates)按需领取。
 
 ## 实际调用
