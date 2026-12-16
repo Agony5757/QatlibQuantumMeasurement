@@ -1,18 +1,30 @@
-# Quantum measurement and inference
+<div align="center">
 
-[简体中文](README.zh.md) · [Plan #1](https://github.com/quantum-atlas-ai/QatlibQuantumMeasurement/issues/1) · [Ledger #15](https://github.com/quantum-atlas-ai/QatlibQuantumMeasurement/issues/15) · [Apache-2.0](LICENSE)
+# Qatlib · Quantum measurement and inference
 
-This library covers state tomography, state discrimination and hypothesis testing. The [paper index](metadata/papers.json) contains 315 records. Some cover selected results only. Each record describes its scope and open obligations.
+[简体中文](README.zh.md) · [Papers](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?repo=QatlibQuantumMeasurement) · [Findings](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?repo=QatlibQuantumMeasurement&tab=errata) · [Dependencies & builds](https://quantum-atlas-ai.github.io/qatlib/en/papers.html?tab=build) · [Apache-2.0](LICENSE)
 
-This domain has 718 candidates in the 10,000-work intake. The independent [C01 screening record](workflow/c01-frozen-roster.json) retains its original scope. [Quantum Dynamics](https://github.com/quantum-atlas-ai/QatlibQuantumDynamics/issues/1) owns C09 batches 118–130. References in earlier surveys do not open new batches. See [assignments to other domains](workflow/assigned-elsewhere.csv). Run `python3 -B scripts/check_assignment.py` to check for duplicate review work.
+</div>
 
-Build this domain library independently. Qatlib provides common definitions, algorithm interfaces and Zoo papers. Domain-specific results and their evidence live here. Consult Metadata for references without installing other domain repositories. [Optional certificates](https://github.com/quantum-atlas-ai/qatlib-certificates) are available separately.
+The library studies how measurement outcomes constrain an unknown quantum state. It covers state tomography, state discrimination and quantum hypothesis testing.
 
-The [version lock](workflow/baseline.json) pairs Qatlib v2026.12.10 with Metadata v2026.12.10 (schema v4).
+The [paper index](metadata/papers.json) links each record to its source edition, Lean declarations and proof coverage. Check the hypotheses and remaining gaps before reusing a result.
 
-## Using a result
+## Using this library
 
-Install [elan](https://github.com/leanprover/elan) and work in the repository root. Use the pinned [Lean toolchain](lean-toolchain) and [Lake manifest](lake-manifest.json). The only direct package dependency is [Qatlib](https://github.com/quantum-atlas-ai/qatlib).
+Install [elan](https://github.com/leanprover/elan) and run the commands from the repository root. The [toolchain](lean-toolchain) selects Lean 4.35.0. [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) is the only direct [Lake dependency](lakefile.toml). You can build this library without cloning other domain repositories.
+
+For the example state, two choices of measurement phase give Born probabilities of 2/3 and 7/12.
+
+```lean
+import QatlibQuantumMeasurement.Papers.AdaptiveDim20.PairFisher
+
+#check QatlibQuantumMeasurement.Papers.AdaptiveDim20.pair_born_quadratures
+```
+
+[Theorem source](QatlibQuantumMeasurement/Papers/AdaptiveDim20/PairFisher.lean) · [Worked example](verification/AdaptiveHighDimConsumer.lean)
+
+To build just this module, inspect its dependencies, fetch the required cache entries and then run Lake.
 
 ```sh
 python3 -B scripts/check.py plan --target QatlibQuantumMeasurement.Papers.AdaptiveDim20.PairFisher
@@ -20,27 +32,29 @@ python3 -B scripts/check.py cache --target QatlibQuantumMeasurement.Papers.Adapt
 lake build +QatlibQuantumMeasurement.Papers.AdaptiveDim20.PairFisher
 ```
 
-```lean
-import QatlibQuantumMeasurement.Papers.AdaptiveDim20.PairFisher
-```
+## Papers and findings
 
-[Consumer example](verification/AdaptiveHighDimConsumer.lean) · For the test state in AdaptiveDim20, two selected Born probabilities are 2/3 and 7/12.
+We formalize results from original research papers. Reviews, surveys, tutorials, lecture notes and textbooks serve as background and help locate primary sources.
 
-## Pinned papers
+Each [paper record](metadata/papers) stores findings in `errata`. The record distinguishes confirmed defects, documented observations and cases where review found no defect. [Open an issue](https://github.com/quantum-atlas-ai/QatlibQuantumMeasurement/issues/new) with the source edition, page or equation, and supporting evidence.
 
-The [source roster](workflow/c01-batch9-confidence-01-paper-sources.json) records the selected editions. From the repository root, use Python 3.11 or later to list and download the same selection. The downloader verifies SHA-256 digests. You can replace the batch selector with `--wave 23`.
+### Source editions
+
+With Python 3.11 or later, list the default selection from the [source list](workflow/c01-wave13-paper-sources.json) before downloading. The downloader verifies each file against its recorded SHA-256 digest.
 
 ```sh
 python3 -m venv ../QatlibQuantumMeasurement-paper-tools
 . ../QatlibQuantumMeasurement-paper-tools/bin/activate
 python -m pip install 'qatlas-cli==0.34.0'
-python -B scripts/fetch_papers.py --list --batch batch9-confidence-01
-python -B scripts/fetch_papers.py --download ../QatlibQuantumMeasurement-papers --batch batch9-confidence-01
+python -B scripts/fetch_papers.py --list
+python -B scripts/fetch_papers.py --download ../QatlibQuantumMeasurement-papers
 ```
 
-## Full verification
+## Verification
 
-The first build also prepares locked upstream dependencies. For library-wide verification, use the commands below. The full set of checks is in [GitHub Actions](.github/workflows/verify.yml).
+The [version record](workflow/baseline.json) pairs [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) with [Metadata v2026.12.10](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v2026.12.10). The [Lake manifest](lake-manifest.json) fixes transitive dependencies. The [verification workflow](.github/workflows/verify.yml) lists all checks.
+
+For a full build, check the library and its axioms, then run the example above.
 
 ```sh
 python3 -B scripts/check.py lint
@@ -50,4 +64,4 @@ python3 -B scripts/check.py audit
 lake --no-build lean verification/AdaptiveHighDimConsumer.lean
 ```
 
-[Upstream pins](workflow/baseline.json) · [Metadata v4](metadata/manifest.json) · [Qatlib](https://github.com/quantum-atlas-ai/qatlib)
+[Qatlib](https://github.com/quantum-atlas-ai/qatlib) · [Metadata v4](metadata/manifest.json) · [Optional certificates](https://github.com/quantum-atlas-ai/qatlib-certificates)
