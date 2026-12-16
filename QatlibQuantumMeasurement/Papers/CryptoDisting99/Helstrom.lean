@@ -1,6 +1,6 @@
 module
 
-public import Qatlib.Papers.CryptoDisting99.Equivalence.Proposition1.Proposition1HelstromError
+public import QatlibQuantumMeasurement.Papers.CryptoDisting99.Equivalence.Proposition1.Proposition1HelstromError
 
 /-!
 # Binary discrimination with equal priors
