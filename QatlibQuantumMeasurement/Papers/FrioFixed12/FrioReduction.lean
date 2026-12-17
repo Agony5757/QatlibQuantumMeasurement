@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 
 @[expose] public section
 

@@ -1,0 +1,27 @@
+name: Verify C06 source editions
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  editions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        timeout-minutes: 5
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: '1'
+          GIT_HTTP_LOW_SPEED_TIME: '45'
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Retrieve both fixed PDF editions into an empty directory
+        run: |
+          python3 -m venv "$RUNNER_TEMP/c06-tools"
+          source "$RUNNER_TEMP/c06-tools/bin/activate"
+          python -m pip install --no-cache-dir 'qatlas-cli==0.34.0'
+          python -B scripts/fetch_c06.py --list
+          python -B scripts/fetch_c06.py --download "$RUNNER_TEMP/c06-pdfs"

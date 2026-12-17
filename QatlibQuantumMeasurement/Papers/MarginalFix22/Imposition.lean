@@ -1,7 +1,7 @@
 module
 
-public import Qatlib.Foundations.PureStateMath.MixedState
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 
