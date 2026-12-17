@@ -64,6 +64,15 @@ python -B scripts/fetch_papers.py --list
 python -B scripts/fetch_papers.py --download ../QatlibQuantumMeasurement-papers
 ```
 
+### C01 batch 10 sources
+
+The [batch 10 source list](workflow/c01-batch10-w08-05-paper-sources.json) fixes the eight W08.05 editions and their reading targets. Retrieve and verify them in the same Python environment:
+
+```sh
+python -B scripts/fetch_papers.py --batch batch10-w08-05 --list
+python -B scripts/fetch_papers.py --batch batch10-w08-05 --download ../QatlibQuantumMeasurement-papers
+```
+
 ### Quantum metrology sources
 
 The [Bures metric example](metadata/papers/BuresRank16.json) treats a diagonal qubit family at a change in rank. The [fidelity susceptibility record](metadata/papers/FidSuscQFI14.json) includes three counterexamples. Both records describe the scope and limits of their proofs.

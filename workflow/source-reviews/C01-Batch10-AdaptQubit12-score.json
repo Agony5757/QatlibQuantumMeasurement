@@ -1,0 +1,290 @@
+{
+  "paper_id": "AdaptQubit12",
+  "source_sha256": "ba2b60de0f98c1266df56e91f743ff17ba51c9b921245795bea1197c6ee4e9bb",
+  "library_commit": "ab555e5be37be9ef80653e68192b7afd31ee647a",
+  "dimensions": {
+    "math": {
+      "target": "Exact A-optimal design, finite-result CRB, conditional/unconditional Fisher and information identities.",
+      "boundary": "Proves the spherical minimum-eigenvector solution, finite-result generalized CRB and explicit Fisher counterexample. Fully general adaptive expected-risk asymptotics remain in c002.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.aOptimality_min_iff_max_gain": {
+              "coverage": "partial_support",
+              "note": "A-optimality selection criterion equivalence (Eq. (15)): minimizing the updated objective `K₀ - gain(a)` over candidate axes `a` is equivalent to maximizing the nonnegative gain `gain(a)`."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.aOptimality_trace_reduction": {
+              "coverage": "partial_support",
+              "note": "Trace reduction formula for the A-optimality objective `K̃_{n+1} = tr[H F̃_{n+1}⁻¹]` (Eqs. (14)–(15)): updating `F̃_n` by a rank-1 Fisher term `c a aᵀ` decreases the trace objective by exactly `c · tr[H F̃_n⁻¹ (a aᵀ) F̃_n⁻¹] / (1 + c · aᵀ F̃_n⁻¹ a)`."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.adaptive_beats_nonadaptive_scaling": {
+              "coverage": "partial_support",
+              "note": "Two-step adaptive copy allocation: total trials `N = N₁ + N₂` (Eq. (21)). -/ public def twoStepTotal (N1 N2 : ℕ) : ℕ := N1 + N2 /-- Asymptotic scaling comparison (Sec. I & II.D): for every `N ≥ 1`, adaptive `N⁻¹` scaling dominates nonadaptive `N⁻³/⁴` scaling, recorded algebraically as `N⁻¹ ≤ N⁻³/⁴` via `(1/N)^4 ≤ (1/N)^3`."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProbMinus_eq_neg_axis": {
+              "coverage": "partial_support",
+              "note": "Axis-flip symmetry: `p_-(a|s) = p_+(-a|s)` (Eq. (16))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProb_nonneg": {
+              "coverage": "partial_support",
+              "note": "Nonnegativity of Born probabilities on the Bloch ball (`‖a‖² = 1`, `‖s‖² ≤ 1`) (Eq. (16))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProb_pos_interior": {
+              "coverage": "partial_support",
+              "note": "Strict positivity of Born probabilities on the interior Bloch ball (`‖s‖² < 1`, Sec. II.D): `0 < p_+(a|s)` and `0 < p_-(a|s)`, ensuring `1 - (a · s)² > 0` so the Fisher matrix is finite."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.bornProb_sum_eq_one": {
+              "coverage": "partial_support",
+              "note": "Born probability of the `+` outcome when measuring `ρ(s)` along axis `a`: `p_+(a|s) = (1 + a · s) / 2` (Eq. (16)). -/ public noncomputable def bornProbPlus (a s : BlochVec) : ℝ := (1 + dot3 a s) / 2 /-- Born probability of the `-` outcome when measuring `ρ(s)` along axis `a`: `p_-(a|s) = (1 - a · s) / 2` (Eq. (16)). -/ public noncomputable def bornProbMinus (a s : BlochVec) : ℝ := (1 - dot3 a s) / 2 /-- Normalization of the binary projective measurement: `p_+(a|s) + p_-(a|s) = 1` (Eq. (16))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_comm": {
+              "coverage": "partial_support",
+              "note": "A 3D Bloch vector `s ∈ ℝ³`. -/ public abbrev BlochVec := Fin 3 → ℝ /-- Euclidean inner product `u · v = ∑_{i=1}^3 u_i v_i` on `ℝ³`. -/ public def dot3 (u v : BlochVec) : ℝ := ∑ i : Fin 3, u i * v i /-- Squared Euclidean norm `‖u‖² = u · u` on `ℝ³`. -/ public def normSq3 (u : BlochVec) : ℝ := dot3 u u /-- Symmetry of the 3D inner product: `u · v = v · u`."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_sq_le_normSq3_mul": {
+              "coverage": "partial_support",
+              "note": "Cauchy–Schwarz inequality on `ℝ³`: `(u · v)² ≤ ‖u‖² · ‖v‖²`."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.dot3_sq_le_of_unit_axis": {
+              "coverage": "partial_support",
+              "note": "For a valid Bloch vector (`‖s‖² ≤ 1`) and unit measurement axis (`‖a‖² = 1`), `(a · s)² ≤ ‖s‖² ≤ 1` and `|a · s| ≤ 1` (Eq. (16))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.four_mul_bornProb_prod": {
+              "coverage": "partial_support",
+              "note": "Product identity for binary projective outcomes: `4 · p_+(a|s) · p_-(a|s) = 1 - (a · s)²` (denominator of the 1-qubit Fisher matrix, Eq. (12))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_eq_zero_iff": {
+              "coverage": "partial_support",
+              "note": "Separation `Δ_HS(s, s') = 0 → s = s'` (Eq. (18))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_le_lossIF": {
+              "coverage": "partial_support",
+              "note": "General comparison between Hilbert–Schmidt loss and infidelity on the Bloch ball (Eqs. (18) and (20)): `Δ_HS(s, s') ≤ Δ_IF(s, s')` for all `‖s‖² ≤ 1`, `‖s'‖² ≤ 1`."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_nonneg": {
+              "coverage": "partial_support",
+              "note": "Squared Hilbert–Schmidt distance on the 1-qubit Bloch ball: `Δ_HS(s, s') = (1/4) ‖s - s'‖²` (Eqs. (17)–(18)). -/ public noncomputable def lossHS (s s' : BlochVec) : ℝ := (1 / 4) * normSq3 (fun i => s i - s' i) /-- Infidelity on the 1-qubit Bloch ball: `Δ_IF(s, s') = (1/2) (1 - s · s' - √(1 - ‖s‖²) √(1 - ‖s'‖²))` (Eqs. (19)–(20)). -/ public noncomputable def lossIF (s s' : BlochVec) : ℝ := (1 / 2) * (1 - dot3 s s' - Real.sqrt (1 - normSq3 s) * Real.sqrt (1 - normSq3 s')) /-- Nonnegativity of `Δ_HS(s, s')` (Eq. (18))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_self": {
+              "coverage": "partial_support",
+              "note": "Zero-on-diagonal property `Δ_HS(s, s) = 0` (Eq. (18))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossHS_symm": {
+              "coverage": "partial_support",
+              "note": "Symmetry `Δ_HS(s, s') = Δ_HS(s', s)` (Eq. (18))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_eq_lossHS_pure": {
+              "coverage": "partial_support",
+              "note": "Pure-state coincidence of the two 1-qubit loss functions (Eqs. (18) and (20)): when `‖s‖² = ‖s'‖² = 1`, `Δ_IF(s, s') = Δ_HS(s, s') = (1 - s · s') / 2`."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_nonneg": {
+              "coverage": "partial_support",
+              "note": "Nonnegativity of 1-qubit infidelity on the Bloch ball (`‖s‖² ≤ 1`, `‖s'‖² ≤ 1`) (Eq. (20)): proved from the 4D Cauchy–Schwarz inequality on `(s, √(1 - ‖s‖²))`."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_self": {
+              "coverage": "partial_support",
+              "note": "Zero-on-diagonal property of infidelity for valid Bloch vectors: `Δ_IF(s, s) = 0` (Eq. (20))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.lossIF_symm": {
+              "coverage": "partial_support",
+              "note": "Symmetry of 1-qubit infidelity: `Δ_IF(s, s') = Δ_IF(s', s)` (Eq. (20))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.normSq3_nonneg": {
+              "coverage": "partial_support",
+              "note": "Nonnegativity of the squared Bloch norm: `0 ≤ ‖u‖²`."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.sherman_morrison_right_inv": {
+              "coverage": "partial_support",
+              "note": "Rank-1 matrix `a aᵀ` in `Matrix (Fin n) (Fin n) ℝ`. -/ public def rankOneMat {n : ℕ} (a : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun i j => a i * a j /-- Sherman–Morrison rank-1 update identity (algebraic core of the analytic A-optimality criterion, Eqs. (14)–(15) & Sec. III): if `F * Finv = 1` and `1 + c * (aᵀ Finv a) ≠ 0`, then `Finv - (c / (1 + c * (aᵀ Finv a))) • (Finv * (a aᵀ) * Finv)` is the right inverse of `F + c • (a aᵀ)`."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_quadForm": {
+              "coverage": "partial_support",
+              "note": "Single-trial Fisher information matrix for projective measurement along unit axis `a` at Bloch state `s` (`‖s‖ < 1`): `F(a, s) = (1 / (1 - (a · s)²)) a aᵀ` (Eq. (12)). -/ public noncomputable def singleFisher (a s : BlochVec) : Matrix (Fin 3) (Fin 3) ℝ := (1 / (1 - dot3 a s ^ 2)) • Matrix.of fun i j => a i * a j /-- Quadratic form of the single-trial Fisher matrix: `vᵀ F(a, s) v = (a · v)² / (1 - (a · s)²)` (Eq. (12))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_quadForm_nonneg": {
+              "coverage": "partial_support",
+              "note": "Positive semidefiniteness of the single-trial Fisher matrix on the interior Bloch ball (`‖a‖² = 1`, `‖s‖² < 1`): `vᵀ F(a, s) v ≥ 0` for all `v ∈ ℝ³` (Eq. (12))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_trace": {
+              "coverage": "partial_support",
+              "note": "Trace of the single-trial Fisher matrix: for a unit measurement axis `‖a‖² = 1`, `tr F(a, s) = 1 / (1 - (a · s)²) ≥ 1` (Eq. (12))."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.singleFisher_trace_bounds": {
+              "coverage": "partial_support",
+              "note": "Radial amplification of the single-trial Fisher trace: for `‖a‖² = 1` and `‖s‖² < 1`, `1 ≤ tr F(a, s) ≤ 1 / (1 - ‖s‖²)`, with equality at `a ⊥ s` (lower) and `a ∥ s` (upper) (Eq. (12))."
+            }
+          }
+        },
+        "c002": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.hs_infidelity_hessian_and_xyz_init_eq41_44": {
+              "coverage": "full",
+              "note": "HS/infidelity Hessian and XYZ initialization formulas Eqs. (41)–(44)."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.min_eigenvalue_rayleigh_S2": {
+              "coverage": "full",
+              "note": "Exact minimum-eigenvalue Rayleigh quotient over the unit 2-sphere."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.posDef_sqrt_exists": {
+              "coverage": "full",
+              "note": "Existence of a positive-definite square root used in the Rayleigh optimization."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.theorem1_aOptimality_analytic_solution": {
+              "coverage": "full",
+              "note": "Theorem 1: spherical A-optimality is the minimum-eigenvector problem for C."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.generalized_cramer_rao_appB": {
+              "coverage": "full",
+              "note": "Generalized finite-result Cramér–Rao inequality E≥GᵀF⁻¹G."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.adaptive_fisher_expectation_eqC1": {
+              "coverage": "full",
+              "note": "Conditional adaptive Fisher expectation identity Eq. (C1)."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.unconditional_divergence_counterexample_eqC2_C4": {
+              "coverage": "full",
+              "note": "Explicit conditional/unconditional Fisher divergence counterexample Eqs. (C2)–(C4)."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.bures_normalization_and_asymptotic_rate_sec2D": {
+              "coverage": "full",
+              "note": "Exact Bures radial normalization and O(N^-1) versus O(N^-3/4) rate dominance."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.ff00_hh11_mutual_info_equivalence_eq29_33": {
+              "coverage": "full",
+              "note": "Mutual-information equivalences Eqs. (29)–(33)."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Adaptive expected-risk and rate comparisons.",
+      "boundary": "Proves Bures normalization and strict O(N^-1) over O(N^-3/4) rate dominance; the full Bures-averaged expected-infidelity derivation remains open.",
+      "claims": {
+        "c002": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.bures_normalization_and_asymptotic_rate_sec2D": {
+              "coverage": "full",
+              "note": "Exact Bures radial normalization and O(N^-1) versus O(N^-3/4) rate dominance."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.ff00_hh11_mutual_info_equivalence_eq29_33": {
+              "coverage": "full",
+              "note": "Mutual-information equivalences Eqs. (29)–(33)."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "reason": "The fixed paper develops measurement statistics and does not give a gate-level circuit construction or circuit-cost target.",
+      "claims": {}
+    },
+    "resource": {
+      "target": "Finite-data copy allocation and measurement efficiency.",
+      "boundary": "The rate comparison is proved, but a complete finite-N optimal copy-allocation theorem is not claimed.",
+      "claims": {
+        "c006": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.bures_normalization_and_asymptotic_rate_sec2D": {
+              "coverage": "partial_support",
+              "note": "Exact Bures radial normalization and O(N^-1) versus O(N^-3/4) rate dominance."
+            },
+            "QatlibQuantumMeasurement.Papers.AdaptQubit12.ff00_hh11_mutual_info_equivalence_eq29_33": {
+              "coverage": "partial_support",
+              "note": "Mutual-information equivalences Eqs. (29)–(33)."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Sec. II–III, Eqs. (11)–(21) algebraic core": [
+        "c001"
+      ],
+      "Sec. II.D and Appendices B–C, full adaptive expected-risk asymptotics": [
+        "c002"
+      ],
+      "Theorem 1 and Appendix A": [
+        "c003"
+      ],
+      "Appendix B, Eqs. (B1)–(B6)": [
+        "c004"
+      ],
+      "Appendix C, Eqs. (C1)–(C4)": [
+        "c005"
+      ],
+      "Secs. I–II.D, Eqs. (29)–(33) and Bures normalization": [
+        "c006"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Rechecked the existing compiled result and its exact hypotheses; retained its earlier scoped coverage without inferring the broader c002 target.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Retained the remaining open obligation explicitly; no positive proof is claimed for this broad residual target.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Checked the Rayleigh quotient quantifiers and corrected Appendix A denominator; e001 records the printed missing square.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "Checked estimator covariance, Jacobian and inverse-Fisher hypotheses; the B5/B6 dummy-index defects are recorded as e002.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c005": {
+        "test": "Checked that the counterexample addresses unconditional rather than conditional Fisher information.",
+        "errata": []
+      },
+      "c006": {
+        "test": "Integrated the Bures radial density exactly and computed the N^-1/4 ratio limit; did not promote this to the full expected-risk theorem.",
+        "errata": []
+      }
+    }
+  }
+}
