@@ -1,5 +1,6 @@
 module
 
+
 public import QatlibQuantumMeasurement.Concepts.DualFrameTomography
 public import QatlibQuantumMeasurement.Concepts.FiniteEvent
 public import QatlibQuantumMeasurement.Concepts.MoorePenrose
@@ -12,13 +13,16 @@ public import QatlibQuantumMeasurement.Concepts.SchattenBounds
 public import QatlibQuantumMeasurement.Concepts.StrictComplete
 public import QatlibQuantumMeasurement.Concepts.UnitReport
 public import QatlibQuantumMeasurement.Concepts.UnitaryOverlap
-
 public import QatlibQuantumMeasurement.Papers.AbstainQST12.AbstentionEstimation
+public import QatlibQuantumMeasurement.Papers.AbstainQST12.AsymptoticAbstention
+public import QatlibQuantumMeasurement.Papers.AbstainQST12.ExactSU2Abstention
+public import QatlibQuantumMeasurement.Papers.AbstainQST12.ScalingRegimeAndErratum
 public import QatlibQuantumMeasurement.Papers.AchariaGuta17.Hellinger
 public import QatlibQuantumMeasurement.Papers.Acharya25.MICTrace
 public import QatlibQuantumMeasurement.Papers.AdaptCompQST18.AdaptiveCompressedTomography
 public import QatlibQuantumMeasurement.Papers.AdaptHelp22.AdaptiveLearning
 public import QatlibQuantumMeasurement.Papers.AdaptPurity18.PurityAdaptiveTomography
+public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveOptimality
 public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign
 public import QatlibQuantumMeasurement.Papers.AdaptiveDim20.PairFisher
 public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance
@@ -42,12 +46,14 @@ public import QatlibQuantumMeasurement.Papers.BlindQST20.TensorDemixing
 public import QatlibQuantumMeasurement.Papers.BlochWigner11.BlochSphereWigner
 public import QatlibQuantumMeasurement.Papers.BlumeKohout10.DeterminantHedge
 public import QatlibQuantumMeasurement.Papers.BlumeKohout10.HedgedLikelihoodBounds
+public import QatlibQuantumMeasurement.Papers.BlumeKohout12.ConfidenceRegions
 public import QatlibQuantumMeasurement.Papers.BlumeKohout12.RegionCoverage
 public import QatlibQuantumMeasurement.Papers.BoundedJoint26.MomentContraction
 public import QatlibQuantumMeasurement.Papers.BoundedJoint26.SupportGraphs
 public import QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank
 public import QatlibQuantumMeasurement.Papers.BrussOpt98.CloningLimit
 public import QatlibQuantumMeasurement.Papers.CSBounds12.CompressedBounds
+public import QatlibQuantumMeasurement.Papers.CSBounds12.MatrixBernsteinAndDFE
 public import QatlibQuantumMeasurement.Papers.CSQST10.CompressedSensing
 public import QatlibQuantumMeasurement.Papers.CSQST10.GolfingAndNoiseRobustness
 public import QatlibQuantumMeasurement.Papers.CVCompSens11.CVCompressedSensing
@@ -143,6 +149,7 @@ public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.PolynomialNullity
 public import QatlibQuantumMeasurement.Papers.GenModelQST18.ProductPOVM
 public import QatlibQuantumMeasurement.Papers.GenTomoMap12.GeneralizedTomogram
+public import QatlibQuantumMeasurement.Papers.GenTomoMap12.ThickAndStarTomography
 public import QatlibQuantumMeasurement.Papers.GenericPure17.ReducedDensityMatrices
 public import QatlibQuantumMeasurement.Papers.GibbsKernel21.ConstraintKernel
 public import QatlibQuantumMeasurement.Papers.GillMassar00.InfoTraceBound
@@ -312,6 +319,7 @@ public import QatlibQuantumMeasurement.Papers.NanoEmitter12.SpectralFilter
 public import QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss
 public import QatlibQuantumMeasurement.Papers.NgEnglert12.MeanRisk
 public import QatlibQuantumMeasurement.Papers.NgEnglert12.MinimaxEstimators
+public import QatlibQuantumMeasurement.Papers.NgTrine12.MinimaxMeanTrine
 public import QatlibQuantumMeasurement.Papers.NgTrine12.Radius
 public import QatlibQuantumMeasurement.Papers.NoisyChanQST17.NoisyChannels
 public import QatlibQuantumMeasurement.Papers.NoisyFour21.LocalRotation
@@ -402,6 +410,7 @@ public import QatlibQuantumMeasurement.Papers.QutritOpt21.OpticalSignals
 public import QatlibQuantumMeasurement.Papers.RandMeas18.TwoDesignPurity
 public import QatlibQuantumMeasurement.Papers.RandUnitary09.OrbitDimensionAndPSI
 public import QatlibQuantumMeasurement.Papers.RandUnitary09.UnitaryOrbit
+public import QatlibQuantumMeasurement.Papers.RankModel12.ModelSelectionAndCholesky
 public import QatlibQuantumMeasurement.Papers.RankModel12.RankModelSelection
 public import QatlibQuantumMeasurement.Papers.ReapedQST22.ExactReadout
 public import QatlibQuantumMeasurement.Papers.ReducedTomo16.MarginalAmbiguity
@@ -473,6 +482,7 @@ public import QatlibQuantumMeasurement.Papers.StructShadow25.StructuredShadows
 public import QatlibQuantumMeasurement.Papers.Subcycle23.ModeTransform
 public import QatlibQuantumMeasurement.Papers.SuccessiveQST12.SuccessiveMeasurements
 public import QatlibQuantumMeasurement.Papers.Sugiyama12.AffineBorn
+public import QatlibQuantumMeasurement.Papers.Sugiyama12.BoundaryEffects
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.BlochDistance
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.Confidence
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.CountConcentration
