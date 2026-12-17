@@ -120,6 +120,8 @@ public import QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimizati
 public import QatlibQuantumMeasurement.Papers.EntAssistQST11.EntanglementAssisted
 public import QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs
 public import QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout
+public import QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank
+public import QatlibQuantumMeasurement.Papers.EntSecant13.WState
 public import QatlibQuantumMeasurement.Papers.EntTradeoff24.EntanglementTradeoff
 public import QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock
 public import QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion
