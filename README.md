@@ -73,6 +73,15 @@ python -B scripts/fetch_papers.py --batch batch10-w08-05 --list
 python -B scripts/fetch_papers.py --batch batch10-w08-05 --download ../QatlibQuantumMeasurement-papers
 ```
 
+### C01 batch 11 sources
+
+The [batch 11 source list](workflow/c01-batch11-continuous-01-paper-sources.json) fixes `1302.4459v1` and its secant-rank, sphericity and exceptional-state targets. Retrieve and verify it in the same Python environment:
+
+```sh
+python -B scripts/fetch_papers.py --batch batch11-continuous-01 --list
+python -B scripts/fetch_papers.py --batch batch11-continuous-01 --download ../QatlibQuantumMeasurement-papers
+```
+
 ### Quantum metrology sources
 
 The [Bures metric example](metadata/papers/BuresRank16.json) treats a diagonal qubit family at a change in rank. The [fidelity susceptibility record](metadata/papers/FidSuscQFI14.json) includes three counterexamples. Both records describe the scope and limits of their proofs.

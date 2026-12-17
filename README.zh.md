@@ -73,6 +73,15 @@ python -B scripts/fetch_papers.py --batch batch10-w08-05 --list
 python -B scripts/fetch_papers.py --batch batch10-w08-05 --download ../QatlibQuantumMeasurement-papers
 ```
 
+### 第 11 批 C01 原文
+
+[第 11 批原文清单](workflow/c01-batch11-continuous-01-paper-sources.json)固定 `1302.4459v1` 及其割线秩、球性和例外态阅读目标。在同一 Python 环境中列单并校验下载：
+
+```sh
+python -B scripts/fetch_papers.py --batch batch11-continuous-01 --list
+python -B scripts/fetch_papers.py --batch batch11-continuous-01 --download ../QatlibQuantumMeasurement-papers
+```
+
 ### 量子精密测量的原文
 
 [Bures 度量](metadata/papers/BuresRank16.json)的示例讨论对角单量子比特态族在秩变化处的行为。[保真度易感性](metadata/papers/FidSuscQFI14.json)的记录包含三个反例。两份记录分别说明适用条件和证明边界。
