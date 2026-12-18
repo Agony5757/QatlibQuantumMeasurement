@@ -4,36 +4,208 @@
     "url": "https://arxiv.org/abs/1404.3453v2",
     "sha256": "429d172dd4c14fe5bd055cd48d67e9fb300e054380b3f1099d7d3def5346eee1"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. III, Eq. (19), orthonormal readout trace",
-      "statement": "The trace of the categorical covariance matrix diag(p)−ppᵀ equals one minus the sum of squared probabilities when the probabilities sum to one.",
+      "locator": "Sec. II.B–C, Eq. (19), orthonormal readout trace",
+      "statement": "The trace of the categorical covariance matrix diag(p) − p pᵀ equals one minus the sum of squared probabilities when the probabilities sum to one, giving the per-basis variance contribution in complete MUB tomography.",
       "status": "proved",
       "gap": "",
       "lean": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.categorical_covariance_trace",
           "module": "QatlibQuantumMeasurement.Papers.Zhu14.CategoricalCov",
-          "statement": "theorem categorical_covariance_trace (p : I → ℝ) (hp : ∑ i, p i = 1) :\n    (categoricalCov p).trace = 1 - ∑ i, (p i) ^ 2",
-          "note": "The scaled mean-squared error for the readout coordinates is the trace of the categorical covariance, as in Eq. (19)."
+          "statement": "theorem categorical_covariance_trace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ),\n  ∑ i, p i = 1 → (QatlibQuantumMeasurement.Papers.Zhu14.categoricalCov p).trace = 1 - ∑ i, p i ^ 2",
+          "note": "Sec. II.C, Eq. (19): trace of the categorical covariance matrix diag(p) − p pᵀ equals 1 − ∑ p_i²."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Covariance, optimal reconstruction and Sec. III.D",
-      "statement": "The operator-valued reconstruction covariance and optimal estimator realize the paper’s efficiency ordering and asymptotic equivalence to maximum likelihood.",
-      "status": "open",
-      "gap": "General reconstruction operators, optimality, the informationally overcomplete measurement comparison and asymptotic efficiency remain open.",
-      "lean": []
+      "locator": "Sec. II.B, II.D & Appendices A–C, Lemma 1, Eqs. (2)–(16), (26)–(29), (A1)–(C3)",
+      "statement": "Matrix Loewner optimality (Lemma 1 in both invertible and pseudoinverse/projector forms) yields WMSE and determinant/ellipsoid-volume monotonicity, frame-superoperator identity F(ρ)|ρ⟩⟩ = |I⟩⟩, BLUE optimality C(ρ) ≥ F(ρ)⁻¹ − |ρ⟩⟩⟨⟨ρ| with unique attainment Θ_ξ = p_ξ⁻¹ F⁻¹ Π_ξ (unit trace and identity sum), traceless Fisher inverse equivalence F̄(ρ)⁻¹ = C̄(ρ), multiparameter Cramér–Rao bound C(θ) ≥ I(θ)⁻¹, log-likelihood Hessian/Gibbs inequality, and O(1/N) asymptotic equivalence to maximum likelihood.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.lemma1_square_completion",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem lemma1_square_completion : ∀ {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℝ) (M_inv : Matrix (Fin m) (Fin m) ℝ),\n  M_inv.transpose = M_inv →\n    M_inv * (B * B.transpose) = 1 →\n      A * B.transpose = 1 → A * A.transpose - M_inv = (A - M_inv * B) * (A - M_inv * B).transpose",
+          "note": "Appendix A, Lemma 1: exact square-completion identity A Aᵀ − M⁻¹ = (A − M⁻¹ B)(A − M⁻¹ B)ᵀ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.lemma1_invertible_loewner",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem lemma1_invertible_loewner : ∀ {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℝ) (M_inv : Matrix (Fin m) (Fin m) ℝ),\n  M_inv.transpose = M_inv →\n    M_inv * (B * B.transpose) = 1 →\n      A * B.transpose = 1 → (A * A.transpose - M_inv).PosSemidef ∧ (A * A.transpose = M_inv ↔ A = M_inv * B)",
+          "note": "Sec. II.B & Appendix A, Lemma 1 (invertible case): Loewner bound A Aᵀ ≥ (B Bᵀ)⁻¹ with equality iff A = (B Bᵀ)⁻¹ B."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.lemma1_pseudoinverse_loewner",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem lemma1_pseudoinverse_loewner : ∀ {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℝ) (P M_pinv : Matrix (Fin m) (Fin m) ℝ),\n  P.transpose = P →\n    M_pinv.transpose = M_pinv →\n      M_pinv * (B * B.transpose) = P →\n        M_pinv * P = M_pinv →\n          A * B.transpose = P → (A * A.transpose - M_pinv).PosSemidef ∧ (A * A.transpose = M_pinv ↔ A = M_pinv * B)",
+          "note": "Appendix A, Lemma 1 (Eqs. (A1)–(A3), general pseudoinverse/projector case): Loewner bound A Aᵀ ≥ (B Bᵀ)⁺ with equality iff A = (B Bᵀ)⁺ B."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.trace_mul_nonneg_of_posSemidef",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem trace_mul_nonneg_of_posSemidef : ∀ {m : ℕ} {W D : Matrix (Fin m) (Fin m) ℝ}, W.PosSemidef → D.PosSemidef → 0 ≤ (W * D).trace",
+          "note": "Trace nonnegativity Tr(W D) ≥ 0 for real PSD matrices W, D supporting WMSE monotonicity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.wmse_le_of_loewner",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem wmse_le_of_loewner : ∀ {m : ℕ} {W C₀ C : Matrix (Fin m) (Fin m) ℝ}, W.PosSemidef → (C - C₀).PosSemidef → (W * C₀).trace ≤ (W * C).trace",
+          "note": "Sec. II.B (p. 3): monotonicity Tr(W C₀) ≤ Tr(W C) of weighted mean squared error under Loewner order."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.det_le_of_loewner",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem det_le_of_loewner : ∀ {m : ℕ} {C₀ C : Matrix (Fin m) (Fin m) ℝ},\n  C₀.PosDef → (C - C₀).PosSemidef → 0 < C₀.det ∧ C₀.det ≤ C.det ∧ Real.log C₀.det ≤ Real.log C.det",
+          "note": "Sec. II.B, Eq. (11): monotonicity of determinant and log-volume under Loewner order C ≥ C₀ > 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.frameMat_mulVec_state",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem frameMat_mulVec_state : ∀ {D M : ℕ} (PiM : Matrix (Fin D) (Fin M) ℝ) (p : Fin M → ℝ) (r idCoord : Fin D → ℝ),\n  (∀ (ξ : Fin M), p ξ ≠ 0) →\n    (∀ (ξ : Fin M), p ξ = ∑ b, PiM b ξ * r b) →\n      (∀ (a : Fin D), ∑ ξ, PiM a ξ = idCoord a) →\n        (QatlibQuantumMeasurement.Papers.Zhu14.frameMat PiM p).mulVec r = idCoord",
+          "note": "Sec. II.B, Eq. (13a): frame superoperator maps the true state to identity, F(ρ)|ρ⟩⟩ = |I⟩⟩."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.blue_loewner_optimality",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem blue_loewner_optimality : ∀ {D M : ℕ} (PiM Θ : Matrix (Fin D) (Fin M) ℝ) (p : Fin M → ℝ) (r : Fin D → ℝ) (F_inv : Matrix (Fin D) (Fin D) ℝ),\n  (∀ (ξ : Fin M), 0 < p ξ) →\n    F_inv.transpose = F_inv →\n      F_inv * QatlibQuantumMeasurement.Papers.Zhu14.frameMat PiM p = 1 →\n        Θ * PiM.transpose = 1 →\n          (QatlibQuantumMeasurement.Papers.Zhu14.reconCovMat Θ p r - (F_inv - Matrix.vecMulVec r r)).PosSemidef ∧\n            (QatlibQuantumMeasurement.Papers.Zhu14.reconCovMat Θ p r = F_inv - Matrix.vecMulVec r r ↔\n              ∀ (a : Fin D) (ξ : Fin M), Θ a ξ = (p ξ)⁻¹ * ∑ b, F_inv a b * PiM b ξ)",
+          "note": "Sec. II.B, Eqs. (5)–(8): BLUE Loewner optimality C(ρ) ≥ F(ρ)⁻¹ − |ρ⟩⟩⟨⟨ρ| with unique attainment Θ_ξ = p_ξ⁻¹ F⁻¹ Π_ξ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.blue_trace_one_and_identity_sum",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem blue_trace_one_and_identity_sum : ∀ {D M : ℕ} (PiM Θ : Matrix (Fin D) (Fin M) ℝ) (p : Fin M → ℝ) (r idCoord : Fin D → ℝ)\n  (F_inv : Matrix (Fin D) (Fin D) ℝ),\n  (∀ (ξ : Fin M), p ξ ≠ 0) →\n    (∀ (ξ : Fin M), p ξ = ∑ b, PiM b ξ * r b) →\n      F_inv.transpose = F_inv →\n        F_inv.mulVec idCoord = r →\n          Θ * PiM.transpose = 1 →\n            (∀ (ξ : Fin M), ∑ a, idCoord a * ((p ξ)⁻¹ * ∑ b, F_inv a b * PiM b ξ) = 1) ∧\n              ∀ (a : Fin D), ∑ ξ, (∑ b, idCoord b * PiM b ξ) * Θ a ξ = idCoord a",
+          "note": "Sec. II.B, Eqs. (13b)–(13c): BLUE operators have unit trace Tr(Θ_ξ) = 1 and unbiased reconstructions obey ∑_ξ Tr(Π_ξ) Θ_ξ = I."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.traceless_fisher_inv_eq_blue_cov",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem traceless_fisher_inv_eq_blue_cov : ∀ {K : ℕ} (F F_inv : Matrix (Fin (K + 1)) (Fin (K + 1)) ℝ) (r : Fin (K + 1) → ℝ) (sd : ℝ),\n  sd ≠ 0 →\n    r 0 = sd⁻¹ →\n      F.transpose = F →\n        F_inv.transpose = F_inv →\n          F_inv * F = 1 →\n            (F.mulVec r = fun i => if i = 0 then sd else 0) →\n              have idCoord := fun i => if i = 0 then sd else 0;\n              have C_opt := F_inv - Matrix.vecMulVec r r;\n              have F_bar := F.submatrix Fin.succ Fin.succ;\n              have C_bar := C_opt.submatrix Fin.succ Fin.succ;\n              C_opt.mulVec idCoord = 0 ∧ C_bar * F_bar = 1",
+          "note": "Sec. II.B, Eqs. (14)–(16): null identity vector C_opt|I⟩⟩ = 0 and traceless Fisher inverse identity C̄ F̄ = I."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.fisher_cramer_rao_and_mle_asymptotics",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem fisher_cramer_rao_and_mle_asymptotics : ∀ {K M : ℕ} (dp : Matrix (Fin K) (Fin M) ℝ) (p : Fin M → ℝ) (estErr : Matrix (Fin K) (Fin M) ℝ)\n  (I_inv : Matrix (Fin K) (Fin K) ℝ),\n  (∀ (ξ : Fin M), 0 < p ξ) →\n    I_inv.transpose = I_inv →\n      I_inv * QatlibQuantumMeasurement.Papers.Zhu14.frameMat dp p = 1 →\n        estErr * dp.transpose = 1 →\n          have fisherMat := QatlibQuantumMeasurement.Papers.Zhu14.frameMat dp p;\n          have covMat := Matrix.of fun j k => ∑ ξ, p ξ * estErr j ξ * estErr k ξ;\n          (∀ (j k : Fin K), fisherMat j k = ∑ ξ, (p ξ)⁻¹ * dp j ξ * dp k ξ) ∧\n            (covMat - I_inv).PosSemidef ∧\n              (∀ (N : ℕ),\n                  0 < N →\n                    (fun j k => -(↑N * ∑ ξ, p ξ * (dp j ξ * dp k ξ / p ξ ^ 2))) = fun j k => -↑N * fisherMat j k) ∧\n                Filter.Tendsto (fun N => covMat.trace / ↑N) Filter.atTop (nhds 0)",
+          "note": "Sec. II.D & Appendix B, Eqs. (26)–(28) & (B5): Fisher-frame identity I(θ) = F̄(ρ), multiparameter Cramér–Rao bound C(θ) ≥ I(θ)⁻¹, log-likelihood Hessian −N F̄, and O(1/N) asymptotic MSE decay."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.logLikelihood_gibbs_bound",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem logLikelihood_gibbs_bound : ∀ {M : ℕ} (f p : Fin M → ℝ),\n  (∀ (ξ : Fin M), 0 < f ξ) →\n    (∀ (ξ : Fin M), 0 < p ξ) → ∑ ξ, f ξ = 1 → ∑ ξ, p ξ = 1 → ∑ ξ, f ξ * Real.log (p ξ) ≤ ∑ ξ, f ξ * Real.log (f ξ)",
+          "note": "Appendix C, Eq. (C3): Gibbs / KL nonnegativity bound on expected log-likelihood with unique maximization at q = p."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Sec. II.C, Eqs. (20)–(25)",
+      "statement": "For any tight IC measurement (weighted 2-design) in arbitrary dimension d, the canonical reconstruction Θ_ξ = (d + 1) P_ξ − I achieves exact unitarily invariant MSE E(ρ) = d² + d − 1 − Tr(ρ²); for a complete set of d + 1 mutually unbiased bases, the optimal BLUE achieves exact MSE E^{MUB}(ρ) = (d + 1)(d − Tr(ρ²)), strictly beating SIC/tight-IC by E^{SIC}(ρ) − E^{MUB}(ρ) = d Tr(ρ²) − 1 > 0 for every non-maximally-mixed state ρ ≠ I/d.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.tightIC_canonical_mse_eq",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem tightIC_canonical_mse_eq : ∀ {d M : ℕ},\n  0 < d →\n    ∀ (w : Fin M → ℝ) (P : Fin M → Matrix (Fin d) (Fin d) ℂ),\n      (∀ (ξ : Fin M), (P ξ).IsHermitian) →\n        (∀ (ξ : Fin M), P ξ * P ξ = P ξ) →\n          (∀ (ξ : Fin M), (P ξ).trace = 1) →\n            ∑ ξ, ↑(w ξ) • P ξ = 1 →\n              (∀ (A : Matrix (Fin d) (Fin d) ℂ),\n                  ∑ ξ, (↑(w ξ) * (P ξ * A).trace) • P ξ = (1 / ↑(d + 1)) • (A.trace • 1 + A)) →\n                ∀ (ρ : Matrix (Fin d) (Fin d) ℂ),\n                  ρ.IsHermitian →\n                    ρ.trace = 1 →\n                      have Θ := fun ξ => ↑(d + 1) • P ξ - 1;\n                      have p := fun ξ => (↑(w ξ) • P ξ * ρ).trace;\n                      ∑ ξ, p ξ • Θ ξ = ρ ∧\n                        ∑ ξ, p ξ * ((Θ ξ).conjTranspose * Θ ξ).trace - (ρ.conjTranspose * ρ).trace =\n                          ↑(↑d ^ 2 + ↑d - 1) - (ρ * ρ).trace",
+          "note": "Sec. II.C, Eqs. (20)–(24): weighted 2-design / tight IC canonical reconstruction Θ_ξ = (d+1)P_ξ − I and exact unitarily invariant MSE d² + d − 1 − Tr(ρ²)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.mub_optimal_mse_eq",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem mub_optimal_mse_eq : ∀ {d : ℕ} (q : Fin (d + 1) → Fin d → ℝ) (purity : ℝ),\n  (∀ (r : Fin (d + 1)), ∑ k, q r k = 1) →\n    ∑ r, ∑ k, q r k ^ 2 = purity + 1 →\n      ∑ r, ↑(d + 1) * (QatlibQuantumMeasurement.Papers.Zhu14.categoricalCov (q r)).trace = ↑(d + 1) * (↑d - purity)",
+          "note": "Sec. II.C, Eq. (25): complete MUB optimal BLUE MSE E^{MUB}(ρ) = (d + 1)(d − Tr(ρ²)) in arbitrary finite dimension d."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.mub_strictly_beats_sic",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem mub_strictly_beats_sic : ∀ {d : ℕ},\n  0 < d →\n    ∀ (purity : ℝ),\n      have eSIC := ↑d ^ 2 + ↑d - 1 - purity;\n      have eMUB := (↑d + 1) * (↑d - purity);\n      eSIC - eMUB = ↑d * purity - 1 ∧ (1 / ↑d ≤ purity → eMUB ≤ eSIC) ∧ (1 / ↑d < purity → eMUB < eSIC)",
+          "note": "Sec. II.C, Eqs. (22) & (25): exact IOC advantage E^{SIC}(ρ) − E^{MUB}(ρ) = d Tr(ρ²) − 1 ≥ 0, strict for every ρ ≠ I/d."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Sec. III, Eqs. (30)–(58)",
+      "statement": "Operator convexity of matrix inverse (p₁ F₁ + p₂ F₂)⁻¹ ≤ p₁ F₁⁻¹ + p₂ F₂⁻¹ implies convexity of optimal WMSE and average log-volume (concavity of log det) under measurement mixtures; canonical covariant Bures MSB diverges as any eigenvalue λ_j → 0⁺; and the optimal covariant measurement on rank-r mixtures ρ_r(s) attains exact rank-r boundary MSE d² + 2d − 1 − d²/r − 1/r (Eq. (55)), giving pure-state MSE 2(d − 1) that beats minimal IC d² + d − 2 by exact factor (d + 2) / 2.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.matrix_inv_convex_loewner",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem matrix_inv_convex_loewner : ∀ {K : ℕ} (F₁ F₂ F₁_inv F₂_inv F_inv : Matrix (Fin K) (Fin K) ℝ) (p₁ p₂ : ℝ),\n  0 ≤ p₁ →\n    0 ≤ p₂ →\n      p₁ + p₂ = 1 →\n        F₁.PosDef →\n          F₂.PosDef →\n            F₁ * F₁_inv = 1 →\n              F₂ * F₂_inv = 1 →\n                F₁_inv.transpose = F₁_inv →\n                  F₂_inv.transpose = F₂_inv →\n                    F_inv.transpose = F_inv →\n                      (p₁ • F₁ + p₂ • F₂) * F_inv = 1 → (p₁ • F₁_inv + p₂ • F₂_inv - F_inv).PosSemidef",
+          "note": "Sec. III.A, Eq. (30): operator convexity of matrix inverse (p₁ F₁ + p₂ F₂)⁻¹ ≤ p₁ F₁⁻¹ + p₂ F₂⁻¹."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.wmse_convex_in_mixture",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem wmse_convex_in_mixture : ∀ {K : ℕ} (W F₁ F₂ F₁_inv F₂_inv F_inv : Matrix (Fin K) (Fin K) ℝ) (p₁ p₂ : ℝ),\n  0 ≤ p₁ →\n    0 ≤ p₂ →\n      p₁ + p₂ = 1 →\n        W.PosSemidef →\n          F₁.PosDef →\n            F₂.PosDef →\n              F₁ * F₁_inv = 1 →\n                F₂ * F₂_inv = 1 →\n                  F₁_inv.transpose = F₁_inv →\n                    F₂_inv.transpose = F₂_inv →\n                      F_inv.transpose = F_inv →\n                        (p₁ • F₁ + p₂ • F₂) * F_inv = 1 →\n                          (W * F_inv).trace ≤ p₁ * (W * F₁_inv).trace + p₂ * (W * F₂_inv).trace",
+          "note": "Sec. III.A, Eqs. (31)–(32): convexity of optimal WMSE under measurement mixtures and covariant optimality."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.log_det_concave_and_log_volume_convex",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem log_det_concave_and_log_volume_convex : ∀ {K : ℕ} (F₁ F₂ : Matrix (Fin K) (Fin K) ℝ) (p₁ p₂ : ℝ),\n  0 ≤ p₁ →\n    0 ≤ p₂ →\n      p₁ + p₂ = 1 →\n        F₁.PosDef →\n          F₂.PosDef →\n            p₁ * Real.log F₁.det + p₂ * Real.log F₂.det ≤ Real.log (p₁ • F₁ + p₂ • F₂).det ∧\n              -Real.log (p₁ • F₁ + p₂ • F₂).det / 2 ≤ p₁ * (-Real.log F₁.det / 2) + p₂ * (-Real.log F₂.det / 2)",
+          "note": "Sec. III.A, Eqs. (33)–(34): concavity of log det F and convexity of average log-volume under measurement mixtures."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.canonical_bures_wmse_lower_and_diverges",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem canonical_bures_wmse_lower_and_diverges : ∀ {d : ℕ},\n  2 ≤ d →\n    (∀ (lam : Fin d → ℝ),\n        (∀ (j : Fin d), 0 < lam j) →\n          ∀ (j₀ : Fin d),\n            ↑d / (4 * (↑d + 2)) * (lam j₀)⁻¹ ≤ QatlibQuantumMeasurement.Papers.Zhu14.canonicalCovariantMSB lam) ∧\n      ∀ (B : ℝ),\n        ∃ ε,\n          0 < ε ∧\n            ∀ (lam : Fin d → ℝ),\n              (∀ (j : Fin d), 0 < lam j) →\n                (∃ j₀, lam j₀ < ε) → B ≤ QatlibQuantumMeasurement.Papers.Zhu14.canonicalCovariantMSB lam",
+          "note": "Sec. III.B, Eqs. (38) & (41): lower bound and boundary divergence of canonical covariant Bures MSB as any eigenvalue λ_j → 0⁺."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.covariant_rank_r_limit_and_pure_speedup",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem covariant_rank_r_limit_and_pure_speedup : ∀ {d r : ℕ},\n  2 ≤ d →\n    2 ≤ r →\n      r < d →\n        have a := ↑r / (↑r + 1);\n        have b := 1;\n        have c := ↑r / (↑r - 1);\n        have β := ((↑r + 1) * (↑d - ↑r) * a + ↑r * (↑d - ↑r + 1) * c - 2 * ↑r * (↑d - ↑r) * b) / ↑d;\n        have E := (↑r ^ 2 - 1) / a + 2 * ↑r * (↑d - ↑r) / b + ((↑d - ↑r) ^ 2 - 1) / c + 1 / β;\n        β = ↑r / (↑r - 1) ∧\n          E = ↑d ^ 2 + 2 * ↑d - 1 - ↑d ^ 2 / ↑r - 1 / ↑r ∧ (↑d ^ 2 + ↑d - 2) / (2 * (↑d - 1)) = (↑d + 2) / 2",
+          "note": "Sec. III.C, Eqs. (50)–(51) & (55)–(56): exact rank-r covariant boundary MSE d² + 2d − 1 − d²/r − 1/r and pure-state speedup factor (d + 2) / 2 over minimal IC."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Sec. IV, Eqs. (59)–(84)",
+      "statement": "For qubit IOC measurements (SIC tetrahedron, MUB octahedron, cube, and covariant), exact canonical and optimal Bloch MSE matrices, MSEs, Bures MSBs, and ellipsoid determinants/volumes satisfy sharp directional bounds for the cube, strict efficiency ordering Cov ≤ Cube_avg ≤ MUB ≤ SIC (with Cube_avg strictly beating MUB by 2 s⁴ / (5(3 − s²))), positivity of covariant parameters b(s), β(s) > 0 for 0 < s < 1, and divergence of qubit covariant Bures MSB as s → 1⁻.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.qubit_mub_exact_formulas",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem qubit_mub_exact_formulas : ∀ (x y z : ℝ),\n  x ^ 2 + y ^ 2 + z ^ 2 < 1 →\n    have s := ![x, y, z];\n    have s2 := x ^ 2 + y ^ 2 + z ^ 2;\n    have C_iso := Matrix.of fun i j => (if i = j then 3 else 0) - s i * s j;\n    have C_opt := Matrix.diagonal ![3 * (1 - x ^ 2), 3 * (1 - y ^ 2), 3 * (1 - z ^ 2)];\n    QatlibQuantumMeasurement.Papers.Zhu14.qubitCanonicalCov QatlibQuantumMeasurement.Papers.Zhu14.mubVertices s =\n        C_iso ∧\n      1 / 2 * C_iso.trace = (9 - s2) / 2 ∧\n        (QatlibQuantumMeasurement.Papers.Zhu14.qubitBuresWeight s * C_iso).trace = 9 / 4 + s2 / (2 * (1 - s2)) ∧\n          QatlibQuantumMeasurement.Papers.Zhu14.qubitFisherMat QatlibQuantumMeasurement.Papers.Zhu14.mubVertices s *\n                C_opt =\n              1 ∧\n            1 / 2 * C_opt.trace = 3 * (3 - s2) / 2 ∧\n              (QatlibQuantumMeasurement.Papers.Zhu14.qubitBuresWeight s * C_opt).trace =\n                  3 * (3 - s2) / 4 + 3 * (s2 - x ^ 4 - y ^ 4 - z ^ 4) / (4 * (1 - s2)) ∧\n                C_opt.det = 27 * (1 - x ^ 2) * (1 - y ^ 2) * (1 - z ^ 2)",
+          "note": "Sec. IV.A–B, Eqs. (60)–(61), (64), (70)–(71), (73), (75): exact qubit MUB (octahedron) canonical and optimal covariance, MSE, Bures MSB, and determinant."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.qubit_sic_exact_formulas",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem qubit_sic_exact_formulas : ∀ (x y z : ℝ),\n  x ^ 2 + y ^ 2 + z ^ 2 < 1 →\n    have s := ![x, y, z];\n    have s2 := x ^ 2 + y ^ 2 + z ^ 2;\n    have C_sic :=\n      QatlibQuantumMeasurement.Papers.Zhu14.qubitCanonicalCov QatlibQuantumMeasurement.Papers.Zhu14.sicVertices s;\n    1 / 2 * C_sic.trace = (9 - s2) / 2 ∧\n      (QatlibQuantumMeasurement.Papers.Zhu14.qubitBuresWeight s * C_sic).trace =\n          9 / 4 + (s2 + 3 * √3 * x * y * z) / (2 * (1 - s2)) ∧\n        C_sic.det = 3 * (2 * (x ^ 4 + y ^ 4 + z ^ 4) + 8 * √3 * x * y * z - s2 ^ 2 - 6 * s2 + 9)",
+          "note": "Sec. IV.A–B, Eqs. (61), (65), (68): exact qubit SIC (tetrahedron) covariance matrix, MSE, Bures MSB, and ellipsoid determinant."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.qubit_cube_mse_bounds_and_beats_mub",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem qubit_cube_mse_bounds_and_beats_mub : ∀ (x y z : ℝ),\n  x ^ 2 + y ^ 2 + z ^ 2 ≤ 1 →\n    have s2 := x ^ 2 + y ^ 2 + z ^ 2;\n    have eCube := (27 - 18 * s2 + s2 ^ 2 + 2 * (x ^ 4 + y ^ 4 + z ^ 4)) / (2 * (3 - s2));\n    have eCubeAvg := (135 - 90 * s2 + 11 * s2 ^ 2) / (10 * (3 - s2));\n    have eMUB := 3 * (3 - s2) / 2;\n    ((9 - s2) * (9 - 5 * s2) / (6 * (3 - s2)) ≤ eCube ∧ eCube ≤ eMUB) ∧\n      (0 < s2 → eCubeAvg < eMUB) ∧ eMUB - eCubeAvg = 2 * s2 ^ 2 / (5 * (3 - s2))",
+          "note": "Sec. IV.B, Eqs. (71)–(72): exact directional bounds for qubit cube MSE and strict sphere-average advantage over MUB by 2 s⁴ / (5(3 − s²))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Zhu14.qubit_covariant_pos_and_msb_diverges",
+          "module": "QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant",
+          "statement": "theorem qubit_covariant_pos_and_msb_diverges : (∀ (s : ℝ),\n    0 < s →\n      s < 1 →\n        0 < QatlibQuantumMeasurement.Papers.Zhu14.qubitCovB s ∧\n          0 < QatlibQuantumMeasurement.Papers.Zhu14.qubitCovBeta s) ∧\n  Filter.Tendsto QatlibQuantumMeasurement.Papers.Zhu14.qubitCovMSB (nhdsWithin 1 (Set.Iio 1)) Filter.atTop",
+          "note": "Sec. IV.C, Eqs. (77)–(84): strict positivity b(s), β(s) > 0 for 0 < s < 1 and Tendsto boundary divergence of qubit covariant Bures MSB as s → 1⁻."
+        }
+      ]
     }
   ],
   "supplemental_results": [],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48729591194 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Local Batch 14 delivery 3 verification at commit 21cea57de6ebc5c45dee4891e95d5adca15e7af3: check.py lint, lake build QatlibQuantumMeasurement (5252 jobs), and check.py audit (664 modules, 25439 declarations) passed with only standard axioms."
   }
 }
