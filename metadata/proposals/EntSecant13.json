@@ -28,7 +28,7 @@
       "locator": "PDF pp. 11–15, Theorem 7.2 and Sections 7.1.2–7.1.4; corrected W expression from Sections 2 and 8",
       "statement": "For distinguishable particles and bosons with L ≥ 3, and fermions with L ≥ 3, n ≥ 6 and n−L ≤ 3, exceptional states already occur in the second secant variety. The explicit basic examples are the three-qubit W state (rank 3, border rank 2), the bosonic monomial v1 vn^(L−1) (rank L, border rank 2), and the stated fermionic 3-form in wedge^3 C^6 (rank 3, border rank 2), transported to the general systems.",
       "status": "open",
-      "gap": "The three-qubit W basic example is complete. The bosonic monomial, fermionic 3-form and transport to general systems remain open.",
+      "gap": "The exact W example is complete and transported to every 3+k-qubit system. Arbitrary local dimensions and the bosonic and fermionic basic examples remain open.",
       "lean": [],
       "partial_evidence": [
         {
@@ -42,6 +42,30 @@
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.borderRankAtMost_of_tendsto",
           "statement": "theorem borderRankAtMost_of_tendsto : ∀ {V : Type v} [inst : AddCommMonoid V] [inst_1 : TopologicalSpace V] {X : Set V} {r : ℕ} {ψ : V} {s : ℕ → V},\n  (∀ (n : ℕ), QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost X r (s n)) →\n    Filter.Tendsto s Filter.atTop (nhds ψ) → QatlibQuantumMeasurement.Papers.EntSecant13.BorderRankAtMost X r ψ",
           "note": "A convergent sequence of r-term decompositions proves a topological border-rank bound."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.extendedW_borderRankAtMost_two",
+          "statement": "theorem extendedW_borderRankAtMost_two : ∀ (k : ℕ),\n  QatlibQuantumMeasurement.Papers.EntSecant13.BorderRankAtMost\n    (QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitCone k) 2\n    (QatlibQuantumMeasurement.Papers.EntSecant13.extendedW k)",
+          "note": "The explicit rank-two approximation converges to W in every 3+k-qubit extension."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.extendedW_exceptionalAt_two",
+          "statement": "theorem extendedW_exceptionalAt_two : ∀ (k : ℕ),\n  QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n    (QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitCone k) 2\n    (QatlibQuantumMeasurement.Papers.EntSecant13.extendedW k)",
+          "note": "Every 3+k-qubit W vector is exceptional at border rank two."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.extendedW_ne_zero",
+          "statement": "theorem extendedW_ne_zero : ∀ (k : ℕ), QatlibQuantumMeasurement.Papers.EntSecant13.extendedW k ≠ 0",
+          "note": "Every 3+k-qubit extension of W is nonzero."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.extendedW_rank_three",
+          "statement": "theorem extendedW_rank_three : ∀ (k : ℕ),\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost (QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitCone k)\n      3 (QatlibQuantumMeasurement.Papers.EntSecant13.extendedW k) ∧\n    ¬QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n        (QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitCone k) 2\n        (QatlibQuantumMeasurement.Papers.EntSecant13.extendedW k)",
+          "note": "Every 3+k-qubit extension of W has exact rank three."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank",
@@ -116,9 +140,39 @@
       "locator": "PDF pp. 12–13, Section 7.1.1 and Lemma 7.3",
       "statement": "For a tensor-product subsystem of distinguishable particles, a symmetric-power subsystem of bosons, or an exterior-power subsystem of fermions, a state in the subsystem has the same rank relative to the ambient coherent-state variety as relative to the subsystem coherent-state variety.",
       "status": "open",
-      "gap": "The abstract projection reduction is proved. Constructing and verifying the concrete Segre, Veronese and Plücker subsystem projections remains open.",
+      "gap": "The qubit Segre embedding/projection is proved. Arbitrary-local-dimension Segre projections and the Veronese and Plücker instances remain open.",
       "lean": [],
       "partial_evidence": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.embedW_mem",
+          "statement": "theorem embedW_mem : ∀ {k : ℕ} {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.QubitTensor3},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.separableCone →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.embedW k) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitCone k",
+          "note": "The W-subspace embedding preserves decomposable tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.embedW_product3",
+          "statement": "theorem embedW_product3 : ∀ (k : ℕ) (a b c : Fin 2 → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.embedW k) (QatlibQuantumMeasurement.Papers.EntSecant13.product3 a b c) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitProduct\n      (Fin.append ![a, b, c] fun x => QatlibQuantumMeasurement.Papers.EntSecant13.basisVector 0)",
+          "note": "Embedding a three-factor product creates a multi-qubit product whose remaining factors are zero-index basis vectors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectW_embedW",
+          "statement": "theorem projectW_embedW : ∀ {k : ℕ} (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.QubitTensor3),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.projectW k) ((QatlibQuantumMeasurement.Papers.EntSecant13.embedW k) ψ) =\n    ψ",
+          "note": "Projection to the first three qubits is left inverse to the W-subspace embedding."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectW_mem",
+          "statement": "theorem projectW_mem : ∀ {k : ℕ} {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.MultiQubitTensor k},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitCone k →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.projectW k) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.separableCone",
+          "note": "Projection to the first three qubits preserves decomposable tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectW_multiQubitProduct",
+          "statement": "theorem projectW_multiQubitProduct : ∀ {k : ℕ} (a : Fin (3 + k) → Fin 2 → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.projectW k)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitProduct a) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.product3 ((∏ r, a (Fin.natAdd 3 r) 0) • a (Fin.castAdd k 0))\n      (a (Fin.castAdd k 1)) (a (Fin.castAdd k 2))",
+          "note": "Projection to the first three qubits maps every multi-qubit product to a three-factor product with an explicit scalar from the remaining factors."
+        },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank",
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_fixedGenerators_iff",
@@ -180,6 +234,6 @@
   ],
   "validation": {
     "status": "passed",
-    "evidence": "Lean 23bb74c8c9c8c2cc023aa3bfd641c6a9a50fdee6: lake --wfail build +QatlibQuantumMeasurement (5221 jobs), LINT_OK modules=634, AXIOM_AUDIT_OK modules=635 declarations=21844. C01-Batch11-EntSecant13-c003-rank3 passed against 21 compiled public declarations and the fixed PDF; prior c004/e001 independent evidence retained."
+    "evidence": "Lean 137497109c67986c88f2bd171ddc7d2365c8682f: 5222-job root build, lint 635 modules, axiom audit 636 modules / 21869 declarations. C01-Batch11-EntSecant13-c003-transport and c004-transport passed against 30 compiled public declarations and the fixed PDF; previous independent evidence retained."
   }
 }
