@@ -12,8 +12,58 @@
       "locator": "PDF pp. 9–11, Theorem 6.1 and Theorem 7.1",
       "statement": "For the Segre, Veronese and Plücker coherent-state varieties in the three specified irreducible configurations, the complex group action on projective space is spherical if and only if no exceptional states occur; equivalently rank and border rank coincide for every state. For spherical irreducible representations this non-approximation conclusion also follows from the two-particle matrix analysis in Theorem 7.1.",
       "status": "open",
-      "gap": "The full spherical-group/Borel-orbit equivalence and the two-particle matrix analysis required by Theorems 6.1 and 7.1 remain open.",
-      "lean": []
+      "gap": "All three two-particle spherical cases of Theorem 7.1 (H1 ⊗ H2, S^2 C^n, wedge^2 C^n) are proved in TwoParticleRank.lean. Full Borel-orbit sphericity definitions and the complete Theorem 6.1 equivalence across all parameters remain open.",
+      "lean": [],
+      "partial_evidence": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.matrix_rank_le_iff_minors_zero",
+          "statement": "theorem matrix_rank_le_iff_minors_zero : ∀ {m n r : ℕ} (M : Matrix (Fin m) (Fin n) ℂ),\n  M.rank ≤ r ↔ ∀ (I : Fin (r + 1) → Fin m) (J : Fin (r + 1) → Fin n), (M.submatrix I J).det = 0",
+          "note": "Minor characterization of complex matrix rank: M.rank ≤ r iff every (r+1)x(r+1) submatrix has vanishing determinant."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.isClosed_matrixRank_le",
+          "statement": "theorem isClosed_matrixRank_le : ∀ (m n r : ℕ), IsClosed {M | M.rank ≤ r}",
+          "note": "The locus of complex m x n matrices of rank at most r is topologically closed."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_twoParty_iff_matrixRank_le",
+          "statement": "theorem rankAtMost_twoParty_iff_matrixRank_le : ∀ {n₁ n₂ r : ℕ} (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor ![n₁, n₂]),\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n      (QatlibQuantumMeasurement.Papers.EntSecant13.generalCone ![n₁, n₂]) r ψ ↔\n    ((QatlibQuantumMeasurement.Papers.EntSecant13.twoPartyToMatrix n₁ n₂) ψ).rank ≤ r",
+          "note": "Two-particle distinguishable Segre rank bounds coincide with complex matrix rank bounds."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.twoParty_no_exceptional",
+          "statement": "theorem twoParty_no_exceptional : ∀ (n₁ n₂ r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor ![n₁, n₂]),\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n      (QatlibQuantumMeasurement.Papers.EntSecant13.generalCone ![n₁, n₂]) r ψ",
+          "note": "Theorem 7.1 Case 1: no exceptional states exist in any two-particle distinguishable system H1 ⊗ H2."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_twoBoson_iff_symm_rank_le",
+          "statement": "theorem rankAtMost_twoBoson_iff_symm_rank_le : ∀ {n r : ℕ} (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.BosonTensor 2 n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone 2 n) r\n      ψ ↔\n    ((QatlibQuantumMeasurement.Papers.EntSecant13.twoBosonToMatrix n) ψ).IsSymm ∧\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.twoBosonToMatrix n) ψ).rank ≤ r",
+          "note": "Two-boson Veronese rank bounds coincide with symmetric complex matrix rank bounds."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.twoBoson_no_exceptional",
+          "statement": "theorem twoBoson_no_exceptional : ∀ (n r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.BosonTensor 2 n),\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone 2 n)\n      r ψ",
+          "note": "Theorem 7.1 Case 2: no exceptional states exist in any two-boson system S^2 C^n."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_twoFermion_iff_skew_rank_le",
+          "statement": "theorem rankAtMost_twoFermion_iff_skew_rank_le : ∀ {n r : ℕ} (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor 2 n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 2 n) r\n      ψ ↔\n    ((QatlibQuantumMeasurement.Papers.EntSecant13.twoFermionToMatrix n) ψ).transpose =\n        -(QatlibQuantumMeasurement.Papers.EntSecant13.twoFermionToMatrix n) ψ ∧\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.twoFermionToMatrix n) ψ).rank ≤ 2 * r",
+          "note": "Two-fermion Plucker rank bounds coincide with skew-symmetric complex matrix rank bounds (M^T = -M and M.rank <= 2r)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.twoFermion_no_exceptional",
+          "statement": "theorem twoFermion_no_exceptional : ∀ (n r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor 2 n),\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n      (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 2 n) r ψ",
+          "note": "Theorem 7.1 Case 3: no exceptional states exist in any two-fermion system wedge^2 C^n."
+        }
+      ]
     },
     {
       "id": "c002",
@@ -28,7 +78,7 @@
       "locator": "PDF pp. 11–15, Theorem 7.2 and Sections 7.1.2–7.1.4; corrected W expression from Sections 2 and 8",
       "statement": "For distinguishable particles and bosons with L ≥ 3, and fermions with L ≥ 3, n ≥ 6 and n−L ≤ 3, exceptional states already occur in the second secant variety. The explicit basic examples are the three-qubit W state (rank 3, border rank 2), the bosonic monomial v1 vn^(L−1) (rank L, border rank 2), and the stated fermionic 3-form in wedge^3 C^6 (rank 3, border rank 2), transported to the general systems.",
       "status": "open",
-      "gap": "Distinguishable-particle W (exact rank 3, ExceptionalAt 2), bosonic W (ExceptionalAt 2), basic fermionic 3-form in wedge^3 C^6 (exact rank 3, ExceptionalAt 2), and repaired fermionic transport (L >= 3, n - L >= 3) are proved. Printed fermionic hypothesis n - L <= 3 is refuted by counterexample e002 (at L = 5, n = 6); Section 7.1.4 prefactor/limit errors are confirmed in e003. Exact bosonic symmetric rank L remains open.",
+      "gap": "Distinguishable-particle W (L >= 3, n_j >= 2, exact rank 3 and ExceptionalAt 2), bosonic W (L >= 3, n >= 2, exact symmetric rank L and ExceptionalAt 2), basic fermionic 3-form in wedge^3 C^6 (exact rank 3, ExceptionalAt 2), and repaired fermionic transport (L >= 3, n - L >= 3) are all proved. The printed fermionic condition n - L <= 3 is refuted by counterexample e002 (at L = 5, n = 6); Section 7.1.4 prefactor/limit errors are confirmed in e003.",
       "lean": [],
       "partial_evidence": [
         {
@@ -116,10 +166,28 @@
           "note": "Projection to the three-qubit W vector proves that every bosonic W vector is nonzero."
         },
         {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.bosonW_not_rankAtMost_pred",
+          "statement": "theorem bosonW_not_rankAtMost_pred : ∀ {k n : ℕ} (hn : 2 ≤ n),\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n      (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone (3 + k) n) (2 + k)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.bosonW hn)",
+          "note": "Polynomial evaluation lower bound excluding any (2+k)-term Veronese decomposition of the bosonic W monomial for every L = 3+k and n >= 2."
+        },
+        {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicW",
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.bosonW_not_rankAtMost_two",
           "statement": "theorem bosonW_not_rankAtMost_two : ∀ {k n : ℕ} (hn : 2 ≤ n),\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n      (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone (3 + k) n) 2\n      (QatlibQuantumMeasurement.Papers.EntSecant13.bosonW hn)",
           "note": "Projection to three qubits excludes every two-term Veronese decomposition of the bosonic W vector."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.bosonW_rankAtMost",
+          "statement": "theorem bosonW_rankAtMost : ∀ {k n : ℕ} (hn : 2 ≤ n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n    (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone (3 + k) n) (3 + k)\n    (QatlibQuantumMeasurement.Papers.EntSecant13.bosonW hn)",
+          "note": "Explicit L-term Veronese decomposition of the bosonic W monomial using L-th primitive roots of unity for every L = 3+k and n >= 2."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.bosonW_rank_exact",
+          "statement": "theorem bosonW_rank_exact : ∀ {k n : ℕ} (hn : 2 ≤ n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n      (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone (3 + k) n) (3 + k)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.bosonW hn) ∧\n    ¬QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n        (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone (3 + k) n) (2 + k)\n        (QatlibQuantumMeasurement.Papers.EntSecant13.bosonW hn)",
+          "note": "Completes the exact symmetric (Veronese) rank L = 3+k of the bosonic W monomial for every L >= 3 and n >= 2."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicW",
@@ -409,10 +477,9 @@
       "id": "c004",
       "locator": "PDF pp. 12–13, Section 7.1.1 and Lemma 7.3",
       "statement": "For a tensor-product subsystem of distinguishable particles, a symmetric-power subsystem of bosons, or an exterior-power subsystem of fermions, a state in the subsystem has the same rank relative to the ambient coherent-state variety as relative to the subsystem coherent-state variety.",
-      "status": "open",
-      "gap": "Arbitrary-local-dimension Segre and coordinate-subspace Plucker embeddings/projections are proved. General subspace Segre, Veronese and Plucker instances of Lemma 7.3 remain open.",
-      "lean": [],
-      "partial_evidence": [
+      "status": "proved",
+      "gap": "",
+      "lean": [
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WGeneralTransport",
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.embedDims_mem",
@@ -448,6 +515,24 @@
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.embedW_product3",
           "statement": "theorem embedW_product3 : ∀ (k : ℕ) (a b c : Fin 2 → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.embedW k) (QatlibQuantumMeasurement.Papers.EntSecant13.product3 a b c) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitProduct\n      (Fin.append ![a, b, c] fun x => QatlibQuantumMeasurement.Papers.EntSecant13.basisVector 0)",
           "note": "Embedding a three-factor product creates a multi-qubit product whose remaining factors are zero-index basis vectors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SubsystemReduction",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.lemma73_plucker",
+          "statement": "theorem lemma73_plucker : ∀ {L n : ℕ} (U : Submodule ℂ (Fin n → ℂ)) {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.pluckerSubspace L U →\n    ∀ (r : ℕ),\n      QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n          (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L n) r ψ ↔\n        QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n          (QatlibQuantumMeasurement.Papers.EntSecant13.pluckerSubspaceCone L U) r ψ",
+          "note": "Full Lemma 7.3 Case 3 (Plucker): for any complex subspace U ⊆ C^n and any ψ ∈ wedge^L(U), ambient and subsystem Plucker rank bounds coincide."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SubsystemReduction",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.lemma73_segre",
+          "statement": "theorem lemma73_segre : ∀ {L : ℕ} {n : Fin L → ℕ} (U : (j : Fin L) → Submodule ℂ (Fin (n j) → ℂ))\n  {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.segreSubspace U →\n    ∀ (r : ℕ),\n      QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost (QatlibQuantumMeasurement.Papers.EntSecant13.generalCone n)\n          r ψ ↔\n        QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n          (QatlibQuantumMeasurement.Papers.EntSecant13.segreSubspaceCone U) r ψ",
+          "note": "Full Lemma 7.3 Case 1 (Segre): for arbitrary finite-dimensional complex subspaces U_j ⊆ C^(n_j) and any ψ ∈ U1 ⊗ ... ⊗ UL, ambient and subsystem Segre rank bounds coincide."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SubsystemReduction",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.lemma73_veronese",
+          "statement": "theorem lemma73_veronese : ∀ {L n : ℕ} (U : Submodule ℂ (Fin n → ℂ)) {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.BosonTensor L n},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.veroneseSubspace L U →\n    ∀ (r : ℕ),\n      QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone L n)\n          r ψ ↔\n        QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n          (QatlibQuantumMeasurement.Papers.EntSecant13.veroneseSubspaceCone L U) r ψ",
+          "note": "Full Lemma 7.3 Case 2 (Veronese): for any complex subspace U ⊆ C^n and any ψ ∈ S^L(U), ambient and subsystem Veronese rank bounds coincide."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WGeneralTransport",
@@ -507,7 +592,7 @@
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank",
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_fixedGenerators_iff",
           "statement": "theorem rankAtMost_fixedGenerators_iff : ∀ {𝕜 : Type u} {V : Type v} [inst : Semiring 𝕜] [inst_1 : AddCommMonoid V] [inst_2 : Module 𝕜 V] {X : Set V}\n  {p : V →ₗ[𝕜] V} {r : ℕ} {ψ : V},\n  p ψ = ψ →\n    (∀ x ∈ X, p x ∈ X) →\n      (∀ x ∈ X, p (p x) = p x) →\n        (QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost X r ψ ↔\n          QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n            (QatlibQuantumMeasurement.Papers.EntSecant13.FixedGenerators X p) r ψ)",
-          "note": "General projection form of Lemma 7.3: under preservation and idempotence assumptions, ambient rank bounds are equivalent to rank bounds relative to fixed generators. The three concrete tensor-power instances are not yet constructed."
+          "note": "General projection form of Lemma 7.3; general subspace Segre, Veronese and Plucker instances are proved in SubsystemReduction.lean."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank",
@@ -520,6 +605,24 @@
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_one_of_mem",
           "statement": "theorem rankAtMost_one_of_mem : ∀ {V : Type v} [inst : AddCommMonoid V] {X : Set V} {ψ : V},\n  ψ ∈ X → QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost X 1 ψ",
           "note": "A generator has a one-term decomposition."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SubsystemReduction",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap_bosonPower",
+          "statement": "theorem tensorMap_bosonPower : ∀ {L n : ℕ} (g : (Fin n → ℂ) →ₗ[ℂ] Fin n → ℂ) (a : Fin n → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun x => g)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.bosonPower a) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.bosonPower (g a)",
+          "note": "Equal-factor functorial tensor map sends every Veronese pure power a^L to (g a)^L."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SubsystemReduction",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap_generalProduct",
+          "statement": "theorem tensorMap_generalProduct : ∀ {L : ℕ} {n : Fin L → ℕ} (f : (j : Fin L) → (Fin (n j) → ℂ) →ₗ[ℂ] Fin (n j) → ℂ) (a : (j : Fin L) → Fin (n j) → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap f)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.generalProduct a) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.generalProduct fun j => (f j) (a j)",
+          "note": "Functorial tensor-product map acts factorwise on every completely decomposable tensor."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SubsystemReduction",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap_wedgeProd",
+          "statement": "theorem tensorMap_wedgeProd : ∀ {L n : ℕ} (g : (Fin n → ℂ) →ₗ[ℂ] Fin n → ℂ) (v : Fin L → Fin n → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun x => g)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.wedgeProd v) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.wedgeProd fun j => g (v j)",
+          "note": "Equal-factor functorial tensor map sends every Slater determinant wedgeProd v to wedgeProd (g ∘ v)."
         }
       ]
     }
@@ -602,10 +705,20 @@
           "note": "Even with corrected prefactors 1/sqrt(2) and 1/2, A1(a) g0^-1 (v1^v2^v3 + v4^v5^v6) = 2 a^-3 (v4^v5^v6) - 2 a phi, so the a -> 0 projective limit is the rank-1 state v4^v5^v6 rather than phi."
         }
       ]
+    },
+    {
+      "id": "s004",
+      "note": "Section 7.1.1 Case 3 (PDF p. 12) prints the fermionic subsystem condition as dim U <= L instead of dim U >= L. Whenever dim U < L, every decomposable L-form in U vanishes and wedge^L(U) collapses to {0}, confirming typo e004; Lemma 7.3 itself holds unconditionally for all subspaces U.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SubsystemReduction",
+        "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.erratum_e004_pluckerSubspace_eq_bot_of_finrank_lt",
+        "statement": "theorem erratum_e004_pluckerSubspace_eq_bot_of_finrank_lt : ∀ {L n : ℕ} (U : Submodule ℂ (Fin n → ℂ)),\n  Module.finrank ℂ ↥U < L → QatlibQuantumMeasurement.Papers.EntSecant13.pluckerSubspace L U = ⊥",
+        "note": "Confirmed Section 7.1.1 Case 3 typo: prints dim U <= L instead of dim U >= L; whenever dim U < L, every decomposable L-form in U vanishes and wedge^L(U) collapses to {0}."
+      }
     }
   ],
   "validation": {
     "status": "passed",
-    "evidence": "Lean e3e80afa9f3c17ad08e7322a7e6a2b27e91f2abf: 5227-job root build, lint 639 modules, axiom audit 640 modules / 22087 declarations. C01-Batch11-EntSecant13-c003-fermionic, c004-fermionic, e002 and e003 passed against 90 compiled public declarations and the fixed PDF; previous independent evidence retained."
+    "evidence": "Lean 99c6a00d95461c2bdd15bfb162b66ec4c8bb94fb: 5230-job root build, lint 642 modules, axiom audit 643 modules / 22199 declarations. C01-Batch11-EntSecant13-c001-twoparticle, c003-bosonicrank, c004-full and e004 passed against 108 compiled public declarations and the fixed PDF; previous independent evidence retained."
   }
 }

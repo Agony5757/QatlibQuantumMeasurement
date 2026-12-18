@@ -56,6 +56,23 @@ def schemas(reference):
         write(target / path.name, candidate)
 
 
+def stable_render_groups(modules):
+    """Keep the transfer-baseline formatting batches intact and append post-transfer modules."""
+    from c06_evidence import render_groups
+    from verify_transfer import transfer
+
+    source_commit = transfer()["source_commit"]
+    baseline = subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", source_commit, NAMESPACE],
+        text=True,
+    ).splitlines()
+    module_set = set(modules)
+    baseline_modules = sorted(path for path in baseline if path.endswith(".lean") and path in module_set)
+    added = sorted(module_set - set(baseline_modules))
+    groups = render_groups(baseline_modules)
+    return groups + [added[i:i + 32] for i in range(0, len(added), 32)]
+
+
 def registry(out, reference):
     from qatlib_metadata.cli import registry_file
     from qatlib_metadata.declarations import build_declaration_registry
@@ -66,9 +83,8 @@ def registry(out, reference):
     extra = sorted(path for path in (root / ".lake/packages").glob("*/.lake/build/lib/lean") if path.is_dir())
     modules = sorted(str(path) for path in Path(NAMESPACE).rglob("*.lean"))
     out.parent.mkdir(parents=True, exist_ok=True)
-    from c06_evidence import render_groups
     plan = out.with_name("render-batches.json")
-    write(plan, render_groups(modules))
+    write(plan, stable_render_groups(modules))
     build_declaration_registry(root, build, modules, namespace=NAMESPACE, commit=rev,
                                out=out, extra_lean_paths=extra, render_batches=plan)
     compiled = registry_file(out)

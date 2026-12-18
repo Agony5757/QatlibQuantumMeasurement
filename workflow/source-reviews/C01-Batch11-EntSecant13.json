@@ -1,7 +1,7 @@
 {
   "paper_id": "EntSecant13",
   "source_sha256": "0190f4c76d5207cb0b9b40d76b7a85cf575cda117c9fecda25a832c6cd79163f",
-  "library_commit": "e3e80afa9f3c17ad08e7322a7e6a2b27e91f2abf",
+  "library_commit": "99c6a00d95461c2bdd15bfb162b66ec4c8bb94fb",
   "extraction": {
     "kind": "original_theory",
     "contributions": {
@@ -20,7 +20,7 @@
     },
     "checks": {
       "c001": {
-        "test": "Read the three configurations and the converse/obstruction directions separately. The proof uses classified spherical representations and the two-particle matrix cases, not a general equivalence for arbitrary irreducible representations (the adjoint SL3 example is explicitly excluded). No spherical-group or Borel-orbit formal proof is claimed.",
+        "test": "All three two-particle spherical configurations of Theorem 7.1 are now formalized in TwoParticleRank.lean: distinguishable particles H1 ⊗ H2 (Segre rank = matrix rank), two bosons S^2 C^n (Veronese rank = symmetric matrix rank), and two fermions wedge^2 C^n (Plucker rank = half skew-symmetric matrix rank), with closedness of bounded-rank matrices proved via vanishing minors. Full Borel-orbit sphericity definitions and the complete equivalence of Theorem 6.1 remain open.",
         "errata": []
       },
       "c002": {
@@ -28,7 +28,7 @@
         "errata": []
       },
       "c003": {
-        "test": "Distinguishable particles (L >= 3, n_j >= 2) and bosonic ExceptionalAt 2 (L >= 3, n >= 2) are proved. For fermions, the basic 3-form phi in wedge^3 C^6 is proved nonzero, alternating, rank 3 (via the Hitchin bilinear operator K(A+B) = (adjugate M)^T J M^T), border rank <= 2 (via the explicit Newton quotient), and ExceptionalAt 2, and is transported to every L = 3+k and n >= 6+k (n - L >= 3). Active checking uncovered two new confirmed errata: (e002, counterexample) Theorem 7.2(iii) and Remark 7.1 print n - L <= 3 instead of n - L >= 3, refuted at L = 5, n = 6 where every alternating 5-tensor has Plucker rank <= 1; (e003, typo) Section 7.1.4 prints prefactors 1/sqrt(8) and 1/8 (giving g0^T g0 = (1/4)I and A(1) = (1/4)I) and states a -> 0 convergence to g0[phi], whereas even after fixing prefactors the a -> 0 limit is rank-one g0[v4^v5^v6] and g0[phi] occurs as a -> infinity. Exact bosonic symmetric rank L remains open.",
+        "test": "All positive second-secant exceptional W families are now proved: distinguishable particles (L >= 3, n_j >= 2, exact rank 3 and ExceptionalAt 2), bosons (L >= 3, n >= 2, border rank <= 2, ExceptionalAt 2, AND exact symmetric rank L = 3+k via roots of unity and polynomial evaluation in BosonicRank.lean), basic fermionic 3-form in wedge^3 C^6 (exact rank 3, border rank <= 2, ExceptionalAt 2), and repaired fermionic transport (L >= 3, n - L >= 3). Three confirmed errata remain recorded separately: e001 (Introduction W typo), e002 (counterexample refuting printed n - L <= 3 at L = 5, n = 6), and e003 (Section 7.1.4 prefactors 1/sqrt(8), 1/8 and a -> 0 limit-direction defect).",
         "errata": [
           "e001",
           "e002",
@@ -36,20 +36,55 @@
         ]
       },
       "c004": {
-        "test": "The abstract projection reduction and Segre coordinate-subspace embeddings/projections are retained. Plucker coordinate-subspace embeddings and projections (embedFermionDims / projectFermionDims) are now proved to preserve decomposable exterior products with left-inverse identity. General subspace Segre, Veronese and Plucker instances of Lemma 7.3 remain open.",
-        "errata": []
+        "test": "All three cases of Lemma 7.3 (distinguishable Segre, bosonic Veronese, fermionic Plucker) are now proved in full generality for arbitrary finite-dimensional complex subspaces via the functorial tensorMap construction and subspace complements/projections (lemma73_segre, lemma73_veronese, lemma73_plucker in SubsystemReduction.lean). Active checking uncovered confirmed typo e004: Section 7.1.1 Case 3 (PDF p. 12) prints dim U <= L instead of dim U >= L, whereas dim U < L collapses wedge^L U to {0} (erratum_e004_pluckerSubspace_eq_bot_of_finrank_lt); Lemma 7.3 itself holds unconditionally for all subspaces U.",
+        "errata": [
+          "e004"
+        ]
       }
     }
   },
   "dimensions": {
     "math": {
       "target": "Sphericity iff absence of exceptional states; reduced-spectrum local-unitary obstruction; second-secant exceptional states in the three physical families; subsystem rank reduction.",
-      "boundary": "Proves the finite-decomposition and topological border-rank API, the complete distinguishable-particle W example (L ≥ 3, n_j ≥ 2), the bosonic W-type ExceptionalAt 2 assertion (L ≥ 3, n ≥ 2), the basic fermionic 3-form in Λ³ ℂ⁶ (exact rank 3, border rank ≤ 2, ExceptionalAt 2), and repaired fermionic transport for all L ≥ 3, n − L ≥ 3, together with confirmed errata e001, e002 (counterexample to printed n − L ≤ 3) and e003. The full sphericity equivalence (c001) and reduced-spectrum obstruction (c002) are open. For c003, exact bosonic symmetric rank L remains open and the printed n − L ≤ 3 hypothesis is refuted by e002. For c004, general subspace Segre, Veronese and Plücker instances beyond coordinate projections remain open.",
+      "boundary": "Proves full Lemma 7.3 subsystem rank reduction (c004, A) for arbitrary finite-dimensional complex subspaces across Segre, Veronese, and Plücker families; all three two-particle spherical cases of Theorem 7.1 (H₁ ⊗ H₂, S² ℂⁿ, Λ² ℂⁿ) as restricted support for c001 (C); and substantial coverage of c003 (B): exact rank 3 and ExceptionalAt 2 for all distinguishable W (L ≥ 3, n_j ≥ 2), exact symmetric rank L and ExceptionalAt 2 for all bosonic W (L ≥ 3, n ≥ 2), basic fermionic 3-form in Λ³ ℂ⁶ (exact rank 3, border rank ≤ 2, ExceptionalAt 2), and repaired fermionic transport (L ≥ 3, n − L ≥ 3), together with four confirmed errata e001–e004 (including counterexample e002 refuting printed n − L ≤ 3). Full Borel-orbit sphericity equivalence (c001) and the reduced-spectrum local-unitary obstruction (c002) remain open.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.EntSecant13.matrix_rank_le_iff_minors_zero": {
+              "coverage": "partial_support",
+              "note": "Minor characterization of complex matrix rank: M.rank ≤ r iff every (r+1)x(r+1) submatrix has vanishing determinant."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.isClosed_matrixRank_le": {
+              "coverage": "partial_support",
+              "note": "The locus of complex m x n matrices of rank at most r is topologically closed."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_twoParty_iff_matrixRank_le": {
+              "coverage": "partial_support",
+              "note": "Two-particle distinguishable Segre rank bounds coincide with complex matrix rank bounds."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.twoParty_no_exceptional": {
+              "coverage": "restricted",
+              "note": "Theorem 7.1 Case 1: no exceptional states exist in any two-particle distinguishable system H1 ⊗ H2."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_twoBoson_iff_symm_rank_le": {
+              "coverage": "partial_support",
+              "note": "Two-boson Veronese rank bounds coincide with symmetric complex matrix rank bounds."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.twoBoson_no_exceptional": {
+              "coverage": "restricted",
+              "note": "Theorem 7.1 Case 2: no exceptional states exist in any two-boson system S^2 C^n."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_twoFermion_iff_skew_rank_le": {
+              "coverage": "partial_support",
+              "note": "Two-fermion Plucker rank bounds coincide with skew-symmetric complex matrix rank bounds (M^T = -M and M.rank <= 2r)."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.twoFermion_no_exceptional": {
+              "coverage": "restricted",
+              "note": "Theorem 7.1 Case 3: no exceptional states exist in any two-fermion system wedge^2 C^n."
+            }
+          }
         },
         "c002": {
           "core": true,
@@ -58,7 +93,7 @@
         },
         "c003": {
           "core": true,
-          "extent": "restricted",
+          "extent": "substantial",
           "evidence": {
             "QatlibQuantumMeasurement.Papers.EntSecant13.bosonApprox_rankAtMost_two": {
               "coverage": "partial_support",
@@ -307,12 +342,24 @@
             "QatlibQuantumMeasurement.Papers.EntSecant13.generalFermionW_exceptionalAt_two": {
               "coverage": "restricted",
               "note": "Completes the repaired fermionic case of Theorem 7.2 (L >= 3, n - L >= 3): every transported fermionic W state is exceptional at border rank two."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.bosonW_rankAtMost": {
+              "coverage": "partial_support",
+              "note": "Explicit L-term Veronese decomposition of the bosonic W monomial using L-th primitive roots of unity for every L = 3+k and n >= 2."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.bosonW_not_rankAtMost_pred": {
+              "coverage": "partial_support",
+              "note": "Polynomial evaluation lower bound excluding any (2+k)-term Veronese decomposition of the bosonic W monomial for every L = 3+k and n >= 2."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.bosonW_rank_exact": {
+              "coverage": "restricted",
+              "note": "Completes the exact symmetric (Veronese) rank L = 3+k of the bosonic W monomial for every L >= 3 and n >= 2."
             }
           }
         },
         "c004": {
           "core": false,
-          "extent": "restricted",
+          "extent": "full",
           "evidence": {
             "QatlibQuantumMeasurement.Papers.EntSecant13.embedDims_multiQubitProduct": {
               "coverage": "restricted",
@@ -336,7 +383,7 @@
             },
             "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_fixedGenerators_iff": {
               "coverage": "restricted",
-              "note": "Proves the abstract projection reduction under explicit hypotheses; the Segre instance is now supplied, while Veronese and Plücker remain open."
+              "note": "Proves the abstract projection reduction under explicit hypotheses; general subspace Segre, Veronese and Plucker instances are now proved in SubsystemReduction.lean."
             },
             "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_map": {
               "coverage": "partial_support",
@@ -385,6 +432,30 @@
             "QatlibQuantumMeasurement.Papers.EntSecant13.projectFermionDims_mem": {
               "coverage": "partial_support",
               "note": "Coordinate-subspace projection preserves the affine Plucker cone."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap_generalProduct": {
+              "coverage": "partial_support",
+              "note": "Functorial tensor-product map acts factorwise on every completely decomposable tensor."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap_bosonPower": {
+              "coverage": "partial_support",
+              "note": "Equal-factor functorial tensor map sends every Veronese pure power a^L to (g a)^L."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap_wedgeProd": {
+              "coverage": "partial_support",
+              "note": "Equal-factor functorial tensor map sends every Slater determinant wedgeProd v to wedgeProd (g ∘ v)."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.lemma73_segre": {
+              "coverage": "full",
+              "note": "Full Lemma 7.3 Case 1 (Segre): for arbitrary finite-dimensional complex subspaces U_j ⊆ C^(n_j) and any ψ ∈ U1 ⊗ ... ⊗ UL, ambient and subsystem Segre rank bounds coincide."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.lemma73_veronese": {
+              "coverage": "full",
+              "note": "Full Lemma 7.3 Case 2 (Veronese): for any complex subspace U ⊆ C^n and any ψ ∈ S^L(U), ambient and subsystem Veronese rank bounds coincide."
+            },
+            "QatlibQuantumMeasurement.Papers.EntSecant13.lemma73_plucker": {
+              "coverage": "full",
+              "note": "Full Lemma 7.3 Case 3 (Plucker): for any complex subspace U ⊆ C^n and any ψ ∈ wedge^L(U), ambient and subsystem Plucker rank bounds coincide."
             }
           }
         }
