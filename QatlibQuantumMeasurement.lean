@@ -453,6 +453,7 @@ public import QatlibQuantumMeasurement.Papers.PhysSector16.FilterWitness
 public import QatlibQuantumMeasurement.Papers.PhysSector16.SamplingBound
 public import QatlibQuantumMeasurement.Papers.PolTomo16.TwoPhotonDesign
 public import QatlibQuantumMeasurement.Papers.PosCompressed15.PosCompressed
+public import QatlibQuantumMeasurement.Papers.PosCompressed15.RankRIPAndNoisyRecovery
 public import QatlibQuantumMeasurement.Papers.ProjOptQST20.ProjectorOverlap
 public import QatlibQuantumMeasurement.Papers.ProjTomog25.NormalizedProjection
 public import QatlibQuantumMeasurement.Papers.ProjectiveIC21.ReflectionBasis
@@ -662,3 +663,4 @@ public import QatlibQuantumMeasurement.Papers.YueGeZheng16.QFIMDet
 public import QatlibQuantumMeasurement.Papers.Zambrano26.ConditionalMean
 public import QatlibQuantumMeasurement.Papers.Zapatrin04.ContinuousEnsemble
 public import QatlibQuantumMeasurement.Papers.Zhu14.CategoricalCov
+public import QatlibQuantumMeasurement.Papers.Zhu14.FrameOptimalityAndCovariant
