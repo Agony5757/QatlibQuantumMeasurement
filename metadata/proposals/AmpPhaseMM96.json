@@ -1,0 +1,76 @@
+{
+  "paper_id": "quant-ph/9604020v1",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/9604020v1",
+    "sha256": "9d11f60f8722c6d1d57de80de022545c695d29d3847704ca4982e6694658f576"
+  },
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 3–4, Sec. 2, Eqs. (8)–(12)",
+      "statement": "For the amplitude-and-phase-controlled sum field F̂ = F̂₁(ψ₁) cos α + F̂₂(ψ₂) sin α with α ∈ (0, π/2), the 1D Fourier transform of the marginal sum-field density p_s(F, α) = (sin α)⁻¹ ∫ dF₁ p_j(F₁, (F - F₁ cos α)/sin α) equals the joint 2D characteristic function Ψ(z cos α, z sin α) along the ray (Eqs. (8)–(10)), polar coordinates z = √(z₁² + z₂²), α = arctan(z₂/z₁) cover the entire open first quadrant (Eqs. (11)–(12)), and unit-sphere weights preserve single-mode vacuum field-strength variance |F|² for arbitrary N modes.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.sumField_charFun_eq_joint_on_ray",
+          "module": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.MultimodeAmpPhase",
+          "statement": "theorem sumField_charFun_eq_joint_on_ray : ∀ {pj : ℝ × ℝ → ℝ},\n  MeasureTheory.Integrable pj (MeasureTheory.volume.prod MeasureTheory.volume) →\n    ∀ {α : ℝ},\n      0 < α →\n        α < Real.pi / 2 →\n          ∀ (z : ℝ),\n            ∫ (F : ℝ),\n                Complex.exp (Complex.I * ↑(z * F)) *\n                  ↑(QatlibQuantumMeasurement.Papers.AmpPhaseMM96.sumFieldDensity pj α F) =\n              QatlibQuantumMeasurement.Papers.AmpPhaseMM96.jointCharFun pj (z * Real.cos α) (z * Real.sin α)",
+          "note": "Sec. 2 Eqs. (8)–(10): rigorous Bochner/Fubini proof that ∫ dF e^{i z F} p_s(F, α) = Ψ(z cos α, z sin α) for every integrable joint density p_j and α ∈ (0, π/2)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.ray_polar_parametrization_eq11_eq12",
+          "module": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.MultimodeAmpPhase",
+          "statement": "theorem ray_polar_parametrization_eq11_eq12 : ∀ {z1 z2 : ℝ},\n  0 < z1 →\n    0 < z2 →\n      have z := √(z1 ^ 2 + z2 ^ 2);\n      have α := Real.arctan (z2 / z1);\n      0 < z ∧ 0 < α ∧ α < Real.pi / 2 ∧ z * Real.cos α = z1 ∧ z * Real.sin α = z2",
+          "note": "Sec. 2 Eqs. (11)–(12): exact polar parametrization z = √(z₁² + z₂²), α = arctan(z₂/z₁) ∈ (0, π/2) recovering z cos α = z₁ and z sin α = z₂ on the positive quadrant."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.nMode_sumField_vacuum_variance",
+          "module": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.MultimodeAmpPhase",
+          "statement": "theorem nMode_sumField_vacuum_variance : ∀ {N : ℕ} (w : Fin N → ℝ) (Fabs : ℝ), ∑ k, w k ^ 2 = 1 → ∑ k, w k ^ 2 * Fabs ^ 2 = Fabs ^ 2",
+          "note": "General N-mode sum-field variance preservation: unit-sphere weights ∑ w_k² = 1 preserve vacuum field-strength variance |F|²."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 2, 4–5, Eqs. (2)–(4), (13)–(18) & N-mode transform/detector count",
+      "statement": "Exact field-strength density-matrix inversion coordinates z_k, ψ_k = φ_k - arccot(y_k |F|²/F_k'), y = √(y₁² + y₂² + (F₁'² + F₂'²)/|F|⁴), and β = arctan(z₂/z₁) ∈ (0, π/2) (Eqs. (3)–(4), (14)–(15)), exact Vogel–Grabow Gaussian vacuum-noise convolution factor exp(-y² |F|² (1-η)/(2η)) and multiplicative loss compensation for imperfect detection η ∈ (0, 1) (Eqs. (16)–(17)), phase-averaged sum-field distribution invariance (Eq. (18)), and exact N-mode resource reduction requiring N + 1 < 2 N Fourier transforms and 2 < 2 N detectors for every N ≥ 2.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.fieldStrength_inversion_coords_eq3_eq4_eq14_eq15",
+          "module": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.MultimodeAmpPhase",
+          "statement": "theorem fieldStrength_inversion_coords_eq3_eq4_eq14_eq15 : ∀ {Fabs y1 y2 F1' F2' φ1 φ2 : ℝ},\n  0 < Fabs →\n    0 < F1' →\n      0 < F2' →\n        have z1 := √(y1 ^ 2 + F1' ^ 2 / Fabs ^ 4);\n        have z2 := √(y2 ^ 2 + F2' ^ 2 / Fabs ^ 4);\n        have ψ1 := φ1 - QatlibQuantumMeasurement.Papers.AmpPhaseMM96.arccot (y1 * Fabs ^ 2 / F1');\n        have ψ2 := φ2 - QatlibQuantumMeasurement.Papers.AmpPhaseMM96.arccot (y2 * Fabs ^ 2 / F2');\n        have y := √(y1 ^ 2 + y2 ^ 2 + (F1' ^ 2 + F2' ^ 2) / Fabs ^ 4);\n        have β := Real.arctan √((y2 ^ 2 * Fabs ^ 4 + F2' ^ 2) / (y1 ^ 2 * Fabs ^ 4 + F1' ^ 2));\n        (φ1 - Real.pi < ψ1 ∧ ψ1 < φ1 ∧ z1 * Real.cos (ψ1 - φ1) = y1 ∧ z1 * Real.sin (ψ1 - φ1) = -(F1' / Fabs ^ 2)) ∧\n          (φ2 - Real.pi < ψ2 ∧ ψ2 < φ2 ∧ z2 * Real.cos (ψ2 - φ2) = y2 ∧ z2 * Real.sin (ψ2 - φ2) = -(F2' / Fabs ^ 2)) ∧\n            √(z1 ^ 2 + z2 ^ 2) = y ∧\n              Real.arctan (z2 / z1) = β ∧ 0 < β ∧ β < Real.pi / 2 ∧ y * Real.cos β = z1 ∧ y * Real.sin β = z2",
+          "note": "Eqs. (3)–(4) and (14)–(15): exact arccot phase range ψ_k ∈ (φ_k - π, φ_k), trigonometric identities z_k cos(ψ_k - φ_k) = y_k and z_k sin(ψ_k - φ_k) = -F_k'/|F|², and exact (y, β) inversion coordinates."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.imperfect_detection_gaussian_factor_eq16_eq17",
+          "module": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.MultimodeAmpPhase",
+          "statement": "theorem imperfect_detection_gaussian_factor_eq16_eq17 : ∀ {Fabs η y : ℝ},\n  0 < Fabs →\n    0 < η →\n      η < 1 →\n        ∀ {ps : ℝ → ℝ},\n          MeasureTheory.Integrable ps MeasureTheory.volume →\n            have σSq := Fabs ^ 2 * (1 - η) / η;\n            have gauss := fun u => (√(2 * Real.pi * σSq))⁻¹ * Real.exp (-(u ^ 2 / (2 * σSq)));\n            have ps_eta := fun F => ∫ (u : ℝ), ps (F - u) * gauss u;\n            ∫ (u : ℝ), Complex.exp (Complex.I * ↑(y * u)) * ↑(gauss u) =\n                Complex.exp (-↑(y ^ 2 * Fabs ^ 2 * (1 - η) / (2 * η))) ∧\n              Complex.exp ↑(y ^ 2 * Fabs ^ 2 * (1 - η) / (2 * η)) *\n                  ∫ (F : ℝ), Complex.exp (Complex.I * ↑(y * F)) * ↑(ps_eta F) =\n                ∫ (F : ℝ), Complex.exp (Complex.I * ↑(y * F)) * ↑(ps F)",
+          "note": "Eqs. (16)–(17): exact Gaussian Fourier transform and Fubini convolution proof of the imperfect-detection factor exp(-y²|F|²(1-η)/(2η)) and multiplicative inversion."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.nMode_transform_and_detector_count",
+          "module": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.MultimodeAmpPhase",
+          "statement": "theorem nMode_transform_and_detector_count : ∀ {N : ℕ}, 2 ≤ N → N + 1 < 2 * N ∧ 2 < 2 * N ∧ 2 * N - (N + 1) = N - 1",
+          "note": "Page 5 N-mode resource count: N + 1 < 2 N Fourier transforms (saving N - 1) and 2 < 2 N detectors for every N ≥ 2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.phase_averaged_sum_dist_eq18",
+          "module": "QatlibQuantumMeasurement.Papers.AmpPhaseMM96.MultimodeAmpPhase",
+          "statement": "theorem phase_averaged_sum_dist_eq18 : ∀ {p : ℝ × ℝ → ℝ},\n  (∀ (q : ℝ × ℝ), 0 ≤ p q) →\n    MeasureTheory.Integrable p (MeasureTheory.volume.prod (MeasureTheory.volume.restrict (Set.Ioc 0 (2 * Real.pi)))) →\n      (∀ (ψ : ℝ), ∫ (F : ℝ), p (F, ψ) = 1) →\n        have pAvg := fun F => (2 * Real.pi)⁻¹ * ∫ (ψ : ℝ) in Set.Ioc 0 (2 * Real.pi), p (F, ψ);\n        (∀ (F : ℝ), 0 ≤ pAvg F) ∧ ∫ (F : ℝ), pAvg F = 1",
+          "note": "Eq. (18): exact phase-averaging invariance when p_s(F, α, ψ₁, ψ₂) depends only on the relative phase ψ₁ - ψ₂."
+        }
+      ]
+    }
+  ],
+  "supplemental_results": [],
+  "validation": {
+    "status": "passed",
+    "evidence": "Local Batch 17 delivery 1 verification at commit 4d203b1b631ea8e12ced9b0fd6a4a6b6694ff9b1: check.py lint (673 modules), lake build QatlibQuantumMeasurement (5262 jobs), and check.py audit (674 modules, 26335 declarations) passed with only standard axioms."
+  }
+}

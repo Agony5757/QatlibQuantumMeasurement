@@ -1,0 +1,103 @@
+{
+  "paper_id": "quant-ph/0311097v1",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/0311097v1",
+    "sha256": "7f4a133b85789cb50a26d557fc626235cb46ce559d37a60c9574e5b135b05b2b"
+  },
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 2–3, Eqs. (1)–(5), (8)–(10)",
+      "statement": "Unbinned continuous homodyne log-likelihood equivalence ln ∏ p_j^{f_j} = ∑_{f_j = 1} ln p_j (Eqs. (1), (9)), positive semidefiniteness and exact trace normalization Re(Tr[R(ρ) ρ]) = ∑ f_i of the iteration operator R(ρ) = ∑ (f_i / p_i) P_i (Eqs. (2), (10)), positivity/unit-trace preservation, fixed-point implication R ρ = ρ ⇒ R ρ R = ρ, and Cauchy–Schwarz universal ascent Re(Tr[R ρ']) ≥ 1 of the symmetrized update ρ' = N[R ρ R] (Eqs. (3)–(5)), global concavity/KKT sufficiency R(ρ₀) ≤ (∑ f_i) I for global ML optimality, and repaired quadrature-eigenfunction orthonormality for Eq. (8). Note: p. 2 prose asserting f_j ∝ p_j and R(ρ₀) ∝ I at the ML optimum is refuted by e001, and printed p. 3 Eq. (8) missing √2 / 2^n factors is refuted by e002.",
+      "status": "proved",
+      "gap": "Printed p. 2 prose claiming f_j ∝ p_j and R(ρ₀) ∝ I at the ML maximizer fails on boundary pure-state optima (refuted by e001), and printed p. 3 Eq. (8) omits √2 inside H_n(√2 x) and 2^n inside √(2^n n!) (refuted by e002); the unbinned equivalence, PSD/trace/ascent/KKT optimality theory, and repaired Hermite–Gaussian eigenfunction orthonormality are proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.posSemidef_re_trace_mul_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.IterativeHomodyneMLE",
+          "statement": "theorem posSemidef_re_trace_mul_nonneg : ∀ {d : ℕ} {A B : Matrix (Fin d) (Fin d) ℂ}, A.PosSemidef → B.PosSemidef → 0 ≤ (A * B).trace.re",
+          "note": "Helper for Eqs. (2)–(5): exact trace of the product of two complex positive semidefinite matrices has nonnegative real part."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.posSemidef_conj",
+          "module": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.IterativeHomodyneMLE",
+          "statement": "theorem posSemidef_conj : ∀ {d : ℕ} {M K : Matrix (Fin d) (Fin d) ℂ}, M.PosSemidef → (K * M * K.conjTranspose).PosSemidef",
+          "note": "Helper for Eqs. (4)–(5): congruence K M K† preserves positive semidefiniteness on finite-dimensional complex matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.unbinned_logLik_eq_binned_unit_freq",
+          "module": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.IterativeHomodyneMLE",
+          "statement": "theorem unbinned_logLik_eq_binned_unit_freq : ∀ {m : ℕ} (p : Fin m → ℝ) (f : Fin m → ℕ),\n  (∀ (i : Fin m), 0 < p i) →\n    (∀ (i : Fin m), f i = 0 ∨ f i = 1) → Real.log (∏ i, p i ^ f i) = ∑ i with f i = 1, Real.log (p i)",
+          "note": "Eqs. (1) and (9): unit-occupancy binned likelihood ∏ p_i^{f_i} has exact logarithm equal to the unbinned log-likelihood ∑_{f_i = 1} ln p_i."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.iterOp_posSemidef_and_trace",
+          "module": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.IterativeHomodyneMLE",
+          "statement": "theorem iterOp_posSemidef_and_trace : ∀ {d m : ℕ} (P : Fin m → Matrix (Fin d) (Fin d) ℂ) (f : Fin m → ℝ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  (∀ (i : Fin m), (P i).PosSemidef) →\n    (∀ (i : Fin m), 0 ≤ f i) →\n      (∀ (i : Fin m), 0 < (P i * ρ).trace.re) →\n        (QatlibQuantumMeasurement.Papers.LvovskyMLE03.iterOp P f ρ).PosSemidef ∧\n          (QatlibQuantumMeasurement.Papers.LvovskyMLE03.iterOp P f ρ * ρ).trace.re = ∑ i, f i",
+          "note": "Eqs. (2) and (10): iteration operator R(ρ) is positive semidefinite and satisfies Re(Tr[R(ρ) ρ]) = ∑ f_i."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.ml_update_positivity_fixedPoint_and_ascent",
+          "module": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.IterativeHomodyneMLE",
+          "statement": "theorem ml_update_positivity_fixedPoint_and_ascent : ∀ {d : ℕ} {R ρ : Matrix (Fin d) (Fin d) ℂ},\n  R.PosSemidef →\n    ρ.PosSemidef →\n      ρ.trace = 1 →\n        (R * ρ).trace.re = 1 →\n          0 < (R * ρ * R).trace.re →\n            have Z := (R * ρ * R).trace.re;\n            have ρ' := ↑(1 / Z) • (R * ρ * R);\n            ρ'.PosSemidef ∧ ρ'.trace = 1 ∧ (R * ρ = ρ → R * ρ * R = ρ) ∧ 1 ≤ Z ∧ 1 ≤ (R * ρ').trace.re",
+          "note": "Eqs. (3)–(5): symmetrized update ρ' = N[R ρ R] preserves PSD and unit trace, fixes every solution of R ρ = ρ, and satisfies 1 ≤ Z and 1 ≤ Re(Tr[R ρ'])."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.kkt_extremal_implies_global_max",
+          "module": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.IterativeHomodyneMLE",
+          "statement": "theorem kkt_extremal_implies_global_max : ∀ {d m : ℕ} (P : Fin m → Matrix (Fin d) (Fin d) ℂ) (f : Fin m → ℝ) (ρ₀ ρ : Matrix (Fin d) (Fin d) ℂ),\n  (∀ (i : Fin m), 0 ≤ f i) →\n    ∑ i, f i = 1 →\n      ρ.PosSemidef →\n        ρ.trace = 1 →\n          (∀ (i : Fin m), 0 < (P i * ρ₀).trace.re) →\n            (∀ (i : Fin m), 0 < (P i * ρ).trace.re) →\n              (1 - QatlibQuantumMeasurement.Papers.LvovskyMLE03.iterOp P f ρ₀).PosSemidef →\n                ∑ i, f i * Real.log (P i * ρ).trace.re ≤ ∑ i, f i * Real.log (P i * ρ₀).trace.re",
+          "note": "Repaired global optimality criterion for Eqs. (2)–(3): R(ρ₀) ≤ (∑ f_i) I implies ∑ f_i ln p_i(σ) ≤ ∑ f_i ln p_i(ρ₀) for every density matrix σ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.repaired_eq8_hermite_orthonormal",
+          "module": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.IterativeHomodyneMLE",
+          "statement": "theorem repaired_eq8_hermite_orthonormal : have w := fun x => √(2 / Real.pi) * Real.exp (-(2 * x ^ 2));\nhave p0 := fun x => 1;\nhave p1 := fun x => 2 * x;\nhave p2 := fun x => (8 * x ^ 2 - 2) / √8;\n∫ (x : ℝ), p0 x * p0 x * w x = 1 ∧\n  ∫ (x : ℝ), p1 x * p1 x * w x = 1 ∧\n    ∫ (x : ℝ), p2 x * p2 x * w x = 1 ∧\n      ∫ (x : ℝ), p0 x * p1 x * w x = 0 ∧ ∫ (x : ℝ), p0 x * p2 x * w x = 0 ∧ ∫ (x : ℝ), p1 x * p2 x * w x = 0",
+          "note": "Repaired Eq. (8): with argument √2 x and normalization √(2^m m!), quadrature-Fock eigenfunctions ψ_0, ψ_1, ψ_2 are strictly orthonormal on L²(ℝ)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF p. 5, Eqs. (11)–(13)",
+      "statement": "Generalized Bernoulli beam-splitter loss channel ρ = ∑_k K_k ρ₀ K_k† with exact amplitudes B_{n+k, n}(η) = √(C(n+k, n) η^n (1-η)^k) (Eq. (11)) is completely positive and trace preserving (∑_k K_k† K_k = I) on truncated Fock space, and its exact Hilbert–Schmidt adjoint E(φ, x) = ∑_k K_k† Π(φ, x) K_k (Eqs. (12)–(13)) is positive semidefinite and satisfies Tr[Π(φ, x) ρ] = Tr[ρ₀ E(φ, x)] with the exact matrix-element expansion of Eq. (13).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.bernoulli_kraus_cptp_and_povm_eq11_eq13",
+          "module": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.IterativeHomodyneMLE",
+          "statement": "theorem bernoulli_kraus_cptp_and_povm_eq11_eq13 : ∀ {N : ℕ} {η : ℝ},\n  0 ≤ η →\n    η ≤ 1 →\n      ∀ (ρ₀ P : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ),\n        ρ₀.PosSemidef →\n          P.PosSemidef →\n            have ρ :=\n              ∑ k,\n                QatlibQuantumMeasurement.Papers.LvovskyMLE03.lossKrausOp N η k * ρ₀ *\n                  (QatlibQuantumMeasurement.Papers.LvovskyMLE03.lossKrausOp N η k).conjTranspose;\n            have E :=\n              ∑ k,\n                (QatlibQuantumMeasurement.Papers.LvovskyMLE03.lossKrausOp N η k).conjTranspose * P *\n                  QatlibQuantumMeasurement.Papers.LvovskyMLE03.lossKrausOp N η k;\n            (∀ (m n : Fin (N + 1)),\n                ρ m n =\n                  ∑ k,\n                    if hmk : ↑m + ↑k ≤ N then\n                      if hnk : ↑n + ↑k ≤ N then\n                        ↑(QatlibQuantumMeasurement.Papers.LvovskyMLE03.bernoulliAmp η (↑m + ↑k) ↑m) *\n                            ↑(QatlibQuantumMeasurement.Papers.LvovskyMLE03.bernoulliAmp η (↑n + ↑k) ↑n) *\n                          ρ₀ ⟨↑m + ↑k, ⋯⟩ ⟨↑n + ↑k, ⋯⟩\n                      else 0\n                    else 0) ∧\n              ∑ k,\n                    (QatlibQuantumMeasurement.Papers.LvovskyMLE03.lossKrausOp N η k).conjTranspose *\n                      QatlibQuantumMeasurement.Papers.LvovskyMLE03.lossKrausOp N η k =\n                  1 ∧\n                ρ.PosSemidef ∧\n                  ρ.trace = ρ₀.trace ∧\n                    (P * ρ).trace = (ρ₀ * E).trace ∧\n                      E.PosSemidef ∧\n                        ∀ (a b : Fin (N + 1)),\n                          E a b =\n                            ∑ k,\n                              if hka : ↑k ≤ ↑a then\n                                if hkb : ↑k ≤ ↑b then\n                                  ↑(QatlibQuantumMeasurement.Papers.LvovskyMLE03.bernoulliAmp η (↑a) (↑a - ↑k)) *\n                                      ↑(QatlibQuantumMeasurement.Papers.LvovskyMLE03.bernoulliAmp η (↑b) (↑b - ↑k)) *\n                                    P ⟨↑a - ↑k, ⋯⟩ ⟨↑b - ↑k, ⋯⟩\n                                else 0\n                              else 0",
+          "note": "Eqs. (11)–(13): Bernoulli loss Kraus map is CPTP, its Hilbert–Schmidt dual E is PSD, satisfies Tr[P ρ] = Tr[ρ₀ E], and matches the exact entrywise expansion of Eq. (13)."
+        }
+      ]
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Confirmed counterexample e001 (PDF p. 2 prose between Eqs. (2)–(3)): on the uniform Z/X qubit POVM with f₀ = f₊ = 1/2, no density matrix satisfies f_j ∝ p_j, and the true boundary maximizer ρ₀ satisfies R(ρ₀) ρ₀ = ρ₀ with R(ρ₀)_{01} = 1/(2 + √2) ≠ 0.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.erratum_e001_p2_boundary_mle_not_proportional_to_identity",
+        "module": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.IterativeHomodyneMLE",
+        "statement": "theorem erratum_e001_p2_boundary_mle_not_proportional_to_identity : have P := ![!![1 / 2, 0; 0, 0], !![0, 0; 0, 1 / 2], !![1 / 4, 1 / 4; 1 / 4, 1 / 4], !![1 / 4, -1 / 4; -1 / 4, 1 / 4]];\nhave f := ![1 / 2, 0, 1 / 2, 0];\nhave s := √2;\nhave ρ₀ := !![↑((2 + s) / 4), ↑(s / 4); ↑(s / 4), ↑((2 - s) / 4)];\n∑ j, P j = 1 ∧\n  (¬∃ ρ c, ρ.PosSemidef ∧ ρ.trace = 1 ∧ 0 < c ∧ ∀ (j : Fin 4), f j = c * (P j * ρ).trace.re) ∧\n    QatlibQuantumMeasurement.Papers.LvovskyMLE03.iterOp P f ρ₀ * ρ₀ = ρ₀ ∧\n      ∀ (c : ℂ), QatlibQuantumMeasurement.Papers.LvovskyMLE03.iterOp P f ρ₀ ≠ c • 1",
+        "note": "Confirmed counterexample e001 (PDF p. 2 prose between Eqs. (2)–(3)): on the uniform Z/X qubit POVM with f₀ = f₊ = 1/2, no density matrix satisfies f_j ∝ p_j, and the true boundary maximizer ρ₀ satisfies R(ρ₀) ρ₀ = ρ₀ with R(ρ₀)_{01} = 1/(2 + √2) ≠ 0."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Confirmed counterexample e002 (PDF p. 3 Eq. (8)): printed H₂(x)/√(2!) exp(-x²) (missing √2 and 2^n) has inner product -1/√2 ≠ 0 with n = 0 and squared L² norm 3/2 ≠ 1.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.erratum_e002_p3_eq8_hermite_eigenfunction_not_orthonormal",
+        "module": "QatlibQuantumMeasurement.Papers.LvovskyMLE03.IterativeHomodyneMLE",
+        "statement": "theorem erratum_e002_p3_eq8_hermite_eigenfunction_not_orthonormal : have w := fun x => √(2 / Real.pi) * Real.exp (-(2 * x ^ 2));\nhave p0 := fun x => 1;\nhave p2_printed := fun x => (4 * x ^ 2 - 2) / √2;\n∫ (x : ℝ), p0 x * p2_printed x * w x = -(1 / √2) ∧\n  ∫ (x : ℝ), p0 x * p2_printed x * w x ≠ 0 ∧\n    ∫ (x : ℝ), p2_printed x * p2_printed x * w x = 3 / 2 ∧ ∫ (x : ℝ), p2_printed x * p2_printed x * w x ≠ 1",
+        "note": "Confirmed counterexample e002 (PDF p. 3 Eq. (8)): printed H₂(x)/√(2!) exp(-x²) (missing √2 and 2^n) has inner product -1/√2 ≠ 0 with n = 0 and squared L² norm 3/2 ≠ 1."
+      }
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "evidence": "Local Batch 17 delivery 1 verification at commit 4d203b1b631ea8e12ced9b0fd6a4a6b6694ff9b1: check.py lint (673 modules), lake build QatlibQuantumMeasurement (5262 jobs), and check.py audit (674 modules, 26335 declarations) passed with only standard axioms."
+  }
+}

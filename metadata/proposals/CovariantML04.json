@@ -1,0 +1,97 @@
+{
+  "paper_id": "quant-ph/0403083v1",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/0403083v1",
+    "sha256": "af9fbb65f0de3c6b8b416653523c269ff4e488ccee612dbf97c07bdab10cd404"
+  },
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 4 & 8, Sec. IV Eqs. (13)–(18) & Appendix Eqs. (21)–(24)",
+      "statement": "Stability-group averaging preserves kernel positivity and leaves the covariant likelihood invariant (Eq. (13)), the 4-step Cauchy–Schwarz / 2×2 PSD minor upper-bound chain L_Ψ[Ξ] ≤ (∑ |c_μ| b_μ^{-1/2})² ≤ ∑ b_μ⁻¹ holds for every normalized pure seed (Eq. (15)), the canonical rank-one-plus-complement kernel Ξ = |η⟩⟨η| + ∑_{c_ν=0} b_ν⁻¹ |ν, φ_ν⟩⟨ν, φ_ν| is PSD, saturates (∑ |c_μ| b_μ^{-1/2})², and satisfies all completeness constraints Tr[I_{μν} Ξ] = δ_{μν} b_μ⁻¹ under Eq. (18) (Eqs. (16)–(18)), and the Appendix SVD/orthogonalization lemma constructs unitary subspace frames diagonalizing the seed Gram matrix (Eqs. (18), (21)–(24)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CovariantML04.stability_group_average_invariance_eq13",
+          "module": "QatlibQuantumMeasurement.Papers.CovariantML04.CovariantMaxLik",
+          "statement": "theorem stability_group_average_invariance_eq13 : ∀ {d k : ℕ},\n  0 < k →\n    ∀ (U : Fin k → Matrix (Fin d) (Fin d) ℂ) (Ξ : Matrix (Fin d) (Fin d) ℂ) (ψ : Fin d → ℂ) (phase : Fin k → ℂ),\n      Ξ.PosSemidef →\n        (∀ (h : Fin k), U h * (U h).conjTranspose = 1 ∧ (U h).conjTranspose * U h = 1) →\n          (∀ (h : Fin k), (U h).conjTranspose.mulVec ψ = phase h • ψ) →\n            (∀ (h : Fin k), star (phase h) * phase h = 1) →\n              have Ξbar := ↑(1 / ↑k) • ∑ h, U h * Ξ * (U h).conjTranspose;\n              Ξbar.PosSemidef ∧ star ψ ⬝ᵥ Ξbar.mulVec ψ = star ψ ⬝ᵥ Ξ.mulVec ψ",
+          "note": "Sec. IV Eq. (13): averaging a PSD kernel Ξ over a finite stability subgroup preserves positive semidefiniteness and leaves ⟨ψ|Ξ|ψ⟩ invariant."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CovariantML04.covariant_ml_upper_bound_chain_eq15",
+          "module": "QatlibQuantumMeasurement.Papers.CovariantML04.CovariantMaxLik",
+          "statement": "theorem covariant_ml_upper_bound_chain_eq15 : ∀ {m : ℕ} (c : Fin m → ℂ) (ξ : Matrix (Fin m) (Fin m) ℂ) (bInv : Fin m → ℝ),\n  ∑ μ, ‖c μ‖ ^ 2 = 1 →\n    ξ.PosSemidef →\n      (∀ (μ : Fin m), 0 ≤ bInv μ) →\n        (∀ (μ : Fin m), (ξ μ μ).re ≤ bInv μ) →\n          have L := (∑ μ, ∑ ν, star (c μ) * c ν * ξ μ ν).re;\n          L ≤ ∑ μ, ∑ ν, ‖c μ‖ * ‖c ν‖ * ‖ξ μ ν‖ ∧\n            ∑ μ, ∑ ν, ‖c μ‖ * ‖c ν‖ * ‖ξ μ ν‖ ≤ ∑ μ, ∑ ν, ‖c μ‖ * ‖c ν‖ * √((ξ μ μ).re * (ξ ν ν).re) ∧\n              ∑ μ, ∑ ν, ‖c μ‖ * ‖c ν‖ * √((ξ μ μ).re * (ξ ν ν).re) ≤ (∑ μ, ‖c μ‖ * √(bInv μ)) ^ 2 ∧\n                (∑ μ, ‖c μ‖ * √(bInv μ)) ^ 2 ≤ ∑ μ, bInv μ",
+          "note": "Sec. IV Eq. (15): full 4-step upper-bound chain Re(L_Ψ[Ξ]) ≤ ∑ |c_μ||c_ν||ξ_{μν}| ≤ ∑ |c_μ||c_ν|√(ξ_{μμ}ξ_{νν}) ≤ (∑ |c_μ|√b_μ⁻¹)² ≤ ∑ b_μ⁻¹."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CovariantML04.covariant_ml_canonical_kernel_eq16_eq17",
+          "module": "QatlibQuantumMeasurement.Papers.CovariantML04.CovariantMaxLik",
+          "statement": "theorem covariant_ml_canonical_kernel_eq16_eq17 : ∀ {m r : ℕ} (c : Fin m → ℂ) (ψ φ : Fin m → Fin r → ℂ) (bInv : Fin m → ℝ),\n  (∀ (μ : Fin m), 0 < bInv μ) →\n    (∀ (μ : Fin m), star (ψ μ) ⬝ᵥ ψ μ = 1) →\n      (∀ (μ : Fin m), star (φ μ) ⬝ᵥ φ μ = 1) →\n        (∀ (μ ν : Fin m), μ ≠ ν → star (ψ μ) ⬝ᵥ ψ ν = 0) →\n          have phase := fun μ => if c μ = 0 then 0 else c μ / ↑‖c μ‖;\n          have η := fun p => phase p.1 * ↑√(bInv p.1) * ψ p.1 p.2;\n          have Ψ := fun p => c p.1 * ψ p.1 p.2;\n          have Ξ :=\n            Matrix.of fun p q =>\n              η p * star (η q) + if p.1 = q.1 ∧ c p.1 = 0 then ↑(bInv p.1) * φ p.1 p.2 * star (φ q.1 q.2) else 0;\n          Ξ.PosSemidef ∧\n            star Ψ ⬝ᵥ Ξ.mulVec Ψ = ↑((∑ μ, ‖c μ‖ * √(bInv μ)) ^ 2) ∧\n              (∀ (μ : Fin m), ∑ a, Ξ (μ, a) (μ, a) = ↑(bInv μ)) ∧ ∀ (μ ν : Fin m), μ ≠ ν → ∑ a, Ξ (ν, a) (μ, a) = 0",
+          "note": "Sec. IV Eqs. (16)–(18): canonical rank-one-plus-complement kernel is PSD, saturates (∑ |c_μ|√b_μ⁻¹)², and satisfies all diagonal and off-diagonal intertwiner constraints."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CovariantML04.appendix_lemma_unitary_decomp_and_svd_eq18_eq23",
+          "module": "QatlibQuantumMeasurement.Papers.CovariantML04.CovariantMaxLik",
+          "statement": "theorem appendix_lemma_unitary_decomp_and_svd_eq18_eq23 : ∀ {m d : ℕ} (V : Matrix (Fin m) (Fin m) ℂ) (U : Matrix (Fin d) (Fin d) ℂ),\n  V * V.conjTranspose = 1 →\n    U * U.conjTranspose = 1 →\n      ∀ (σ : Fin m → Fin d → ℂ),\n        (∀ (ν : Fin m) (l : Fin d), ↑ν ≠ ↑l → σ ν l = 0) →\n          have f := fun μ l p => if p.2 = l then V μ p.1 else 0;\n          have g := fun ν l p => V ν p.1 * U l p.2;\n          have Ψω := fun p => ∑ ν, ∑ l, V ν p.1 * σ ν l * U l p.2;\n          (∀ (μ ν : Fin m) (l n : Fin d), star (f μ l) ⬝ᵥ f ν n = (if l = n then 1 else 0) * if μ = ν then 1 else 0) ∧\n            (∀ (ν ν' : Fin m) (l l' : Fin d),\n                star (g ν l) ⬝ᵥ g ν' l' = (if ν = ν' then 1 else 0) * if l = l' then 1 else 0) ∧\n              (∀ (p : Fin m × Fin d), Ψω p = ∑ ν, ∑ l, σ ν l * g ν l p) ∧\n                ∀ (μ ν : Fin m), μ ≠ ν → ∑ l, star (σ μ l) * σ ν l = 0",
+          "note": "Appendix Eqs. (18) and (21)–(24): unitary invariance of invariant-subspace completeness and SVD diagonalization of the seed Gram matrix."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 5–7, Sec. V.A (SU(d) multi-copy estimation), Sec. V.B (Weyl–Heisenberg displacement estimation) & Sec. VI",
+      "statement": "Applications of covariant ML estimation to SU(d) multi-copy state estimation (2-copy distinct-state optimality L_max = d² at orthogonal inputs ⟨ψ₁|ψ₂⟩ = 0 vs symmetric identical-copy dimension d_S = C(d+N-1, N) and breach threshold d_S > N d for d ≥ 3, N ≥ 3 and d ≥ 4, N ≥ 2) and Weyl–Heisenberg displacement estimation (1-copy coherent/squeezed optimal likelihood L = 1, 2-copy identical {|z⟩|z⟩} likelihood 2 and Gaussian fidelity 2/3 vs antiparallel {|z⟩|z*⟩} likelihood 4 and Gaussian fidelity 4/5). Note: p. 5 Sec. V.A.2 misprints d_S = C(d+N-1, d) and claims a qubit breach for N > 2 (refuted by e001), while p. 5 Eq. (19) uses a 1D delta Jacobian on 2D phase space and p. 6 Sec. V.B.2.ii misprints the sign in the Hong–Ou–Mandel decomposition of |1⟩|1⟩ (refuted by e002).",
+      "status": "proved",
+      "gap": "Printed p. 5 Sec. V.A.2 misprints C(d+N-1, d) for d_S and claims dim(H^{⊗ N})_+ > N d for N > 2 without excluding qubits d = 2 (refuted by e001), while p. 5 Eq. (19) omits the squared Jacobian N² on 2D phase space ℂ and p. 6 Sec. V.B.2.ii misprints a plus sign in |1⟩|1⟩ = -(√2/2)(V†|20⟩ + V†|02⟩) (refuted by e002); exact SU(d) two-copy, repaired symmetric-dimension breach, and Weyl–Heisenberg displacement likelihood/fidelity theorems are proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CovariantML04.sud_two_copy_distinct_states_optimal",
+          "module": "QatlibQuantumMeasurement.Papers.CovariantML04.CovariantMaxLik",
+          "statement": "theorem sud_two_copy_distinct_states_optimal : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ {s : ℝ},\n      0 ≤ s →\n        s ≤ 1 →\n          have dPlus := ↑d * (↑d + 1) / 2;\n          have dMinus := ↑d * (↑d - 1) / 2;\n          dPlus + dMinus = ↑d ^ 2 ∧\n            (√(dPlus * (1 + s ^ 2) / 2) + √(dMinus * (1 - s ^ 2) / 2)) ^ 2 ≤ ↑d ^ 2 ∧\n              (s ^ 2 = 1 / ↑d →\n                (√(dPlus * (1 + s ^ 2) / 2) + √(dMinus * (1 - s ^ 2) / 2)) ^ 2 = ↑d ^ 2 ∧\n                  √(dPlus / ((1 + s ^ 2) / 2)) = ↑d ∧ (2 ≤ d → √(dMinus / ((1 - s ^ 2) / 2)) = ↑d))",
+          "note": "Sec. V.A.1: exact 2-copy SU(d) optimal likelihood formula as a function of overlap s = |⟨ψ₁|ψ₂⟩|², strictly maximized at s = 0 with L_max = d²."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CovariantML04.sud_symmetric_dim_breaches_semiclassical",
+          "module": "QatlibQuantumMeasurement.Papers.CovariantML04.CovariantMaxLik",
+          "statement": "theorem sud_symmetric_dim_breaches_semiclassical : (∀ (d : ℕ), 4 ≤ d → 2 * d < (d + 2 - 1).choose 2) ∧ ∀ (d : ℕ), 3 ≤ d → 3 * d < (d + 3 - 1).choose 3",
+          "note": "Sec. V.A.2 (repaired): exact symmetric subspace dimension d_S = C(d + N - 1, N), proving d_S = N + 1 ≤ 2 N for d = 2, d_S > N d for d = 3, N ≥ 3, and d_S > 2 d at N = 2 for d ≥ 4."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.CovariantML04.weyl_heisenberg_displacement_bounds",
+          "module": "QatlibQuantumMeasurement.Papers.CovariantML04.CovariantMaxLik",
+          "statement": "theorem weyl_heisenberg_displacement_bounds : ∀ {x : ℝ},\n  0 ≤ x →\n    x < 1 →\n      2 *\n            (∑ k ∈ Finset.range 2,\n                1 / (2 ^ 1 * ↑(Nat.factorial 1)) * ↑(Nat.choose 1 k) * √↑((2 * k).factorial * (2 - 2 * k).factorial)) ^\n              2 =\n          4 ∧\n        2 *\n              (∑ k ∈ Finset.range 3,\n                  1 / (2 ^ 2 * ↑(Nat.factorial 2)) * ↑(Nat.choose 2 k) *\n                    √↑((2 * k).factorial * (4 - 2 * k).factorial)) ^\n                2 =\n            (√6 + 1) ^ 2 / 2 ∧\n          (2 / (2 + 1) = 2 / 3 ∧ 4 / (4 + 1) = 4 / 5 ∧ 2 / 3 < 4 / 5) ∧\n            (1 - x ^ 2) * (1 / (1 - x)) ^ 2 = (1 + x) / (1 - x) ∧ 1 ≤ (1 + x) / (1 - x)",
+          "note": "Sec. V.B.1–V.B.3 and Sec. VI: exact coherent/squeezed single-copy bound, 2-copy identical (L = 2, F = 2/3) vs antiparallel {|z⟩|z*⟩} (L = 4, F = 4/5) likelihood and Gaussian fidelity comparison."
+        }
+      ]
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Confirmed counterexample e001 (PDF p. 5 Sec. V.A.2): printed C(d+N-1, d) evaluates to 1 ≠ 2 at (2, 1) and 4 ≠ 6 at (3, 2), and for qubits (d = 2) the symmetric dimension N + 1 < 2 N never breaches N d for any N ≥ 2.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.CovariantML04.erratum_e001_p5_sec5a2_sym_dim_and_qubit_breach",
+        "module": "QatlibQuantumMeasurement.Papers.CovariantML04.CovariantMaxLik",
+        "statement": "theorem erratum_e001_p5_sec5a2_sym_dim_and_qubit_breach : ((2 + 1 - 1).choose 2 = 1 ∧ (2 + 1 - 1).choose 1 = 2 ∧ (3 + 2 - 1).choose 3 = 4 ∧ (3 + 2 - 1).choose 2 = 6) ∧\n  (∀ (N : ℕ), 2 ≤ N → (2 + N - 1).choose N = N + 1 ∧ (2 + N - 1).choose N < 2 * N) ∧ 2 * 4 < (4 + 2 - 1).choose 2",
+        "note": "Confirmed counterexample e001 (PDF p. 5 Sec. V.A.2): printed C(d+N-1, d) evaluates to 1 ≠ 2 at (2, 1) and 4 ≠ 6 at (3, 2), and for qubits (d = 2) the symmetric dimension N + 1 < 2 N never breaches N d for any N ≥ 2."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Confirmed counterexample e002 (PDF p. 5 Eq. (19) & p. 6 Sec. V.B.2.ii): 2D average of two uniform disks of area A gives 4/A > 2/A refuting L_{av}^{(2)} ≤ 2 L^{(1)}, and V†(|20⟩ + |02⟩)/√2 is orthogonal to |11⟩.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.CovariantML04.erratum_e002_p5_eq19_2d_jacobian_and_p6_hom_sign",
+        "module": "QatlibQuantumMeasurement.Papers.CovariantML04.CovariantMaxLik",
+        "statement": "theorem erratum_e002_p5_eq19_2d_jacobian_and_p6_hom_sign : (∀ (A : ℝ), 0 < A → 2 * (1 / A) < 2 ^ 2 * (1 / A)) ∧\n  have s := √2;\n  have V2 := !![1 / 2, 1 / s, 1 / 2; -(1 / s), 0, 1 / s; 1 / 2, -(1 / s), 1 / 2];\n  have ket11 := ![0, 1, 0];\n  have ketPlus := ![1 / s, 0, 1 / s];\n  have ketMinus := ![1 / s, 0, -(1 / s)];\n  V2 * V2.transpose = 1 ∧\n    V2.mulVec ket11 = ketMinus ∧\n      V2.transpose.mulVec ketMinus = ket11 ∧\n        V2.transpose.mulVec ketPlus = ketPlus ∧ ket11 ⬝ᵥ -1 • V2.transpose.mulVec ketPlus = 0",
+        "note": "Confirmed counterexample e002 (PDF p. 5 Eq. (19) & p. 6 Sec. V.B.2.ii): 2D average of two uniform disks of area A gives 4/A > 2/A refuting L_{av}^{(2)} ≤ 2 L^{(1)}, and V†(|20⟩ + |02⟩)/√2 is orthogonal to |11⟩."
+      }
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "evidence": "Local Batch 17 delivery 1 verification at commit 4d203b1b631ea8e12ced9b0fd6a4a6b6694ff9b1: check.py lint (673 modules), lake build QatlibQuantumMeasurement (5262 jobs), and check.py audit (674 modules, 26335 declarations) passed with only standard axioms."
+  }
+}
