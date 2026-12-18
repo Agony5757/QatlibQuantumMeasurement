@@ -20,6 +20,7 @@ public import QatlibQuantumMeasurement.Papers.AchariaGuta17.Hellinger
 public import QatlibQuantumMeasurement.Papers.Acharya25.MICTrace
 public import QatlibQuantumMeasurement.Papers.AdaptCompQST18.AdaptiveCompressedTomography
 public import QatlibQuantumMeasurement.Papers.AdaptHelp22.AdaptiveLearning
+public import QatlibQuantumMeasurement.Papers.AdaptHomodyne98.AdaptiveHomodyne
 public import QatlibQuantumMeasurement.Papers.AdaptPurity18.PurityAdaptiveTomography
 public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveOptimality
 public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign
@@ -185,6 +186,7 @@ public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneIdentifiabil
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneRecurrence
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.PolynomialNullity
 public import QatlibQuantumMeasurement.Papers.GenModelQST18.ProductPOVM
+public import QatlibQuantumMeasurement.Papers.GenQuad96.GeneralizedQuadrature
 public import QatlibQuantumMeasurement.Papers.GenTomoMap12.GeneralizedTomogram
 public import QatlibQuantumMeasurement.Papers.GenTomoMap12.ThickAndStarTomography
 public import QatlibQuantumMeasurement.Papers.GenericPure17.ReducedDensityMatrices
