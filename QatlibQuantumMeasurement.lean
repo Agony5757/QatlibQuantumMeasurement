@@ -121,6 +121,7 @@ public import QatlibQuantumMeasurement.Papers.EdgeBlock08.SpectralReconstruction
 public import QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum
 public import QatlibQuantumMeasurement.Papers.EffQSTII16.SpectrumLearning
 public import QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization
+public import QatlibQuantumMeasurement.Papers.EndoscopicQND98.EndoscopicTomography
 public import QatlibQuantumMeasurement.Papers.EnergyIndep25.EnergyIndependentTomography
 public import QatlibQuantumMeasurement.Papers.EntAssistQST11.EntanglementAssisted
 public import QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs
@@ -367,6 +368,7 @@ public import QatlibQuantumMeasurement.Papers.MubRing14.FieldCircuit
 public import QatlibQuantumMeasurement.Papers.MubRing14.MutualUnbiasedness
 public import QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity
 public import QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner
+public import QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions
 public import QatlibQuantumMeasurement.Papers.NanoEmitter12.LocalizedResponse
 public import QatlibQuantumMeasurement.Papers.NanoEmitter12.SpectralFilter
 public import QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss
