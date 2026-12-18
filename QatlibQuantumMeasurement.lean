@@ -173,6 +173,7 @@ public import QatlibQuantumMeasurement.Papers.GHZUnique25.RankReduction
 public import QatlibQuantumMeasurement.Papers.GateSetTomo20.MainResults.SequenceObservation
 public import QatlibQuantumMeasurement.Papers.GaussJam26.PoissonTrace
 public import QatlibQuantumMeasurement.Papers.GaussPNR20.PhotonProbe
+public import QatlibQuantumMeasurement.Papers.GaussRetro23.OptomechRetrodiction
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneExceptions
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneGenericity
 public import QatlibQuantumMeasurement.Papers.GaussianDyn26.HomodyneIdentifiability
@@ -358,6 +359,7 @@ public import QatlibQuantumMeasurement.Papers.Mu19.TraceRegression
 public import QatlibQuantumMeasurement.Papers.MubRing14.FieldCircuit
 public import QatlibQuantumMeasurement.Papers.MubRing14.MutualUnbiasedness
 public import QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity
+public import QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner
 public import QatlibQuantumMeasurement.Papers.NanoEmitter12.LocalizedResponse
 public import QatlibQuantumMeasurement.Papers.NanoEmitter12.SpectralFilter
 public import QatlibQuantumMeasurement.Papers.NeuralShadow24.NeuralShadowLoss
