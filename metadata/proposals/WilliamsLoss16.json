@@ -4,8 +4,8 @@
     "url": "https://arxiv.org/abs/1610.03714v1",
     "sha256": "90eb6f69f061dd174e606bf77ce1bd785c31f4b97c1892fb1bf02c6650d62fab"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
@@ -93,11 +93,54 @@
     },
     {
       "id": "c003",
-      "locator": "PDF p. 14, Eqs. (31)–(33)",
-      "statement": "The stated Bayesian posterior integration yields means of physical parameters and the unknown emitted-pair count.",
-      "status": "open",
-      "gap": "The fixed-parameter conditional emitted-count mean in Eq. (32) is established by c004. Integrating that mean or Eq. (31) over the physical-parameter posterior, posterior normalization, identifiability and the reported experimental reconstruction remain open.",
-      "lean": []
+      "locator": "PDF pp. 14–18, Secs. 4.2–4.3, Eqs. (29)–(33), (38)–(41)",
+      "statement": "Bayesian posterior integration over the bounded-loss physical parameter space yields normalized posterior means of physical parameters and the emitted-pair count, together with a positive-semidefinite unit-trace Cholesky parametrization and parameter/basis counts for multi-basis tomography.",
+      "status": "proved",
+      "gap": "Posterior integrability, normalized parameter means (Eq. (31)), Law-of-Total-Expectation emitted-pair mean (Eqs. (32)–(33)), repaired n-dimensional Daboul Cholesky density matrix validity, and exact parameter/basis counts are proved; claim rank is capped at B by visually verified counterexamples e002 (p. 8 Eqs. (19), (22)–(24)), e003 (p. 16 V_{ii}=1), and e004 (p. 18 Eqs. (40)–(41)), recorded in s003–s005.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenProd_le_detect_pow",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+          "statement": "theorem seenProd_le_detect_pow : ∀ (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ)\n  {α : QatlibQuantumMeasurement.Papers.WilliamsLoss16.LossParams},\n  α.IsPhysical →\n    0 ≤ QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenProd α.p α.a α.b c ∧\n      QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenProd α.p α.a α.b c ≤\n        (1 - QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossProb α) ^\n          QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c",
+          "note": "Visible likelihood product bounded by (1 - g(α))^k, ensuring uniform integrability away from total loss."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.margLike_le_inv_detect",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+          "statement": "theorem margLike_le_inv_detect : ∀ (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ)\n  {α : QatlibQuantumMeasurement.Papers.WilliamsLoss16.LossParams},\n  α.IsPhysical →\n    QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossProb α < 1 →\n      0 ≤ QatlibQuantumMeasurement.Papers.WilliamsLoss16.margLike c α ∧\n        QatlibQuantumMeasurement.Papers.WilliamsLoss16.margLike c α ≤\n          ↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c).factorial /\n              ↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenFacts c) /\n            (1 - QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossProb α)",
+          "note": "Uniform upper bound on Eq. (30) marginal likelihood: 0 ≤ margLike c α ≤ (k! / seenFacts c) / (1 - g(α))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.simplex3_volume_eq_one_sixth",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+          "statement": "theorem simplex3_volume_eq_one_sixth : ∫ (p00 : ℝ) in 0..1, ∫ (p01 : ℝ) in 0..1 - p00, ∫ (_p10 : ℝ) in 0..1 - p00 - p01, 1 = 1 / 6",
+          "note": "Exact Lebesgue volume 1/6 of the 3-simplex prior domain on PDF p. 14."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.bayesian_posterior_mean_bounds",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+          "statement": "theorem bayesian_posterior_mean_bounds : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsFiniteMeasure μ]\n  (α : Ω → QatlibQuantumMeasurement.Papers.WilliamsLoss16.LossParams)\n  (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ) (δ : ℝ),\n  0 < δ →\n    (∀ (i : Bool × Bool), Measurable fun ω => (α ω).p i) →\n      (∀ (i : Bool), Measurable fun ω => (α ω).a i) →\n        (∀ (j : Bool), Measurable fun ω => (α ω).b j) →\n          (∀ᵐ (ω : Ω) ∂μ, (α ω).IsPhysical ∧ QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossProb (α ω) ≤ 1 - δ) →\n            0 < ∫ (ω : Ω), QatlibQuantumMeasurement.Papers.WilliamsLoss16.margLike c (α ω) ∂μ →\n              have P := QatlibQuantumMeasurement.Papers.WilliamsLoss16.posteriorDensity μ α c;\n              MeasureTheory.Integrable (fun ω => QatlibQuantumMeasurement.Papers.WilliamsLoss16.margLike c (α ω)) μ ∧\n                (∀ᵐ (ω : Ω) ∂μ, 0 ≤ P ω) ∧\n                  ∫ (ω : Ω), P ω ∂μ = 1 ∧\n                    (∀ (i : Bool × Bool), 0 ≤ ∫ (ω : Ω), P ω * (α ω).p i ∂μ ∧ ∫ (ω : Ω), P ω * (α ω).p i ∂μ ≤ 1) ∧\n                      ∑ i, ∫ (ω : Ω), P ω * (α ω).p i ∂μ = 1 ∧\n                        (∀ (i : Bool), 0 ≤ ∫ (ω : Ω), P ω * (α ω).a i ∂μ ∧ ∫ (ω : Ω), P ω * (α ω).a i ∂μ ≤ 1) ∧\n                          ∀ (j : Bool), 0 ≤ ∫ (ω : Ω), P ω * (α ω).b j ∂μ ∧ ∫ (ω : Ω), P ω * (α ω).b j ∂μ ≤ 1",
+          "note": "Eqs. (29)–(31): integrability of marginal likelihood, valid probability density P(α|D), posterior means p̄_{ij}, ā_i, b̄_j ∈ [0, 1], and ∑ p̄_{ij} = 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.bayesian_emitted_pair_mean_eq32",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+          "statement": "theorem bayesian_emitted_pair_mean_eq32 : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsFiniteMeasure μ]\n  (α : Ω → QatlibQuantumMeasurement.Papers.WilliamsLoss16.LossParams)\n  (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ) (δ : ℝ),\n  0 < δ →\n    (∀ (i : Bool × Bool), Measurable fun ω => (α ω).p i) →\n      (∀ (i : Bool), Measurable fun ω => (α ω).a i) →\n        (∀ (j : Bool), Measurable fun ω => (α ω).b j) →\n          (∀ᵐ (ω : Ω) ∂μ, (α ω).IsPhysical ∧ QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossProb (α ω) ≤ 1 - δ) →\n            0 < ∫ (ω : Ω), QatlibQuantumMeasurement.Papers.WilliamsLoss16.margLike c (α ω) ∂μ →\n              have P := QatlibQuantumMeasurement.Papers.WilliamsLoss16.posteriorDensity μ α c;\n              have Nbar := ∫ (ω : Ω), P ω * QatlibQuantumMeasurement.Papers.WilliamsLoss16.condPairMean c (α ω) ∂μ;\n              Nbar =\n                  (∫ (ω : Ω),\n                      ∑' (m : ℕ),\n                        ↑(m + QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c) *\n                          QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownLike (α ω).p (α ω).a (α ω).b c m ∂μ) /\n                    ∫ (ω : Ω),\n                      ∑' (m : ℕ),\n                        QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownLike (α ω).p (α ω).a (α ω).b c m ∂μ ∧\n                ↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c) ≤ Nbar ∧\n                  Nbar ≤ (↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c) + (1 - δ)) / δ",
+          "note": "Eqs. (32)–(33): exact Law-of-Total-Expectation posterior emitted-pair mean N̄ = (∫ ∑' m, (m+k) knownLike) / (∫ ∑' m, knownLike) and bounds k ≤ N̄ ≤ (k + 1 - δ) / δ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.daboul_densityMatrix_valid",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+          "statement": "theorem daboul_densityMatrix_valid : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ (u : Fin n → ℝ) (θ φ : Fin n → Fin n → ℝ),\n      have L := QatlibQuantumMeasurement.Papers.WilliamsLoss16.daboulCholesky u θ φ;\n      have ρ := L * L.conjTranspose;\n      (∀ (i : Fin n), ∑ k, Complex.normSq (QatlibQuantumMeasurement.Papers.WilliamsLoss16.daboulV θ φ i k) = 1) ∧\n        ∑ i, QatlibQuantumMeasurement.Papers.WilliamsLoss16.daboulU u i ^ 2 = 1 ∧ ρ.PosSemidef ∧ ρ.trace = 1",
+          "note": "Repaired n-dimensional Daboul Cholesky parametrization L(τ) yields PSD unit-trace density matrix ρ(τ) = L L† for all n ≥ 1 (PDF pp. 16–17)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.daboul_and_multibasis_parameter_counts",
+          "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+          "statement": "theorem daboul_and_multibasis_parameter_counts : ∀ (n : ℕ),\n  1 ≤ n →\n    n - 1 + n * (n - 1) / 2 + n * (n - 1) / 2 = n ^ 2 - 1 ∧\n      4 ^ 2 - 1 + 4 = 19 ∧\n        Fintype.card (Fin 3 × Fin 3) = 9 ∧ Fintype.card QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible = 8",
+          "note": "Exact resource/parameter counts: n² - 1 state parameters, 15 + 4 = 19 two-qubit parameters, 9 Pauli bases, and 8 visible outcome categories per basis (PDF pp. 12–17)."
+        }
+      ]
     },
     {
       "id": "c004",
@@ -135,10 +178,40 @@
         "statement": "theorem pairCountSum : ∀ (k : ℕ) {g : ℝ}, ‖g‖ < 1 → HasSum (fun m => ↑(m + k) * ↑((m + k).choose k) * g ^ m) ((↑k + g) / (1 - g) ^ (k + 2))",
         "note": "The emitted count is the visible count plus the missing count. Its unnormalized first moment combines the base and missing-count series."
       }
+    },
+    {
+      "id": "s003",
+      "note": "Separated erratum e002 witness: PDF p. 8 Eq. (19) inverted Laplace normalization factor and Eqs. (22)–(24) non-optimality of radial Bloch projection for single-qubit Pauli MLE.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.erratum_e002_p8_eq19_laplace_and_eq22_24_radial_mle",
+        "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+        "statement": "theorem erratum_e002_p8_eq19_laplace_and_eq22_24_radial_mle : (∀ (k : ℕ) (detA : ℝ),\n    0 < detA →\n      detA ≠ (2 * Real.pi) ^ k →\n        √((2 * Real.pi) ^ k / detA) * √((2 * Real.pi) ^ k / detA) = (2 * Real.pi) ^ k / detA ∧\n          √((2 * Real.pi) ^ k / detA) * √((2 * Real.pi) ^ k / detA) ≠ 1) ∧\n  ∀ (xf zf : ℝ),\n    0 < xf →\n      xf < zf →\n        zf < 1 →\n          1 < xf ^ 2 + zf ^ 2 →\n            have R := √(xf ^ 2 + zf ^ 2);\n            have θr := Real.arccos (xf / R);\n            have L := fun θ =>\n              (1 + xf) / 2 * Real.log ((1 + Real.cos θ) / 2) + (1 - xf) / 2 * Real.log ((1 - Real.cos θ) / 2) +\n                  (1 + zf) / 2 * Real.log ((1 + Real.sin θ) / 2) +\n                (1 - zf) / 2 * Real.log ((1 - Real.sin θ) / 2);\n            ∃ d, 0 < d ∧ HasDerivAt L d θr ∧ ¬IsLocalMax L θr",
+        "note": "Separated erratum e002 witness: PDF p. 8 Eq. (19) inverted Laplace normalization factor and Eqs. (22)–(24) non-optimality of radial Bloch projection for single-qubit Pauli MLE."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Separated erratum e003 witness: PDF p. 16 Cholesky diagonal V_{ii} = 1 yields Tr(L L†) = 1 + sin² u₁ cos² θ₂₁ > 1 and contradicts p. 17's explicit L_{22}.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.erratum_e003_p16_cholesky_Vii_trace_violation",
+        "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+        "statement": "theorem erratum_e003_p16_cholesky_Vii_trace_violation : ∀ (u1 u2 θ21 φ21 : ℝ),\n  Real.sin u1 ≠ 0 →\n    Real.cos u2 ≠ 0 →\n      Real.cos θ21 ≠ 0 →\n        Real.sin θ21 ≠ 1 →\n          have Lbad :=\n            !![↑(Real.cos u1), 0; ↑(Real.sin u1 * Real.cos θ21) * Complex.exp (Complex.I * ↑φ21), ↑(Real.sin u1)];\n          (Lbad * Lbad.conjTranspose).trace = ↑(1 + Real.sin u1 ^ 2 * Real.cos θ21 ^ 2) ∧\n            1 < (Lbad * Lbad.conjTranspose).trace.re ∧\n              Real.sin u1 * Real.cos u2 * 1 ≠ Real.sin u1 * Real.cos u2 * Real.sin θ21",
+        "note": "Separated erratum e003 witness: PDF p. 16 Cholesky diagonal V_{ii} = 1 yields Tr(L L†) = 1 + sin² u₁ cos² θ₂₁ > 1 and contradicts p. 17's explicit L_{22}."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "Separated erratum e004 witness: PDF p. 18 Eq. (40) omits posterior density P(τ|D) in ΔD and Eq. (41) omits factor 1/2 in trace distance.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.erratum_e004_p18_eq40_missing_density_and_eq41_factor_two",
+        "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+        "statement": "theorem erratum_e004_p18_eq40_missing_density_and_eq41_factor_two : (∀ (c V : ℝ), 0 < c → V ≠ 1 → ∫ (_τ : ℝ) in 0..V, c = c * V ∧ ∫ (_τ : ℝ) in 0..V, c ≠ c) ∧\n  ∀ {n : ℕ} (lam : Fin n → ℝ),\n    (∃ i, lam i ≠ 0) → ∑ i, |lam i| = 2 * (1 / 2 * ∑ i, |lam i|) ∧ ∑ i, |lam i| ≠ 1 / 2 * ∑ i, |lam i|",
+        "note": "Separated erratum e004 witness: PDF p. 18 Eq. (40) omits posterior density P(τ|D) in ΔD and Eq. (41) omits factor 1/2 in trace distance."
+      }
     }
   ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48791735993 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Local Batch 18 Delivery 2 gate passed on 4eb99e42059eff46b9aabf25f04f338c3afa274c: scripts/check.py lint (682 modules), lake build QatlibQuantumMeasurement (5271 jobs), scripts/check.py audit (683 modules, 27380 declarations), score_paper.py, and Metadata v4 verification."
   }
 }

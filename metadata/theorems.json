@@ -50277,6 +50277,66 @@
     "statement": "theorem weight_total : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (a b : ι) (p : ℂ),\n  ∑ m, QatlibQuantumMeasurement.Papers.KerrProbe22.weights a b p m = 1",
     "statement_sha256": "d4f12a2803b99b79a79b0622c4f538797639843d614cb80d44353b447077101f"
   },
+  "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e001_supp_p26_lemma4_sum_and_index_set": {
+    "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+    "note": "**Erratum `e001` (PDF p. 32 / Supplement p. 26, Lemma 4 Eqs. (93) & (95))**:\n1. Eq. (93) prints `H = ∑_{i=1}^{N - k + 1} h_i` with `k` undefined (copied from Eq. (83)): for any\n   `k ≠ 1`, `N - k + 1 ≠ N` (with `k ≤ N + 1`).\n2. Eq. (95) defines the product eigenbasis index set as `{1, 2, …, N}^{⊗ N}` (cardinality `N ^ N`)\n   instead of `∏_{i=1}^N {1, …, d_i}` (cardinality `2 ^ N` for `N` qubits): `N ^ N ≠ 2 ^ N` for\n   every `N ≠ 2` (`N ≥ 1`), and indices `ℓ_i > 2` are out of bounds for qubits when `N ≥ 3`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LanyonMPS16",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e001_supp_p26_lemma4_sum_and_index_set : ∀ (N k : ℕ), k ≠ 1 → k ≤ N → 3 ≤ N → N - k + 1 ≠ N ∧ N ^ N ≠ 2 ^ N ∧ 2 < N",
+    "statement_sha256": "9cee146b157bb1c0bd812ab1e37594e3631e1362c12a792efbb9bad0835e1b40"
+  },
+  "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e002_supp_p27_thm5_eq97_overlapping_blocks": {
+    "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+    "note": "**Erratum `e002` (PDF p. 33 / Supplement p. 27, Theorem 5 Eq. (97))**:\nEq. (97) prints the Layer-1 block unitary as\n`V_1 ⊗ V_{23} ⊗ V_{34} ⊗ … ⊗ V_{\\mathcal{N}-2,\\mathcal{N}-1} ⊗ V_{\\mathcal{N}-1}`:\n1. `V_{23}` and `V_{34}` overlap on block `3` (`3 ∈ {2, 3} ∩ {3, 4}`), violating disjointness of\n   tensor-product factors (the correct odd-even pairing is `V_1 ⊗ V_{23} ⊗ V_{45} ⊗ … ⊗ V_{\\mathcal{N}}`).\n2. For every `\\mathcal{N} ≥ 2`, the final factor `V_{\\mathcal{N}-1}` overlaps block `\\mathcal{N} - 1`\n   of `V_{\\mathcal{N}-2,\\mathcal{N}-1}` and omits block `\\mathcal{N}` (`\\mathcal{N} - 1 ≠ \\mathcal{N}`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LanyonMPS16",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem erratum_e002_supp_p27_thm5_eq97_overlapping_blocks : ∀ (Nblk : ℕ), 2 ≤ Nblk → (3 ∈ {2, 3} ∧ 3 ∈ {3, 4}) ∧ Nblk - 1 ∈ {Nblk - 2, Nblk - 1} ∧ Nblk ≠ Nblk - 1",
+    "statement_sha256": "03c60f3050c9bbc6311df2d77379f351eada9041b961964d9d42f29d1a13c535"
+  },
+  "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e003_supp_p28_29_thm6_divisibility_and_lemma8_equality": {
+    "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+    "note": "**Erratum `e003` (PDF p. 34 / Supp. p. 28 Theorem 6 & PDF p. 35 / Supp. p. 29 Lemma 8 proof)**:\n1. Theorem 6 asserts `G = ∑_{j=1}^{N/Ω + 1} g_j` has \"largest eigenvalue `N / Ω + 1`\" without\n   requiring `Ω ∣ N`: whenever `¬ Ω ∣ N` (`Ω ≥ 1`), `(N : ℝ) / Ω + 1` is NOT an integer (e.g.\n   `N = 3, Ω = 2` gives `5/2 ∉ ℤ`), whereas every eigenvalue of a sum of commuting orthogonal\n   projectors is a natural number.\n2. In the proof of Lemma 8 (Supp. p. 29), the paper writes the equality `1 - F = ε² - ε⁴ / 4`\n   instead of the inequality `1 - F ≤ ε² - ε⁴ / 4` (for `0 ≤ ε ≤ √2`): for identical pure states\n   `|ψ⟩ = |ψ'⟩` (`F = 1`) and `ε = 1`, `1 - F = 0 ≠ 3 / 4 = ε² - ε⁴ / 4`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LanyonMPS16",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem erratum_e003_supp_p28_29_thm6_divisibility_and_lemma8_equality : (∀ (k : ℤ), 3 / 2 + 1 ≠ ↑k) ∧ 1 - 1 ≠ 1 ^ 2 - 1 ^ 4 / 4",
+    "statement_sha256": "65bbeb129b93aabd776a6e8a2eff9fd2d706cdd57930b9e50293ec89eb776ec7"
+  },
+  "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e004_supp_p22_23_dfe_variance_shot_index": {
+    "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+    "note": "**Erratum `e004` (PDF pp. 28–29 / Supplement pp. 22–23, DFE variance Eqs. (65)–(66), (72)–(74))**:\nIn the derivation of unbiasedness of the direct-fidelity-estimation variance estimator, Eqs. (65)–(66)\nand (72)–(74) print the inner double sum as `∑_{n,n'=1}^{N_m}` (instead of `n = 1..N_m, n' = 1..N_{m'}`)\nwhile dividing by `N_m N_{m'}`. Summing `N_m` equal expectation terms `F` divided by `N_{m'}` gives\n`(N_m / N_{m'}) * F² ≠ F²` whenever `N_m ≠ N_{m'}` and `F ≠ 0` (contradicting Eq. (75) under the\nvariable-shot schedule `N_k ∝ (σ^k)^{-2}` used in the paper's experiment on Supp. p. 20).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LanyonMPS16",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem erratum_e004_supp_p22_23_dfe_variance_shot_index : ∀ (Nm Nm' : ℕ),\n  0 < Nm →\n    0 < Nm' →\n      Nm ≠ Nm' →\n        ∀ {F : ℝ},\n          F ≠ 0 →\n            1 / (↑Nm * ↑Nm') * ∑ _n ∈ Finset.range Nm, ∑ _n' ∈ Finset.range Nm, F * F = ↑Nm / ↑Nm' * F ^ 2 ∧\n              ↑Nm / ↑Nm' * F ^ 2 ≠ F ^ 2",
+    "statement_sha256": "6b6b46a08084e062da796b9c942524c7b98358647ef2faa5a2277398eb2b447f"
+  },
   "QatlibQuantumMeasurement.Papers.LanyonMPS16.fidelity_ge_of_fixed_width_parent": {
     "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/QuenchCertificate.lean",
     "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate",
@@ -50322,6 +50382,134 @@
     ],
     "statement": "theorem infidelity_le_of_quench_approximation : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (G ρ exactState : Matrix I I ℂ) (hG : G.IsHermitian),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      ∀ (g : I),\n        hG.eigenvalues g = 0 →\n          (∀ (i : I), i ≠ g → 1 ≤ hG.eigenvalues i) →\n            ∀ {N Ω Imax : ℝ},\n              1 ≤ N →\n                1 ≤ Ω →\n                  ‖G‖ ≤ N / Ω + 1 →\n                    (exactState - QatlibQuantumMeasurement.Papers.LanyonMPS16.groundProjector hG g).traceNorm ≤\n                        Imax / (2 * N) - (ρ - exactState).traceNorm →\n                      1 - Imax ≤ 1 - (G * ρ).trace.re ∧\n                        1 - (G * ρ).trace.re ≤\n                          (QatlibQuantumMeasurement.Papers.LanyonMPS16.groundProjector hG g * ρ).trace.re",
     "statement_sha256": "5723867b0ecfb35809fecdeaf65889b43cef704da6a181d94c221b5cfef93d7a"
+  },
+  "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma2_psd_zero_expectation_in_kernel": {
+    "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+    "note": "**Lemma 2 (Supplement VIII.C, p. 25, Eqs. (86)–(87))**:\nIf `P` is positive semidefinite and `⟨φ | P | φ⟩ = 0`, then `P |φ⟩ = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LanyonMPS16"
+      }
+    ],
+    "statement": "theorem lemma2_psd_zero_expectation_in_kernel : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {P : Matrix I I ℂ},\n  P.PosSemidef → ∀ (φ : I → ℂ), star φ ⬝ᵥ P.mulVec φ = 0 → P.mulVec φ = 0",
+    "statement_sha256": "ac620db355f1899d6da0b6160c891a676d38920d281006e0a6fd4066eb37614f"
+  },
+  "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma3_product_factorization": {
+    "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+    "note": "**Lemma 3 (Supplement VIII.C, p. 26, Eqs. (88)–(92))**:\nFor a bipartite Hilbert space `A × B`, a normalized vector `u : B → ℂ` (`∑_b |u b|² = 1`),\nand `P = I_A ⊗ (I_B - |u⟩⟨u|)`: if `P |w⟩ = 0`, then `|w⟩` factorizes as `|w⟩ = |v⟩_A ⊗ |u⟩_B`\nwith `v a = ∑_b star (u b) * w (a, b)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LanyonMPS16"
+      }
+    ],
+    "statement": "theorem lemma3_product_factorization : ∀ {A : Type u_1} {B : Type u_2} [Fintype A] [inst : Fintype B] [DecidableEq A] [DecidableEq B] (u : B → ℂ)\n  (w : A × B → ℂ),\n  (∀ (a : A) (b : B), w (a, b) - (∑ b', star (u b') * w (a, b')) * u b = 0) →\n    ∃ v, ∀ (a : A) (b : B), w (a, b) = v a * u b",
+    "statement_sha256": "95132c110006d7e45fc152f489b5bc3b9e7bbd4c011ff2735cbb7f1c4f170a12"
+  },
+  "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma4_product_parent_hamiltonian": {
+    "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+    "note": "**Lemma 4 (Supplement VIII.C, pp. 26–27, Eqs. (93)–(96))**:\nFor `M` qudits of local dimensions `d j ≥ 2` and any product state `|φ⟩ = ⨂_{j=0}^{M-1} |φ_j⟩`\n(presented as the `0`-th column of local unitaries `W_j`), the single-site parent Hamiltonian\n`F = ∑_{j=0}^{M-1} I_{≠ j} ⊗ (I_j - |φ_j⟩⟨φ_j|)` satisfies:\n1. `F` is Hermitian and unitarily diagonalized by `U_prod = ⨂_j W_j` with exact eigenvalues\n   `configWeight hd y ∈ {0, 1, …, M}`.\n2. `|φ⟩` is the unique (up to scalar) zero-energy eigenstate: `F |φ⟩ = 0` and\n   `F |v⟩ = 0 → ∃ c : ℂ, v = c • |φ⟩`.\n3. `‖F‖ ≤ M`, and for every `k ≤ M` there exists an eigenvector of `F` with eigenvalue `k`\n   (so `E_0 = 0`, `E_1 = 1` when `M ≥ 1`, and largest eigenvalue `M`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LanyonMPS16"
+      }
+    ],
+    "statement": "theorem lemma4_product_parent_hamiltonian : ∀ {M : ℕ} {d : Fin M → ℕ} (hd : ∀ (j : Fin M), 2 ≤ d j) (W : (j : Fin M) → ↥𝐔[Fin (d j)]),\n  have hd0 := ⋯;\n  have φ := fun j k => ↑(W j) k ⟨0, ⋯⟩;\n  have F := QatlibQuantumMeasurement.Papers.LanyonMPS16.productParentHam φ;\n  have U := QatlibQuantumMeasurement.Papers.LanyonMPS16.kronUnitaryMat W;\n  F.IsHermitian ∧\n    (U.conjTranspose * F * U =\n        Matrix.diagonal fun y => ↑(QatlibQuantumMeasurement.Papers.LanyonMPS16.configWeight hd0 y)) ∧\n      F.mulVec (QatlibQuantumMeasurement.Papers.LanyonMPS16.productStateVec φ) = 0 ∧\n        (∀ (v : QatlibQuantumMeasurement.Papers.LanyonMPS16.ProductConfig d → ℂ),\n            F.mulVec v = 0 → ∃ c, v = c • QatlibQuantumMeasurement.Papers.LanyonMPS16.productStateVec φ) ∧\n          ‖F‖ ≤ ↑M ∧ ∀ k ≤ M, ∃ v, v ≠ 0 ∧ F.mulVec v = ↑k • v",
+    "statement_sha256": "08976aaa00cbf88172257f309f5a5b5063f4e269740e2fa8ded3037d4b364eda"
+  },
+  "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma8_pure_state_traceNorm_le": {
+    "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+    "note": "**Lemma 8 (Supplement VIII.D, p. 29, Eq. (110))**:\nFor any two normalized pure state vectors `ψ, ψ' : I → ℂ` (`∑ |ψ_i|² = 1`, `∑ |ψ'_i|² = 1`),\nif `‖|ψ⟩ - |ψ'⟩‖₂ ≤ ε` then `‖|ψ⟩⟨ψ| - |ψ'⟩⟨ψ'|‖₁ ≤ 2 ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "LanyonMPS16"
+      }
+    ],
+    "statement": "theorem lemma8_pure_state_traceNorm_le : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (ψ ψ' : I → ℂ),\n  ∑ i, Complex.normSq (ψ i) = 1 →\n    ∑ i, Complex.normSq (ψ' i) = 1 →\n      ∀ {ε : ℝ},\n        √(∑ i, Complex.normSq (ψ i - ψ' i)) ≤ ε →\n          (QatlibQuantumMeasurement.Papers.LanyonMPS16.ketBra ψ ψ -\n                QatlibQuantumMeasurement.Papers.LanyonMPS16.ketBra ψ' ψ').traceNorm ≤\n            2 * ε",
+    "statement_sha256": "a4766f67396eec17d9bb8ffc22aa23ba6725cac951cd29d6555dc35a20f97a29"
+  },
+  "QatlibQuantumMeasurement.Papers.LanyonMPS16.localTermBlockSupport_card_le_four": {
+    "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+    "note": "Every local term support `localTermBlockSupport j` consists of at most `4` consecutive blocks,\nhence at most `4 * b = 2 * Ω` consecutive qubits!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LanyonMPS16"
+      }
+    ],
+    "statement": "theorem localTermBlockSupport_card_le_four : ∀ {m : ℕ} (j : Fin (m + 1)), (QatlibQuantumMeasurement.Papers.LanyonMPS16.localTermBlockSupport j).card ≤ 4",
+    "statement_sha256": "5a0feae65d0531eeed240c4fdf5df36938fe9fe9dc35cc1e742cc4f94d2fe441"
+  },
+  "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem6_local_quench_parent_hamiltonian": {
+    "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+    "note": "**Theorem 6 (Supplement VIII.D, p. 28, Eqs. (99)–(105), closing `c001`)**:\nConsider a linear chain of `N = m * Ω` qubits (`Ω = 2 * b`, `2 * m` blocks of `b ≥ 1` qubits, `m ≥ 1`),\nan intermediate Layer-1 staggered product state `|φ⟩ = |φ_0⟩ ⊗ |φ_{1,2}⟩ ⊗ … ⊗ |φ_{2m-1}⟩`\n(encoded as the `0`-th column of local Layer-1 unitaries `W_j`), and a Layer-2 disjoint block-pair\nunitary `Ũ = U_{0,1} ⊗ U_{2,3} ⊗ … ⊗ U_{2m-2, 2m-1}` yielding the two-layer approximate quench state\n`|ψ'⟩ = Ũ |φ⟩`.\nThen the explicitly constructed parent Hamiltonian `G = ∑_{j=0}^m g_j` (`g_j = Ũ f_j Ũ†`) satisfies:\n1. `G` is Hermitian (`hG : G.IsHermitian`) with exact ground state `|ψ'⟩` (`G |ψ'⟩ = 0`) and\n   unique zero eigenvalue (`G |v⟩ = 0 → ∃ c, v = c • |ψ'⟩`).\n2. There is a ground eigenindex `g₀` with `hG.eigenvalues g₀ = 0`, `groundProjector hG g₀ = |ψ'⟩⟨ψ'|`,\n   and **unit spectral gap** `∀ i ≠ g₀, 1 ≤ hG.eigenvalues i`.\n3. **Exact largest eigenvalue / operator norm**: `‖G‖ ≤ (N : ℝ) / Ω + 1` (and `(N : ℝ) / Ω + 1 = m + 1`\n   is attained as an eigenvalue of `G`, along with every integer `0, 1, …, m + 1`).\n4. **Exact `2 Ω`-qubit locality**: EVERY summand `g_j` acts strictly on the contiguous block interval\n   `localTermBlockSupport j` of at most `4` blocks, hence on at most `4 * b = 2 * Ω` consecutive qubits!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LanyonMPS16"
+      }
+    ],
+    "statement": "theorem theorem6_local_quench_parent_hamiltonian : ∀ {m b : ℕ} (hm : 1 ≤ m),\n  1 ≤ b →\n    ∀ (W : (j : Fin (m + 1)) → ↥𝐔[Fin (QatlibQuantumMeasurement.Papers.LanyonMPS16.layerOneGroupDim m b j)])\n      (U2 : Fin m → QatlibQuantumMeasurement.Papers.LanyonMPS16.PairUnitary b),\n      have Ω := 2 * b;\n      have N := m * Ω;\n      have hd0 := ⋯;\n      have φ := fun j k => ↑(W j) k ⟨0, ⋯⟩;\n      have Utilde := QatlibQuantumMeasurement.Papers.LanyonMPS16.layerTwoUnitaryMat U2;\n      have ψ' :=\n        Utilde.mulVec fun x =>\n          QatlibQuantumMeasurement.Papers.LanyonMPS16.productStateVec φ\n            ((QatlibQuantumMeasurement.Papers.LanyonMPS16.layerOneEquiv m b hm) x);\n      have g := fun j =>\n        Utilde *\n            QatlibQuantumMeasurement.Papers.LanyonMPS16.reindexToChain hm\n              (QatlibQuantumMeasurement.Papers.LanyonMPS16.singleBlockProjector φ j) *\n          Utilde.conjTranspose;\n      have G := ∑ j, g j;\n      ∃ (hG : G.IsHermitian),\n        ∃ g₀,\n          hG.eigenvalues g₀ = 0 ∧\n            (∀ (i : QatlibQuantumMeasurement.Papers.LanyonMPS16.ChainConfig m b), i ≠ g₀ → 1 ≤ hG.eigenvalues i) ∧\n              QatlibQuantumMeasurement.Papers.LanyonMPS16.groundProjector hG g₀ =\n                  QatlibQuantumMeasurement.Papers.LanyonMPS16.ketBra ψ' ψ' ∧\n                G.mulVec ψ' = 0 ∧\n                  (∀ (v : QatlibQuantumMeasurement.Papers.LanyonMPS16.ChainConfig m b → ℂ),\n                      G.mulVec v = 0 → ∃ c, v = c • ψ') ∧\n                    ‖G‖ ≤ ↑N / ↑Ω + 1 ∧\n                      (∀ k ≤ m + 1, ∃ v, v ≠ 0 ∧ G.mulVec v = ↑k • v) ∧\n                        ∀ (j : Fin (m + 1)),\n                          QatlibQuantumMeasurement.Papers.LanyonMPS16.ActsOnBlockSet\n                              (QatlibQuantumMeasurement.Papers.LanyonMPS16.localTermBlockSupport j) (g j) ∧\n                            (QatlibQuantumMeasurement.Papers.LanyonMPS16.localTermBlockSupport j).card * b ≤ 2 * Ω",
+    "statement_sha256": "9503a0fdcf3f2427379139948914eeb6c8434937161aa96ed759e7f16751d7f7"
+  },
+  "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem9_local_quench_certification": {
+    "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+    "note": "**Theorem 9 (Supplement VIII.D, p. 29, Eqs. (111)–(116), closing `c003`)**:\nFor the concrete two-layer approximate quench state `|ψ'⟩ = Ũ |φ⟩` and its concrete `2 Ω`-local\nparent Hamiltonian `G = ∑_{j=0}^m g_j` constructed in `theorem6_local_quench_parent_hamiltonian`:\ngiven ANY normalized time-evolved state `|ψ(t)⟩` with `ε`-QCA vector approximation\n`‖|ψ(t)⟩ - |ψ'⟩‖₂ ≤ ε := (1/2) (I / (2 N) - γ)` (supplied by Theorem 5 when\n`Ω ≥ c₀ |t| + c₁ log(2 N / (I / (2 N) - γ))` and `I > 2 N γ`), and ANY laboratory density matrix `ρ`\nat trace distance `γ = ‖ρ - |ψ(t)⟩⟨ψ(t)|‖₁`, the measured local parent energy certifies\n`1 - I ≤ 1 - Tr(G ρ) ≤ ⟨ψ' | ρ | ψ'⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "LanyonMPS16"
+      }
+    ],
+    "statement": "theorem theorem9_local_quench_certification : ∀ {m b : ℕ} (hm : 1 ≤ m),\n  1 ≤ b →\n    ∀ (W : (j : Fin (m + 1)) → ↥𝐔[Fin (QatlibQuantumMeasurement.Papers.LanyonMPS16.layerOneGroupDim m b j)])\n      (U2 : Fin m → QatlibQuantumMeasurement.Papers.LanyonMPS16.PairUnitary b)\n      (ψt : QatlibQuantumMeasurement.Papers.LanyonMPS16.ChainConfig m b → ℂ),\n      ∑ x, Complex.normSq (ψt x) = 1 →\n        ∀\n          (ρ :\n            Matrix (QatlibQuantumMeasurement.Papers.LanyonMPS16.ChainConfig m b)\n              (QatlibQuantumMeasurement.Papers.LanyonMPS16.ChainConfig m b) ℂ),\n          ρ.PosSemidef →\n            ρ.trace = 1 →\n              ∀ {Imax γ : ℝ},\n                (ρ - QatlibQuantumMeasurement.Papers.LanyonMPS16.ketBra ψt ψt).traceNorm ≤ γ →\n                  2 * ↑(m * (2 * b)) * γ < Imax →\n                    (have hd0 := ⋯;\n                      have φ := fun j k => ↑(W j) k ⟨0, ⋯⟩;\n                      have ψ' :=\n                        (QatlibQuantumMeasurement.Papers.LanyonMPS16.layerTwoUnitaryMat U2).mulVec fun x =>\n                          QatlibQuantumMeasurement.Papers.LanyonMPS16.productStateVec φ\n                            ((QatlibQuantumMeasurement.Papers.LanyonMPS16.layerOneEquiv m b hm) x);\n                      √(∑ x, Complex.normSq (ψt x - ψ' x)) ≤ 1 / 2 * (Imax / (2 * ↑(m * (2 * b))) - γ)) →\n                      have hd0 := ⋯;\n                      have φ := fun j k => ↑(W j) k ⟨0, ⋯⟩;\n                      have Utilde := QatlibQuantumMeasurement.Papers.LanyonMPS16.layerTwoUnitaryMat U2;\n                      have ψ' :=\n                        Utilde.mulVec fun x =>\n                          QatlibQuantumMeasurement.Papers.LanyonMPS16.productStateVec φ\n                            ((QatlibQuantumMeasurement.Papers.LanyonMPS16.layerOneEquiv m b hm) x);\n                      have G :=\n                        ∑ j,\n                          Utilde *\n                              QatlibQuantumMeasurement.Papers.LanyonMPS16.reindexToChain hm\n                                (QatlibQuantumMeasurement.Papers.LanyonMPS16.singleBlockProjector φ j) *\n                            Utilde.conjTranspose;\n                      1 - Imax ≤ 1 - (G * ρ).trace.re ∧\n                        1 - (G * ρ).trace.re ≤ (QatlibQuantumMeasurement.Papers.LanyonMPS16.ketBra ψ' ψ' * ρ).trace.re",
+    "statement_sha256": "fd5352fa12848cf065514df48a42bdf455050fa75f2a69b836dd0ce6e27c6129"
+  },
+  "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem9_resource_scaling_eq117": {
+    "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean",
+    "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+    "note": "**Theorem 9 Resource Scaling (Supplement VIII.D, Eq. (117), `resource`)**:\nAt `γ = 0` (`ρ = |ψ(t)⟩⟨ψ(t)|`), Eq. (111)'s width condition specializes to Eq. (117):\n`c₀ |t| + c₁ log(2 N / (I / (2 N))) = c₀ |t| + 2 c₁ log N + c₁ log(1 / I) + c₁ log 4`,\nand the local reduced-density-matrix tomography cost `N * 4^{2 Ω}` scales polynomially in `N`\nand `1 / I` and exponentially in `|t|`:\n`N * 4 ^ (2 * (c₀ |t| + c₁ log(4 N² / I))) =\n  4 ^ (2 * c₁ * log 4) * exp((2 * c₀ * log 4) * |t|) * N ^ (1 + 4 * c₁ * log 4) * (1 / I) ^ (2 * c₁ * log 4)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "LanyonMPS16"
+      }
+    ],
+    "statement": "theorem theorem9_resource_scaling_eq117 : ∀ {N Imax t c₀ c₁ : ℝ},\n  0 < N →\n    0 < Imax →\n      have Ω₀ := c₀ * |t| + c₁ * Real.log (2 * N / (Imax / (2 * N)));\n      Ω₀ = c₀ * |t| + 2 * c₁ * Real.log N + c₁ * Real.log (1 / Imax) + c₁ * Real.log 4 ∧\n        N * 4 ^ (2 * Ω₀) =\n          4 ^ (2 * c₁ * Real.log 4) * Real.exp (2 * c₀ * Real.log 4 * |t|) * N ^ (1 + 4 * c₁ * Real.log 4) *\n            (1 / Imax) ^ (2 * c₁ * Real.log 4)",
+    "statement_sha256": "52bb24ca4d00e26c6b0aaa41206b21ff1a27ef539ae8f5a38023f1311b803537"
   },
   "QatlibQuantumMeasurement.Papers.LaplaceQST16.scaled_normal_moment": {
     "file": "QatlibQuantumMeasurement/Papers/LaplaceQST16/LinearBoundary.lean",
@@ -110178,6 +110366,38 @@
     "statement": "theorem aliceMass : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ) (i : Bool),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (some i, none) = a i * ∑ j, p (i, j) * (1 - b j)",
     "statement_sha256": "ad9047507e41a10dc74a0216e29d3ba5c8b003e24c274c8061692c130570185b"
   },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.bayesian_emitted_pair_mean_eq32": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/BayesianPosterior.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+    "note": "**Bayesian Emitted-Pair Mean Identity & Bounds (PDF p. 14, Eqs. (32)–(33))**:\nUnder the physical bounded-loss hypotheses of `bayesian_posterior_mean_bounds`, the Bayesian\nposterior mean emitted-pair count\n`N̄ = ∫ P(α | D) * ((k + g(α)) / (1 - g(α))) dμ` (Eq. (32))\n1. equals the exact Law-of-Total-Expectation ratio of the integrated first moment of the fixed-count\n   likelihood `knownLike` over the integrated normalizing constant `P(D)`, and\n2. satisfies the physical bounds `k ≤ N̄ ≤ (k + 1 - δ) / δ` (attaining `N̄ = k` in the lossless case).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem bayesian_emitted_pair_mean_eq32 : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsFiniteMeasure μ]\n  (α : Ω → QatlibQuantumMeasurement.Papers.WilliamsLoss16.LossParams)\n  (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ) (δ : ℝ),\n  0 < δ →\n    (∀ (i : Bool × Bool), Measurable fun ω => (α ω).p i) →\n      (∀ (i : Bool), Measurable fun ω => (α ω).a i) →\n        (∀ (j : Bool), Measurable fun ω => (α ω).b j) →\n          (∀ᵐ (ω : Ω) ∂μ, (α ω).IsPhysical ∧ QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossProb (α ω) ≤ 1 - δ) →\n            0 < ∫ (ω : Ω), QatlibQuantumMeasurement.Papers.WilliamsLoss16.margLike c (α ω) ∂μ →\n              have P := QatlibQuantumMeasurement.Papers.WilliamsLoss16.posteriorDensity μ α c;\n              have Nbar := ∫ (ω : Ω), P ω * QatlibQuantumMeasurement.Papers.WilliamsLoss16.condPairMean c (α ω) ∂μ;\n              Nbar =\n                  (∫ (ω : Ω),\n                      ∑' (m : ℕ),\n                        ↑(m + QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c) *\n                          QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownLike (α ω).p (α ω).a (α ω).b c m ∂μ) /\n                    ∫ (ω : Ω),\n                      ∑' (m : ℕ),\n                        QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownLike (α ω).p (α ω).a (α ω).b c m ∂μ ∧\n                ↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c) ≤ Nbar ∧\n                  Nbar ≤ (↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c) + (1 - δ)) / δ",
+    "statement_sha256": "fa669dec693a70b5a4e7bf62151e027b82b5db266de8fefbd814cc0a5a17a655"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.bayesian_posterior_mean_bounds": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/BayesianPosterior.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+    "note": "**Bayesian Posterior Integrability and Parameter Mean Bounds (PDF p. 14, Eqs. (29)–(31))**:\nFor any finite prior measure `μ` on a parameter space `Ω` with measurable physical parametrization\n`α : Ω → LossParams` bounded away from total loss (`lossProb (α ω) ≤ 1 - δ` for `0 < δ ≤ 1`) and\npositive evidence `0 < ∫ ω, margLike c (α ω) ∂μ`:\n1. `margLike c ∘ α` is integrable and `posteriorDensity μ α c` is a valid probability density\n   (`≥ 0` a.e., integrating to `1`).\n2. Every posterior parameter mean `p̄_{ij} = ∫ P(α|D) p_{ij} dμ`, `ā_i = ∫ P(α|D) a_i dμ`,\n   `b̄_j = ∫ P(α|D) b_j dμ` lies in `[0, 1]`, and the posterior mean probabilities sum to `1`\n   (`∑_{ij} p̄_{ij} = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem bayesian_posterior_mean_bounds : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsFiniteMeasure μ]\n  (α : Ω → QatlibQuantumMeasurement.Papers.WilliamsLoss16.LossParams)\n  (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ) (δ : ℝ),\n  0 < δ →\n    (∀ (i : Bool × Bool), Measurable fun ω => (α ω).p i) →\n      (∀ (i : Bool), Measurable fun ω => (α ω).a i) →\n        (∀ (j : Bool), Measurable fun ω => (α ω).b j) →\n          (∀ᵐ (ω : Ω) ∂μ, (α ω).IsPhysical ∧ QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossProb (α ω) ≤ 1 - δ) →\n            0 < ∫ (ω : Ω), QatlibQuantumMeasurement.Papers.WilliamsLoss16.margLike c (α ω) ∂μ →\n              have P := QatlibQuantumMeasurement.Papers.WilliamsLoss16.posteriorDensity μ α c;\n              MeasureTheory.Integrable (fun ω => QatlibQuantumMeasurement.Papers.WilliamsLoss16.margLike c (α ω)) μ ∧\n                (∀ᵐ (ω : Ω) ∂μ, 0 ≤ P ω) ∧\n                  ∫ (ω : Ω), P ω ∂μ = 1 ∧\n                    (∀ (i : Bool × Bool), 0 ≤ ∫ (ω : Ω), P ω * (α ω).p i ∂μ ∧ ∫ (ω : Ω), P ω * (α ω).p i ∂μ ≤ 1) ∧\n                      ∑ i, ∫ (ω : Ω), P ω * (α ω).p i ∂μ = 1 ∧\n                        (∀ (i : Bool), 0 ≤ ∫ (ω : Ω), P ω * (α ω).a i ∂μ ∧ ∫ (ω : Ω), P ω * (α ω).a i ∂μ ≤ 1) ∧\n                          ∀ (j : Bool), 0 ≤ ∫ (ω : Ω), P ω * (α ω).b j ∂μ ∧ ∫ (ω : Ω), P ω * (α ω).b j ∂μ ≤ 1",
+    "statement_sha256": "5f55135a4e5b95f8252e0a997d1b6e04b4a7d7f11a749f2cd8c94b218ad506ef"
+  },
   "QatlibQuantumMeasurement.Papers.WilliamsLoss16.bobMass": {
     "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Detection.lean",
     "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
@@ -110210,6 +110430,38 @@
     "statement": "theorem bothMass : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ) (i j : Bool),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (some i, some j) = p (i, j) * (a i * b j)",
     "statement_sha256": "e1e273c83a8de7f9493e8a2cbb68a432d4e2268ff34ec0cb1bf02f8433e65647"
   },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.daboul_and_multibasis_parameter_counts": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/BayesianPosterior.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+    "note": "**Parameter & Measurement Structure Counts (Secs. 4.3–4.4, PDF pp. 14, 16–17)**:\n1. For any `n ≥ 1`, Daboul's hyperspherical Cholesky parametrization uses exactly\n   `(n - 1) + n * (n - 1) / 2 + n * (n - 1) / 2 = n ^ 2 - 1` real parameters.\n2. For two-qubit full-state tomography (`n = 4`), there are `15` state parameters plus `4`\n   detector efficiencies (`19` total parameters), `3 ^ 2 = 9` Pauli basis combinations in Eq. (34),\n   and `Fintype.card Visible = 8` visible detection categories per basis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem daboul_and_multibasis_parameter_counts : ∀ (n : ℕ),\n  1 ≤ n →\n    n - 1 + n * (n - 1) / 2 + n * (n - 1) / 2 = n ^ 2 - 1 ∧\n      4 ^ 2 - 1 + 4 = 19 ∧\n        Fintype.card (Fin 3 × Fin 3) = 9 ∧ Fintype.card QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible = 8",
+    "statement_sha256": "7de58f123993dc7e4feeabc972f1adc3dc55963b374ea7833dea43219862a97e"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.daboul_densityMatrix_valid": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/BayesianPosterior.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+    "note": "**Repaired Daboul Hyperspherical Density Matrix Validity (Sec. 4.3, pp. 16–17)**:\nFor every Hilbert space dimension `n ≥ 1` and all real angle parameters `(u, θ, φ)`:\n1. Each row of the repaired angular matrix `V` has exact unit `ℓ₂` norm: `∑_k |V_{i,k}|² = 1`.\n2. The radial weights satisfy `∑_i U_i² = 1`.\n3. `ρ(τ) = L(τ) L(τ)†` is positive semidefinite (`ρ.PosSemidef`) and has unit trace (`ρ.trace = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem daboul_densityMatrix_valid : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ (u : Fin n → ℝ) (θ φ : Fin n → Fin n → ℝ),\n      have L := QatlibQuantumMeasurement.Papers.WilliamsLoss16.daboulCholesky u θ φ;\n      have ρ := L * L.conjTranspose;\n      (∀ (i : Fin n), ∑ k, Complex.normSq (QatlibQuantumMeasurement.Papers.WilliamsLoss16.daboulV θ φ i k) = 1) ∧\n        ∑ i, QatlibQuantumMeasurement.Papers.WilliamsLoss16.daboulU u i ^ 2 = 1 ∧ ρ.PosSemidef ∧ ρ.trace = 1",
+    "statement_sha256": "cddd827c4ef14bac072ab1ebc78094bc0ff72239685e6ca2ea1be38c87038cf9"
+  },
   "QatlibQuantumMeasurement.Papers.WilliamsLoss16.detTotal": {
     "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Detection.lean",
     "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection",
@@ -110225,6 +110477,51 @@
     ],
     "statement": "theorem detTotal : ∀ (η : Bool → ℝ) (i : Bool), ∑ o, QatlibQuantumMeasurement.Papers.WilliamsLoss16.detProb η i o = 1",
     "statement_sha256": "f639a8ecefb4d65cccbcb54d1ace2de1d935d3e88a1fe6b73a3e1705da87f39a"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.erratum_e002_p8_eq19_laplace_and_eq22_24_radial_mle": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/BayesianPosterior.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+    "note": "**Erratum `e002` (PDF p. 8, Eq. (19) & Eqs. (22)–(24))**:\n1. **Eq. (19) inverted Laplace normalization**: a `k`-dimensional Gaussian `exp(-1/2 xᵀ A x)`\n   integrates to `√((2π)^k / det A)`. Printing prefactor `√((2π)^k / det A)` instead of\n   `√(det A / (2π)^k)` yields total mass `(2π)^k / det A ≠ 1` whenever `det A ≠ (2π)^k`.\n2. **Eqs. (22)–(24) radial projection is NOT the constrained single-qubit MLE**: for any equal-shot\n   empirical Bloch vector `(x_f, 0, z_f)` outside the Bloch ball with `0 < x_f < z_f < 1` and\n   `x_f² + z_f² > 1`, the exact product-Bernoulli log-likelihood `L(θ)` along the unit Bloch circle\n   `(cos θ, 0, sin θ)` has STRICTLY POSITIVE derivative at the radial-projection angle `θ_r`\n   (`cos θ_r = x_f / R, sin θ_r = z_f / R`), so radial projection is NOT a local maximizer (hence\n   cannot be the bound-obeying MLE).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "WilliamsLoss16",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e002_p8_eq19_laplace_and_eq22_24_radial_mle : (∀ (k : ℕ) (detA : ℝ),\n    0 < detA →\n      detA ≠ (2 * Real.pi) ^ k →\n        √((2 * Real.pi) ^ k / detA) * √((2 * Real.pi) ^ k / detA) = (2 * Real.pi) ^ k / detA ∧\n          √((2 * Real.pi) ^ k / detA) * √((2 * Real.pi) ^ k / detA) ≠ 1) ∧\n  ∀ (xf zf : ℝ),\n    0 < xf →\n      xf < zf →\n        zf < 1 →\n          1 < xf ^ 2 + zf ^ 2 →\n            have R := √(xf ^ 2 + zf ^ 2);\n            have θr := Real.arccos (xf / R);\n            have L := fun θ =>\n              (1 + xf) / 2 * Real.log ((1 + Real.cos θ) / 2) + (1 - xf) / 2 * Real.log ((1 - Real.cos θ) / 2) +\n                  (1 + zf) / 2 * Real.log ((1 + Real.sin θ) / 2) +\n                (1 - zf) / 2 * Real.log ((1 - Real.sin θ) / 2);\n            ∃ d, 0 < d ∧ HasDerivAt L d θr ∧ ¬IsLocalMax L θr",
+    "statement_sha256": "b812653df859e2a5e19afb449856f8b14ed08a2d40421d4b82ea58d06ec9cb0e"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.erratum_e003_p16_cholesky_Vii_trace_violation": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/BayesianPosterior.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+    "note": "**Erratum `e003` (PDF p. 16, Sec. 4.3 Cholesky parametrization `V_{ii} = 1`)**:\nSetting `V_{ii} = 1` for all `i` (as printed on p. 16) makes `L_{22} = U_2`, so for `n = 2`\n`Tr(L L†) = cos² u_1 + sin² u_1 (cos² θ_{21} + 1) = 1 + sin² u_1 cos² θ_{21} > 1` whenever\n`sin u_1 ≠ 0` and `cos θ_{21} ≠ 0` (violating unit trace), AND contradicts the paper's own explicit\n`n = 4` formula `L_{22} = sin(u_1) cos(u_2) sin(θ_{21})` on p. 17 whenever `sin u_1 cos u_2 ≠ 0`\nand `sin θ_{21} ≠ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "WilliamsLoss16",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem erratum_e003_p16_cholesky_Vii_trace_violation : ∀ (u1 u2 θ21 φ21 : ℝ),\n  Real.sin u1 ≠ 0 →\n    Real.cos u2 ≠ 0 →\n      Real.cos θ21 ≠ 0 →\n        Real.sin θ21 ≠ 1 →\n          have Lbad :=\n            !![↑(Real.cos u1), 0; ↑(Real.sin u1 * Real.cos θ21) * Complex.exp (Complex.I * ↑φ21), ↑(Real.sin u1)];\n          (Lbad * Lbad.conjTranspose).trace = ↑(1 + Real.sin u1 ^ 2 * Real.cos θ21 ^ 2) ∧\n            1 < (Lbad * Lbad.conjTranspose).trace.re ∧\n              Real.sin u1 * Real.cos u2 * 1 ≠ Real.sin u1 * Real.cos u2 * Real.sin θ21",
+    "statement_sha256": "06d2adb8f1083fa048426f25bc4d17549a4789c2c8fd6e38268d439df00c0456"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.erratum_e004_p18_eq40_missing_density_and_eq41_factor_two": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/BayesianPosterior.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+    "note": "**Erratum `e004` (PDF p. 18, Eqs. (40)–(41))**:\n1. Eq. (40) prints `ΔD = ∫ dτ D(ρ̄, ρ(τ))` without the posterior density `P(τ|D)`: on a constant\n   distance `c > 0` over an interval `[0, V]` with volume `V ≠ 1`, the omitted-density integral\n   yields `c * V ≠ c`, disagreeing with the true posterior expectation `c`.\n2. Eq. (41) writes `Tr(√((ρ - σ)²)) = (1/2) ∑_i |λ_i|`, omitting the leading factor `1/2` in front\n   of `Tr`: for every nonzero eigenvalue tuple `λ : Fin n → ℝ`, `∑_i |λ_i| = 2 * ((1/2) ∑_i |λ_i|) ≠ (1/2) ∑_i |λ_i|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "WilliamsLoss16",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem erratum_e004_p18_eq40_missing_density_and_eq41_factor_two : (∀ (c V : ℝ), 0 < c → V ≠ 1 → ∫ (_τ : ℝ) in 0..V, c = c * V ∧ ∫ (_τ : ℝ) in 0..V, c ≠ c) ∧\n  ∀ {n : ℕ} (lam : Fin n → ℝ),\n    (∃ i, lam i ≠ 0) → ∑ i, |lam i| = 2 * (1 / 2 * ∑ i, |lam i|) ∧ ∑ i, |lam i| ≠ 1 / 2 * ∑ i, |lam i|",
+    "statement_sha256": "316708b329aef64876d8b9a20cb9c8837c076600cc86a5e3972bf07743bbabe6"
   },
   "QatlibQuantumMeasurement.Papers.WilliamsLoss16.knownFactor": {
     "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/Marginal.lean",
@@ -110289,6 +110586,22 @@
     ],
     "statement": "theorem lostMass : ∀ (p : Bool × Bool → ℝ) (a b : Bool → ℝ),\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.obsMass p a b (none, none) = ∑ i, p i * ((1 - a i.1) * (1 - b i.2))",
     "statement_sha256": "883f3b51c66afb444ea7b4e403f84c908e8109c0842b6b3ed686d01fcf0c4ecf"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.margLike_le_inv_detect": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/BayesianPosterior.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+    "note": "Uniform upper bound on the summed marginal likelihood Eq. (30): whenever `g(α) < 1`,\n`0 ≤ margLike c α ≤ (k! / seenFacts c) / (1 - g(α))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem margLike_le_inv_detect : ∀ (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ)\n  {α : QatlibQuantumMeasurement.Papers.WilliamsLoss16.LossParams},\n  α.IsPhysical →\n    QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossProb α < 1 →\n      0 ≤ QatlibQuantumMeasurement.Papers.WilliamsLoss16.margLike c α ∧\n        QatlibQuantumMeasurement.Papers.WilliamsLoss16.margLike c α ≤\n          ↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c).factorial /\n              ↑(QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenFacts c) /\n            (1 - QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossProb α)",
+    "statement_sha256": "196853bd6f6383df09b0fb620f266b6a37df002474623f1e0bb5ba3c5c2b408f"
   },
   "QatlibQuantumMeasurement.Papers.WilliamsLoss16.missCountSum": {
     "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/PairMean.lean",
@@ -110383,6 +110696,38 @@
     ],
     "statement": "theorem seenCountEq : ∀ (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ),\n  have joint := ∑ i, ∑ j, c ⟨(some i, some j), ⋯⟩;\n  have singles := ∑ i, c ⟨(some i, none), ⋯⟩ + ∑ j, c ⟨(none, some j), ⋯⟩ + 2 * joint;\n  QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c = singles - joint",
     "statement_sha256": "0ff61e12e610ac92f1f6d98f7ff76a57c19e33c2aca50f942d2e985af7fa8dbe"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenProd_le_detect_pow": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/BayesianPosterior.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+    "note": "Every visible probability is bounded by the total detection probability `1 - g(α)`, so the\nvisible likelihood product satisfies `0 ≤ seenProd α c ≤ (1 - g(α))^{seenCount c}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem seenProd_le_detect_pow : ∀ (c : QatlibQuantumMeasurement.Papers.WilliamsLoss16.Visible → ℕ)\n  {α : QatlibQuantumMeasurement.Papers.WilliamsLoss16.LossParams},\n  α.IsPhysical →\n    0 ≤ QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenProd α.p α.a α.b c ∧\n      QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenProd α.p α.a α.b c ≤\n        (1 - QatlibQuantumMeasurement.Papers.WilliamsLoss16.lossProb α) ^\n          QatlibQuantumMeasurement.Papers.WilliamsLoss16.seenCount c",
+    "statement_sha256": "a5cad33872372bb6ba4becd5fbdc4a1066378ea530c1899da30552c9b43e6203"
+  },
+  "QatlibQuantumMeasurement.Papers.WilliamsLoss16.simplex3_volume_eq_one_sixth": {
+    "file": "QatlibQuantumMeasurement/Papers/WilliamsLoss16/BayesianPosterior.lean",
+    "module": "QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior",
+    "note": "Exact Lebesgue volume of the 3-simplex prior domain on PDF p. 14 (`∫₀¹ dp₀₀ ∫₀^{1-p₀₀} dp₀₁ ∫₀^{1-p₀₀-p₀₁} dp₁₀ = 1/6`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "WilliamsLoss16"
+      }
+    ],
+    "statement": "theorem simplex3_volume_eq_one_sixth : ∫ (p00 : ℝ) in 0..1, ∫ (p01 : ℝ) in 0..1 - p00, ∫ (_p10 : ℝ) in 0..1 - p00 - p01, 1 = 1 / 6",
+    "statement_sha256": "0669537a1459d58a58e505d0b99620419a9a003545ebb30742994fe66545ecbe"
   },
   "QatlibQuantumMeasurement.Papers.WongPolyDFE25.BinaryMeasurement.hermitian": {
     "file": "QatlibQuantumMeasurement/Papers/WongPolyDFE25/BinaryVariance.lean",

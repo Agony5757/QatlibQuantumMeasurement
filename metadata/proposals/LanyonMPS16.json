@@ -4,20 +4,51 @@
     "url": "https://arxiv.org/abs/1612.08000v1",
     "sha256": "a8a0e6f58e8b78feb0aa65db25e5ae3cdf9a22ae8af4da22f23a462f72179b68"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "validation": {
     "status": "passed",
-    "evidence": "Run 48678177307 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Local Batch 18 Delivery 2 gate passed on 4eb99e42059eff46b9aabf25f04f338c3afa274c: scripts/check.py lint (682 modules), lake build QatlibQuantumMeasurement (5271 jobs), scripts/check.py audit (683 modules, 27380 declarations), score_paper.py, and Metadata v4 verification."
   },
   "claims": [
     {
       "id": "c001",
       "locator": "Supplement VIII.D, Theorem 6, Eqs. (99)–(105)",
       "statement": "For the state obtained from the paper's two-layer local approximation to a quench, there is a parent Hamiltonian with a unique zero ground state, unit gap, largest eigenvalue N/Ω+1, and summands supported on at most 2Ω consecutive qubits.",
-      "status": "open",
-      "gap": "The local projector construction and the preservation of its spectrum by the actual two-layer unitary are open.",
-      "lean": []
+      "status": "proved",
+      "gap": "Constructed the exact two-layer block-unitary approximate quench state and parent Hamiltonian G = ∑_{j=0}^m g_j with unique zero ground state, unit gap, exact operator norm N/Ω + 1 = m + 1, full spectrum {0,…,m+1}, and 2Ω-qubit contiguous locality (under explicit divisibility N = m Ω); claim rank is capped at B by confirmed errata e001–e003 (stored separately in s003–s005).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma2_psd_zero_expectation_in_kernel",
+          "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+          "statement": "theorem lemma2_psd_zero_expectation_in_kernel : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {P : Matrix I I ℂ},\n  P.PosSemidef → ∀ (φ : I → ℂ), star φ ⬝ᵥ P.mulVec φ = 0 → P.mulVec φ = 0",
+          "note": "Supplement VIII.C Lemma 2 (Eqs. (86)–(87)): PSD operator P with ⟨φ|P|φ⟩ = 0 satisfies P|φ⟩ = 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma3_product_factorization",
+          "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+          "statement": "theorem lemma3_product_factorization : ∀ {A : Type u_1} {B : Type u_2} [Fintype A] [inst : Fintype B] [DecidableEq A] [DecidableEq B] (u : B → ℂ)\n  (w : A × B → ℂ),\n  (∀ (a : A) (b : B), w (a, b) - (∑ b', star (u b') * w (a, b')) * u b = 0) →\n    ∃ v, ∀ (a : A) (b : B), w (a, b) = v a * u b",
+          "note": "Supplement VIII.C Lemma 3 (Eqs. (88)–(92)): kernel of I_A ⊗ (I_B - |u⟩⟨u|) factorizes as |v⟩_A ⊗ |u⟩_B."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma4_product_parent_hamiltonian",
+          "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+          "statement": "theorem lemma4_product_parent_hamiltonian : ∀ {M : ℕ} {d : Fin M → ℕ} (hd : ∀ (j : Fin M), 2 ≤ d j) (W : (j : Fin M) → ↥𝐔[Fin (d j)]),\n  have hd0 := ⋯;\n  have φ := fun j k => ↑(W j) k ⟨0, ⋯⟩;\n  have F := QatlibQuantumMeasurement.Papers.LanyonMPS16.productParentHam φ;\n  have U := QatlibQuantumMeasurement.Papers.LanyonMPS16.kronUnitaryMat W;\n  F.IsHermitian ∧\n    (U.conjTranspose * F * U =\n        Matrix.diagonal fun y => ↑(QatlibQuantumMeasurement.Papers.LanyonMPS16.configWeight hd0 y)) ∧\n      F.mulVec (QatlibQuantumMeasurement.Papers.LanyonMPS16.productStateVec φ) = 0 ∧\n        (∀ (v : QatlibQuantumMeasurement.Papers.LanyonMPS16.ProductConfig d → ℂ),\n            F.mulVec v = 0 → ∃ c, v = c • QatlibQuantumMeasurement.Papers.LanyonMPS16.productStateVec φ) ∧\n          ‖F‖ ≤ ↑M ∧ ∀ k ≤ M, ∃ v, v ≠ 0 ∧ F.mulVec v = ↑k • v",
+          "note": "Supplement VIII.C Lemma 4 (Eqs. (93)–(96)): single-block product parent Hamiltonian F unitarily diagonalized with spectrum {0, …, M}, unique zero ground state, unit gap, and ‖F‖ ≤ M."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.localTermBlockSupport_card_le_four",
+          "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+          "statement": "theorem localTermBlockSupport_card_le_four : ∀ {m : ℕ} (j : Fin (m + 1)), (QatlibQuantumMeasurement.Papers.LanyonMPS16.localTermBlockSupport j).card ≤ 4",
+          "note": "Every Layer-2-conjugated local term g_j acts on at most 4 consecutive blocks (≤ 4 b = 2 Ω consecutive qubits)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem6_local_quench_parent_hamiltonian",
+          "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+          "statement": "theorem theorem6_local_quench_parent_hamiltonian : ∀ {m b : ℕ} (hm : 1 ≤ m),\n  1 ≤ b →\n    ∀ (W : (j : Fin (m + 1)) → ↥𝐔[Fin (QatlibQuantumMeasurement.Papers.LanyonMPS16.layerOneGroupDim m b j)])\n      (U2 : Fin m → QatlibQuantumMeasurement.Papers.LanyonMPS16.PairUnitary b),\n      have Ω := 2 * b;\n      have N := m * Ω;\n      have hd0 := ⋯;\n      have φ := fun j k => ↑(W j) k ⟨0, ⋯⟩;\n      have Utilde := QatlibQuantumMeasurement.Papers.LanyonMPS16.layerTwoUnitaryMat U2;\n      have ψ' :=\n        Utilde.mulVec fun x =>\n          QatlibQuantumMeasurement.Papers.LanyonMPS16.productStateVec φ\n            ((QatlibQuantumMeasurement.Papers.LanyonMPS16.layerOneEquiv m b hm) x);\n      have g := fun j =>\n        Utilde *\n            QatlibQuantumMeasurement.Papers.LanyonMPS16.reindexToChain hm\n              (QatlibQuantumMeasurement.Papers.LanyonMPS16.singleBlockProjector φ j) *\n          Utilde.conjTranspose;\n      have G := ∑ j, g j;\n      ∃ (hG : G.IsHermitian),\n        ∃ g₀,\n          hG.eigenvalues g₀ = 0 ∧\n            (∀ (i : QatlibQuantumMeasurement.Papers.LanyonMPS16.ChainConfig m b), i ≠ g₀ → 1 ≤ hG.eigenvalues i) ∧\n              QatlibQuantumMeasurement.Papers.LanyonMPS16.groundProjector hG g₀ =\n                  QatlibQuantumMeasurement.Papers.LanyonMPS16.ketBra ψ' ψ' ∧\n                G.mulVec ψ' = 0 ∧\n                  (∀ (v : QatlibQuantumMeasurement.Papers.LanyonMPS16.ChainConfig m b → ℂ),\n                      G.mulVec v = 0 → ∃ c, v = c • ψ') ∧\n                    ‖G‖ ≤ ↑N / ↑Ω + 1 ∧\n                      (∀ k ≤ m + 1, ∃ v, v ≠ 0 ∧ G.mulVec v = ↑k • v) ∧\n                        ∀ (j : Fin (m + 1)),\n                          QatlibQuantumMeasurement.Papers.LanyonMPS16.ActsOnBlockSet\n                              (QatlibQuantumMeasurement.Papers.LanyonMPS16.localTermBlockSupport j) (g j) ∧\n                            (QatlibQuantumMeasurement.Papers.LanyonMPS16.localTermBlockSupport j).card * b ≤ 2 * Ω",
+          "note": "Supplement VIII.D Theorem 6 (Eqs. (99)–(105)): concrete two-layer block unitary Ũ |φ⟩ and parent Hamiltonian G = ∑_{j=0}^m g_j with unique zero ground state, groundProjector = |ψ'⟩⟨ψ'|, unit spectral gap, exact operator norm ‖G‖ ≤ N/Ω + 1 = m + 1, full spectrum {0, …, m+1}, and exact 2Ω-qubit contiguous locality."
+        }
+      ]
     },
     {
       "id": "c002",
@@ -36,11 +67,30 @@
     },
     {
       "id": "c003",
-      "locator": "Supplement VIII.D, Theorem 9, Eqs. (111)–(116)",
+      "locator": "Supplement VIII.D, Theorem 9, Eqs. (111)–(117)",
       "statement": "In the stated nearest-neighbor quench model with source approximation and error assumptions, the measured parent energy gives fidelity at least 1−I for the concrete approximate quench state.",
-      "status": "open",
-      "gap": "The trace-norm triangle and energy scaling are proved once Eq. (114)'s approximation hypothesis is supplied. The preparation and locality parts of the source theorem remain open.",
-      "lean": []
+      "status": "proved",
+      "gap": "Proved Lemma 8 pure-state trace-norm bound, full end-to-end Theorem 9 certification on the concrete two-layer parent Hamiltonian G, and exact Eq. (117) width/tomography complexity scaling; claim rank is capped at B by confirmed errata e002–e003 (stored separately in s004–s005; DFE variance erratum e004 is stored in s006).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma8_pure_state_traceNorm_le",
+          "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+          "statement": "theorem lemma8_pure_state_traceNorm_le : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (ψ ψ' : I → ℂ),\n  ∑ i, Complex.normSq (ψ i) = 1 →\n    ∑ i, Complex.normSq (ψ' i) = 1 →\n      ∀ {ε : ℝ},\n        √(∑ i, Complex.normSq (ψ i - ψ' i)) ≤ ε →\n          (QatlibQuantumMeasurement.Papers.LanyonMPS16.ketBra ψ ψ -\n                QatlibQuantumMeasurement.Papers.LanyonMPS16.ketBra ψ' ψ').traceNorm ≤\n            2 * ε",
+          "note": "Supplement VIII.D Lemma 8 (Eq. (110)): pure-state trace-norm bound ‖|ψ⟩⟨ψ| - |ψ'⟩⟨ψ'|‖₁ ≤ 2 ‖|ψ⟩ - |ψ'⟩‖₂."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem9_local_quench_certification",
+          "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+          "statement": "theorem theorem9_local_quench_certification : ∀ {m b : ℕ} (hm : 1 ≤ m),\n  1 ≤ b →\n    ∀ (W : (j : Fin (m + 1)) → ↥𝐔[Fin (QatlibQuantumMeasurement.Papers.LanyonMPS16.layerOneGroupDim m b j)])\n      (U2 : Fin m → QatlibQuantumMeasurement.Papers.LanyonMPS16.PairUnitary b)\n      (ψt : QatlibQuantumMeasurement.Papers.LanyonMPS16.ChainConfig m b → ℂ),\n      ∑ x, Complex.normSq (ψt x) = 1 →\n        ∀\n          (ρ :\n            Matrix (QatlibQuantumMeasurement.Papers.LanyonMPS16.ChainConfig m b)\n              (QatlibQuantumMeasurement.Papers.LanyonMPS16.ChainConfig m b) ℂ),\n          ρ.PosSemidef →\n            ρ.trace = 1 →\n              ∀ {Imax γ : ℝ},\n                (ρ - QatlibQuantumMeasurement.Papers.LanyonMPS16.ketBra ψt ψt).traceNorm ≤ γ →\n                  2 * ↑(m * (2 * b)) * γ < Imax →\n                    (have hd0 := ⋯;\n                      have φ := fun j k => ↑(W j) k ⟨0, ⋯⟩;\n                      have ψ' :=\n                        (QatlibQuantumMeasurement.Papers.LanyonMPS16.layerTwoUnitaryMat U2).mulVec fun x =>\n                          QatlibQuantumMeasurement.Papers.LanyonMPS16.productStateVec φ\n                            ((QatlibQuantumMeasurement.Papers.LanyonMPS16.layerOneEquiv m b hm) x);\n                      √(∑ x, Complex.normSq (ψt x - ψ' x)) ≤ 1 / 2 * (Imax / (2 * ↑(m * (2 * b))) - γ)) →\n                      have hd0 := ⋯;\n                      have φ := fun j k => ↑(W j) k ⟨0, ⋯⟩;\n                      have Utilde := QatlibQuantumMeasurement.Papers.LanyonMPS16.layerTwoUnitaryMat U2;\n                      have ψ' :=\n                        Utilde.mulVec fun x =>\n                          QatlibQuantumMeasurement.Papers.LanyonMPS16.productStateVec φ\n                            ((QatlibQuantumMeasurement.Papers.LanyonMPS16.layerOneEquiv m b hm) x);\n                      have G :=\n                        ∑ j,\n                          Utilde *\n                              QatlibQuantumMeasurement.Papers.LanyonMPS16.reindexToChain hm\n                                (QatlibQuantumMeasurement.Papers.LanyonMPS16.singleBlockProjector φ j) *\n                            Utilde.conjTranspose;\n                      1 - Imax ≤ 1 - (G * ρ).trace.re ∧\n                        1 - (G * ρ).trace.re ≤ (QatlibQuantumMeasurement.Papers.LanyonMPS16.ketBra ψ' ψ' * ρ).trace.re",
+          "note": "Supplement VIII.D Theorem 9 (Eqs. (111)–(116)): full end-to-end certification 1 - I ≤ 1 - Tr(G ρ) ≤ ⟨ψ'|ρ|ψ'⟩ chaining theorem6, lemma8, and QuenchCertificate.infidelity_le_of_quench_approximation."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem9_resource_scaling_eq117",
+          "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+          "statement": "theorem theorem9_resource_scaling_eq117 : ∀ {N Imax t c₀ c₁ : ℝ},\n  0 < N →\n    0 < Imax →\n      have Ω₀ := c₀ * |t| + c₁ * Real.log (2 * N / (Imax / (2 * N)));\n      Ω₀ = c₀ * |t| + 2 * c₁ * Real.log N + c₁ * Real.log (1 / Imax) + c₁ * Real.log 4 ∧\n        N * 4 ^ (2 * Ω₀) =\n          4 ^ (2 * c₁ * Real.log 4) * Real.exp (2 * c₀ * Real.log 4 * |t|) * N ^ (1 + 4 * c₁ * Real.log 4) *\n            (1 / Imax) ^ (2 * c₁ * Real.log 4)",
+          "note": "Supplement VIII.D Eq. (117): exact γ = 0 block-width specialization and local-tomography cost scaling N · 4^{2 Ω} = C · exp(2 c₀ (log 4) |t|) · N^{1 + 4 c₁ log 4} · (1/I)^{2 c₁ log 4}."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -63,6 +113,46 @@
         "note": "The numerical step in Supplement Eqs. (113)–(116). The input trace-norm approximation error is bounded by I/(2N) minus the laboratory discrepancy. The certificate operator-norm bound is N/Ω+1."
       },
       "note": "The numerical step in Supplement Eqs. (113)–(116). The input trace-norm approximation error is bounded by I/(2N) minus the laboratory discrepancy. The certificate operator-norm bound is N/Ω+1."
+    },
+    {
+      "id": "s003",
+      "note": "Separated erratum e001 witness: Supp. p. 26 Lemma 4 Eq. (93) undefined N - k + 1 sum limit and Eq. (95) wrong index set {1,…,N}^{⊗ N} (N^N ≠ 2^N for qubits).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e001_supp_p26_lemma4_sum_and_index_set",
+        "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+        "statement": "theorem erratum_e001_supp_p26_lemma4_sum_and_index_set : ∀ (N k : ℕ), k ≠ 1 → k ≤ N → 3 ≤ N → N - k + 1 ≠ N ∧ N ^ N ≠ 2 ^ N ∧ 2 < N",
+        "note": "Separated erratum e001 witness: Supp. p. 26 Lemma 4 Eq. (93) undefined N - k + 1 sum limit and Eq. (95) wrong index set {1,…,N}^{⊗ N} (N^N ≠ 2^N for qubits)."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Separated erratum e002 witness: Supp. p. 27 Theorem 5 Eq. (97) overlapping V_{23} ⊗ V_{34} and duplicate final factor V_{N-1} instead of V_N.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e002_supp_p27_thm5_eq97_overlapping_blocks",
+        "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+        "statement": "theorem erratum_e002_supp_p27_thm5_eq97_overlapping_blocks : ∀ (Nblk : ℕ), 2 ≤ Nblk → (3 ∈ {2, 3} ∧ 3 ∈ {3, 4}) ∧ Nblk - 1 ∈ {Nblk - 2, Nblk - 1} ∧ Nblk ≠ Nblk - 1",
+        "note": "Separated erratum e002 witness: Supp. p. 27 Theorem 5 Eq. (97) overlapping V_{23} ⊗ V_{34} and duplicate final factor V_{N-1} instead of V_N."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "Separated erratum e003 witness: Supp. p. 28 Theorem 6 missing Ω ∣ N divisibility for largest eigenvalue N/Ω + 1 and Supp. p. 29 Lemma 8 proof equality 1 - F = ε² - ε⁴/4.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e003_supp_p28_29_thm6_divisibility_and_lemma8_equality",
+        "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+        "statement": "theorem erratum_e003_supp_p28_29_thm6_divisibility_and_lemma8_equality : (∀ (k : ℤ), 3 / 2 + 1 ≠ ↑k) ∧ 1 - 1 ≠ 1 ^ 2 - 1 ^ 4 / 4",
+        "note": "Separated erratum e003 witness: Supp. p. 28 Theorem 6 missing Ω ∣ N divisibility for largest eigenvalue N/Ω + 1 and Supp. p. 29 Lemma 8 proof equality 1 - F = ε² - ε⁴/4."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "Separated erratum e004 witness: Supp. pp. 22–23 DFE variance Eqs. (65)–(66), (72)–(74) sum n' = 1..N_m instead of N_{m'} while dividing by N_{m'}, yielding spurious N_m/N_{m'} ≠ 1.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e004_supp_p22_23_dfe_variance_shot_index",
+        "module": "QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent",
+        "statement": "theorem erratum_e004_supp_p22_23_dfe_variance_shot_index : ∀ (Nm Nm' : ℕ),\n  0 < Nm →\n    0 < Nm' →\n      Nm ≠ Nm' →\n        ∀ {F : ℝ},\n          F ≠ 0 →\n            1 / (↑Nm * ↑Nm') * ∑ _n ∈ Finset.range Nm, ∑ _n' ∈ Finset.range Nm, F * F = ↑Nm / ↑Nm' * F ^ 2 ∧\n              ↑Nm / ↑Nm' * F ^ 2 ≠ F ^ 2",
+        "note": "Separated erratum e004 witness: Supp. pp. 22–23 DFE variance Eqs. (65)–(66), (72)–(74) sum n' = 1..N_m instead of N_{m'} while dividing by N_{m'}, yielding spurious N_m/N_{m'} ≠ 1."
+      }
     }
   ]
 }

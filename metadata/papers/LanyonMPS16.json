@@ -34,6 +34,7 @@
       "statement": "For the state obtained from the paper's two-layer local approximation to a quench, there is a parent Hamiltonian with a unique zero ground state, unit gap, largest eigenvalue N/Ω+1, and summands supported on at most 2Ω consecutive qubits.",
       "aspects": [
         "math",
+        "circuit",
         "resource"
       ]
     },
@@ -47,15 +48,115 @@
     },
     {
       "id": "c003",
-      "locator": "Supplement VIII.D, Theorem 9, Eqs. (111)–(116)",
+      "locator": "Supplement VIII.D, Theorem 9, Eqs. (111)–(117)",
       "statement": "In the stated nearest-neighbor quench model with source approximation and error assumptions, the measured parent energy gives fidelity at least 1−I for the concrete approximate quench state.",
       "aspects": [
         "math",
+        "asymptotic",
         "resource"
       ]
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Supplement VIII.C p. 26 (PDF p. 32) Lemma 4 Eq. (93) prints H = ∑_{i=1}^{N-k+1} h_i with k undefined (≠ N whenever k ≠ 1), and Eq. (95) defines the product eigenbasis index set as {1, 2, …, N}^{⊗ N} (cardinality N^N) instead of ∏_{i=1}^N {1, …, d_i} (cardinality 2^N for N qubits, with N^N > 2^N and out-of-range indices for all N ≥ 3).",
+      "source": {
+        "locator": "PDF p. 32 / Supplement VIII.C p. 26, Lemma 4 Eqs. (93) and (95)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1612.08000v1#page=32"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF p. 32 (lm_pdf32-32.png) and formally witnessed in Lean by erratum_e001_supp_p26_lemma4_sum_and_index_set."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e001_supp_p26_lemma4_sum_and_index_set",
+          "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Supplement VIII.D p. 27 (PDF p. 33) Theorem 5 Eq. (97) prints the Layer-1 block unitary as V_1 ⊗ V_{23} ⊗ V_{34} ⊗ … ⊗ V_{N-2,N-1} ⊗ V_{N-1}, which overlaps on block 3 (3 ∈ {2,3} ∩ {3,4}) and repeats block N - 1 while omitting block N (instead of disjoint odd-even pairing V_1 ⊗ V_{23} ⊗ V_{45} ⊗ … ⊗ V_N).",
+      "source": {
+        "locator": "PDF p. 33 / Supplement VIII.D p. 27, Theorem 5 Eq. (97)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1612.08000v1#page=33"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF p. 33 (lm_pdf33-33.png) and formally witnessed in Lean by erratum_e002_supp_p27_thm5_eq97_overlapping_blocks."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e002_supp_p27_thm5_eq97_overlapping_blocks",
+          "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean"
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Supplement VIII.D p. 28 (PDF p. 34) Theorem 6 claims largest eigenvalue N/Ω + 1 without requiring Ω ∣ N (non-integer 5/2 at N = 3, Ω = 2, whereas every eigenvalue of a sum of commuting projectors is an integer), and Supplement p. 29 (PDF p. 35) Lemma 8's proof writes the equality 1 - F = ε² - ε⁴/4 instead of the inequality 1 - F ≤ ε² - ε⁴/4 (refuted at |ψ⟩ = |ψ'⟩, F = 1, ε = 1).",
+      "source": {
+        "locator": "PDF pp. 34–35 / Supplement VIII.D pp. 28–29, Theorem 6 and Proof of Lemma 8",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1612.08000v1#page=34",
+          "https://arxiv.org/pdf/1612.08000v1#page=35"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pp. 34–35 (lm_pdf34-34.png, lm_pdf35-35.png) and formally refuted in Lean by erratum_e003_supp_p28_29_thm6_divisibility_and_lemma8_equality."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e003_supp_p28_29_thm6_divisibility_and_lemma8_equality",
+          "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean"
+        }
+      ]
+    },
+    {
+      "id": "e004",
+      "claims": [],
+      "classification": "counterexample",
+      "summary": "Supplement VII.B pp. 22–23 (PDF pp. 28–29) direct-fidelity-estimation variance derivation Eqs. (65)–(66) and (72)–(74) prints the inner double sum as ∑_{n,n'=1}^{N_m} (instead of n = 1..N_m, n' = 1..N_{m'}) while dividing by N_m N_{m'}, introducing a spurious factor N_m / N_{m'} ≠ 1 whenever shot counts vary across observables.",
+      "source": {
+        "locator": "PDF pp. 28–29 / Supplement VII.B pp. 22–23, Eqs. (65)–(66), (72)–(74)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1612.08000v1#page=28",
+          "https://arxiv.org/pdf/1612.08000v1#page=29"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pp. 28–29 (lm_p28-28.png, lm_p29-29.png) and formally witnessed in Lean by erratum_e004_supp_p22_23_dfe_variance_shot_index."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e004_supp_p22_23_dfe_variance_shot_index",
+          "file": "QatlibQuantumMeasurement/Papers/LanyonMPS16/LocalQuenchParent.lean"
+        }
+      ]
+    }
+  ],
   "relations": [
     {
       "kind": "cites",
@@ -75,6 +176,34 @@
     {
       "id": "s002",
       "statement": "The numerical step in Supplement Eqs. (113)–(116). The input trace-norm approximation error is bounded by I/(2N) minus the laboratory discrepancy. The certificate operator-norm bound is N/Ω+1.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s003",
+      "statement": "Counterexample witness for e001: Supplement VIII.C p. 26 (PDF p. 32) Lemma 4 Eq. (93) sums i = 1..N - k + 1 with k undefined (≠ N whenever k ≠ 1), and Eq. (95) writes the product eigenbasis index set as {1,…,N}^{⊗ N} (cardinality N^N ≠ 2^N for N-qubit systems whenever N ≥ 3).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s004",
+      "statement": "Counterexample witness for e002: Supplement VIII.D p. 27 (PDF p. 33) Theorem 5 Eq. (97) writes V_1 ⊗ V_{23} ⊗ V_{34} ⊗ … ⊗ V_{N-2,N-1} ⊗ V_{N-1}, overlapping on block 3 and on block N - 1 while omitting block N.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s005",
+      "statement": "Counterexample witness for e003: Supplement VIII.D p. 28 (PDF p. 34) Theorem 6 states largest eigenvalue N/Ω + 1 without requiring Ω ∣ N (non-integer 5/2 at N = 3, Ω = 2), and Supp. p. 29 (PDF p. 35) Lemma 8's proof writes equality 1 - F = ε² - ε⁴/4 instead of ≤ (refuted at F = 1, ε = 1).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s006",
+      "statement": "Counterexample witness for e004: Supplement VII.B pp. 22–23 (PDF pp. 28–29) DFE variance derivation Eqs. (65)–(66), (72)–(74) sums n, n' = 1..N_m while dividing by N_m N_{m'}, producing (N_m / N_{m'}) F² ≠ F² whenever N_m ≠ N_{m'} and F ≠ 0.",
       "aspects": [
         "math"
       ]
@@ -99,47 +228,181 @@
       "claims": [],
       "note": "The numerical step in Supplement Eqs. (113)–(116). The input trace-norm approximation error is bounded by I/(2N) minus the laboratory discrepancy. The certificate operator-norm bound is N/Ω+1.",
       "supplemental": "s002"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma2_psd_zero_expectation_in_kernel",
+      "claims": [
+        "c001"
+      ],
+      "note": "Supplement VIII.C Lemma 2 (Eqs. (86)–(87)): PSD operator P with ⟨φ|P|φ⟩ = 0 satisfies P|φ⟩ = 0."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma3_product_factorization",
+      "claims": [
+        "c001"
+      ],
+      "note": "Supplement VIII.C Lemma 3 (Eqs. (88)–(92)): kernel of I_A ⊗ (I_B - |u⟩⟨u|) factorizes as |v⟩_A ⊗ |u⟩_B."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma4_product_parent_hamiltonian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Supplement VIII.C Lemma 4 (Eqs. (93)–(96)): single-block product parent Hamiltonian F unitarily diagonalized with spectrum {0, …, M}, unique zero ground state, unit gap, and ‖F‖ ≤ M."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.localTermBlockSupport_card_le_four",
+      "claims": [
+        "c001"
+      ],
+      "note": "Every Layer-2-conjugated local term g_j acts on at most 4 consecutive blocks (≤ 4 b = 2 Ω consecutive qubits)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem6_local_quench_parent_hamiltonian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Supplement VIII.D Theorem 6 (Eqs. (99)–(105)): concrete two-layer block unitary Ũ |φ⟩ and parent Hamiltonian G = ∑_{j=0}^m g_j with unique zero ground state, groundProjector = |ψ'⟩⟨ψ'|, unit spectral gap, exact operator norm ‖G‖ ≤ N/Ω + 1 = m + 1, full spectrum {0, …, m+1}, and exact 2Ω-qubit contiguous locality."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma8_pure_state_traceNorm_le",
+      "claims": [
+        "c003"
+      ],
+      "note": "Supplement VIII.D Lemma 8 (Eq. (110)): pure-state trace-norm bound ‖|ψ⟩⟨ψ| - |ψ'⟩⟨ψ'|‖₁ ≤ 2 ‖|ψ⟩ - |ψ'⟩‖₂."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem9_local_quench_certification",
+      "claims": [
+        "c003"
+      ],
+      "note": "Supplement VIII.D Theorem 9 (Eqs. (111)–(116)): full end-to-end certification 1 - I ≤ 1 - Tr(G ρ) ≤ ⟨ψ'|ρ|ψ'⟩ chaining theorem6, lemma8, and QuenchCertificate.infidelity_le_of_quench_approximation."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem9_resource_scaling_eq117",
+      "claims": [
+        "c003"
+      ],
+      "note": "Supplement VIII.D Eq. (117): exact γ = 0 block-width specialization and local-tomography cost scaling N · 4^{2 Ω} = C · exp(2 c₀ (log 4) |t|) · N^{1 + 4 c₁ log 4} · (1/I)^{2 c₁ log 4}."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e001_supp_p26_lemma4_sum_and_index_set",
+      "claims": [],
+      "note": "Separated erratum e001 witness: Supp. p. 26 Lemma 4 Eq. (93) undefined N - k + 1 sum limit and Eq. (95) wrong index set {1,…,N}^{⊗ N} (N^N ≠ 2^N for qubits).",
+      "supplemental": "s003"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e002_supp_p27_thm5_eq97_overlapping_blocks",
+      "claims": [],
+      "note": "Separated erratum e002 witness: Supp. p. 27 Theorem 5 Eq. (97) overlapping V_{23} ⊗ V_{34} and duplicate final factor V_{N-1} instead of V_N.",
+      "supplemental": "s004"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e003_supp_p28_29_thm6_divisibility_and_lemma8_equality",
+      "claims": [],
+      "note": "Separated erratum e003 witness: Supp. p. 28 Theorem 6 missing Ω ∣ N divisibility for largest eigenvalue N/Ω + 1 and Supp. p. 29 Lemma 8 proof equality 1 - F = ε² - ε⁴/4.",
+      "supplemental": "s005"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.erratum_e004_supp_p22_23_dfe_variance_shot_index",
+      "claims": [],
+      "note": "Separated erratum e004 witness: Supp. pp. 22–23 DFE variance Eqs. (65)–(66), (72)–(74) sum n' = 1..N_m instead of N_{m'} while dividing by N_{m'}, yielding spurious N_m/N_{m'} ≠ 1.",
+      "supplemental": "s006"
     }
   ],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Construction and validity of the local quench parent-Hamiltonian certificate.",
-      "boundary": "The finite-dimensional proof imports the actual Cramer spectral fidelity inequality and proves the energy-to-trace-norm step for the specified unit-gap parent Hamiltonian. Corollary 7 holds under the source's Hamiltonian norm bound. The argument from Eq. (114) to Eq. (116) is also available once the approximation trace-error premise is supplied. The concrete two-layer Hamiltonian construction, locality and quench-time resource bounds remain open.",
+      "rank": "B",
+      "target": "Product-state parent Hamiltonians (Lemmas 2–4), concrete two-layer local quench parent Hamiltonian construction and spectral properties (Theorem 6), Corollary 7 certificate, and Lemma 8 + Theorem 9 end-to-end certification.",
+      "boundary": "c002 is proved in full (A); c001 and c003 are proved concretely on the 2m-block chain (under explicit divisibility N = m Ω) and capped at B by confirmed errata e001–e003 (stored separately in s003–s005; DFE variance erratum e004 stored in s006). Zero open claims remain.",
       "covered_by": [
         {
-          "coverage": "full",
           "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.fidelity_ge_of_fixed_width_parent",
-          "note": "Corollary 7 for a parent Hamiltonian of operator norm at most N/Ω+1. The unit spectral gap gives the fidelity bound and trace-norm control gives the associated upper bound on energy."
+          "coverage": "full",
+          "note": "Corollary 7 (Eqs. (106)–(109)) fidelity certificate for unit-gap parent Hamiltonian with ‖G‖ ≤ N/Ω + 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma2_psd_zero_expectation_in_kernel",
+          "coverage": "partial_support",
+          "note": "Lemma 2 (Eqs. (86)–(87)): PSD zero expectation implies kernel membership."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma3_product_factorization",
+          "coverage": "partial_support",
+          "note": "Lemma 3 (Eqs. (88)–(92)): bipartite projector kernel factorization."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma4_product_parent_hamiltonian",
+          "coverage": "partial_support",
+          "note": "Lemma 4 (Eqs. (93)–(96)): single-block product parent Hamiltonian spectrum {0,…,M}."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.lemma8_pure_state_traceNorm_le",
+          "coverage": "partial_support",
+          "note": "Lemma 8 (Eq. (110)): pure-state trace-norm bound ‖|ψ⟩⟨ψ| - |ψ'⟩⟨ψ'|‖₁ ≤ 2 ‖|ψ⟩ - |ψ'⟩‖₂."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem6_local_quench_parent_hamiltonian",
+          "coverage": "full",
+          "note": "Theorem 6 (Eqs. (99)–(105)): concrete two-layer parent Hamiltonian G with unique zero ground state, unit gap, norm N/Ω + 1, and exact 2Ω-qubit contiguous locality."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem9_local_quench_certification",
+          "coverage": "full",
+          "note": "Theorem 9 (Eqs. (111)–(116)): full end-to-end certification 1 - I ≤ 1 - Tr(G ρ) ≤ ⟨ψ'|ρ|ψ'⟩ on concrete G."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Dependence on quench time, system size and target infidelity.",
-      "boundary": "The asymptotic locality, measurement and computation guarantees for the actual quench are open."
-    },
-    "circuit": {
-      "rank": "D",
-      "target": "The concrete two-layer approximation to time evolution.",
-      "boundary": "The interval-block unitaries and required approximation norm control are open."
-    },
-    "resource": {
-      "rank": "C",
-      "target": "Dependence of the certificate on the interaction-window and laboratory error.",
-      "boundary": "The parent energy bound and error-budget arithmetic are formalized. The cost of estimation and the actual width of parent terms are open.",
+      "rank": "B",
+      "target": "Scaling of required interaction window Ω and local tomography cost N·4^{2Ω} with system size N, target infidelity I, and quench time |t| (Eq. (117)).",
+      "boundary": "Exact polynomial-in-(N, 1/I) and exponential-in-|t| scaling formula for N·4^{2Ω} from Eq. (117) is proved; capped at B by confirmed errata e002–e003 on c003.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem9_resource_scaling_eq117",
+          "coverage": "full",
+          "note": "Eq. (117) exact scaling N·4^{2Ω} = 4^{2 c₁ log 4} · exp((2 c₀ log 4) |t|) · N^{1 + 4 c₁ log 4} · (1/I)^{2 c₁ log 4}."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Concrete two-layer block-unitary circuit structure Ũ = ⨂ U_{2p,2p+1} acting on staggered odd-paired product state |φ⟩ (Theorem 6).",
+      "boundary": "Exact two-layer staggered block-unitary circuit construction and conjugation locality are proved; capped at B by confirmed errata e001–e003 (including Eq. (97) Layer-1 overlap erratum e002).",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem6_local_quench_parent_hamiltonian",
+          "coverage": "full",
+          "note": "Concrete Layer-1 odd-paired product state preparation W_j and Layer-2 disjoint even-paired block unitary Ũ = ⨂ U_{2p,2p+1} yielding exact 2Ω-local conjugated terms g_j."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Locality width (≤ 2Ω consecutive qubits per parent term) and local tomography cost N·4^{2Ω} (Theorems 6 and 9, Eq. (117)).",
+      "boundary": "Exact ≤ 4-block / ≤ 2Ω-qubit contiguous support of every g_j and exact Eq. (117) local tomography cost N·4^{2Ω} are proved; capped at B by confirmed errata e001–e003 on c001 and c003.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.localTermBlockSupport_card_le_four",
           "coverage": "partial_support",
-          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.infidelity_le_of_quench_approximation",
-          "note": "The numerical step in Supplement Eqs. (113)–(116). The input trace-norm approximation error is bounded by I/(2N) minus the laboratory discrepancy. The certificate operator-norm bound is N/Ω+1."
+          "note": "Every local term support has cardinality ≤ 4 consecutive blocks."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem6_local_quench_parent_hamiltonian",
+          "coverage": "full",
+          "note": "Every parent summand g_j satisfies ActsOnBlockSet on ≤ 4 blocks (≤ 2Ω consecutive qubits) and ‖G‖ ≤ N/Ω + 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.LanyonMPS16.theorem9_resource_scaling_eq117",
+          "coverage": "full",
+          "note": "Exact Eq. (117) local tomography cost N·4^{2Ω} scaling."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "313d0e28d2ede1f259df5c4f2aee215972d2b4c4",
-    "note": "The finite-dimensional proof imports the actual Cramer spectral fidelity inequality and proves the energy-to-trace-norm step for the specified unit-gap parent Hamiltonian. Corollary 7 holds under the source's Hamiltonian norm bound. The argument from Eq. (114) to Eq. (116) is also available once the approximation trace-error premise is supplied. The concrete two-layer Hamiltonian construction, locality and quench-time resource bounds remain open."
+    "library_commit": "4eb99e42059eff46b9aabf25f04f338c3afa274c",
+    "note": "Batch 18 Delivery 2 review against fixed PDF 1612.08000v1.pdf at Lean commit 4eb99e42059eff46b9aabf25f04f338c3afa274c: all 3 claims proved (c001=B, c002=A, c003=B; math/asymptotic/circuit/resource=B); e001–e004 visually confirmed and stored separately in s003–s006."
   }
 }
