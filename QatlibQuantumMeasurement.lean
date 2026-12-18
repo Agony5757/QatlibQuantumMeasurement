@@ -238,6 +238,7 @@ public import QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC
 public import QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery
 public import QatlibQuantumMeasurement.Papers.KernelCV25.KernelStateEstimation
 public import QatlibQuantumMeasurement.Papers.KerrProbe22.Reflection
+public import QatlibQuantumMeasurement.Papers.LanyonMPS16.LocalQuenchParent
 public import QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate
 public import QatlibQuantumMeasurement.Papers.LaplaceQST16.LinearBoundary
 public import QatlibQuantumMeasurement.Papers.LearnMarg23.MarginalSufficiency
@@ -666,6 +667,7 @@ public import QatlibQuantumMeasurement.Papers.Wigner2Qubit08.WignerTwoQubit
 public import QatlibQuantumMeasurement.Papers.WignerMin05.NoisyHomodyne
 public import QatlibQuantumMeasurement.Papers.WignerMulti17.BilinearSampling
 public import QatlibQuantumMeasurement.Papers.WignerMulti17.SpinRotation
+public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.BayesianPosterior
 public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.Detection
 public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.Marginal
 public import QatlibQuantumMeasurement.Papers.WilliamsLoss16.PairMean
