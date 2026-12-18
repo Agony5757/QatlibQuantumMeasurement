@@ -120,10 +120,13 @@ public import QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimizati
 public import QatlibQuantumMeasurement.Papers.EntAssistQST11.EntanglementAssisted
 public import QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs
 public import QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout
+public import QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity
 public import QatlibQuantumMeasurement.Papers.EntSecant13.BosonicRank
 public import QatlibQuantumMeasurement.Papers.EntSecant13.BosonicW
 public import QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport
 public import QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW
+public import QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality
+public import QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum
 public import QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank
 public import QatlibQuantumMeasurement.Papers.EntSecant13.SubsystemReduction
 public import QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank
