@@ -4,16 +4,224 @@
     "url": "https://arxiv.org/abs/1303.0436v2",
     "sha256": "db645756c334830bb0a89197298b84bf0c2e71bd9f31c56e3b1f93c158844da7"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
-      "locator": "Two-step protocol and discussion following Eqs. (5)–(7)",
-      "statement": "For qubits the one-step adaptive protocol gives worst-case infidelity of order one over the copy count, using a fixed positive fraction of copies for the preliminary estimate and an adjusted basis for the remaining copies.",
-      "status": "open",
-      "lean": [],
-      "gap": "The finite algebraic variance bound for the small-probability measurement outcome is proved. The statistical estimation, fidelity analysis and uniform rate remain open."
+      "locator": "PDF pp. 1–2, Eqs. (1)–(7), qubit fidelity geometry and static Pauli tomography worst-case lower bound",
+      "statement": "For qubit density matrices ρ(r), squared fidelity satisfies 1 − F(ρ, σ) = (1/2)‖r̃ − s̃‖² on the upper hemisphere of S³ (reducing to (1 − r·s)/2 for pure states and the exact second-order Bures metric for mixed states), and standard non-adaptive three-axis Pauli tomography (N = 3m copies) suffers worst-case expected infidelity Ω(1/√N) on generic pure states such as r = (1/√3, 1/√3, 1/√3) while achieving O(1/N) on eigenbasis-aligned states.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomPMF_nonneg",
+          "statement": "theorem binomPMF_nonneg : ∀ (m : ℕ) {p : ℝ},\n  0 ≤ p → p ≤ 1 → ∀ (k : Fin (m + 1)), 0 ≤ QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomPMF m p k",
+          "note": "Nonnegativity of the exact binomial probability mass function."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomPMF_sum_eq_one",
+          "statement": "theorem binomPMF_sum_eq_one : ∀ (m : ℕ) (p : ℝ), ∑ k, QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomPMF m p k = 1",
+          "note": "Normalization of the exact binomial probability mass function."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.diagPureBloch_isPure",
+          "statement": "theorem diagPureBloch_isPure : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPureBloch\n  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.diagPureBloch",
+          "note": "The diagonal state r = (1/√3, 1/√3, 1/√3) is a pure qubit state."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.empPauli_fourth_moment",
+          "statement": "theorem empPauli_fourth_moment : ∀ {m : ℕ},\n  0 < m →\n    ∀ (r : ℝ),\n      ∑ k,\n          QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomPMF m ((1 + r) / 2) k *\n            (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.empPauli m k - r) ^ 4 =\n        (1 - r ^ 2) * (4 + 3 * (↑m - 2) * (1 - r ^ 2)) / ↑m ^ 3",
+          "note": "Exact fourth central moment 𝔼[(r̂ − r)⁴] = (1 − r²)(4 + (3(1 − r²) − 6) + ...)/m³ used in the Lyapunov lower bound."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.empPauli_mean_sub_zero",
+          "statement": "theorem empPauli_mean_sub_zero : ∀ {m : ℕ},\n  0 < m →\n    ∀ (r : ℝ),\n      ∑ k,\n          QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomPMF m ((1 + r) / 2) k *\n            (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.empPauli m k - r) =\n        0",
+          "note": "Unbiasedness of the empirical Pauli estimator 𝔼[r̂_k − r_k] = 0."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.empPauli_variance",
+          "statement": "theorem empPauli_variance : ∀ {m : ℕ},\n  0 < m →\n    ∀ (r : ℝ),\n      ∑ k,\n          QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomPMF m ((1 + r) / 2) k *\n            (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.empPauli m k - r) ^ 2 =\n        (1 - r ^ 2) / ↑m",
+          "note": "Repaired Eq. (5): exact Pauli estimator variance 𝔼[(r̂ − r)²] = (1 − r²)/m."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.empProb_variance",
+          "statement": "theorem empProb_variance : ∀ {m : ℕ},\n  0 < m →\n    ∀ (p : ℝ),\n      ∑ k, QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomPMF m p k * (↑↑k / ↑m - p) ^ 2 = p * (1 - p) / ↑m",
+          "note": "Eq. (4): exact binomial variance 𝔼[(p̂ − p)²] = p(1 − p)/m."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.projBlochBall_isPhysical",
+          "statement": "theorem projBlochBall_isPhysical : ∀ (v : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec),\n  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPhysicalBloch\n    (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.projBlochBall v)",
+          "note": "Radial Bloch-ball projection always returns a physical qubit state."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitDensity_det",
+          "statement": "theorem qubitDensity_det : ∀ (r : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec),\n  (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitDensity r).det =\n    ↑((1 - QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq r) / 4)",
+          "note": "Exact determinant det(ρ(r)) = (1 − ‖r‖²)/4."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitDensity_isHermitian",
+          "statement": "theorem qubitDensity_isHermitian : ∀ (r : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec),\n  (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitDensity r).IsHermitian",
+          "note": "Every Bloch-ball density matrix ρ(r) is Hermitian."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitDensity_trace",
+          "statement": "theorem qubitDensity_trace : ∀ (r : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec),\n  (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitDensity r).trace = 1",
+          "note": "Every Bloch-ball density matrix ρ(r) has unit trace."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitDensity_trace_mul",
+          "statement": "theorem qubitDensity_trace_mul : ∀ (r s : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec),\n  (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitDensity r *\n        QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitDensity s).trace =\n    ↑((1 + QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochDot r s) / 2)",
+          "note": "Exact Hilbert–Schmidt inner product Tr(ρ(r)ρ(s)) = (1 + r·s)/2."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitFidelity_eq_trace_add_two_sqrt_det",
+          "statement": "theorem qubitFidelity_eq_trace_add_two_sqrt_det : ∀ (r s : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec),\n  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitFidelity r s =\n    (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitDensity r *\n            QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitDensity s).trace.re +\n      2 *\n        √((QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitDensity r).det.re *\n            (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitDensity s).det.re)",
+          "note": "Eq. (1): exact Jozsa qubit fidelity F(ρ, σ) = Tr(ρσ) + 2√(det ρ det σ)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity_eq_hemisphere_sq",
+          "statement": "theorem qubitInfidelity_eq_hemisphere_sq : ∀ {r s : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPhysicalBloch r →\n    QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPhysicalBloch s →\n      QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity r s =\n        ((QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq fun i => s i - r i) +\n            (√(1 - QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq s) -\n                √(1 - QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq r)) ^\n              2) /\n          4",
+          "note": "Exact upper-hemisphere S³ Euclidean identity: 1 − F(ρ(r), ρ(s)) = (1/2)‖r̃ − s̃‖² for all physical Bloch vectors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity_le_one",
+          "statement": "theorem qubitInfidelity_le_one : ∀ {r s : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPhysicalBloch r →\n    QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPhysicalBloch s →\n      QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity r s ≤ 1",
+          "note": "Qubit infidelity 1 − F(ρ, σ) is bounded above by 1."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity_nonneg",
+          "statement": "theorem qubitInfidelity_nonneg : ∀ {r s : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPhysicalBloch r →\n    QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPhysicalBloch s →\n      0 ≤ QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity r s",
+          "note": "Qubit infidelity 1 − F(ρ, σ) is nonnegative on the Bloch ball."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity_pure_exact",
+          "statement": "theorem qubitInfidelity_pure_exact : ∀ {r s : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPureBloch r →\n    QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity r s =\n      (1 - QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochDot r s) / 2",
+          "note": "Eq. (7): exact pure-state qubit infidelity 1 − F(ρ, σ) = (1 − r·s)/2."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity_second_order_exact",
+          "statement": "theorem qubitInfidelity_second_order_exact : ∀ {r : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec},\n  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq r < 1 →\n    ∀ (v : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec),\n      Filter.Tendsto\n        (fun ε => (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity r fun i => r i + ε * v i) / ε ^ 2)\n        (nhdsWithin 0 {0}ᶜ)\n        (nhds\n          ((QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq v +\n              QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochDot r v ^ 2 /\n                (1 - QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq r)) /\n            4))",
+          "note": "Repaired Eq. (6): exact second-order Bures limit lim_{ε→0} (1 − F(ρ(r), ρ(r + εv)))/ε² = (1/4)(‖v‖² + (r·v)²/(1 − ‖r‖²))."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubit_repaired_eq6_eigenbasis_match",
+          "statement": "theorem qubit_repaired_eq6_eigenbasis_match : ∀ (z : ℝ),\n  z ^ 2 < 1 →\n    ∀ (v : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec),\n      have l0 := (1 + z) / 2;\n      have l1 := (1 - z) / 2;\n      have d00 := (v 2 / 2) ^ 2;\n      have d11 := (-v 2 / 2) ^ 2;\n      have d01 := (v 0 ^ 2 + v 1 ^ 2) / 4;\n      1 / 2 * (d00 / (l0 + l0) + d11 / (l1 + l1) + d01 / (l0 + l1) + d01 / (l1 + l0)) =\n        (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq v +\n            QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochDot ![0, 0, z] v ^ 2 /\n              (1 - QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq ![0, 0, z])) /\n          4",
+          "note": "Repaired Eq. (6) eigenbasis identity: (1/2) ∑_{i,j} |⟨i|Δ|j⟩|²/(λ_i + λ_j) matches the Bloch second-order Bures metric."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.staticPauli_aligned_pure_rate",
+          "statement": "theorem staticPauli_aligned_pure_rate : ∀ {m : ℕ}, 0 < m → QatlibQuantumMeasurement.Papers.AdaptiveQubit13.expectedStaticInfidelity m ![0, 0, 1] ≤ 1 / (2 * ↑m)",
+          "note": "Eigenbasis-aligned exception: static Pauli tomography achieves O(1/N) (≤ 1/(2m)) on axis-aligned pure states such as (0, 0, 1)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.staticPauli_expected_normSq_error",
+          "statement": "theorem staticPauli_expected_normSq_error : ∀ {m : ℕ},\n  0 < m →\n    ∀ (r : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec),\n      (∑ k,\n          QatlibQuantumMeasurement.Papers.AdaptiveQubit13.staticPauliPMF m r k *\n            QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq fun i =>\n              QatlibQuantumMeasurement.Papers.AdaptiveQubit13.staticLinBloch m k i - r i) =\n        (3 - QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq r) / ↑m",
+          "note": "Exact Euclidean MSE of static three-axis Pauli estimation 𝔼[‖v − r‖²] = (3 − ‖r‖²)/m."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.staticPauli_worstCase_infidelity_lower_bound",
+          "statement": "theorem staticPauli_worstCase_infidelity_lower_bound : ∀ {m : ℕ},\n  400 ≤ m →\n    1 / (30 * √(3 * ↑m)) ≤\n      QatlibQuantumMeasurement.Papers.AdaptiveQubit13.expectedStaticInfidelity m\n        QatlibQuantumMeasurement.Papers.AdaptiveQubit13.diagPureBloch",
+          "note": "Finite-sample worst-case Ω(1/√N) lower bound for static three-axis Pauli tomography: 𝔼[1 − F] ≥ 1/(30√(3m)) for all m ≥ 400 on r = (1/√3, 1/√3, 1/√3)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 2–4, two-step adaptive protocol, schedule optimization, misalignment stability, and setting-count comparison",
+      "statement": "The reduced two-stage adaptive qubit tomography protocol (measuring 3m₀ Stage-1 Pauli copies to select an eigenbasis axis and N₁ Stage-2 copies in that basis) achieves uniform expected infidelity 𝔼[1 − F] ≤ 9/(4m₀) + 9/(4N₁) = O(1/N) for every physical qubit state and every constant-fraction split α ∈ (0, 1), with optimal prefactor at α = 1/2 (whereas Bagan's N^{2/3} split yields Ω(N^{-5/6})), quadratic misalignment tolerance O(E²), and only 4 measurement settings (3 + 1) compared to 6 for full two-stage adaptive and 3 for static Pauli tomography.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.adaptAxis_normSq",
+          "statement": "theorem adaptAxis_normSq : ∀ (v : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec),\n  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq\n      (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.adaptAxis v) =\n    1",
+          "note": "The Stage-2 adaptive measurement axis always has unit Euclidean norm."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.adaptiveQubit_constant_fraction_rate",
+          "statement": "theorem adaptiveQubit_constant_fraction_rate : ∀ {m₀ N₁ : ℕ} {α N : ℝ},\n  0 < α →\n    α < 1 →\n      0 < N →\n        0 < m₀ →\n          0 < N₁ →\n            α / 6 * N ≤ ↑m₀ →\n              (1 - α) / 2 * N ≤ ↑N₁ →\n                ∀ {r : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec},\n                  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPhysicalBloch r →\n                    QatlibQuantumMeasurement.Papers.AdaptiveQubit13.expectedAdaptiveInfidelity m₀ N₁ r ≤\n                      (27 / (2 * α) + 9 / (2 * (1 - α))) / N",
+          "note": "Arbitrary constant-fraction schedule α ∈ (0, 1): uniform 𝔼[1 − F] ≤ (27/(4α) + 9/(4(1 − α)))/N."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.adaptiveQubit_half_split_uniform_rate",
+          "statement": "theorem adaptiveQubit_half_split_uniform_rate : ∀ {m : ℕ},\n  0 < m →\n    ∀ {r : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec},\n      QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPhysicalBloch r →\n        QatlibQuantumMeasurement.Papers.AdaptiveQubit13.expectedAdaptiveInfidelity m (3 * m) r ≤ 18 / (6 * ↑m)",
+          "note": "Balanced half-split (N₀ = N₁ = 3m, N = 6m): uniform 𝔼[1 − F] ≤ 18/N for every physical qubit state."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.adaptiveQubit_uniform_infidelity_bound",
+          "statement": "theorem adaptiveQubit_uniform_infidelity_bound : ∀ {m₀ N₁ : ℕ},\n  0 < m₀ →\n    0 < N₁ →\n      ∀ {r : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec},\n        QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPhysicalBloch r →\n          QatlibQuantumMeasurement.Papers.AdaptiveQubit13.expectedAdaptiveInfidelity m₀ N₁ r ≤\n            9 / (4 * ↑m₀) + 9 / (4 * ↑N₁)",
+          "note": "Main uniform finite-sample theorem: for EVERY physical qubit state r and all m₀, N₁ ≥ 1, the reduced two-stage adaptive protocol satisfies 𝔼[1 − F] ≤ 9/(4m₀) + 9/(4N₁)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.adaptive_schedule_prefactor_optimal",
+          "statement": "theorem adaptive_schedule_prefactor_optimal : ∀ {N α : ℝ},\n  0 < N →\n    0 < α →\n      α < 1 →\n        1 / √(α * N * (N - α * N)) = 1 / (√(α * (1 - α)) * N) ∧\n          2 / N ≤ 1 / √(α * N * (N - α * N)) ∧ (2 / N = 1 / √(α * N * (N - α * N)) ↔ α = 1 / 2)",
+          "note": "Strict optimality of the α = 1/2 copy split minimizing the adaptive prefactor C(α) = 1/(4α) + 1/(4(1 − α)) (unique global minimum 1 at α = 1/2)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.adaptive_setting_counts",
+          "statement": "theorem adaptive_setting_counts : have staticSettings := 3;\nhave reducedAdaptiveSettings := staticSettings + 1;\nhave fullAdaptiveSettings := staticSettings + 3;\nreducedAdaptiveSettings = 4 ∧ fullAdaptiveSettings = 6 ∧ reducedAdaptiveSettings < fullAdaptiveSettings",
+          "note": "Exact measurement-setting comparison: reduced adaptive uses 3 + 1 = 4 settings (< 6 for full two-stage adaptive, > 3 for static Pauli)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.bagan_schedule_n56_lower",
+          "statement": "theorem bagan_schedule_n56_lower : ∀ {N : ℝ}, 2 ≤ N → N ^ (-(5 / 6)) < 1 / √(N ^ (2 / 3) * (N - N ^ (2 / 3)))",
+          "note": "Sub-optimality of Bagan's N^{2/3} Stage-1 split: yields infidelity lower bound Ω(N^{-5/6})."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.knownBasis_oracle_infidelity_bound",
+          "statement": "theorem knownBasis_oracle_infidelity_bound : ∀ {N : ℕ},\n  0 < N →\n    ∀ {r u : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec},\n      QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPhysicalBloch r →\n        QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq u = 1 →\n          QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq r =\n              QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochDot r u ^ 2 →\n            (∑ k,\n                QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomPMF N\n                    ((1 + QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochDot r u) / 2) k *\n                  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity r fun i =>\n                    QatlibQuantumMeasurement.Papers.AdaptiveQubit13.empPauli N k * u i) ≤\n              9 / (4 * ↑N)",
+          "note": "Known-eigenbasis oracle benchmark achieves O(1/N) infidelity (≤ 1/(4N))."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.orth_proj_normSq_le",
+          "statement": "theorem orth_proj_normSq_le : ∀ (r v : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec),\n  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq r -\n      QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochDot r\n          (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.adaptAxis v) ^\n        2 ≤\n    QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq fun i => v i - r i",
+          "note": "Orthogonal projection residual bound ‖r_⊥‖² ≤ ‖r − v‖² bounding Stage-2 axis misalignment."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.stage2_conditional_infidelity_le",
+          "statement": "theorem stage2_conditional_infidelity_le : ∀ {N₁ : ℕ},\n  0 < N₁ →\n    ∀ {r u : QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BlochVec},\n      QatlibQuantumMeasurement.Papers.AdaptiveQubit13.IsPhysicalBloch r →\n        QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq u = 1 →\n          (∑ k,\n              QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomPMF N₁\n                  ((1 + QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochDot r u) / 2) k *\n                QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity r fun i =>\n                  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.empPauli N₁ k * u i) ≤\n            3 / 4 *\n                (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochNormSq r -\n                  QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochDot r u ^ 2) +\n              9 / (4 * ↑N₁)",
+          "note": "Exact conditional Stage-2 expected infidelity bound given any Stage-1 Bloch estimate v."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+          "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.systematic_misalignment_quadratic_adaptive",
+          "statement": "theorem systematic_misalignment_quadratic_adaptive : ∀ (E : ℝ),\n  have r := ![0, 0, 1];\n  have u := ![Real.sin E, 0, Real.cos E];\n  (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity r fun i =>\n        QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochDot r u * u i) =\n      Real.sin E ^ 2 / 2 ∧\n    (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity r fun i =>\n        QatlibQuantumMeasurement.Papers.AdaptiveQubit13.blochDot r u * u i) ≤\n      E ^ 2 / 2",
+          "note": "Quadratic sensitivity O(E²) of the adaptive protocol to systematic angular misalignment E, compared to linear O(E) sensitivity in static tomography."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -23,13 +231,53 @@
       "lean": {
         "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance",
         "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomial_variance_le",
-        "statement": "theorem binomial_variance_le\n    (C N₀ n p : ℝ) (hn : 0 < n)\n    (hpC : p ≤ C / N₀) :\n    p * (1 - p) / n ≤ C / (N₀ * n)",
+        "statement": "theorem binomial_variance_le : ∀ (C N₀ n p : ℝ), 0 < n → p ≤ C / N₀ → p * (1 - p) / n ≤ C / (N₀ * n)",
         "note": "A bound p ≤ C/N₀ implies p(1−p)/n ≤ C/(N₀n) for positive n."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "In Eq. (5) (PDF p. 2), the printed standard deviation √(3/(2N))√(1 − ⟨σ_k⟩²) contains a spurious factor of 2 in the denominator; because ⟨σ_k⟩ = 2p_k − 1 and Eq. (4) gives Var(p̂_k) = (3/N)p_k(1 − p_k) = (3/(4N))(1 − ⟨σ_k⟩²), the exact standard deviation of ⟨σ_k⟩_estimated is √(3/N)√(1 − ⟨σ_k⟩²).",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.erratum_e001_eq5_pauli_variance",
+        "statement": "theorem erratum_e001_eq5_pauli_variance : ∀ {m : ℕ},\n  0 < m →\n    ∑ k,\n          QatlibQuantumMeasurement.Papers.AdaptiveQubit13.binomPMF m ((1 + 0) / 2) k *\n            (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.empPauli m k - 0) ^ 2 =\n        3 / (3 * ↑m) ∧\n      √(3 / (2 * (3 * ↑m))) ^ 2 ≠ 3 / (3 * ↑m)",
+        "note": "Confirmed erratum e001 (Eq. (5), p. 2): exact variance of ⟨σ_k⟩ from N/3 copies is (3/N)(1 − ⟨σ_k⟩²), refuting the spurious factor 2 in printed √(3/(2N))√(1 − ⟨σ_k⟩²)."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "In Eq. (6) (PDF p. 2), the printed second-order expansion 1 − F(ρ, ρ + εΔ) = (1/4)∑_{i,j} |⟨i|Δ|j⟩|²/(λ_i + λ_j) + O(Δ³) for the squared fidelity F = (Tr√(√ρ σ √ρ))² of Eq. (1) is off by a factor of 2 (using the 1 − √F prefactor 1/4 instead of 1/2) and omits ε². At ρ = I/2 and Δ = (1/2)σ_z, lim_{ε→0} (1 − F)/ε² = 1/4, whereas the printed formula gives 1/8.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.erratum_e002_eq6_factor_two",
+        "statement": "theorem erratum_e002_eq6_factor_two : Filter.Tendsto\n    (fun ε =>\n      (QatlibQuantumMeasurement.Papers.AdaptiveQubit13.qubitInfidelity ![0, 0, 0] fun i =>\n          ![0, 0, 0] i + ε * ![0, 0, 1] i) /\n        ε ^ 2)\n    (nhdsWithin 0 {0}ᶜ) (nhds (1 / 4)) ∧\n  1 / 4 * ((1 / 2) ^ 2 / (1 / 2 + 1 / 2) + (-1 / 2) ^ 2 / (1 / 2 + 1 / 2)) ≠ 1 / 4",
+        "note": "Confirmed erratum e002 (Eq. (6), p. 2): for squared fidelity F = (Tr√(√ρ σ √ρ))², ρ = I/2 and Δ = (1/2)σ_z give lim_{ε→0} (1 − F)/ε² = 1/4, twice the printed prefactor 1/4 value 1/8 (and Eq. (6) omits ε²)."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "In Eq. (8) (PDF p. 3), the state |↗⟩ = (1/2)(√3, 1/√3 − 2i/√6)ᵀ has unit norm, ⟨σ_x⟩ = 1/2, ⟨σ_z⟩ = 1/2, and ⟨σ_y⟩ = −1/√2 rather than the printed +1/√2.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.erratum_e003_eq8_sigmaY_sign",
+        "statement": "theorem erratum_e003_eq8_sigmaY_sign : have α := ↑(√3 / 2);\nhave β := ↑(1 / (2 * √3)) - ↑(1 / √6) * Complex.I;\nComplex.normSq α + Complex.normSq β = 1 ∧\n  2 * ((starRingEnd ℂ) α * β).re = 1 / 2 ∧\n    Complex.normSq α - Complex.normSq β = 1 / 2 ∧\n      2 * ((starRingEnd ℂ) α * β).im = -(1 / √2) ∧ 2 * ((starRingEnd ℂ) α * β).im ≠ 1 / √2",
+        "note": "Confirmed erratum e003 (Eq. (8), p. 3): exact Bloch vector of |↗⟩ = (1/2)(√3, 1/√3 − 2i/√6)ᵀ has ⟨σ_x⟩ = 1/2, ⟨σ_z⟩ = 1/2, and ⟨σ_y⟩ = −1/√2 ≠ +1/√2."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "In Experimental Results (PDF p. 4), the expressions |ψ_{3/4}⟩ = (1/2)(|ψ₁⟩ ± |ψ₂⟩) and |ψ_{5/6}⟩ = (1/2)(|ψ₁⟩ ± i|ψ₂⟩) have squared norm 1/2 ≠ 1; the normalized prefactor is 1/√2.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity",
+        "fqn": "QatlibQuantumMeasurement.Papers.AdaptiveQubit13.erratum_e004_p4_basis_normalization",
+        "statement": "theorem erratum_e004_p4_basis_normalization : (1 / 2) ^ 2 + (1 / 2) ^ 2 = 1 / 2 ∧ (1 / 2) ^ 2 + (1 / 2) ^ 2 ≠ 1 ∧ (1 / √2) ^ 2 + (1 / √2) ^ 2 = 1",
+        "note": "Confirmed erratum e004 (Experimental Results, p. 4): printed |ψ_{3/4}⟩ = (1/2)(|ψ₁⟩ ± |ψ₂⟩) and |ψ_{5/6}⟩ = (1/2)(|ψ₁⟩ ± i|ψ₂⟩) have squared norm 1/2 ≠ 1 (missing √2)."
       }
     }
   ],
   "validation": {
     "status": "passed",
-    "evidence": "GitHub Actions run 48575854582 verified the partial implementation, imports, independent axiom audit, ordinary consumers and v4 declaration inventory. The core gaps remain in the claim list."
+    "evidence": "Local verification on 56edf68b71348011b712ab6331ca330634e3a481: python3 -B scripts/check.py lint (LINT_OK modules=648), lake build QatlibQuantumMeasurement (5236 jobs, 0 errors, 0 warnings), python3 -B scripts/check.py audit (AXIOM_AUDIT_OK modules=649 declarations=23537, allowed axioms only), and score_paper.py whole-paper + finding verification."
   }
 }

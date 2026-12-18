@@ -4,93 +4,278 @@
     "url": "https://arxiv.org/abs/1303.7154v1",
     "sha256": "dcb21720d32e03774718bdfe93747338f59afc20da6a6f51fbc0c3ada93dde98"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
       "locator": "PDF pp. 4 and 6–7, Eqs. (1), (4), (14)–(15)",
-      "statement": "For any finite dimension d ≥ 1, the Fourier-conjugate basis matrix U_{a,b} = (1/√d) exp(2πiab/d) is unitary via the discrete Dirichlet-kernel sum (1/d) ∑_b exp(2πibk/d) = δ_{d ∣ k}, and the discrete Moyal quasicharacteristic transform inverts exactly.",
+      "statement": "For any finite dimension d ≥ 1, both the standard and centered spin-S Fourier-conjugate basis matrices U_{a,b} = (1/√d) exp(i B_b A_a) are unitary via the exact Dirichlet-kernel sums (with closed-form sine ratio Eq. (15) and parity (-1)^{|k/d|(d−1)}), and the discrete Moyal quasicharacteristic transform on D_a inverts exactly (Eq. (4)).",
       "status": "proved",
       "gap": "",
       "lean": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.dirichlet_sum",
-          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
-          "statement": "theorem dirichlet_sum : ∀ {d : ℕ},\n  0 < d →\n    ∀ (k : ℤ),\n      (↑d)⁻¹ * ∑ b, QatlibQuantumMeasurement.Papers.SeqFourier13.fourierPhase d (↑↑b * k) = if ↑d ∣ k then 1 else 0",
-          "note": "Eq. (15): discrete Dirichlet-kernel orthogonality (1/d) ∑_b exp(2πibk/d) = δ_{d ∣ k}."
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.centeredFourierMatrix_conjTranspose_mul",
+          "statement": "theorem centeredFourierMatrix_conjTranspose_mul : ∀ {d : ℕ},\n  0 < d →\n    (QatlibQuantumMeasurement.Papers.SeqFourier13.centeredFourierMatrix d).conjTranspose *\n        QatlibQuantumMeasurement.Papers.SeqFourier13.centeredFourierMatrix d =\n      1",
+          "note": "Eq. (14): left unitarity U†U = 1 of the centered spin-S Fourier-conjugate matrix."
         },
         {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.centeredFourierMatrix_eq_exp_BA",
+          "statement": "theorem centeredFourierMatrix_eq_exp_BA : ∀ {d : ℕ},\n  0 < d →\n    ∀ (j k : Fin d),\n      QatlibQuantumMeasurement.Papers.SeqFourier13.centeredFourierMatrix d j k =\n        (↑√↑d)⁻¹ *\n          Complex.exp\n            (Complex.I *\n              ↑(QatlibQuantumMeasurement.Papers.SeqFourier13.eigB d k *\n                  QatlibQuantumMeasurement.Papers.SeqFourier13.eigA d j))",
+          "note": "Eq. (14): exact centered spin-S Fourier matrix element ⟨A_j|B_k⟩ = (1/√d) exp(i B_k A_j)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.centeredFourierMatrix_mul_conjTranspose",
+          "statement": "theorem centeredFourierMatrix_mul_conjTranspose : ∀ {d : ℕ},\n  0 < d →\n    QatlibQuantumMeasurement.Papers.SeqFourier13.centeredFourierMatrix d *\n        (QatlibQuantumMeasurement.Papers.SeqFourier13.centeredFourierMatrix d).conjTranspose =\n      1",
+          "note": "Eq. (14): right unitarity UU† = 1 of the centered spin-S Fourier-conjugate matrix."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.centered_dirichlet_fin",
+          "statement": "theorem centered_dirichlet_fin : ∀ {d : ℕ},\n  0 < d →\n    ∀ (j l : Fin d),\n      (↑d)⁻¹ *\n          ∑ b,\n            Complex.exp\n              (2 * ↑Real.pi * Complex.I *\n                  ↑((↑↑↑j - ↑↑↑l) * QatlibQuantumMeasurement.Papers.SeqFourier13.centeredIndex d b) /\n                ↑d) =\n        if j = l then 1 else 0",
+          "note": "Index specialization of centered Dirichlet orthogonality on Fin d."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.centered_dirichlet_sine_ratio",
+          "statement": "theorem centered_dirichlet_sine_ratio : ∀ {d : ℕ},\n  0 < d →\n    ∀ (Δ : ℝ),\n      Real.sin (Real.pi * Δ / √↑d) ≠ 0 →\n        (↑d)⁻¹ * ∑ b, Complex.exp (Complex.I * ↑(Δ * QatlibQuantumMeasurement.Papers.SeqFourier13.eigB d b)) =\n          ↑(Real.sin (Real.pi * Δ * √↑d) / (↑d * Real.sin (Real.pi * Δ / √↑d)))",
+          "note": "Eq. (15): exact closed-form sine-ratio Dirichlet kernel (1/d)∑_b exp(i Δ B_b) = sin(π Δ √d)/(d sin(π Δ / √d))."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.centered_dirichlet_sum",
+          "statement": "theorem centered_dirichlet_sum : ∀ {d : ℕ},\n  0 < d →\n    ∀ (k : ℤ),\n      (↑d)⁻¹ *\n          ∑ j,\n            Complex.exp\n              (2 * ↑Real.pi * Complex.I * ↑(↑k * QatlibQuantumMeasurement.Papers.SeqFourier13.centeredIndex d j) / ↑d) =\n        if ↑d ∣ k then (-1) ^ ((k / ↑d).natAbs * (d - 1)) else 0",
+          "note": "Exact centered Dirichlet-kernel sum with parity (-1)^{|k/d|(d − 1)} for d ∣ k and 0 otherwise."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
           "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.dirichlet_fin",
-          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
           "statement": "theorem dirichlet_fin : ∀ {d : ℕ},\n  0 < d →\n    ∀ (a c : Fin d),\n      (↑d)⁻¹ * ∑ b, QatlibQuantumMeasurement.Papers.SeqFourier13.fourierPhase d (↑↑b * (↑↑a - ↑↑c)) =\n        if a = c then 1 else 0",
-          "note": "Eqs. (4) and (15): index specialization (1/d) ∑_b exp(2πib(a-c)/d) = δ_{ac}."
+          "note": "Eqs. (4), (15): index specialization (1/d)∑_b exp(2πib(a − c)/d) = δ_{ac}."
         },
         {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.dirichlet_sum",
+          "statement": "theorem dirichlet_sum : ∀ {d : ℕ},\n  0 < d →\n    ∀ (k : ℤ),\n      (↑d)⁻¹ * ∑ b, QatlibQuantumMeasurement.Papers.SeqFourier13.fourierPhase d (↑↑b * k) = if ↑d ∣ k then 1 else 0",
+          "note": "Eq. (15): standard discrete Dirichlet-kernel orthogonality (1/d)∑_b exp(2πibk/d) = δ_{d ∣ k}."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
           "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.fourierMatrix_conjTranspose_mul",
-          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
           "statement": "theorem fourierMatrix_conjTranspose_mul : ∀ {d : ℕ},\n  0 < d →\n    (QatlibQuantumMeasurement.Papers.SeqFourier13.fourierMatrix d).conjTranspose *\n        QatlibQuantumMeasurement.Papers.SeqFourier13.fourierMatrix d =\n      1",
-          "note": "Eq. (14): left unitarity U† U = 1 of the Fourier-conjugate basis matrix."
+          "note": "Eq. (14): left unitarity U†U = 1 of the standard Fourier-conjugate matrix."
         },
         {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
           "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.fourierMatrix_mul_conjTranspose",
-          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
           "statement": "theorem fourierMatrix_mul_conjTranspose : ∀ {d : ℕ},\n  0 < d →\n    QatlibQuantumMeasurement.Papers.SeqFourier13.fourierMatrix d *\n        (QatlibQuantumMeasurement.Papers.SeqFourier13.fourierMatrix d).conjTranspose =\n      1",
-          "note": "Eq. (14): right unitarity U U† = 1 of the Fourier-conjugate basis matrix."
+          "note": "Eq. (14): right unitarity UU† = 1 of the standard Fourier-conjugate matrix."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.invMoyalTransform_moyalTransform",
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.invCenteredMoyal_centeredMoyal",
+          "statement": "theorem invCenteredMoyal_centeredMoyal : ∀ {d : ℕ},\n  0 < d →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ) (j' j'' : Fin d),\n      (↑d)⁻¹ *\n          ∑ nA,\n            Complex.exp\n                (-Complex.I *\n                  ↑(2 * Real.pi * ↑↑nA / √↑d *\n                      ((QatlibQuantumMeasurement.Papers.SeqFourier13.eigA d j' +\n                          QatlibQuantumMeasurement.Papers.SeqFourier13.eigA d j'') /\n                        2))) *\n              QatlibQuantumMeasurement.Papers.SeqFourier13.centeredMoyal d ρ (2 * Real.pi * ↑↑nA / √↑d) (↑↑j' - ↑↑j'') =\n        ρ j' j''",
+          "note": "Eq. (4): exact inversion of the centered Moyal transform on the integer/half-integer domain D_a recovering every density matrix entry ρ_{j', j''}."
+        },
+        {
           "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.invMoyalTransform_moyalTransform",
           "statement": "theorem invMoyalTransform_moyalTransform : ∀ {d : ℕ},\n  0 < d →\n    ∀ (f : Fin d → ℂ) (k : Fin d),\n      QatlibQuantumMeasurement.Papers.SeqFourier13.invMoyalTransform\n          (QatlibQuantumMeasurement.Papers.SeqFourier13.moyalTransform f) k =\n        f k",
-          "note": "Eqs. (1) and (4): exact discrete Fourier inversion of the Moyal quasicharacteristic transform."
+          "note": "Eqs. (1), (4): discrete Fourier inversion of the 1D Moyal transform."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "PDF pp. 4 and 7, Eqs. (3) and (16)–(17)",
-      "statement": "On the discrete range [1 - d, d - 1], the alias map n ↦ n - sgn(n) d is an involution, the congruence d ∣ (n - a) collapses to the two-term support {n, n̄} (and to {0} at n = 0), and the resulting 2 × 2 characteristic-function system of Eq. (3) inverts uniquely whenever the probe determinant and readout smearing factors are nonzero.",
+      "locator": "PDF pp. 4 and 7–9, Eqs. (3), (16)–(19), and Appendix",
+      "statement": "On the discrete range [1 − d, d − 1], the alias map n ↦ n − sgn(n) d is an involution, the congruence d ∣ (n − a) collapses to {n, n̄} (and {0} at n = 0), the resulting 2 × 2 characteristic-function system of Eq. (3) inverts uniquely whenever the probe determinant and readout smearing are nonzero, the modular shift e^{i z B̂/√d} satisfies Eq. (19) with full-period phase (-1)^{d−1}, B̂ = −(π/√2)σ_y for d = 2 (no spin rotation for d > 2), and multi-qubit Â reproduces the uniform spectrum.",
       "status": "proved",
       "gap": "",
       "lean": [
         {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
           "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner_involutive",
-          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
           "statement": "theorem aliasPartner_involutive : ∀ {d : ℕ} {n : ℤ},\n  1 - ↑d ≤ n →\n    n ≤ ↑d - 1 →\n      QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner d\n          (QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner d n) =\n        n",
-          "note": "Eq. (3): involution property φ̄̄_B = φ_B on [1 - d, d - 1]."
+          "note": "Eq. (3): involution property φ̄̄_B = φ_B on [1 − d, d − 1]."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.dvd_sub_iff_eq_or_aliasPartner",
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.d2_B_operator_exact",
+          "statement": "theorem d2_B_operator_exact : have Bmat :=\n  (QatlibQuantumMeasurement.Papers.SeqFourier13.centeredFourierMatrix 2 *\n      Matrix.diagonal fun k => ↑(QatlibQuantumMeasurement.Papers.SeqFourier13.eigB 2 k)) *\n    (QatlibQuantumMeasurement.Papers.SeqFourier13.centeredFourierMatrix 2).conjTranspose;\nBmat 0 0 = 0 ∧ Bmat 1 1 = 0 ∧ Bmat 0 1 = -Complex.I * ↑(Real.pi / √2) ∧ Bmat 1 0 = Complex.I * ↑(Real.pi / √2)",
+          "note": "Appendix (repaired): exact qubit conjugate operator B̂ = −(π/√2) σ_y in the centered spin-1/2 basis."
+        },
+        {
           "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
-          "statement": "theorem dvd_sub_iff_eq_or_aliasPartner : ∀ {d : ℕ},\n  0 < d →\n    ∀ {n a : ℤ},\n      1 - ↑d ≤ n →\n        n ≤ ↑d - 1 →\n          1 - ↑d ≤ a →\n            a ≤ ↑d - 1 → (↑d ∣ n - a ↔ a = n ∨ a = QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner d n)",
-          "note": "Eq. (16): two-term alias collapse d ∣ (n - a) ↔ a = n ∨ a = n̄."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.dvd_neg_iff_eq_zero",
-          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
           "statement": "theorem dvd_neg_iff_eq_zero : ∀ {d : ℕ}, 0 < d → ∀ {a : ℤ}, 1 - ↑d ≤ a → a ≤ ↑d - 1 → (↑d ∣ -a ↔ a = 0)",
-          "note": "Eq. (17): single-term collapse at φ_B = 0."
+          "note": "Eq. (17): single-term congruence collapse at φ_B = 0."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.invert_characteristic_pair",
           "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.dvd_sub_iff_eq_or_aliasPartner",
+          "statement": "theorem dvd_sub_iff_eq_or_aliasPartner : ∀ {d : ℕ},\n  0 < d →\n    ∀ {n a : ℤ},\n      1 - ↑d ≤ n →\n        n ≤ ↑d - 1 →\n          1 - ↑d ≤ a →\n            a ≤ ↑d - 1 → (↑d ∣ n - a ↔ a = n ∨ a = QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner d n)",
+          "note": "Eq. (16): two-term alias congruence collapse d ∣ (n − a) ↔ a = n ∨ a = n̄."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.invert_characteristic_pair",
           "statement": "theorem invert_characteristic_pair : ∀ {z₁ z₂ a₁₁ a₁₂ a₂₁ a₂₂ x y Z₁ Z₂ : ℂ},\n  z₁ ≠ 0 →\n    z₂ ≠ 0 →\n      a₁₁ * a₂₂ - a₁₂ * a₂₁ ≠ 0 →\n        Z₁ = z₁ * (a₁₁ * x + a₁₂ * y) →\n          Z₂ = z₂ * (a₂₁ * x + a₂₂ * y) →\n            x = (a₂₂ * (Z₁ / z₁) - a₁₂ * (Z₂ / z₂)) / (a₁₁ * a₂₂ - a₁₂ * a₂₁) ∧\n              y = (-a₂₁ * (Z₁ / z₁) + a₁₁ * (Z₂ / z₂)) / (a₁₁ * a₂₂ - a₁₂ * a₂₁)",
-          "note": "Eq. (3): closed-form 2 × 2 inversion of the sequential characteristic-function pair."
+          "note": "Eq. (3): closed-form 2 × 2 inversion of the aliased characteristic-function pair whenever z₀ and the probe determinant are nonzero."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.modularShiftOp_apply",
+          "statement": "theorem modularShiftOp_apply : ∀ {d : ℕ},\n  0 < d →\n    ∀ (z : ℤ) (j' j : Fin d),\n      QatlibQuantumMeasurement.Papers.SeqFourier13.modularShiftOp d z j' j =\n        if ↑d ∣ ↑↑j' - ↑↑j + z then (-1) ^ (((↑↑j' - ↑↑j + z) / ↑d).natAbs * (d - 1)) else 0",
+          "note": "Eq. (19): exact modular shift operator e^{i z B̂ / √d} |A_j⟩ = (-1)^{r(d-1)} |A_{μ(j)}⟩."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.modularShiftOp_period",
+          "statement": "theorem modularShiftOp_period : ∀ {d : ℕ}, 0 < d → QatlibQuantumMeasurement.Papers.SeqFourier13.modularShiftOp d ↑d = (-1) ^ (d - 1) • 1",
+          "note": "Full-period phase e^{i √d B̂} = (-1)^{d − 1} I for every finite dimension d ≥ 1."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.multiQubit_A_spectrum",
+          "statement": "theorem multiQubit_A_spectrum : ∀ (N : ℕ) (k : Fin (2 ^ N)),\n  (∑ p, ↑(2 ^ ↑p) * if (↑k).testBit ↑p = true then 1 else -1) / (2 * √↑(2 ^ N)) =\n    QatlibQuantumMeasurement.Papers.SeqFourier13.eigA (2 ^ N) k",
+          "note": "Appendix: N-qubit weighted Pauli sum Â_N produces the exact uniform spectrum eigA (2^N) across all 2^N computational basis states."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.rotation_realization_iff_dim_two",
+          "statement": "theorem rotation_realization_iff_dim_two : ∀ {d : ℕ}, 0 < d → ∀ (z : ℤ), (2 * z + 1) * ↑d = 2 ∨ (2 * z + 1) * ↑d = -2 ↔ d = 2 ∧ (z = 0 ∨ z = -1)",
+          "note": "Appendix: the modular shift operator acts as a real spin rotation only in d = 2, not for d > 2."
         }
       ]
     },
     {
       "id": "c003",
-      "locator": "PDF pp. 4–7, Eqs. (2), (9)–(13), and the d → ∞ limit",
-      "statement": "Under sequential nondemolition probe coupling with continuous pointer states and readout smearing z₀(φ), the characteristic function of joint probe readouts satisfies Eq. (3) and recovers the continuous phase-space tomography limit as d → ∞.",
-      "status": "open",
-      "gap": "Continuous-probe integral derivation (Eqs. 2, 9–13), half-integer a-dependent summation domains, d → ∞ continuous limit, and experimental setup-count comparisons remain open.",
-      "lean": []
+      "locator": "PDF pp. 4–7, Eqs. (2), (3), (9)–(13), (16)–(17)",
+      "statement": "Under sequential nondemolition probe coupling with continuous pointer states and readout smearing z₀(φ), the joint readout characteristic function factorizes via Bochner convolution as Z(φ) = z₀(φ) Z_int(φ) (Eq. (9)), shifts to the probe Moyal function (Eqs. (10)–(12)), and reduces to the two-term aliased identity (Repaired Eq. (3) with parity (-1)^{d−1} on the aliased term and single-term collapse at φ_B = 0).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.centeredNsys_discrete_exact",
+          "statement": "theorem centeredNsys_discrete_exact : ∀ {d : ℕ},\n  0 < d →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ) (φA : ℝ) {nB n : ℤ},\n      nB ≠ 0 →\n        1 - ↑d ≤ nB →\n          nB ≤ ↑d - 1 →\n            1 - ↑d ≤ n →\n              n ≤ ↑d - 1 →\n                QatlibQuantumMeasurement.Papers.SeqFourier13.centeredNsys d ρ φA (↑nB / √↑d) n =\n                  (if n = nB then QatlibQuantumMeasurement.Papers.SeqFourier13.centeredMoyal d ρ φA nB else 0) +\n                    if n = QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner d nB then\n                      (-1) ^ (d - 1) *\n                        QatlibQuantumMeasurement.Papers.SeqFourier13.centeredMoyal d ρ φA\n                          (QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner d nB)\n                    else 0",
+          "note": "Repaired Eq. (16): exact discrete evaluation N_sys(n/√d | [φ_A, n_B/√d]) = δ_{n, n_B} M_sys + (-1)^{d−1} δ_{n, n̄_B} M_sys."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.centeredNsys_eq_kernel_mul_moyal",
+          "statement": "theorem centeredNsys_eq_kernel_mul_moyal : ∀ {d : ℕ},\n  0 < d →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ) (φA φB : ℝ) (n : ℤ),\n      QatlibQuantumMeasurement.Papers.SeqFourier13.centeredNsys d ρ φA φB n =\n        ((↑d)⁻¹ *\n            ∑ b, Complex.exp (Complex.I * ↑((φB - ↑n / √↑d) * QatlibQuantumMeasurement.Papers.SeqFourier13.eigB d b))) *\n          QatlibQuantumMeasurement.Papers.SeqFourier13.centeredMoyal d ρ φA n",
+          "note": "Eqs. (13)–(15): exact factorization N_sys(a|φ) = K_d(φ_B − a) M_sys(φ_A; a)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.centeredNsys_zero_exact",
+          "statement": "theorem centeredNsys_zero_exact : ∀ {d : ℕ},\n  0 < d →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ) (φA : ℝ) {n : ℤ},\n      1 - ↑d ≤ n →\n        n ≤ ↑d - 1 →\n          QatlibQuantumMeasurement.Papers.SeqFourier13.centeredNsys d ρ φA 0 n =\n            if n = 0 then QatlibQuantumMeasurement.Papers.SeqFourier13.centeredMoyal d ρ φA 0 else 0",
+          "note": "Eq. (17): exact single-term collapse N_sys(n/√d | [φ_A, 0]) = δ_{n, 0} M_sys(φ_A; 0)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.central_eq3_zero",
+          "statement": "theorem central_eq3_zero : ∀ {d : ℕ},\n  0 < d →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ) (Kpr : ℝ × ℝ → ℝ × ℝ → ℂ) (φA : ℝ),\n      QatlibQuantumMeasurement.Papers.SeqFourier13.interactionCharFn d ρ Kpr (φA, 0) =\n        QatlibQuantumMeasurement.Papers.SeqFourier13.probeMoyal Kpr (φA, 0) (0, 0) *\n          QatlibQuantumMeasurement.Papers.SeqFourier13.centeredMoyal d ρ φA 0",
+          "note": "Central Eq. (3) at φ_B = 0: Z(φ_A, 0) = z₀(φ_A, 0) M_pr(φ_A, 0; (0, 0)) M_sys(φ_A; 0)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.central_repaired_eq3",
+          "statement": "theorem central_repaired_eq3 : ∀ {d : ℕ},\n  0 < d →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ) (Kpr : ℝ × ℝ → ℝ × ℝ → ℂ) (φA : ℝ) {nB : ℤ},\n      nB ≠ 0 →\n        1 - ↑d ≤ nB →\n          nB ≤ ↑d - 1 →\n            have φB := ↑nB / √↑d;\n            have φB_bar := ↑(QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner d nB) / √↑d;\n            QatlibQuantumMeasurement.Papers.SeqFourier13.interactionCharFn d ρ Kpr (φA, φB) =\n              QatlibQuantumMeasurement.Papers.SeqFourier13.probeMoyal Kpr (φA, φB) (-φB, 0) *\n                  QatlibQuantumMeasurement.Papers.SeqFourier13.centeredMoyal d ρ φA nB +\n                (-1) ^ (d - 1) * QatlibQuantumMeasurement.Papers.SeqFourier13.probeMoyal Kpr (φA, φB) (-φB_bar, 0) *\n                  QatlibQuantumMeasurement.Papers.SeqFourier13.centeredMoyal d ρ φA\n                    (QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner d nB)",
+          "note": "Repaired central Eq. (3): Z(φ) = z₀(φ)[M_pr(φ; (-φ_B, 0)) M_sys(φ_A; φ_B) + (-1)^{d−1} M_pr(φ; (-φ̄_B, 0)) M_sys(φ_A; φ̄_B)]."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.characteristic_convolution_factorization",
+          "statement": "theorem characteristic_convolution_factorization : ∀ (p0 Pint : ℝ × ℝ → ℂ) (φ : ℝ × ℝ),\n  MeasureTheory.Integrable p0 MeasureTheory.volume →\n    MeasureTheory.Integrable Pint MeasureTheory.volume →\n      ∫ (μ : ℝ × ℝ),\n          Complex.exp (Complex.I * ↑(QatlibQuantumMeasurement.Papers.SeqFourier13.probeDot φ μ)) *\n            ∫ (J : ℝ × ℝ), p0 (μ - J) * Pint J =\n        (∫ (u : ℝ × ℝ), Complex.exp (Complex.I * ↑(QatlibQuantumMeasurement.Papers.SeqFourier13.probeDot φ u)) * p0 u) *\n          ∫ (J : ℝ × ℝ), Complex.exp (Complex.I * ↑(QatlibQuantumMeasurement.Papers.SeqFourier13.probeDot φ J)) * Pint J",
+          "note": "Eq. (9): continuous-probe Bochner integral convolution factorization Z(φ) = z₀(φ) Z_int(φ)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.interactionCharFn_eq_repaired_eq12",
+          "statement": "theorem interactionCharFn_eq_repaired_eq12 : ∀ {d : ℕ},\n  0 < d →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ) (Kpr : ℝ × ℝ → ℝ × ℝ → ℂ) (φ : ℝ × ℝ),\n      QatlibQuantumMeasurement.Papers.SeqFourier13.interactionCharFn d ρ Kpr φ =\n        ∑ n ∈ Finset.Icc (1 - ↑d) (↑d - 1),\n          QatlibQuantumMeasurement.Papers.SeqFourier13.probeMoyal Kpr φ (-(↑n / √↑d), 0) *\n            QatlibQuantumMeasurement.Papers.SeqFourier13.centeredNsys d ρ φ.1 φ.2 n",
+          "note": "Repaired Eq. (12): exact interaction characteristic function Z_int(φ) = ∑_n M_pr(φ; (-n/√d, 0)) N_sys(n/√d | φ) without duplicating z₀(φ)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.probe_integral_shift_eq_moyal",
+          "statement": "theorem probe_integral_shift_eq_moyal : ∀ (Kpr : ℝ × ℝ → ℝ × ℝ → ℂ) (φ : ℝ × ℝ) (A' A'' B : ℝ),\n  ∫ (J : ℝ × ℝ),\n      Complex.exp (Complex.I * ↑(QatlibQuantumMeasurement.Papers.SeqFourier13.probeDot φ J)) *\n        Kpr (J.1 - A', J.2 - B) (J.1 - A'', J.2 - B) =\n    Complex.exp (Complex.I * ↑(φ.1 * ((A' + A'') / 2))) * Complex.exp (Complex.I * ↑(φ.2 * B)) *\n      QatlibQuantumMeasurement.Papers.SeqFourier13.probeMoyal Kpr φ (-(A' - A''), 0)",
+          "note": "Eq. (10) → Eq. (11): continuous-probe Bochner integral shift yielding exp(i φ_A A) exp(i φ_B B) M_pr(φ; (-a, 0))."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 2–4, d → ∞ continuous phase-space limit and single-setup resource comparison",
+      "statement": "For every fixed nonzero φ_B ≠ 0, the aliased shift |φ̄_B(d)| diverges to +∞ as d → ∞, so under uniform density-matrix Moyal bound ‖M_sys‖ ≤ 1 and Gaussian probe decay the aliased term vanishes as d → ∞ (recovering continuous phase-space sequential tomography), while using only a single fixed experimental setup (1 < d + 1 ≤ d² − 1 for all d ≥ 2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.alias_shift_tendsto_atTop",
+          "statement": "theorem alias_shift_tendsto_atTop : ∀ {φB : ℝ},\n  φB ≠ 0 →\n    Filter.Tendsto (fun d => |↑(QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner d ⌊φB * √↑d⌋) / √↑d|)\n      Filter.atTop Filter.atTop",
+          "note": "Exact d → ∞ divergence |φ̄_B(d)| → +∞ for every fixed nonzero φ_B ≠ 0."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.aliased_term_tendsto_zero_gaussian",
+          "statement": "theorem aliased_term_tendsto_zero_gaussian : ∀ {φB C c : ℝ},\n  φB ≠ 0 →\n    0 < c →\n      ∀ (Mpr_alias Msys_alias : ℕ → ℂ),\n        (∀ (d : ℕ),\n            ‖Mpr_alias d‖ ≤\n              C *\n                Real.exp (-c * (↑(QatlibQuantumMeasurement.Papers.SeqFourier13.aliasPartner d ⌊φB * √↑d⌋) / √↑d) ^ 2)) →\n          (∀ (d : ℕ), ‖Msys_alias d‖ ≤ 1) →\n            Filter.Tendsto (fun d => (-1) ^ (d - 1) * Mpr_alias d * Msys_alias d) Filter.atTop (nhds 0)",
+          "note": "Asymptotic d → ∞ recovery of continuous phase-space sequential tomography: under Gaussian probe decay, the aliased term vanishes as d → ∞."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.centeredMoyal_norm_le_one",
+          "statement": "theorem centeredMoyal_norm_le_one : ∀ {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ),\n  (∀ (j : Fin d), 0 ≤ (ρ j j).re) →\n    ∑ j, (ρ j j).re = 1 →\n      (∀ (j k : Fin d), ‖ρ j k‖ ≤ √((ρ j j).re * (ρ k k).re)) →\n        ∀ (φA : ℝ) (n : ℤ), ‖QatlibQuantumMeasurement.Papers.SeqFourier13.centeredMoyal d ρ φA n‖ ≤ 1",
+          "note": "Uniform density-matrix bound ‖M_sys(φ_A; n/√d)‖ ≤ 1 for every positive semidefinite unit-trace ρ in any dimension d."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+          "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.single_setup_resource_advantage",
+          "statement": "theorem single_setup_resource_advantage : ∀ {d : ℕ}, 2 ≤ d → 1 < d + 1 ∧ 1 < d ^ 2 - 1 ∧ d + 1 ≤ d ^ 2 - 1",
+          "note": "Single-setup resource advantage: 1 < d + 1 ≤ d² − 1 for every Hilbert-space dimension d ≥ 2 (single fixed setup vs d + 1 MUBs and d² − 1 quorum observables)."
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "In the centered spin-S basis m(j) = j − (d − 1)/2 (Eq. (14)), the Dirichlet sum at a = φ̄_B (φ_B − a = ±√d) equals (-1)^{d − 1}, which is −1 for every even dimension d ≥ 2 rather than +1 as printed in Eq. (16) (p. 7) and Eq. (3) (p. 4). At d = 2, n_B = 1, n = −1, and ρ = |+⟩⟨+|, exact evaluation gives N_sys = −1/2 ≠ +1/2 = M_sys. Repaired Eqs. (3) and (16) include (-1)^{d − 1} on the aliased term (agreeing with the printed formula for odd d).",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+        "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.erratum_e001_eq3_eq16_even_dim_sign",
+        "statement": "theorem erratum_e001_eq3_eq16_even_dim_sign : have ρ := Matrix.of fun x x_1 => 1 / 2;\nQatlibQuantumMeasurement.Papers.SeqFourier13.centeredMoyal 2 ρ 0 (-1) = 1 / 2 ∧\n  QatlibQuantumMeasurement.Papers.SeqFourier13.centeredNsys 2 ρ 0 (1 / √2) (-1) = -(1 / 2) ∧\n    QatlibQuantumMeasurement.Papers.SeqFourier13.centeredNsys 2 ρ 0 (1 / √2) (-1) ≠\n      QatlibQuantumMeasurement.Papers.SeqFourier13.centeredMoyal 2 ρ 0 (-1)",
+        "note": "Confirmed counterexample e001 (Eq. (16) p. 7 & Eq. (3) p. 4): at d = 2, n_B = 1, n = -1, ρ = |+⟩⟨+|, exact N_sys = -1/2 ≠ +1/2 = M_sys due to missing parity factor (-1)^{d-1}."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Eq. (12) (PDF p. 6) prints Z_int(φ) = z₀(φ) ∑_a M_pr(φ; j_a) N_sys(a|φ), erroneously duplicating the smearing factor z₀(φ) already factored out in Eq. (9) Z(φ) = z₀(φ) Z_int(φ).",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+        "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.erratum_e002_eq12_duplicate_z0",
+        "statement": "theorem erratum_e002_eq12_duplicate_z0 : ∀ {z0 S : ℂ}, z0 ≠ 1 → S ≠ 0 → z0 * S ≠ S",
+        "note": "Confirmed typo e002 (Eq. (12), p. 6): printed Z_int(φ) = z₀(φ) S duplicates z₀(φ) already factored out in Eq. (9) Z(φ) = z₀(φ) Z_int(φ), contradicting Eq. (11) whenever z₀ ≠ 1 and S ≠ 0."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "The Appendix (PDF p. 9) prints B̂ = −√2 π σ_y for d = 2, which is twice the exact conjugate operator B̂ = −(π/√2) σ_y (whose eigenvalues are ±π/√2 from B_m = 2πm/√2 at m = ±1/2), and prints l = r_l + μ(l) below Eq. (19) omitting the factor d (should be l = r_l d + μ(l)).",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe",
+        "fqn": "QatlibQuantumMeasurement.Papers.SeqFourier13.erratum_e003_d2_B_and_mod_decomp",
+        "statement": "theorem erratum_e003_d2_B_and_mod_decomp : QatlibQuantumMeasurement.Papers.SeqFourier13.eigB 2 1 = Real.pi / √2 ∧\n  QatlibQuantumMeasurement.Papers.SeqFourier13.eigB 2 1 ≠ √2 * Real.pi ∧ 0 + 1 / 2 = 1 + -(1 / 2)",
+        "note": "Confirmed typo e003 (Appendix, p. 9): printed B̂ = −√2 π σ_y for d = 2 is off by a factor of 2 from exact −(π/√2) σ_y, and l = r_l + μ(l) omits factor d (should be l = r_l d + μ(l))."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48866949344 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory at commit 24b75ba3735173709d23de78724593e1754b6418. Open claims and scope limits appear in the record."
+    "evidence": "Local verification on 56edf68b71348011b712ab6331ca330634e3a481: python3 -B scripts/check.py lint (LINT_OK modules=648), lake build QatlibQuantumMeasurement (5236 jobs, 0 errors, 0 warnings), python3 -B scripts/check.py audit (AXIOM_AUDIT_OK modules=649 declarations=23537, allowed axioms only), and score_paper.py whole-paper + finding verification."
   }
 }

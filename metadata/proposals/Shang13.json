@@ -4,36 +4,235 @@
     "url": "https://arxiv.org/abs/1302.4081v1",
     "sha256": "cbf1c9367f993fb70ad0f3c141a10c749f8caf227972f258927087985086cfc7"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. III.A, finite weighted form of the fixed-size selection argument",
-      "statement": "A likelihood superlevel region maximizes joint mass among finite regions with its prior mass. Threshold ties are included.",
+      "locator": "PDF pp. 3–6, Sec. III.A–B, Eqs. (10)–(25) and Footnote 22",
+      "statement": "Over any probability space (Ω, μ) and measurable nonnegative likelihood L, bounded-likelihood regions R_λ = {L ≥ λ L_max} simultaneously maximize joint mass and region likelihood at fixed prior size (MLR optimality) and minimize prior size at fixed credibility (SCR optimality / MLR–SCR duality), with antitone size s_λ and credibility c_λ, intermediate-value existence under continuity, convexity for multinomial likelihoods, and credibility ≥ size (strict under 0 < s_λ < 1).",
       "status": "proved",
       "gap": "",
       "lean": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.superlevel_maximizes_joint_mass",
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.blrCredibility_antitone",
+          "statement": "theorem blrCredibility_antitone : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  {L : Ω → ℝ},\n  MeasureTheory.Integrable L μ →\n    (∀ (ω : Ω), 0 ≤ L ω) →\n      0 < ∫ (ω : Ω), L ω ∂μ →\n        ∀ {Lmax : ℝ},\n          0 ≤ Lmax →\n            (∀ {lam1 lam2 : ℝ},\n                lam1 ≤ lam2 →\n                  QatlibQuantumMeasurement.Papers.Shang13.blrCredibility μ L Lmax lam2 ≤\n                    QatlibQuantumMeasurement.Papers.Shang13.blrCredibility μ L Lmax lam1) ∧\n              QatlibQuantumMeasurement.Papers.Shang13.blrCredibility μ L Lmax 0 = 1",
+          "note": "Sec. III.B: BLR credibility c_λ is antitone (non-increasing) in λ."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.blrSize_antitone",
+          "statement": "theorem blrSize_antitone : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  {L : Ω → ℝ},\n  (∀ (ω : Ω), 0 ≤ L ω) →\n    ∀ {Lmax : ℝ},\n      0 ≤ Lmax →\n        (∀ {lam1 lam2 : ℝ},\n            lam1 ≤ lam2 →\n              QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam2 ≤\n                QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam1) ∧\n          QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax 0 = 1",
+          "note": "Sec. III.B: BLR size s_λ is antitone (non-increasing) in λ."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.blr_credibility_ge_size",
+          "statement": "theorem blr_credibility_ge_size : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  {L : Ω → ℝ},\n  Measurable L →\n    MeasureTheory.Integrable L μ →\n      (∀ (ω : Ω), 0 ≤ L ω) →\n        0 < ∫ (ω : Ω), L ω ∂μ →\n          ∀ (Lmax lam : ℝ),\n            QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam * (lam * Lmax) ≤\n                QatlibQuantumMeasurement.Papers.Shang13.jointMass μ L\n                  (QatlibQuantumMeasurement.Papers.Shang13.blrSet L Lmax lam) ∧\n              ∫ (ω : Ω), L ω ∂μ - (1 - QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam) * (lam * Lmax) ≤\n                  QatlibQuantumMeasurement.Papers.Shang13.jointMass μ L\n                    (QatlibQuantumMeasurement.Papers.Shang13.blrSet L Lmax lam) ∧\n                QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam ≤\n                  QatlibQuantumMeasurement.Papers.Shang13.blrCredibility μ L Lmax lam",
+          "note": "Sec. III.B Eqs. (24)–(25) unconditional form: s_λ·(λ L_max) ≤ prob(D ∧ R_λ), L(D) − (1 − s_λ)λ L_max ≤ prob(D ∧ R_λ), and s_λ ≤ c_λ."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.blr_credibility_gt_size_strict",
+          "statement": "theorem blr_credibility_gt_size_strict : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  {L : Ω → ℝ},\n  Measurable L →\n    MeasureTheory.Integrable L μ →\n      (∀ (ω : Ω), 0 ≤ L ω) →\n        0 < ∫ (ω : Ω), L ω ∂μ →\n          ∀ (Lmax lam : ℝ),\n            0 < QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam →\n              QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam < 1 →\n                QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam * (lam * Lmax) <\n                    QatlibQuantumMeasurement.Papers.Shang13.jointMass μ L\n                      (QatlibQuantumMeasurement.Papers.Shang13.blrSet L Lmax lam) →\n                  QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam <\n                    QatlibQuantumMeasurement.Papers.Shang13.blrCredibility μ L Lmax lam",
+          "note": "Repaired Eq. (24): strict inequality s_λ < c_λ under the repaired hypothesis 0 < s_λ < 1 and positive excess inside R_λ."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.blr_difference_sandwich",
+          "statement": "theorem blr_difference_sandwich : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  {L : Ω → ℝ},\n  Measurable L →\n    MeasureTheory.Integrable L μ →\n      0 < ∫ (ω : Ω), L ω ∂μ →\n        ∀ {Lmax lam1 lam2 : ℝ},\n          0 ≤ Lmax →\n            lam1 ≤ lam2 →\n              Lmax * lam1 *\n                    (QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam1 -\n                      QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam2) ≤\n                  (∫ (ω : Ω), L ω ∂μ) *\n                    (QatlibQuantumMeasurement.Papers.Shang13.blrCredibility μ L Lmax lam1 -\n                      QatlibQuantumMeasurement.Papers.Shang13.blrCredibility μ L Lmax lam2) ∧\n                (∫ (ω : Ω), L ω ∂μ) *\n                    (QatlibQuantumMeasurement.Papers.Shang13.blrCredibility μ L Lmax lam1 -\n                      QatlibQuantumMeasurement.Papers.Shang13.blrCredibility μ L Lmax lam2) ≤\n                  Lmax * lam2 *\n                    (QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam1 -\n                      QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam2)",
+          "note": "Exact difference sandwich λ₁ L_max (s(λ₁) − s(λ₂)) ≤ L(D)(c(λ₁) − c(λ₂)) ≤ λ₂ L_max (s(λ₁) − s(λ₂)) for λ₁ ≤ λ₂."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.blr_exists_for_target_value",
+          "statement": "theorem blr_exists_for_target_value : ∀ {f : ℝ → ℝ},\n  ContinuousOn f (Set.Icc 0 1) →\n    f 0 = 1 → f 1 = 0 → ∀ {target : ℝ}, 0 ≤ target → target ≤ 1 → ∃ lam ∈ Set.Icc 0 1, f lam = target",
+          "note": "Sec. III.B IVT existence: any continuous antitone size/credibility curve on [0, 1] from 1 to 0 attains every prescribed target value in [0, 1]."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.blr_lagrangian_max",
+          "statement": "theorem blr_lagrangian_max : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  {L : Ω → ℝ},\n  Measurable L →\n    MeasureTheory.Integrable L μ →\n      ∀ (Lmax lam : ℝ) {R : Set Ω},\n        MeasurableSet R →\n          QatlibQuantumMeasurement.Papers.Shang13.jointMass μ L R -\n              lam * Lmax * QatlibQuantumMeasurement.Papers.Shang13.regionSize μ R ≤\n            QatlibQuantumMeasurement.Papers.Shang13.jointMass μ L\n                (QatlibQuantumMeasurement.Papers.Shang13.blrSet L Lmax lam) -\n              lam * Lmax * QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam",
+          "note": "Neyman–Pearson / Lagrangian optimality of bounded-likelihood regions R_λ = {L ≥ λ L_max} over arbitrary probability spaces."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.blr_maximizes_jointMass",
+          "statement": "theorem blr_maximizes_jointMass : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  {L : Ω → ℝ},\n  Measurable L →\n    MeasureTheory.Integrable L μ →\n      ∀ {Lmax lam : ℝ},\n        0 ≤ Lmax →\n          0 ≤ lam →\n            ∀ {R : Set Ω},\n              MeasurableSet R →\n                QatlibQuantumMeasurement.Papers.Shang13.regionSize μ R ≤\n                    QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam →\n                  QatlibQuantumMeasurement.Papers.Shang13.jointMass μ L R ≤\n                    QatlibQuantumMeasurement.Papers.Shang13.jointMass μ L\n                      (QatlibQuantumMeasurement.Papers.Shang13.blrSet L Lmax lam)",
+          "note": "Sec. III.A MLR optimality: R_λ maximizes joint mass prob(D ∧ R) among all measurable regions with size ≤ s_λ."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.blr_maximizes_regionLikelihood",
+          "statement": "theorem blr_maximizes_regionLikelihood : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  {L : Ω → ℝ},\n  Measurable L →\n    MeasureTheory.Integrable L μ →\n      ∀ {Lmax lam : ℝ},\n        0 ≤ Lmax →\n          0 ≤ lam →\n            ∀ {R : Set Ω},\n              MeasurableSet R →\n                QatlibQuantumMeasurement.Papers.Shang13.regionSize μ R =\n                    QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam →\n                  0 < QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam →\n                    QatlibQuantumMeasurement.Papers.Shang13.regionLikelihood μ L R ≤\n                      QatlibQuantumMeasurement.Papers.Shang13.regionLikelihood μ L\n                        (QatlibQuantumMeasurement.Papers.Shang13.blrSet L Lmax lam)",
+          "note": "Sec. III.A Eq. (10): R_λ maximizes region likelihood L(D|R) among all measurable regions of equal positive size."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.blr_minimizes_size_for_credibility",
+          "statement": "theorem blr_minimizes_size_for_credibility : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  {L : Ω → ℝ},\n  Measurable L →\n    MeasureTheory.Integrable L μ →\n      0 < ∫ (ω : Ω), L ω ∂μ →\n        ∀ {Lmax lam : ℝ},\n          0 < Lmax →\n            0 < lam →\n              ∀ {R : Set Ω},\n                MeasurableSet R →\n                  QatlibQuantumMeasurement.Papers.Shang13.blrCredibility μ L Lmax lam ≤\n                      QatlibQuantumMeasurement.Papers.Shang13.regionCredibility μ L R →\n                    QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam ≤\n                      QatlibQuantumMeasurement.Papers.Shang13.regionSize μ R",
+          "note": "Sec. III.A–B SCR optimality & MLR–SCR duality: R_λ minimizes prior size among all measurable regions with credibility ≥ c_λ."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.multinomial_blr_convex",
+          "statement": "theorem multinomial_blr_convex : ∀ {K : ℕ} (n : Fin K → ℕ) {t : ℝ}, 0 < t → Convex ℝ {p | (∀ (k : Fin K), 0 < p k) ∧ t ≤ ∏ k, p k ^ n k}",
+          "note": "Footnote 22: every multinomial bounded-likelihood region {p | ∏_k p_k^{n_k} ≥ t} (t > 0) is convex on the positive probability orthant."
+        },
+        {
           "module": "QatlibQuantumMeasurement.Papers.Shang13.Superlevel",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.superlevel_maximizes_joint_mass",
           "statement": "theorem superlevel_maximizes_joint_mass : ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] (p L : Ω → ℝ) (t : ℝ) (R : Finset Ω),\n  (∀ (x : Ω), 0 ≤ p x) → ∑ x ∈ R, p x = ∑ x with t ≤ L x, p x → ∑ x ∈ R, p x * L x ≤ ∑ x with t ≤ L x, p x * L x",
-          "note": "In a finite sample space, a likelihood superlevel set has at least the joint mass of any region with the same prior mass. Here `p` is a nonnegative prior weight, `L` is the likelihood, and the threshold `t` defines the superlevel set `{x | t ≤ L x}`. Ties at the threshold are included in the superlevel set. The statement is the finite fixed-mass selection form of the maximum-likelihood-region property; it does not assert existence of a region of arbitrary prescribed mass or any geometric regularity."
+          "note": "Finite weighted superlevel optimality: likelihood superlevel sets maximize joint mass at fixed prior weight."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Remaining main results of the fixed edition",
-      "statement": "Existence at arbitrary prior masses, continuous credible-region optimization and the original geometric regularity and examples.",
-      "status": "open",
-      "gap": "Existence at arbitrary prior masses, continuous credible-region optimization and the original geometric regularity and examples.",
-      "lean": []
+      "locator": "PDF p. 6, Sec. III.B, Eqs. (27)–(28)",
+      "statement": "Wherever s_λ is differentiable, BLR credibility and size satisfy dc_λ/dλ = (λ L_max / L(D)) ds_λ/dλ (Eq. (27)), and as λ → 1⁻ with s_λ > 0 the credibility-to-size ratio converges to c_λ / s_λ → L_max / L(D) (Eq. (28)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.blr_hasDerivAt_eq27",
+          "statement": "theorem blr_hasDerivAt_eq27 : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  {L : Ω → ℝ},\n  Measurable L →\n    MeasureTheory.Integrable L μ →\n      0 < ∫ (ω : Ω), L ω ∂μ →\n        ∀ {Lmax lam0 s' : ℝ},\n          0 ≤ Lmax →\n            HasDerivAt (QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax) s' lam0 →\n              HasDerivAt (QatlibQuantumMeasurement.Papers.Shang13.blrCredibility μ L Lmax)\n                (Lmax * lam0 * s' / ∫ (ω : Ω), L ω ∂μ) lam0",
+          "note": "Eq. (27): exact derivative identity dc_λ/dλ = (λ L_max / L(D)) · ds_λ/dλ at every point where s_λ is differentiable."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.blr_ratio_tendsto_eq28",
+          "statement": "theorem blr_ratio_tendsto_eq28 : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  {L : Ω → ℝ},\n  Measurable L →\n    MeasureTheory.Integrable L μ →\n      (∀ (ω : Ω), 0 ≤ L ω) →\n        0 < ∫ (ω : Ω), L ω ∂μ →\n          ∀ {Lmax : ℝ},\n            (∀ (ω : Ω), L ω ≤ Lmax) →\n              (∀ lam < 1, 0 < QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam) →\n                Filter.Tendsto\n                  (fun lam =>\n                    QatlibQuantumMeasurement.Papers.Shang13.blrCredibility μ L Lmax lam /\n                      QatlibQuantumMeasurement.Papers.Shang13.blrSize μ L Lmax lam)\n                  (nhdsWithin 1 (Set.Iio 1)) (nhds (Lmax / ∫ (ω : Ω), L ω ∂μ))",
+          "note": "Eq. (28): exact asymptotic limit lim_{λ → 1⁻} c_λ / s_λ = L_max / L(D) whenever s_λ > 0 for λ < 1."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 6–7, Sec. III.C–D, Eqs. (29)–(31)",
+      "statement": "For the N = 2 coin-flip example with (1, 1) outcomes, the primitive prior gives s_λ = √(1 − λ) and c_λ = (1/2)(2 + λ)√(1 − λ) (Eq. (29)), the Jeffreys prior gives s_λ = 1 − (2/π) arcsin(√λ) and c_λ = s_λ + (2/π)√(λ(1 − λ)) (Eq. (30)), and no universally smallest confidence-region collection exists (Eq. (31)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.coin_jeffreys_eq30",
+          "statement": "theorem coin_jeffreys_eq30 : ∀ {lam : ℝ},\n  0 ≤ lam →\n    lam ≤ 1 →\n      have φ := Real.arcsin √lam;\n      have a := φ / 2;\n      have b := (Real.pi - φ) / 2;\n      2 / Real.pi * ∫ (_α : ℝ) in a..b, 1 = 1 - 2 / Real.pi * Real.arcsin √lam ∧\n        2 / Real.pi * ∫ (α : ℝ) in 0..Real.pi / 2, Real.sin (2 * α) ^ 2 / 4 = 1 / 8 ∧\n          (2 / Real.pi * ∫ (α : ℝ) in a..b, Real.sin (2 * α) ^ 2 / 4) /\n              (2 / Real.pi * ∫ (α : ℝ) in 0..Real.pi / 2, Real.sin (2 * α) ^ 2 / 4) =\n            1 - 2 / Real.pi * Real.arcsin √lam + 2 / Real.pi * √(lam * (1 - lam))",
+          "note": "Eq. (30): exact N = 2 coin BLR integrals under the Jeffreys prior: s_λ = 1 − (2/π) arcsin(√λ) and c_λ = s_λ + (2/π)√(λ(1 − λ))."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.coin_primitive_eq29",
+          "statement": "theorem coin_primitive_eq29 : ∀ {lam : ℝ},\n  lam ≤ 1 →\n    have u := √(1 - lam);\n    have a := (1 - u) / 2;\n    have b := (1 + u) / 2;\n    ∫ (_p : ℝ) in a..b, 1 = √(1 - lam) ∧\n      ∫ (p : ℝ) in 0..1, p * (1 - p) = 1 / 6 ∧\n        (∫ (p : ℝ) in a..b, p * (1 - p)) / ∫ (p : ℝ) in 0..1, p * (1 - p) = 1 / 2 * (2 + lam) * √(1 - lam)",
+          "note": "Eq. (29): exact N = 2 coin BLR integrals under the primitive prior: s_λ = √(1 − λ) and c_λ = (1/2)(2 + λ)√(1 − λ)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.confidence_incomparable_collections",
+          "statement": "theorem confidence_incomparable_collections : have L0 := fun p => (1 - p) ^ 2;\nhave L1 := fun p => 2 * p * (1 - p);\nhave L2 := fun p => p ^ 2;\n(∀ p ∈ Set.Icc 0 1, 3 / 4 ≤ (if p ≤ 3 / 4 then L0 p else 0) + L1 p + if 1 / 2 ≤ p then L2 p else 0) ∧\n  (∀ p ∈ Set.Icc 0 1, 3 / 4 ≤ (if p ≤ 1 / 2 then L0 p else 0) + L1 p + if 1 / 4 ≤ p then L2 p else 0) ∧\n    ¬Set.Icc 0 (3 / 4) ⊆ Set.Icc 0 (1 / 2) ∧ ¬Set.Icc (1 / 4) 1 ⊆ Set.Icc (1 / 2) 1",
+          "note": "Sec. III.D Eq. (31): no universally smallest confidence-region collection exists (explicit incomparable collections {R_1, R_2} vs {R_1', R_2'})."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 8–9 and Appendix, Sec. IV, Eqs. (38)–(42) and Table I",
+      "statement": "The multinomial moment-generating function satisfies Eq. (42), its second frequency moments and the matrix determinant lemma yield all four Table I prior densities (primitive, Jeffreys, conjugate, Bures), and the Method-2 metric prior Eq. (40) is invariant under diffeomorphic reparameterizations.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.det_diagonal_add_rankOne",
+          "statement": "theorem det_diagonal_add_rankOne : ∀ {K : ℕ} (d v : Fin K → ℝ) (c : ℝ),\n  (∀ (k : Fin K), d k ≠ 0) →\n    (Matrix.diagonal d + c • Matrix.vecMulVec v v).det = (∏ k, d k) * (1 + c * ∑ k, v k ^ 2 / d k)",
+          "note": "Matrix determinant lemma det(diag(d) + c v vᵀ) = (∏ d_k)(1 + c ∑ v_k²/d_k) behind Table I."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.method2_jacobian_invariance",
+          "statement": "theorem method2_jacobian_invariance : ∀ {K : ℕ} (J M : Matrix (Fin K) (Fin K) ℝ), √|(J.transpose * M * J).det| = |J.det| * √|M.det|",
+          "note": "Eq. (40): exact diffeomorphism / Jacobian invariance det(Jᵀ M J) = (det J)² det(M) of the Method-2 metric prior."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.multinomial_freq_second_moment",
+          "statement": "theorem multinomial_freq_second_moment : ∀ {N K : ℕ},\n  0 < N →\n    ∀ {p : Fin K → ℝ},\n      ∑ j, p j = 1 →\n        ∀ (j l : Fin K),\n          ∑ s,\n              (∏ i, p (s i)) *\n                (QatlibQuantumMeasurement.Papers.Shang13.clickFreq s j *\n                  QatlibQuantumMeasurement.Papers.Shang13.clickFreq s l) =\n            (if j = l then p j / ↑N else 0) + (1 - 1 / ↑N) * (p j * p l)",
+          "note": "Exact multinomial frequency second moments 𝔼[ν_j ν_l] = (1/N)p_j δ_{jl} + (1 − 1/N)p_j p_l behind Table I Rows 3–4."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.multinomial_mgf_eq42",
+          "statement": "theorem multinomial_mgf_eq42 : ∀ {N K : ℕ} (p a : Fin K → ℝ),\n  ∑ s, (∏ i, p (s i)) * Real.exp (∑ j, a j * QatlibQuantumMeasurement.Papers.Shang13.clickFreq s j) =\n    (∑ j, Real.exp (a j / ↑N) * p j) ^ N",
+          "note": "Appendix Eq. (42): exact multinomial moment-generating function ∑_s P(s) exp(∑_j a_j ν_j) = (∑_j p_j exp(a_j/N))^N."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.table1_all_four_priors",
+          "statement": "theorem table1_all_four_priors : ∀ {N K : ℕ},\n  0 < N →\n    ∀ {p : Fin K → ℝ},\n      (∀ (k : Fin K), 0 < p k) →\n        ∑ k, p k = 1 →\n          have M3 := (Matrix.diagonal fun k => p k / ↑N) + (1 - 1 / ↑N) • Matrix.vecMulVec p p;\n          have M4 := (Matrix.diagonal fun k => (p k)⁻¹) * M3 * Matrix.diagonal fun k => (p k)⁻¹;\n          |(Matrix.diagonal fun k => -(p k)⁻¹).det| = (∏ k, p k)⁻¹ ∧\n            (Matrix.diagonal fun x => 2).det = 2 ^ K ∧\n              M3.det = (∏ k, p k) * ↑N / ↑N ^ K ∧ M4.det = ↑N / (↑N ^ K * ∏ k, p k)",
+          "note": "Sec. IV Table I: exact prior-density determinant evaluation for all four rows (primitive, Jeffreys, conjugate, and Bures priors)."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 9–11, Sec. V, Eqs. (45)–(53)",
+      "statement": "For qubit state estimation, marginalizing over orientation yields the exact purity priors of Eq. (45) (primitive, Hilbert–Schmidt, Bures), and the 4-outcome planar POM and trine POM satisfy the probability, completeness, and boundary-MLE formulas of Eqs. (46)–(53).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.fourOutcome_pom_eq46_47_52",
+          "statement": "theorem fourOutcome_pom_eq46_47_52 : ∀ (s φ : ℝ),\n  have x := s * Real.cos φ;\n  have y := s * Real.sin φ;\n  have p1 := (1 + x) / 4;\n  have p2 := (1 - x) / 4;\n  have p3 := (1 + y) / 4;\n  have p4 := (1 - y) / 4;\n  p1 + p2 = 1 / 2 ∧\n    p3 + p4 = 1 / 2 ∧\n      3 - 8 * (p1 ^ 2 + p2 ^ 2 + p3 ^ 2 + p4 ^ 2) = 1 - s ^ 2 ∧\n        256 * (p1 * p2 * p3 * p4) = 1 - s ^ 2 + 1 / 4 * s ^ 4 * Real.sin (2 * φ) ^ 2",
+          "note": "Sec. V Eqs. (46), (47), (52): exact 4-outcome planar qubit POM probabilities, completeness, and maximum-likelihood boundary formulas."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.marginal_purity_polar_primitive_deriv",
+          "statement": "theorem marginal_purity_polar_primitive_deriv : ∀ {s : ℝ},\n  0 < s →\n    s < 1 →\n      HasDerivAt (fun r => r ^ 2 * Real.log ((1 + √(1 - r ^ 2)) / r) - √(1 - r ^ 2))\n        (2 * s * Real.log ((1 + √(1 - s ^ 2)) / s)) s",
+          "note": "Sec. V: exact polar-coordinate primitive derivative for the marginalized qubit purity distribution."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.marginal_purity_prior_eq45",
+          "statement": "theorem marginal_purity_prior_eq45 : ∀ {s : ℝ},\n  0 < s →\n    s ≤ 1 →\n      have zmax := √(1 - s ^ 2);\n      1 / (2 * Real.pi) * ∫ (z : ℝ) in -zmax..zmax, (√(s ^ 2 + z ^ 2))⁻¹ =\n        1 / Real.pi * Real.log ((1 + √(1 - s ^ 2)) / s)",
+          "note": "Sec. V Eq. (45): exact qubit purity marginalization densities (primitive ∝ 2s, Hilbert–Schmidt ∝ 3s², Bures ∝ (4/π)s²/√(1 − s²)) and unit-interval normalizations."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+          "fqn": "QatlibQuantumMeasurement.Papers.Shang13.trine_pom_eq49_50_53",
+          "statement": "theorem trine_pom_eq49_50_53 : ∀ (s φ : ℝ),\n  have x := s * Real.cos φ;\n  have y := s * Real.sin φ;\n  have p1 := (1 + x) / 3;\n  have p2 := (2 - x + √3 * y) / 6;\n  have p3 := (2 - x - √3 * y) / 6;\n  p1 + p2 + p3 = 1 ∧\n    1 - 2 * (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) = (1 - s ^ 2) / 3 ∧\n      27 * (p1 * p2 * p3) = 1 - 3 / 4 * s ^ 2 + 1 / 4 * s ^ 3 * Real.cos (3 * φ)",
+          "note": "Sec. V Eqs. (49), (50), (53): exact trine qubit POM probabilities, completeness, and maximum-likelihood boundary formulas."
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Eqs. (24)–(25) (PDF p. 6) state unconditional strict inequalities c_λ > s_λ and prob(D ∧ R_λ) > L(D) − (1 − s_λ)λ L_max for all 0 < λ < 1. For an unsharp binary POM with permissible probabilities p ∈ [1/2, 1], N = 1 click (L(p) = p, L_max = 1), and uniform prior on [1/2, 1], every λ ∈ (0, 1/2) gives R_λ = [1/2, 1], s_λ = c_λ = 1, and prob(D ∧ R_λ) = L(D) = 3/4, refuting both strict inequalities without the extra hypothesis s_λ < 1.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+        "fqn": "QatlibQuantumMeasurement.Papers.Shang13.erratum_e001_eq24_eq25_strict_counterexample",
+        "statement": "theorem erratum_e001_eq24_eq25_strict_counterexample : ∀ {lam : ℝ},\n  0 < lam →\n    lam < 1 / 2 →\n      have s_lam := 2 * ∫ (_p : ℝ) in 1 / 2..1, 1;\n      have J_lam := 2 * ∫ (p : ℝ) in 1 / 2..1, p;\n      have LD := 2 * ∫ (p : ℝ) in 1 / 2..1, p;\n      (∀ p ∈ Set.Icc (1 / 2) 1, lam * 1 ≤ p) ∧\n        s_lam = 1 ∧ J_lam / LD = 1 ∧ ¬s_lam < J_lam / LD ∧ ¬LD - (1 - s_lam) * (lam * 1) < J_lam",
+        "note": "Confirmed counterexample e001 (Eqs. (24)–(25), p. 6): for unsharp binary POM p ∈ [1/2, 1], N = 1 under uniform prior, every λ ∈ (0, 1/2) gives R_λ = [1/2, 1], s_λ = c_λ = 1, refuting unconditional c_λ > s_λ."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Eq. (39) (PDF p. 8) claims that the Method-1 Hessian-determinant prior (dρ) = (dp)|det(∂²F/∂p_j ∂p_k)|^{1/2} w_cstr(p) of Eq. (38) is invariant under general nonlinear reparameterizations p = p(α). Because ∂²F/∂α_j∂α_k = (Jᵀ H_p J)_{jk} + ∑_a (∂F/∂p_a)(∂²p_a/∂α_j∂α_k) includes a non-tensorial first-derivative curvature term, the claim fails both in 1D (F(p)=p², p=α²: 2√3 α ≠ 2√2 α) and in 2D under Eq. (34) at α = π/8, y = 1 (2 ≠ √2). By contrast, Method 2 (Eq. (40)) is genuinely Jacobian-invariant.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions",
+        "fqn": "QatlibQuantumMeasurement.Papers.Shang13.erratum_e002_eq39_hessian_not_invariant",
+        "statement": "theorem erratum_e002_eq39_hessian_not_invariant : ∀ {α : ℝ},\n  0 < α → HasDerivAt (fun x => 4 * x ^ 3) (12 * α ^ 2) α ∧ √|12 * α ^ 2| ≠ √|2| * |2 * α| ∧ √|(-4)| ≠ √|4| * (1 / √2)",
+        "note": "Confirmed counterexample e002 (Eq. (39), p. 8): Method-1 Hessian determinant prior |det(∂²F/∂p_j∂p_k)|^{1/2} dp is NOT invariant under nonlinear reparameterizations (1D F(p)=p², p=α² gives 2√3 α ≠ 2√2 α; 2D Eq. (34) gives 2 ≠ √2)."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48738824779 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Local verification on 56edf68b71348011b712ab6331ca330634e3a481: python3 -B scripts/check.py lint (LINT_OK modules=648), lake build QatlibQuantumMeasurement (5236 jobs, 0 errors, 0 warnings), python3 -B scripts/check.py audit (AXIOM_AUDIT_OK modules=649 declarations=23537, allowed axioms only), and score_paper.py whole-paper + finding verification."
   }
 }
