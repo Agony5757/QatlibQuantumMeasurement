@@ -28949,6 +28949,115 @@
     "statement": "theorem subtracted_physical : ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (v : Fin d → ℝ),\n  U.conjTranspose * U = 1 →\n    ∀ (k : ℕ),\n      QatlibQuantumMeasurement.Papers.EigenOptQST25.fitNormalization d k ≠ 0 →\n        (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U v).trace = 1 →\n          (∀ i ∈ (QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k)ᶜ, v i ≤ 0) →\n            (∀ i ∈ QatlibQuantumMeasurement.Papers.EigenOptQST25.keptIndices d k, 0 ≤ v i) →\n              (∀ i ∈ QatlibQuantumMeasurement.Papers.EigenOptQST25.weightedIndices d k,\n                  QatlibQuantumMeasurement.Papers.EigenOptQST25.negativeMass v k /\n                        QatlibQuantumMeasurement.Papers.EigenOptQST25.fitNormalization d k *\n                      QatlibQuantumMeasurement.Papers.EigenOptQST25.fittedWeight k i ≤\n                    v i) →\n                (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U\n                        (QatlibQuantumMeasurement.Papers.EigenOptQST25.subtractedSpectrum v k)).trace =\n                    1 ∧\n                  (QatlibQuantumMeasurement.Papers.EigenOptQST25.spectralMatrix U\n                      (QatlibQuantumMeasurement.Papers.EigenOptQST25.subtractedSpectrum v k)).PosSemidef",
     "statement_sha256": "9298f3f3517052adc3742033a843101010159cd21afbdad458df850691d9ce42"
   },
+  "QatlibQuantumMeasurement.Papers.EndoscopicQND98.erratum_e001_p4_eq4_13_wigner_sign_and_p5_eq5_12_two_pi": {
+    "file": "QatlibQuantumMeasurement/Papers/EndoscopicQND98/EndoscopicTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EndoscopicQND98.EndoscopicTomography",
+    "note": "Witness for confirmed source erratum `e001` (PDF p. 4 Eqs. (4.13)/(4.15), p. 5 Eq. (5.12),\nand p. 6 Eqs. (5.16)/(5.17) of `quant-ph/9812043v1`):\n(1) Reversing the argument shifts from Eq. (4.14) (`ψ(x - y/2) ψ^*(x + y/2)`) to\n    Eqs. (4.13)/(4.15)/(5.16)/(5.17) (`ψ(x + y/2) ψ^*(x - y/2)`) negates the momentum variable\n    (`W_swapped(x, p) = W_true(x, -p)`). On the momentum-shifted Gaussian\n    `ψ(x) = π^{-1/4} exp(i x - x²/2)` at `(x, p) = (0, 1)`, the true Wigner value is `1/π`\n    whereas the sign-reversed integral evaluates to `exp(-4)/π ≠ 1/π`;\n(2) Eq. (5.12) omits the `1/(2π)` prefactor of the Wigner Fourier transform, disagreeing with\n    Eqs. (5.13)–(5.14) by `2π ≠ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EndoscopicQND98",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_p4_eq4_13_wigner_sign_and_p5_eq5_12_two_pi : have ψ := fun x => ↑(Real.pi ^ (-(1 / 4))) * Complex.exp (Complex.I * ↑x - ↑(x ^ 2 / 2));\nhave wignerSwapped := fun x p =>\n  (↑(2 * Real.pi))⁻¹ * ∫ (y : ℝ), Complex.exp (Complex.I * ↑(p * y)) * ψ (x + y / 2) * star (ψ (x - y / 2));\n(∀ (x p : ℝ), wignerSwapped x p = QatlibQuantumMeasurement.Papers.EndoscopicQND98.wignerFn ψ x (-p)) ∧\n  QatlibQuantumMeasurement.Papers.EndoscopicQND98.wignerFn ψ 0 1 = (↑Real.pi)⁻¹ ∧\n    wignerSwapped 0 1 = Complex.exp (-4) * (↑Real.pi)⁻¹ ∧\n      wignerSwapped 0 1 ≠ QatlibQuantumMeasurement.Papers.EndoscopicQND98.wignerFn ψ 0 1 ∧ 2 * Real.pi ≠ 1",
+    "statement_sha256": "86c945f39d3387539ab57ac7445bc8a2b2078fbd28c70534718b387cf7335a73"
+  },
+  "QatlibQuantumMeasurement.Papers.EndoscopicQND98.erratum_e002_p6_eq6_2_shift_sign_and_eq6_4_complex_density": {
+    "file": "QatlibQuantumMeasurement/Papers/EndoscopicQND98/EndoscopicTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EndoscopicQND98.EndoscopicTomography",
+    "note": "Witness for confirmed source erratum `e002` (PDF p. 6, Eqs. (6.2) and (6.4) of\n`quant-ph/9812043v1`):\n(1) Eq. (6.2) prints `|ψ_m(x_m + 2 σ t ⟨x_s⟩)|²` with a PLUS sign instead of the MINUS sign\n    `x_m - 2 σ t ⟨x_s⟩` of Eq. (5.10): for a Gaussian meter at `x_m = 2 σ t ⟨x_s⟩ > 0`, the true\n    value is `1` while the printed value is `exp(-(4 σ t ⟨x_s⟩)²) < 1`;\n(2) Eq. (6.4) prints `|ψ_m(u)|² = (√π cosh r (1 - e^{i ε} tanh r))⁻¹ exp(-((1 + e^{i ε} tanh r)/(1 - e^{i ε} tanh r)) u²)`.\n    For any `r > 0` and `ε = π/2` (`e^{i ε} = i`) at `u = 0`, this printed expression has strictly\n    positive imaginary part `tanh r / (√π cosh r (1 + tanh² r)) > 0`, hence is NOT a real number,\n    contradicting the real nonnegative LHS `|ψ_m(0)|² ∈ ℝ_{≥ 0}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EndoscopicQND98",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_p6_eq6_2_shift_sign_and_eq6_4_complex_density : ∀ {r s : ℝ},\n  0 < r →\n    0 < s →\n      have printedEq64 := fun u =>\n        (↑(√Real.pi * Real.cosh r) * (1 - Complex.exp (Complex.I * ↑(Real.pi / 2)) * ↑(Real.tanh r)))⁻¹ *\n          Complex.exp\n            (-((1 + Complex.exp (Complex.I * ↑(Real.pi / 2)) * ↑(Real.tanh r)) /\n                  (1 - Complex.exp (Complex.I * ↑(Real.pi / 2)) * ↑(Real.tanh r))) *\n              ↑(u ^ 2));\n      Real.exp (-(s + s) ^ 2) < Real.exp (-(s - s) ^ 2) ∧\n        (printedEq64 0).im = Real.tanh r / (√Real.pi * Real.cosh r * (1 + Real.tanh r ^ 2)) ∧\n          0 < (printedEq64 0).im ∧ ∀ (y : ℝ), printedEq64 0 ≠ ↑y",
+    "statement_sha256": "9bf461353013d45791d85945e7b31aa763441fa78904314a7141ce284ac8cf39"
+  },
+  "QatlibQuantumMeasurement.Papers.EndoscopicQND98.erratum_e003_p8_p9_appendix_displacement_breaks_unitarity": {
+    "file": "QatlibQuantumMeasurement/Papers/EndoscopicQND98/EndoscopicTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EndoscopicQND98.EndoscopicTomography",
+    "note": "Witness for confirmed source erratum `e003` (PDF pp. 8–9, Eqs. (A4)–(A5), (B1), (B4)–(B5),\nand (B11)–(B13) of `quant-ph/9812043v1`):\nAppendix B Eq. (B11) uses the wrong momentum-translation sign `e^{i y p̂} |x⟩ = |x + y⟩` (instead\nof `|x - y⟩` for `[x̂, p̂] = i`), which combines with Eq. (B10) to produce the phase\n`φ_printed(x; β, Δ) = -(3 β²/4) sin(2 Δ) - β x cos Δ` and shift `x ↦ x + β sin Δ` in\nEqs. (A4), (B4), (B13).\n(1) Applying this printed rule first with `β` and then with `-β` fails `U(-β) U(β) = I`: it returns\n    `exp(-i β² sin(2 Δ)) |x⟩` instead of `|x⟩` (at `Δ = π/4, β = √π`, it gives `-1 ≠ 1`!);\n(2) For any sign `s ∈ {1, -1}` in `x ↦ x + s β sin Δ`, the group identity `U(-β) U(β) = I` for all\n    `β, Δ` uniquely forces the quadratic phase coefficient `c` to satisfy `2 c + s/2 = 0`, i.e.,\n    `c = -s / 4` (never `-3 / 4`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EndoscopicQND98",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e003_p8_p9_appendix_displacement_breaks_unitarity : have printedPhase := fun x β Δ => -(3 * β ^ 2 / 4) * Real.sin (2 * Δ) - β * x * Real.cos Δ;\nhave roundTripPhase := fun x β Δ =>\n  Complex.exp (Complex.I * ↑(printedPhase x β Δ)) *\n    Complex.exp (Complex.I * ↑(printedPhase (x + β * Real.sin Δ) (-β) Δ));\n(∀ (x β Δ : ℝ), roundTripPhase x β Δ = Complex.exp (-Complex.I * ↑(β ^ 2 * Real.sin (2 * Δ)))) ∧\n  (∀ (x : ℝ), roundTripPhase x (√Real.pi) (Real.pi / 4) = -1) ∧\n    (∀ (x : ℝ), roundTripPhase x (√Real.pi) (Real.pi / 4) ≠ 1) ∧\n      ∀ (c s : ℝ), s = 1 ∨ s = -1 → 2 * c + s / 2 = 0 → c ≠ -(3 / 4)",
+    "statement_sha256": "e5781b99fabc76e7b3c2a22991fb28b091ea2c2ef84c55e7ec010b73388a19e5"
+  },
+  "QatlibQuantumMeasurement.Papers.EndoscopicQND98.in_phase_conditional_wigner_shift_and_invariance_eq5_1_eq5_7": {
+    "file": "QatlibQuantumMeasurement/Papers/EndoscopicQND98/EndoscopicTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EndoscopicQND98.EndoscopicTomography",
+    "note": "Sec. V.A, Eqs. (5.1)–(5.7) of `quant-ph/9812043v1`: for an in-phase homodyne measurement\n(`θ = φ`), given a normalized signal wave function `ψ_s` (`∫ |ψ_s(x_s)|² dx_s = 1`) and meter\namplitude `ψ_m(x_m)`:\n(1) The meter outcome probability density is completely unchanged by the signal:\n    `W(x_m) = ∫ |ψ_s(x_s)|² |ψ_m(x_m)|² dx_s = |ψ_m(x_m)|²` (Eqs. (5.2)–(5.3));\n(2) The conditional signal state `ψ_s^{(c)}(x_s) = exp(-i 2 σ t x_m x_s) ψ_s(x_s)` (Eq. (5.4))\n    preserves the signal quadrature probability pointwise:\n    `|ψ_s^{(c)}(x_s)|² = |ψ_s(x_s)|²` (Eq. (5.5));\n(3) The conditional signal Wigner function is purely shifted along momentum:\n    `W_s^{(c)}(x_s, p_s | x_m) = W_s(x_s, p_s + 2 σ t x_m)` (Eq. (5.7)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EndoscopicQND98"
+      }
+    ],
+    "statement": "theorem in_phase_conditional_wigner_shift_and_invariance_eq5_1_eq5_7 : ∀ (ψs ψm : ℝ → ℂ) (σ t xm : ℝ),\n  ∫ (xs : ℝ), ‖ψs xs‖ ^ 2 = 1 →\n    have ψsc := fun xs => Complex.exp (-Complex.I * ↑(2 * σ * t * xm * xs)) * ψs xs;\n    ∫ (xs : ℝ), ‖ψs xs‖ ^ 2 * ‖ψm xm‖ ^ 2 = ‖ψm xm‖ ^ 2 ∧\n      (∀ (xs : ℝ), ‖ψsc xs‖ ^ 2 = ‖ψs xs‖ ^ 2) ∧\n        ∀ (xs ps : ℝ),\n          QatlibQuantumMeasurement.Papers.EndoscopicQND98.wignerFn ψsc xs ps =\n            QatlibQuantumMeasurement.Papers.EndoscopicQND98.wignerFn ψs xs (ps + 2 * σ * t * xm)",
+    "statement_sha256": "5346dac59653adacfecb5feaa4adeb53cdb9b848e8dd57e96fa5ace31d083995"
+  },
+  "QatlibQuantumMeasurement.Papers.EndoscopicQND98.out_of_phase_meter_marginal_and_squeezed_limit_eq6_3_eq6_6": {
+    "file": "QatlibQuantumMeasurement/Papers/EndoscopicQND98/EndoscopicTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EndoscopicQND98.EndoscopicTomography",
+    "note": "Sec. VI.B, Eqs. (6.3)–(6.6) of `quant-ph/9812043v1` (with repaired real Eq. (6.4)):\n(1) For every `r, ε ∈ ℝ`, the squeezed-vacuum variance `v = cosh(2r) - cos ε sinh(2r)` is strictly\n    positive (`v ≥ exp(-2|r|) > 0`), and `squeezedVacDensity r ε` is a valid nonnegative normalized\n    probability density (`∫ dx |ψ_m(x)|² = 1`), reducing at `ε = 0` to `(e^r / √π) exp(-e^{2r} x²)`;\n(2) In the high-squeezing limit `r → ∞` (`ε = 0`), for every coupling `c = 2 σ t ≠ 0` and every\n    continuous bounded signal probability density `W_s : ℝ → ℝ`, the out-of-phase meter marginal\n    convolution `W̃_r(x_m) = ∫ dx_s W_s(x_s) |ψ_m^{(r)}(x_m - c x_s)|²` converges pointwise to\n    `(1 / |c|) W_s(x_m / c)` (Eqs. (6.5)–(6.6)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EndoscopicQND98"
+      }
+    ],
+    "statement": "theorem out_of_phase_meter_marginal_and_squeezed_limit_eq6_3_eq6_6 : (∀ (r ε : ℝ),\n    0 < Real.cosh (2 * r) - Real.cos ε * Real.sinh (2 * r) ∧\n      (∀ (x : ℝ), 0 < QatlibQuantumMeasurement.Papers.EndoscopicQND98.squeezedVacDensity r ε x) ∧\n        ∫ (x : ℝ), QatlibQuantumMeasurement.Papers.EndoscopicQND98.squeezedVacDensity r ε x = 1) ∧\n  (∀ (r x : ℝ),\n      QatlibQuantumMeasurement.Papers.EndoscopicQND98.squeezedVacDensity r 0 x =\n        Real.exp r / √Real.pi * Real.exp (-(Real.exp (2 * r) * x ^ 2))) ∧\n    ∀ (Ws : ℝ → ℝ) (M c xm : ℝ),\n      Continuous Ws →\n        (∀ (x : ℝ), ‖Ws x‖ ≤ M) →\n          c ≠ 0 →\n            Filter.Tendsto\n              (fun r =>\n                ∫ (xs : ℝ),\n                  Ws xs * QatlibQuantumMeasurement.Papers.EndoscopicQND98.squeezedVacDensity r 0 (xm - c * xs))\n              Filter.atTop (nhds (|c|⁻¹ * Ws (xm / c)))",
+    "statement_sha256": "cb767bcd4f387c5ea0e1c9f5d4a5c454849290269316db340de160e9d934bb5e"
+  },
+  "QatlibQuantumMeasurement.Papers.EndoscopicQND98.qnd_no_information_theorem_eq7_7_eq7_8": {
+    "file": "QatlibQuantumMeasurement/Papers/EndoscopicQND98/EndoscopicTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EndoscopicQND98.EndoscopicTomography",
+    "note": "Sec. VII, Eqs. (7.4)–(7.8) of `quant-ph/9812043v1` (\"No measurement without a measurement\"):\nfor a QND probability-amplitude eigenvalue function `Y : ℝ → ℂ` (satisfying `[Ŷ, x̂_s] = 0`)\nand an initial signal probability density `W0 : ℝ → ℝ` (`W0 ≥ 0`, `∫ W0 = 1`) with positive\nmeter-outcome probability `Wm = ∫ |Y(x)|² W0(x) dx > 0`, define the post-measurement signal\ndensity `Ws(x) = (‖Y x‖² / Wm) * W0(x)` (Eq. (7.7)). Then:\n(1) `Ws` is a normalized probability density (`Ws ≥ 0`, `∫ Ws = 1`);\n(2) If the QND measurement leaves the signal distribution invariant (`∀ x, Ws x = W0 x`), then\n    `‖Y x‖² = Wm` (independent of `x`) at every support point `W0 x > 0` (Eq. (7.8));\n(3) Conversely, whenever `‖Y x‖² = c` is constant on a measurable set `S`, EVERY normalized\n    signal density `W0'` supported inside `S` yields the exact same meter-outcome probability\n    `∫ |Y(x)|² W0'(x) dx = c`, so the measurement provides zero information distinguishing states\n    supported in `S`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EndoscopicQND98"
+      }
+    ],
+    "statement": "theorem qnd_no_information_theorem_eq7_7_eq7_8 : ∀ (Y : ℝ → ℂ) (W0 : ℝ → ℝ),\n  (∀ (x : ℝ), 0 ≤ W0 x) →\n    0 < ∫ (x : ℝ), ‖Y x‖ ^ 2 * W0 x →\n      have Wm := ∫ (x : ℝ), ‖Y x‖ ^ 2 * W0 x;\n      have Ws := fun x => ‖Y x‖ ^ 2 / Wm * W0 x;\n      (∀ (x : ℝ), 0 ≤ Ws x) ∧\n        ∫ (x : ℝ), Ws x = 1 ∧\n          ((∀ (x : ℝ), Ws x = W0 x) → ∀ (x : ℝ), 0 < W0 x → ‖Y x‖ ^ 2 = Wm) ∧\n            ∀ (S : Set ℝ) (c : ℝ) (W0' : ℝ → ℝ),\n              (∀ x ∈ S, ‖Y x‖ ^ 2 = c) → (∀ x ∉ S, W0' x = 0) → ∫ (x : ℝ), W0' x = 1 → ∫ (x : ℝ), ‖Y x‖ ^ 2 * W0' x = c",
+    "statement_sha256": "2f9893ca6515e9fad24f5191aee00e44add150a4a9546a7317c13955a76ee4da"
+  },
+  "QatlibQuantumMeasurement.Papers.EndoscopicQND98.repaired_quadrature_displacement_group_law_eqA4_eqB13": {
+    "file": "QatlibQuantumMeasurement/Papers/EndoscopicQND98/EndoscopicTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EndoscopicQND98.EndoscopicTomography",
+    "note": "Repaired Eqs. (A4)–(A6) and (B1)–(B13) of `quant-ph/9812043v1`:\n(1) `quadDisplaceAction Δ` is an exact one-parameter unitary group:\n    `U(β₁) (U(β₂) ψ) = U(β₁ + β₂) ψ`, `U(0) ψ = ψ`, and `U(-β) (U(β) ψ) = ψ`;\n(2) Pointwise modulus squared shifts purely by `+β sin Δ`: `‖(U(β) ψ)(x)‖² = ‖ψ(x + β sin Δ)‖²`;\n(3) At in-phase homodyne angle `Δ = 0` (`θ = φ`), the shift vanishes (`‖(U(β) ψ)(x)‖² = ‖ψ(x)‖²`);\n(4) At out-of-phase homodyne angle `Δ = π/2` (`θ = φ + π/2`), the phase factor vanishes identically\n    and `(U(β) ψ)(x) = ψ(x + β)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EndoscopicQND98"
+      }
+    ],
+    "statement": "theorem repaired_quadrature_displacement_group_law_eqA4_eqB13 : ∀ (Δ β1 β2 : ℝ) (ψ : ℝ → ℂ) (x : ℝ),\n  QatlibQuantumMeasurement.Papers.EndoscopicQND98.quadDisplaceAction Δ β1\n        (QatlibQuantumMeasurement.Papers.EndoscopicQND98.quadDisplaceAction Δ β2 ψ) x =\n      QatlibQuantumMeasurement.Papers.EndoscopicQND98.quadDisplaceAction Δ (β1 + β2) ψ x ∧\n    QatlibQuantumMeasurement.Papers.EndoscopicQND98.quadDisplaceAction Δ (-β1)\n          (QatlibQuantumMeasurement.Papers.EndoscopicQND98.quadDisplaceAction Δ β1 ψ) x =\n        ψ x ∧\n      ‖QatlibQuantumMeasurement.Papers.EndoscopicQND98.quadDisplaceAction Δ β1 ψ x‖ ^ 2 =\n          ‖ψ (x + β1 * Real.sin Δ)‖ ^ 2 ∧\n        ‖QatlibQuantumMeasurement.Papers.EndoscopicQND98.quadDisplaceAction 0 β1 ψ x‖ ^ 2 = ‖ψ x‖ ^ 2 ∧\n          QatlibQuantumMeasurement.Papers.EndoscopicQND98.quadDisplaceAction (Real.pi / 2) β1 ψ x = ψ (x + β1)",
+    "statement_sha256": "83f628b648e097632271ec35edabcae0aac85338f23f781e8901165bb4d96a16"
+  },
   "QatlibQuantumMeasurement.Papers.EnergyIndep25.EnergyIndependentTomography.erratum_e001_p11_holder_reversed_and_geom_mean_negative_c": {
     "file": "QatlibQuantumMeasurement/Papers/EnergyIndep25/EnergyIndependentTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.EnergyIndep25.EnergyIndependentTomography",
@@ -62648,6 +62757,163 @@
     ],
     "statement": "theorem ramsey_generalized_parity_and_f_level_projection_eq32_eq36 : (QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRyPiHalf.conjTranspose *\n        QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRyPiHalf =\n      1 ∧\n    ∀ (φ : ℝ),\n      (QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRphiPiHalf φ).conjTranspose *\n          QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRphiPiHalf φ =\n        1) ∧\n  (∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (ψS ψF : ι → ℂ) (U : Matrix ι ι ℂ) (φ : ℝ),\n      U.conjTranspose * U = 1 →\n        have ψg := fun α i =>\n          QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRphiPiHalf α 0 0 *\n              (QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRyPiHalf 0 0 * ψS i) +\n            QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRphiPiHalf α 0 1 *\n              (QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRyPiHalf 1 0 * U.mulVec ψS i);\n        have ψe := fun α i =>\n          QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRphiPiHalf α 1 0 *\n              (QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRyPiHalf 0 0 * ψS i) +\n            QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRphiPiHalf α 1 1 *\n              (QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRyPiHalf 1 0 * U.mulVec ψS i);\n        have ψf := fun α i =>\n          QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRphiPiHalf α 2 2 *\n            (QatlibQuantumMeasurement.Papers.MultiWigner23.DemesstWigner.transmonRyPiHalf 2 2 * ψF i);\n        have pS := ∑ i, ‖ψS i‖ ^ 2;\n        have w := star ψS ⬝ᵥ U.mulVec ψS;\n        have Pg := fun α => ∑ i, ‖ψg α i‖ ^ 2;\n        (∀ (i : ι),\n            ψg φ i = 1 / 2 * (ψS i + Complex.exp (Complex.I * ↑φ) * U.mulVec ψS i) ∧\n              ψe φ i = 1 / 2 * (-Complex.exp (-Complex.I * ↑φ) * ψS i + U.mulVec ψS i) ∧ ψf φ i = ψF i) ∧\n          Pg φ = (pS + (Complex.exp (Complex.I * ↑φ) * w).re) / 2 ∧\n            Pg (φ + Real.pi) = (pS - (Complex.exp (Complex.I * ↑φ) * w).re) / 2 ∧\n              2 * Pg φ - 1 = (Complex.exp (Complex.I * ↑φ) * w).re + (pS - 1) ∧\n                1 / 2 * (2 * Pg φ - 1) + 1 / 2 * -(2 * Pg (φ + Real.pi) - 1) = (Complex.exp (Complex.I * ↑φ) * w).re) ∧\n    (∀ (M : ℕ),\n        0 < M →\n          ∀ (φ : Fin M → ℝ) (A : Finset (Fin M)),\n            have amp := fun m => ↑(1 / √↑M) * Complex.exp (Complex.I * ↑(φ m));\n            ∑ m, ‖amp m‖ ^ 2 = 1 ∧ ∑ m ∈ A, ‖amp m‖ ^ 2 = ↑A.card / ↑M) ∧\n      ∀ (φ : Fin 4 → ℝ) (A : Finset (Fin 4)),\n        A.card = 2 →\n          have amp := fun m => ↑(1 / √4) * Complex.exp (Complex.I * ↑(φ m));\n          ∑ m ∈ A, ‖amp m‖ ^ 2 = 1 / 2",
     "statement_sha256": "4dcae462c45209fae35df7b6c2289b4e223a1ba055b63b7a7b220b6340d0d030"
+  },
+  "QatlibQuantumMeasurement.Papers.MultimodeLO00.erratum_e001_p5_eq29_empty_sum_for_vacuum": {
+    "file": "QatlibQuantumMeasurement/Papers/MultimodeLO00/SamplingFunctions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+    "note": "Witness for confirmed source erratum `e001` (PDF p. 5, Eq. (29) of `quant-ph/0006023v1`):\nEq. (29) prints the multimode Fock pattern-function expansion with lower limit `k_N = 1`\n(`∑_{k_1=0}^{ν_1} ⋯ ∑_{k_N=1}^{ν_N}`) instead of `k_N = 0`. Whenever the last mode has\n`ν_N = min(m_N, n_N) = 0` (including the vacuum element `ρ_{0,0}`), the printed sum over\n`k_N ∈ Finset.Icc 1 0` is empty and evaluates identically to `0`, contradicting the nonvanishing\nvacuum sampling kernel `S_1(0; -1) = 1 / π² > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MultimodeLO00",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_p5_eq29_empty_sum_for_vacuum : ∀ (f : ℕ → ℝ),\n  ∑ k ∈ Finset.Icc 1 0, f k = 0 ∧ 0 < (Real.pi ^ 2 * |(-1)|)⁻¹ ∧ ∑ k ∈ Finset.Icc 1 0, f k ≠ (Real.pi ^ 2 * |(-1)|)⁻¹",
+    "statement_sha256": "be56780bf5dc6cab3a3074bea05a6383c4fbada2b4044fa949fb71f4d22c1e01"
+  },
+  "QatlibQuantumMeasurement.Papers.MultimodeLO00.erratum_e002_p8_eq48_p12_eqA5_sign_error": {
+    "file": "QatlibQuantumMeasurement/Papers/MultimodeLO00/SamplingFunctions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+    "note": "Witness for confirmed source erratum `e002` (PDF p. 8 Eq. (48) & p. 12 Eq. (A5) of\n`quant-ph/0006023v1`):\nEq. (48) and Eq. (A5) print `F_m^l(θ) = ∑_{k=0}^l e^{+i (l - 2 k) θ} E_{mk}^l` with a PLUS sign\ninstead of `e^{-i (l - 2 k) θ}`. Whenever `l - m` is odd, `E_{m, l-k}^l = -E_{m, k}^l`, so the\nprinted function has the opposite sign:\n(1) At `(l, m) = (1, 0)`, `∫_0^π G_0^1(θ) F_0^{1,printed}(θ) dθ = -1 ≠ +1`, violating Eq. (45);\n(2) At `(l, m) = (2, 1)`, `∫_0^π G_1^2(θ) F_1^{2,printed}(θ) dθ = -1 ≠ +1`, and\n    `F_1^{2,printed}(π/4) = -2/π` (negative, opposite to Fig. 4 where `F_1^2(π/4) = +2/π > 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MultimodeLO00",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_p8_eq48_p12_eqA5_sign_error : ∫ (θ : ℝ) in 0..Real.pi,\n      QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC 1 0 θ *\n        QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFPrinted 1 0 θ =\n    -1 ∧\n  ∫ (θ : ℝ) in 0..Real.pi,\n        QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC 1 0 θ *\n          QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFPrinted 1 0 θ ≠\n      1 ∧\n    ∫ (θ : ℝ) in 0..Real.pi,\n          QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC 2 1 θ *\n            QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFPrinted 2 1 θ =\n        -1 ∧\n      ∫ (θ : ℝ) in 0..Real.pi,\n            QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC 2 1 θ *\n              QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFPrinted 2 1 θ ≠\n          1 ∧\n        QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFPrinted 2 1 (Real.pi / 4) = -↑(2 / Real.pi)",
+    "statement_sha256": "97324adb12890de998bd67ebd21a594cce9247a20cb542ff154e9f60d55c084d"
+  },
+  "QatlibQuantumMeasurement.Papers.MultimodeLO00.erratum_e003_p8_eq55_missing_quadrature_weight": {
+    "file": "QatlibQuantumMeasurement/Papers/MultimodeLO00/SamplingFunctions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+    "note": "Witness for confirmed source erratum `e003` (PDF p. 8, Eq. (55) of `quant-ph/0006023v1`):\nEq. (55) prints the discretized biorthogonality relation as\n`∑_{n=1}^{N_θ} F_m^l(θ^{(n)}) G_k^l(θ^{(n)}) = δ_{mk}`, omitting the quadrature weight `π / N_θ`.\nEven at `l = m = k = 0` (`G_0^0 ≡ 1`, `F_0^0 ≡ 1/π`), the printed unweighted sum equals `N_θ / π`,\nwhich is NEVER equal to `1` for any natural number `N_θ` (since `3 < π < 4`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MultimodeLO00",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e003_p8_eq55_missing_quadrature_weight : ∀ (Nθ : ℕ),\n  ∑ r,\n        QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFRepaired 0 0 (↑(↑r + 1) * Real.pi / ↑Nθ) *\n          QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC 0 0 (↑(↑r + 1) * Real.pi / ↑Nθ) =\n      ↑Nθ / ↑Real.pi ∧\n    ∑ r,\n        QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFRepaired 0 0 (↑(↑r + 1) * Real.pi / ↑Nθ) *\n          QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC 0 0 (↑(↑r + 1) * Real.pi / ↑Nθ) ≠\n      1",
+    "statement_sha256": "68052546d8c2d85675a866cb99ebbc4cffbbb3fc935c430eb05925a19ec48c36"
+  },
+  "QatlibQuantumMeasurement.Papers.MultimodeLO00.hermite_summation_rule_eq41_eq42": {
+    "file": "QatlibQuantumMeasurement/Papers/MultimodeLO00/SamplingFunctions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+    "note": "Eqs. (41)–(42) of `quant-ph/0006023v1`: exact Hermite summation identity\n`H_l(x_1 cos θ + x_2 sin θ) = ∑_{k=0}^l G_k^l(θ) H_k(x_1) H_{l-k}(x_2)` for all degrees `l : ℕ`\nand all `x_1, x_2, θ : ℝ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultimodeLO00"
+      }
+    ],
+    "statement": "theorem hermite_summation_rule_eq41_eq42 : ∀ (l : ℕ) (x1 x2 θ : ℝ),\n  QatlibQuantumMeasurement.Papers.MultimodeLO00.physHermite l (x1 * Real.cos θ + x2 * Real.sin θ) =\n    ∑ k ∈ Finset.range (l + 1),\n      QatlibQuantumMeasurement.Papers.MultimodeLO00.trigG l k θ *\n          QatlibQuantumMeasurement.Papers.MultimodeLO00.physHermite k x1 *\n        QatlibQuantumMeasurement.Papers.MultimodeLO00.physHermite (l - k) x2",
+    "statement_sha256": "fe93ae3abe65e90c60ac57bf42ac5933cec92b0f1a1664934f897e77fc17eb22"
+  },
+  "QatlibQuantumMeasurement.Papers.MultimodeLO00.hyperspherical_unit_sphere_eq4_eq6": {
+    "file": "QatlibQuantumMeasurement/Papers/MultimodeLO00/SamplingFunctions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+    "note": "Eqs. (4)–(6) of `quant-ph/0006023v1`: for every mode count `N ≥ 1`, every hyperspherical angle\nvector `θ : Fin (N - 1) → ℝ`, and every phase vector `ψ : Fin N → ℝ`, the real weights satisfy\n`∑_{j} u_j(θ)² = 1` and the complex mode amplitudes `z_j = u_j(θ) e^{-i ψ_j}` lie on the unit\nsphere `∑_j ‖z_j‖² = 1` (preserving the canonical boson commutator `[A, A†] = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MultimodeLO00"
+      }
+    ],
+    "statement": "theorem hyperspherical_unit_sphere_eq4_eq6 : ∀ {N : ℕ},\n  1 ≤ N →\n    ∀ (θ : Fin (N - 1) → ℝ) (ψ : Fin N → ℝ),\n      ∑ j, QatlibQuantumMeasurement.Papers.MultimodeLO00.hypersphericalWeight N θ j ^ 2 = 1 ∧\n        ∑ j,\n            ‖↑(QatlibQuantumMeasurement.Papers.MultimodeLO00.hypersphericalWeight N θ j) *\n                  Complex.exp (-Complex.I * ↑(ψ j))‖ ^\n              2 =\n          1",
+    "statement_sha256": "cd29c47c4f6acff0e7994625fc180568b7f078777d85728d8e005676758cde44"
+  },
+  "QatlibQuantumMeasurement.Papers.MultimodeLO00.normal_ordering_loss_rescaling_eq50_eq51": {
+    "file": "QatlibQuantumMeasurement/Papers/MultimodeLO00/SamplingFunctions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+    "note": "Eqs. (50)–(51) of `quant-ph/0006023v1`: for normally ordered moments (`s = 1`), the loss\nreplacement `s ↦ s + (1 - η)/η = 1/η` and `X ↦ X / √η` leaves the Hermite argument invariant\n(`(X / √η) / √(1 / η) = X`) and scales the prefactor `((1/η)/2)^{M/2}` by `η^{-M/2}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultimodeLO00"
+      }
+    ],
+    "statement": "theorem normal_ordering_loss_rescaling_eq50_eq51 : ∀ {η X : ℝ},\n  0 < η →\n    ∀ (M : ℕ),\n      have s' := 1 + (1 - η) / η;\n      s' = η⁻¹ ∧ X / √η / √s' = X ∧ √(s' / 2) ^ M = (√η)⁻¹ ^ M * √(1 / 2) ^ M",
+    "statement_sha256": "bab906797769fde13dc3a484c7d63d0d5ab322cc250ed155f7423dffbbf3ad74"
+  },
+  "QatlibQuantumMeasurement.Papers.MultimodeLO00.phase_aliasing_and_sampling_count_eq52_eq58": {
+    "file": "QatlibQuantumMeasurement/Papers/MultimodeLO00/SamplingFunctions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+    "note": "Eqs. (52)–(54) and (57)–(58) of `quant-ph/0006023v1`:\n(1) Phase-aliasing bound (Eqs. (52)–(54)): at `N_ψ` equidistant phases `ψ^{(r)} = (r + 1) π / N_ψ`,\n    for all `m, n < N_ψ` and `k ≤ m + n`, the discrete Fourier sum\n    `(1/N_ψ) ∑_{r=0}^{N_ψ-1} exp(i (n - m) ψ^{(r)}) exp(i (m + n - 2 k) ψ^{(r)})`\n    selects `k = n` cleanly without aliasing (`|n - k| < N_ψ`);\n(2) Sampling-point resource comparison (Eqs. (57)–(58)): for every moment order `M ≥ 1` and mode\n    count `N ≥ 2`, the minimal parameterization count `P(M, N) = C(M + 2N - 1, M)` is strictly\n    smaller than the direct-sampling grid size `R(M, N) = (M + 1)^{2N - 1}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultimodeLO00"
+      }
+    ],
+    "statement": "theorem phase_aliasing_and_sampling_count_eq52_eq58 : (∀ (Nψ m n k : ℕ),\n    m < Nψ →\n      n < Nψ →\n        k ≤ m + n →\n          (↑Nψ)⁻¹ *\n              ∑ r,\n                Complex.exp (Complex.I * ↑(↑n - ↑m) * ↑(↑(↑r + 1) * Real.pi / ↑Nψ)) *\n                  Complex.exp (Complex.I * ↑(↑m + ↑n - 2 * ↑k) * ↑(↑(↑r + 1) * Real.pi / ↑Nψ)) =\n            if k = n then 1 else 0) ∧\n  ∀ (M N : ℕ), 1 ≤ M → 2 ≤ N → (M + 2 * N - 1).choose M < (M + 1) ^ (2 * N - 1)",
+    "statement_sha256": "06524d16cc1f2c27715d755c9d2b50989aa83d7ce2e633566c402c75c076b556"
+  },
+  "QatlibQuantumMeasurement.Papers.MultimodeLO00.repaired_biorthogonality_continuous_and_discrete_eq45_eq48_eq49_eq55": {
+    "file": "QatlibQuantumMeasurement/Papers/MultimodeLO00/SamplingFunctions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+    "note": "Repaired Eqs. (45), (48)–(49), (55), and (A1)–(A6) of `quant-ph/0006023v1`:\nfor EVERY degree `l : ℕ` and indices `m, k ≤ l`, using the sign-corrected biorthogonal function\n`F_m^{l,rep}(θ) = ∑_{n=0}^l e^{-i(l - 2n)θ} E_{mn}^l`:\n(1) Continuous biorthogonality holds exactly: `∫_0^π G_k^l(θ) F_m^{l,rep}(θ) dθ = δ_{m, k}`;\n(2) Discretized biorthogonality with the trapezoidal quadrature weight `π / N_θ` holds exactly\n    at equidistant angles `θ^{(r)} = (r + 1) π / N_θ` whenever `l < N_θ`:\n    `(π / N_θ) ∑_{r=0}^{N_θ-1} G_k^l(θ^{(r)}) F_m^{l,rep}(θ^{(r)}) = δ_{m, k}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultimodeLO00"
+      }
+    ],
+    "statement": "theorem repaired_biorthogonality_continuous_and_discrete_eq45_eq48_eq49_eq55 : ∀ {l m k : ℕ},\n  m ≤ l →\n    k ≤ l →\n      (∫ (θ : ℝ) in 0..Real.pi,\n            QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC l k θ *\n              QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFRepaired l m θ =\n          if m = k then 1 else 0) ∧\n        ∀ (Nθ : ℕ),\n          l < Nθ →\n            ↑(Real.pi / ↑Nθ) *\n                ∑ r,\n                  QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC l k (↑(↑r + 1) * Real.pi / ↑Nθ) *\n                    QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFRepaired l m (↑(↑r + 1) * Real.pi / ↑Nθ) =\n              if m = k then 1 else 0",
+    "statement_sha256": "3b8218eeb84d8d4248dbcb33928f4718601e7e1a98476f637004d00f6078b020"
+  },
+  "QatlibQuantumMeasurement.Papers.MultimodeLO00.sampling_kernel_loss_shift_and_threshold_eq18_eq21": {
+    "file": "QatlibQuantumMeasurement/Papers/MultimodeLO00/SamplingFunctions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+    "note": "Eqs. (17)–(21) of `quant-ph/0006023v1`: under beam-splitter vacuum-noise loss\n`X' = √η X + √(1 - η) X_vac` with efficiency `η ∈ (0, 1)` and vacuum quadrature density\n`w_vac(x) = π^{-1/2} exp(-x²)`:\n(1) the vacuum characteristic function at frequency `k` is `exp(-k² / 4)`;\n(2) multiplying the signal characteristic function `⟨e^{i √2 r X}⟩` by the vacuum factor at\n    `k = √(2(1-η)/η) r` yields Eq. (18) `⟨e^{i √2 r X}⟩ = exp(((1 - η)/(2 η)) r²) ⟨e^{i √(2/η) r X'}⟩`;\n(3) the Gaussian weight in Eq. (15) shifts `s ↦ s + (1 - η)/η` (Eqs. (19)–(20)), converging iff\n    `s < -(1 - η)/η = s_η` (Eq. (21));\n(4) for the Husimi `Q`-function (`s = -1`), direct sampling is possible iff `η > 1/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MultimodeLO00"
+      }
+    ],
+    "statement": "theorem sampling_kernel_loss_shift_and_threshold_eq18_eq21 : ∀ {η r s : ℝ},\n  0 < η →\n    η < 1 →\n      have wVac := fun x => (√Real.pi)⁻¹ * Real.exp (-x ^ 2);\n      have kVac := √(2 * (1 - η) / η) * r;\n      have sEta := -((1 - η) / η);\n      ∫ (x : ℝ), Complex.exp (Complex.I * ↑(kVac * x)) * ↑(wVac x) = Complex.exp (-↑((1 - η) / (2 * η) * r ^ 2)) ∧\n        Complex.exp ↑((1 - η) / (2 * η) * r ^ 2) * Complex.exp (-↑((1 - η) / (2 * η) * r ^ 2)) = 1 ∧\n          Real.exp (s * r ^ 2 / 2) * Real.exp ((1 - η) / (2 * η) * r ^ 2) = Real.exp ((s + (1 - η) / η) * r ^ 2 / 2) ∧\n            (s + (1 - η) / η < 0 ↔ s < sEta) ∧ (-1 + (1 - η) / η < 0 ↔ 1 / 2 < η)",
+    "statement_sha256": "2132ee595815a011b746d7758ec0c7e129f3e09df0750080fc919e5f81486704"
+  },
+  "QatlibQuantumMeasurement.Papers.MultimodeLO00.sampling_kernel_radial_convergence_eq15_eq16": {
+    "file": "QatlibQuantumMeasurement/Papers/MultimodeLO00/SamplingFunctions.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+    "note": "Eqs. (15)–(16) of `quant-ph/0006023v1`: for `s < 0`, the single-mode radial sampling integral\nat `ξ = 0`, `S_1(0; s) = π^{-2} ∫_0^∞ r exp(s r² / 2) dr`, converges and equals `1 / (π² |s|)`\n(matching Eq. (16) with `Φ(1, 1/2; 0) = 1`), whereas for `s ≥ 0` the radial integrand\n`r^{2N-1} exp(s r² / 2)` is bounded below by `1` on `[1, ∞)` so the improper integral diverges.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MultimodeLO00"
+      }
+    ],
+    "statement": "theorem sampling_kernel_radial_convergence_eq15_eq16 : (∀ s < 0,\n    Filter.Tendsto (fun R => (Real.pi ^ 2)⁻¹ * ∫ (r : ℝ) in 0..R, r * Real.exp (s * r ^ 2 / 2)) Filter.atTop\n      (nhds (Real.pi ^ 2 * |s|)⁻¹)) ∧\n  ∀ (N : ℕ) (s r : ℝ), 1 ≤ N → 0 ≤ s → 1 ≤ r → 1 ≤ r ^ (2 * N - 1) * Real.exp (s * r ^ 2 / 2)",
+    "statement_sha256": "59ae29a3636a30d3479d99787f5d9ea02112df788843597d319844f9f1c38923"
   },
   "QatlibQuantumMeasurement.Papers.NanoEmitter12.extractLine_eq": {
     "file": "QatlibQuantumMeasurement/Papers/NanoEmitter12/SpectralFilter.lean",

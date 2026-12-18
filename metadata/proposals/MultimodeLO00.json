@@ -1,0 +1,107 @@
+{
+  "paper_id": "quant-ph/0006023v1",
+  "source": {
+    "url": "https://arxiv.org/abs/quant-ph/0006023v1",
+    "sha256": "8a63cdd9b415120100be189cff1a81afbc3870e349761088c586c13becaaffc9"
+  },
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "PDF pp. 3–5, Secs. II–III, Eqs. (4)–(6), (15)–(21), (26)–(30)",
+      "statement": "Hyperspherical local-oscillator mode weights u_j(θ) satisfy ∑ u_j(θ)² = 1 preserving [A, A†] = 1 (Eqs. (4)–(6)), the s-parametrized radial sampling integral S_N(ξ; s) converges for s < 0 (with S_1(0; s) = 1/(π² |s|)) and diverges for s ≥ 0 (Eqs. (15)–(16)), and beam-splitter detection loss X' = √η X + √(1 - η) X_vac shifts the ordering parameter by s ↦ s + (1 - η)/η and rescales X ↦ X/√η (Eqs. (17)–(20)), yielding the exact direct-sampling threshold s < -(1 - η)/η = s_η (Eq. (21)) and η > 1/2 for the Husimi Q-function. Note: p. 5 Eq. (29) misprints the lower limit of the last sum as k_N = 1 instead of 0 (refuted by e001).",
+      "status": "proved",
+      "gap": "Printed p. 5 Eq. (29) writes the last summation lower limit as k_N = 1 instead of 0, making the sum vanish identically whenever ν_N = 0 (refuted by e001); hyperspherical normalization, radial convergence/divergence, beam-splitter vacuum-noise loss shift, and exact s_η and η > 1/2 thresholds are proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultimodeLO00.hyperspherical_unit_sphere_eq4_eq6",
+          "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+          "statement": "theorem hyperspherical_unit_sphere_eq4_eq6 : ∀ {N : ℕ},\n  1 ≤ N →\n    ∀ (θ : Fin (N - 1) → ℝ) (ψ : Fin N → ℝ),\n      ∑ j, QatlibQuantumMeasurement.Papers.MultimodeLO00.hypersphericalWeight N θ j ^ 2 = 1 ∧\n        ∑ j,\n            ‖↑(QatlibQuantumMeasurement.Papers.MultimodeLO00.hypersphericalWeight N θ j) *\n                  Complex.exp (-Complex.I * ↑(ψ j))‖ ^\n              2 =\n          1",
+          "note": "Eqs. (4)–(6): exact N-mode hyperspherical weight normalization ∑ u_j(θ)² = 1 and ∑ ‖u_j(θ) e^{-i ψ_j}‖² = 1 for every N ≥ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultimodeLO00.sampling_kernel_loss_shift_and_threshold_eq18_eq21",
+          "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+          "statement": "theorem sampling_kernel_loss_shift_and_threshold_eq18_eq21 : ∀ {η r s : ℝ},\n  0 < η →\n    η < 1 →\n      have wVac := fun x => (√Real.pi)⁻¹ * Real.exp (-x ^ 2);\n      have kVac := √(2 * (1 - η) / η) * r;\n      have sEta := -((1 - η) / η);\n      ∫ (x : ℝ), Complex.exp (Complex.I * ↑(kVac * x)) * ↑(wVac x) = Complex.exp (-↑((1 - η) / (2 * η) * r ^ 2)) ∧\n        Complex.exp ↑((1 - η) / (2 * η) * r ^ 2) * Complex.exp (-↑((1 - η) / (2 * η) * r ^ 2)) = 1 ∧\n          Real.exp (s * r ^ 2 / 2) * Real.exp ((1 - η) / (2 * η) * r ^ 2) = Real.exp ((s + (1 - η) / η) * r ^ 2 / 2) ∧\n            (s + (1 - η) / η < 0 ↔ s < sEta) ∧ (-1 + (1 - η) / η < 0 ↔ 1 / 2 < η)",
+          "note": "Eqs. (17)–(21): exact Gaussian vacuum-noise characteristic function, loss ordering shift s ↦ s + (1 - η)/η, threshold s < s_η, and Husimi Q-function criterion η > 1/2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultimodeLO00.sampling_kernel_radial_convergence_eq15_eq16",
+          "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+          "statement": "theorem sampling_kernel_radial_convergence_eq15_eq16 : (∀ s < 0,\n    Filter.Tendsto (fun R => (Real.pi ^ 2)⁻¹ * ∫ (r : ℝ) in 0..R, r * Real.exp (s * r ^ 2 / 2)) Filter.atTop\n      (nhds (Real.pi ^ 2 * |s|)⁻¹)) ∧\n  ∀ (N : ℕ) (s r : ℝ), 1 ≤ N → 0 ≤ s → 1 ≤ r → 1 ≤ r ^ (2 * N - 1) * Real.exp (s * r ^ 2 / 2)",
+          "note": "Eqs. (15)–(16): exact radial integral limit S_1(0; s) = 1/(π² |s|) for s < 0 and lower-bound divergence for s ≥ 0."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 7–9 & 11–12, Sec. IV & Appendix, Eqs. (35)–(58), (A1)–(A6)",
+      "statement": "General physicists' Hermite summation rule H_l(x_1 cos θ + x_2 sin θ) = ∑_{k=0}^l G_k^l(θ) H_k(x_1) H_{l-k}(x_2) (Eqs. (41)–(42)), exact normal-ordering (s = 1) loss rescaling D_{mn}(X, θ, ψ; 1, η) = η^{-M/2} D_{mn}(X, θ, ψ; 1) (Eqs. (50)–(51)), repaired continuous ([0, π]) and equidistant discrete (l < N_θ, quadrature weight π/N_θ) biorthogonality between G_k^l(θ) and F_m^{l,rep}(θ) = ∑_{n=0}^l e^{-i(l-2n)θ} E_{mn}^l (repaired Eqs. (45), (48)–(49), (55), (A1)–(A6)), phase-aliasing orthogonality for m, n < N_ψ (Eqs. (52)–(54)), and sampling-point resource savings P(M, N) = C(M + 2N - 1, M) < (M + 1)^{2N - 1} = R(M, N) (Eqs. (57)–(58)). Note: p. 8 Eq. (48) & p. 12 Eq. (A5) misprint e^{+i(l-2k)θ} instead of e^{-i(l-2k)θ} (refuted by e002), and p. 8 Eq. (55) omits the quadrature weight π/N_θ (refuted by e003).",
+      "status": "proved",
+      "gap": "Printed p. 8 Eq. (48) & p. 12 Eq. (A5) use e^{+i(l-2k)θ} instead of e^{-i(l-2k)θ}, flipping the sign of F_m^l(θ) whenever l - m is odd (refuted by e002), and p. 8 Eq. (55) omits the quadrature weight π/N_θ (refuted by e003); general Hermite summation, normal-ordering loss rescaling, repaired continuous and discrete biorthogonality for all l < N_θ, phase-aliasing orthogonality, and P(M, N) < R(M, N) resource bounds are proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultimodeLO00.hermite_summation_rule_eq41_eq42",
+          "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+          "statement": "theorem hermite_summation_rule_eq41_eq42 : ∀ (l : ℕ) (x1 x2 θ : ℝ),\n  QatlibQuantumMeasurement.Papers.MultimodeLO00.physHermite l (x1 * Real.cos θ + x2 * Real.sin θ) =\n    ∑ k ∈ Finset.range (l + 1),\n      QatlibQuantumMeasurement.Papers.MultimodeLO00.trigG l k θ *\n          QatlibQuantumMeasurement.Papers.MultimodeLO00.physHermite k x1 *\n        QatlibQuantumMeasurement.Papers.MultimodeLO00.physHermite (l - k) x2",
+          "note": "Eqs. (41)–(42): general inductive proof of H_l(x_1 cos θ + x_2 sin θ) = ∑_{k=0}^l G_k^l(θ) H_k(x_1) H_{l-k}(x_2) for all l : ℕ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultimodeLO00.normal_ordering_loss_rescaling_eq50_eq51",
+          "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+          "statement": "theorem normal_ordering_loss_rescaling_eq50_eq51 : ∀ {η X : ℝ},\n  0 < η →\n    ∀ (M : ℕ),\n      have s' := 1 + (1 - η) / η;\n      s' = η⁻¹ ∧ X / √η / √s' = X ∧ √(s' / 2) ^ M = (√η)⁻¹ ^ M * √(1 / 2) ^ M",
+          "note": "Eqs. (50)–(51): exact invariance of the Hermite argument and η^{-M/2} scaling of normally ordered (s = 1) moment sampling functions under loss η."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultimodeLO00.repaired_biorthogonality_continuous_and_discrete_eq45_eq48_eq49_eq55",
+          "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+          "statement": "theorem repaired_biorthogonality_continuous_and_discrete_eq45_eq48_eq49_eq55 : ∀ {l m k : ℕ},\n  m ≤ l →\n    k ≤ l →\n      (∫ (θ : ℝ) in 0..Real.pi,\n            QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC l k θ *\n              QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFRepaired l m θ =\n          if m = k then 1 else 0) ∧\n        ∀ (Nθ : ℕ),\n          l < Nθ →\n            ↑(Real.pi / ↑Nθ) *\n                ∑ r,\n                  QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC l k (↑(↑r + 1) * Real.pi / ↑Nθ) *\n                    QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFRepaired l m (↑(↑r + 1) * Real.pi / ↑Nθ) =\n              if m = k then 1 else 0",
+          "note": "Repaired Eqs. (45), (48)–(49), (55), and (A1)–(A6): general polynomial Krawtchouk proof of both continuous ∫_0^π G_k^l F_m^{l,rep} = δ_{mk} and weighted discrete (π/N_θ) ∑ G_k^l F_m^{l,rep} = δ_{mk} for all l < N_θ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultimodeLO00.phase_aliasing_and_sampling_count_eq52_eq58",
+          "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+          "statement": "theorem phase_aliasing_and_sampling_count_eq52_eq58 : (∀ (Nψ m n k : ℕ),\n    m < Nψ →\n      n < Nψ →\n        k ≤ m + n →\n          (↑Nψ)⁻¹ *\n              ∑ r,\n                Complex.exp (Complex.I * ↑(↑n - ↑m) * ↑(↑(↑r + 1) * Real.pi / ↑Nψ)) *\n                  Complex.exp (Complex.I * ↑(↑m + ↑n - 2 * ↑k) * ↑(↑(↑r + 1) * Real.pi / ↑Nψ)) =\n            if k = n then 1 else 0) ∧\n  ∀ (M N : ℕ), 1 ≤ M → 2 ≤ N → (M + 2 * N - 1).choose M < (M + 1) ^ (2 * N - 1)",
+          "note": "Eqs. (52)–(54) and (57)–(58): exact discrete phase Fourier orthogonality for m, n < N_ψ and strict resource inequality P(M, N) = C(M + 2N - 1, M) < (M + 1)^{2N - 1} = R(M, N) for all M ≥ 1, N ≥ 2."
+        }
+      ]
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Confirmed counterexample e001 (PDF p. 5 Eq. (29)): lower limit k_N = 1 makes the sum over Finset.Icc 1 0 identically 0 when ν_N = 0, contradicting S_1(0; -1) = 1/π² > 0.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MultimodeLO00.erratum_e001_p5_eq29_empty_sum_for_vacuum",
+        "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+        "statement": "theorem erratum_e001_p5_eq29_empty_sum_for_vacuum : ∀ (f : ℕ → ℝ),\n  ∑ k ∈ Finset.Icc 1 0, f k = 0 ∧ 0 < (Real.pi ^ 2 * |(-1)|)⁻¹ ∧ ∑ k ∈ Finset.Icc 1 0, f k ≠ (Real.pi ^ 2 * |(-1)|)⁻¹",
+        "note": "Confirmed counterexample e001 (PDF p. 5 Eq. (29)): lower limit k_N = 1 makes the sum over Finset.Icc 1 0 identically 0 when ν_N = 0, contradicting S_1(0; -1) = 1/π² > 0."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Confirmed counterexample e002 (PDF p. 8 Eq. (48) & p. 12 Eq. (A5)): printed e^{+i(l-2k)θ} gives ∫_0^π G_0^1 F_0^{1,printed} = -1 ≠ 1, ∫_0^π G_1^2 F_1^{2,printed} = -1 ≠ 1, and F_1^{2,printed}(π/4) = -2/π.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MultimodeLO00.erratum_e002_p8_eq48_p12_eqA5_sign_error",
+        "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+        "statement": "theorem erratum_e002_p8_eq48_p12_eqA5_sign_error : ∫ (θ : ℝ) in 0..Real.pi,\n      QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC 1 0 θ *\n        QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFPrinted 1 0 θ =\n    -1 ∧\n  ∫ (θ : ℝ) in 0..Real.pi,\n        QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC 1 0 θ *\n          QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFPrinted 1 0 θ ≠\n      1 ∧\n    ∫ (θ : ℝ) in 0..Real.pi,\n          QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC 2 1 θ *\n            QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFPrinted 2 1 θ =\n        -1 ∧\n      ∫ (θ : ℝ) in 0..Real.pi,\n            QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC 2 1 θ *\n              QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFPrinted 2 1 θ ≠\n          1 ∧\n        QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFPrinted 2 1 (Real.pi / 4) = -↑(2 / Real.pi)",
+        "note": "Confirmed counterexample e002 (PDF p. 8 Eq. (48) & p. 12 Eq. (A5)): printed e^{+i(l-2k)θ} gives ∫_0^π G_0^1 F_0^{1,printed} = -1 ≠ 1, ∫_0^π G_1^2 F_1^{2,printed} = -1 ≠ 1, and F_1^{2,printed}(π/4) = -2/π."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Confirmed counterexample e003 (PDF p. 8 Eq. (55)): at l = m = k = 0, the printed unweighted sum evaluates to N_θ / π ≠ 1 for every N_θ : ℕ.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MultimodeLO00.erratum_e003_p8_eq55_missing_quadrature_weight",
+        "module": "QatlibQuantumMeasurement.Papers.MultimodeLO00.SamplingFunctions",
+        "statement": "theorem erratum_e003_p8_eq55_missing_quadrature_weight : ∀ (Nθ : ℕ),\n  ∑ r,\n        QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFRepaired 0 0 (↑(↑r + 1) * Real.pi / ↑Nθ) *\n          QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC 0 0 (↑(↑r + 1) * Real.pi / ↑Nθ) =\n      ↑Nθ / ↑Real.pi ∧\n    ∑ r,\n        QatlibQuantumMeasurement.Papers.MultimodeLO00.trigFRepaired 0 0 (↑(↑r + 1) * Real.pi / ↑Nθ) *\n          QatlibQuantumMeasurement.Papers.MultimodeLO00.trigGC 0 0 (↑(↑r + 1) * Real.pi / ↑Nθ) ≠\n      1",
+        "note": "Confirmed counterexample e003 (PDF p. 8 Eq. (55)): at l = m = k = 0, the printed unweighted sum evaluates to N_θ / π ≠ 1 for every N_θ : ℕ."
+      }
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "evidence": "Local Batch 17 delivery 2 verification at commit 9eba1c9642d2b36e9ae1dfa3798d74116c00a054: LINT_OK modules=675; lake build QatlibQuantumMeasurement (5264 jobs); AXIOM_AUDIT_OK modules=676 declarations=26513."
+  }
+}
