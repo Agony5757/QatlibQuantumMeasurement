@@ -25,6 +25,7 @@ public import QatlibQuantumMeasurement.Papers.AdaptPurity18.PurityAdaptiveTomogr
 public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveOptimality
 public import QatlibQuantumMeasurement.Papers.AdaptQubit12.AdaptiveQubitDesign
 public import QatlibQuantumMeasurement.Papers.AdaptiveDim20.PairFisher
+public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity
 public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance
 public import QatlibQuantumMeasurement.Papers.AdjointMLE15.BackwardFilter
 public import QatlibQuantumMeasurement.Papers.AmplifiedPos18.MeasuredVariance
@@ -519,6 +520,7 @@ public import QatlibQuantumMeasurement.Papers.SelfTelep07.SelfTeleportation
 public import QatlibQuantumMeasurement.Papers.SemiAlgQST15.SemialgebraicTomography
 public import QatlibQuantumMeasurement.Papers.SeqConj12.SequentialConjugate
 public import QatlibQuantumMeasurement.Papers.SeqFourier13.DiscreteFourier
+public import QatlibQuantumMeasurement.Papers.SeqFourier13.SequentialProbe
 public import QatlibQuantumMeasurement.Papers.SeqQsdJeong26.Approximation.ActionPosterior
 public import QatlibQuantumMeasurement.Papers.SeqQsdJeong26.Complexity.OnlineCost
 public import QatlibQuantumMeasurement.Papers.SeqQsdJeong26.Consistency.HarmonicScope
@@ -531,6 +533,7 @@ public import QatlibQuantumMeasurement.Papers.SeqTomog20.QubitRankOne
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialEffects
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNecessity
 public import QatlibQuantumMeasurement.Papers.SeqTomog20.SequentialNormalize
+public import QatlibQuantumMeasurement.Papers.Shang13.OptimalErrorRegions
 public import QatlibQuantumMeasurement.Papers.Shang13.Superlevel
 public import QatlibQuantumMeasurement.Papers.SingleApp07.AncillaPOVM
 public import QatlibQuantumMeasurement.Papers.SingleApp07.JaynesCummingsDet
