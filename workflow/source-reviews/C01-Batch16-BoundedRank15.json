@@ -1,0 +1,205 @@
+{
+  "paper_id": "BoundedRank15",
+  "source_sha256": "77364c6ab36b95ab40d9e22f0d7f7551d16663baac41752196ddc0a010aa0ced",
+  "library_commit": "1d0274302b69911837f82a26a9d6e36c2caef40d",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "PDF pp. 2–7 (Secs. II–IV Defs. 1–2, Prop. 1, Eq. (23)): Bounded-rank completeness vs strict completeness hierarchy, Proposition 1 reduction, rank-1 completion Eq. (23), and StrictComplete bridge": [
+        "c001"
+      ],
+      "PDF pp. 3–8 (Secs. II–IV Eqs. (5)–(10), (14)–(25), Examples 1–2, Algorithm 1): Constructive ZeroDiagonalPSD and Schur-complement Proposition 1, repaired Haynsworth criterion, exact (2d - r)r + 1 outcome and 4r + 1 basis counts (Eq. (9) and Eqs. (18), (20), (23)–(25) defects refuted by e001–e002)": [
+        "c002"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified Definitions 1–2 hierarchy, abstract Proposition 1 reduction, Eq. (23) rank-1 identities, and Concepts.StrictComplete bridge from existing Lean proofs.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Proved constructive ZeroDiagonalPSD, Schur congruence Eq. (6), repaired Haynsworth PSD equivalence Eq. (9), rank-additivity completion Eqs. (5)–(8), constructive Proposition 1 & rank-1 Flammia strict completeness, exact Example 1 (2d - r)r + 1 outcome count & recovery formulas, and Example 2 4r + 1 basis count & repaired window bounds; refuted p. 4 Eq. (9) (e001) and pp. 6–8 indexing errors (e002).",
+        "errata": [
+          "e001",
+          "e002"
+        ]
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Bounded-rank completeness vs strict completeness, constructive Schur-complement proof of Proposition 1, rank-additivity matrix completion, and EP-POVM element recovery.",
+      "boundary": "Claim c001 is proved at A; claim c002 is proved constructively in exact/repaired form and capped at B by visually verified and formally refuted errata e001–e002 (stored separately in s001–s002). Zero open claims remain.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.isDensityMatrix_of_boundedRankState": {
+              "coverage": "full",
+              "note": "The set `S = {ρ : ρ ≥ 0, Tr ρ = 1}` of density matrices on a `d`-dimensional system, 1510.02736v1, Sec. II. -/ public def IsDensityMatrix {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop := Matrix.IsHermitian ρ ∧ Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1 /-- Bounded rank: `ρ` factors as `A * B` with `A` of size `d × r` and `B` of size `r × d`, which over a field is equivalent to `Matrix.rank ρ ≤ r`. This is the condition `Rank(ρ) ≤ r` defining the set `Sᵣ` of 1510.02736v1, Sec. II. -/ public def HasRankAtMost {d : ℕ} (r : ℕ) (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop := ∃ A : Matrix (Fin d) (Fin r) ℂ, ∃ B : Matrix (Fin r) (Fin d) ℂ, ρ = A * B /-- The set `Sᵣ = {ρ : ρ ≥ 0, Tr ρ = 1, Rank ρ ≤ r}` of bounded-rank states, 1510.02736v1, Sec. II. -/ public def BoundedRankState {d : ℕ} (r : ℕ) (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop := IsDensityMatrix ρ ∧ HasRankAtMost r ρ /-- `Sᵣ ⊆ S`: a bounded-rank state is a density matrix, 1510.02736v1, Sec. II."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.rankRComplete_of_rankRStrictlyComplete": {
+              "coverage": "full",
+              "note": "Definition 1 of 1510.02736v1, Eq. (3): a POVM `E` is rank-`r` complete if no two distinct states `ρ, σ ∈ Sᵣ` produce the same outcome probabilities `Tr(E_μ ρ)`. -/ public def RankRComplete {d : ℕ} {μ : Type*} (E : μ → Matrix (Fin d) (Fin d) ℂ) (r : ℕ) : Prop := ∀ ρ σ : Matrix (Fin d) (Fin d) ℂ, BoundedRankState r ρ → BoundedRankState r σ → ρ ≠ σ → ∃ a : μ, Matrix.trace (E a * ρ) ≠ Matrix.trace (E a * σ) /-- Definition 2 of 1510.02736v1, Eq. (11): a POVM `E` is rank-`r` strictly complete if no state `ρ ∈ Sᵣ` and density matrix `σ` with `ρ ≠ σ` produce the same outcome probabilities. -/ public def RankRStrictlyComplete {d : ℕ} {μ : Type*} (E : μ → Matrix (Fin d) (Fin d) ℂ) (r : ℕ) : Prop := ∀ ρ σ : Matrix (Fin d) (Fin d) ℂ, BoundedRankState r ρ → IsDensityMatrix σ → ρ ≠ σ → ∃ a : μ, Matrix.trace (E a * ρ) ≠ Matrix.trace (E a * σ) /-- Eq. (11) implies Eq. (3): every rank-`r` strictly-complete POVM is rank-`r` complete, as noted immediately below Definition 2 of 1510.02736v1."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.epRankRComplete_of_epRankRStrictlyComplete": {
+              "coverage": "full",
+              "note": "The measurement record of an element-probing POVM: `S` is the set of entries of the density matrix that the outcome probabilities determine algebraically, and two matrices agree on the record when they coincide on `S` (1510.02736v1, Sec. II). -/ public def SameOn {d : ℕ} (S : Set (Fin d × Fin d)) (ρ σ : Matrix (Fin d) (Fin d) ℂ) : Prop := ∀ p ∈ S, ρ p.1 p.2 = σ p.1 p.2 /-- Definition 1, Eq. (3), for an EP-POVM with measured entries `S`: the record `S` distinguishes any two distinct states in `Sᵣ` (1510.02736v1, Sec. III A). -/ public def EPRankRComplete {d : ℕ} (S : Set (Fin d × Fin d)) (r : ℕ) : Prop := ∀ ρ σ : Matrix (Fin d) (Fin d) ℂ, BoundedRankState r ρ → BoundedRankState r σ → SameOn S ρ σ → ρ = σ /-- Definition 2, Eq. (11), for an EP-POVM with measured entries `S`: the record `S` distinguishes a state in `Sᵣ` from every other density matrix (1510.02736v1, Sec. IV). -/ public def EPRankRStrictlyComplete {d : ℕ} (S : Set (Fin d × Fin d)) (r : ℕ) : Prop := ∀ ρ σ : Matrix (Fin d) (Fin d) ℂ, BoundedRankState r ρ → IsDensityMatrix σ → SameOn S ρ σ → ρ = σ /-- Eq. (11) implies Eq. (3) for EP-POVMs: strict completeness on a measured set `S` implies completeness on `S` (1510.02736v1, Sec. IV)."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.eq23_mul_comm": {
+              "coverage": "full",
+              "note": "The vanishing of all `2 × 2` minors of `ρ`, the entry-wise form of `Rank ρ ≤ 1` that underlies the rank-one completion identities of Eq. (23) in 1510.02736v1. -/ public def RankOneMinors {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop := ∀ i j k l : Fin d, ρ i j * ρ k l = ρ i l * ρ k j /-- Eq. (23) of 1510.02736v1, first identity, in bilinear form: for a rank-one matrix `ρ`, `ρ_{ij} ρ_{ji} = ρ_{ii} ρ_{jj}`; for Hermitian `ρ`, where `ρ_{ji} = star ρ_{ij}`, this is the `2 × 2` principal-submatrix identity `|ρ_{ij}|² = ρ_{ii} ρ_{jj}`."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.eq23_three_point": {
+              "coverage": "full",
+              "note": "Eq. (23) of 1510.02736v1, second identity, in bilinear form: for a rank-one matrix `ρ`, `ρ_{ik} ρ_{jj} = ρ_{ij} ρ_{jk}`, i.e. `ρ_{ik} = ρ_{ij} ρ_{jk} / ρ_{jj}` when `ρ_{jj} ≠ 0`."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.eq23_div": {
+              "coverage": "full",
+              "note": "Eq. (23) of 1510.02736v1, division form: for a rank-one matrix `ρ` with `ρ_{jj} ≠ 0`, the unmeasured corner `ρ_{ik}` is determined by the measured entries `ρ_{ij}`, `ρ_{jk}` and `ρ_{jj}`, namely `ρ_{ik} = ρ_{ij} ρ_{jk} / ρ_{jj}`."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.eq23_normSq": {
+              "coverage": "full",
+              "note": "Eq. (23) of 1510.02736v1, modulus form: for a rank-one Hermitian matrix `ρ` whose diagonal entries are the real numbers `ρ_{ii} = a` and `ρ_{jj} = b` (positive in the application of the paper), the off-diagonal element satisfies the `2 × 2` principal-submatrix identity `|ρ_{ij}|² = ρ_{ii} ρ_{jj}`."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.eq23_completion_unique": {
+              "coverage": "full",
+              "note": "Eq. (23) of 1510.02736v1, uniqueness of the completion: two rank-one matrices that agree on the measured entries `ρ_{ij}`, `ρ_{jk}` and on the diagonal entry `ρ_{jj} ≠ 0` agree on the unmeasured corner `ρ_{ik}`, so the unmeasured corner is uniquely determined."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.eq23_corner_fin3": {
+              "coverage": "full",
+              "note": "Eq. (23) of 1510.02736v1 in the `3 × 3` principal submatrix spanned by the indices `0, 1, 2`: for a rank-one matrix the unmeasured corner `ρ_{02}` is determined by the measured entries `ρ_{01}`, `ρ_{12}` and `ρ_{11}`, namely `ρ_{02} = ρ_{01} ρ_{12} / ρ_{11}`."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.eq23_schur_complement_two": {
+              "coverage": "full",
+              "note": "Eqs. (5) and (7) of 1510.02736v1 in the `2 × 2` case: if the `2 × 2` principal submatrix `![![A, B], ![C, D]]` has nonzero top-left entry `A ≠ 0` and vanishing Schur complement, i.e. `A * D = B * C` (`Rank M = Rank A = 1`), then the unmeasured corner is fixed by `D = B * C / A`."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.proposition1": {
+              "coverage": "full",
+              "note": "The Schur-complement witness of Proposition 1, 1510.02736v1, Eqs. (14)–(17): every density matrix `σ` that reproduces the measured entries `S` of a rank-`r` state `ρ` differs from `ρ` by a positive semidefinite matrix `V` supported on the unmeasured entries, namely the Schur complement `σ/A` of Eq. (15). -/ public def HasSchurWitness {d : ℕ} (S : Set (Fin d × Fin d)) (r : ℕ) : Prop := ∀ ρ σ : Matrix (Fin d) (Fin d) ℂ, BoundedRankState r ρ → IsDensityMatrix σ → SameOn S ρ σ → ∃ V : Matrix (Fin d) (Fin d) ℂ, Matrix.PosSemidef V ∧ (∀ p ∈ S, V p.1 p.2 = 0) ∧ σ = ρ + V /-- The Schur/PSD zero-diagonal property used in Eq. (16) of 1510.02736v1: a positive semidefinite matrix all of whose diagonal entries vanish is the zero matrix, so a traceless Hermitian witness `V` with `V ⪰ 0` must vanish (equivalently, a nonzero traceless Hermitian matrix has a negative eigenvalue). -/ public def ZeroDiagonalPSD (d : ℕ) : Prop := ∀ V : Matrix (Fin d) (Fin d) ℂ, Matrix.PosSemidef V → (∀ i : Fin d, V i i = 0) → V = 0 /-- Proposition 1 of 1510.02736v1: an EP-POVM that is rank-`r` complete and that measures all diagonal elements of the density matrix is rank-`r` strictly-complete. The two analytic ingredients of the proof are isolated as hypotheses: the Schur-complement witness of Eqs. (14)–(17) (`hwitness`) and the zero-diagonal property of positive semidefinite matrices (`hzero`, Eq. (16): a traceless Hermitian `V` has a negative eigenvalue)."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.rankRStrictlyComplete_of_strictlyCompleteOn": {
+              "coverage": "full",
+              "note": "Bridge to `Concepts.StrictComplete`: if the linear Born map `ρ ↦ (a ↦ Tr(E_a ρ))` of a finite POVM `E` is strictly complete on the bounded-rank state class `Sᵣ`, then `E` is rank-`r` strictly complete in the sense of Definition 2 (Eq. (11) of 1510.02736v1)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.zeroDiagonalPSD_proved": {
+              "coverage": "full",
+              "note": "Constructive proof of ZeroDiagonalPSD d (Eq. (16)), discharging the analytic hypothesis hzero of Proposition 1."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.block_schur_congruence": {
+              "coverage": "full",
+              "note": "Eq. (6): exact block congruence factorization of [[A, B], [B†, C]] in terms of its Schur complement C - B† A⁻¹ B."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.block_posSemidef_iff_schur": {
+              "coverage": "full",
+              "note": "Repaired Eq. (9): Haynsworth positivity equivalence [[A, B], [B†, C]] ≥ 0 ↔ C - B† A⁻¹ B ≥ 0 for A > 0."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.block_rank_le_iff_schur_eq_zero": {
+              "coverage": "full",
+              "note": "Eqs. (5)–(8): for invertible r × r block A, [[A, B], [B†, C]] has rank ≤ r iff C = B† A⁻¹ B."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.proposition1_block_constructive": {
+              "coverage": "full",
+              "note": "Constructive Proposition 1 & Example 1 Eq. (19) strict completeness without axiomatized Schur-witness or zero-diagonal hypotheses."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.rankOneMinors_of_hasRankAtMost_one": {
+              "coverage": "full",
+              "note": "Rank-≤ 1 factorization implies vanishing 2 × 2 minors (RankOneMinors) underlying Eq. (23)."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.rankOne_firstRow_strictlyComplete": {
+              "coverage": "full",
+              "note": "Constructive rank-1 strict completeness of Flammia's PSI-complete first-row/column + diagonal EP-POVM outside ρ₀₀ = 0."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.boundedRank_free_params": {
+              "coverage": "full",
+              "note": "Sec. IV.A: real parameter count r² + 2r(d - r) = (2d - r)r (hence (2d - r)r - 1 free parameters for unit trace)."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.example1_ep_povm_outcome_count": {
+              "coverage": "full",
+              "note": "Repaired Eq. (18): exact Example 1 EP-POVM outcome count r + 2 ∑_{k=0}^{r-1}(d - 1 - k) + 1 = (2d - r)r + 1."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.example1_ep_povm_recovery": {
+              "coverage": "full",
+              "note": "Eq. (18): exact algebraic recovery of ρ_{k,k} and ρ_{n,k} from the generalized Flammia EP-POVM elements."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.example2_bases_and_repaired_indexing": {
+              "coverage": "full",
+              "note": "Sec. IV.B & Algorithm 1: 4r + 1 orthonormal bases (5 for r = 1), d(4r + 1) outcomes, and repaired Eqs. (23)–(25) valid window bounds i ≤ d - r - 2."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The paper establishes exact finite-dimensional algebraic completeness theorems and exact outcome/basis counts without asymptotic sample-size limits."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The paper constructs POVMs and orthonormal measurement bases without gate-level circuit depth or synthesis bounds."
+    },
+    "resource": {
+      "target": "Exact EP-POVM measurement-outcome count (2d - r)r + 1 (Example 1, Eq. (18)) and 4r + 1 orthonormal basis count (Example 2 / Algorithm 1) for rank-r strict completeness.",
+      "boundary": "Proves exact (2d - r)r - 1 parameter count, repaired (2d - r)r + 1 outcome count, and 4r + 1 basis / d(4r + 1) outcome counts in c002 (capped at B by e001–e002).",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.zeroDiagonalPSD_proved": {
+              "coverage": "full",
+              "note": "Constructive proof of ZeroDiagonalPSD d (Eq. (16)), discharging the analytic hypothesis hzero of Proposition 1."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.block_schur_congruence": {
+              "coverage": "full",
+              "note": "Eq. (6): exact block congruence factorization of [[A, B], [B†, C]] in terms of its Schur complement C - B† A⁻¹ B."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.block_posSemidef_iff_schur": {
+              "coverage": "full",
+              "note": "Repaired Eq. (9): Haynsworth positivity equivalence [[A, B], [B†, C]] ≥ 0 ↔ C - B† A⁻¹ B ≥ 0 for A > 0."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.block_rank_le_iff_schur_eq_zero": {
+              "coverage": "full",
+              "note": "Eqs. (5)–(8): for invertible r × r block A, [[A, B], [B†, C]] has rank ≤ r iff C = B† A⁻¹ B."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.proposition1_block_constructive": {
+              "coverage": "full",
+              "note": "Constructive Proposition 1 & Example 1 Eq. (19) strict completeness without axiomatized Schur-witness or zero-diagonal hypotheses."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.rankOneMinors_of_hasRankAtMost_one": {
+              "coverage": "full",
+              "note": "Rank-≤ 1 factorization implies vanishing 2 × 2 minors (RankOneMinors) underlying Eq. (23)."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.rankOne_firstRow_strictlyComplete": {
+              "coverage": "full",
+              "note": "Constructive rank-1 strict completeness of Flammia's PSI-complete first-row/column + diagonal EP-POVM outside ρ₀₀ = 0."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.boundedRank_free_params": {
+              "coverage": "full",
+              "note": "Sec. IV.A: real parameter count r² + 2r(d - r) = (2d - r)r (hence (2d - r)r - 1 free parameters for unit trace)."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.example1_ep_povm_outcome_count": {
+              "coverage": "full",
+              "note": "Repaired Eq. (18): exact Example 1 EP-POVM outcome count r + 2 ∑_{k=0}^{r-1}(d - 1 - k) + 1 = (2d - r)r + 1."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.example1_ep_povm_recovery": {
+              "coverage": "full",
+              "note": "Eq. (18): exact algebraic recovery of ρ_{k,k} and ρ_{n,k} from the generalized Flammia EP-POVM elements."
+            },
+            "QatlibQuantumMeasurement.Papers.BoundedRank15.example2_bases_and_repaired_indexing": {
+              "coverage": "full",
+              "note": "Sec. IV.B & Algorithm 1: 4r + 1 orthonormal bases (5 for r = 1), d(4r + 1) outcomes, and repaired Eqs. (23)–(25) valid window bounds i ≤ d - r - 2."
+            }
+          }
+        }
+      }
+    }
+  }
+}

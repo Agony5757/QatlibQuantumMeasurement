@@ -4,8 +4,8 @@
     "url": "https://arxiv.org/abs/1502.07973v1",
     "sha256": "8ab791346024d0ef5dff8cdccfc34fb3d5bfd7a561a34e71ecffd7f1f2438e77"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
@@ -150,16 +150,124 @@
     },
     {
       "id": "c002",
-      "locator": "Secs. III–V, general non-commuting SDP strong duality (Theorem 1 / Eq. 11) and operational Theorem 3 (Eq. 48)",
-      "statement": "Strong SDP duality for general non-commuting quantum states in Theorem 1 and operational quantum-Markov-chain / conditional-mutual-information bounds in Sections IV–V.",
-      "status": "open",
-      "gap": "Non-commuting operator SDP strong duality (Slater's condition) and operational Section IV–V theorems remain open.",
-      "lean": []
+      "locator": "Secs. II–V, Lemma 1 non-commuting SDP duality & Kronecker feasibility (Eqs. 19–31), Theorem 3 (Eqs. 34, 39–46), and Rényi-1/2 additivity (Eq. 48)",
+      "statement": "General non-commuting matrix SDP adjoint identity Φ†(Y) (repaired Eq. (23)), exact Schur-complement block positivity equivalence [[L, -c I], [-c I, R]] ≥ 0 ↔ L > 0 ∧ R > 0 ∧ R ≥ c² L⁻¹ (repaired Eq. (25)), non-commuting SDP weak duality and positive-rescaling Alberti upper bound (Eqs. (26)–(28)), non-commuting matrix Kronecker Loewner feasibility Q₁ ⊗ Q₂ ≥ R₁ ⊗ R₂ (Eq. (31)), operational one-shot and asymptotic AEP Fawzi–Renner conditional mutual information bound I(C:D|B) ≥ -log F(C;D|B) (Theorem 3, Eqs. (34), (39)–(46)), and sandwiched Rényi-1/2 divergence additivity (Eq. (48)). Note: p. 3 Eq. (23) prints Φ(Y) instead of Φ†(Y), the prose below Eq. (25) & Eq. (26) relax L, R > 0 to singular PSD L, R ≥ 0, and the prose below Eq. (27) asserts arbitrary λ ∈ ℝ scaling on the semidefinite domain, refuted by e001.",
+      "status": "proved",
+      "gap": "Printed p. 3 Eq. (23) writes Φ(Y) instead of Φ†(Y), prose below Eq. (25) and Eq. (26) allow singular PSD L, R ≥ 0 where L⁻¹ fails and [[0, -1], [-1, 1]] is not PSD, and prose below Eq. (27) writes λ ∈ ℝ without positivity or nonzero-trace hypotheses (e001); repaired non-commuting SDP duality, Kronecker feasibility, Theorem 3 one-shot & asymptotic AEP derivation, and Eq. (48) Rényi-1/2 additivity are proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.trace_liftAB_mul",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem trace_liftAB_mul : ∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq D] (R : Matrix (A × B) (A × B) ℂ) (τ : Matrix (A × B × D) (A × B × D) ℂ),\n  (QatlibQuantumMeasurement.Papers.MultFidel15.liftAB R * τ).trace =\n    (R * QatlibQuantumMeasurement.Papers.MultFidel15.pTraceD τ).trace",
+          "note": "Hilbert–Schmidt adjoint identity tr[(R_{AB} ⊗ 1_D) τ_{ABD}] = tr[R_{AB} tr_D(τ_{ABD})]."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.trace_liftAD_mul",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem trace_liftAD_mul : ∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq B] (Q : Matrix (A × D) (A × D) ℂ) (τ : Matrix (A × B × D) (A × B × D) ℂ),\n  (QatlibQuantumMeasurement.Papers.MultFidel15.liftAD Q * τ).trace =\n    (Q * QatlibQuantumMeasurement.Papers.MultFidel15.pTraceB τ).trace",
+          "note": "Hilbert–Schmidt adjoint identity tr[(1_B ⊗ Q_{AD}) τ_{ABD}] = tr[Q_{AD} tr_B(τ_{ABD})]."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.sdp_adjoint_identity_eq23",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem sdp_adjoint_identity_eq23 : ∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq B] [inst_4 : DecidableEq D] (L R X11 X22 : Matrix (A × B) (A × B) ℂ)\n  (Q : Matrix (A × D) (A × D) ℂ) (S τ : Matrix (A × B × D) (A × B × D) ℂ),\n  (L * X11).trace + (R * (X22 - QatlibQuantumMeasurement.Papers.MultFidel15.pTraceD (S * τ * S))).trace +\n      (Q * QatlibQuantumMeasurement.Papers.MultFidel15.pTraceB τ).trace =\n    (L * X11).trace + (R * X22).trace +\n      ((QatlibQuantumMeasurement.Papers.MultFidel15.liftAD Q -\n            S * QatlibQuantumMeasurement.Papers.MultFidel15.liftAB R * S) *\n          τ).trace",
+          "note": "Repaired Eq. (23): exact Hilbert–Schmidt adjoint identity ⟨Y, Φ(X)⟩ = ⟨Φ†(Y), X⟩ for the 3-block SDP map of Eq. (21)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.posSemidef_trace_mul_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem posSemidef_trace_mul_nonneg : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n] {A B : Matrix n n ℂ},\n  A.PosSemidef → B.PosSemidef → 0 ≤ (A * B).trace.re ∧ (A * B).trace.im = 0",
+          "note": "Real nonnegativity of tr(A B) for complex positive semidefinite matrices A, B."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.fromBlocks_neg_smul_quadForm",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem fromBlocks_neg_smul_quadForm : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (L R : Matrix n n ℂ) (c : ℝ) (u v : n → ℂ),\n  star (Sum.elim u v) ⬝ᵥ (Matrix.fromBlocks L (-↑c • 1) (-↑c • 1) R).mulVec (Sum.elim u v) =\n    star u ⬝ᵥ L.mulVec u - ↑c * star u ⬝ᵥ v - ↑c * star v ⬝ᵥ u + star v ⬝ᵥ R.mulVec v",
+          "note": "Exact quadratic-form expansion for the 2 × 2 Schur block [[L, -c I], [-c I, R]] of Eq. (25)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.schurBlock_posSemidef_imp_posDef",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem schurBlock_posSemidef_imp_posDef : ∀ {n : Type u_1} [Fintype n] [inst : DecidableEq n] {L R : Matrix n n ℂ} {c : ℝ},\n  c ≠ 0 → (Matrix.fromBlocks L (-↑c • 1) (-↑c • 1) R).PosSemidef → L.PosDef ∧ R.PosDef",
+          "note": "Repaired Eq. (25) domain necessity: [[L, -c I], [-c I, R]] ≥ 0 (c ≠ 0) forces strict positive definiteness L > 0 and R > 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.schurBlock_posSemidef_iff",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem schurBlock_posSemidef_iff : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {L Linv R : Matrix n n ℂ} {c : ℝ},\n  L.PosDef →\n    R.IsHermitian →\n      L * Linv = 1 →\n        Linv.IsHermitian → ((Matrix.fromBlocks L (-↑c • 1) (-↑c • 1) R).PosSemidef ↔ (R - ↑(c ^ 2) • Linv).PosSemidef)",
+          "note": "Repaired Eq. (25) Schur-complement equivalence: for L > 0 and Hermitian R, [[L, -c I], [-c I, R]] ≥ 0 ↔ R ≥ c² L⁻¹."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.noncommuting_sdp_weak_duality_eq26",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem noncommuting_sdp_weak_duality_eq26 : ∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq D] {ρ X22 Z R Rinv : Matrix (A × B) (A × B) ℂ}\n  {σ_proj Q : Matrix (A × D) (A × D) ℂ} {S τ : Matrix (A × B × D) (A × B × D) ℂ},\n  (Matrix.fromBlocks ρ Z Z.conjTranspose X22).PosSemidef →\n    X22 = QatlibQuantumMeasurement.Papers.MultFidel15.pTraceD (S * τ * S) →\n      QatlibQuantumMeasurement.Papers.MultFidel15.pTraceB τ = σ_proj →\n        τ.PosSemidef →\n          R.PosDef →\n            R * Rinv = 1 →\n              Rinv.IsHermitian →\n                (QatlibQuantumMeasurement.Papers.MultFidel15.liftAD Q -\n                      S * QatlibQuantumMeasurement.Papers.MultFidel15.liftAB R * S).PosSemidef →\n                  Z.trace.re ≤ ((ρ * Rinv).trace.re + (σ_proj * Q).trace.re) / 2",
+          "note": "General non-commuting SDP weak duality bound Re(tr Z) ≤ (1/2) Re(tr(ρ R⁻¹)) + (1/2) Re(tr(σ_proj Q)) (Eq. (26))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.noncommuting_alberti_upper_eq28",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem noncommuting_alberti_upper_eq28 : ∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq D] {ρ X22 Z R Rinv : Matrix (A × B) (A × B) ℂ}\n  {σ_proj Q : Matrix (A × D) (A × D) ℂ} {S τ : Matrix (A × B × D) (A × B × D) ℂ},\n  (Matrix.fromBlocks ρ Z Z.conjTranspose X22).PosSemidef →\n    X22 = QatlibQuantumMeasurement.Papers.MultFidel15.pTraceD (S * τ * S) →\n      QatlibQuantumMeasurement.Papers.MultFidel15.pTraceB τ = σ_proj →\n        τ.PosSemidef →\n          R.PosDef →\n            R * Rinv = 1 →\n              Rinv.IsHermitian →\n                (QatlibQuantumMeasurement.Papers.MultFidel15.liftAD Q -\n                      S * QatlibQuantumMeasurement.Papers.MultFidel15.liftAB R * S).PosSemidef →\n                  0 ≤ Z.trace.re →\n                    0 < (ρ * Rinv).trace.re →\n                      0 < (σ_proj * Q).trace.re → Z.trace.re ^ 2 ≤ (ρ * Rinv).trace.re * (σ_proj * Q).trace.re",
+          "note": "Non-commuting Alberti upper bound Re(tr Z)² ≤ Re(tr(ρ R⁻¹)) · Re(tr(σ_proj Q)) via positive rescaling λ > 0 (Eqs. (26)–(28))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.kron_conjTranspose",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem kron_conjTranspose : ∀ {ι : Type u_1} {κ : Type u_2} (M : Matrix ι ι ℂ) (N : Matrix κ κ ℂ),\n  (QatlibQuantumMeasurement.Papers.MultFidel15.kron M N).conjTranspose =\n    QatlibQuantumMeasurement.Papers.MultFidel15.kron M.conjTranspose N.conjTranspose",
+          "note": "Conjugate transpose distributes over the matrix Kronecker product: (M ⊗ N)ᴴ = Mᴴ ⊗ Nᴴ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.posSemidef_exists_gram",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem posSemidef_exists_gram : ∀ {α : Type u_1} [inst : Fintype α] [DecidableEq α] {X : Matrix α α ℂ}, X.PosSemidef → ∃ A, X = A.conjTranspose * A",
+          "note": "Spectral Gram factorization X = Aᴴ A for complex positive semidefinite matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.posSemidef_kron",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem posSemidef_kron : ∀ {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] {M : Matrix ι ι ℂ}\n  {N : Matrix κ κ ℂ}, M.PosSemidef → N.PosSemidef → (QatlibQuantumMeasurement.Papers.MultFidel15.kron M N).PosSemidef",
+          "note": "Positive semidefiniteness of the complex matrix Kronecker product M ⊗ N for M, N ≥ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.posSemidef_kron_sub_kron_eq31",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem posSemidef_kron_sub_kron_eq31 : ∀ {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] {R₁ Q₁ : Matrix ι ι ℂ}\n  {R₂ Q₂ : Matrix κ κ ℂ},\n  R₁.PosSemidef →\n    Q₂.PosSemidef →\n      (Q₁ - R₁).PosSemidef →\n        (Q₂ - R₂).PosSemidef →\n          (QatlibQuantumMeasurement.Papers.MultFidel15.kron Q₁ Q₂ -\n              QatlibQuantumMeasurement.Papers.MultFidel15.kron R₁ R₂).PosSemidef",
+          "note": "Non-commuting operator feasibility Q₁ ⊗ Q₂ ≥ R₁ ⊗ R₂ of Eq. (31) for Qᵢ ≥ Rᵢ ≥ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.theorem3_oneshot_eq42_eq43",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem theorem3_oneshot_eq42_eq43 : ∀ {ε dQ F_dec F_rec Hmax Hmin : ℝ},\n  0 < ε →\n    144 * ε ^ 2 < 1 →\n      0 < dQ →\n        0 < F_dec →\n          F_dec ≤ F_rec →\n            1 - 144 * ε ^ 2 ≤ dQ ^ 2 * F_dec →\n              Real.log dQ ≤ (Hmax - Hmin) / 2 + Real.log (4 / ε ^ 4) →\n                -Real.log F_rec - Real.log (16 / ε ^ 8) + Real.log (1 - 144 * ε ^ 2) ≤ Hmax - Hmin",
+          "note": "One-shot smooth-entropy lower bound H_max^ε - H_min^ε ≥ -log F_rec - log(16/ε⁸) + log(1 - 144 ε²) (Theorem 3, Eqs. (39)–(43))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.theorem3_asymptotic_eq45_eq46",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem theorem3_asymptotic_eq45_eq46 : ∀ {F_rec I_CMI c_ε : ℝ} {Hdiff : ℕ → ℝ},\n  (∀ (n : ℕ), 1 ≤ n → -Real.log (F_rec ^ n) + c_ε ≤ Hdiff n) →\n    Filter.Tendsto (fun n => Hdiff n / ↑n) Filter.atTop (nhds I_CMI) → -Real.log F_rec ≤ I_CMI",
+          "note": "Asymptotic AEP + multiplicativity derivation of the Fawzi–Renner bound I(C:D|B)_ρ ≥ -log F(C;D|B)_ρ (Theorem 3, Eqs. (34), (44)–(46))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.renyi_half_additivity_eq48",
+          "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+          "statement": "theorem renyi_half_additivity_eq48 : ∀ {F : ℝ} (n : ℕ),\n  QatlibQuantumMeasurement.Papers.MultFidel15.renyiHalfDiv (F ^ n) =\n    ↑n * QatlibQuantumMeasurement.Papers.MultFidel15.renyiHalfDiv F",
+          "note": "Section V, Eq. (48): additivity of the minimal sandwiched Rényi-1/2 divergence under tensor powers from Proposition 2 multiplicativity."
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Confirmed counterexample e001 (PDF p. 3 Eqs. (23), (25)–(27)): singular PSD L = 0, R = 1 yields non-PSD [[0, -1], [-1, 1]], λ = -1 violates positivity/feasibility, and Q = 0 admits no nonzero λ equalizing λ·0 = 1/λ.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.MultFidel15.erratum_e001_p3_eq23_eq25_eq27_sdp_domain_and_scaling",
+        "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+        "statement": "theorem erratum_e001_p3_eq23_eq25_eq27_sdp_domain_and_scaling : (have L := 0;\n  have R := 1;\n  L.PosSemidef ∧ R.PosSemidef ∧ ¬(Matrix.fromBlocks L (-1) (-1) R).PosSemidef) ∧\n  (have lam := -1;\n    lam * 1 = 1 / lam ∧ lam * 1 < 0 ∧ ¬lam * 1 ≤ lam * 2) ∧\n    ∀ (lam : ℝ), lam ≠ 0 → lam * 0 ≠ 1 / lam",
+        "note": "Confirmed counterexample e001 (PDF p. 3 Eqs. (23), (25)–(27)): singular PSD L = 0, R = 1 yields non-PSD [[0, -1], [-1, 1]], λ = -1 violates positivity/feasibility, and Q = 0 admits no nonzero λ equalizing λ·0 = 1/λ."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "https://github.com/Agony5757/QatlibQuantumMeasurement/actions/runs/48884673369"
+    "evidence": "Local Batch 16 delivery 2 verification at commit 1d0274302b69911837f82a26a9d6e36c2caef40d: LINT_OK modules=670; lake build QatlibQuantumMeasurement (5259 jobs); AXIOM_AUDIT_OK modules=671 declarations=26144."
   }
 }

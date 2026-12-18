@@ -17677,6 +17677,70 @@
     "statement": "theorem offSupport_moment_trace : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (ρ Q : Matrix I I ℂ) (N s jMean : ℝ),\n  Q * ρ = 0 →\n    (QatlibQuantumMeasurement.Papers.MpoTomog24.copySwap * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Q Q *\n          QatlibQuantumMeasurement.Papers.BoundedJoint26.gaussianCenteredMoment ρ N s jMean).trace =\n      ↑(jMean / (N * s)) * Q.trace ^ 2",
     "statement_sha256": "8a420f5ce3c913800b5fa5e531fef7dec40f49ce360676d1a44184f38f56d695"
   },
+  "QatlibQuantumMeasurement.Papers.BoundedRank15.block_posSemidef_iff_schur": {
+    "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
+    "note": "Repaired Eq. (9) of `1510.02736v1` (Haynsworth Schur-complement positivity criterion):\nfor strictly positive definite `A` (`A > 0`) with Hermitian inverse `Ainv` (`A * Ainv = 1`,\n`Ainvᴴ = Ainv`) and Hermitian `C`, the block matrix `[[A, B], [B†, C]]` is positive semidefinite\nif and only if its Schur complement `C - B† A⁻¹ B` is positive semidefinite.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BoundedRank15"
+      }
+    ],
+    "statement": "theorem block_posSemidef_iff_schur : ∀ {r m : ℕ} {A Ainv : Matrix (Fin r) (Fin r) ℂ} {B : Matrix (Fin r) (Fin m) ℂ} {C : Matrix (Fin m) (Fin m) ℂ},\n  A.PosDef →\n    C.IsHermitian →\n      A * Ainv = 1 →\n        Ainv.IsHermitian →\n          ((Matrix.fromBlocks A B B.conjTranspose C).PosSemidef ↔ (C - B.conjTranspose * Ainv * B).PosSemidef)",
+    "statement_sha256": "0f5ecd6209f5e67cc48a8142794418cf6a69e80e2f4942ce337ab15b8f8fd3c4"
+  },
+  "QatlibQuantumMeasurement.Papers.BoundedRank15.block_rank_le_iff_schur_eq_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
+    "note": "Eqs. (5)–(8) of `1510.02736v1` (rank-additivity completion): when the `r × r` top-left block\n`A` of a block matrix `M = [[A, B], [B†, C]]` is invertible (`A * Ainv = 1`), `M` has rank at\nmost `r` (factors as `U * V` through `Fin r`) if and only if the Schur complement vanishes,\n`C = B† A⁻¹ B`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BoundedRank15"
+      }
+    ],
+    "statement": "theorem block_rank_le_iff_schur_eq_zero : ∀ {r m : ℕ} {A Ainv : Matrix (Fin r) (Fin r) ℂ} {B : Matrix (Fin r) (Fin m) ℂ} {C : Matrix (Fin m) (Fin m) ℂ},\n  A * Ainv = 1 → ((∃ U V, Matrix.fromBlocks A B B.conjTranspose C = U * V) ↔ C = B.conjTranspose * Ainv * B)",
+    "statement_sha256": "58a3faf0c71b204448ba5ff0e70ffc844eb41b4f63cdc39db72104826b9e7e0f"
+  },
+  "QatlibQuantumMeasurement.Papers.BoundedRank15.block_schur_congruence": {
+    "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
+    "note": "Eq. (6) of `1510.02736v1`: exact block congruence factorization of a Hermitian block matrix\n`[[A, B], [B†, C]]` with invertible top-left block `A` (`A * Ainv = 1`, `Ainvᴴ = Ainv`) in terms\nof its Schur complement `S = C - B† A⁻¹ B`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BoundedRank15"
+      }
+    ],
+    "statement": "theorem block_schur_congruence : ∀ {r m : ℕ} (A Ainv : Matrix (Fin r) (Fin r) ℂ) (B : Matrix (Fin r) (Fin m) ℂ) (C : Matrix (Fin m) (Fin m) ℂ),\n  A * Ainv = 1 →\n    Ainv.IsHermitian →\n      Matrix.fromBlocks A B B.conjTranspose C =\n        Matrix.fromBlocks 1 0 (B.conjTranspose * Ainv) 1 * Matrix.fromBlocks A 0 0 (C - B.conjTranspose * Ainv * B) *\n          (Matrix.fromBlocks 1 0 (B.conjTranspose * Ainv) 1).conjTranspose",
+    "statement_sha256": "ad6a7bd9f8582bda8d77c880562096a8a0f085fda6296533a3f761645945c1e9"
+  },
+  "QatlibQuantumMeasurement.Papers.BoundedRank15.boundedRank_free_params": {
+    "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
+    "note": "Sec. IV.A of `1510.02736v1`: a rank-`r` unit-trace `d × d` density matrix has\n`(2 d - r) r - 1` real degrees of freedom (coming from `r²` parameters in the `r × r` diagonal\nblock `A` and `2 r (d - r)` real parameters in the `r × (d - r)` off-diagonal block `B`, minus\nthe unit-trace constraint).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BoundedRank15"
+      }
+    ],
+    "statement": "theorem boundedRank_free_params : ∀ (d r : ℕ), r ≤ d → r ^ 2 + 2 * r * (d - r) = (2 * d - r) * r",
+    "statement_sha256": "d61578d661b8d311146c90d41a25bc1f683194802c7af28b4a0235913f58b248"
+  },
   "QatlibQuantumMeasurement.Papers.BoundedRank15.epRankRComplete_of_epRankRStrictlyComplete": {
     "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
     "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
@@ -17805,6 +17869,84 @@
     "statement": "theorem eq23_three_point : ∀ {d : ℕ} {ρ : Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.BoundedRank15.RankOneMinors ρ → ∀ (i j k : Fin d), ρ i k * ρ j j = ρ i j * ρ j k",
     "statement_sha256": "bd375b5c3cc580eeb7c5d236305106cba2f285abcc3a6dd322025133600a40e6"
   },
+  "QatlibQuantumMeasurement.Papers.BoundedRank15.erratum_e001_p4_eq9_schur_trace_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
+    "note": "Witness for confirmed source erratum `e001` on p. 4 Eq. (9) of `1510.02736v1`, which asserts\n`ρ ≥ 0 ⟺ A > 0 ∧ ρ / A ≥ 0 ⟺ Tr(B A⁻¹ B†) ≤ Tr(C)`:\n(1) `A = [1] > 0`, `B = [0, 0]`, `C = diag(2, -1)` satisfies `Tr(B† A⁻¹ B) = 0 ≤ 1 = Tr(C)` yet\n`ρ = [[A, B], [B†, C]]` is NOT positive semidefinite (quadratic form `-1 < 0` on `e_{inr 1}`);\n(2) `A = [0]`, `B = [0]`, `C = [1]` yields a positive semidefinite matrix `ρ = diag(0, 1) ≥ 0`\neven though `A` is singular (`¬ A.PosDef`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "BoundedRank15",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_p4_eq9_schur_trace_iff : (have A := ![![1]];\n  have B := ![![0, 0]];\n  have C := ![![2, 0], ![0, -1]];\n  A.PosDef ∧ (B.conjTranspose * A * B).trace.re ≤ C.trace.re ∧ ¬(Matrix.fromBlocks A B B.conjTranspose C).PosSemidef) ∧\n  have A := ![![0]];\n  have B := ![![0]];\n  have C := ![![1]];\n  (Matrix.fromBlocks A B B.conjTranspose C).PosSemidef ∧ ¬A.PosDef",
+    "statement_sha256": "a73e023879918931ec9f9626ea235981b2a6ed669af450fdba103f251530068c"
+  },
+  "QatlibQuantumMeasurement.Papers.BoundedRank15.erratum_e002_p6_p8_eq18_eq20_eq23_eq24_eq25_indexing": {
+    "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
+    "note": "Witness for confirmed source erratum `e002` on pp. 6–8 of `1510.02736v1` (index-bound defects\nin Eqs. (18), (20), (23), (24), and (25)):\n(1) Eq. (18) sums `k = 0, …, r` (`r + 1` terms) and `n = 1, …, d - 1`, giving\n`(r + 1) + 2 (r + 1)(d - 1) ≠ (2 d - r) r` (at `d = 3, r = 1`, `10 ≠ 5`) and overlapping `n = k`\nat `k = 1, n = 1`;\n(2) Eq. (20) counts `k = 0, …, r - 1` as `r - 1` POVMs instead of `r` (at `r = 1`, `r - 1 = 0 < 1`);\n(3) Eq. (23) at `i = d - 2` (`d ≥ 2`) accesses index `i + 2 = d` (out of bounds for `0..d-1`),\nand Eq. (24) at `i = d - r - 1` (`d ≥ r + 1`) accesses `i + r + 1 = d` (out of bounds);\n(4) Eq. (25) prints top-right index `(i, i + r)` in an `r × r` submatrix whose diagonal starts at\n`(i + 1, i + 1)` (`i ≠ i + 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "BoundedRank15",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_p6_p8_eq18_eq20_eq23_eq24_eq25_indexing : 1 + 1 + 2 * (1 + 1) * (3 - 1) ≠ (2 * 3 - 1) * 1 ∧\n  (Finset.range 1).card ≠ 1 - 1 ∧\n    (∀ (d : ℕ), 2 ≤ d → ¬d - 2 + 2 < d) ∧ (∀ (d r : ℕ), r + 1 ≤ d → ¬d - r - 1 + r + 1 < d) ∧ ∀ (i : ℕ), i ≠ i + 1",
+    "statement_sha256": "8ee05ee01c17f1fe3419e1510c9d007e42ceec7e499735fbd7e230dde9bc0972"
+  },
+  "QatlibQuantumMeasurement.Papers.BoundedRank15.example1_ep_povm_outcome_count": {
+    "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
+    "note": "Repaired Eq. (18) of `1510.02736v1` (Example 1 EP-POVM outcome count): measuring the `r`\ndiagonal elements `E_k` (`k = 0, …, r - 1`), the `2 ∑_{k=0}^{r-1} (d - 1 - k)` off-diagonal\nelements `E_{k,n}, Ẽ_{k,n}` (`k < n < d`), and the completion element `E_last` gives exactly\n`(2 d - r) r + 1` POVM outcomes (generalizing Flammia's `2 d` outcomes at `r = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BoundedRank15"
+      }
+    ],
+    "statement": "theorem example1_ep_povm_outcome_count : ∀ (d r : ℕ), r ≤ d → r + 2 * ∑ k ∈ Finset.range r, (d - 1 - k) + 1 = (2 * d - r) * r + 1",
+    "statement_sha256": "96090e722c2adf18f262dcb2b7dd6250d7354aff77f0b33b0642da5ded0b0ddf"
+  },
+  "QatlibQuantumMeasurement.Papers.BoundedRank15.example1_ep_povm_recovery": {
+    "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
+    "note": "Eq. (18) of `1510.02736v1`: exact algebraic recovery of the diagonal entry `ρ_{k,k}` and the\noff-diagonal entries `ρ_{n,k}`, `ρ_{k,n}` from the Example 1 EP-POVM elements\n`E_k = a_k |k⟩⟨k|`, `E_{k,n} = b_k (I + |k⟩⟨n| + |n⟩⟨k|)`, and\n`Ẽ_{k,n} = b_k (I - i|k⟩⟨n| + i|n⟩⟨k|)` for any unit-trace matrix `ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BoundedRank15"
+      }
+    ],
+    "statement": "theorem example1_ep_povm_recovery : ∀ {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ),\n  ρ.trace = 1 →\n    ∀ (k n : Fin d) {a b : ℂ},\n      a ≠ 0 →\n        b ≠ 0 →\n          have Ek := Matrix.of fun i j => if i = k ∧ j = k then a else 0;\n          have Ekn :=\n            b •\n              ((1 + Matrix.of fun i j => if i = k ∧ j = n then 1 else 0) +\n                Matrix.of fun i j => if i = n ∧ j = k then 1 else 0);\n          have EknTilde :=\n            b •\n              ((1 - Complex.I • Matrix.of fun i j => if i = k ∧ j = n then 1 else 0) +\n                Complex.I • Matrix.of fun i j => if i = n ∧ j = k then 1 else 0);\n          (Ek * ρ).trace / a = ρ k k ∧ ((Ekn * ρ).trace - b + Complex.I * ((EknTilde * ρ).trace - b)) / (2 * b) = ρ n k",
+    "statement_sha256": "68f47024e92c14c6661a0320ab6b267cf75b6a9bb3468bfbcd0c7607145937b8"
+  },
+  "QatlibQuantumMeasurement.Papers.BoundedRank15.example2_bases_and_repaired_indexing": {
+    "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
+    "note": "Sec. IV.B & Algorithm 1 of `1510.02736v1` (Example 2 basis/outcome counts and repaired\nprincipal-submatrix indexing of Eqs. (23)–(25)):\n(1) `4 r + 1` orthonormal bases (`5` bases for `r = 1`) yield `d (4 r + 1)` projective outcomes\nand `(4 r + 1)(d - 1)` independent probabilities;\n(2) `(r + 2) × (r + 2)` contiguous principal submatrices `M_i` (`i, …, i + r + 1`) stay within\n`0, …, d - 1` if and only if `i ≤ d - r - 2` (for `r + 2 ≤ d`), giving `d - r - 1` valid windows\n(and `d - 2` windows `i = 0, …, d - 3` in Eq. (23) at `r = 1`), with every interior `r × r`\nsubmatrix `A_i` spanning indices `i + 1, …, i + r < d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BoundedRank15"
+      }
+    ],
+    "statement": "theorem example2_bases_and_repaired_indexing : ∀ (d r i : ℕ),\n  r + 2 ≤ d →\n    4 * 1 + 1 = 5 ∧\n      d * (4 * r + 1) - (4 * r + 1) = (4 * r + 1) * (d - 1) ∧\n        (i + r + 1 < d ↔ i ≤ d - r - 2) ∧ (i ≤ d - r - 2 → i + 1 < d ∧ i + r < d)",
+    "statement_sha256": "f4d123453b404229239ef65c94777196551b06ebbccce6af62da200e03cfddf3"
+  },
   "QatlibQuantumMeasurement.Papers.BoundedRank15.isDensityMatrix_of_boundedRankState": {
     "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
     "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
@@ -17837,6 +17979,54 @@
     "statement": "theorem proposition1 : ∀ {d : ℕ} {S : Set (Fin d × Fin d)} {r : ℕ},\n  QatlibQuantumMeasurement.Papers.BoundedRank15.EPRankRComplete S r →\n    (∀ (i : Fin d), (i, i) ∈ S) →\n      QatlibQuantumMeasurement.Papers.BoundedRank15.HasSchurWitness S r →\n        QatlibQuantumMeasurement.Papers.BoundedRank15.ZeroDiagonalPSD d →\n          QatlibQuantumMeasurement.Papers.BoundedRank15.EPRankRStrictlyComplete S r",
     "statement_sha256": "d4550005cb51bea87eed2abc2aaaea47bdccaa580f1c19f4d5bcbb4a92208019"
   },
+  "QatlibQuantumMeasurement.Papers.BoundedRank15.proposition1_block_constructive": {
+    "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
+    "note": "Constructive Proposition 1 and Example 1 (Eqs. (14)–(17), (19) of `1510.02736v1`) without\naxiomatized Schur-witness or zero-diagonal hypotheses: if a rank-`≤ r` block matrix\n`ρ = [[A, B], [B†, C_ρ]]` has strictly positive definite `r × r` block `A` (`A * Ainv = 1`,\n`Ainvᴴ = Ainv`), and a positive semidefinite block matrix `σ = [[A, B], [B†, C_σ]]` agrees with\n`ρ` on `A`, `B`, `B†` and on all diagonal entries of `C`, then the Schur witness\n`V = [[0, 0], [0, C_σ - B† A⁻¹ B]]` satisfies `V ≥ 0`, `σ = ρ + V`, and `V = 0`, whence `σ = ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BoundedRank15"
+      }
+    ],
+    "statement": "theorem proposition1_block_constructive : ∀ {r m : ℕ} {A Ainv : Matrix (Fin r) (Fin r) ℂ} {B : Matrix (Fin r) (Fin m) ℂ} {Cρ Cσ : Matrix (Fin m) (Fin m) ℂ},\n  A.PosDef →\n    A * Ainv = 1 →\n      Ainv.IsHermitian →\n        (∃ U V, Matrix.fromBlocks A B B.conjTranspose Cρ = U * V) →\n          (Matrix.fromBlocks A B B.conjTranspose Cσ).PosSemidef →\n            (∀ (j : Fin m), Cσ j j = Cρ j j) →\n              Matrix.fromBlocks A B B.conjTranspose Cσ = Matrix.fromBlocks A B B.conjTranspose Cρ",
+    "statement_sha256": "f75b2e9d0ebdaf528e4714d8e826f50f36b800f95deda8c736d7b7e5d613a4ab"
+  },
+  "QatlibQuantumMeasurement.Papers.BoundedRank15.rankOneMinors_of_hasRankAtMost_one": {
+    "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
+    "note": "Every rank-`≤ 1` matrix (`HasRankAtMost 1 ρ`) satisfies the `2 × 2` minor equations\n`RankOneMinors ρ` used in Eq. (23) of `1510.02736v1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BoundedRank15"
+      }
+    ],
+    "statement": "theorem rankOneMinors_of_hasRankAtMost_one : ∀ {d : ℕ} {ρ : Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.BoundedRank15.HasRankAtMost 1 ρ →\n    QatlibQuantumMeasurement.Papers.BoundedRank15.RankOneMinors ρ",
+    "statement_sha256": "fc4c241bb954b0e6344945060637e141c6ed9ae7d5d63fe384f6115c78e3fbdf"
+  },
+  "QatlibQuantumMeasurement.Papers.BoundedRank15.rankOne_firstRow_strictlyComplete": {
+    "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
+    "note": "Constructive rank-1 strict completeness of Flammia's PSI-complete EP-POVM (Sec. IV.A Example 1\nat `r = 1`, `1510.02736v1`): if `ρ` is a rank-1 density matrix outside the failure set\n(`ρ 0 0 ≠ 0`) and `σ` is any density matrix agreeing with `ρ` on the first row, first column,\nand all diagonal entries, then `σ = ρ` without any axiomatized Schur-witness hypothesis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BoundedRank15"
+      }
+    ],
+    "statement": "theorem rankOne_firstRow_strictlyComplete : ∀ {d : ℕ} [inst : NeZero d] {ρ σ : Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRankState 1 ρ →\n    QatlibQuantumMeasurement.Papers.BoundedRank15.IsDensityMatrix σ →\n      ρ 0 0 ≠ 0 →\n        (∀ (j : Fin d), σ 0 j = ρ 0 j) → (∀ (i : Fin d), σ i 0 = ρ i 0) → (∀ (i : Fin d), σ i i = ρ i i) → σ = ρ",
+    "statement_sha256": "08491071b4dbe2710519fd37e48b5f3113031429ca902ec48f5d284ef15d2777"
+  },
   "QatlibQuantumMeasurement.Papers.BoundedRank15.rankRComplete_of_rankRStrictlyComplete": {
     "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
     "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
@@ -17868,6 +18058,22 @@
     ],
     "statement": "theorem rankRStrictlyComplete_of_strictlyCompleteOn : ∀ {d m r : ℕ} (E : Fin m → Matrix (Fin d) (Fin d) ℂ) (A : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Fin m → ℂ),\n  (∀ (ρ : Matrix (Fin d) (Fin d) ℂ) (a : Fin m), A ρ a = (E a * ρ).trace) →\n    QatlibQuantumMeasurement.Concepts.StrictComplete.IsStrictlyCompleteOn A\n        {ρ | QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRankState r ρ} →\n      QatlibQuantumMeasurement.Papers.BoundedRank15.RankRStrictlyComplete E r",
     "statement_sha256": "877d793d7582b005bf18c7200e49b740d357b0e722c5ec7e69e33fd389ff387b"
+  },
+  "QatlibQuantumMeasurement.Papers.BoundedRank15.zeroDiagonalPSD_proved": {
+    "file": "QatlibQuantumMeasurement/Papers/BoundedRank15/BoundedRank.lean",
+    "module": "QatlibQuantumMeasurement.Papers.BoundedRank15.BoundedRank",
+    "note": "Constructive proof of `ZeroDiagonalPSD d` (Eq. (16) of `1510.02736v1`), discharging the\nanalytic hypothesis `hzero` of `proposition1`: any complex positive semidefinite matrix all of\nwhose diagonal entries vanish is identically zero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BoundedRank15"
+      }
+    ],
+    "statement": "theorem zeroDiagonalPSD_proved : ∀ (d : ℕ), QatlibQuantumMeasurement.Papers.BoundedRank15.ZeroDiagonalPSD d",
+    "statement_sha256": "4e3a76b320a7d6d24f57e18b91866b079499e4efcb76e3267e74962c67078d40"
   },
   "QatlibQuantumMeasurement.Papers.BrussOpt98.cloningFidelity_eq_paper": {
     "file": "QatlibQuantumMeasurement/Papers/BrussOpt98/CloningLimit.lean",
@@ -61202,6 +61408,21 @@
     "statement": "theorem dualVal_tensor : ∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} {A' : Type u_4} {B' : Type u_5} {D' : Type u_6} [inst : Fintype A]\n  [inst_1 : Fintype B] [inst_2 : Fintype D] [inst_3 : Fintype A'] [inst_4 : Fintype B'] [inst_5 : Fintype D']\n  (ρ : A × B → ℝ) (σ : A × D → ℝ) (ρ' : A' × B' → ℝ) (σ' : A' × D' → ℝ) (r : A × B → ℝ) (q : A × D → ℝ)\n  (r' : A' × B' → ℝ) (q' : A' × D' → ℝ),\n  QatlibQuantumMeasurement.Papers.MultFidel15.dualVal (QatlibQuantumMeasurement.Papers.MultFidel15.funTensor ρ ρ')\n      (QatlibQuantumMeasurement.Papers.MultFidel15.funTensor σ σ')\n      (QatlibQuantumMeasurement.Papers.MultFidel15.funTensor r r')\n      (QatlibQuantumMeasurement.Papers.MultFidel15.funTensor q q') =\n    QatlibQuantumMeasurement.Papers.MultFidel15.dualVal ρ σ r q *\n      QatlibQuantumMeasurement.Papers.MultFidel15.dualVal ρ' σ' r' q'",
     "statement_sha256": "3d7bec10cb01dab3d2c6115a7cfd1297ccdeb42722fc831b6cec9bd0374841da"
   },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.erratum_e001_p3_eq23_eq25_eq27_sdp_domain_and_scaling": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Witness for confirmed source erratum `e001` on p. 3 of `1502.07973v1` (below Eq. (25),\nEq. (26), and below Eq. (27)):\n(1) the Schur-complement equivalence below Eq. (25) fails for singular PSD `L = 0, R = 1`\n(since `[[0, -1], [-1, 1]]` has quadratic form `-1 < 0` on `(1, 1)`);\n(2) the unconstrained rescaling `λ ∈ ℝ` below Eq. (27) permits `λ = -1 < 0`, which equalizes\nthe two trace terms `λ · 1 = 1 / λ = -1` while violating positivity `λ R ≥ 0` and reversing\nthe Loewner inequality `1 ≤ 2` to `-1 > -2`;\n(3) on the semidefinite boundary `Q = 0 ≥ 0` allowed by Eq. (26), if `tr(ρ R⁻¹) = 1 > 0` and\n`tr(σ Q) = 0`, no scalar `λ ∈ ℝ` equalizes `λ · 0` with `1 / λ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MultFidel15",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_p3_eq23_eq25_eq27_sdp_domain_and_scaling : (have L := 0;\n  have R := 1;\n  L.PosSemidef ∧ R.PosSemidef ∧ ¬(Matrix.fromBlocks L (-1) (-1) R).PosSemidef) ∧\n  (have lam := -1;\n    lam * 1 = 1 / lam ∧ lam * 1 < 0 ∧ ¬lam * 1 ≤ lam * 2) ∧\n    ∀ (lam : ℝ), lam ≠ 0 → lam * 0 ≠ 1 / lam",
+    "statement_sha256": "37cfb21931192843995a75a881dcc34ef6034f757d68dd0e18dd14affe0165ca"
+  },
   "QatlibQuantumMeasurement.Papers.MultFidel15.exists_scale_eq": {
     "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
     "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
@@ -61233,6 +61454,38 @@
     ],
     "statement": "theorem feas_tensor : ∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} {A' : Type u_4} {B' : Type u_5} {D' : Type u_6} [Fintype A] [Fintype B]\n  [Fintype D] [Fintype A'] [Fintype B'] [Fintype D'] {r : A × B → ℝ} {q : A × D → ℝ} {r' : A' × B' → ℝ}\n  {q' : A' × D' → ℝ},\n  QatlibQuantumMeasurement.Papers.MultFidel15.Feas r q →\n    QatlibQuantumMeasurement.Papers.MultFidel15.Feas r' q' →\n      QatlibQuantumMeasurement.Papers.MultFidel15.Feas (QatlibQuantumMeasurement.Papers.MultFidel15.funTensor r r')\n        (QatlibQuantumMeasurement.Papers.MultFidel15.funTensor q q')",
     "statement_sha256": "7b5e8037f8b74424884cbdd6669baf0e55c11d03620324b8d582419898856a28"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.fromBlocks_neg_smul_quadForm": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Exact quadratic-form expansion for the `2 × 2` Schur block `[[L, -c I], [-c I, R]]`\nappearing in Eq. (25) of `1502.07973v1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem fromBlocks_neg_smul_quadForm : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (L R : Matrix n n ℂ) (c : ℝ) (u v : n → ℂ),\n  star (Sum.elim u v) ⬝ᵥ (Matrix.fromBlocks L (-↑c • 1) (-↑c • 1) R).mulVec (Sum.elim u v) =\n    star u ⬝ᵥ L.mulVec u - ↑c * star u ⬝ᵥ v - ↑c * star v ⬝ᵥ u + star v ⬝ᵥ R.mulVec v",
+    "statement_sha256": "3cb57975eb75917544627373cb1ce57aafe55c16042bdab8a908af8ee714d302"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.kron_conjTranspose": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Conjugate transpose commutes with the Kronecker product: `(M ⊗ N)ᴴ = Mᴴ ⊗ Nᴴ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem kron_conjTranspose : ∀ {ι : Type u_1} {κ : Type u_2} (M : Matrix ι ι ℂ) (N : Matrix κ κ ℂ),\n  (QatlibQuantumMeasurement.Papers.MultFidel15.kron M N).conjTranspose =\n    QatlibQuantumMeasurement.Papers.MultFidel15.kron M.conjTranspose N.conjTranspose",
+    "statement_sha256": "910bd63d59fd3bcc8596d19e506cde00b1e1e1deb1ec968588d6829a01c0e850"
   },
   "QatlibQuantumMeasurement.Papers.MultFidel15.kron_mul": {
     "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
@@ -61282,6 +61535,38 @@
     "statement": "theorem matDualObj_tensor : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] (ρ Rinv : Matrix ι ι ℂ) (σ Qinv : Matrix κ κ ℂ),\n  (QatlibQuantumMeasurement.Papers.MultFidel15.kron ρ σ *\n        QatlibQuantumMeasurement.Papers.MultFidel15.kron Rinv Qinv).trace =\n    (ρ * Rinv).trace * (σ * Qinv).trace",
     "statement_sha256": "08ad98ca77fcca7c34952feb72be02b475f4edf4b288bd979ab691295f7a9217"
   },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.noncommuting_alberti_upper_eq28": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Non-commuting Alberti upper bound (Eqs. (26)–(28) of `1502.07973v1`): optimizing the positive\nscale `λ > 0` in `(λ R, λ Q)` turns the additive weak-duality bound of Eq. (26) into the\nmultiplicative Alberti upper bound `Re(tr(Z))² ≤ Re(tr(ρ R⁻¹)) · Re(tr(σ_proj Q))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem noncommuting_alberti_upper_eq28 : ∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq D] {ρ X22 Z R Rinv : Matrix (A × B) (A × B) ℂ}\n  {σ_proj Q : Matrix (A × D) (A × D) ℂ} {S τ : Matrix (A × B × D) (A × B × D) ℂ},\n  (Matrix.fromBlocks ρ Z Z.conjTranspose X22).PosSemidef →\n    X22 = QatlibQuantumMeasurement.Papers.MultFidel15.pTraceD (S * τ * S) →\n      QatlibQuantumMeasurement.Papers.MultFidel15.pTraceB τ = σ_proj →\n        τ.PosSemidef →\n          R.PosDef →\n            R * Rinv = 1 →\n              Rinv.IsHermitian →\n                (QatlibQuantumMeasurement.Papers.MultFidel15.liftAD Q -\n                      S * QatlibQuantumMeasurement.Papers.MultFidel15.liftAB R * S).PosSemidef →\n                  0 ≤ Z.trace.re →\n                    0 < (ρ * Rinv).trace.re →\n                      0 < (σ_proj * Q).trace.re → Z.trace.re ^ 2 ≤ (ρ * Rinv).trace.re * (σ_proj * Q).trace.re",
+    "statement_sha256": "835b03b133c154fe78c5e218746dc12c6c0a3c0da71d0c1fc516e4f44313039b"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.noncommuting_sdp_weak_duality_eq26": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "General non-commuting SDP weak duality for Lemma 1 (Eqs. (19)–(28) of `1502.07973v1`):\nfor any primal-feasible `(X₁₁, Z, X₂₂, τ)` with `[[X₁₁, Z], [Zᴴ, X₂₂]] ≥ 0`, `X₁₁ = ρ`,\n`X₂₂ = tr_D(S τ S)`, `tr_B(τ) = σ_proj`, `τ ≥ 0`, and any dual-feasible `(R, Rinv, Q)` with\n`R > 0`, `R * Rinv = 1`, `Rinvᴴ = Rinv`, `1_B ⊗ Q ≥ S (R ⊗ 1_D) S`, we have the linear weak\nduality bound `Re(tr(Z)) ≤ (1/2) Re(tr(ρ R⁻¹)) + (1/2) Re(tr(σ_proj Q))` (Eq. (26)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem noncommuting_sdp_weak_duality_eq26 : ∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq D] {ρ X22 Z R Rinv : Matrix (A × B) (A × B) ℂ}\n  {σ_proj Q : Matrix (A × D) (A × D) ℂ} {S τ : Matrix (A × B × D) (A × B × D) ℂ},\n  (Matrix.fromBlocks ρ Z Z.conjTranspose X22).PosSemidef →\n    X22 = QatlibQuantumMeasurement.Papers.MultFidel15.pTraceD (S * τ * S) →\n      QatlibQuantumMeasurement.Papers.MultFidel15.pTraceB τ = σ_proj →\n        τ.PosSemidef →\n          R.PosDef →\n            R * Rinv = 1 →\n              Rinv.IsHermitian →\n                (QatlibQuantumMeasurement.Papers.MultFidel15.liftAD Q -\n                      S * QatlibQuantumMeasurement.Papers.MultFidel15.liftAB R * S).PosSemidef →\n                  Z.trace.re ≤ ((ρ * Rinv).trace.re + (σ_proj * Q).trace.re) / 2",
+    "statement_sha256": "7fb050ca2c15e922a5ac8b3e5bc63e4686955eae3827b13d650a2918e7622ffc"
+  },
   "QatlibQuantumMeasurement.Papers.MultFidel15.nonempty_valueSet": {
     "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
     "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
@@ -61313,6 +61598,70 @@
     ],
     "statement": "theorem overlap_pairVec : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] (x x' : ι → ℂ) (y y' : κ → ℂ),\n  QatlibQuantumMeasurement.Papers.MultFidel15.overlap (QatlibQuantumMeasurement.Papers.MultFidel15.pairVec x y)\n      (QatlibQuantumMeasurement.Papers.MultFidel15.pairVec x' y') =\n    QatlibQuantumMeasurement.Papers.MultFidel15.overlap x x' * QatlibQuantumMeasurement.Papers.MultFidel15.overlap y y'",
     "statement_sha256": "691d7bbc04f4326c5a4fd017847a94f39100157dc46908f3877e9447db1bf6d9"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.posSemidef_exists_gram": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Gram factorization of a complex positive semidefinite matrix: every `X ≥ 0` satisfies\n`X = Aᴴ * A` for a square matrix `A`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem posSemidef_exists_gram : ∀ {α : Type u_1} [inst : Fintype α] [DecidableEq α] {X : Matrix α α ℂ}, X.PosSemidef → ∃ A, X = A.conjTranspose * A",
+    "statement_sha256": "2b106e1795bbb398aad2e6a2ff71d22ef2b9add4a5481e8a3b15a4cc569c18f6"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.posSemidef_kron": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Positivity of the Kronecker product of complex positive semidefinite matrices:\nif `M ≥ 0` and `N ≥ 0`, then `M ⊗ N ≥ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem posSemidef_kron : ∀ {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] {M : Matrix ι ι ℂ}\n  {N : Matrix κ κ ℂ}, M.PosSemidef → N.PosSemidef → (QatlibQuantumMeasurement.Papers.MultFidel15.kron M N).PosSemidef",
+    "statement_sha256": "6e9c5081aaa3427501c378c723398a563741321f9122ec7bb60998952fcef345"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.posSemidef_kron_sub_kron_eq31": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Non-commuting matrix feasibility of Eq. (31) of `1502.07973v1`: if `Q₁ ≥ R₁ ≥ 0` and\n`Q₂ ≥ R₂ ≥ 0` in the Loewner order on finite-dimensional complex Hilbert spaces, then\n`Q₁ ⊗ Q₂ ≥ R₁ ⊗ R₂`. Applying this with `Qᵢ = 1_{Bᵢ} ⊗ Q_{AᵢDᵢ}` and\n`Rᵢ = R_{AᵢBᵢ} ⊗ 1_{Dᵢ}` gives the non-commuting operator inequality of Eq. (31).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem posSemidef_kron_sub_kron_eq31 : ∀ {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] {R₁ Q₁ : Matrix ι ι ℂ}\n  {R₂ Q₂ : Matrix κ κ ℂ},\n  R₁.PosSemidef →\n    Q₂.PosSemidef →\n      (Q₁ - R₁).PosSemidef →\n        (Q₂ - R₂).PosSemidef →\n          (QatlibQuantumMeasurement.Papers.MultFidel15.kron Q₁ Q₂ -\n              QatlibQuantumMeasurement.Papers.MultFidel15.kron R₁ R₂).PosSemidef",
+    "statement_sha256": "b8d494f3d90e8addb6abbe86ed318d7ca9f36e0f4250f8c59d20c24fb3a84b92"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.posSemidef_trace_mul_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "The Hilbert–Schmidt inner product `tr(A B)` of two complex positive semidefinite matrices\nis real and nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem posSemidef_trace_mul_nonneg : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n] {A B : Matrix n n ℂ},\n  A.PosSemidef → B.PosSemidef → 0 ≤ (A * B).trace.re ∧ (A * B).trace.im = 0",
+    "statement_sha256": "2efb6926d5896d80d6f4a1c8564f9725f2cba3e0f56d64ea04955dea94d9be22"
   },
   "QatlibQuantumMeasurement.Papers.MultFidel15.recFid_eq_of_isOpt": {
     "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
@@ -61377,6 +61726,70 @@
     ],
     "statement": "theorem recFid_tensor_le_mul : ∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} {A' : Type u_4} {B' : Type u_5} {D' : Type u_6} [inst : Fintype A]\n  [inst_1 : Fintype B] [inst_2 : Fintype D] [inst_3 : Fintype A'] [inst_4 : Fintype B'] [inst_5 : Fintype D']\n  {ρ : A × B → ℝ} {σ : A × D → ℝ} {ρ' : A' × B' → ℝ} {σ' : A' × D' → ℝ},\n  (∀ (i : A × B), 0 ≤ ρ i) →\n    (∀ (j : A × D), 0 ≤ σ j) →\n      (∀ (i : A' × B'), 0 ≤ ρ' i) →\n        (∀ (j : A' × D'), 0 ≤ σ' j) →\n          ∀ {F₁ F₂ : ℝ},\n            QatlibQuantumMeasurement.Papers.MultFidel15.IsOpt ρ σ F₁ →\n              QatlibQuantumMeasurement.Papers.MultFidel15.IsOpt ρ' σ' F₂ →\n                QatlibQuantumMeasurement.Papers.MultFidel15.recFid\n                    (QatlibQuantumMeasurement.Papers.MultFidel15.funTensor ρ ρ')\n                    (QatlibQuantumMeasurement.Papers.MultFidel15.funTensor σ σ') ≤\n                  F₁ * F₂",
     "statement_sha256": "0f82b1122c783c7f1831c032e0476440722c8f383ba49ee4272d66dee7dbdb12"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.renyi_half_additivity_eq48": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Section V, Eq. (48) of `1502.07973v1`: additivity of the minimal sandwiched Rényi-`1/2`\ndivergence of recovery under tensor powers, directly equivalent to Proposition 2\nmultiplicativity `F_n = F^n`: `D_{1/2}(ρ^{⊗ n} ‖ Γ_n(ρ_{BC}^{⊗ n})) = n · D_{1/2}(ρ ‖ Γ(ρ_{BC}))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem renyi_half_additivity_eq48 : ∀ {F : ℝ} (n : ℕ),\n  QatlibQuantumMeasurement.Papers.MultFidel15.renyiHalfDiv (F ^ n) =\n    ↑n * QatlibQuantumMeasurement.Papers.MultFidel15.renyiHalfDiv F",
+    "statement_sha256": "dc362ac211312af41735db95a1537788a57beaa79661f4a2001f7e5d43bb98fa"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.schurBlock_posSemidef_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Repaired Eq. (25) of `1502.07973v1` (Schur-complement equivalence): for positive definite\n`L` with Hermitian inverse `Linv` (`L * Linv = 1`, `Linv * L = 1`, `Linvᴴ = Linv`) and Hermitian\n`R`, the `2 × 2` block matrix `[[L, -c I], [-c I, R]]` is positive semidefinite if and only if\n`R ≥ c² L⁻¹`. Specializing to `c = 1` (or `c = 1/2` for Eq. (24)) yields the corrected\nequivalence of Eq. (25).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem schurBlock_posSemidef_iff : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {L Linv R : Matrix n n ℂ} {c : ℝ},\n  L.PosDef →\n    R.IsHermitian →\n      L * Linv = 1 →\n        Linv.IsHermitian → ((Matrix.fromBlocks L (-↑c • 1) (-↑c • 1) R).PosSemidef ↔ (R - ↑(c ^ 2) • Linv).PosSemidef)",
+    "statement_sha256": "0cc73316f836c559204bf6607fbee72d3a8370e87cc517735b8001faf60b8dbd"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.schurBlock_posSemidef_imp_posDef": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Repaired Eq. (25) of `1502.07973v1` (domain necessity): if the `2 × 2` block matrix\n`[[L, -c I], [-c I, R]]` (`c ≠ 0`) is positive semidefinite, then BOTH `L` and `R` must be\nstrictly positive definite (`L > 0` and `R > 0`), not merely positive semidefinite.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem schurBlock_posSemidef_imp_posDef : ∀ {n : Type u_1} [Fintype n] [inst : DecidableEq n] {L R : Matrix n n ℂ} {c : ℝ},\n  c ≠ 0 → (Matrix.fromBlocks L (-↑c • 1) (-↑c • 1) R).PosSemidef → L.PosDef ∧ R.PosDef",
+    "statement_sha256": "0aa9127ac7d00cb8fe21960ddeb997a4fbaabfcad19e3aacc1b12d959b8a3d77"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.sdp_adjoint_identity_eq23": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Repaired Eq. (23) of `1502.07973v1`: the exact Hilbert–Schmidt adjoint `Φ†(Y)` of the SDP\nconstraint map `Φ(X)` in Eq. (21). For any dual triple `(L, R, Q)`, primal variables\n`(X₁₁, X₂₂, τ)`, and operator `S` (representing `1_B ⊗ √σ_{AD}`),\n`⟨Y, Φ(X)⟩ = ⟨Φ†(Y), X⟩`, where the third diagonal block of `Φ†(Y)` is\n`1_B ⊗ Q_{AD} - S (R_{AB} ⊗ 1_D) S`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem sdp_adjoint_identity_eq23 : ∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq B] [inst_4 : DecidableEq D] (L R X11 X22 : Matrix (A × B) (A × B) ℂ)\n  (Q : Matrix (A × D) (A × D) ℂ) (S τ : Matrix (A × B × D) (A × B × D) ℂ),\n  (L * X11).trace + (R * (X22 - QatlibQuantumMeasurement.Papers.MultFidel15.pTraceD (S * τ * S))).trace +\n      (Q * QatlibQuantumMeasurement.Papers.MultFidel15.pTraceB τ).trace =\n    (L * X11).trace + (R * X22).trace +\n      ((QatlibQuantumMeasurement.Papers.MultFidel15.liftAD Q -\n            S * QatlibQuantumMeasurement.Papers.MultFidel15.liftAB R * S) *\n          τ).trace",
+    "statement_sha256": "7207d48efe1cf3047c37c5095544751e2c7210de775619434f1115ddd0778109"
   },
   "QatlibQuantumMeasurement.Papers.MultFidel15.sqrt_mul_le_half_add": {
     "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
@@ -61457,6 +61870,70 @@
     ],
     "statement": "theorem sum_mul_funTensor : ∀ {A : Type u_1} {D : Type u_2} {A' : Type u_3} {D' : Type u_4} [inst : Fintype A] [inst_1 : Fintype D]\n  [inst_2 : Fintype A'] [inst_3 : Fintype D'] (σ q : A × D → ℝ) (σ' q' : A' × D' → ℝ),\n  ∑ j, σ (j.1.1, j.2.1) * σ' (j.1.2, j.2.2) * (q (j.1.1, j.2.1) * q' (j.1.2, j.2.2)) =\n    (∑ j, σ j * q j) * ∑ j, σ' j * q' j",
     "statement_sha256": "04b03a81489262e3569d953f1798d49dd719e23ef5994fee94b669bd8e4ac39b"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.theorem3_asymptotic_eq45_eq46": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Asymptotic Fawzi–Renner conditional mutual information bound (Theorem 3, Eqs. (34), (44)–(46)\nof `1502.07973v1`): applying the one-shot bound Eq. (44) to `ρ^{⊗ n}` together with\nProposition 2 multiplicativity `F(ρ^{⊗ n}) = F(ρ)^n` and the smooth-entropy AEP\n`(H_max^ε(C^n|B^n) - H_min^ε(C^n|B^n D^n)) / n → I(C:D|B)_ρ` yields\n`I(C:D|B)_ρ ≥ -log F(C;D|B)_ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem theorem3_asymptotic_eq45_eq46 : ∀ {F_rec I_CMI c_ε : ℝ} {Hdiff : ℕ → ℝ},\n  (∀ (n : ℕ), 1 ≤ n → -Real.log (F_rec ^ n) + c_ε ≤ Hdiff n) →\n    Filter.Tendsto (fun n => Hdiff n / ↑n) Filter.atTop (nhds I_CMI) → -Real.log F_rec ≤ I_CMI",
+    "statement_sha256": "3eb3ddd92424977a9d118fdb281d3a2c63e0f2f7894f3672719d2911a7d8a844"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.theorem3_oneshot_eq42_eq43": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "One-shot smooth-entropy lower bound of Theorem 3 (Eqs. (39)–(43) of `1502.07973v1`):\ncombining the fidelity bound `d_Q² F_dec ≥ 1 - 144 ε²` (Eqs. (39)–(40)) with the one-shot\nstate-redistribution cost `log d_Q ≤ (1/2)(H_max^ε - H_min^ε) + log(4 / ε⁴)` (Eq. (41)) and\n`F_dec ≤ F_rec` yields\n`H_max^ε - H_min^ε ≥ -log F_rec - log(16 / ε⁸) + log(1 - 144 ε²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem theorem3_oneshot_eq42_eq43 : ∀ {ε dQ F_dec F_rec Hmax Hmin : ℝ},\n  0 < ε →\n    144 * ε ^ 2 < 1 →\n      0 < dQ →\n        0 < F_dec →\n          F_dec ≤ F_rec →\n            1 - 144 * ε ^ 2 ≤ dQ ^ 2 * F_dec →\n              Real.log dQ ≤ (Hmax - Hmin) / 2 + Real.log (4 / ε ^ 4) →\n                -Real.log F_rec - Real.log (16 / ε ^ 8) + Real.log (1 - 144 * ε ^ 2) ≤ Hmax - Hmin",
+    "statement_sha256": "c044a06fdd781d61e487f7ee5dd144f75cfaf29c9f69fc0fd52b599665c6cc75"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.trace_liftAB_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Hilbert–Schmidt adjoint identity for `tr_D` and `· ⊗ 1_D`:\n`tr[(R_{AB} ⊗ 1_D) τ_{ABD}] = tr[R_{AB} tr_D(τ_{ABD})]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem trace_liftAB_mul : ∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq D] (R : Matrix (A × B) (A × B) ℂ) (τ : Matrix (A × B × D) (A × B × D) ℂ),\n  (QatlibQuantumMeasurement.Papers.MultFidel15.liftAB R * τ).trace =\n    (R * QatlibQuantumMeasurement.Papers.MultFidel15.pTraceD τ).trace",
+    "statement_sha256": "31888976ecf513c19db8a410a1962a34577106f6276c47bf222e6c1268cba777"
+  },
+  "QatlibQuantumMeasurement.Papers.MultFidel15.trace_liftAD_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
+    "module": "QatlibQuantumMeasurement.Papers.MultFidel15.RecoveryFidelity",
+    "note": "Hilbert–Schmidt adjoint identity for `tr_B` and `1_B ⊗ ·`:\n`tr[(1_B ⊗ Q_{AD}) τ_{ABD}] = tr[Q_{AD} tr_B(τ_{ABD})]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "MultFidel15"
+      }
+    ],
+    "statement": "theorem trace_liftAD_mul : ∀ {A : Type u_1} {B : Type u_2} {D : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq B] (Q : Matrix (A × D) (A × D) ℂ) (τ : Matrix (A × B × D) (A × B × D) ℂ),\n  (QatlibQuantumMeasurement.Papers.MultFidel15.liftAD Q * τ).trace =\n    (Q * QatlibQuantumMeasurement.Papers.MultFidel15.pTraceB τ).trace",
+    "statement_sha256": "2fbd0e4237e66ce4747d09e1794e70d9b043a995b7fd9d070d9034061ed1c545"
   },
   "QatlibQuantumMeasurement.Papers.MultFidel15.uhlmannFid_pairVec": {
     "file": "QatlibQuantumMeasurement/Papers/MultFidel15/RecoveryFidelity.lean",
@@ -72845,6 +73322,37 @@
     "statement": "theorem I_mul_neg_I_mul : ∀ (u : ℂ), Complex.I * (-Complex.I * u) = u",
     "statement_sha256": "4fb38fa00560fa93538a28ed3624afa01ce8330290736635729bb582edb22bb6"
   },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.eq5_three_qubit_failing_set": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Eq. (5) of `1601.05379v1` (3-qubit failing set `F₁ = {IIZ, IZI, ZII, ZZZ}`):\n`V = IIZ + IZI + ZII + ZZZ = 4 (|000⟩⟨000| - |111⟩⟨111|)`, so the two distinct pure states\n`|000⟩⟨000|` and `|111⟩⟨111|` have identical expectations on all 60 three-qubit Paulis outside\n`F₁`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem eq5_three_qubit_failing_set : QatlibQuantumMeasurement.Papers.PauliPure16.pauli3Mat (0, 0, 3) +\n        QatlibQuantumMeasurement.Papers.PauliPure16.pauli3Mat (0, 3, 0) +\n      QatlibQuantumMeasurement.Papers.PauliPure16.pauli3Mat (3, 0, 0) +\n    QatlibQuantumMeasurement.Papers.PauliPure16.pauli3Mat (3, 3, 3) =\n  4 •\n    ((Matrix.of fun i j => if i = (false, false, false) ∧ j = (false, false, false) then 1 else 0) -\n      Matrix.of fun i j => if i = (true, true, true) ∧ j = (true, true, true) then 1 else 0)",
+    "statement_sha256": "dcb6ebf75f54bf0004f1c49f06601e69d4abafba25c68248de2eeaf763db07a1"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.erratum_e001_p2_detH_typo_and_p13_nonzero_cond": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Witness for confirmed source erratum `e001` of `1601.05379v1` (p. 2 `det(H)` formula below\nEq. (4) and p. 13 top-left Appendix A nonzero condition):\n(1) the exact determinant of the p. 2 matrix `H` is `(α₁² + α₂² + α₃² + α₄² + α₅²)²`, which\ndiffers from the printed 9-term sum at `(0, 0, 0, 1, 1)` (`4 ≠ 2`) and `(0, 1, 0, 0, 1)` (`4 ≠ 6`);\n(2) on p. 13 Appendix A, the expression\n`(-i + 2 b₁)(i + 2 b₁)²(1 + 2 i b₂)(i + 2 b₂)²(i - 2 b₃)²(i + 2 b₃)² · r · ((1 + 4 b₁²) p² + (1 + 4 b₂²) q² + (1 + 4 b₃²) r²)`\nis claimed to be \"always nonzero unless `p = q = r` or `r = 0`\" (omitting `= 0`), which is\nrefuted at `p = q = r = 1` where the product is strictly nonzero for every real `(b₁, b₂, b₃)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PauliPure16",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_p2_detH_typo_and_p13_nonzero_cond : (∀ (α₁ α₂ α₃ α₄ α₅ : ℝ),\n    (QatlibQuantumMeasurement.Papers.PauliPure16.displayedH_p2 α₁ α₂ α₃ α₄ α₅).det =\n      ↑((α₁ ^ 2 + α₂ ^ 2 + α₃ ^ 2 + α₄ ^ 2 + α₅ ^ 2) ^ 2)) ∧\n  QatlibQuantumMeasurement.Papers.PauliPure16.printedDetH_p2 0 0 0 1 1 ≠ (0 ^ 2 + 0 ^ 2 + 0 ^ 2 + 1 ^ 2 + 1 ^ 2) ^ 2 ∧\n    QatlibQuantumMeasurement.Papers.PauliPure16.printedDetH_p2 0 1 0 0 1 ≠ (0 ^ 2 + 1 ^ 2 + 0 ^ 2 + 0 ^ 2 + 1 ^ 2) ^ 2 ∧\n      ∀ (b₁ b₂ b₃ : ℝ),\n        have p := 1;\n        have q := 1;\n        have r := 1;\n        p = q ∧\n          q = r ∧\n            r ≠ 0 ∧\n              (-Complex.I + 2 * ↑b₁) * (Complex.I + 2 * ↑b₁) ^ 2 * (1 + 2 * Complex.I * ↑b₂) *\n                          (Complex.I + 2 * ↑b₂) ^ 2 *\n                        (Complex.I - 2 * ↑b₃) ^ 2 *\n                      (Complex.I + 2 * ↑b₃) ^ 2 *\n                    ↑r *\n                  ↑((1 + 4 * b₁ ^ 2) * p ^ 2 + (1 + 4 * b₂ ^ 2) * q ^ 2 + (1 + 4 * b₃ ^ 2) * r ^ 2) ≠\n                0",
+    "statement_sha256": "927a907b3a3ad64fe652c443db7eb218de8cfcdf36c0b0e9bb25494af6168fe7"
+  },
   "QatlibQuantumMeasurement.Papers.PauliPure16.ev_pauliI": {
     "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
     "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
@@ -72924,6 +73432,38 @@
     ],
     "statement": "theorem ev_phase_recovery : ∀ (ψ : QatlibQuantumMeasurement.Papers.PauliPure16.Qubit → ℂ),\n  QatlibQuantumMeasurement.Papers.PauliPure16.ev ψ QatlibQuantumMeasurement.Papers.PauliPure16.pauliX +\n      Complex.I * QatlibQuantumMeasurement.Papers.PauliPure16.ev ψ QatlibQuantumMeasurement.Papers.PauliPure16.pauliY =\n    2 * (star (ψ false) * ψ true)",
     "statement_sha256": "47eccafc3039bd0f4390711a4b86afcb325d13e3af1da9b6175333f5501418a8"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.hasAnticommCliqueAcc_of_subset": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Soundness of `hasAnticommCliqueAcc`: any `k`-element pairwise anticommuting subset of `L`\nthat also anticommutes with every element of `acc` witnesses `hasAnticommCliqueAcc k acc L = true`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem hasAnticommCliqueAcc_of_subset : ∀\n  (L acc :\n    List (QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1))\n  (k : ℕ)\n  (S :\n    Finset (QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1)),\n  S.card = k →\n    (∀ x ∈ S, x ∈ L) →\n      (∀ x ∈ S, ∀ y ∈ acc, QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Anticomm x y = true) →\n        (∀ x ∈ S, ∀ y ∈ S, x ≠ y → QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Anticomm x y = true) →\n          QatlibQuantumMeasurement.Papers.PauliPure16.hasAnticommCliqueAcc k acc L = true",
+    "statement_sha256": "9fc8406da44ca7162f5269194db23acd3ccae50f4ef3a7e68ce8bbba61eac7b3"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.isPureState2_of_rank1_projector": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Every Hermitian idempotent `Pmat` of trace `1` (`Pmatᴴ = Pmat`, `Pmat² = Pmat`,\n`tr Pmat = 1`) on `Qubit × Qubit` is a pure state `|ψ⟩⟨ψ|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem isPureState2_of_rank1_projector : ∀\n  {Pmat :\n    Matrix (QatlibQuantumMeasurement.Papers.PauliPure16.Qubit × QatlibQuantumMeasurement.Papers.PauliPure16.Qubit)\n      (QatlibQuantumMeasurement.Papers.PauliPure16.Qubit × QatlibQuantumMeasurement.Papers.PauliPure16.Qubit) ℂ},\n  Pmat.IsHermitian → Pmat * Pmat = Pmat → Pmat.trace = 1 → QatlibQuantumMeasurement.Papers.PauliPure16.IsPureState2 Pmat",
+    "statement_sha256": "b2bf00b7ca190e5477be60d96cf2361d3bb539c11d713f497ec5f0879446f7b3"
   },
   "QatlibQuantumMeasurement.Papers.PauliPure16.matTrace_pauliI": {
     "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
@@ -73053,6 +73593,22 @@
     "statement": "theorem matTrace_pauliZ_sq : QatlibQuantumMeasurement.Papers.PauliPure16.matTrace\n    (QatlibQuantumMeasurement.Papers.PauliPure16.pauliZ * QatlibQuantumMeasurement.Papers.PauliPure16.pauliZ) =\n  2",
     "statement_sha256": "bce32d869481f3fa1ab9bc02283294dff5c66acf74c2a4edaefb1f1632f23341"
   },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.matrix2_pauli_expansion": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Two-qubit Pauli basis expansion: any `4 × 4` complex matrix `M` equals\n`(1/4) ∑_p tr(P_p M) P_p`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem matrix2_pauli_expansion : ∀\n  (M :\n    Matrix (QatlibQuantumMeasurement.Papers.PauliPure16.Qubit × QatlibQuantumMeasurement.Papers.PauliPure16.Qubit)\n      (QatlibQuantumMeasurement.Papers.PauliPure16.Qubit × QatlibQuantumMeasurement.Papers.PauliPure16.Qubit) ℂ),\n  M =\n    (1 / 4) •\n      ∑ p,\n        (QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p * M).trace •\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p",
+    "statement_sha256": "c4a1c6223bd53224c17858338900c5b90da6035b6258e3895ef7305f33bb312e"
+  },
   "QatlibQuantumMeasurement.Papers.PauliPure16.neg_I_mul_I_mul": {
     "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
     "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
@@ -73084,6 +73640,198 @@
     ],
     "statement": "theorem neg_I_mul_neg_I_mul : ∀ (u : ℂ), -Complex.I * (-Complex.I * u) = -u",
     "statement_sha256": "ae7a725a23457bfa7ca7653a9e10607a386e5f72532a964a8407bfdf103fa8a1"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.no_six_mutually_anticommuting_pauli2": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Exhaustive combinatorial upper bound (§II.A of `1601.05379v1`): no 6 two-qubit Pauli\noperators can mutually anticommute (`≤ 5` maximum).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem no_six_mutually_anticommuting_pauli2 : ∀\n  (S :\n    Finset (QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1)),\n  (∀ p ∈ S, ∀ q ∈ S, p ≠ q → QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Anticomm p q = true) → S.card ≤ 5",
+    "statement_sha256": "6f019c17d4111e336008cc88372a1a34c572729e030525a95393c5b8f2239e3e"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.not_density_sub_pure_of_two_neg_eigs": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "General UDA spectral sufficiency criterion (§II p. 2 of `1601.05379v1`, Ref. [6]):\nif `σ` is any density matrix, `ρ = |ψ⟩⟨ψ|` is a pure state, and the difference `H = σ - ρ`\nhas at least two negative eigenvalues (equivalently, two orthonormal eigenvectors with negative\neigenvalues), then a contradiction follows (`False`). Hence if every nonzero Hermitian\n`H ∈ S(A)⊥` has at least two negative eigenvalues, `A` is UDA for all pure states.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem not_density_sub_pure_of_two_neg_eigs : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {σ : Matrix ι ι ℂ} {ψ : ι → ℂ},\n  σ.PosSemidef →\n    ∀ {v₁ v₂ : ι → ℂ} {l₁ l₂ : ℝ},\n      l₁ < 0 →\n        l₂ < 0 →\n          (σ - Matrix.of fun i j => ψ i * star (ψ j)).mulVec v₁ = ↑l₁ • v₁ →\n            (σ - Matrix.of fun i j => ψ i * star (ψ j)).mulVec v₂ = ↑l₂ • v₂ →\n              star v₁ ⬝ᵥ v₁ = 1 → star v₂ ⬝ᵥ v₂ = 1 → star v₁ ⬝ᵥ v₂ = 0 → False",
+    "statement_sha256": "f731bc443550363c0377b63ef18408d0a818de26073dbedf8e12934451546e8a"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat_comm_or_anticomm": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Single-qubit Pauli anticommutation characterization: `pauli1Anticomm a b = true` iff\n`σ_a σ_b = -σ_b σ_a`, and `false` iff `σ_a σ_b = σ_b σ_a`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem pauli1Mat_comm_or_anticomm : ∀ (a b : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Anticomm a b = true →\n      QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat b =\n        -(QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat b *\n            QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a)) ∧\n    (QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Anticomm a b = false →\n      QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat b =\n        QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat b *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a)",
+    "statement_sha256": "5598774026300373573f679bfe411c9dc60a5dc3285ef4cd7501a2bcb42b80b2"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat_isHermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Single-qubit Pauli matrices are Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem pauli1Mat_isHermitian : ∀ (a : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a).IsHermitian",
+    "statement_sha256": "b86dc65f0705597002eb42e77a6292695f6f6b3c352f44b6371e4d81c9a8c2b2"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat_sq": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Single-qubit Pauli matrices are involutions (`σ_a² = I`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem pauli1Mat_sq : ∀ (a : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a * QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a =\n    QatlibQuantumMeasurement.Papers.PauliPure16.pauliI",
+    "statement_sha256": "1ddb362fd32b82b1a27089b4ec06e7e1fda2fb67ba22d4f10c09bf49a1c7d85e"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat_trace_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Single-qubit Hilbert–Schmidt trace orthogonality: `tr(σ_a σ_b) = 2 δ_{ab}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem pauli1Mat_trace_mul : ∀ (a b : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a *\n        QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat b).trace =\n    if a = b then 2 else 0",
+    "statement_sha256": "15f278de7a894cfbf26d3095be09cf9742ed1d79074897277ff13a9635005ff3"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat_comm_or_anticomm": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Two-qubit Pauli commutation/anticommutation matches `pauli2Anticomm`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem pauli2Mat_comm_or_anticomm : ∀ (p q : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Anticomm p q = true →\n      QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat q =\n        -(QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat q *\n            QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p)) ∧\n    (QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Anticomm p q = false →\n      QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat q =\n        QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat q *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p)",
+    "statement_sha256": "006d13208f77d28261b6f695e6be8065cc4722e62e9e64cda343a27b93ea2354"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat_isHermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Two-qubit Pauli matrices are Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem pauli2Mat_isHermitian : ∀ (p : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p).IsHermitian",
+    "statement_sha256": "aa5acfef1f131721b47465e6e732666f5081562dc76e13b32d323b61d267c126"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Product of two-qubit Pauli matrices factorizes componentwise.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem pauli2Mat_mul : ∀ (p q : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p * QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat q =\n    fun i j =>\n    (QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat p.1 *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat q.1)\n        i.1 j.1 *\n      (QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat p.2 *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat q.2)\n        i.2 j.2",
+    "statement_sha256": "ed8161c7a9d21c689fbe15b6c3262ef51b440602a54a4472eb78d4f4a4e0d6e0"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat_sq": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Two-qubit Pauli matrices are involutions (`P² = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem pauli2Mat_sq : ∀ (p : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p * QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p = 1",
+    "statement_sha256": "96192fb063dfd242d09bfa28e3abba674f0befbc9589c3aa40918dcaaaf0a82a"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Two-qubit Pauli trace: `tr(I ⊗ I) = 4` and `tr(P) = 0` for all `P ≠ I ⊗ I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem pauli2Mat_trace : ∀ (p : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p).trace = if p = (0, 0) then 4 else 0",
+    "statement_sha256": "e20fc977ac448edf060188e68e11865aea04e62aa7443379819f3ce5d4d76470"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat_trace_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Two-qubit Pauli Hilbert–Schmidt orthogonality: `tr(P Q) = 4 δ_{P,Q}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem pauli2Mat_trace_mul : ∀ (p q : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p *\n        QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat q).trace =\n    if p = q then 4 else 0",
+    "statement_sha256": "1c9b5b9909655b56f7bb112a2854c7684481e55f4b3a85cd866b5c308f624e1d"
   },
   "QatlibQuantumMeasurement.Papers.PauliPure16.pauliI_isHermitian": {
     "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
@@ -73276,6 +74024,86 @@
     ],
     "statement": "theorem pureProj_expansion_normalized : ∀ (ψ : QatlibQuantumMeasurement.Papers.PauliPure16.Qubit → ℂ),\n  QatlibQuantumMeasurement.Papers.PauliPure16.IsNormalized ψ →\n    QatlibQuantumMeasurement.Papers.PauliPure16.pureProj ψ =\n      QatlibQuantumMeasurement.Papers.PauliPure16.reconstruction 1\n        (QatlibQuantumMeasurement.Papers.PauliPure16.ev ψ QatlibQuantumMeasurement.Papers.PauliPure16.pauliX)\n        (QatlibQuantumMeasurement.Papers.PauliPure16.ev ψ QatlibQuantumMeasurement.Papers.PauliPure16.pauliY)\n        (QatlibQuantumMeasurement.Papers.PauliPure16.ev ψ QatlibQuantumMeasurement.Papers.PauliPure16.pauliZ)",
     "statement_sha256": "4007c929b23d2d33bb4d99ed28fdf447abc5dca551f81a429db995211ebb08f7"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.theorem1_optimality_min11": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Theorem 1 (optimality, §II.A of `1601.05379v1`): no set `A` of fewer than `11` two-qubit\nPauli operators (containing `II`) can be UDA for all two-qubit pure states. Indeed, `Aᶜ` has\nsize `≥ 6`, hence contains two distinct commuting non-identity Paulis `P, Q`, and the two\ndistinct pure states `Pp = (I + P + Q + PQ)/4` and `Pm = (I - P - Q + PQ)/4` agree on\nevery observable in `A`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem theorem1_optimality_min11 : ∀\n  (A :\n    Finset (QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1)),\n  (0, 0) ∈ A → A.card < 11 → ¬QatlibQuantumMeasurement.Papers.PauliPure16.IsUDA2 A",
+    "statement_sha256": "59d12a12fa789546ef2d167acfe00a5fa4f3dcc960f1d435d0627425a0574200"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.theorem1_sufficiency_uda": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Theorem 1 (sufficiency) of `1601.05379v1`: the 11 Pauli operators\n`A = {II, IX, IY, IZ, XI, YX, YY, YZ, ZX, ZY, ZZ}` of Eq. (3) uniquely determine every\ntwo-qubit pure state among all two-qubit density matrices (`IsUDA2 thm1Paulis`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem theorem1_sufficiency_uda : QatlibQuantumMeasurement.Papers.PauliPure16.IsUDA2 QatlibQuantumMeasurement.Papers.PauliPure16.thm1Paulis",
+    "statement_sha256": "512e7dda8f619b1f42713263b994b92d90ee7c0d47ae22e03fa10debddee146c"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.theorem2_and_corollary1_setting_coverage": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Theorem 2 cardinality & Corollary 1 exact setting coverage (`1601.05379v1`, Eqs. (6), (12)):\n(1) `thm2Paulis` has cardinality `31` (`< 64`, omitting `33` Paulis) and intersects `F₁`;\n(2) `cor1Settings2` has `7` settings (`< 9 = 3²`) covering all `11` operators of `thm1Paulis`;\n(3) `cor1Settings3` has `19` settings (`< 27 = 3³`) covering `56` of `64` three-qubit Paulis\nand covering EVERY operator of the local-Clifford-equivalent copy `thm2Paulis.image cliffordCycleQ1`\nof Theorem 2's 31-Pauli set.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem theorem2_and_corollary1_setting_coverage : QatlibQuantumMeasurement.Papers.PauliPure16.thm2Paulis.card = 31 ∧\n  QatlibQuantumMeasurement.Papers.PauliPure16.cor1Settings2.card = 7 ∧\n    QatlibQuantumMeasurement.Papers.PauliPure16.cor1Settings3.card = 19 ∧\n      (∀ p ∈ QatlibQuantumMeasurement.Papers.PauliPure16.thm1Paulis,\n          ∃ s ∈ QatlibQuantumMeasurement.Papers.PauliPure16.cor1Settings2,\n            QatlibQuantumMeasurement.Papers.PauliPure16.coveredBySetting2 s p = true) ∧\n        (∀ p ∈ QatlibQuantumMeasurement.Papers.PauliPure16.thm2Paulis,\n            ∃ s ∈ QatlibQuantumMeasurement.Papers.PauliPure16.cor1Settings3,\n              QatlibQuantumMeasurement.Papers.PauliPure16.coveredBySetting3 s\n                  (QatlibQuantumMeasurement.Papers.PauliPure16.cliffordCycleQ1 p) =\n                true) ∧\n          {p |\n                ∃ s ∈ QatlibQuantumMeasurement.Papers.PauliPure16.cor1Settings3,\n                  QatlibQuantumMeasurement.Papers.PauliPure16.coveredBySetting3 s p = true}.card =\n            56",
+    "statement_sha256": "9a92462df981d60e57c8d530328d21758c83b60a5a245f3490ae2124105ac020"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.thm1KernelOp_sq_and_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Clifford-algebra squaring identity for Eq. (4) of `1601.05379v1`: because `{XX, XY, XZ, YI, ZI}`\nare 5 mutually anticommuting involutions, `H² = (α₁² + α₂² + α₃² + α₄² + α₅²) I₄` and `tr H = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem thm1KernelOp_sq_and_trace : ∀ (α₁ α₂ α₃ α₄ α₅ : ℝ),\n  QatlibQuantumMeasurement.Papers.PauliPure16.thm1KernelOp α₁ α₂ α₃ α₄ α₅ *\n        QatlibQuantumMeasurement.Papers.PauliPure16.thm1KernelOp α₁ α₂ α₃ α₄ α₅ =\n      ↑(α₁ ^ 2 + α₂ ^ 2 + α₃ ^ 2 + α₄ ^ 2 + α₅ ^ 2) • 1 ∧\n    (QatlibQuantumMeasurement.Papers.PauliPure16.thm1KernelOp α₁ α₂ α₃ α₄ α₅).trace = 0 ∧\n      (QatlibQuantumMeasurement.Papers.PauliPure16.thm1KernelOp α₁ α₂ α₃ α₄ α₅).IsHermitian",
+    "statement_sha256": "ead9f62fe9ff996cfb327948f274500f854354aedefe943cc392baa4e410546f"
+  },
+  "QatlibQuantumMeasurement.Papers.PauliPure16.thm1Paulis_card_and_complement": {
+    "file": "QatlibQuantumMeasurement/Papers/PauliPure16/PauliPureState.lean",
+    "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+    "note": "Cardinality and exact complementarity of `thm1Paulis` (11 elements) and `thm1Unmeasured`\n(5 mutually anticommuting elements) inside the 16 two-qubit Paulis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PauliPure16"
+      }
+    ],
+    "statement": "theorem thm1Paulis_card_and_complement : QatlibQuantumMeasurement.Papers.PauliPure16.thm1Paulis.card = 11 ∧\n  QatlibQuantumMeasurement.Papers.PauliPure16.thm1Unmeasured.card = 5 ∧\n    (∀ (p : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n        p ∈ QatlibQuantumMeasurement.Papers.PauliPure16.thm1Paulis ↔\n          p ∉ QatlibQuantumMeasurement.Papers.PauliPure16.thm1Unmeasured) ∧\n      ∀ p ∈ QatlibQuantumMeasurement.Papers.PauliPure16.thm1Unmeasured,\n        ∀ q ∈ QatlibQuantumMeasurement.Papers.PauliPure16.thm1Unmeasured,\n          p ≠ q → QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Anticomm p q = true",
+    "statement_sha256": "583ef5d82fd8486646b0a2f4834bf488b260a0b1299726eef63485fd0a8fd262"
   },
   "QatlibQuantumMeasurement.Papers.PauliPureOpt26.alg3_queries_and_level_check_lemma12": {
     "file": "QatlibQuantumMeasurement/Papers/PauliPureOpt26/PauliPureTreeTomography.lean",

@@ -4,8 +4,8 @@
     "url": "https://arxiv.org/abs/1601.05379v1",
     "sha256": "8e456d7014f5ef920302f6e2e59ef85df58d8d96f321a15f35595749da05570c"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
@@ -192,16 +192,154 @@
     },
     {
       "id": "c002",
-      "locator": "Multi-qubit N-qubit Pauli measurement set bounds (3N + 1 / 5N + 1 settings) and experimental NMR/photonic demonstrations",
-      "statement": "General N-qubit pure-state uniqueness with O(N) Pauli measurement settings and experimental reconstructions.",
-      "status": "open",
-      "gap": "General N-qubit pure-state Pauli uniqueness theorems and experimental noise analysis remain open.",
-      "lean": []
+      "locator": "Secs. II & V, Theorems 1–2 (Eqs. 3–6), Corollary 1 (Eq. 12), and Appendix A",
+      "statement": "General UDA spectral sufficiency criterion (two negative eigenvalues forbid σ - |ψ⟩⟨ψ|), complete Theorem 1 for n = 2 (sufficiency of the 11 Pauli observables of Eq. (3) via Clifford-algebra squaring H² = (∑ αᵢ²) I₄ and exact optimality that no set of < 11 two-qubit Paulis containing II is UDA, proved via exhaustive ≤ 5 mutually anticommuting clique bound and explicit commuting-pair pure-state counterexamples), Theorem 2 failing-set identity Eq. (5) V = IIZ + IZI + ZII + ZZZ = 4(|000⟩⟨000| - |111⟩⟨111|) and 31-Pauli cardinality of Eq. (6), and Corollary 1 separable optical setting reductions (7 < 9 settings covering all 11 Paulis of Theorem 1 for n = 2, and 19 < 27 settings Eq. (12) covering 56 of 64 three-qubit Paulis including a local-Clifford-equivalent copy of Theorem 2's 31 Paulis for n = 3). Note: p. 2 printed det(H) below Eq. (4) and p. 13 Appendix A nonzero condition contain algebraic errors refuted by e001.",
+      "status": "proved",
+      "gap": "Printed p. 2 det(H) below Eq. (4) substitutes α₂ for α₄ in two terms (giving 2 and 6 instead of 4), and p. 13 Appendix A asserts a product is nonzero unless 'p = q = r or r = 0' (omitting '= 0', refuted at p = q = r = 1) (e001); exact UDA spectral criterion, full Theorem 1 sufficiency & min-11 optimality, Eq. (5) failing set, and Corollary 1 7-setting / 19-setting local-Clifford coverage are proved (note: general n ≥ 4 is explicitly left open by the paper in Sec. VI).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat_sq",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem pauli1Mat_sq : ∀ (a : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a * QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a =\n    QatlibQuantumMeasurement.Papers.PauliPure16.pauliI",
+          "note": "Involutivity σ_a² = I for indexed single-qubit Pauli operators."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat_isHermitian",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem pauli1Mat_isHermitian : ∀ (a : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a).IsHermitian",
+          "note": "Hermiticity of indexed single-qubit Pauli operators."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat_comm_or_anticomm",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem pauli1Mat_comm_or_anticomm : ∀ (a b : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Anticomm a b = true →\n      QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat b =\n        -(QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat b *\n            QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a)) ∧\n    (QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Anticomm a b = false →\n      QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat b =\n        QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat b *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a)",
+          "note": "Exact commutation/anticommutation characterization of single-qubit Pauli operators."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat_trace_mul",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem pauli1Mat_trace_mul : ∀ (a b : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat a *\n        QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat b).trace =\n    if a = b then 2 else 0",
+          "note": "Single-qubit Hilbert–Schmidt orthogonality tr(σ_a σ_b) = 2 δ_{ab}."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat_isHermitian",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem pauli2Mat_isHermitian : ∀ (p : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p).IsHermitian",
+          "note": "Hermiticity of two-qubit Pauli tensor products."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat_mul",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem pauli2Mat_mul : ∀ (p q : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p * QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat q =\n    fun i j =>\n    (QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat p.1 *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat q.1)\n        i.1 j.1 *\n      (QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat p.2 *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli1Mat q.2)\n        i.2 j.2",
+          "note": "Componentwise product factorization for two-qubit Pauli tensor products."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat_sq",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem pauli2Mat_sq : ∀ (p : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p * QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p = 1",
+          "note": "Involutivity P² = I₄ of two-qubit Pauli operators."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat_trace",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem pauli2Mat_trace : ∀ (p : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p).trace = if p = (0, 0) then 4 else 0",
+          "note": "Trace of two-qubit Pauli operators: tr(II) = 4 and tr(P) = 0 for P ≠ II."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat_comm_or_anticomm",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem pauli2Mat_comm_or_anticomm : ∀ (p q : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Anticomm p q = true →\n      QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat q =\n        -(QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat q *\n            QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p)) ∧\n    (QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Anticomm p q = false →\n      QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat q =\n        QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat q *\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p)",
+          "note": "Exact characterization of two-qubit Pauli commutation and anticommutation via pauli2Anticomm."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat_trace_mul",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem pauli2Mat_trace_mul : ∀ (p q : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n  (QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p *\n        QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat q).trace =\n    if p = q then 4 else 0",
+          "note": "Two-qubit Pauli Hilbert–Schmidt orthogonality tr(P Q) = 4 δ_{P,Q}."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.not_density_sub_pure_of_two_neg_eigs",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem not_density_sub_pure_of_two_neg_eigs : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {σ : Matrix ι ι ℂ} {ψ : ι → ℂ},\n  σ.PosSemidef →\n    ∀ {v₁ v₂ : ι → ℂ} {l₁ l₂ : ℝ},\n      l₁ < 0 →\n        l₂ < 0 →\n          (σ - Matrix.of fun i j => ψ i * star (ψ j)).mulVec v₁ = ↑l₁ • v₁ →\n            (σ - Matrix.of fun i j => ψ i * star (ψ j)).mulVec v₂ = ↑l₂ • v₂ →\n              star v₁ ⬝ᵥ v₁ = 1 → star v₂ ⬝ᵥ v₂ = 1 → star v₁ ⬝ᵥ v₂ = 0 → False",
+          "note": "General UDA spectral sufficiency criterion (§II p. 2, Ref. [6]): two orthonormal negative eigenvectors of σ - |ψ⟩⟨ψ| contradict σ ≥ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.thm1Paulis_card_and_complement",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem thm1Paulis_card_and_complement : QatlibQuantumMeasurement.Papers.PauliPure16.thm1Paulis.card = 11 ∧\n  QatlibQuantumMeasurement.Papers.PauliPure16.thm1Unmeasured.card = 5 ∧\n    (∀ (p : QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1),\n        p ∈ QatlibQuantumMeasurement.Papers.PauliPure16.thm1Paulis ↔\n          p ∉ QatlibQuantumMeasurement.Papers.PauliPure16.thm1Unmeasured) ∧\n      ∀ p ∈ QatlibQuantumMeasurement.Papers.PauliPure16.thm1Unmeasured,\n        ∀ q ∈ QatlibQuantumMeasurement.Papers.PauliPure16.thm1Unmeasured,\n          p ≠ q → QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Anticomm p q = true",
+          "note": "Exact 11-element cardinality of Theorem 1's Eq. (3) set and pairwise anticommutation of its 5-element complement {XX, XY, XZ, YI, ZI}."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.thm1KernelOp_sq_and_trace",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem thm1KernelOp_sq_and_trace : ∀ (α₁ α₂ α₃ α₄ α₅ : ℝ),\n  QatlibQuantumMeasurement.Papers.PauliPure16.thm1KernelOp α₁ α₂ α₃ α₄ α₅ *\n        QatlibQuantumMeasurement.Papers.PauliPure16.thm1KernelOp α₁ α₂ α₃ α₄ α₅ =\n      ↑(α₁ ^ 2 + α₂ ^ 2 + α₃ ^ 2 + α₄ ^ 2 + α₅ ^ 2) • 1 ∧\n    (QatlibQuantumMeasurement.Papers.PauliPure16.thm1KernelOp α₁ α₂ α₃ α₄ α₅).trace = 0 ∧\n      (QatlibQuantumMeasurement.Papers.PauliPure16.thm1KernelOp α₁ α₂ α₃ α₄ α₅).IsHermitian",
+          "note": "Clifford-algebra squaring H² = (α₁² + α₂² + α₃² + α₄² + α₅²) I₄ and tracelessness for Eq. (4)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.matrix2_pauli_expansion",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem matrix2_pauli_expansion : ∀\n  (M :\n    Matrix (QatlibQuantumMeasurement.Papers.PauliPure16.Qubit × QatlibQuantumMeasurement.Papers.PauliPure16.Qubit)\n      (QatlibQuantumMeasurement.Papers.PauliPure16.Qubit × QatlibQuantumMeasurement.Papers.PauliPure16.Qubit) ℂ),\n  M =\n    (1 / 4) •\n      ∑ p,\n        (QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p * M).trace •\n          QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Mat p",
+          "note": "Complete two-qubit Pauli basis expansion M = (1/4) ∑_p tr(P_p M) P_p."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.theorem1_sufficiency_uda",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem theorem1_sufficiency_uda : QatlibQuantumMeasurement.Papers.PauliPure16.IsUDA2 QatlibQuantumMeasurement.Papers.PauliPure16.thm1Paulis",
+          "note": "Theorem 1 (sufficiency, Eq. (3)): the 11 two-qubit Pauli operators uniquely determine every two-qubit pure state among all density matrices (IsUDA2)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.hasAnticommCliqueAcc_of_subset",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem hasAnticommCliqueAcc_of_subset : ∀\n  (L acc :\n    List (QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1))\n  (k : ℕ)\n  (S :\n    Finset (QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1)),\n  S.card = k →\n    (∀ x ∈ S, x ∈ L) →\n      (∀ x ∈ S, ∀ y ∈ acc, QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Anticomm x y = true) →\n        (∀ x ∈ S, ∀ y ∈ S, x ≠ y → QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Anticomm x y = true) →\n          QatlibQuantumMeasurement.Papers.PauliPure16.hasAnticommCliqueAcc k acc L = true",
+          "note": "Soundness of the structurally recursive anticommuting-clique detector on two-qubit Pauli lists."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.no_six_mutually_anticommuting_pauli2",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem no_six_mutually_anticommuting_pauli2 : ∀\n  (S :\n    Finset (QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1)),\n  (∀ p ∈ S, ∀ q ∈ S, p ≠ q → QatlibQuantumMeasurement.Papers.PauliPure16.pauli2Anticomm p q = true) → S.card ≤ 5",
+          "note": "Exhaustive combinatorial bound (§II.A): at most 5 two-qubit Pauli operators can mutually anticommute."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.isPureState2_of_rank1_projector",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem isPureState2_of_rank1_projector : ∀\n  {Pmat :\n    Matrix (QatlibQuantumMeasurement.Papers.PauliPure16.Qubit × QatlibQuantumMeasurement.Papers.PauliPure16.Qubit)\n      (QatlibQuantumMeasurement.Papers.PauliPure16.Qubit × QatlibQuantumMeasurement.Papers.PauliPure16.Qubit) ℂ},\n  Pmat.IsHermitian → Pmat * Pmat = Pmat → Pmat.trace = 1 → QatlibQuantumMeasurement.Papers.PauliPure16.IsPureState2 Pmat",
+          "note": "Every Hermitian idempotent of trace 1 on two qubits is a pure state |ψ⟩⟨ψ|."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.theorem1_optimality_min11",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem theorem1_optimality_min11 : ∀\n  (A :\n    Finset (QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1 × QatlibQuantumMeasurement.Papers.PauliPure16.Pauli1)),\n  (0, 0) ∈ A → A.card < 11 → ¬QatlibQuantumMeasurement.Papers.PauliPure16.IsUDA2 A",
+          "note": "Theorem 1 (optimality, §II.A): no set of fewer than 11 two-qubit Pauli operators containing II is UDA."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.eq5_three_qubit_failing_set",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem eq5_three_qubit_failing_set : QatlibQuantumMeasurement.Papers.PauliPure16.pauli3Mat (0, 0, 3) +\n        QatlibQuantumMeasurement.Papers.PauliPure16.pauli3Mat (0, 3, 0) +\n      QatlibQuantumMeasurement.Papers.PauliPure16.pauli3Mat (3, 0, 0) +\n    QatlibQuantumMeasurement.Papers.PauliPure16.pauli3Mat (3, 3, 3) =\n  4 •\n    ((Matrix.of fun i j => if i = (false, false, false) ∧ j = (false, false, false) then 1 else 0) -\n      Matrix.of fun i j => if i = (true, true, true) ∧ j = (true, true, true) then 1 else 0)",
+          "note": "Eq. (5): exact 3-qubit failing-set identity IIZ + IZI + ZII + ZZZ = 4(|000⟩⟨000| - |111⟩⟨111|)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.theorem2_and_corollary1_setting_coverage",
+          "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+          "statement": "theorem theorem2_and_corollary1_setting_coverage : QatlibQuantumMeasurement.Papers.PauliPure16.thm2Paulis.card = 31 ∧\n  QatlibQuantumMeasurement.Papers.PauliPure16.cor1Settings2.card = 7 ∧\n    QatlibQuantumMeasurement.Papers.PauliPure16.cor1Settings3.card = 19 ∧\n      (∀ p ∈ QatlibQuantumMeasurement.Papers.PauliPure16.thm1Paulis,\n          ∃ s ∈ QatlibQuantumMeasurement.Papers.PauliPure16.cor1Settings2,\n            QatlibQuantumMeasurement.Papers.PauliPure16.coveredBySetting2 s p = true) ∧\n        (∀ p ∈ QatlibQuantumMeasurement.Papers.PauliPure16.thm2Paulis,\n            ∃ s ∈ QatlibQuantumMeasurement.Papers.PauliPure16.cor1Settings3,\n              QatlibQuantumMeasurement.Papers.PauliPure16.coveredBySetting3 s\n                  (QatlibQuantumMeasurement.Papers.PauliPure16.cliffordCycleQ1 p) =\n                true) ∧\n          {p |\n                ∃ s ∈ QatlibQuantumMeasurement.Papers.PauliPure16.cor1Settings3,\n                  QatlibQuantumMeasurement.Papers.PauliPure16.coveredBySetting3 s p = true}.card =\n            56",
+          "note": "Theorem 2 (31 Paulis, Eq. (6)) and Corollary 1 (7 < 9 settings for n = 2 covering thm1Paulis; 19 < 27 settings Eq. (12) for n = 3 covering 56/64 Paulis including the local-Clifford-equivalent copy of thm2Paulis)."
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Confirmed counterexample e001 (PDF p. 2 det(H) & p. 13 Appendix A): exact det(H) = (∑ αᵢ²)² differs from printed p. 2 sum (4 ≠ 2, 4 ≠ 6), and p. 13 product is strictly nonzero at p = q = r = 1 for all real b₁, b₂, b₃.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.PauliPure16.erratum_e001_p2_detH_typo_and_p13_nonzero_cond",
+        "module": "QatlibQuantumMeasurement.Papers.PauliPure16.PauliPureState",
+        "statement": "theorem erratum_e001_p2_detH_typo_and_p13_nonzero_cond : (∀ (α₁ α₂ α₃ α₄ α₅ : ℝ),\n    (QatlibQuantumMeasurement.Papers.PauliPure16.displayedH_p2 α₁ α₂ α₃ α₄ α₅).det =\n      ↑((α₁ ^ 2 + α₂ ^ 2 + α₃ ^ 2 + α₄ ^ 2 + α₅ ^ 2) ^ 2)) ∧\n  QatlibQuantumMeasurement.Papers.PauliPure16.printedDetH_p2 0 0 0 1 1 ≠ (0 ^ 2 + 0 ^ 2 + 0 ^ 2 + 1 ^ 2 + 1 ^ 2) ^ 2 ∧\n    QatlibQuantumMeasurement.Papers.PauliPure16.printedDetH_p2 0 1 0 0 1 ≠ (0 ^ 2 + 1 ^ 2 + 0 ^ 2 + 0 ^ 2 + 1 ^ 2) ^ 2 ∧\n      ∀ (b₁ b₂ b₃ : ℝ),\n        have p := 1;\n        have q := 1;\n        have r := 1;\n        p = q ∧\n          q = r ∧\n            r ≠ 0 ∧\n              (-Complex.I + 2 * ↑b₁) * (Complex.I + 2 * ↑b₁) ^ 2 * (1 + 2 * Complex.I * ↑b₂) *\n                          (Complex.I + 2 * ↑b₂) ^ 2 *\n                        (Complex.I - 2 * ↑b₃) ^ 2 *\n                      (Complex.I + 2 * ↑b₃) ^ 2 *\n                    ↑r *\n                  ↑((1 + 4 * b₁ ^ 2) * p ^ 2 + (1 + 4 * b₂ ^ 2) * q ^ 2 + (1 + 4 * b₃ ^ 2) * r ^ 2) ≠\n                0",
+        "note": "Confirmed counterexample e001 (PDF p. 2 det(H) & p. 13 Appendix A): exact det(H) = (∑ αᵢ²)² differs from printed p. 2 sum (4 ≠ 2, 4 ≠ 6), and p. 13 product is strictly nonzero at p = q = r = 1 for all real b₁, b₂, b₃."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "https://github.com/Agony5757/QatlibQuantumMeasurement/actions/runs/48891125526"
+    "evidence": "Local Batch 16 delivery 2 verification at commit 1d0274302b69911837f82a26a9d6e36c2caef40d: LINT_OK modules=670; lake build QatlibQuantumMeasurement (5259 jobs); AXIOM_AUDIT_OK modules=671 declarations=26144."
   }
 }
