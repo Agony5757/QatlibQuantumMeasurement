@@ -81898,6 +81898,22 @@
     "statement": "theorem populations_sum : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]\n  (rho : QatlibQuantumMeasurement.Papers.SelectiveQST12.DensityMatrix ι), rho.IsDensity → ∑ i, rho.mat i i = 1",
     "statement_sha256": "71a720000cf83eea6e28732a22564d8c1f94c4d3af9a5d492c2d79fd9a14014a"
   },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.choiState_eq_eq14_and_chi_correspondence": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Exact Choi–Jamiolkowski isomorphism, Eq. (8) Bell-basis orthonormality, Eq. (14) `χ`-matrix\nrepresentation of `ρ_ℰ`, and channel Hermiticity / trace-preservation / complete-positivity\ncorrespondences (Sec. II, Eqs. (3)–(8), (14)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
+    "statement": "theorem choiState_eq_eq14_and_chi_correspondence : ∀ {D : ℕ},\n  0 < D →\n    ∀ {κ : Type u_1} [inst : Fintype κ] [inst_1 : DecidableEq κ] (E : κ → Matrix (Fin D) (Fin D) ℂ),\n      (∀ (m n : κ), ((E m).conjTranspose * E n).trace = if m = n then ↑D else 0) →\n        ∀ (χ : Matrix κ κ ℂ),\n          (∀ (a b : κ),\n              star (QatlibQuantumMeasurement.Papers.SelectiveQST12.bellBasisKet (E a)) ⬝ᵥ\n                  QatlibQuantumMeasurement.Papers.SelectiveQST12.bellBasisKet (E b) =\n                if a = b then 1 else 0) ∧\n            (QatlibQuantumMeasurement.Papers.SelectiveQST12.choiState E χ =\n                Matrix.of fun p q =>\n                  ∑ m,\n                    ∑ n,\n                      χ m n * QatlibQuantumMeasurement.Papers.SelectiveQST12.bellBasisKet (E m) p *\n                        star (QatlibQuantumMeasurement.Papers.SelectiveQST12.bellBasisKet (E n) q)) ∧\n              (∀ (a b : κ),\n                  star (QatlibQuantumMeasurement.Papers.SelectiveQST12.bellBasisKet (E a)) ⬝ᵥ\n                      (QatlibQuantumMeasurement.Papers.SelectiveQST12.choiState E χ).mulVec\n                        (QatlibQuantumMeasurement.Papers.SelectiveQST12.bellBasisKet (E b)) =\n                    χ a b) ∧\n                (χ.IsHermitian →\n                    ∀ (ρ : Matrix (Fin D) (Fin D) ℂ),\n                      ρ.IsHermitian → (QatlibQuantumMeasurement.Papers.SelectiveQST12.chiChannel E χ ρ).IsHermitian) ∧\n                  (∑ m, ∑ n, χ m n • ((E n).conjTranspose * E m) = 1 →\n                      ∀ (ρ : Matrix (Fin D) (Fin D) ℂ),\n                        (QatlibQuantumMeasurement.Papers.SelectiveQST12.chiChannel E χ ρ).trace = ρ.trace) ∧\n                    (χ.PosSemidef → (QatlibQuantumMeasurement.Papers.SelectiveQST12.choiState E χ).PosSemidef)",
+    "statement_sha256": "eb5cf2c1e142fa1f8e510eb6c33b4524f0ba1f15ce0baf7ce362ef109ebc56bc"
+  },
   "QatlibQuantumMeasurement.Papers.SelectiveQST12.densityCoeff_conj": {
     "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveTomography",
@@ -81922,7 +81938,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "SelectiveQST12"
       }
@@ -81938,7 +81954,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "SelectiveQST12"
       }
@@ -81954,7 +81970,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "SelectiveQST12"
       }
@@ -81970,13 +81986,107 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "SelectiveQST12"
       }
     ],
     "statement": "theorem design_average_y_affine : ∀ (D im : ℝ), D * im / (D + 1) = D / (D + 1) * im",
     "statement_sha256": "a6c615f3318d6a95f551e4a2d163255a086cd94ddccc0f956da603e4b5b5fabf"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.erratum_e001_eq11_eq12_chi_typo": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Confirmed erratum `e001` (Sec. SEQST, PDF p. 3, Eqs. (11)–(12)):\nin the state-tomography section (prior to QPT), Eqs. (11)–(12) misprint the targeted matrix\nelement as `Re χ_{ab}` and `Im χ_{ab}` instead of `Re α_{ab}` and `Im α_{ab}` from Eq. (10).\nWe verify explicitly on a qubit state `ρ` with `α_{01} = 1/4 + (1/3) i` that the Fig. 2 SEQST\ncircuit with `V_0 = I`, `V_1 = σ_x` extracts `Re(α_{01}) = 1/4` and `Im(α_{01}) = 1/3` (using\nstandard `σ_y = !![0, -i; i, 0]`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SelectiveQST12",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_eq11_eq12_chi_typo : have α01 := 1 / 4 + 1 / 3 * Complex.I;\nhave ρ := !![1 / 2, α01; star α01, 1 / 2];\nhave ψ₀ := ![1, 0];\n(QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstFinalState ρ 1\n            QatlibQuantumMeasurement.Papers.SelectiveQST12.stdSigmaX *\n          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.SelectiveQST12.stdSigmaX\n            (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState ψ₀)).trace.re =\n    1 / 4 ∧\n  (QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstFinalState ρ 1\n            QatlibQuantumMeasurement.Papers.SelectiveQST12.stdSigmaX *\n          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.SelectiveQST12.stdSigmaY\n            (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState ψ₀)).trace.re =\n    1 / 3",
+    "statement_sha256": "477621e6755b3d8ecf16112907bfefc9295d19728b184a1473bcc2ed5223930a"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.erratum_e002_eq13_success_prob_confusion": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Confirmed erratum `e002` (Sec. SEQST, PDF p. 3, Eq. (13)):\nthe paper prints `M ≥ 2 ln(2 / p) / ε²` while explicitly calling `p` the *\"probability of success\"*\n(twice on p. 3) rather than the failure probability `δ = 1 - p`:\n1. At success probability `p = 1`, the printed formula yields a FINITE run count\n   `2 ln(2) / ε² < ∞`, yet for a fair `{+1, -1}` coin (`μ = 0`) and `ε = 1/2`, EVERY finite `M ≥ 1`\n   has strictly positive failure probability `ℙ(|X̄_M - 0| ≥ 1/2) ≥ 2^{-M} > 0` (so success\n   probability `1` is mathematically impossible for any finite `M`!);\n2. At `p = 99/100` (99% success probability), the printed formula `2 ln(2 / (99/100)) / ε²` is\n   strictly smaller (by more than a factor of 7) than the repaired bound `2 ln(2 / (1/100)) / ε²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SelectiveQST12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_eq13_success_prob_confusion : (∀ (M : ℕ),\n    0 < M →\n      have p := ![1 / 2, 1 / 2];\n      have val := ![1, -1];\n      (1 / 2) ^ M ≤\n          ∑ ω with 1 / 2 ≤ |QatlibQuantumMeasurement.Papers.SelectiveQST12.iidEmpMean M val ω - 0|,\n            QatlibQuantumMeasurement.Papers.SelectiveQST12.iidProdProb M p ω ∧\n        0 < (1 / 2) ^ M) ∧\n  ∀ {ε : ℝ},\n    0 < ε →\n      7 * QatlibQuantumMeasurement.Papers.SelectiveQST12.requiredRuns ε (99 / 100) <\n        QatlibQuantumMeasurement.Papers.SelectiveQST12.requiredRuns ε (1 - 99 / 100)",
+    "statement_sha256": "23fa7addd342d6355852a4baef4555aefea41d3f4ac2b2f120ee5fa401998b72"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.fig3_seqst_aapt_circuit_exact": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Exact simulation of the Fig. 3 SEQST+AAPT circuit for selective quantum process tomography:\napplying the Fig. 2 SEQST circuit to `ρ_ℰ = choiState E χ` with `V_a = E_a ⊗ I`, `V_b = E_b ⊗ I`,\nand reference state `|ψ₀⟩ = |I⟩` yields exact readout `Re(χ_{ab})` (for `σ_x`) and `Im(χ_{ab})`\n(for standard `σ_y`)!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
+    "statement": "theorem fig3_seqst_aapt_circuit_exact : ∀ {D : ℕ},\n  0 < D →\n    ∀ {κ : Type u_1} [inst : Fintype κ] [inst_1 : DecidableEq κ] (E : κ → Matrix (Fin D) (Fin D) ℂ),\n      (∀ (m n : κ), ((E m).conjTranspose * E n).trace = if m = n then ↑D else 0) →\n        ∀ (χ : Matrix κ κ ℂ),\n          χ.IsHermitian →\n            ∀ (a b : κ),\n              have Va := Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (E a) 1;\n              have Vb := Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (E b) 1;\n              have ρF :=\n                QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstFinalState\n                  (QatlibQuantumMeasurement.Papers.SelectiveQST12.choiState E χ) Va Vb;\n              (ρF *\n                      Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                        QatlibQuantumMeasurement.Papers.SelectiveQST12.stdSigmaX\n                        (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState\n                          (QatlibQuantumMeasurement.Papers.SelectiveQST12.maxEntKet D))).trace =\n                  ↑(χ a b).re ∧\n                (ρF *\n                      Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                        QatlibQuantumMeasurement.Papers.SelectiveQST12.stdSigmaY\n                        (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState\n                          (QatlibQuantumMeasurement.Papers.SelectiveQST12.maxEntKet D))).trace =\n                  ↑(χ a b).im",
+    "statement_sha256": "f3a39e8efa00fd9d261afdbd05d699a3733901708cd8331de2af804a1d727aaf"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.fig4_seqpt_circuit_exact": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Exact single-state readout of the Fig. 4 SEQPT circuit:\nfor any pure input state `|ψ⟩` and any Hermitian `χ`-matrix, measuring `σ_x ⊗ |ψ⟩⟨ψ|` and standard\n`σ_y ⊗ |ψ⟩⟨ψ|` produces the real and imaginary parts of\n`∑_{m,n} χ_{mn} ⟨ψ| E_m E_a† |ψ⟩ ⟨ψ| E_b E_n† |ψ⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
+    "statement": "theorem fig4_seqpt_circuit_exact : ∀ {D : ℕ} {κ : Type u_1} [inst : Fintype κ] (E : κ → Matrix (Fin D) (Fin D) ℂ) (χ : Matrix κ κ ℂ),\n  χ.IsHermitian →\n    ∀ (Ea Eb : Matrix (Fin D) (Fin D) ℂ) (ψ : Fin D → ℂ),\n      have z :=\n        ∑ m, ∑ n, χ m n * star ψ ⬝ᵥ (E m * Ea.conjTranspose).mulVec ψ * star ψ ⬝ᵥ (Eb * (E n).conjTranspose).mulVec ψ;\n      (QatlibQuantumMeasurement.Papers.SelectiveQST12.seqptFinalState E χ Ea Eb ψ *\n              Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.SelectiveQST12.stdSigmaX\n                (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState ψ)).trace =\n          ↑z.re ∧\n        (QatlibQuantumMeasurement.Papers.SelectiveQST12.seqptFinalState E χ Ea Eb ψ *\n              Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.SelectiveQST12.stdSigmaY\n                (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState ψ)).trace =\n          ↑z.im",
+    "statement_sha256": "5f3374618e4d51240b48467191dfa32bdb4ff87d79728a69b17983e5414bb671"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.hadamardMat_unitary": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "The Hadamard gate is Hermitian and unitary (`Hᴴ = H`, `H * Hᴴ = 1`, `Hᴴ * H = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
+    "statement": "theorem hadamardMat_unitary : QatlibQuantumMeasurement.Papers.SelectiveQST12.hadamardMat.conjTranspose =\n    QatlibQuantumMeasurement.Papers.SelectiveQST12.hadamardMat ∧\n  QatlibQuantumMeasurement.Papers.SelectiveQST12.hadamardMat *\n        QatlibQuantumMeasurement.Papers.SelectiveQST12.hadamardMat.conjTranspose =\n      1 ∧\n    QatlibQuantumMeasurement.Papers.SelectiveQST12.hadamardMat.conjTranspose *\n        QatlibQuantumMeasurement.Papers.SelectiveQST12.hadamardMat =\n      1",
+    "statement_sha256": "39b961eccbd906c6f21d749fdf825879db459d2e033045fc43b86221a35477a7"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.hoeffding_mgf_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Exact Hoeffding's Lemma on `[-1, 1]`: for any finite probability distribution `p` on outcomes\n`val i ∈ [-1, 1]` with mean `μ = ∑_i p_i val_i`, the centered moment-generating function satisfies\n`𝔼[exp(t (X - μ))] ≤ exp(t² / 2)` for ALL `t : ℝ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
+    "statement": "theorem hoeffding_mgf_bound : ∀ {κ : Type u_1} [inst : Fintype κ] {p val : κ → ℝ},\n  (∀ (i : κ), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      (∀ (i : κ), -1 ≤ val i ∧ val i ≤ 1) →\n        ∀ (t : ℝ),\n          have μ := ∑ i, p i * val i;\n          ∑ i, p i * Real.exp (t * (val i - μ)) ≤ Real.exp (t ^ 2 / 2)",
+    "statement_sha256": "5c5293a36738fe470f237b4d61584f15e6d5308c73cf8e8b395440ee5f7dda43"
   },
   "QatlibQuantumMeasurement.Papers.SelectiveQST12.hsPair_eq_trace_mul": {
     "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveTomography.lean",
@@ -81986,7 +82096,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelectiveQST12"
       }
@@ -82002,7 +82112,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelectiveQST12"
       }
@@ -82018,7 +82128,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelectiveQST12"
       }
@@ -82034,13 +82144,29 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelectiveQST12"
       }
     ],
     "statement": "theorem pauli_reconstruction_offdiag : ∀ (a b d : ℂ),\n  2⁻¹ *\n      (QatlibQuantumMeasurement.Papers.SelectiveQST12.hsPair !![a, b; star b, d]\n          QatlibQuantumMeasurement.Papers.SelectiveQST12.sigmaX +\n        Complex.I *\n          QatlibQuantumMeasurement.Papers.SelectiveQST12.hsPair !![a, b; star b, d]\n            QatlibQuantumMeasurement.Papers.SelectiveQST12.sigmaY) =\n    b",
     "statement_sha256": "8192ce96b395dd6078459ff579d71e7a56b7622f0b5d026410bd45d2eea53c5b"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.qubit_sixState_isComplex2Design": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Explicit complex projective 2-design on `ℂ²`: the 6 Pauli eigenstates\n`{|0⟩, |1⟩, |+⟩, |-⟩, |+i⟩, |-i⟩}` with uniform weights `1/6` satisfy `IsComplex2Design`\n(proving non-vacuity of the 2-design framework of Sec. IV).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
+    "statement": "theorem qubit_sixState_isComplex2Design : have s := (↑√2)⁻¹;\nhave states := ![![1, 0], ![0, 1], ![s, s], ![s, -s], ![s, Complex.I * s], ![s, -Complex.I * s]];\nQatlibQuantumMeasurement.Papers.SelectiveQST12.IsComplex2Design (fun x => 1 / 6) states",
+    "statement_sha256": "ba91c9df640a103352f93d6b82e6fbdcc388d8613c4555e8c2ab3cafd93daa8d"
   },
   "QatlibQuantumMeasurement.Papers.SelectiveQST12.requiredRuns_suffices": {
     "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveTomography.lean",
@@ -82050,7 +82176,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "SelectiveQST12"
       }
@@ -82066,13 +82192,29 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "SelectiveQST12"
       }
     ],
     "statement": "theorem requiredRuns_uniform_in_dimension : ∀ (D : ℕ),\n  0 < D →\n    ∀ (M : ℕ) (eps p : ℝ),\n      0 < eps →\n        0 < p →\n          QatlibQuantumMeasurement.Papers.SelectiveQST12.requiredRuns eps p ≤ ↑M →\n            2 * Real.exp (-(↑M * eps ^ 2) / 2) ≤ p",
     "statement_sha256": "2f98c2f522f088f42b7fd14dc7dc451ee10a2ac67d5c237758ed49330ce859e3"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.seqpt_twoDesign_eq15_eq16": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Exact derivation of Eqs. (15) and (16) (PDF p. 4):\naveraging the Fig. 4 SEQPT circuit output over ANY complex projective 2-design `(w, ψ)` for any\ntrace-preserving Hermitian channel `ℰ` in an orthogonal operator basis `{E_m}` yields\n* **Eq. (15)**: `∑_k w_k ⟨σ_x ⊗ |ψ_k⟩⟨ψ_k|⟩ = (D Re(χ_{ab}) + δ_{ab}) / (D + 1)`,\n* **Eq. (16)**: `∑_k w_k ⟨σ_y ⊗ |ψ_k⟩⟨ψ_k|⟩ = D Im(χ_{ab}) / (D + 1)`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
+    "statement": "theorem seqpt_twoDesign_eq15_eq16 : ∀ {D N : ℕ},\n  0 < D →\n    ∀ {κ : Type u_1} [inst : Fintype κ] [inst_1 : DecidableEq κ] (E : κ → Matrix (Fin D) (Fin D) ℂ),\n      (∀ (m n : κ), ((E m).conjTranspose * E n).trace = if m = n then ↑D else 0) →\n        (∀ (m n : κ), (E m * (E n).conjTranspose).trace = if m = n then ↑D else 0) →\n          ∀ (χ : Matrix κ κ ℂ),\n            χ.IsHermitian →\n              ∑ m, ∑ n, χ m n • ((E n).conjTranspose * E m) = 1 →\n                ∀ {w : Fin N → ℝ} {ψ : Fin N → Fin D → ℂ},\n                  QatlibQuantumMeasurement.Papers.SelectiveQST12.IsComplex2Design w ψ →\n                    ∀ (a b : κ),\n                      ∑ k,\n                            w k *\n                              (QatlibQuantumMeasurement.Papers.SelectiveQST12.seqptFinalState E χ (E a) (E b) (ψ k) *\n                                    Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                                      QatlibQuantumMeasurement.Papers.SelectiveQST12.stdSigmaX\n                                      (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState (ψ k))).trace.re =\n                          (↑D * (χ a b).re + if a = b then 1 else 0) / (↑D + 1) ∧\n                        ∑ k,\n                            w k *\n                              (QatlibQuantumMeasurement.Papers.SelectiveQST12.seqptFinalState E χ (E a) (E b) (ψ k) *\n                                    Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                                      QatlibQuantumMeasurement.Papers.SelectiveQST12.stdSigmaY\n                                      (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState (ψ k))).trace.re =\n                          ↑D * (χ a b).im / (↑D + 1)",
+    "statement_sha256": "14b3cada1b02038e325c72ec669359453396f74220a9eddb48b037231a2fe3fa"
   },
   "QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstAveragedVariance_le": {
     "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveTomography.lean",
@@ -82082,7 +82224,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "SelectiveQST12"
       }
@@ -82090,10 +82232,10 @@
     "statement": "theorem seqstAveragedVariance_le : ∀ (pp pm p0 : ℝ) (M : ℕ),\n  0 ≤ pp →\n    0 ≤ pm →\n      0 ≤ p0 →\n        pp + pm + p0 = 1 → 0 < M → QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstVariance pp pm / ↑M ≤ 1 / ↑M",
     "statement_sha256": "e91f1529c7645e4bb2b7b470c31b35af123b20b44a929b5e63c7d3b9e26ff558"
   },
-  "QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstVariance_bounds": {
-    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveTomography.lean",
-    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveTomography",
-    "note": "The three-outcome SEQST estimator is bounded by one in absolute value, so its variance\nlies in `[0,1]`; this is the variance bound behind the precision statement of Eq. (13).",
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstCircuitUnitary_unitary": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Unitarity of the Fig. 2 SEQST circuit whenever `V_a` and `V_b` are unitary.",
     "note_source": "docstring",
     "paper_links": [
       {
@@ -82103,8 +82245,72 @@
         "paper_id": "SelectiveQST12"
       }
     ],
+    "statement": "theorem seqstCircuitUnitary_unitary : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {Va Vb : Matrix ι ι ℂ},\n  Va.conjTranspose * Va = 1 →\n    Va * Va.conjTranspose = 1 →\n      Vb.conjTranspose * Vb = 1 →\n        Vb * Vb.conjTranspose = 1 →\n          QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstCircuitUnitary Va Vb *\n                (QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstCircuitUnitary Va Vb).conjTranspose =\n              1 ∧\n            (QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstCircuitUnitary Va Vb).conjTranspose *\n                QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstCircuitUnitary Va Vb =\n              1",
+    "statement_sha256": "60bc3389e6409e798bcb85486a82c5a9138029c7ccca3bc39f98fec421d8b617"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstVariance_bounds": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveTomography",
+    "note": "The three-outcome SEQST estimator is bounded by one in absolute value, so its variance\nlies in `[0,1]`; this is the variance bound behind the precision statement of Eq. (13).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
     "statement": "theorem seqstVariance_bounds : ∀ (pp pm p0 : ℝ),\n  0 ≤ pp →\n    0 ≤ pm →\n      0 ≤ p0 →\n        pp + pm + p0 = 1 →\n          0 ≤ QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstVariance pp pm ∧\n            QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstVariance pp pm ≤ 1",
     "statement_sha256": "97b6b954640d255f322de6883c34c1b669bfee89fe14087f5d12b3edd7621d5a"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.seqst_and_aapt_circuit_resources": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Circuit gate-count and ancilla-qubit resource accounting for Fig. 2 (SEQST) and Fig. 3\n(SEQST+AAPT) (PDF pp. 3–4):\n1. If controlled-`V_a†` and controlled-`V_b†` each take at most `f(n)` gates, Fig. 2 uses `1`\n   ancilla qubit and `2 f(n) + 1` elementary gates;\n2. Fig. 3 adds `n` ancilla qubits for `|I⟩` (total `n + 1` ancillas) and `2n` elementary single-\n   and two-qubit gates (`n` Hadamards + `n` CNOTs) to prepare `|I⟩` plus `2n` gates to measure in\n   the `|I⟩` basis (`4n = O(n)` extra gates, total `2 f(n) + 4n + 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
+    "statement": "theorem seqst_and_aapt_circuit_resources : ∀ (n f_n : ℕ),\n  have seqstAncillas := 1;\n  have seqstGates := 1 + f_n + f_n;\n  have bellPrepGates := n + n;\n  have aaptAncillas := n + seqstAncillas;\n  have aaptExtraGates := bellPrepGates + bellPrepGates;\n  have aaptTotalGates := seqstGates + aaptExtraGates;\n  seqstAncillas = 1 ∧\n    seqstGates = 2 * f_n + 1 ∧ aaptAncillas = n + 1 ∧ aaptExtraGates = 4 * n ∧ aaptTotalGates = 2 * f_n + 4 * n + 1",
+    "statement_sha256": "622e29f6c06790356e7df1c60fb5e42dbb2cede4196e32e65a7553088d8a04f8"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.seqst_circuit_expectation_exact": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Exact readout of the Fig. 2 SEQST circuit (repaired Eqs. (11)–(12)):\ngiven ANY Hermitian state `ρ`, preparation operators `V_a, V_b` mapping reference state `ψ₀` to\n`ψ_a = V_a *ᵥ ψ₀` and `ψ_b = V_b *ᵥ ψ₀`, let `α_{ab} = ⟨ψ_a|ρ|ψ_b⟩`. Then measuring\n`σ_x ⊗ |ψ₀⟩⟨ψ₀|` and standard `σ_y ⊗ |ψ₀⟩⟨ψ₀|` on the Fig. 2 output state `ρ_F` yields\n**exact** expectations `Re(α_{ab})` and `Im(α_{ab})`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
+    "statement": "theorem seqst_circuit_expectation_exact : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (ρ Va Vb : Matrix ι ι ℂ),\n  ρ.IsHermitian →\n    ∀ (ψ₀ : ι → ℂ),\n      have ψa := Va.mulVec ψ₀;\n      have ψb := Vb.mulVec ψ₀;\n      have αab := star ψa ⬝ᵥ ρ.mulVec ψb;\n      (QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstFinalState ρ Va Vb *\n              Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.SelectiveQST12.stdSigmaX\n                (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState ψ₀)).trace =\n          ↑αab.re ∧\n        (QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstFinalState ρ Va Vb *\n              Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMeasurement.Papers.SelectiveQST12.stdSigmaY\n                (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState ψ₀)).trace =\n          ↑αab.im",
+    "statement_sha256": "6cc7cb6d57126b87bc0f1d3741185e36c3ed2293677151fc20245561d36f03d4"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.seqst_hoeffding_concentration": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Genuine finite-sample two-sided Hoeffding concentration inequality for `M` i.i.d. runs of any\n`[-1, 1]`-valued estimator (in particular the 3-outcome `{+1, -1, 0}` SEQST estimator):\n`ℙ(|X̄_M - μ| ≥ ε) ≤ 2 exp(-M ε² / 2)`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
+    "statement": "theorem seqst_hoeffding_concentration : ∀ {κ : Type u_1} [inst : Fintype κ] [DecidableEq κ] (M : ℕ),\n  0 < M →\n    ∀ {p val : κ → ℝ},\n      (∀ (i : κ), 0 ≤ p i) →\n        ∑ i, p i = 1 →\n          (∀ (i : κ), -1 ≤ val i ∧ val i ≤ 1) →\n            ∀ {ε : ℝ},\n              0 < ε →\n                have μ := ∑ i, p i * val i;\n                ∑ ω, QatlibQuantumMeasurement.Papers.SelectiveQST12.iidProdProb M p ω = 1 ∧\n                  ∑ ω with ε ≤ QatlibQuantumMeasurement.Papers.SelectiveQST12.iidEmpMean M val ω - μ,\n                        QatlibQuantumMeasurement.Papers.SelectiveQST12.iidProdProb M p ω ≤\n                      Real.exp (-↑M * ε ^ 2 / 2) ∧\n                    ∑ ω with ε ≤ μ - QatlibQuantumMeasurement.Papers.SelectiveQST12.iidEmpMean M val ω,\n                          QatlibQuantumMeasurement.Papers.SelectiveQST12.iidProdProb M p ω ≤\n                        Real.exp (-↑M * ε ^ 2 / 2) ∧\n                      ∑ ω with ε ≤ |QatlibQuantumMeasurement.Papers.SelectiveQST12.iidEmpMean M val ω - μ|,\n                          QatlibQuantumMeasurement.Papers.SelectiveQST12.iidProdProb M p ω ≤\n                        2 * Real.exp (-↑M * ε ^ 2 / 2)",
+    "statement_sha256": "4a813033405fff1f784c0b7274719d989b5eabfafe51056f78ed167dccf19f30"
   },
   "QatlibQuantumMeasurement.Papers.SelectiveQST12.seqst_readout_imag": {
     "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveTomography.lean",
@@ -82138,6 +82344,38 @@
     "statement": "theorem seqst_readout_real : ∀ {ι : Type u_1} (ρ : Matrix ι ι ℂ) (a b : ι),\n  ρ b a = star (ρ a b) →\n    2⁻¹ *\n        (QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstAncillaBlock ρ a b *\n              QatlibQuantumMeasurement.Papers.SelectiveQST12.sigmaX).trace.re =\n      (ρ a b).re",
     "statement_sha256": "eefe7b1cb0da42b2662e6f6e18a9028ef7ee9d36b97b551042c5e4c0934c7bcc"
   },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.seqst_repaired_eq13_sample_complexity": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Repaired Eq. (13) — Dimension-Free Finite-Sample Complexity of SEQST:\nfor ANY Hilbert space dimension `D`, precision `ε > 0`, and desired success probability\n`p_succ ∈ (0, 1)` (failure probability `δ = 1 - p_succ ∈ (0, 1)`), running\n`M ≥ 2 ln(2 / (1 - p_succ)) / ε²` independent copies of the SEQST circuit guarantees\n`ℙ(|X̄_M - μ| < ε) ≥ p_succ` independently of `D` and `n`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
+    "statement": "theorem seqst_repaired_eq13_sample_complexity : ∀ {κ : Type u_1} [inst : Fintype κ] [DecidableEq κ] (D M : ℕ),\n  0 < D →\n    0 < M →\n      ∀ {p val : κ → ℝ},\n        (∀ (i : κ), 0 ≤ p i) →\n          ∑ i, p i = 1 →\n            (∀ (i : κ), -1 ≤ val i ∧ val i ≤ 1) →\n              ∀ {ε p_succ : ℝ},\n                0 < ε →\n                  p_succ < 1 →\n                    2 * Real.log (2 / (1 - p_succ)) / ε ^ 2 ≤ ↑M →\n                      have μ := ∑ i, p i * val i;\n                      p_succ ≤\n                        ∑ ω with |QatlibQuantumMeasurement.Papers.SelectiveQST12.iidEmpMean M val ω - μ| < ε,\n                          QatlibQuantumMeasurement.Papers.SelectiveQST12.iidProdProb M p ω",
+    "statement_sha256": "40de670e8034a442f5fb3aa5f34d347726521024ae22f72690fa72e12c764d3b"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.seqst_three_outcome_probabilities": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Three-outcome SEQST measurement distribution (`+1`, `-1`, `0`) for `σ_x` (and `σ_y`),\nproving exact unbiasedness `p_+ - p_- = Re(α_{ab})` (and `Im(α_{ab})`), nonnegativity,\nand normalization `p_+ + p_- + p_0 = 1` (PDF p. 3, above Eq. (13)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
+    "statement": "theorem seqst_three_outcome_probabilities : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (ρ Va Vb : Matrix ι ι ℂ),\n  ρ.IsHermitian →\n    ρ.PosSemidef →\n      ρ.trace = 1 →\n        Va.conjTranspose * Va = 1 →\n          Va * Va.conjTranspose = 1 →\n            Vb.conjTranspose * Vb = 1 →\n              Vb * Vb.conjTranspose = 1 →\n                ∀ (ψ₀ : ι → ℂ),\n                  ∑ i, Complex.normSq (ψ₀ i) = 1 →\n                    have ρF := QatlibQuantumMeasurement.Papers.SelectiveQST12.seqstFinalState ρ Va Vb;\n                    have ketP := ![(↑√2)⁻¹, (↑√2)⁻¹];\n                    have ketM := ![(↑√2)⁻¹, -(↑√2)⁻¹];\n                    have Pp :=\n                      Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                        (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState ketP)\n                        (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState ψ₀);\n                    have Pm :=\n                      Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                        (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState ketM)\n                        (QatlibQuantumMeasurement.Papers.SelectiveQST12.projState ψ₀);\n                    have pp := (ρF * Pp).trace.re;\n                    have pm := (ρF * Pm).trace.re;\n                    have p0 := 1 - pp - pm;\n                    0 ≤ pp ∧\n                      0 ≤ pm ∧ 0 ≤ p0 ∧ pp + pm + p0 = 1 ∧ pp - pm = (star (Va.mulVec ψ₀) ⬝ᵥ ρ.mulVec (Vb.mulVec ψ₀)).re",
+    "statement_sha256": "17feb36d5705ce2985fd5bd2fbcbbff7c557c2ad40819d29acafe917c2936bf0"
+  },
   "QatlibQuantumMeasurement.Papers.SelectiveQST12.survival_probability_eq_chi00": {
     "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveTomography",
@@ -82146,7 +82384,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelectiveQST12"
       }
@@ -82201,6 +82439,22 @@
     ],
     "statement": "theorem trace_mul_sigmaZ : ∀ (x y z : ℂ), (!![x, y; star y, z] * QatlibQuantumMeasurement.Papers.SelectiveQST12.sigmaZ).trace = x - z",
     "statement_sha256": "9b614cfb25d53c0e404a21d1be470a294c13e9b28986f1026633ab8e84cd398b"
+  },
+  "QatlibQuantumMeasurement.Papers.SelectiveQST12.twoDesign_quadratic_average": {
+    "file": "QatlibQuantumMeasurement/Papers/SelectiveQST12/SelectiveCircuitAnd2Design.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design",
+    "note": "Complex 2-design quadratic expectation identity: for ANY two `D × D` matrices `A, B`,\n`𝔼_{2-design}[⟨ψ|A|ψ⟩ ⟨ψ|B|ψ⟩] = (Tr(A) Tr(B) + Tr(A B)) / (D (D + 1))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "SelectiveQST12"
+      }
+    ],
+    "statement": "theorem twoDesign_quadratic_average : ∀ {D N : ℕ} {w : Fin N → ℝ} {ψ : Fin N → Fin D → ℂ},\n  QatlibQuantumMeasurement.Papers.SelectiveQST12.IsComplex2Design w ψ →\n    ∀ (A B : Matrix (Fin D) (Fin D) ℂ),\n      ∑ k, ↑(w k) * star (ψ k) ⬝ᵥ A.mulVec (ψ k) * star (ψ k) ⬝ᵥ B.mulVec (ψ k) =\n        (A.trace * B.trace + (A * B).trace) / (↑D * (↑D + 1))",
+    "statement_sha256": "ac6240240683fe99048f53cca65cb55743aaa653d0c029e3e941577ac1ca420e"
   },
   "QatlibQuantumMeasurement.Papers.SelfCalErr19.blr_antitone": {
     "file": "QatlibQuantumMeasurement/Papers/SelfCalErr19/CalibrationErrors.lean",
@@ -83167,6 +83421,23 @@
     "statement": "theorem bloch_norm_sq_le_trace_sq : ∀ (rho00 rho01 rho11 : ℝ), 0 ≤ rho00 * rho11 - rho01 ^ 2 → 4 * rho01 ^ 2 + (rho00 - rho11) ^ 2 ≤ (rho00 + rho11) ^ 2",
     "statement_sha256": "88279e76f138354e9d9558c2afe9651525713c93a1c422416ad9da1b4360bedc"
   },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.block_upper_triangular_det": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "General block upper-triangular Jacobian determinant factorization (Eqs. (24) & (54), Fig. 3):\n1. Two-block upper-triangular `det([[A, B], [0, D]]) = det(A) * det(D)`;\n2. Three-block upper-triangular (Fig. 3, `11 × 11` with blocks `5, 4, 2`)\n   `det = det(J_1) * det(J_2) * det(J_3)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c004"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem block_upper_triangular_det : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : Fintype γ]\n  [inst_3 : DecidableEq α] [inst_4 : DecidableEq β] [inst_5 : DecidableEq γ] (A : Matrix α α ℝ) (B : Matrix α β ℝ)\n  (D : Matrix β β ℝ) (E : Matrix (α ⊕ β) γ ℝ) (F : Matrix γ γ ℝ),\n  (Matrix.fromBlocks A B 0 D).det = A.det * D.det ∧\n    (Matrix.fromBlocks (Matrix.fromBlocks A B 0 D) E 0 F).det = A.det * D.det * F.det",
+    "statement_sha256": "82c0a2112c8a4b7d402ac4e8c9e13c2718585d73a0780f8ed16acc4f5424aed4"
+  },
   "QatlibQuantumMeasurement.Papers.SelfCalib12.cHalf_sq_add_sHalf_sq": {
     "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/MultiDimSelfCalib.lean",
     "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.MultiDimSelfCalib",
@@ -83191,7 +83462,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83207,13 +83478,73 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelfCalib12"
       }
     ],
     "statement": "theorem dipole_no_direct_coupling : ∀ (d11 d22 d12 d21 d01 d02 : ℂ),\n  QatlibQuantumMeasurement.Papers.SelfCalib12.DipoleSelectionRules d11 d22 d12 d21 d01 d02 → d12 = 0 ∧ d21 = 0",
     "statement_sha256": "c03bf20fbd8667fda73dd67f9a2fe5a75640ddda92ec614c26dac89503c015e6"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.erratum_e001_eq9_eq11_strict_inequality": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Confirmed erratum `e001` (Sec. II, PDF p. 2, Eqs. (9) & (11)):\nEqs. (9) and (11) print strict inequality `∑_{i < j} f_{ij} ρ_{ij}` (and `∑_{i < j} g_{ij} ρ_{ij}`),\nwhich omits the diagonal population terms `i = j` (`f₀₀ ρ₀₀ + f₁₁ ρ₁₁`) whereas Eqs. (10a)–(10b),\n(12a)–(12b), and the three-level Eqs. (40), (43) (`∑_{i ≤ j}`) include them. On `ρ = |0⟩⟨0|`\n(`ρ00 = 1, ρ01 = 0, ρ11 = 0`) with identity rotation, the strict sum gives `0 ≠ 1 = Tr(ρ |0⟩⟨0|)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SelfCalib12",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_eq9_eq11_strict_inequality : have rho := ![![1, 0], ![0, 0]];\nhave f := ![![1, 0], ![0, 0]];\n(∑ i, ∑ j, if i < j then f i j * rho i j else 0) = 0 ∧\n  (∑ i, ∑ j, if i ≤ j then f i j * rho i j else 0) = 1 ∧\n    (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitDensityMatrix 1 0 0 0 *\n            QatlibQuantumMeasurement.Papers.SelfCalib12.ketBraZero).trace.re =\n      1",
+    "statement_sha256": "77e3c21c440c00b59767f52ba815eadca6f162111ec1bef7140f89bfca7e9037"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.erratum_e002_eq20_eq21_sign_and_pi": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Confirmed erratum `e002` (Sec. II.B, PDF p. 3, Eqs. (20) & (21c)–(21d)):\n1. Eq. (20) prints `J_b = 64 ρ01² sin⁶(λ_c/2) cos⁴(λ_c/2) (sin γ - cos γ)` and Eq. (21c)–(21d)\n   list singularities `λ_c = π/2` and `γ = π/4`;\n2. At `(ρ01 = 1, λ_c = π/2, γ = π/4)` (satisfying BOTH printed conditions (21c) and (21d)),\n   the true `5 × 5` Jacobian determinant equals `2 √2 ≠ 0` while printed Eq. (20) vanishes (`0`);\n3. Conversely, at `(ρ01 = 1, λ_c = π/2, γ = -π/4)` the true `5 × 5` Jacobian vanishes (`0`) while\n   printed Eq. (20) is nonzero (`-2 √2`)!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SelfCalib12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_eq20_eq21_sign_and_pi : have JB_true_pos :=\n  (QatlibQuantumMeasurement.Papers.SelfCalib12.scenarioBJacobianMatrix 1 1 0 (Real.pi / 2) (Real.pi / 4)).det;\nhave JB_true_neg :=\n  (QatlibQuantumMeasurement.Papers.SelfCalib12.scenarioBJacobianMatrix 1 1 0 (Real.pi / 2) (-(Real.pi / 4))).det;\nJB_true_pos = 2 * √2 ∧\n  JB_true_pos ≠ 0 ∧\n    QatlibQuantumMeasurement.Papers.SelfCalib12.jacobianB 1 (Real.pi / 2) (Real.pi / 4) = 0 ∧\n      JB_true_neg = 0 ∧\n        QatlibQuantumMeasurement.Papers.SelfCalib12.jacobianB 1 (Real.pi / 2) (-(Real.pi / 4)) = -(2 * √2) ∧\n          QatlibQuantumMeasurement.Papers.SelfCalib12.jacobianB 1 (Real.pi / 2) (-(Real.pi / 4)) ≠ 0",
+    "statement_sha256": "61bf963e97b21732d6ae224dc0a858de3fcc07d9daccc566e1f37e249bb86b9d"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.erratum_e003_sec2c_u5_commutes_jc_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Confirmed erratum `e003` (Sec. II.C, PDF pp. 3–4, Eqs. (22)–(24)):\nThe 6th unitary `Û_v = Û(λ_z, 0, 0)` in Eq. (23) is purely diagonal (`exp(-i (λ_z/2) σ_z)`), so it\ncommutes with `|1⟩⟨1|`: `Π̂^1_v = Û_v |1⟩⟨1| Û_v† = |1⟩⟨1|` identically for ALL `λ_z : ℝ`!\nConsequently:\n1. `n^1_v = ρ11` is completely independent of `λ_z`;\n2. `∂n^1_v / ∂λ_z = 0` identically (via `HasDerivAt`);\n3. The true `6 × 6` Jacobian `J_C = (∂n^1_v / ∂λ_z) · J_B = 0` identically, refuting Eq. (24)\n   `J_C = 6 λ_z² ρ00 J_B` (which evaluates to `6 ≠ 0` at `λ_z = 1, ρ00 = 1, J_B = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SelfCalib12",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e003_sec2c_u5_commutes_jc_zero : ∀ (rho00 rho01 rho11 gam lamz : ℝ),\n  QatlibQuantumMeasurement.Papers.SelfCalib12.projectorOne\n        (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU lamz 0 0) =\n      QatlibQuantumMeasurement.Papers.SelfCalib12.ketBraOne ∧\n    (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitDensityMatrix rho00 rho01 rho11 gam *\n              QatlibQuantumMeasurement.Papers.SelfCalib12.projectorOne\n                (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU lamz 0 0)).trace.re =\n        rho11 ∧\n      HasDerivAt\n          (fun z =>\n            (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitDensityMatrix rho00 rho01 rho11 gam *\n                  QatlibQuantumMeasurement.Papers.SelfCalib12.projectorOne\n                    (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU z 0 0)).trace.re)\n          0 lamz ∧\n        (QatlibQuantumMeasurement.Papers.SelfCalib12.jacobianCBlock 1 0\n              (QatlibQuantumMeasurement.Papers.SelfCalib12.dn1v 1 1)).det =\n          6",
+    "statement_sha256": "0b946f3cbe7d658d3efda7ae6b0cbaf76576896f82777b8ade477ef7f9a76790"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.erratum_e004_sec4c_eq47_eq53": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Confirmed erratum `e004` (Sec. IV.C, PDF pp. 6–7, Eqs. (47b)/(47d) and Eqs. (53a)–(53c)):\n1. **Eqs. (47b)/(47d)**: setting `h₂ = 0` eliminates `φ₂`, so the printed `Û_ii = Û(λ₁, 0, 0, π/2)`\n   equals `Û_i = Û(λ₁, 0, 0, 0)` identically (and `Û_iv = Û_iii` identically), making the true\n   first-block Jacobian identically singular (`det = 0`);\n2. **Eqs. (53a)–(53b)**: even after repairing `(47b)/(47d)` to `φ₁ = π/2`, printed `(53a)` and `(53b)`\n   repeat the `(sin - cos)` sign error (at `γ01 = γ02 = π/4`, `λ₁ = π/2`, `λ₂ = π/4`, true `J₁, J₂ ≠ 0`\n   while printed `(53a), (53b) = 0`);\n3. **Eq. (53c)**: printed `J₃` swaps `λ₁` and `λ₂` inside the squared factor, printing\n   `(λ₁² + λ₂² cos(Ω/2))²` instead of `(λ₁² cos(Ω/2) + λ₂²)²`! At `λ₁ = 3π/5, λ₂ = 4π/5` (`Ω = π`,\n   `cos(Ω/2) = 0`) and `ρ12 = 1`, true `|J₃| / |J₃_printed| = 256 / 81 > 3`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SelfCalib12",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem erratum_e004_sec4c_eq47_eq53 : (∀ (l1 : ℝ),\n    QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU l1 0 0 (Real.pi / 2) =\n        QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU l1 0 0 0 ∧\n      QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU (2 * l1) 0 0 (Real.pi / 2) =\n        QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU (2 * l1) 0 0 0) ∧\n  ((QatlibQuantumMeasurement.Papers.SelfCalib12.vSystemBlock1Jacobian 1 0 1 (Real.pi / 2) (Real.pi / 4)).det ≠ 0 ∧\n      (QatlibQuantumMeasurement.Papers.SelfCalib12.vSystemBlock2Jacobian 1 0 1 (Real.pi / 4) (Real.pi / 4)).det ≠ 0) ∧\n    have l1 := 3 * Real.pi / 5;\n    have l2 := 4 * Real.pi / 5;\n    have Om := QatlibQuantumMeasurement.Papers.SelfCalib12.Omega l1 l2;\n    have J3_true := (QatlibQuantumMeasurement.Papers.SelfCalib12.vSystemBlock3Jacobian l1 l2 1 0).det;\n    have J3_printed_abs :=\n      16 * l1 ^ 2 * l2 ^ 2 * Real.sin (Om / 4) ^ 4 * 1 * (l1 ^ 2 + l2 ^ 2 * Real.cos (Om / 2)) ^ 2 / Om ^ 8;\n    Om = Real.pi ∧\n      0 < J3_printed_abs ∧ J3_true = 256 / 81 * J3_printed_abs ∧ J3_true ≠ J3_printed_abs ∧ J3_true ≠ -J3_printed_abs",
+    "statement_sha256": "e8ecf1449d8d638a176db2a2a4a78dc62fb6f3a669abf5fe6c9a1d8569658b46"
   },
   "QatlibQuantumMeasurement.Papers.SelfCalib12.f00_add_f11": {
     "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/MultiDimSelfCalib.lean",
@@ -83383,7 +83714,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83399,7 +83730,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83415,7 +83746,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83431,7 +83762,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83447,7 +83778,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83511,7 +83842,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83527,7 +83858,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83543,7 +83874,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83615,6 +83946,150 @@
     "statement": "theorem qubitDensityMatrix_trace : ∀ (rho00 rho01 rho11 gam : ℝ),\n  (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitDensityMatrix rho00 rho01 rho11 gam).trace.re = rho00 + rho11",
     "statement_sha256": "ebbafb12e2bfdfbb1ab57f5ba53ba283e58b95e866a746417cd296bfdbe6e053"
   },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU_schrodinger_ode": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Exact matrix ODE certifying `qubitExpU` is the matrix exponential `exp(-i Ĝ)` (Eq. (5)):\nfor any `(h_z, h_c, φ)` and `t : ℝ`, `U(t) := cos(t Ω/2) I - (2 i sin(t Ω/2) / Ω) Ĝ` equals\n`qubitExpU (t h_z) (t h_c) φ` for `t > 0`, satisfies `U(0) = I`, and solves the Schrödinger ODE\n`d/dt U(t) = -i Ĝ U(t)` entrywise!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem qubitExpU_schrodinger_ode : ∀ (hz hc phi : ℝ),\n  hc ^ 2 + hz ^ 2 ≠ 0 →\n    have Om := QatlibQuantumMeasurement.Papers.SelfCalib12.Omega hc hz;\n    have Uflow := fun t =>\n      ↑(Real.cos (t * Om / 2)) • 1 -\n        (2 * Complex.I * ↑(Real.sin (t * Om / 2) / Om)) •\n          QatlibQuantumMeasurement.Papers.SelfCalib12.qubitGen hz hc phi;\n    Uflow 0 = 1 ∧\n      Uflow 1 = QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU hz hc phi ∧\n        ∀ (t : ℝ) (i j : Fin 2),\n          HasDerivAt (fun s => (Uflow s i j).re)\n              ((-Complex.I • (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitGen hz hc phi * Uflow t)) i j).re t ∧\n            HasDerivAt (fun s => (Uflow s i j).im)\n              ((-Complex.I • (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitGen hz hc phi * Uflow t)) i j).im t",
+    "statement_sha256": "63d60f02d61ad7b184c373f007c269e07b9900279946797ce2dc9bbb24793831"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU_unitary_det_one": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Eq. (5): `qubitExpU hz hc phi` is an element of `SU(2)` (`U U† = I`, `U† U = I`, `det U = 1`)\nfor ALL real generator parameters `(h_z, h_c, φ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem qubitExpU_unitary_det_one : ∀ (hz hc phi : ℝ),\n  QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU hz hc phi *\n        (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU hz hc phi).conjTranspose =\n      1 ∧\n    (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU hz hc phi).conjTranspose *\n          QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU hz hc phi =\n        1 ∧\n      (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU hz hc phi).det = 1",
+    "statement_sha256": "a84400c1f116d5c0e709856321874b9aa3d2eddde6db912185b155a2e7374fd4"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.qubitGen_hermitian_trace_sq": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Eq. (1b) & (6): `Ĝ` is Hermitian, traceless, and obeys `Ĝ² = (Ω² / 4) I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem qubitGen_hermitian_trace_sq : ∀ (hz hc phi : ℝ),\n  (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitGen hz hc phi).conjTranspose =\n      QatlibQuantumMeasurement.Papers.SelfCalib12.qubitGen hz hc phi ∧\n    (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitGen hz hc phi).trace = 0 ∧\n      QatlibQuantumMeasurement.Papers.SelfCalib12.qubitGen hz hc phi *\n          QatlibQuantumMeasurement.Papers.SelfCalib12.qubitGen hz hc phi =\n        ↑((hz ^ 2 + hc ^ 2) / 4) • 1",
+    "statement_sha256": "d5e2a06b058b20df2d045aadc598522561330dc87382b0e2a8085934b5a8e6fa"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.qubit_exact_statistics_eq10_eq12": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Exact derivation of qubit measurement statistics Eqs. (9)–(12) directly from\n`n^j_ν = Tr(ρ̂_0 Û_ν |j⟩⟨j| Û_ν†)` for ALL real `(ρ00, ρ01, ρ11, γ, h_z, h_c, φ)` with\n`h_c² + h_z² ≠ 0` (removing the sign ambiguity of `√f₁₁` and `√g₀₀`!).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem qubit_exact_statistics_eq10_eq12 : ∀ (rho00 rho01 rho11 gam hz hc phi : ℝ),\n  hc ^ 2 + hz ^ 2 ≠ 0 →\n    have Om := QatlibQuantumMeasurement.Papers.SelfCalib12.Omega hc hz;\n    have c := QatlibQuantumMeasurement.Papers.SelfCalib12.cHalf Om;\n    have s := QatlibQuantumMeasurement.Papers.SelfCalib12.sHalf Om;\n    have hzt := QatlibQuantumMeasurement.Papers.SelfCalib12.hTilde hz Om;\n    have hct := QatlibQuantumMeasurement.Papers.SelfCalib12.hTilde hc Om;\n    have b := QatlibQuantumMeasurement.Papers.SelfCalib12.beta phi gam;\n    have ρ := QatlibQuantumMeasurement.Papers.SelfCalib12.qubitDensityMatrix rho00 rho01 rho11 gam;\n    have U := QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU hz hc phi;\n    (ρ * QatlibQuantumMeasurement.Papers.SelfCalib12.projectorZero U).trace.re =\n        (c ^ 2 + s ^ 2 * hzt ^ 2) * rho00 + s ^ 2 * hct ^ 2 * rho11 +\n          2 * (c * Real.sin b + s * Real.cos b * hzt) * (s * hct) * rho01 ∧\n      (ρ * QatlibQuantumMeasurement.Papers.SelfCalib12.projectorOne U).trace.re =\n        s ^ 2 * hct ^ 2 * rho00 + (c ^ 2 + s ^ 2 * hzt ^ 2) * rho11 -\n          2 * (c * Real.sin b + s * Real.cos b * hzt) * (s * hct) * rho01",
+    "statement_sha256": "6049f3cc3eb345ba0d9938dbf40c8fc37a924a0a530739232a58075f1222daa5"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.qubit_n1_hz_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Special case `h_z = 0` of Eq. (12) used in Scenarios A and B:\n`n^1(0, h_c, φ) = sin²(h_c/2) ρ00 + cos²(h_c/2) ρ11 - sin(h_c) sin(φ - γ) ρ01`\nfor ALL real `h_c` (including `h_c = 0` and negative `h_c`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem qubit_n1_hz_zero : ∀ (rho00 rho01 rho11 gam hc phi : ℝ),\n  (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitDensityMatrix rho00 rho01 rho11 gam *\n          QatlibQuantumMeasurement.Papers.SelfCalib12.projectorOne\n            (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU 0 hc phi)).trace.re =\n    Real.sin (hc / 2) ^ 2 * rho00 + Real.cos (hc / 2) ^ 2 * rho11 - Real.sin hc * Real.sin (phi - gam) * rho01",
+    "statement_sha256": "b86e9fdf9e79a230fb7c69771f359a6100c3859930b1ba587c98894b4fafcd2b"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.scenarioA_measurements_and_exact_jacobian": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Exact Scenario A (`4 × 4`, Eqs. (14)–(16), White et al. measurement set):\n1. Derives all 4 measurement outcomes directly from `qubitExpU`:\n   `n^0 = ρ00`, `n^1 = ρ11`, `n^1_i = (ρ00 + ρ11)/2 + ρ01 sin γ`, `n^1_ii = (ρ00 + ρ11)/2 - ρ01 cos γ`;\n2. Certifies EVERY partial derivative of the `4 × 4` Jacobian matrix via `HasDerivAt` and proves\n   `det J_A = ρ01` (in `(ρ00, ρ11, ρ01, γ)` order, and `-ρ01` in `(ρ00, ρ01, ρ11, γ)` order);\n3. Proves global exact algebraic inversion of `(ρ00, ρ11, ρ01, sin γ, cos γ)` from `(n^0, n^1, n^1_i, n^1_ii)`\n   whenever `ρ01 > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem scenarioA_measurements_and_exact_jacobian : ∀ (rho00 rho01 rho11 gam : ℝ),\n  have ρ := QatlibQuantumMeasurement.Papers.SelfCalib12.qubitDensityMatrix rho00 rho01 rho11 gam;\n  have n0 := (ρ * QatlibQuantumMeasurement.Papers.SelfCalib12.ketBraZero).trace.re;\n  have n1 := (ρ * QatlibQuantumMeasurement.Papers.SelfCalib12.ketBraOne).trace.re;\n  have n1i :=\n    (ρ *\n          QatlibQuantumMeasurement.Papers.SelfCalib12.projectorOne\n            (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU 0 (Real.pi / 2) 0)).trace.re;\n  have n1ii :=\n    (ρ *\n          QatlibQuantumMeasurement.Papers.SelfCalib12.projectorOne\n            (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU 0 (Real.pi / 2) (Real.pi / 2))).trace.re;\n  have JA :=\n    !![1, 0, 0, 0;\n      0, 1, 0, 0;\n      1 / 2, 1 / 2, Real.sin gam, rho01 * Real.cos gam;\n      1 / 2, 1 / 2, -Real.cos gam, rho01 * Real.sin gam];\n  (n0 = rho00 ∧\n      n1 = rho11 ∧\n        n1i = (rho00 + rho11) / 2 + rho01 * Real.sin gam ∧ n1ii = (rho00 + rho11) / 2 - rho01 * Real.cos gam) ∧\n    (JA.det = rho01 ∧\n        HasDerivAt (fun x => (x + rho11) / 2 + rho01 * Real.sin gam) (JA 2 0) rho00 ∧\n          HasDerivAt (fun x => (rho00 + x) / 2 + rho01 * Real.sin gam) (JA 2 1) rho11 ∧\n            HasDerivAt (fun x => (rho00 + rho11) / 2 + x * Real.sin gam) (JA 2 2) rho01 ∧\n              HasDerivAt (fun x => (rho00 + rho11) / 2 + rho01 * Real.sin x) (JA 2 3) gam ∧\n                HasDerivAt (fun x => (x + rho11) / 2 - rho01 * Real.cos gam) (JA 3 0) rho00 ∧\n                  HasDerivAt (fun x => (rho00 + x) / 2 - rho01 * Real.cos gam) (JA 3 1) rho11 ∧\n                    HasDerivAt (fun x => (rho00 + rho11) / 2 - x * Real.cos gam) (JA 3 2) rho01 ∧\n                      HasDerivAt (fun x => (rho00 + rho11) / 2 - rho01 * Real.cos x) (JA 3 3) gam) ∧\n      (0 < rho01 →\n        rho01 ^ 2 = (n1i - (n0 + n1) / 2) ^ 2 + ((n0 + n1) / 2 - n1ii) ^ 2 ∧\n          Real.sin gam = (n1i - (n0 + n1) / 2) / rho01 ∧ Real.cos gam = ((n0 + n1) / 2 - n1ii) / rho01)",
+    "statement_sha256": "f2875c3e3e5acf9f74b790ba6a879c3962c77a778bd9e1acd06db1dd5229f1d4"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.scenarioB_measurements_and_exact_jacobian": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Exact Scenario B (`5 × 5`, repaired Eqs. (17)–(21)):\n1. Derives all 5 measurement statistics `(n^1, n^1_i, n^1_ii, n^1_iii, n^1_iv)` from `qubitExpU`;\n2. Certifies EVERY partial derivative of `scenarioBJacobianMatrix` via `HasDerivAt`;\n3. Proves the **exact repaired Eq. (20)** determinant:\n   `det J_B = 64 ρ01² sin⁶(λ_c/2) cos⁴(λ_c/2) (sin γ + cos γ)` (with `+`, not `-`!);\n4. Proves the **exact repaired Eq. (21)** singular locus:\n   `det J_B = 0 ↔ ρ01 = 0 ∨ sin(λ_c/2) = 0 ∨ cos(λ_c/2) = 0 ∨ sin γ + cos γ = 0`\n   (vanishing at `λ_c = π` and `γ = -π/4`, NOT `λ_c = π/2` or `γ = π/4`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem scenarioB_measurements_and_exact_jacobian : ∀ (rho00 rho01 rho11 lamc gam : ℝ),\n  have ρ := QatlibQuantumMeasurement.Papers.SelfCalib12.qubitDensityMatrix rho00 rho01 rho11 gam;\n  have n1 := (ρ * QatlibQuantumMeasurement.Papers.SelfCalib12.ketBraOne).trace.re;\n  have n1i :=\n    (ρ *\n          QatlibQuantumMeasurement.Papers.SelfCalib12.projectorOne\n            (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU 0 lamc 0)).trace.re;\n  have n1ii :=\n    (ρ *\n          QatlibQuantumMeasurement.Papers.SelfCalib12.projectorOne\n            (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU 0 (2 * lamc) 0)).trace.re;\n  have n1iii :=\n    (ρ *\n          QatlibQuantumMeasurement.Papers.SelfCalib12.projectorOne\n            (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU 0 lamc (Real.pi / 2))).trace.re;\n  have n1iv :=\n    (ρ *\n          QatlibQuantumMeasurement.Papers.SelfCalib12.projectorOne\n            (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU 0 (2 * lamc) (Real.pi / 2))).trace.re;\n  have JB := QatlibQuantumMeasurement.Papers.SelfCalib12.scenarioBJacobianMatrix rho00 rho01 rho11 lamc gam;\n  (n1 = rho11 ∧\n      n1i = Real.sin (lamc / 2) ^ 2 * rho00 + Real.cos (lamc / 2) ^ 2 * rho11 + Real.sin lamc * Real.sin gam * rho01 ∧\n        n1ii = Real.sin lamc ^ 2 * rho00 + Real.cos lamc ^ 2 * rho11 + Real.sin (2 * lamc) * Real.sin gam * rho01 ∧\n          n1iii =\n              Real.sin (lamc / 2) ^ 2 * rho00 + Real.cos (lamc / 2) ^ 2 * rho11 - Real.sin lamc * Real.cos gam * rho01 ∧\n            n1iv = Real.sin lamc ^ 2 * rho00 + Real.cos lamc ^ 2 * rho11 - Real.sin (2 * lamc) * Real.cos gam * rho01) ∧\n    JB.det = 64 * rho01 ^ 2 * Real.sin (lamc / 2) ^ 6 * Real.cos (lamc / 2) ^ 4 * (Real.sin gam + Real.cos gam) ∧\n      (JB.det = 0 ↔ rho01 = 0 ∨ Real.sin (lamc / 2) = 0 ∨ Real.cos (lamc / 2) = 0 ∨ Real.sin gam + Real.cos gam = 0) ∧\n        HasDerivAt\n            (fun l => Real.sin (l / 2) ^ 2 * rho00 + Real.cos (l / 2) ^ 2 * rho11 + Real.sin l * Real.sin gam * rho01)\n            (JB 1 3) lamc ∧\n          HasDerivAt\n              (fun l => Real.sin l ^ 2 * rho00 + Real.cos l ^ 2 * rho11 + Real.sin (2 * l) * Real.sin gam * rho01)\n              (JB 2 3) lamc ∧\n            HasDerivAt\n                (fun l =>\n                  Real.sin (l / 2) ^ 2 * rho00 + Real.cos (l / 2) ^ 2 * rho11 - Real.sin l * Real.cos gam * rho01)\n                (JB 3 3) lamc ∧\n              HasDerivAt\n                  (fun l => Real.sin l ^ 2 * rho00 + Real.cos l ^ 2 * rho11 - Real.sin (2 * l) * Real.cos gam * rho01)\n                  (JB 4 3) lamc ∧\n                HasDerivAt\n                    (fun g =>\n                      Real.sin (lamc / 2) ^ 2 * rho00 + Real.cos (lamc / 2) ^ 2 * rho11 +\n                        Real.sin lamc * Real.sin g * rho01)\n                    (JB 1 4) gam ∧\n                  HasDerivAt\n                      (fun g =>\n                        Real.sin lamc ^ 2 * rho00 + Real.cos lamc ^ 2 * rho11 +\n                          Real.sin (2 * lamc) * Real.sin g * rho01)\n                      (JB 2 4) gam ∧\n                    HasDerivAt\n                        (fun g =>\n                          Real.sin (lamc / 2) ^ 2 * rho00 + Real.cos (lamc / 2) ^ 2 * rho11 -\n                            Real.sin lamc * Real.cos g * rho01)\n                        (JB 3 4) gam ∧\n                      HasDerivAt\n                        (fun g =>\n                          Real.sin lamc ^ 2 * rho00 + Real.cos lamc ^ 2 * rho11 -\n                            Real.sin (2 * lamc) * Real.cos g * rho01)\n                        (JB 4 4) gam",
+    "statement_sha256": "ae194fc82f9ec2a7c2977a071c852b3c5a5a0685b1611556ccadc90fe9399737"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.scenarioC_repaired_sixth_measurement": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Repaired Scenario C 6th measurement (Sec. II.C):\nwhereas the paper's `Û_v = Û(λ_z, 0, 0)` commutes with `|1⟩⟨1|` (erratum `e003`), replacing it\nwith the tilted pulse `Û_v' = Û(λ_z, λ_c, 0)` couples `λ_z` non-trivially to `n^1_v'`.\nSpecifically, on diagonal states `(ρ01 = 0, ρ00 ≠ ρ11)` the exact outcome is\n`n^1_v'(λ_z) = ρ11 + (ρ00 - ρ11) * (λ_c² / (λ_c² + λ_z²)) * sin²(√(λ_c² + λ_z²)/2)`, whose exact\nderivative `∂n^1_v'/∂λ_z` is certified via `HasDerivAt` and is strictly nonzero (e.g., at\n`λ_c = 1, λ_z = 1, ρ00 = 1, ρ11 = 0`)!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem scenarioC_repaired_sixth_measurement : ∀ (rho00 rho11 lamc lamz : ℝ),\n  lamc ^ 2 + lamz ^ 2 ≠ 0 →\n    have Om := QatlibQuantumMeasurement.Papers.SelfCalib12.Omega lamc lamz;\n    have n1v := fun z =>\n      (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitDensityMatrix rho00 0 rho11 0 *\n            QatlibQuantumMeasurement.Papers.SelfCalib12.projectorOne\n              (QatlibQuantumMeasurement.Papers.SelfCalib12.qubitExpU z lamc 0)).trace.re;\n    have dn1v :=\n      (rho00 - rho11) * lamc ^ 2 * lamz * Real.sin (Om / 2) * (Om * Real.cos (Om / 2) - 2 * Real.sin (Om / 2)) / Om ^ 4;\n    n1v lamz = rho11 + (rho00 - rho11) * lamc ^ 2 * Real.sin (Om / 2) ^ 2 / Om ^ 2 ∧\n      HasDerivAt\n          (fun z => rho11 + (rho00 - rho11) * lamc ^ 2 * Real.sin (√(lamc ^ 2 + z ^ 2) / 2) ^ 2 / (lamc ^ 2 + z ^ 2))\n          dn1v lamz ∧\n        (lamc = 1 → lamz = 1 → rho00 = 1 → rho11 = 0 → dn1v ≠ 0)",
+    "statement_sha256": "8c227b72e060ed77b85889b72c39f02fb635038465c239355f163b8d26460ab3"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.sct_setting_count_and_ancilla_order_resources": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Measurement-setting and propagator-order resource bounds for multi-dimensional SCT\n(Secs. II–IV, pp. 3–7):\n1. An unnormalized `d × d` Hermitian density matrix has `d²` real parameters (`d` populations +\n   `d(d-1)` real/imaginary or modulus/phase coherences); jointly recovering `p` unknown calibration\n   parameters requires `d² + p` independent measurement equations:\n   `4` (Scenario A), `5` (Scenario B), `6` (Scenario C), and `11 = 5 + 4 + 2` (V-type qutrit);\n2. **General `d_anc + 1` propagator expansion order (Sec. IV.C, p. 7)**: on a chain of `d_anc + 2`\n   levels where only nearest neighbors couple (`A i j = 0` whenever `j.val > i.val + 1`),\n   `(A^k)_{0, d_anc + 1} = 0` for all `k ≤ d_anc`, while `(A^(d_anc + 1))_{0, d_anc + 1} =\n   ∏_{r=0}^{d_anc} A_{r, r+1}`, so coupling two levels separated by `d_anc` mediating ancilla\n   levels requires expanding the propagator `exp(-i Ĝ)` to order at least `d_anc + 1` (reducing\n   to order `2` for `d_anc = 1`, Fig. 2(b))!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem sct_setting_count_and_ancilla_order_resources : (∀ (d : ℕ), d + d * (d - 1) = d ^ 2) ∧\n  (2 ^ 2 + 0 = 4 ∧ 2 ^ 2 + 1 = 5 ∧ 2 ^ 2 + 2 = 6 ∧ 3 ^ 2 + 2 = 5 + 4 + 2) ∧\n    ∀ (d_anc : ℕ) (A : Matrix (Fin (d_anc + 2)) (Fin (d_anc + 2)) ℂ),\n      (∀ (i j : Fin (d_anc + 2)), ↑i + 1 < ↑j → A i j = 0) →\n        (∀ k ≤ d_anc, (A ^ k) ⟨0, ⋯⟩ ⟨d_anc + 1, ⋯⟩ = 0) ∧\n          (A ^ (d_anc + 1)) ⟨0, ⋯⟩ ⟨d_anc + 1, ⋯⟩ = ∏ r, A ⟨↑r, ⋯⟩ ⟨↑r + 1, ⋯⟩",
+    "statement_sha256": "5ecb820de2b68e30261d534432585e1079e5a8504b3fe5fe8239e9c8ac923a42"
+  },
   "QatlibQuantumMeasurement.Papers.SelfCalib12.secondOrderCoupling12": {
     "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/MultiDimSelfCalib.lean",
     "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.MultiDimSelfCalib",
@@ -83623,7 +84098,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83639,7 +84114,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83655,13 +84130,30 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelfCalib12"
       }
     ],
     "statement": "theorem secondOrderCoupling21 : ∀ (A : Matrix (Fin 3) (Fin 3) ℂ), A 2 1 = 0 → (A * A) 2 1 = A 2 0 * A 0 1",
     "statement_sha256": "aa3599e2cf43ed4a2904229fef27f30305cc36311f72f39c3c38fe35727e4e82"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.singular_locus_measure_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Global Lebesgue measure-zero theorem for all SCT singular loci (Abstract & Sec. II, p. 1):\n1. Scenario A (`ℝ⁴`): `volume {p : Fin 4 → ℝ | det J_A(p) = 0} = 0`;\n2. Scenario B (`ℝ⁵`): `volume {p : Fin 5 → ℝ | det J_B(p) = 0} = 0`;\n3. V-type three-level (`ℝ¹¹`): `volume {p : Fin 11 → ℝ | det J_1(p) * det J_2(p) * det J_3(p) = 0} = 0`!\nThus self-calibrating reconstruction succeeds almost everywhere in the full multi-dimensional\nstate-and-calibration parameter space.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c004"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem singular_locus_measure_zero : MeasureTheory.volume {p | p 2 = 0} = 0 ∧\n  MeasureTheory.volume\n        {p |\n          (QatlibQuantumMeasurement.Papers.SelfCalib12.scenarioBJacobianMatrix (p 0) (p 1) (p 2) (p 3) (p 4)).det = 0} =\n      0 ∧\n    MeasureTheory.volume\n        {p |\n          (QatlibQuantumMeasurement.Papers.SelfCalib12.vSystemBlock1Jacobian (p 0) (p 1) (p 2) (p 3) (p 4)).det *\n                (QatlibQuantumMeasurement.Papers.SelfCalib12.vSystemBlock2Jacobian (p 0) (p 5) (p 6) (p 7) (p 8)).det *\n              (QatlibQuantumMeasurement.Papers.SelfCalib12.vSystemBlock3Jacobian (p 3) (p 7) (p 9) (p 10)).det =\n            0} =\n      0",
+    "statement_sha256": "18a254da659e20ff22bd514d96c0f67539394a56483915549046f760cbc18a70"
   },
   "QatlibQuantumMeasurement.Papers.SelfCalib12.solve2_fst": {
     "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/MultiDimSelfCalib.lean",
@@ -83799,7 +84291,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83815,7 +84307,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83855,6 +84347,38 @@
     "statement": "theorem trace_sum_rotatedBasis : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (U : Matrix n n ℂ),\n  U * U.conjTranspose = 1 →\n    ∀ (rho : Matrix n n ℂ),\n      ∑ j, (rho * (U * QatlibQuantumMeasurement.Papers.SelfCalib12.basisProjector j * U.conjTranspose)).trace =\n        rho.trace",
     "statement_sha256": "529b800b146666967f2af90deb3ef2dc7a6c0664855ae683db8f449690fd87c0"
   },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU_unitary_and_ode": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Eq. (48): `vExpU h1 h2 phi1 phi2` is unitary (`U U† = I`, `U† U = I`) and satisfies the\nSchrödinger ODE `d/dt U(t) = -i Ĝ U(t)` with `U(0) = I`, `U(1) = vExpU`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem vExpU_unitary_and_ode : ∀ (h1 h2 phi1 phi2 : ℝ),\n  h1 ^ 2 + h2 ^ 2 ≠ 0 →\n    have Om := QatlibQuantumMeasurement.Papers.SelfCalib12.Omega h1 h2;\n    have G := QatlibQuantumMeasurement.Papers.SelfCalib12.vGen h1 h2 phi1 phi2;\n    have Uflow := fun t =>\n      1 - (2 * Complex.I * ↑(Real.sin (t * Om / 2) / Om)) • G + ↑(4 * (Real.cos (t * Om / 2) - 1) / Om ^ 2) • (G * G);\n    QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU h1 h2 phi1 phi2 *\n          (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU h1 h2 phi1 phi2).conjTranspose =\n        1 ∧\n      (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU h1 h2 phi1 phi2).conjTranspose *\n            QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU h1 h2 phi1 phi2 =\n          1 ∧\n        Uflow 0 = 1 ∧\n          Uflow 1 = QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU h1 h2 phi1 phi2 ∧\n            ∀ (t : ℝ),\n              -Complex.I • (G * Uflow t) =\n                -(Complex.I * ↑(Real.cos (t * Om / 2))) • G + ↑(-(2 * Real.sin (t * Om / 2) / Om)) • (G * G)",
+    "statement_sha256": "869e28cbb2ef45d979ee351655581d70322d203e2c22ddb5fec9b154b2cd5f63"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.vGen_properties_and_gellMann_eq37": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Eqs. (36)–(37) & Sec. IV.B (pp. 5–6):\n1. Exact Gell-Mann expansion Eq. (37):\n   `Ĝ = (1/2) (cos φ_1 h_1 λ₁ + sin φ_1 h_1 λ₂ + cos φ_2 h_2 λ₄ + sin φ_2 h_2 λ₅)`;\n2. Hermiticity, `tr(Ĝ) = 0`, `det(Ĝ) = 0`, and minimal polynomial `Ĝ³ = ((h₁² + h₂²)/4) Ĝ`\n   (certifying `spec(Ĝ) = {-Ω/2, 0, +Ω/2}`);\n3. Exact Gell-Mann commutator generation from `{λ₁, λ₂, λ₄, λ₅}` producing all remaining\n   generators `λ₃, λ₆, λ₇, λ₈` of `su(3)`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem vGen_properties_and_gellMann_eq37 : ∀ (h1 h2 phi1 phi2 : ℝ),\n  QatlibQuantumMeasurement.Papers.SelfCalib12.vGen h1 h2 phi1 phi2 =\n      (1 / 2) •\n        (↑(Real.cos phi1 * h1) • QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann1 +\n              ↑(Real.sin phi1 * h1) • QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann2 +\n            ↑(Real.cos phi2 * h2) • QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann4 +\n          ↑(Real.sin phi2 * h2) • QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann5) ∧\n    (QatlibQuantumMeasurement.Papers.SelfCalib12.vGen h1 h2 phi1 phi2).conjTranspose =\n        QatlibQuantumMeasurement.Papers.SelfCalib12.vGen h1 h2 phi1 phi2 ∧\n      (QatlibQuantumMeasurement.Papers.SelfCalib12.vGen h1 h2 phi1 phi2).trace = 0 ∧\n        (QatlibQuantumMeasurement.Papers.SelfCalib12.vGen h1 h2 phi1 phi2).det = 0 ∧\n          QatlibQuantumMeasurement.Papers.SelfCalib12.vGen h1 h2 phi1 phi2 *\n                  QatlibQuantumMeasurement.Papers.SelfCalib12.vGen h1 h2 phi1 phi2 *\n                QatlibQuantumMeasurement.Papers.SelfCalib12.vGen h1 h2 phi1 phi2 =\n              ↑((h1 ^ 2 + h2 ^ 2) / 4) • QatlibQuantumMeasurement.Papers.SelfCalib12.vGen h1 h2 phi1 phi2 ∧\n            QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann1 *\n                    QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann4 -\n                  QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann4 *\n                    QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann1 =\n                Complex.I • QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann7 ∧\n              QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann1 *\n                      QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann5 -\n                    QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann5 *\n                      QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann1 =\n                  -Complex.I • QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann6 ∧\n                QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann1 *\n                        QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann2 -\n                      QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann2 *\n                        QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann1 =\n                    (2 * Complex.I) • QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann3 ∧\n                  QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann4 *\n                        QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann5 -\n                      QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann5 *\n                        QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann4 =\n                    Complex.I •\n                      (QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann3 +\n                        ↑√3 • QatlibQuantumMeasurement.Papers.SelfCalib12.gellMann8)",
+    "statement_sha256": "ca373d6c1f39c8838347109e68552f652b2f4ee1f0b87d4ee93ac56e7f15c49b"
+  },
   "QatlibQuantumMeasurement.Papers.SelfCalib12.vSystemHamiltonian_apply_one_two": {
     "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/MultiDimSelfCalib.lean",
     "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.MultiDimSelfCalib",
@@ -83863,7 +84387,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelfCalib12"
       }
@@ -83879,13 +84403,79 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "SelfCalib12"
       }
     ],
     "statement": "theorem vSystemHamiltonian_trace : ∀ (w1 w2 : ℝ), (QatlibQuantumMeasurement.Papers.SelfCalib12.vSystemHamiltonian w1 w2).trace.re = w1 + w2",
     "statement_sha256": "45e05f1f472f13158f99d5d977a9147f0bef88b4e300d4ddceceedd76e0aa7cb"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.vSystem_block_jacobians_J1_J2_J3_eq53_eq54": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Exact V-type three-level `11 × 11` block-triangular Jacobian theorem (repaired Eqs. (53)–(54),\nFig. 3):\n1. `det J₁ = 64 ρ01² sin⁶(λ_1/2) cos⁴(λ_1/2) (sin γ01 + cos γ01)`;\n2. `det J₂ = 2 sin⁴(λ_2) cos(λ_2) ρ02² (cos γ02 + sin γ02)`;\n3. `det J₃ = 16 λ_1² λ_2² sin⁴(Ω/4) ρ12 (λ_1² cos(Ω/2) + λ_2²)² / Ω⁸` (repaired Eq. (53c),\n   fixing the `λ_1 ↔ λ_2` swap in `(λ_1² + λ_2² cos(Ω/2))²`!);\n4. Full `11 × 11` block-triangular Jacobian `J_full` (with arbitrary coupling blocks `B₁₂`, `B₁₂_₃`\n   and exact zeros in the lower-left blocks from `vSystem_n1_h2_zero` and `vSystem_n2_h1_zero`)\n   satisfies `det J_full = det J₁ * det J₂ * det J₃` (Eq. (54));\n5. Exact `HasDerivAt` certification of Block 3 entries directly from `n^1_ix` and `n^1_x`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem vSystem_block_jacobians_J1_J2_J3_eq53_eq54 : ∀ (r00 r11 r22 r01 r02 r12 g01 g02 g12 l1 l2 : ℝ),\n  l1 ^ 2 + l2 ^ 2 ≠ 0 →\n    ∀ (B12 : Matrix (Fin 5) (Fin 4) ℝ) (B123 : Matrix (Fin 5 ⊕ Fin 4) (Fin 2) ℝ),\n      have Om := QatlibQuantumMeasurement.Papers.SelfCalib12.Omega l1 l2;\n      have J1 := QatlibQuantumMeasurement.Papers.SelfCalib12.vSystemBlock1Jacobian r00 r11 r01 l1 g01;\n      have J2 := QatlibQuantumMeasurement.Papers.SelfCalib12.vSystemBlock2Jacobian r00 r22 r02 l2 g02;\n      have J3 := QatlibQuantumMeasurement.Papers.SelfCalib12.vSystemBlock3Jacobian l1 l2 r12 g12;\n      have Jfull := Matrix.fromBlocks (Matrix.fromBlocks J1 B12 0 J2) B123 0 J3;\n      J1.det = 64 * r01 ^ 2 * Real.sin (l1 / 2) ^ 6 * Real.cos (l1 / 2) ^ 4 * (Real.sin g01 + Real.cos g01) ∧\n        J2.det = 2 * Real.sin l2 ^ 4 * Real.cos l2 * r02 ^ 2 * (Real.cos g02 + Real.sin g02) ∧\n          J3.det =\n              16 * l1 ^ 2 * l2 ^ 2 * Real.sin (Om / 4) ^ 4 * r12 * (l1 ^ 2 * Real.cos (Om / 2) + l2 ^ 2) ^ 2 / Om ^ 8 ∧\n            Jfull.det = J1.det * J2.det * J3.det ∧\n              HasDerivAt\n                  (fun x =>\n                    (QatlibQuantumMeasurement.Papers.SelfCalib12.threeLevelDensityMatrix r00 r11 r22 r01 r02 x g01 g02\n                            g12 *\n                          (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU l1 l2 0 0 *\n                              QatlibQuantumMeasurement.Papers.SelfCalib12.basisProjector 1 *\n                            (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU l1 l2 0 0).conjTranspose)).trace.re)\n                  (J3 0 0) r12 ∧\n                HasDerivAt\n                    (fun x =>\n                      (QatlibQuantumMeasurement.Papers.SelfCalib12.threeLevelDensityMatrix r00 r11 r22 r01 r02 r12 g01\n                              g02 x *\n                            (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU l1 l2 0 0 *\n                                QatlibQuantumMeasurement.Papers.SelfCalib12.basisProjector 1 *\n                              (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU l1 l2 0 0).conjTranspose)).trace.re)\n                    (J3 0 1) g12 ∧\n                  HasDerivAt\n                      (fun x =>\n                        (QatlibQuantumMeasurement.Papers.SelfCalib12.threeLevelDensityMatrix r00 r11 r22 r01 r02 x g01\n                                g02 g12 *\n                              (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU l1 l2 0 (Real.pi / 2) *\n                                  QatlibQuantumMeasurement.Papers.SelfCalib12.basisProjector 1 *\n                                (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU l1 l2 0\n                                    (Real.pi / 2)).conjTranspose)).trace.re)\n                      (J3 1 0) r12 ∧\n                    HasDerivAt\n                      (fun x =>\n                        (QatlibQuantumMeasurement.Papers.SelfCalib12.threeLevelDensityMatrix r00 r11 r22 r01 r02 r12 g01\n                                g02 x *\n                              (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU l1 l2 0 (Real.pi / 2) *\n                                  QatlibQuantumMeasurement.Papers.SelfCalib12.basisProjector 1 *\n                                (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU l1 l2 0\n                                    (Real.pi / 2)).conjTranspose)).trace.re)\n                      (J3 1 1) g12",
+    "statement_sha256": "ceb3d7de28f0c0d6ba331d6b7fa8cd99df764d535f7de9daa7bf89672219bcba"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.vSystem_exact_statistics_eq40_eq44": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Exact measurement statistics `n^1_ν = Tr(ρ̂ Û |1⟩⟨1| Û†)` and `n^2_ν = Tr(ρ̂ Û |2⟩⟨2| Û†)`\nof the V-type three-level system (Eqs. (40)–(44)) derived directly from `threeLevelDensityMatrix`\nand `vExpU` for ALL real parameters with `h₁² + h₂² ≠ 0`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem vSystem_exact_statistics_eq40_eq44 : ∀ (r00 r11 r22 r01 r02 r12 g01 g02 g12 h1 h2 phi1 phi2 : ℝ),\n  h1 ^ 2 + h2 ^ 2 ≠ 0 →\n    have Om := QatlibQuantumMeasurement.Papers.SelfCalib12.Omega h1 h2;\n    have c := Real.cos (Om / 2);\n    have s := Real.sin (Om / 2);\n    have h1t := h1 / Om;\n    have h2t := h2 / Om;\n    have b01 := phi1 - g01;\n    have b02 := phi2 - g02;\n    have b12 := g12 + phi1 - phi2;\n    have ρ := QatlibQuantumMeasurement.Papers.SelfCalib12.threeLevelDensityMatrix r00 r11 r22 r01 r02 r12 g01 g02 g12;\n    have U := QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU h1 h2 phi1 phi2;\n    (ρ * (U * QatlibQuantumMeasurement.Papers.SelfCalib12.basisProjector 1 * U.conjTranspose)).trace.re =\n        h1t ^ 2 * s ^ 2 * r00 + (h1t ^ 2 * c + h2t ^ 2) ^ 2 * r11 + h1t ^ 2 * h2t ^ 2 * (c - 1) ^ 2 * r22 -\n              2 * s * h1t * (h1t ^ 2 * c + h2t ^ 2) * Real.sin b01 * r01 -\n            2 * s * h1t ^ 2 * h2t * (c - 1) * Real.sin b02 * r02 +\n          2 * (h1t ^ 2 * c + h2t ^ 2) * (c - 1) * h1t * h2t * Real.cos b12 * r12 ∧\n      (ρ * (U * QatlibQuantumMeasurement.Papers.SelfCalib12.basisProjector 2 * U.conjTranspose)).trace.re =\n        h2t ^ 2 * s ^ 2 * r00 + h1t ^ 2 * h2t ^ 2 * (c - 1) ^ 2 * r11 + (h1t ^ 2 + h2t ^ 2 * c) ^ 2 * r22 -\n              2 * s * h1t * h2t ^ 2 * (c - 1) * Real.sin b01 * r01 -\n            2 * s * h2t * (h1t ^ 2 + h2t ^ 2 * c) * Real.sin b02 * r02 +\n          2 * (h1t ^ 2 + h2t ^ 2 * c) * (c - 1) * h1t * h2t * Real.cos b12 * r12",
+    "statement_sha256": "a9bc2a17c8bf2c481c40f4bd2988c87781691df76d7e709686a9926543f3f820"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.vSystem_n1_h2_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Special case `h₂ = 0` of `n^1_ν` in the V-system (used in Block 1, Eqs. (46)–(47)):\ndepends ONLY on `(ρ00, ρ11, ρ01, h_1, γ01)` and is identically independent of\n`(ρ22, ρ02, λ_2, γ02, ρ12, γ12)` — establishing the zero upper-right-complement blocks of Fig. 3!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem vSystem_n1_h2_zero : ∀ (r00 r11 r22 r01 r02 r12 g01 g02 g12 h1 phi1 phi2 : ℝ),\n  h1 ≠ 0 →\n    (QatlibQuantumMeasurement.Papers.SelfCalib12.threeLevelDensityMatrix r00 r11 r22 r01 r02 r12 g01 g02 g12 *\n            (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU h1 0 phi1 phi2 *\n                QatlibQuantumMeasurement.Papers.SelfCalib12.basisProjector 1 *\n              (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU h1 0 phi1 phi2).conjTranspose)).trace.re =\n      Real.sin (h1 / 2) ^ 2 * r00 + Real.cos (h1 / 2) ^ 2 * r11 - Real.sin h1 * Real.sin (phi1 - g01) * r01",
+    "statement_sha256": "19bbfabc8efb65c0040e02bb91dd933eab96508a82eb1f2f1d553a240f1ef7fd"
+  },
+  "QatlibQuantumMeasurement.Papers.SelfCalib12.vSystem_n2_h1_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/SelfCalib12/SelfCalibExact.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SelfCalib12.SelfCalibExact",
+    "note": "Special case `h₁ = 0` of `n^2_ν` in the V-system (used in Block 2, Eqs. (49)–(50)):\ndepends ONLY on `(ρ00, ρ22, ρ02, h_2, γ02)` and is identically independent of `(ρ12, γ12)` —\nestablishing the zero `(2, 3)` lower-left block of Fig. 3!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004"
+        ],
+        "paper_id": "SelfCalib12"
+      }
+    ],
+    "statement": "theorem vSystem_n2_h1_zero : ∀ (r00 r11 r22 r01 r02 r12 g01 g02 g12 h2 phi1 phi2 : ℝ),\n  h2 ≠ 0 →\n    (QatlibQuantumMeasurement.Papers.SelfCalib12.threeLevelDensityMatrix r00 r11 r22 r01 r02 r12 g01 g02 g12 *\n            (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU 0 h2 phi1 phi2 *\n                QatlibQuantumMeasurement.Papers.SelfCalib12.basisProjector 2 *\n              (QatlibQuantumMeasurement.Papers.SelfCalib12.vExpU 0 h2 phi1 phi2).conjTranspose)).trace.re =\n      Real.sin (h2 / 2) ^ 2 * r00 + Real.cos (h2 / 2) ^ 2 * r22 - Real.sin h2 * Real.sin (phi2 - g02) * r02",
+    "statement_sha256": "c4070d845f64f9e646b3f1a4a5033e7635ace0f1ee989b56faf81628d06be881"
   },
   "QatlibQuantumMeasurement.Papers.SelfTelep07.berryPair_diag_zero": {
     "file": "QatlibQuantumMeasurement/Papers/SelfTelep07/SelfTeleportation.lean",
