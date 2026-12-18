@@ -119,6 +119,7 @@ public import QatlibQuantumMeasurement.Papers.EdgeBlock08.SpectralReconstruction
 public import QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum
 public import QatlibQuantumMeasurement.Papers.EffQSTII16.SpectrumLearning
 public import QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimization
+public import QatlibQuantumMeasurement.Papers.EnergyIndep25.EnergyIndependentTomography
 public import QatlibQuantumMeasurement.Papers.EntAssistQST11.EntanglementAssisted
 public import QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs
 public import QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout
@@ -401,6 +402,7 @@ public import QatlibQuantumMeasurement.Papers.ObsWeakQST10.ObserverWeakQST
 public import QatlibQuantumMeasurement.Papers.OneObs23.FisherAverage
 public import QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad
 public import QatlibQuantumMeasurement.Papers.OptConstQST13.ConstrainedOptQST
+public import QatlibQuantumMeasurement.Papers.OptGauss26.SampleOptimalGaussian
 public import QatlibQuantumMeasurement.Papers.OptOscNet16.ModeReconstruction
 public import QatlibQuantumMeasurement.Papers.OptOscNet16.ReadoutMoments
 public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.SequentialWeakMeasurement
