@@ -10967,6 +10967,131 @@
     "statement": "theorem tv_ge_one_sub_two_error : ∀ {pAccept qAccept tv delta : ℝ}, pAccept - qAccept ≤ tv → 1 - pAccept ≤ delta → qAccept ≤ delta → 1 - 2 * delta ≤ tv",
     "statement_sha256": "1ba92e39c817f2d1f1b190e10a4f069d615101912cfa02ebe9f9ea0cc321f480"
   },
+  "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.erratum_e001_p5_eq19_eq20_transpose_error": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptHomodyne98/AdaptiveHomodyne.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.AdaptiveHomodyne",
+    "note": "**Confirmed source erratum `e001`** (PDF p. 5, Sec. II, Eqs. (19)–(20) of `quant-ph/9812028v1`):\nEqs. (19)–(20) write the optimization condition for Eq. (18) as `∑_l A_{kl} μ_l = b_k` (`A μ = b`,\nwith `A_{kl} = ⟨F_k F_l*⟩`, `b_k = -⟨R F_k*⟩`) instead of the true stationarity condition\n`∑_l A_{lk} μ_l = b_k` (`Aᵀ μ = b`). Directly refuted on the paper's OWN Eq. (36) optimal\nintensity solution `μ = (1/2, 0)` for the coherent state `|α = i⟩` with the `2 × 2` Type-I Gram\nmatrix `A = [[1, -i/2], [i/2, 3/4]]` and vector `b = (1/2, -i/4)`:\n- `A` is Hermitian (`Aᴴ = A`) and strictly positive definite;\n- `μ = (1/2, 0)` satisfies the repaired system `Aᵀ *ᵥ μ = b`;\n- printed Eq. (20) FAILS: `(A *ᵥ μ) 1 = +i/4 ≠ -i/4 = b 1`, so `A *ᵥ μ ≠ b`;\n- moreover, the unique solution `μ_bad = (1, -i)` of printed Eq. (20) (`A *ᵥ μ_bad = b`) yields\n  a strictly LARGER (worse) Eq. (18) variance than `μ` (`Q(μ_bad).re = +5/4 > -1/4 = Q(μ).re`,\n  actually INCREASING the variance above the unoptimized Richter kernel!).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AdaptHomodyne98",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_p5_eq19_eq20_transpose_error : have A := Matrix.of fun i j => QatlibQuantumMeasurement.Papers.AdaptHomodyne98.coherentGramTypeI Complex.I ↑i ↑j;\nhave b := ![↑(1 / 2), -Complex.I / 4];\nhave μOpt := ![↑(1 / 2), 0];\nhave μPrinted := ![1, -Complex.I];\n(∀ (k l : Fin 2), A l k = star (A k l)) ∧\n  (∀ (k : Fin 2), ∑ l, A l k * μOpt l = b k) ∧\n    (∑ l, A 1 l * μOpt l = Complex.I / 4 ∧ ∑ l, A 1 l * μOpt l ≠ b 1) ∧\n      (∀ (k : Fin 2), ∑ l, A k l * μPrinted l = b k) ∧\n        (QatlibQuantumMeasurement.Papers.AdaptHomodyne98.varianceShiftQuad A b μOpt).re = -1 / 4 ∧\n          (QatlibQuantumMeasurement.Papers.AdaptHomodyne98.varianceShiftQuad A b μPrinted).re = 5 / 4 ∧\n            (QatlibQuantumMeasurement.Papers.AdaptHomodyne98.varianceShiftQuad A b μOpt).re <\n              (QatlibQuantumMeasurement.Papers.AdaptHomodyne98.varianceShiftQuad A b μPrinted).re",
+    "statement_sha256": "24ffe604af693ba23c56713bc445fd7ef538235f8ec53a07de439d602cbdbfa6"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.erratum_e002_p9_eq41_eq42_phase_sign_and_eq45_nonreal": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptHomodyne98/AdaptiveHomodyne.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.AdaptiveHomodyne",
+    "note": "**Confirmed source erratum `e002`** (PDF p. 9, Sec. IV, Eqs. (41)–(42) & Eq. (45) of\n`quant-ph/9812028v1`):\n(1) Eq. (41) prints `e^{+2 i φ} R[a†^n a^n](x) = (n/(n+1)) R[a†^{n+1} a^{n-1}](x)` with the WRONG\n    phase sign relative to Eq. (31) (`R[a†^{n+1} a^{n-1}]` has phase `e^{-2 i φ}`): at `n = 1,\n    x = 1, φ = π / 4`, the LHS equals `+(3/2) i` while the RHS equals `-(3/2) i ≠ +(3/2) i`;\n(2) Eq. (45) prints `|⟨a⟩|² (⟨a†²⟩ + ⟨a†²⟩ + 1/2 + ⟨a† a⟩) + |⟨a²⟩|²` (repeating `⟨a†²⟩ + ⟨a†²⟩`\n    instead of `⟨a†²⟩ + ⟨a²⟩`), which is strictly non-real at coherent amplitude `α = e^{i π / 4}`\n    (imaginary part `-2 ≠ 0`), contradicting `Δ²[x̂] ∈ ℝ_{≥ 0}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AdaptHomodyne98",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_p9_eq41_eq42_phase_sign_and_eq45_nonreal : (Complex.exp (Complex.I * 2 * ↑(Real.pi / 4)) *\n        QatlibQuantumMeasurement.Papers.AdaptHomodyne98.richterKernel 1 1 1 (Real.pi / 4) =\n      3 / 2 * Complex.I ∧\n    1 / 2 * QatlibQuantumMeasurement.Papers.AdaptHomodyne98.richterKernel 2 0 1 (Real.pi / 4) = -(3 / 2) * Complex.I ∧\n      Complex.exp (Complex.I * 2 * ↑(Real.pi / 4)) *\n          QatlibQuantumMeasurement.Papers.AdaptHomodyne98.richterKernel 1 1 1 (Real.pi / 4) ≠\n        1 / 2 * QatlibQuantumMeasurement.Papers.AdaptHomodyne98.richterKernel 2 0 1 (Real.pi / 4)) ∧\n  have α := Complex.exp (Complex.I * ↑(Real.pi / 4));\n  have printedEq45 := ↑(‖α‖ ^ 2) * (star α ^ 2 + star α ^ 2 + 1 / 2 + ↑(‖α‖ ^ 2)) + ↑(‖α ^ 2‖ ^ 2);\n  printedEq45.im = -2 ∧ printedEq45.im ≠ 0",
+    "statement_sha256": "9eb66a28efe700e8cd626af34b6afa0538830089cba5b579c82f7de24dbc2be3"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.erratum_e003_p10_eq46_eq47_eq50_amplitude_errors": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptHomodyne98/AdaptiveHomodyne.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.AdaptiveHomodyne",
+    "note": "**Confirmed source erratum `e003`** (PDF p. 10, Sec. IV, Eqs. (46), (47), and (50) of\n`quant-ph/9812028v1`):\n(1) Eq. (46) prints `δx_K = √(ΔK²[a† a] / ⟨Δx̂²⟩)` with intensity variance `ΔK²[a† a]` instead of\n    quadrature variance `ΔK²[x̂]`: at `|α| = 1`, printed Eq. (46) evaluates to `√10 ≠ √2 = δx_K`;\n(2) Eq. (47) defines `Δ_* K²[a] = (1/2) (⟨|K[a]|²⟩ - |⟨K²[a]⟩|²)` with `K²[a]` inside `|⟨·⟩|²`\n    instead of `K[a]`: for the deterministic constant kernel `K[a] ≡ 2`, printed Eq. (47) gives\n    `(1/2)(4 - 16) = -6 < 0`, violating nonnegativity of variance;\n(3) Eq. (50) omits the factor `1/2` from Eq. (47), yielding `Δ_*²[a] = |α|²` for a coherent state\n    (`A_{00} = 1, b_0 = -α*, c_0 = 0`), contradicting the paper's own Eq. (51) `(1/2) |α|²` by a\n    factor of `2` for every `α ≠ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AdaptHomodyne98",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e003_p10_eq46_eq47_eq50_amplitude_errors : (√((2 * 1 ^ 2 + 1 / 2) / (1 / 4)) = √10 ∧ √((2 * 1 ^ 2 + 1 / 2) / (1 / 4)) ≠ √2) ∧\n  (1 / 2 * (‖2‖ ^ 2 - ‖2 ^ 2‖ ^ 2) = -6 ∧ 1 / 2 * (‖2‖ ^ 2 - ‖2 ^ 2‖ ^ 2) < 0) ∧\n    ∀ {α : ℂ}, α ≠ 0 → ‖-star α‖ ^ 2 = 2 * (‖α‖ ^ 2 / 2) ∧ ‖-star α‖ ^ 2 ≠ ‖α‖ ^ 2 / 2",
+    "statement_sha256": "ed98f53f699a21839617c4af99571a2d22c5437660f94fb024d6fae0b461093e"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.intensity_adaptive_optimization_and_noise_ratio_eq32_eq40": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptHomodyne98/AdaptiveHomodyne.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.AdaptiveHomodyne",
+    "note": "Eqs. (31)–(40) of `quant-ph/9812028v1` (Adaptive intensity tomography):\n(1) Richter formula Eq. (31) reproduces `R[a† a](x, φ) = 2 x² - 1/2` (Eq. (32)),\n    `R[a](x, φ) = 2 x e^{i φ}`, and `(R[a] + R[a†]) / 2 = 2 x cos φ`;\n(2) On a coherent state `|α⟩`, the first row of the Type-I Gram matrix Eq. (25) is\n    `A^I_{0 l}(α) = (α*)^l / 2^l`, so the single-null vector `μ_0 = b_0 = -(α*)² / 2`, `μ_k = 0`\n    (`k ≥ 1`) of Eq. (36) solves the **repaired** linear system `(Aᵀ μ)_l = b^I_l = -(α*)^{l+2} / 2^{l+1}`\n    to ALL orders `l : ℕ`, with variance reduction `Δ²[a† a] = 2 |b_0|² = (1/2) |α|⁴` (Eq. (37));\n(3) Noise-ratio saturation Eqs. (38)–(40): for `|α| > 0`, subtracting `Δ²[a† a] = (1/2) |α|⁴`\n    from `ΔR²[a† a] = |α|² + (1/2)(|α|⁴ + 2 |α|² + 1)` yields `ΔK²[a† a] = 2 |α|² + 1/2`,\n    `δn_R = √(2 + (1/2)(|α|² + |α|⁻²))`, `δn_K = √(2 + 1 / (2 |α|²))`, and strict improvement\n    `√2 < δn_K < δn_R`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AdaptHomodyne98"
+      }
+    ],
+    "statement": "theorem intensity_adaptive_optimization_and_noise_ratio_eq32_eq40 : (∀ (x φ : ℝ),\n    QatlibQuantumMeasurement.Papers.AdaptHomodyne98.richterKernel 1 1 x φ = ↑(2 * x ^ 2 - 1 / 2) ∧\n      QatlibQuantumMeasurement.Papers.AdaptHomodyne98.richterKernel 0 1 x φ = 2 * ↑x * Complex.exp (Complex.I * ↑φ) ∧\n        (QatlibQuantumMeasurement.Papers.AdaptHomodyne98.richterKernel 0 1 x φ +\n              QatlibQuantumMeasurement.Papers.AdaptHomodyne98.richterKernel 1 0 x φ) /\n            2 =\n          ↑(2 * x * Real.cos φ)) ∧\n  (∀ (α : ℂ) (l : ℕ),\n      QatlibQuantumMeasurement.Papers.AdaptHomodyne98.coherentGramTypeI α 0 l = star α ^ l / 2 ^ l ∧\n        QatlibQuantumMeasurement.Papers.AdaptHomodyne98.coherentGramTypeI α 0 l * (-star α ^ 2 / 2) =\n            -(star α ^ (l + 2) / 2 ^ (l + 1)) ∧\n          2 * (-star α ^ 2 / 2) * star (-star α ^ 2 / 2) = ↑(‖α‖ ^ 4 / 2)) ∧\n    ∀ {r : ℝ},\n      0 < r →\n        have n2 := r ^ 2;\n        have dR2 := n2 + (n2 ^ 2 + 2 * n2 + 1) / 2;\n        have delta2 := n2 ^ 2 / 2;\n        have dK2 := dR2 - delta2;\n        have δnR := √(dR2 / n2);\n        have δnK := √(dK2 / n2);\n        dK2 = 2 * n2 + 1 / 2 ∧ δnR = √(2 + (n2 + n2⁻¹) / 2) ∧ δnK = √(2 + 1 / (2 * n2)) ∧ √2 < δnK ∧ δnK < δnR",
+    "statement_sha256": "ab278e77fc6c11a59e4dc6b171b9ecc9e98f37ba7626884917c66b89319dac2b"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.null_function_algebra_and_wilcox_vanishing_eq7_eq16": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptHomodyne98/AdaptiveHomodyne.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.AdaptiveHomodyne",
+    "note": "Eqs. (7)–(16) of `quant-ph/9812028v1`:\n(1) Multiplicative closure of `G^+` and `G^-`: the product of any two `G^+` monomials\n    `nullBasisPlus n₁ k₁` and `nullBasisPlus n₂ k₂` equals `nullBasisPlus (n₁ + n₂ + 1) (k₁ + k₂)`,\n    and similarly for their complex conjugates in `G^-`;\n(2) Exact `[0, π]` Fourier integral identity Eq. (11) for every integer `q : ℤ`;\n(3) Exact Wilcox quadrature-moment null-mean theorem Eqs. (10)–(13): for every `n, k : ℕ` and any\n    normally ordered moment table `M : ℕ → ℕ → ℂ`, both positive (`+`) and negative (`-`)\n    null-function phase averages against the Wilcox decomposition Eq. (10) of `⟨x̂_φ^k⟩` vanish\n    identically.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptHomodyne98"
+      }
+    ],
+    "statement": "theorem null_function_algebra_and_wilcox_vanishing_eq7_eq16 : (∀ (n₁ k₁ n₂ k₂ : ℕ) (x φ : ℝ),\n    QatlibQuantumMeasurement.Papers.AdaptHomodyne98.nullBasisPlus n₁ k₁ x φ *\n          QatlibQuantumMeasurement.Papers.AdaptHomodyne98.nullBasisPlus n₂ k₂ x φ =\n        QatlibQuantumMeasurement.Papers.AdaptHomodyne98.nullBasisPlus (n₁ + n₂ + 1) (k₁ + k₂) x φ ∧\n      star (QatlibQuantumMeasurement.Papers.AdaptHomodyne98.nullBasisPlus n₁ k₁ x φ) *\n          star (QatlibQuantumMeasurement.Papers.AdaptHomodyne98.nullBasisPlus n₂ k₂ x φ) =\n        star (QatlibQuantumMeasurement.Papers.AdaptHomodyne98.nullBasisPlus (n₁ + n₂ + 1) (k₁ + k₂) x φ)) ∧\n  (∀ (q : ℤ),\n      (↑Real.pi)⁻¹ * ∫ (φ : ℝ) in 0..Real.pi, Complex.exp (Complex.I * ↑q * ↑φ) =\n        if q = 0 then 1 else if Even q then 0 else 2 * Complex.I / (↑Real.pi * ↑q)) ∧\n    ∀ (n k : ℕ) (M : ℕ → ℕ → ℂ),\n      have xkMoment := fun φ =>\n        ↑k.factorial / 2 ^ k *\n          ∑ p ∈ Finset.range (k / 2 + 1),\n            ∑ s ∈ Finset.range (k - 2 * p + 1),\n              M s (k - 2 * p - s) / (2 ^ p * ↑p.factorial * ↑s.factorial * ↑(k - 2 * p - s).factorial) *\n                Complex.exp (Complex.I * ↑(2 * ↑p + 2 * ↑s - ↑k) * ↑φ);\n      (↑Real.pi)⁻¹ * ∫ (φ : ℝ) in 0..Real.pi, Complex.exp (Complex.I * ↑↑(k + 2 + 2 * n) * ↑φ) * xkMoment φ = 0 ∧\n        (↑Real.pi)⁻¹ * ∫ (φ : ℝ) in 0..Real.pi, Complex.exp (-Complex.I * ↑↑(k + 2 + 2 * n) * ↑φ) * xkMoment φ = 0",
+    "statement_sha256": "8ee9cace822a6bb7338d211a65e9ba9e540d61c5e0317a11844924507953e017"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.quadrature_and_repaired_amplitude_optimization_eq43_eq54": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptHomodyne98/AdaptiveHomodyne.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.AdaptiveHomodyne",
+    "note": "Eqs. (43)–(44) and **repaired** Eqs. (47)–(54) of `quant-ph/9812028v1` (Adaptive quadrature and\ncomplex field-amplitude tomography):\n(1) Coherent-state quadrature optimization Eqs. (43)–(44): `μ = (b_0, 0, ...)` with `b_0 = -α* / 2`\n    solves the repaired all-orders Type-I system `Aᵀ μ = b` (`b_l = -(α*)^{l+1} / 2^{l+1}`),\n    yielding `Δ²[x̂] = 2 |b_0|² = (1/2) |α|²`, `ΔK²[x̂] = ΔR²[x̂] - Δ²[x̂] = 1/2`, and constant\n    noise ratio `δx_K = √(ΔK²[x̂] / (1/4)) = √2` (strictly below `δx_R = √(2 + 2 |α|²)` for `α ≠ 0`);\n(2) Repaired complex amplitude covariance trace Eq. (47): `Δ_* K²[a] = (1/2)(⟨|K[a]|²⟩ - |⟨K[a]⟩|²)`;\n    adding a single pair `μ_0 e^{2 i φ} + ν_0 e^{-2 i φ}` to `R[a] = 2 x e^{i φ}` on a coherent\n    state `|α⟩` gives exact phase averages `⟨R[a] e^{-2 i φ}⟩ = α*` (`b_0 = -α*`) and\n    `⟨R[a] e^{+2 i φ}⟩ = 0` (`c_0 = 0`), yielding **repaired Eq. (50)–(51)** variance reduction\n    `Δ_*²[a] = (1/2) |b_0|² = (1/2) |α|²`, reducing `Δ_* R²[a] = 1/2 + (1/2) |α|²` (Eq. (52))\n    to the ideal heterodyne Heisenberg floor `Δ_* K²[a] = 1/2` and `δa_K = 1` (Eq. (54)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AdaptHomodyne98"
+      }
+    ],
+    "statement": "theorem quadrature_and_repaired_amplitude_optimization_eq43_eq54 : (∀ (α : ℂ) (l : ℕ),\n    QatlibQuantumMeasurement.Papers.AdaptHomodyne98.coherentGramTypeI α 0 l * (-star α / 2) =\n        -(star α ^ (l + 1) / 2 ^ (l + 1)) ∧\n      2 * (-star α / 2) * star (-star α / 2) = ↑(‖α‖ ^ 2 / 2) ∧\n        1 / 4 + ‖α‖ ^ 2 / 2 + 1 / 4 - ‖α‖ ^ 2 / 2 = 1 / 2 ∧\n          √(1 / 2 / (1 / 4)) = √2 ∧ (α ≠ 0 → √2 < √((1 / 4 + ‖α‖ ^ 2 / 2 + 1 / 4) / (1 / 4)))) ∧\n  ∀ (α : ℂ),\n    have xMean := fun φ => (α * Complex.exp (-Complex.I * ↑φ) + star α * Complex.exp (Complex.I * ↑φ)) / 2;\n    (↑Real.pi)⁻¹ *\n          ∫ (φ : ℝ) in 0..Real.pi, 2 * Complex.exp (Complex.I * ↑φ) * xMean φ * Complex.exp (-Complex.I * 2 * ↑φ) =\n        star α ∧\n      (↑Real.pi)⁻¹ *\n            ∫ (φ : ℝ) in 0..Real.pi, 2 * Complex.exp (Complex.I * ↑φ) * xMean φ * Complex.exp (Complex.I * 2 * ↑φ) =\n          0 ∧\n        (∀ (μ₀ ν₀ : ℂ),\n            have dR2 := 1 / 2 + ‖α‖ ^ 2 / 2;\n            have dK2 := dR2 + 1 / 2 * (‖μ₀‖ ^ 2 + ‖ν₀‖ ^ 2 + 2 * (star μ₀ * star α).re);\n            dK2 = 1 / 2 + 1 / 2 * (‖μ₀ + star α‖ ^ 2 + ‖ν₀‖ ^ 2) ∧ 1 / 2 ≤ dK2) ∧\n          have dR2 := 1 / 2 + ‖α‖ ^ 2 / 2;\n          have delta2 := ‖-star α‖ ^ 2 / 2;\n          delta2 = ‖α‖ ^ 2 / 2 ∧ dR2 - delta2 = 1 / 2 ∧ √((dR2 - delta2) / (1 / 2)) = 1",
+    "statement_sha256": "0e0c20ef5a4c9fd84dcdac3b54551ee9ff6b24035af9b134623c2900e1971141"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.repaired_hermitian_variance_optimization_eq18_eq23": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptHomodyne98/AdaptiveHomodyne.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.AdaptiveHomodyne",
+    "note": "Eq. (18) and **repaired** Eqs. (19)–(23) of `quant-ph/9812028v1`:\n(1) Pointwise real-kernel expansion Eq. (17)–(18): for any real kernel `R` and complex null\n    functions `F_k`, the modified kernel `K = R + ∑ (μ_k F_k + μ_k* F_k*)` is real-valued and its\n    square expands identically as\n    `K² = R² + 2 (∑_{k,l} μ_k μ_l* F_k F_l* + ∑_k μ_k R F_k + ∑_k μ_k* R F_k*) +\n      (∑_{k,l} μ_k μ_l F_k F_l + ∑_{k,l} μ_k* μ_l* F_k* F_l*)`\n    (whose last two terms have vanishing expectation by multiplicative closure of `G^+` and `G^-`);\n(2) **Repaired global minimization** (repaired Eqs. (19)–(20) & Eq. (23)): for ANY Hermitian\n    positive-semidefinite matrix `A : Matrix (Fin M) (Fin M) ℂ` (`Aᴴ = A`, `∀ v, 0 ≤ (∑ v_k* A_{kl} v_l).re`)\n    and ANY vector `b : Fin M → ℂ`, if `μ₀` solves the **repaired** linear system\n    **`Aᵀ *ᵥ μ₀ = b`** (equivalently `A *ᵥ (star μ₀) = star b`), then:\n    - for EVERY `μ : Fin M → ℂ`,\n      `varianceShiftQuad A b μ = varianceShiftQuad A b μ₀ + ∑_{k,l} (μ k - μ₀ k) * star (μ l - μ₀ l) * A k l`,\n      hence `(varianceShiftQuad A b μ₀).re ≤ (varianceShiftQuad A b μ).re` (global minimum!);\n    - the optimal variance decrease `Δ² := -2 * varianceShiftQuad A b μ₀` satisfies\n      `Δ² = 2 * ∑_{k,l} μ₀ k * A k l * star (μ₀ l) = 2 * ∑_k b k * star (μ₀ k)`, with `0 ≤ Δ².re`\n      and `Δ².im = 0`;\n    - whenever `A` has an inverse `Ainv` (`A * Ainv = 1`), `star μ₀ = Ainv *ᵥ star b` and\n      `Δ² = 2 * ∑_{k,l} b k * Ainv k l * star (b l)` (matching Eq. (23)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptHomodyne98"
+      }
+    ],
+    "statement": "theorem repaired_hermitian_variance_optimization_eq18_eq23 : (∀ {M : ℕ} (R : ℝ) (F μ : Fin M → ℂ),\n    have K := ↑R + ∑ k, (μ k * F k + star (μ k) * star (F k));\n    K.im = 0 ∧\n      K ^ 2 =\n        ↑R ^ 2 +\n            2 *\n              (∑ k, ∑ l, μ k * star (μ l) * (F k * star (F l)) + ∑ k, μ k * (↑R * F k) +\n                ∑ k, star (μ k) * (↑R * star (F k))) +\n          (∑ k, ∑ l, μ k * μ l * (F k * F l) + ∑ k, ∑ l, star (μ k) * star (μ l) * (star (F k) * star (F l)))) ∧\n  ∀ {M : ℕ} (A : Matrix (Fin M) (Fin M) ℂ) (b μ₀ : Fin M → ℂ),\n    (∀ (k l : Fin M), A l k = star (A k l)) →\n      (∀ (v : Fin M → ℂ), 0 ≤ (∑ k, ∑ l, star (v k) * A k l * v l).re) →\n        (∀ (k : Fin M), ∑ l, A l k * μ₀ l = b k) →\n          (∀ (μ : Fin M → ℂ),\n              QatlibQuantumMeasurement.Papers.AdaptHomodyne98.varianceShiftQuad A b μ =\n                QatlibQuantumMeasurement.Papers.AdaptHomodyne98.varianceShiftQuad A b μ₀ +\n                  ∑ k, ∑ l, (μ k - μ₀ k) * star (μ l - μ₀ l) * A k l) ∧\n            (∀ (μ : Fin M → ℂ),\n                (QatlibQuantumMeasurement.Papers.AdaptHomodyne98.varianceShiftQuad A b μ₀).re ≤\n                  (QatlibQuantumMeasurement.Papers.AdaptHomodyne98.varianceShiftQuad A b μ).re) ∧\n              (-2 * QatlibQuantumMeasurement.Papers.AdaptHomodyne98.varianceShiftQuad A b μ₀ =\n                    2 * ∑ k, ∑ l, μ₀ k * A k l * star (μ₀ l) ∧\n                  -2 * QatlibQuantumMeasurement.Papers.AdaptHomodyne98.varianceShiftQuad A b μ₀ =\n                      2 * ∑ k, b k * star (μ₀ k) ∧\n                    0 ≤ (-2 * QatlibQuantumMeasurement.Papers.AdaptHomodyne98.varianceShiftQuad A b μ₀).re ∧\n                      (-2 * QatlibQuantumMeasurement.Papers.AdaptHomodyne98.varianceShiftQuad A b μ₀).im = 0) ∧\n                ∀ (Ainv : Matrix (Fin M) (Fin M) ℂ),\n                  Ainv * A = 1 →\n                    -2 * QatlibQuantumMeasurement.Papers.AdaptHomodyne98.varianceShiftQuad A b μ₀ =\n                      2 * ∑ k, ∑ l, b k * Ainv k l * star (b l)",
+    "statement_sha256": "9472b4c0fa20c10ca18db146d3f9858629ecb4d1801a9fe1bc8d38ef910c4fba"
+  },
+  "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.type_ii_identity_and_fock_zero_improvement_eq24_eq30": {
+    "file": "QatlibQuantumMeasurement/Papers/AdaptHomodyne98/AdaptiveHomodyne.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AdaptHomodyne98.AdaptiveHomodyne",
+    "note": "Eqs. (24) and (30) of `quant-ph/9812028v1`:\n(1) Type-II Gram matrix identity Eq. (24): for Type-II null functions `F_k^{II}(φ) = e^{2 i (1+k) φ}`,\n    the state-independent phase average `(1/π) ∫_0^π F_k^{II}(φ) (F_l^{II}(φ))* dφ = δ_{kl}`;\n(2) Fock-state zero-improvement vanishing Eq. (30): for any phase-invariant even marginal `p(x)`\n    (`p(-x) = p(x)`) and any kernel `R(x, φ) = f(x) e^{i m φ}` with parity `f(-x) = (-1)^{|m|} f(x)`\n    (covering all diagonal Fock projectors `m = 0`, intensity `a† a`, diagonal moments `a†^s a^s`,\n    and quadrature `x̂` with `|m| ≤ 1`), the coupling `b = -(1/π) ∫_0^π dφ ∫ dx p(x) R(x, φ) F*(x, φ)`\n    against any Type I/II/III null basis function `F = nullBasisPlus n k` vanishes identically\n    whenever `m ≠ (k + 2 + 2 n : ℤ)` (and in particular for all `m ≤ 1` and all `n, k : ℕ`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AdaptHomodyne98"
+      }
+    ],
+    "statement": "theorem type_ii_identity_and_fock_zero_improvement_eq24_eq30 : (∀ (k l : ℕ),\n    (↑Real.pi)⁻¹ *\n        ∫ (φ : ℝ) in 0..Real.pi,\n          QatlibQuantumMeasurement.Papers.AdaptHomodyne98.nullBasisPlus k 0 1 φ *\n            star (QatlibQuantumMeasurement.Papers.AdaptHomodyne98.nullBasisPlus l 0 1 φ) =\n      if k = l then 1 else 0) ∧\n  ∀ (p f : ℝ → ℂ) (m : ℤ) (n k : ℕ),\n    (∀ (x : ℝ), p (-x) = p x) →\n      (∀ (x : ℝ), f (-x) = (-1) ^ m.natAbs * f x) →\n        m ≠ ↑(k + 2 + 2 * n) →\n          -(↑Real.pi)⁻¹ *\n              ∫ (φ : ℝ) in 0..Real.pi,\n                ∫ (x : ℝ),\n                  p x * (f x * Complex.exp (Complex.I * ↑m * ↑φ)) *\n                    star (QatlibQuantumMeasurement.Papers.AdaptHomodyne98.nullBasisPlus n k x φ) =\n            0",
+    "statement_sha256": "aac9cc5ef157a090f48b833c60e45e0eb863b4d22a74739c94cedfd391fe3887"
+  },
   "QatlibQuantumMeasurement.Papers.AdaptPurity18.BlochVector.one_sub_purity": {
     "file": "QatlibQuantumMeasurement/Papers/AdaptPurity18/PurityAdaptiveTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.AdaptPurity18.PurityAdaptiveTomography",
@@ -41853,6 +41978,131 @@
     ],
     "statement": "theorem twoSiteOverlap_inverse : ∀ {d m : ℕ} (P : QatlibQuantumMeasurement.Papers.GenModelQST18.POVMData d m),\n  QatlibQuantumMeasurement.Papers.GenModelQST18.IsOverlapInverse P\n      (QatlibQuantumMeasurement.Papers.GenModelQST18.overlapMatrix P)⁻¹ →\n    QatlibQuantumMeasurement.Papers.GenModelQST18.IsMatrixInverse\n      (QatlibQuantumMeasurement.Papers.GenModelQST18.twoSiteOverlap P)\n      (QatlibQuantumMeasurement.Papers.GenModelQST18.kron\n        (QatlibQuantumMeasurement.Papers.GenModelQST18.overlapMatrix P)⁻¹\n        (QatlibQuantumMeasurement.Papers.GenModelQST18.overlapMatrix P)⁻¹)",
     "statement_sha256": "7ef1d02aa654df39ce19c5c180230bec183c7b3df9b7f70d1b7a15154c3969a9"
+  },
+  "QatlibQuantumMeasurement.Papers.GenQuad96.coherent_kernel_and_gaussian_reconstruction_eq11_eq15_eq21_eq22": {
+    "file": "QatlibQuantumMeasurement/Papers/GenQuad96/GeneralizedQuadrature.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GenQuad96.GeneralizedQuadrature",
+    "note": "Eqs. (11), (15), (21), and (22) of `quant-ph/9606034v1`:\n(1) For every `Λ > 0`, `z ≠ 0`, and coherent-state amplitudes `α, β ∈ ℂ`, the iterated\n    tomographic reconstruction `∫ dμ ∫ dν (∫ dx w_Λ(x, μ, ν) ⟨α | K̂_{μ,ν} | β⟩)` evaluates\n    identically (independent of `z`) to Eq. (21):\n    `(2 Λ / (1 + Λ)) exp(((1 - Λ)/(1 + Λ)) α* β - |α|²/2 - |β|²/2)`;\n(2) Specializing to the harmonic-oscillator ground state (`Λ = 1`) recovers Eq. (15):\n    `exp(-|α|²/2 - |β|²/2) = ⟨α|0⟩⟨0|β⟩`;\n(3) Setting `Λ = tanh(β_T / 2)` (`β_T = ℏω / (k T) > 0`), Eq. (21) equals the exact Fock-series\n    thermal matrix element Eq. (22):\n    `∑'_{n=0}^∞ (1 - e^{-β_T}) e^{-n β_T} ⟨α|n⟩⟨n|β⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenQuad96"
+      }
+    ],
+    "statement": "theorem coherent_kernel_and_gaussian_reconstruction_eq11_eq15_eq21_eq22 : (∀ {Λ z : ℝ},\n    0 < Λ →\n      z ≠ 0 →\n        ∀ (α β : ℂ),\n          ∫ (μ : ℝ) (ν : ℝ) (x : ℝ),\n              ↑(QatlibQuantumMeasurement.Papers.GenQuad96.thermalMarginal Λ x μ ν) *\n                QatlibQuantumMeasurement.Papers.GenQuad96.coherentKernel z x μ ν α β =\n            ↑(2 * Λ / (1 + Λ)) * Complex.exp (↑((1 - Λ) / (1 + Λ)) * star α * β - ↑(‖α‖ ^ 2 / 2) - ↑(‖β‖ ^ 2 / 2))) ∧\n  (∀ {z : ℝ},\n      z ≠ 0 →\n        ∀ (α β : ℂ),\n          ∫ (μ : ℝ) (ν : ℝ) (x : ℝ),\n              ↑(QatlibQuantumMeasurement.Papers.GenQuad96.thermalMarginal 1 x μ ν) *\n                QatlibQuantumMeasurement.Papers.GenQuad96.coherentKernel z x μ ν α β =\n            Complex.exp (-↑(‖α‖ ^ 2 / 2) - ↑(‖β‖ ^ 2 / 2))) ∧\n    ∀ {βT : ℝ},\n      0 < βT →\n        ∀ (α β : ℂ),\n          have Λ := Real.tanh (βT / 2);\n          ↑(2 * Λ / (1 + Λ)) * Complex.exp (↑((1 - Λ) / (1 + Λ)) * star α * β - ↑(‖α‖ ^ 2 / 2) - ↑(‖β‖ ^ 2 / 2)) =\n            ∑' (n : ℕ),\n              ↑((1 - Real.exp (-βT)) * Real.exp (-↑n * βT)) *\n                  (Complex.exp (-↑(‖α‖ ^ 2 / 2)) * star α ^ n / ↑√↑n.factorial) *\n                (Complex.exp (-↑(‖β‖ ^ 2 / 2)) * β ^ n / ↑√↑n.factorial)",
+    "statement_sha256": "67c1b9c13600aa63a0c90f05e4724e8232116a0a81e17f959a37196a23a36ed7"
+  },
+  "QatlibQuantumMeasurement.Papers.GenQuad96.erratum_e001_p5_eq12_swapped_fock_exponents": {
+    "file": "QatlibQuantumMeasurement/Papers/GenQuad96/GeneralizedQuadrature.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GenQuad96.GeneralizedQuadrature",
+    "note": "**Confirmed source erratum `e001`** (PDF p. 5, Sec. 2, Eq. (12) of `quant-ph/9606034v1`):\nEq. (12) writes `⟨n + d | K̂_{μ,ν} | n⟩` with `[-(z/√2)(ν - i μ)]^l [(z/√2)(ν + i μ)]^{l + d}`,\nswapping the exponents `l` and `l + d` on the `a†` and `a` coefficients of Eq. (10). At\n`n = 0, d = 1, μ = 0, ν = 1, z = √2, x = 0`, the true normal-ordered matrix element is\n`fockKernelRepaired = -(1 / π) exp(-1/2)` whereas printed Eq. (12) yields\n`fockKernelPrinted = +(1 / π) exp(-1/2) = -fockKernelRepaired ≠ fockKernelRepaired`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "GenQuad96",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_p5_eq12_swapped_fock_exponents : QatlibQuantumMeasurement.Papers.GenQuad96.fockKernelRepaired (√2) 0 0 1 0 1 =\n    -↑(1 / Real.pi) * Complex.exp (-↑(1 / 2)) ∧\n  QatlibQuantumMeasurement.Papers.GenQuad96.fockKernelPrinted (√2) 0 0 1 0 1 =\n      ↑(1 / Real.pi) * Complex.exp (-↑(1 / 2)) ∧\n    QatlibQuantumMeasurement.Papers.GenQuad96.fockKernelPrinted (√2) 0 0 1 0 1 ≠\n      QatlibQuantumMeasurement.Papers.GenQuad96.fockKernelRepaired (√2) 0 0 1 0 1",
+    "statement_sha256": "b34045837325b559a7d7ce0722adf63bb8f32eb16edac5c00f6ca0c90d3a9424"
+  },
+  "QatlibQuantumMeasurement.Papers.GenQuad96.erratum_e002_p5_eq14_missing_squares_and_p6_eq18_missing_half": {
+    "file": "QatlibQuantumMeasurement/Papers/GenQuad96/GeneralizedQuadrature.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GenQuad96.GeneralizedQuadrature",
+    "note": "**Confirmed source erratum `e002`** (PDF p. 5 Eq. (14) & p. 6 Eq. (18) of `quant-ph/9606034v1`):\n(1) Eq. (14) prints the ground-state marginal as `[π (μ + ν)]^{-1/2} exp(-x² / (μ² + ν²))`,\n    omitting the squares on `μ + ν` in the prefactor: at `μ = 1, ν = -1`, `μ + ν = 0` whereas\n    `μ² + ν² = 2 > 0`; and at `μ = 2, ν = 0`, integrating the printed density over `ℝ` gives\n    `√2 ≠ 1`;\n(2) Eq. (18) omits the factor `1/2` from the denominator of the Schrödinger-cat coherent matrix\n    element `⟨α|Ψ⟩⟨Ψ|β⟩`: at `a = b = 0, α = β = 0`, the printed RHS equals `2 ≠ 1 = ⟨0|0⟩⟨0|0⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "GenQuad96",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_p5_eq14_missing_squares_and_p6_eq18_missing_half : (1 + -1 = 0 ∧ 1 ^ 2 + (-1) ^ 2 = 2) ∧\n  (∫ (x : ℝ), (√(Real.pi * (2 + 0)))⁻¹ * Real.exp (-(x ^ 2 / (2 ^ 2 + 0 ^ 2))) = √2 ∧\n      ∫ (x : ℝ), (√(Real.pi * (2 + 0)))⁻¹ * Real.exp (-(x ^ 2 / (2 ^ 2 + 0 ^ 2))) ≠ 1) ∧\n    have printedEq18_at_zero :=\n      Real.exp (-(0 ^ 2 + 0 ^ 2) - (0 + 0) / 2) * (1 + 1 + 1 + 1) /\n        (1 + Real.cos (2 * 0 * 0) * Real.exp (-(2 * 0 ^ 2)));\n    printedEq18_at_zero = 2 ∧ printedEq18_at_zero ≠ 1",
+    "statement_sha256": "62eee21df0fffc1611ce54d1cdce6c77283c4da929dccbbcb40f553ce5bc5400"
+  },
+  "QatlibQuantumMeasurement.Papers.GenQuad96.erratum_e003_p14_eq57_odd_cat_fourth_term_sign": {
+    "file": "QatlibQuantumMeasurement/Papers/GenQuad96/GeneralizedQuadrature.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GenQuad96.GeneralizedQuadrature",
+    "note": "**Confirmed source erratum `e003`** (PDF p. 14, Sec. 7, Eq. (57) of `quant-ph/9606034v1`):\nEq. (57) prints the two-mode Schrödinger-cat Wigner function as\n`W_{A_±} = N_±² [ W_{(A,A)} ± W_{(A,-A)} ± W_{(-A,A)} ± W_{(-A,-A)} ]`, using `±` instead of `+`\non the fourth diagonal term `W_{(-A,-A)}`. Since `∫ W_{(A,A)} = ∫ W_{(-A,-A)} = 1` and\n`∫ W_{(A,-A)} = ∫ W_{(-A,A)} = exp(-2 ‖A‖²)`, the repaired `+` sign gives total Wigner integral `1`\nfor the odd cat (`A ≠ 0`), whereas printed Eq. (57) gives\n`-2 N_-² exp(-2 ‖A‖²) < 0 ≠ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "GenQuad96",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e003_p14_eq57_odd_cat_fourth_term_sign : ∀ {s : ℝ},\n  0 < s →\n    have Nm := Real.exp (s / 2) / (2 * √(Real.sinh s));\n    have intRepaired := Nm ^ 2 * (1 - Real.exp (-(2 * s)) - Real.exp (-(2 * s)) + 1);\n    have intPrinted := Nm ^ 2 * (1 - Real.exp (-(2 * s)) - Real.exp (-(2 * s)) - 1);\n    intRepaired = 1 ∧ intPrinted = -(2 * Nm ^ 2 * Real.exp (-(2 * s))) ∧ intPrinted < 0 ∧ intPrinted ≠ 1",
+    "statement_sha256": "d644113a7129ec7c4cd435af0d167735c141fe3f874200cde23d76fa6150488d"
+  },
+  "QatlibQuantumMeasurement.Papers.GenQuad96.homodyne_polar_reduction_and_optical_realizations_eq26_eq30_eq46_eq51": {
+    "file": "QatlibQuantumMeasurement/Papers/GenQuad96/GeneralizedQuadrature.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GenQuad96.GeneralizedQuadrature",
+    "note": "Eqs. (26)–(30) and (46)–(51) of `quant-ph/9606034v1`:\n(1) Setting `z = 1` in Eq. (11) produces the Weyl-operator kernel `(1/(2π)) e^{-i x} ⟨α|e^{i(μ q̂ + ν p̂)}|β⟩`\n    of Eq. (26), and polar substitution `μ = -r cos φ, ν = -r sin φ` satisfies\n    `μ q + ν p = -r (q cos φ + p sin φ)` with `μ² + ν² = r²` and Jacobian determinant `r` (Eqs. (27)–(30));\n(2) Squeezed pre-amplification Eqs. (46)–(48): transforming `a ↦ a cosh s - a† e^{i θ} sinh s`\n    and phase-locking the local oscillator to `φ = θ/2` yields quadrature coefficients\n    `μ = (cosh s - sinh s) cos(θ/2) = e^{-s} cos(θ/2)` and `ν = e^{-s} sin(θ/2)` with\n    `μ² + ν² = e^{-2 s} > 0`;\n(3) Two-mode balanced heterodyne detection with mode phase shifters Eqs. (49)–(51): the real\n    quadrature coefficients `μ⃗ = (E₁ cos φ₁, E₂ cos φ₂)` and `ν⃗ = (E₁ sin φ₁, E₂ sin φ₂)` match\n    `(E₁/√2)(e^{i φ₁} a₁† + e^{-i φ₁} a₁) + (E₂/√2)(e^{i φ₂} a₂† + e^{-i φ₂} a₂)` under\n    `a_j = (q_j + i p_j)/√2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenQuad96"
+      }
+    ],
+    "statement": "theorem homodyne_polar_reduction_and_optical_realizations_eq26_eq30_eq46_eq51 : (∀ (x r φ q p : ℝ),\n    have μ := -r * Real.cos φ;\n    have ν := -r * Real.sin φ;\n    μ * q + ν * p = -r * (q * Real.cos φ + p * Real.sin φ) ∧\n      μ ^ 2 + ν ^ 2 = r ^ 2 ∧\n        -Real.cos φ * (-r * Real.cos φ) - r * Real.sin φ * -Real.sin φ = r ∧\n          QatlibQuantumMeasurement.Papers.GenQuad96.coherentKernel 1 x μ ν 0 0 =\n            ↑(1 / (2 * Real.pi)) * Complex.exp (-Complex.I * ↑x - ↑(r ^ 2 / 4))) ∧\n  (∀ (s θ q p : ℝ),\n      have a := (↑q + Complex.I * ↑p) / ↑√2;\n      have aDag := (↑q - Complex.I * ↑p) / ↑√2;\n      have aS := a * ↑(Real.cosh s) - aDag * Complex.exp (Complex.I * ↑θ) * ↑(Real.sinh s);\n      have aSDag := aDag * ↑(Real.cosh s) - a * Complex.exp (-Complex.I * ↑θ) * ↑(Real.sinh s);\n      have φ := θ / 2;\n      have μ := (Real.cosh s - Real.sinh s) * Real.cos φ;\n      have ν := (Real.cosh s - Real.sinh s) * Real.sin φ;\n      (aS * Complex.exp (-Complex.I * ↑φ) + aSDag * Complex.exp (Complex.I * ↑φ)) / ↑√2 = ↑(μ * q + ν * p) ∧\n        (μ = Real.exp (-s) * Real.cos φ ∧ ν = Real.exp (-s) * Real.sin φ) ∧ μ ^ 2 + ν ^ 2 = Real.exp (-(2 * s))) ∧\n    ∀ (E₁ E₂ φ₁ φ₂ q₁ p₁ q₂ p₂ : ℝ),\n      have a₁ := (↑q₁ + Complex.I * ↑p₁) / ↑√2;\n      have a₁Dag := (↑q₁ - Complex.I * ↑p₁) / ↑√2;\n      have a₂ := (↑q₂ + Complex.I * ↑p₂) / ↑√2;\n      have a₂Dag := (↑q₂ - Complex.I * ↑p₂) / ↑√2;\n      ↑E₁ / ↑√2 * (Complex.exp (Complex.I * ↑φ₁) * a₁Dag + Complex.exp (-Complex.I * ↑φ₁) * a₁) +\n          ↑E₂ / ↑√2 * (Complex.exp (Complex.I * ↑φ₂) * a₂Dag + Complex.exp (-Complex.I * ↑φ₂) * a₂) =\n        ↑(E₁ * Real.cos φ₁ * q₁ + E₁ * Real.sin φ₁ * p₁ + E₂ * Real.cos φ₂ * q₂ + E₂ * Real.sin φ₂ * p₂)",
+    "statement_sha256": "c093060a1129bd0cb4ec3b388d77adf34240726f2ed91c06c4ae9d08bee154e8"
+  },
+  "QatlibQuantumMeasurement.Papers.GenQuad96.marginal_to_wigner_fourier_inversion_eq6_eq8": {
+    "file": "QatlibQuantumMeasurement/Papers/GenQuad96/GeneralizedQuadrature.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GenQuad96.GeneralizedQuadrature",
+    "note": "Eqs. (4)–(8) and (19)–(20) of `quant-ph/9606034v1`:\n(1) Shift reduction Eqs. (4)–(6): the phase `e^{-i k (X - μ q - ν p - δ)}` depends on `(X, δ)` only\n    through the shifted coordinate `x = X - δ`;\n(2) Exact thermal marginal derivation Eq. (20): for `Λ > 0` and `μ ≠ 0`, integrating\n    `(2π |μ|)⁻¹ W_Λ((x - ν p)/μ, p)` over `p ∈ ℝ` yields `thermalMarginal Λ x μ ν`, which is a\n    normalized probability density in `x`;\n(3) Exact `z`-independent Fourier inversion Eqs. (7)–(8): for every `z ≠ 0`, `Λ > 0`, and\n    `(q, p) ∈ ℝ²`, the iterated `x, μ, ν` Fourier transform of `thermalMarginal Λ x μ ν` multiplied\n    by `z²` equals `(2π) W_Λ(q, p)` identically (showing overcomplete `z`-invariance).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenQuad96"
+      }
+    ],
+    "statement": "theorem marginal_to_wigner_fourier_inversion_eq6_eq8 : (∀ (k X μ ν δ q p : ℝ),\n    Complex.exp (-Complex.I * ↑k * ↑(X - μ * q - ν * p - δ)) =\n      Complex.exp (-Complex.I * ↑k * ↑(X - δ - μ * q - ν * p))) ∧\n  (∀ {Λ μ : ℝ},\n      0 < Λ →\n        μ ≠ 0 →\n          ∀ (x ν : ℝ),\n            (2 * Real.pi * |μ|)⁻¹ *\n                ∫ (p : ℝ), QatlibQuantumMeasurement.Papers.GenQuad96.thermalWigner Λ ((x - ν * p) / μ) p =\n              QatlibQuantumMeasurement.Papers.GenQuad96.thermalMarginal Λ x μ ν) ∧\n    (∀ {Λ : ℝ},\n        0 < Λ →\n          ∀ {μ ν : ℝ},\n            0 < μ ^ 2 + ν ^ 2 → ∫ (x : ℝ), QatlibQuantumMeasurement.Papers.GenQuad96.thermalMarginal Λ x μ ν = 1) ∧\n      ∀ {Λ z : ℝ},\n        0 < Λ →\n          z ≠ 0 →\n            ∀ (q p : ℝ),\n              ↑(z ^ 2) *\n                  ∫ (μ : ℝ) (ν : ℝ),\n                    Complex.exp (Complex.I * ↑z * ↑(μ * q + ν * p)) *\n                      ∫ (x : ℝ),\n                        Complex.exp (-Complex.I * ↑z * ↑x) *\n                          ↑(QatlibQuantumMeasurement.Papers.GenQuad96.thermalMarginal Λ x μ ν) =\n                ↑(2 * Real.pi * QatlibQuantumMeasurement.Papers.GenQuad96.thermalWigner Λ q p)",
+    "statement_sha256": "cd7625495dac4c8e8d12d0032093c7b0757306eaef98ebc0bf6732a4cc408316"
+  },
+  "QatlibQuantumMeasurement.Papers.GenQuad96.repaired_fock_kernel_and_cat_matrix_element_eq12_eq16_eq18": {
+    "file": "QatlibQuantumMeasurement/Papers/GenQuad96/GeneralizedQuadrature.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GenQuad96.GeneralizedQuadrature",
+    "note": "Repaired Eq. (12), Eq. (13), Eq. (16), and repaired Eq. (18) of `quant-ph/9606034v1`:\n(1) Normal-ordered Fock matrix element (repaired Eq. (12)): for every `n, d : ℕ` and `A, B : ℂ`,\n    extracting the `(α*)^{n+d} β^n` coefficient from `exp(A α*) exp(B β) exp(α* β)` yields\n    `∑_{l=0}^n A^{l+d} B^l / ((n - l)! (l + d)! l!)`, confirming that `fockKernelRepaired` matches\n    Eq. (10) in the Fock basis (with `A` raised to `l + d` and `B` raised to `l`);\n(2) Coordinate-basis kernel composition Eq. (13): the phase-shift operator\n    `K_coord(z, μ, ν)(q', q'') = exp(i z² μ ν / 2 + i z μ q') δ(q'' - z ν - q')` obeys the\n    Weyl–Heisenberg one-parameter composition law in `z` (`z₁ + z₂`);\n(3) Repaired Schrödinger-cat coherent matrix element (Eq. (16) & repaired Eq. (18)): for real\n    `a, b` and `|Ψ⟩ = (|a+ib⟩ + |a-ib⟩) / √(2(1 + cos(2 a b) e^{-2 b²}))`, the exact overlap\n    `⟨α|Ψ⟩⟨Ψ|β⟩` carries the factor `1/2` in its denominator and normalizes to `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GenQuad96"
+      }
+    ],
+    "statement": "theorem repaired_fock_kernel_and_cat_matrix_element_eq12_eq16_eq18 : (∀ (n d : ℕ) (A B : ℂ),\n    (∑ p ∈ Finset.range (n + d + 1),\n        ∑ q ∈ Finset.range (n + 1),\n          if n + d - p = n - q then A ^ p / ↑p.factorial * (B ^ q / ↑q.factorial) * (1 / ↑(n - q).factorial) else 0) =\n      ∑ l ∈ Finset.range (n + 1), A ^ (l + d) * B ^ l / (↑(n - l).factorial * ↑(l + d).factorial * ↑l.factorial)) ∧\n  (∀ (z₁ z₂ μ ν q : ℝ),\n      Complex.exp (Complex.I * ↑(z₁ ^ 2 * μ * ν / 2 + z₁ * μ * q)) *\n          Complex.exp (Complex.I * ↑(z₂ ^ 2 * μ * ν / 2 + z₂ * μ * (q + z₁ * ν))) =\n        Complex.exp (Complex.I * ↑((z₁ + z₂) ^ 2 * μ * ν / 2 + (z₁ + z₂) * μ * q))) ∧\n    ∀ (a b : ℝ) (α β : ℂ),\n      have z₁ := ↑a + Complex.I * ↑b;\n      have z₂ := ↑a - Complex.I * ↑b;\n      have normSq := ↑(2 * (1 + Real.cos (2 * a * b) * Real.exp (-(2 * b ^ 2))));\n      have ov := fun u v => Complex.exp (-↑(‖u‖ ^ 2 / 2) - ↑(‖v‖ ^ 2 / 2) + star u * v);\n      ov z₁ z₁ + ov z₁ z₂ + ov z₂ z₁ + ov z₂ z₂ = normSq ∧\n        (ov α z₁ + ov α z₂) * (ov z₁ β + ov z₂ β) / normSq =\n          Complex.exp (-↑(a ^ 2 + b ^ 2) - ↑((‖α‖ ^ 2 + ‖β‖ ^ 2) / 2)) *\n              (Complex.exp ((star α + β) * z₁) + Complex.exp (star α * z₁ + β * z₂) +\n                  Complex.exp (star α * z₂ + β * z₁) +\n                Complex.exp ((star α + β) * z₂)) /\n            normSq",
+    "statement_sha256": "fd6217d272c1d039b7846a78209caae5fc72ed7fb368a5bb364792b84a957da9"
+  },
+  "QatlibQuantumMeasurement.Papers.GenQuad96.two_mode_symplectic_group_and_gaussian_marginal_eq31_eq32_eq52_eq56": {
+    "file": "QatlibQuantumMeasurement/Papers/GenQuad96/GeneralizedQuadrature.lean",
+    "module": "QatlibQuantumMeasurement.Papers.GenQuad96.GeneralizedQuadrature",
+    "note": "Eqs. (31)–(32) and (52)–(56) of `quant-ph/9606034v1`:\n(1) Two-mode symplectic form `σ` of Eq. (32) satisfies `σᵀ = -σ`, `σ² = -I`, `det σ = 1`, and the\n    symplectic condition `Λ σ Λᵀ = σ` is closed under multiplication (forming `Sp(4, ℝ)`) and\n    forces `det Λ ≠ 0`;\n(2) Two-mode Gaussian marginal Eq. (54): for any positive variances `v₁, v₂, v₃, v₄ > 0` and\n    nonzero quadrature vector `(μ₁, μ₂, ν₁, ν₂)`, the diagonalized two-mode Gaussian Wigner\n    characteristic function `∫ (dq⃗ dp⃗ / (2π)²) e^{i k₁ (μ⃗·q⃗ + ν⃗·p⃗)} W_M(q⃗, p⃗)` equals\n    `exp(-k₁² v / 2)` where `v = μ₁² v₁ + μ₂² v₂ + ν₁² v₃ + ν₂² v₄ = (μ⃗, ν⃗) M (μ⃗, ν⃗)ᵀ > 0`,\n    and the resulting Gaussian marginal `[2π v]^{-1/2} exp(-x₁² / (2 v))` integrates to `1` and has\n    the exact same characteristic function;\n(3) Two-mode Schrödinger-cat normalization Eq. (56): for `N_+ = e^{‖A‖²/2} / √(2 cosh(‖A‖²))` and\n    `N_- = e^{‖A‖²/2} / √(2 sinh(‖A‖²))`, `N_+² (2 + 2 e^{-2‖A‖²}) = 1` for all `A`, and\n    `N_-² (2 - 2 e^{-2‖A‖²}) = 1` whenever `‖A‖² > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GenQuad96"
+      }
+    ],
+    "statement": "theorem two_mode_symplectic_group_and_gaussian_marginal_eq31_eq32_eq52_eq56 : (QatlibQuantumMeasurement.Papers.GenQuad96.symplecticSigma.transpose =\n      -QatlibQuantumMeasurement.Papers.GenQuad96.symplecticSigma ∧\n    QatlibQuantumMeasurement.Papers.GenQuad96.symplecticSigma *\n          QatlibQuantumMeasurement.Papers.GenQuad96.symplecticSigma =\n        -1 ∧\n      QatlibQuantumMeasurement.Papers.GenQuad96.symplecticSigma.det = 1 ∧\n        (∀ (Λ₁ Λ₂ : Matrix (Fin 4) (Fin 4) ℝ),\n            Λ₁ * QatlibQuantumMeasurement.Papers.GenQuad96.symplecticSigma * Λ₁.transpose =\n                QatlibQuantumMeasurement.Papers.GenQuad96.symplecticSigma →\n              Λ₂ * QatlibQuantumMeasurement.Papers.GenQuad96.symplecticSigma * Λ₂.transpose =\n                  QatlibQuantumMeasurement.Papers.GenQuad96.symplecticSigma →\n                Λ₁ * Λ₂ * QatlibQuantumMeasurement.Papers.GenQuad96.symplecticSigma * (Λ₁ * Λ₂).transpose =\n                  QatlibQuantumMeasurement.Papers.GenQuad96.symplecticSigma) ∧\n          ∀ (Λ : Matrix (Fin 4) (Fin 4) ℝ),\n            Λ * QatlibQuantumMeasurement.Papers.GenQuad96.symplecticSigma * Λ.transpose =\n                QatlibQuantumMeasurement.Papers.GenQuad96.symplecticSigma →\n              Λ.det ≠ 0) ∧\n  (∀ {v₁ v₂ v₃ v₄ : ℝ},\n      0 < v₁ →\n        0 < v₂ →\n          0 < v₃ →\n            0 < v₄ →\n              ∀ {μ₁ μ₂ ν₁ ν₂ : ℝ},\n                0 < μ₁ ^ 2 * v₁ + μ₂ ^ 2 * v₂ + ν₁ ^ 2 * v₃ + ν₂ ^ 2 * v₄ →\n                  ∀ (k₁ : ℝ),\n                    have v := μ₁ ^ 2 * v₁ + μ₂ ^ 2 * v₂ + ν₁ ^ 2 * v₃ + ν₂ ^ 2 * v₄;\n                    ∫ (x₁ : ℝ), (√(2 * Real.pi * v))⁻¹ * Real.exp (-(x₁ ^ 2 / (2 * v))) = 1 ∧\n                      ∫ (x₁ : ℝ),\n                            Complex.exp (Complex.I * ↑k₁ * ↑x₁) *\n                              ↑((√(2 * Real.pi * v))⁻¹ * Real.exp (-(x₁ ^ 2 / (2 * v)))) =\n                          Complex.exp (-↑(k₁ ^ 2 * v / 2)) ∧\n                        (((↑((2 * Real.pi) ^ 2 * √(v₁ * v₂ * v₃ * v₄))⁻¹ *\n                                  ∫ (q₁ : ℝ),\n                                    Complex.exp (Complex.I * ↑(k₁ * μ₁) * ↑q₁) * ↑(Real.exp (-(q₁ ^ 2 / (2 * v₁))))) *\n                                ∫ (q₂ : ℝ),\n                                  Complex.exp (Complex.I * ↑(k₁ * μ₂) * ↑q₂) * ↑(Real.exp (-(q₂ ^ 2 / (2 * v₂))))) *\n                              ∫ (p₁ : ℝ),\n                                Complex.exp (Complex.I * ↑(k₁ * ν₁) * ↑p₁) * ↑(Real.exp (-(p₁ ^ 2 / (2 * v₃))))) *\n                            ∫ (p₂ : ℝ),\n                              Complex.exp (Complex.I * ↑(k₁ * ν₂) * ↑p₂) * ↑(Real.exp (-(p₂ ^ 2 / (2 * v₄)))) =\n                          Complex.exp (-↑(k₁ ^ 2 * v / 2))) ∧\n    ∀ (s : ℝ),\n      have Np := Real.exp (s / 2) / (2 * √(Real.cosh s));\n      have Nm := Real.exp (s / 2) / (2 * √(Real.sinh s));\n      Np ^ 2 * (2 + 2 * Real.exp (-(2 * s))) = 1 ∧ (0 < s → Nm ^ 2 * (2 - 2 * Real.exp (-(2 * s))) = 1)",
+    "statement_sha256": "3bafdb5a4a35837972df47707a44d20818975696b9045e6f14778d1f41414064"
   },
   "QatlibQuantumMeasurement.Papers.GenTomoMap12.bertrandMap_bijection_and_jacobian_eq43_44": {
     "file": "QatlibQuantumMeasurement/Papers/GenTomoMap12/ThickAndStarTomography.lean",
