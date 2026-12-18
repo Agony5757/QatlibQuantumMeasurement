@@ -123,6 +123,7 @@ public import QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout
 public import QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank
 public import QatlibQuantumMeasurement.Papers.EntSecant13.WRankThree
 public import QatlibQuantumMeasurement.Papers.EntSecant13.WState
+public import QatlibQuantumMeasurement.Papers.EntSecant13.WTransport
 public import QatlibQuantumMeasurement.Papers.EntTradeoff24.EntanglementTradeoff
 public import QatlibQuantumMeasurement.Papers.EquidistQST09.FourierBlock
 public import QatlibQuantumMeasurement.Papers.EquidistQST09.OddCirculantInversion
