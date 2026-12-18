@@ -4,8 +4,8 @@
     "url": "https://arxiv.org/abs/1608.07983v1",
     "sha256": "8f8af173f25648ac86f6ce07cc2445ea0734e28888e88d86e621663bfe576a4f"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
@@ -18,34 +18,150 @@
           "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.exp_logit_div_one_add_exp_logit",
           "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.Logit",
           "statement": "theorem exp_logit_div_one_add_exp_logit : ∀ (ξ : ℝ),\n  -1 < ξ ∧ ξ < 1 →\n    Real.exp (QatlibQuantumMeasurement.Papers.Fujiwara16.logit ξ) /\n        (1 + Real.exp (QatlibQuantumMeasurement.Papers.Fujiwara16.logit ξ)) =\n      QatlibQuantumMeasurement.Papers.Fujiwara16.meanCoordinate ξ",
-          "note": "Scalar form of (9): on `-1 < ξ < 1`, the logistic transform of the logit coordinate is exactly the mean coordinate `(1 + ξ) / 2`."
+          "note": "Scalar form of Eq. (9): logistic transform of Stokes logit equals mean coordinate (1 + ξ)/2 on (-1, 1)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.finite_stokes_mean_eq",
           "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.Logit",
           "statement": "theorem finite_stokes_mean_eq : ∀ (k : ℕ) (ξ : Fin k → ℝ),\n  (∀ (i : Fin k), -1 < ξ i ∧ ξ i < 1) →\n    (fun i =>\n        Real.exp (QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i)) /\n          (1 + Real.exp (QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i)))) =\n      fun i => QatlibQuantumMeasurement.Papers.Fujiwara16.meanCoordinate (ξ i)",
-          "note": "Componentwise finite-k form of (7)--(9): for `ξ : Fin k → ℝ` with every component in `(-1, 1)`, the dual coordinate at each component is `(1 + ξ_i) / 2`."
+          "note": "Componentwise finite-k form of Eqs. (7)–(9): dual mean coordinates equal (1 + ξ_i)/2."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.hasDerivAt_logit",
           "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.Logit",
           "statement": "theorem hasDerivAt_logit : ∀ (ξ : ℝ), -1 < ξ ∧ ξ < 1 → HasDerivAt QatlibQuantumMeasurement.Papers.Fujiwara16.logit (2 / (1 - ξ ^ 2)) ξ",
-          "note": "Derivative form of (7): on `-1 < ξ < 1`, `d/dξ log ((1 + ξ) / (1 - ξ)) = 2 / (1 - ξ^2)`."
+          "note": "Derivative form of Eq. (7): d/dξ log((1+ξ)/(1-ξ)) = 2/(1-ξ²) on (-1, 1)."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Remaining conclusions of the fixed edition",
-      "statement": "The full Fisher metric, geometric characterization of the maximum-likelihood projection, and numerical algorithm.",
-      "status": "open",
-      "gap": "The full Fisher metric, geometric characterization of the maximum-likelihood projection, and numerical algorithm.",
-      "lean": []
+      "locator": "Secs. II–IV, Lemmas 3–4, Lemmas 6–7, Theorem 2, and Eqs. (26)–(27)",
+      "statement": "Exponential-family and Legendre-dual structure of qubit tomography, Lemmas 3–4 (canonical divergence = KL and Fisher metric g_{ii} = 1/(1-ξ_i²)), Lemmas 6–7 (nuisance independence and randomized Pythagorean decomposition), and Theorem 2 (existence, uniqueness, and exact trigonometric cubic/Eq. (27) characterization of the global Bloch-ball MLE).",
+      "status": "proved",
+      "gap": "Printed p. 12 p_{(s,ξ)} prints s₂(1-ξ₁)/2 instead of s₂(1-ξ₂)/2 (e001), p. 16 defines ∇̃^{(e)} self-dually instead of dual to ∇̃^{(m)} (e002), and p. 17 Eq. (26) divides by 0 at a = 0 (e003). All mathematical claims (Lemmas 3–4, repaired randomized normalization, Lemmas 6–7, Theorem 2 unique global Bloch-ball MLE, repaired Eq. (26), and Eq. (27)) are proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.prodBernProb_eq_exp_family",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem prodBernProb_eq_exp_family : ∀ {k : ℕ} (ξ : Fin k → ℝ),\n  (∀ (i : Fin k), -1 < ξ i ∧ ξ i < 1) →\n    ∀ (ω : Fin k → Bool),\n      QatlibQuantumMeasurement.Papers.Fujiwara16.prodBernProb ξ ω =\n        Real.exp\n          ((∑ i, QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i) * if ω i = true then 1 else 0) -\n            QatlibQuantumMeasurement.Papers.Fujiwara16.potentialPsi fun i =>\n              QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i))",
+          "note": "Sec. II: product-Bernoulli qubit tomography model expressed as an exponential family with natural parameters θ_i and cumulant ψ(θ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.hasDerivAt_log_one_add_exp",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem hasDerivAt_log_one_add_exp : ∀ (θ : ℝ), HasDerivAt (fun t => Real.log (1 + Real.exp t)) (Real.exp θ / (1 + Real.exp θ)) θ",
+          "note": "Legendre dual derivative d/dθ log(1 + e^θ) = 1 / (1 + e^{-θ}) = η."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.hasDerivAt_negBinaryEntropy",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem hasDerivAt_negBinaryEntropy : ∀ {η : ℝ}, 0 < η → η < 1 → HasDerivAt (fun t => t * Real.log t + (1 - t) * Real.log (1 - t)) (Real.log (η / (1 - η))) η",
+          "note": "Legendre dual derivative of negative binary entropy φ'(η) = log(η / (1 - η)) = θ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.lemma3_canonical_divergence_eq_kl",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem lemma3_canonical_divergence_eq_kl : ∀ {k : ℕ} (a ξ : Fin k → ℝ),\n  (∀ (i : Fin k), -1 < a i ∧ a i < 1) →\n    (∀ (i : Fin k), -1 < ξ i ∧ ξ i < 1) →\n      ((QatlibQuantumMeasurement.Papers.Fujiwara16.potentialPsi fun i =>\n              QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i)) +\n            QatlibQuantumMeasurement.Papers.Fujiwara16.potentialPhi fun i => (1 + a i) / 2) -\n          ∑ i, QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i) * ((1 + a i) / 2) =\n        ∑ i, QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL (a i) (ξ i)",
+          "note": "Lemma 3 (Sec. II): exact equivalence between canonical Legendre divergence ψ(θ) + φ(η̂) - θ·η̂ and Kullback–Leibler divergence."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.lemma4_fisher_metric_eq",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem lemma4_fisher_metric_eq : ∀ {ξ : ℝ},\n  -1 < ξ ∧ ξ < 1 →\n    HasDerivAt (fun t => Real.log (QatlibQuantumMeasurement.Papers.Fujiwara16.bernProb t true)) (1 / (1 + ξ)) ξ ∧\n      HasDerivAt (fun t => Real.log (QatlibQuantumMeasurement.Papers.Fujiwara16.bernProb t false)) (-(1 / (1 - ξ))) ξ ∧\n        QatlibQuantumMeasurement.Papers.Fujiwara16.bernProb ξ true * (1 / (1 + ξ)) +\n              QatlibQuantumMeasurement.Papers.Fujiwara16.bernProb ξ false * -(1 / (1 - ξ)) =\n            0 ∧\n          QatlibQuantumMeasurement.Papers.Fujiwara16.bernProb ξ true * (1 / (1 + ξ)) ^ 2 +\n              QatlibQuantumMeasurement.Papers.Fujiwara16.bernProb ξ false * (-(1 / (1 - ξ))) ^ 2 =\n            1 / (1 - ξ ^ 2)",
+          "note": "Lemma 4 (Sec. II): Fisher information metric g_{ii}(ξ) = 1 / (1 - ξ_i²)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb_sum_one",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem randTomoProb_sum_one : ∀ (s ξ : Fin 3 → ℝ), ∑ i, s i = 1 → ∑ ω, QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s ξ ω = 1",
+          "note": "Sec. III (repaired p. 12): repaired randomized tomography distribution sums identically to 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.lemma6_dual_theta_nuisance_independence",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem lemma6_dual_theta_nuisance_independence : ∀ (s ξ : Fin 3 → ℝ),\n  (∀ (i : Fin 3), 0 < s i) →\n    (∀ (i : Fin 3), -1 < ξ i ∧ ξ i < 1) →\n      ∀ (i : Fin 3),\n        Real.log\n            (QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s ξ (i, true) /\n              QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s ξ (i, false)) =\n          QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i)",
+          "note": "Lemma 6 (Sec. III): dual natural coordinates θ_i depend only on Stokes parameters ξ_i and are independent of nuisance selection weights s."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.lemma7_randomized_pythagorean",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem lemma7_randomized_pythagorean : ∀ (s_hat s xi_hat ξ : Fin 3 → ℝ),\n  (∀ (i : Fin 3), 0 < s_hat i) →\n    (∀ (i : Fin 3), 0 < s i) →\n      ∑ i, s_hat i = 1 →\n        ∑ i, s i = 1 →\n          (∀ (i : Fin 3), -1 < xi_hat i ∧ xi_hat i < 1) →\n            (∀ (i : Fin 3), -1 < ξ i ∧ ξ i < 1) →\n              ∑ ω,\n                    QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s_hat xi_hat ω *\n                      Real.log\n                        (QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s_hat xi_hat ω /\n                          QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s ξ ω) =\n                  QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ +\n                    ∑ i, s_hat i * Real.log (s_hat i / s i) ∧\n                QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ ≤\n                    ∑ ω,\n                      QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s_hat xi_hat ω *\n                        Real.log\n                          (QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s_hat xi_hat ω /\n                            QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s ξ ω) ∧\n                  (∑ ω,\n                        QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s_hat xi_hat ω *\n                          Real.log\n                            (QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s_hat xi_hat ω /\n                              QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s ξ ω) =\n                      QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ ↔\n                    s = s_hat)",
+          "note": "Lemma 7 (Sec. III): exact dual-flat Pythagorean decomposition D(p_{(ŝ, ξ̂)} ‖ p_{(s, ξ)}) = D(ŝ ‖ s) + ∑ ŝ_i D_Bern(ξ̂_i ‖ ξ_i)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.hasDerivAt_bernKL",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem hasDerivAt_bernKL : ∀ {a ξ : ℝ},\n  -1 < a ∧ a < 1 →\n    -1 < ξ ∧ ξ < 1 →\n      HasDerivAt (fun t => QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL a t) (-(a - ξ) / (1 - ξ ^ 2)) ξ",
+          "note": "Exact derivative d/dξ D_Bern(a ‖ ξ) = (ξ - a) / (1 - ξ²) on (-1, 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL_strict_convex_ineq",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem bernKL_strict_convex_ineq : ∀ {a ξ₀ ξ : ℝ},\n  -1 < a ∧ a < 1 →\n    -1 < ξ₀ ∧ ξ₀ < 1 →\n      -1 < ξ ∧ ξ < 1 →\n        QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL a ξ₀ + -(a - ξ₀) / (1 - ξ₀ ^ 2) * (ξ - ξ₀) ≤\n            QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL a ξ ∧\n          (ξ ≠ ξ₀ →\n            QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL a ξ₀ + -(a - ξ₀) / (1 - ξ₀ ^ 2) * (ξ - ξ₀) <\n              QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL a ξ)",
+          "note": "Strict global convexity / dual-flatness inequality for Bernoulli KL divergence on (-1, 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.theorem2_bloch_mle_unique_global_minimizer",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem theorem2_bloch_mle_unique_global_minimizer : ∀ (s_hat xi_hat ξ_star : Fin 3 → ℝ),\n  (∀ (i : Fin 3), 0 < s_hat i) →\n    (∀ (i : Fin 3), -1 < xi_hat i ∧ xi_hat i < 1) →\n      (∀ (i : Fin 3), -1 < ξ_star i ∧ ξ_star i < 1) →\n        ∑ i, ξ_star i ^ 2 = 1 →\n          ∀ {lam : ℝ},\n            0 < lam →\n              (∀ (i : Fin 3), ξ_star i * (1 - ξ_star i ^ 2) = lam * s_hat i * (xi_hat i - ξ_star i)) →\n                (∀ (X : Fin 3 → ℝ),\n                    ∑ i, ξ_star i * X i = 0 → ∑ i, s_hat i / (1 - ξ_star i ^ 2) * (xi_hat i - ξ_star i) * X i = 0) ∧\n                  ∀ (ξ : Fin 3 → ℝ),\n                    (∀ (i : Fin 3), -1 < ξ i ∧ ξ i < 1) →\n                      ∑ i, ξ i ^ 2 ≤ 1 →\n                        ξ ≠ ξ_star →\n                          QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ_star <\n                            QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ",
+          "note": "Theorem 2 (Sec. IV): g-orthogonality equation ξ*_i(1 - (ξ*_i)²) = λ ŝ_i(ξ̂_i - ξ*_i) characterizes the unique global KL minimizer (MLE) over the entire Bloch ball."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot_solves_and_unique",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem cubicRoot_solves_and_unique : ∀ {μ a : ℝ},\n  0 < μ →\n    -1 < a ∧ a < 1 →\n      -1 < QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot μ a ∧\n        QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot μ a < 1 ∧\n          QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot μ a *\n                (1 - QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot μ a ^ 2) =\n              μ * (a - QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot μ a) ∧\n            ∀ (y : ℝ),\n              -1 < y →\n                y < 1 → y * (1 - y ^ 2) = μ * (a - y) → y = QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot μ a",
+          "note": "Sec. IV Eq. (26) (repaired at a = 0): exact trigonometric cubic root solves ξ(1 - ξ²) = μ(a - ξ) and is unique in (-1, 1) for every μ > 0, a ∈ (-1, 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.theorem_eq27_exists_unique_lambda",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem theorem_eq27_exists_unique_lambda : ∀ (s_hat xi_hat : Fin 3 → ℝ),\n  (∀ (i : Fin 3), 0 < s_hat i) →\n    (∀ (i : Fin 3), -1 < xi_hat i ∧ xi_hat i < 1) →\n      1 < ∑ i, xi_hat i ^ 2 →\n        ∃! lam, 0 < lam ∧ ∑ i, QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot (lam * s_hat i) (xi_hat i) ^ 2 = 1",
+          "note": "Sec. IV Eq. (27): strict monotonicity, limits, and intermediate-value existence & uniqueness of the positive Lagrange multiplier λ* > 0 when ‖ξ̂‖ > 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.theorem2_mle_exists_unique",
+          "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+          "statement": "theorem theorem2_mle_exists_unique : ∀ (s_hat xi_hat : Fin 3 → ℝ),\n  (∀ (i : Fin 3), 0 < s_hat i) →\n    (∀ (i : Fin 3), -1 < xi_hat i ∧ xi_hat i < 1) →\n      1 < ∑ i, xi_hat i ^ 2 →\n        ∃! ξ_star,\n          (∀ (i : Fin 3), -1 < ξ_star i ∧ ξ_star i < 1) ∧\n            ∑ i, ξ_star i ^ 2 = 1 ∧\n              ∀ (ξ : Fin 3 → ℝ),\n                (∀ (i : Fin 3), -1 < ξ i ∧ ξ i < 1) →\n                  ∑ i, ξ i ^ 2 ≤ 1 →\n                    ξ ≠ ξ_star →\n                      QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ_star <\n                        QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ",
+          "note": "Theorem 2 (full unconditional existence & uniqueness): for every interior empirical Stokes vector ξ̂ ∈ (-1, 1)³ and positive weights ŝ, there exists a unique global MLE ξ* in the Bloch ball (interior if ‖ξ̂‖ ≤ 1, boundary sphere via Eq. (27) if ‖ξ̂‖ > 1)."
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "The fourth component of p_{(s, ξ)} on p. 12 prints s₂ (1 - ξ₁) / 2 instead of s₂ (1 - ξ₂) / 2, causing the six entries to sum to 1 + s₂ (ξ₂ - ξ₁) / 2 ≠ 1 whenever s₂ > 0 and ξ₁ ≠ ξ₂.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.erratum_e001_p12_randTomo_not_probability",
+        "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+        "statement": "theorem erratum_e001_p12_randTomo_not_probability : ∀ (s₁ s₂ ξ₁ ξ₂ ξ₃ : ℝ),\n  s₁ * ((1 + ξ₁) / 2) + s₁ * ((1 - ξ₁) / 2) + s₂ * ((1 + ξ₂) / 2) + s₂ * ((1 - ξ₁) / 2) +\n          (1 - s₁ - s₂) * ((1 + ξ₃) / 2) +\n        (1 - s₁ - s₂) * ((1 - ξ₃) / 2) =\n      1 + s₂ * (ξ₂ - ξ₁) / 2 ∧\n    (0 < s₂ →\n      ξ₁ ≠ ξ₂ →\n        s₁ * ((1 + ξ₁) / 2) + s₁ * ((1 - ξ₁) / 2) + s₂ * ((1 + ξ₂) / 2) + s₂ * ((1 - ξ₁) / 2) +\n              (1 - s₁ - s₂) * ((1 + ξ₃) / 2) +\n            (1 - s₁ - s₂) * ((1 - ξ₃) / 2) ≠\n          1)",
+        "note": "The fourth component of p_{(s, ξ)} on p. 12 prints s₂ (1 - ξ₁) / 2 instead of s₂ (1 - ξ₂) / 2, causing the six entries to sum to 1 + s₂ (ξ₂ - ξ₁) / 2 ≠ 1 whenever s₂ > 0 and ξ₁ ≠ ξ₂."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "The dual-connection definition on p. 16 prints g̃(∇̃^{(e)}_X Y, Z) := X g̃(Y, Z) - g̃(Y, ∇̃^{(e)}_X Z) with ∇̃^{(e)} on both sides instead of ∇̃^{(m)} on the right-hand side. Setting X = Y = Z = ∂_i forces metric compatibility Γ^{(e)}_{iii} = ξ_i / (1 - ξ_i²), contradicting the actual e-connection Christoffel symbol 2 ξ_i / (1 - ξ_i²) for every ξ_i ≠ 0.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.erratum_e002_p16_dual_connection_self_dual_contradiction",
+        "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+        "statement": "theorem erratum_e002_p16_dual_connection_self_dual_contradiction : ∀ {s_hat ξ : ℝ},\n  0 < s_hat →\n    -1 < ξ ∧ ξ < 1 →\n      HasDerivAt (fun t => s_hat / (1 - t ^ 2)) (2 * s_hat * ξ / (1 - ξ ^ 2) ^ 2) ξ ∧\n        ∀ (Γ_printed Γ_true : ℝ),\n          2 * (s_hat / (1 - ξ ^ 2)) * Γ_printed = 2 * s_hat * ξ / (1 - ξ ^ 2) ^ 2 →\n            s_hat / (1 - ξ ^ 2) * Γ_true = 2 * s_hat * ξ / (1 - ξ ^ 2) ^ 2 →\n              Γ_printed = ξ / (1 - ξ ^ 2) ∧ Γ_true = 2 * ξ / (1 - ξ ^ 2) ∧ (ξ ≠ 0 → Γ_printed ≠ Γ_true)",
+        "note": "The dual-connection definition on p. 16 prints g̃(∇̃^{(e)}_X Y, Z) := X g̃(Y, Z) - g̃(Y, ∇̃^{(e)}_X Z) with ∇̃^{(e)} on both sides instead of ∇̃^{(m)} on the right-hand side. Setting X = Y = Z = ∂_i forces metric compatibility Γ^{(e)}_{iii} = ξ_i / (1 - ξ_i²), contradicting the actual e-connection Christoffel symbol 2 ξ_i / (1 - ξ_i²) for every ξ_i ≠ 0."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Eq. (26) gives a trigonometric formula containing the denominator √(27 μ² a²) and states it 'for each a ∈ (-1, 1)' without excluding a = 0, where the denominator vanishes (the exact root at a = 0 is simply ξ = 0).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.Fujiwara16.erratum_e003_p17_eq26_zero_denominator",
+        "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+        "statement": "theorem erratum_e003_p17_eq26_zero_denominator : ∀ {μ : ℝ},\n  0 < μ →\n    -1 < 0 ∧\n      0 < 1 ∧\n        27 * μ ^ 2 * 0 ^ 2 = 0 ∧\n          0 * (1 - 0 ^ 2) = μ * (0 - 0) ∧ ∀ (y : ℝ), -1 < y → y < 1 → y * (1 - y ^ 2) = μ * (0 - y) → y = 0",
+        "note": "Eq. (26) gives a trigonometric formula containing the denominator √(27 μ² a²) and states it 'for each a ∈ (-1, 1)' without excluding a = 0, where the denominator vanishes (the exact root at a = 0 is simply ξ = 0)."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48745843513 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Local Batch 18 delivery 1 verification at commit 7b06200dfd54b4d774a9c7cc6bef62a2ca5d94af: LINT_OK modules=680; lake build QatlibQuantumMeasurement (5269 jobs); AXIOM_AUDIT_OK modules=681 declarations=27027."
   }
 }

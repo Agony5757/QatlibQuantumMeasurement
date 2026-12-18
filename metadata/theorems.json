@@ -38682,6 +38682,22 @@
     "statement": "theorem stat_sub : ∀ {d l m : ℕ} (Q : QatlibQuantumMeasurement.Papers.FiveBases16.MeasurementScheme d l m) (A B : Matrix (Fin d) (Fin d) ℂ)\n  (i : Fin l) (j : Fin m), Q.stat (A - B) i j = Q.stat A i j - Q.stat B i j",
     "statement_sha256": "b69c82d26d7cce5e8f934e8ce12f224ca3055aef065d0d1ff01f259617d52947"
   },
+  "QatlibQuantumMeasurement.Papers.FiveBases16.atMostOnePosEig_iff_second_eigenvalue_nonpos": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBases16/PolynomialInterpolation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation",
+    "note": "Equivalence between `AtMostOnePosEig X` and the sorted-eigenvalue condition `λ₂(X) ≤ 0`\nfor any Hermitian `d × d` matrix (`d ≥ 2`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FiveBases16"
+      }
+    ],
+    "statement": "theorem atMostOnePosEig_iff_second_eigenvalue_nonpos : ∀ {d : ℕ} (hd : 2 ≤ d) (X : Matrix (Fin d) (Fin d) ℂ) (hX : X.IsHermitian),\n  QatlibQuantumMeasurement.Papers.FiveBases16.AtMostOnePosEig X ↔ hX.eigenvalues₀ ⟨1, ⋯⟩ ≤ 0",
+    "statement_sha256": "d3db8944b8b8ca78e1f1146c3d5a861c0d8ebe6a9a162da4027a9d82c51c6aba"
+  },
   "QatlibQuantumMeasurement.Papers.FiveBases16.basisStat_of_identity": {
     "file": "QatlibQuantumMeasurement/Papers/FiveBases16/FiveBases.lean",
     "module": "QatlibQuantumMeasurement.Papers.FiveBases16.FiveBases",
@@ -38713,6 +38729,117 @@
     ],
     "statement": "theorem basisStat_sub : ∀ {d : ℕ} (U A B : Matrix (Fin d) (Fin d) ℂ) (j : Fin d),\n  QatlibQuantumMeasurement.Papers.FiveBases16.basisStat U (A - B) j =\n    QatlibQuantumMeasurement.Papers.FiveBases16.basisStat U A j -\n      QatlibQuantumMeasurement.Papers.FiveBases16.basisStat U B j",
     "statement_sha256": "e3b4b142ba21527bc0e93dabe10897a5b521731b031b51c1a4a213ce5b2427eb"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevFiveBases_determines_pure_states": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBases16/PolynomialInterpolation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation",
+    "note": "**Unconditional Theorem 1 for the explicit Chebyshev five bases (pp. 2–3)**:\nfor every `d ≥ 2`, the five explicit orthonormal bases `chebyshevFiveBases d hd` (totaling `5 d`\nrank-1 outcomes) determine EVERY pure state `|ψ⟩⟨ψ|` among ALL density matrices `ρ`, with no\nexternal `StatisticsSeparate` assumption.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FiveBases16"
+      }
+    ],
+    "statement": "theorem chebyshevFiveBases_determines_pure_states : ∀ {d : ℕ} (hd : 2 ≤ d) (ψ : Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.FiveBases16.IsUnitVector ψ →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ),\n      QatlibQuantumMeasurement.Papers.FiveBases16.IsDensityMatrix ρ →\n        (∀ (ℓ : Fin 5) (j : Fin d),\n            QatlibQuantumMeasurement.Papers.FiveBases16.basisStat\n                ((QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevFiveBases d hd).B ℓ) ρ j =\n              QatlibQuantumMeasurement.Papers.FiveBases16.basisStat\n                ((QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevFiveBases d hd).B ℓ)\n                (QatlibQuantumMeasurement.Papers.FiveBases16.pureState ψ) j) →\n          ρ = QatlibQuantumMeasurement.Papers.FiveBases16.pureState ψ",
+    "statement_sha256": "6d8bc5873b0dd9a9518d124a798325cee2957e9d8b5cda5ed2e0921b7c6d4a38"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevFiveBases_isAdmissible": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBases16/PolynomialInterpolation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation",
+    "note": "All five explicit Chebyshev bases `B⁰, …, B⁴` are exact orthonormal bases in `ℂ^d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FiveBases16"
+      }
+    ],
+    "statement": "theorem chebyshevFiveBases_isAdmissible : ∀ {d : ℕ} (hd : 2 ≤ d), (QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevFiveBases d hd).IsAdmissible",
+    "statement_sha256": "d530d50992abb663b9e1ab6284ef49310a82c28b97b2ec184cb60a3c220e421d"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevFiveBases_outcome_count": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBases16/PolynomialInterpolation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation",
+    "note": "Total number of projective measurement outcomes across the five Chebyshev bases is `5 * d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "FiveBases16"
+      }
+    ],
+    "statement": "theorem chebyshevFiveBases_outcome_count : ∀ (d : ℕ), Fintype.card (Fin 5 × Fin d) = 5 * d",
+    "statement_sha256": "ef99e196f79317701ebd6d96a3a6badf7633a36d7e1e3d984df54cba095dd1d5"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevU_eval_cos_mul_sin": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBases16/PolynomialInterpolation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation",
+    "note": "Exact trigonometric identity for Chebyshev polynomials of the second kind (p. 2):\n`U_k(cos θ) * sin θ = sin ((k + 1) θ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FiveBases16"
+      }
+    ],
+    "statement": "theorem chebyshevU_eval_cos_mul_sin : ∀ (k : ℕ) (θ : ℝ), Polynomial.eval (Real.cos θ) (Polynomial.Chebyshev.U ℝ ↑k) * Real.sin θ = Real.sin (↑(k + 1) * θ)",
+    "statement_sha256": "f169c4c8ed6a1fd3175016c6bc1085916fcb98a77f019f0ee804cef94e9cc828"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBases16.discrete_sine_orthogonality": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBases16/PolynomialInterpolation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation",
+    "note": "Discrete sine orthogonality (DST-I): for any `N` and `j, m ∈ Fin N`,\n`∑_{k=0}^{N-1} sin((k+1)(j+1)π/(N+1)) sin((k+1)(m+1)π/(N+1)) = (N+1)/2 * δ_{j,m}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FiveBases16"
+      }
+    ],
+    "statement": "theorem discrete_sine_orthogonality : ∀ {N : ℕ} (j m : Fin N),\n  ∑ k, Real.sin (↑(↑k + 1) * ↑(↑j + 1) * Real.pi / ↑(N + 1)) * Real.sin (↑(↑k + 1) * ↑(↑m + 1) * Real.pi / ↑(N + 1)) =\n    if j = m then ↑(N + 1) / 2 else 0",
+    "statement_sha256": "03ee91ba68cd4f8fb757e336b14e5f8c1643b0c05ee1a354771e4e5402a42dd7"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBases16.erratum_thm2_phi_preimage_strict_subset": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBases16/PolynomialInterpolation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation",
+    "note": "**Erratum `e001` (PDF p. 3, Proof of Theorem 2)**:\nThe proof defines `K := {X ∈ H(d) : λ₂(X) ≤ 0, ‖X‖ = 1}`, `φ(X) := (λ₁(X), -λ₂(X), …, -λ_d(X))`,\nand `L := [0, +∞)^d`, and asserts `K = φ⁻¹(L) ∩ H(d)₁`.\nFor every `d ≥ 2`, the negative-definite unit-Frobenius-norm matrix `X = -(1 / √d) I_d` lies in\n`K` (`λ₂(X) = -1 / √d < 0`), yet its largest eigenvalue satisfies `λ₁(X) = -1 / √d < 0 ∉ [0, +∞)`,\nso `X ∉ φ⁻¹(L)`. Thus `φ⁻¹(L) ∩ H(d)₁ ⊊ K`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "FiveBases16",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_thm2_phi_preimage_strict_subset : ∀ {d : ℕ} (hd : 2 ≤ d),\n  ∃ X,\n    ∃ (hX : X.IsHermitian),\n      X ∈ QatlibQuantumMeasurement.Papers.FiveBases16.StabilityCone d ∧\n        hX.eigenvalues₀ ⟨1, ⋯⟩ < 0 ∧ hX.eigenvalues₀ ⟨0, ⋯⟩ < 0",
+    "statement_sha256": "cb8c5fe9cf30d93750da18d4b05ccc3250bdea025a474d13e7643c21f30262d4"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBases16.isCompact_stabilityCone": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBases16/PolynomialInterpolation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation",
+    "note": "Compactness of the repaired stability cone `K = {X ∈ H(d)₁ : λ₂(X) ≤ 0}` (repaired Theorem 2, p. 3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FiveBases16"
+      }
+    ],
+    "statement": "theorem isCompact_stabilityCone : ∀ (d : ℕ), IsCompact (QatlibQuantumMeasurement.Papers.FiveBases16.StabilityCone d)",
+    "statement_sha256": "c8bbec971d56e6995cbc57f3d7b3209564693141e8acda9d3a23cb62566c8847"
   },
   "QatlibQuantumMeasurement.Papers.FiveBases16.proposition1": {
     "file": "QatlibQuantumMeasurement/Papers/FiveBases16/FiveBases.lean",
@@ -38810,6 +38937,22 @@
     "statement": "theorem pure_difference_has_at_most_one_positive : ∀ {d : ℕ} (ψ : Fin d → ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  QatlibQuantumMeasurement.Papers.FiveBases16.IsUnitVector ψ →\n    QatlibQuantumMeasurement.Papers.FiveBases16.IsPosSemidef ρ →\n      QatlibQuantumMeasurement.Papers.FiveBases16.HasAtMostOnePositiveDirection\n        (QatlibQuantumMeasurement.Papers.FiveBases16.pureState ψ - ρ)",
     "statement_sha256": "d80e3290080fbd4c120b7d4de5f1b22784cbb208b70ec0e5ee5b3421d8d361fc"
   },
+  "QatlibQuantumMeasurement.Papers.FiveBases16.pure_minus_psd_atMostOnePosEig": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBases16/PolynomialInterpolation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation",
+    "note": "Every difference `|ψ⟩⟨ψ| - ρ` (with `ρ ≥ 0`, not necessarily normalized) satisfies\n`AtMostOnePosEig`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FiveBases16"
+      }
+    ],
+    "statement": "theorem pure_minus_psd_atMostOnePosEig : ∀ {d : ℕ} (ψ : Fin d → ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n  QatlibQuantumMeasurement.Papers.FiveBases16.IsPosSemidef ρ →\n    QatlibQuantumMeasurement.Papers.FiveBases16.AtMostOnePosEig\n      (QatlibQuantumMeasurement.Papers.FiveBases16.pureState ψ - ρ)",
+    "statement_sha256": "f51fd76564d515e1c90e290ced955b8761b5625901e5019d8e7c70775907aa68"
+  },
   "QatlibQuantumMeasurement.Papers.FiveBases16.pure_minus_state_nonpos": {
     "file": "QatlibQuantumMeasurement/Papers/FiveBases16/FiveBases.lean",
     "module": "QatlibQuantumMeasurement.Papers.FiveBases16.FiveBases",
@@ -38889,6 +39032,54 @@
     ],
     "statement": "theorem theorem1 : ∀ {d : ℕ} (F : QatlibQuantumMeasurement.Papers.FiveBases16.FiveBases d),\n  F.IsAdmissible →\n    QatlibQuantumMeasurement.Papers.FiveBases16.StatisticsSeparate F →\n      ∀ (ψ : Fin d → ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ),\n        QatlibQuantumMeasurement.Papers.FiveBases16.IsUnitVector ψ →\n          QatlibQuantumMeasurement.Papers.FiveBases16.IsDensityMatrix ρ →\n            (∀ (ℓ : Fin 5) (j : Fin d),\n                QatlibQuantumMeasurement.Papers.FiveBases16.basisStat (F.B ℓ) ρ j =\n                  QatlibQuantumMeasurement.Papers.FiveBases16.basisStat (F.B ℓ)\n                    (QatlibQuantumMeasurement.Papers.FiveBases16.pureState ψ) j) →\n              ρ = QatlibQuantumMeasurement.Papers.FiveBases16.pureState ψ",
     "statement_sha256": "bca1fa10ee741375cd4745a47be64ce7a34202b7932652ac086a74a4a95357e1"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBases16.theorem1_poly_interpolation": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBases16/PolynomialInterpolation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation",
+    "note": "**Theorem 1 (general polynomial-interpolation proof, pp. 2–3, Eqs. (1)–(2))**:\nFor any real polynomial basis `p₀, …, p_{d-1}` with `deg p_k = k`, any `2d - 1` distinct real\nnodes, and any phase `α` with `e^{i j α} ∉ ℝ` (`sin(j α) ≠ 0` for `1 ≤ j ≤ d - 1`),\nif a density matrix `ρ` matches a pure state `|ψ⟩⟨ψ|` on the computational basis and on the\nunnormalized real and phase-shifted polynomial vectors at all `2d - 1` nodes, then `ρ = |ψ⟩⟨ψ|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FiveBases16"
+      }
+    ],
+    "statement": "theorem theorem1_poly_interpolation : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (p : Fin d → Polynomial ℝ),\n      (∀ (k : Fin d), (p k).natDegree = ↑k) →\n        (∀ (k : Fin d), (p k).leadingCoeff ≠ 0) →\n          ∀ (pts : Fin (2 * d - 1) → ℝ),\n            Function.Injective pts →\n              ∀ (α : ℝ),\n                (∀ (j : ℕ), 1 ≤ j → j < d → Real.sin (↑j * α) ≠ 0) →\n                  ∀ (ψ : Fin d → ℂ),\n                    QatlibQuantumMeasurement.Papers.FiveBases16.IsUnitVector ψ →\n                      ∀ (ρ : Matrix (Fin d) (Fin d) ℂ),\n                        QatlibQuantumMeasurement.Papers.FiveBases16.IsDensityMatrix ρ →\n                          (∀ (k : Fin d), (ρ k k).re = QatlibQuantumMeasurement.Papers.FiveBases16.nsq (ψ k)) →\n                            (∀ (m : Fin (2 * d - 1)),\n                                (QatlibQuantumMeasurement.Papers.FiveBases16.qform ρ fun k =>\n                                    ↑(Polynomial.eval (pts m) (p k))) =\n                                  QatlibQuantumMeasurement.Papers.FiveBases16.qform\n                                    (QatlibQuantumMeasurement.Papers.FiveBases16.pureState ψ) fun k =>\n                                    ↑(Polynomial.eval (pts m) (p k))) →\n                              (∀ (m : Fin (2 * d - 1)),\n                                  (QatlibQuantumMeasurement.Papers.FiveBases16.qform ρ fun k =>\n                                      Complex.exp (Complex.I * ↑(↑↑k * α)) * ↑(Polynomial.eval (pts m) (p k))) =\n                                    QatlibQuantumMeasurement.Papers.FiveBases16.qform\n                                      (QatlibQuantumMeasurement.Papers.FiveBases16.pureState ψ) fun k =>\n                                      Complex.exp (Complex.I * ↑(↑↑k * α)) * ↑(Polynomial.eval (pts m) (p k))) →\n                                ρ = QatlibQuantumMeasurement.Papers.FiveBases16.pureState ψ",
+    "statement_sha256": "744e1650437639efdd9a00b171df8091bbe0cae7aa59fce2ed397a6b10a65ee6"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBases16.theorem2_stability": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBases16/PolynomialInterpolation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation",
+    "note": "**Repaired Theorem 2 (Stability, p. 3)**:\nIf a measurement scheme `Q` has no nonzero kernel element in the stability cone `K = {X ∈ H(d)₁ : λ₂(X) ≤ 0}`,\nthen `c_Q := min_{X ∈ K} ‖M_Q(X)‖₂ > 0` exists, and every scheme `Q'` with\n`∀ X ∈ K, ‖M_Q(X) - M_{Q'}(X)‖₂ < c_Q` determines every pure state among all states.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FiveBases16"
+      }
+    ],
+    "statement": "theorem theorem2_stability : ∀ {d l m : ℕ},\n  1 ≤ d →\n    ∀ (Q : QatlibQuantumMeasurement.Papers.FiveBases16.MeasurementScheme d l m),\n      (∀ X ∈ QatlibQuantumMeasurement.Papers.FiveBases16.StabilityCone d,\n          QatlibQuantumMeasurement.Papers.FiveBases16.statNorm (Q.stat X) ≠ 0) →\n        ∃ cQ,\n          0 < cQ ∧\n            (∀ X ∈ QatlibQuantumMeasurement.Papers.FiveBases16.StabilityCone d,\n                cQ ≤ QatlibQuantumMeasurement.Papers.FiveBases16.statNorm (Q.stat X)) ∧\n              ∀ (Q' : QatlibQuantumMeasurement.Papers.FiveBases16.MeasurementScheme d l m),\n                (∀ X ∈ QatlibQuantumMeasurement.Papers.FiveBases16.StabilityCone d,\n                    (QatlibQuantumMeasurement.Papers.FiveBases16.statNorm fun i j => Q.stat X i j - Q'.stat X i j) <\n                      cQ) →\n                  QatlibQuantumMeasurement.Papers.FiveBases16.DeterminesPureStates Q'",
+    "statement_sha256": "3b845db32d3b4e24212acc9d6485b56c3b9f46ee11ac731d0c2b271ead43ffe6"
+  },
+  "QatlibQuantumMeasurement.Papers.FiveBases16.theorems3_4_stable_recovery": {
+    "file": "QatlibQuantumMeasurement/Papers/FiveBases16/PolynomialInterpolation.lean",
+    "module": "QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation",
+    "note": "**Theorems 3 & 4 (Stable Recovery I & II, p. 4 & p. 6, Eqs. (3)–(5))**:\nLet `cQ > 0` satisfy `cQ ≤ ‖M_Q(X)‖₂` for all `X ∈ K = StabilityCone d`.\nFor any pure state `σ = |ψ⟩⟨ψ|`, any noisy data `y` with `‖M_Q(σ) - y‖₂ ≤ ε`, and ANY\npositive semidefinite matrix `Y ≥ 0` satisfying `‖M_Q(Y) - y‖₂ ≤ ε` (which holds both for\nany feasible/optimal solution of Eq. (3) and for any least-squares minimizer of Eq. (4) since\n`‖M_Q(Y*) - y‖₂ ≤ ‖M_Q(σ) - y‖₂ ≤ ε`), we have `‖Y - σ‖_F ≤ (2 / cQ) * ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "FiveBases16"
+      }
+    ],
+    "statement": "theorem theorems3_4_stable_recovery : ∀ {d l m : ℕ} (Q : QatlibQuantumMeasurement.Papers.FiveBases16.MeasurementScheme d l m) {cQ ε : ℝ},\n  0 < cQ →\n    (∀ X ∈ QatlibQuantumMeasurement.Papers.FiveBases16.StabilityCone d,\n        cQ ≤ QatlibQuantumMeasurement.Papers.FiveBases16.statNorm (Q.stat X)) →\n      ∀ (ψ : Fin d → ℂ) (Y : Matrix (Fin d) (Fin d) ℂ),\n        QatlibQuantumMeasurement.Papers.FiveBases16.IsPosSemidef Y →\n          ∀ (y : Fin l → Fin m → ℝ),\n            (QatlibQuantumMeasurement.Papers.FiveBases16.statNorm fun i j =>\n                  Q.stat (QatlibQuantumMeasurement.Papers.FiveBases16.pureState ψ) i j - y i j) ≤\n                ε →\n              (QatlibQuantumMeasurement.Papers.FiveBases16.statNorm fun i j => Q.stat Y i j - y i j) ≤ ε →\n                QatlibQuantumMeasurement.Papers.FiveBases16.frobNorm\n                    (Y - QatlibQuantumMeasurement.Papers.FiveBases16.pureState ψ) ≤\n                  2 / cQ * ε",
+    "statement_sha256": "d743764557819b62d2d939243f1d5c9c73db853254e2e0cc3192d6cd2e2dfc8f"
   },
   "QatlibQuantumMeasurement.Papers.FiveBasesPure14.bloch_expansion_tr": {
     "file": "QatlibQuantumMeasurement/Papers/FiveBasesPure14/PureStateBases.lean",
@@ -40647,6 +40838,83 @@
     "statement": "theorem whiten_pullback : ∀ {d : ℕ} (K : (Qatlib.Foundations.PureStateMath.Operator d)ˣ) (E : Qatlib.Foundations.PureStateMath.Operator d),\n  QatlibQuantumMeasurement.Papers.FrioFixed12.transformedEffect K\n      (QatlibQuantumMeasurement.Papers.FrioFixed12.pullbackEffect K E) =\n    E",
     "statement_sha256": "e2eeb81213b4469f0fa7a5f1d2d645b24d7e9108ef6df08fd167fe0f548a1b0d"
   },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL_strict_convex_ineq": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "Strict convexity tangent inequality for `ξ ↦ bernKL a ξ` on `(-1, 1)`:\nfor all `a, ξ*, ξ ∈ (-1, 1)`, `bernKL a ξ ≥ bernKL a ξ* + (-(a - ξ*) / (1 - ξ*²)) * (ξ - ξ*)`,\nwith strict inequality whenever `ξ ≠ ξ*`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem bernKL_strict_convex_ineq : ∀ {a ξ₀ ξ : ℝ},\n  -1 < a ∧ a < 1 →\n    -1 < ξ₀ ∧ ξ₀ < 1 →\n      -1 < ξ ∧ ξ < 1 →\n        QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL a ξ₀ + -(a - ξ₀) / (1 - ξ₀ ^ 2) * (ξ - ξ₀) ≤\n            QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL a ξ ∧\n          (ξ ≠ ξ₀ →\n            QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL a ξ₀ + -(a - ξ₀) / (1 - ξ₀ ^ 2) * (ξ - ξ₀) <\n              QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL a ξ)",
+    "statement_sha256": "5b97eee545a56c21f2feb764183bd49d4756cc479728e46cecb58ce15b4fb01b"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot_solves_and_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Eq. (26) exactness and uniqueness (Sec. IV, p. 17)**:\nFor every `μ > 0` and `a ∈ (-1, 1)`, `x = cubicRoot μ a` lies in `(-1, 1)` (with `0 < x < a`\nwhen `a > 0` and `a < x < 0` when `a < 0`), satisfies `x * (1 - x²) = μ * (a - x)`, and is the\n**unique** root of `x * (1 - x²) = μ * (a - x)` in `(-1, 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem cubicRoot_solves_and_unique : ∀ {μ a : ℝ},\n  0 < μ →\n    -1 < a ∧ a < 1 →\n      -1 < QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot μ a ∧\n        QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot μ a < 1 ∧\n          QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot μ a *\n                (1 - QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot μ a ^ 2) =\n              μ * (a - QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot μ a) ∧\n            ∀ (y : ℝ),\n              -1 < y →\n                y < 1 → y * (1 - y ^ 2) = μ * (a - y) → y = QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot μ a",
+    "statement_sha256": "1b53e106f72efa84aacdd98d7c65d7cc3d49dc16c5ed11cf9ca6cdaadfb4844d"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.erratum_e001_p12_randTomo_not_probability": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Erratum `e001` (PDF p. 12, Sec. III, display for `p_{(s, ξ)}`)**:\nThe paper prints the 4th component of `p_{(s, ξ)}` as `s₂ (1 - ξ₁) / 2` instead of\n`s₂ (1 - ξ₂) / 2`. Consequently, the six components sum to `1 + s₂ (ξ₂ - ξ₁) / 2 ≠ 1`\nwhenever `s₂ > 0` and `ξ₁ ≠ ξ₂`, so the printed vector is not a probability distribution.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Fujiwara16",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_p12_randTomo_not_probability : ∀ (s₁ s₂ ξ₁ ξ₂ ξ₃ : ℝ),\n  s₁ * ((1 + ξ₁) / 2) + s₁ * ((1 - ξ₁) / 2) + s₂ * ((1 + ξ₂) / 2) + s₂ * ((1 - ξ₁) / 2) +\n          (1 - s₁ - s₂) * ((1 + ξ₃) / 2) +\n        (1 - s₁ - s₂) * ((1 - ξ₃) / 2) =\n      1 + s₂ * (ξ₂ - ξ₁) / 2 ∧\n    (0 < s₂ →\n      ξ₁ ≠ ξ₂ →\n        s₁ * ((1 + ξ₁) / 2) + s₁ * ((1 - ξ₁) / 2) + s₂ * ((1 + ξ₂) / 2) + s₂ * ((1 - ξ₁) / 2) +\n              (1 - s₁ - s₂) * ((1 + ξ₃) / 2) +\n            (1 - s₁ - s₂) * ((1 - ξ₃) / 2) ≠\n          1)",
+    "statement_sha256": "4acaa55c5415dbceb56fc22f3e60c36c4e6bbb797a74bde7a9956dda106b24f4"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.erratum_e002_p16_dual_connection_self_dual_contradiction": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Erratum `e002` (PDF p. 16, Sec. III, display defining `∇̃^{(e)}`)**:\nThe paper prints `g̃(∇̃^{(e)}_X Y, Z) := X g̃(Y, Z) - g̃(Y, ∇̃^{(e)}_X Z)` with `∇̃^{(e)}` on BOTH\nsides instead of `∇̃^{(m)}` on the right-hand side. Setting `X = Y = Z = ∂/∂ξ_i` with metric\n`g̃_{ii}(ξ_i) = s_hat_i / (1 - ξ_i²)`, the printed self-dual formula forces\n`2 g̃_{ii} Γ^{(e)}_{iii} = ∂_i g̃_{ii}` (hence `Γ^{(e)}_{iii} = ξ_i / (1 - ξ_i²)`), whereas the\ntrue dual of the `ξ`-flat mixture connection (`Γ^{(m)}_{iii} = 0`) satisfies\n`g̃_{ii} Γ^{(e)}_{iii} = ∂_i g̃_{ii}` (hence `Γ^{(e)}_{iii} = 2 ξ_i / (1 - ξ_i²)`).\nThese disagree whenever `ξ_i ≠ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Fujiwara16",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_p16_dual_connection_self_dual_contradiction : ∀ {s_hat ξ : ℝ},\n  0 < s_hat →\n    -1 < ξ ∧ ξ < 1 →\n      HasDerivAt (fun t => s_hat / (1 - t ^ 2)) (2 * s_hat * ξ / (1 - ξ ^ 2) ^ 2) ξ ∧\n        ∀ (Γ_printed Γ_true : ℝ),\n          2 * (s_hat / (1 - ξ ^ 2)) * Γ_printed = 2 * s_hat * ξ / (1 - ξ ^ 2) ^ 2 →\n            s_hat / (1 - ξ ^ 2) * Γ_true = 2 * s_hat * ξ / (1 - ξ ^ 2) ^ 2 →\n              Γ_printed = ξ / (1 - ξ ^ 2) ∧ Γ_true = 2 * ξ / (1 - ξ ^ 2) ∧ (ξ ≠ 0 → Γ_printed ≠ Γ_true)",
+    "statement_sha256": "2aeed5ec56d3aeb2258e59be390165224bbb8e48ab770d931f41b610c61e56e1"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.erratum_e003_p17_eq26_zero_denominator": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Erratum `e003` (PDF p. 17, Sec. IV, Eq. (26))**:\nThe paper states \"for each `a ∈ (-1, 1)`\" that the unique root in `(-1, 1)` is given by Eq. (26),\nwithout excluding `a = 0`, where the denominator `27 μ² a²` vanishes (`= 0`) for every `μ > 0`,\nwhile `x = 0` is the unique root of `x(1 - x²) = μ(0 - x)` in `(-1, 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "Fujiwara16",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e003_p17_eq26_zero_denominator : ∀ {μ : ℝ},\n  0 < μ →\n    -1 < 0 ∧\n      0 < 1 ∧\n        27 * μ ^ 2 * 0 ^ 2 = 0 ∧\n          0 * (1 - 0 ^ 2) = μ * (0 - 0) ∧ ∀ (y : ℝ), -1 < y → y < 1 → y * (1 - y ^ 2) = μ * (0 - y) → y = 0",
+    "statement_sha256": "9dd3b0f7cfa796b2d107db40dfbd0d24c7a8c5c4d5ebd4eb7766d1a080669920"
+  },
   "QatlibQuantumMeasurement.Papers.Fujiwara16.exp_logit_div_one_add_exp_logit": {
     "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/Logit.lean",
     "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.Logit",
@@ -40679,6 +40947,38 @@
     "statement": "theorem finite_stokes_mean_eq : ∀ (k : ℕ) (ξ : Fin k → ℝ),\n  (∀ (i : Fin k), -1 < ξ i ∧ ξ i < 1) →\n    (fun i =>\n        Real.exp (QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i)) /\n          (1 + Real.exp (QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i)))) =\n      fun i => QatlibQuantumMeasurement.Papers.Fujiwara16.meanCoordinate (ξ i)",
     "statement_sha256": "80568b761a233f256a323ba6116b99dd584c9febb643f553064c88dd8e3384ad"
   },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.hasDerivAt_bernKL": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "Exact first derivative of `ξ ↦ bernKL a ξ` on `(-1, 1)`: `-(a - ξ) / (1 - ξ²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem hasDerivAt_bernKL : ∀ {a ξ : ℝ},\n  -1 < a ∧ a < 1 →\n    -1 < ξ ∧ ξ < 1 →\n      HasDerivAt (fun t => QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL a t) (-(a - ξ) / (1 - ξ ^ 2)) ξ",
+    "statement_sha256": "e5182a90a40f23376a593bcd329a9b625f8c68918f46b8a72f25fc573357c260"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.hasDerivAt_log_one_add_exp": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Dual potential derivative `∂ψ/∂θ = η = e^θ / (1 + e^θ)`** (Sec. II.B).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem hasDerivAt_log_one_add_exp : ∀ (θ : ℝ), HasDerivAt (fun t => Real.log (1 + Real.exp t)) (Real.exp θ / (1 + Real.exp θ)) θ",
+    "statement_sha256": "2ccd17d62fc637c2516779963908b7a40738f4b7d85127c2bed7b0d0657915f0"
+  },
   "QatlibQuantumMeasurement.Papers.Fujiwara16.hasDerivAt_logit": {
     "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/Logit.lean",
     "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.Logit",
@@ -40694,6 +40994,166 @@
     ],
     "statement": "theorem hasDerivAt_logit : ∀ (ξ : ℝ), -1 < ξ ∧ ξ < 1 → HasDerivAt QatlibQuantumMeasurement.Papers.Fujiwara16.logit (2 / (1 - ξ ^ 2)) ξ",
     "statement_sha256": "84939830ad29c41133ea0429b623aad174f335fd3c9572fbfa33c584164e5307"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.hasDerivAt_negBinaryEntropy": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Dual potential derivative `∂ϕ/∂η = log(η / (1 - η)) = θ`** on `(0, 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem hasDerivAt_negBinaryEntropy : ∀ {η : ℝ}, 0 < η → η < 1 → HasDerivAt (fun t => t * Real.log t + (1 - t) * Real.log (1 - t)) (Real.log (η / (1 - η))) η",
+    "statement_sha256": "586a51ff912ed9bc649de473f7fc18ce5568e01ee5c80a288475cf7d50d27b08"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.lemma3_canonical_divergence_eq_kl": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Lemma 3 (Canonical divergence = KL divergence, Sec. II.B)**:\nFor `a, ξ ∈ (-1, 1)^k`, the dually-flat canonical divergence\n`ψ(θ(ξ)) + ϕ(η(a)) - ∑ θ^i(ξ) η_i(a)` equals the sum of Bernoulli KL divergences\n`∑_i bernKL (a_i) (ξ_i)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem lemma3_canonical_divergence_eq_kl : ∀ {k : ℕ} (a ξ : Fin k → ℝ),\n  (∀ (i : Fin k), -1 < a i ∧ a i < 1) →\n    (∀ (i : Fin k), -1 < ξ i ∧ ξ i < 1) →\n      ((QatlibQuantumMeasurement.Papers.Fujiwara16.potentialPsi fun i =>\n              QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i)) +\n            QatlibQuantumMeasurement.Papers.Fujiwara16.potentialPhi fun i => (1 + a i) / 2) -\n          ∑ i, QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i) * ((1 + a i) / 2) =\n        ∑ i, QatlibQuantumMeasurement.Papers.Fujiwara16.bernKL (a i) (ξ i)",
+    "statement_sha256": "709dbbdee56866582898569cb4354cbc64d81b03a531b23e4faea4a8a88bc6eb"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.lemma4_fisher_metric_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Lemma 4 / Eq. (19) (Fisher information metric in Stokes coordinates)**:\nFor `ξ ∈ (-1, 1)`, the single-coordinate score `∂/∂ξ log p_ξ(b)` is `1 / (1 + ξ)` for `b = true`\nand `-1 / (1 - ξ)` for `b = false`, with zero expectation and exact Fisher information\n`g(ξ) = E_ξ[(∂_ξ log p_ξ)²] = 1 / (1 - ξ²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem lemma4_fisher_metric_eq : ∀ {ξ : ℝ},\n  -1 < ξ ∧ ξ < 1 →\n    HasDerivAt (fun t => Real.log (QatlibQuantumMeasurement.Papers.Fujiwara16.bernProb t true)) (1 / (1 + ξ)) ξ ∧\n      HasDerivAt (fun t => Real.log (QatlibQuantumMeasurement.Papers.Fujiwara16.bernProb t false)) (-(1 / (1 - ξ))) ξ ∧\n        QatlibQuantumMeasurement.Papers.Fujiwara16.bernProb ξ true * (1 / (1 + ξ)) +\n              QatlibQuantumMeasurement.Papers.Fujiwara16.bernProb ξ false * -(1 / (1 - ξ)) =\n            0 ∧\n          QatlibQuantumMeasurement.Papers.Fujiwara16.bernProb ξ true * (1 / (1 + ξ)) ^ 2 +\n              QatlibQuantumMeasurement.Papers.Fujiwara16.bernProb ξ false * (-(1 / (1 - ξ))) ^ 2 =\n            1 / (1 - ξ ^ 2)",
+    "statement_sha256": "002185b32c731de7e80d87766599aaa1b86d290778bd90dde9f6f977ffe2cc71"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.lemma6_dual_theta_nuisance_independence": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Lemma 6 (Nuisance-parameter independence of exponential coordinates, Sec. III)**:\nFor every axis `i ∈ Fin 3`, the log-odds `log(p_{(s,ξ)}(i, +1) / p_{(s,ξ)}(i, -1))` equals\n`logit (ξ i)` independently of the sampling weights `s`, establishing that the fibers `E(ξ)` are\n`∇^{(e)}`-autoparallel.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem lemma6_dual_theta_nuisance_independence : ∀ (s ξ : Fin 3 → ℝ),\n  (∀ (i : Fin 3), 0 < s i) →\n    (∀ (i : Fin 3), -1 < ξ i ∧ ξ i < 1) →\n      ∀ (i : Fin 3),\n        Real.log\n            (QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s ξ (i, true) /\n              QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s ξ (i, false)) =\n          QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i)",
+    "statement_sha256": "7517ccf942c90d1e48a161f8fe5cdcd77c4482439ae71e5e4abf342e20e8b0c3"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.lemma7_randomized_pythagorean": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Lemma 7 (Pythagorean KL decomposition for randomized tomography, Sec. III)**:\n`D(p_{(s_hat, xi_hat)} ‖ p_{(s, ξ)}) = weightedKL s_hat xi_hat ξ + D(s_hat ‖ s) ≥ weightedKL s_hat xi_hat ξ`,\nwith equality if and only if `s = s_hat`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem lemma7_randomized_pythagorean : ∀ (s_hat s xi_hat ξ : Fin 3 → ℝ),\n  (∀ (i : Fin 3), 0 < s_hat i) →\n    (∀ (i : Fin 3), 0 < s i) →\n      ∑ i, s_hat i = 1 →\n        ∑ i, s i = 1 →\n          (∀ (i : Fin 3), -1 < xi_hat i ∧ xi_hat i < 1) →\n            (∀ (i : Fin 3), -1 < ξ i ∧ ξ i < 1) →\n              ∑ ω,\n                    QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s_hat xi_hat ω *\n                      Real.log\n                        (QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s_hat xi_hat ω /\n                          QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s ξ ω) =\n                  QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ +\n                    ∑ i, s_hat i * Real.log (s_hat i / s i) ∧\n                QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ ≤\n                    ∑ ω,\n                      QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s_hat xi_hat ω *\n                        Real.log\n                          (QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s_hat xi_hat ω /\n                            QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s ξ ω) ∧\n                  (∑ ω,\n                        QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s_hat xi_hat ω *\n                          Real.log\n                            (QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s_hat xi_hat ω /\n                              QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s ξ ω) =\n                      QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ ↔\n                    s = s_hat)",
+    "statement_sha256": "ba37e200cf7180b7626a94b5b1ac0cc5c107e757c73faed80bef09ab3748e6fe"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.prodBernProb_eq_exp_family": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Exponential-family factorization (Sec. II.B, Eqs. (6)–(9))**:\n`p_ξ(ω) = exp(∑_i θ^i F_i(ω) - ψ(θ))` with `θ^i = logit(ξ_i)` and `ψ(θ) = ∑_i log(1 + e^{θ^i})`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem prodBernProb_eq_exp_family : ∀ {k : ℕ} (ξ : Fin k → ℝ),\n  (∀ (i : Fin k), -1 < ξ i ∧ ξ i < 1) →\n    ∀ (ω : Fin k → Bool),\n      QatlibQuantumMeasurement.Papers.Fujiwara16.prodBernProb ξ ω =\n        Real.exp\n          ((∑ i, QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i) * if ω i = true then 1 else 0) -\n            QatlibQuantumMeasurement.Papers.Fujiwara16.potentialPsi fun i =>\n              QatlibQuantumMeasurement.Papers.Fujiwara16.logit (ξ i))",
+    "statement_sha256": "2d7e863f3feed15b0a9e821756665e4edb012039fad6594ce501ce02a9ff9fe8"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb_sum_one": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "Normalization of `randTomoProb`: `∑_ω p_{(s, ξ)}(ω) = 1` whenever `∑_i s_i = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem randTomoProb_sum_one : ∀ (s ξ : Fin 3 → ℝ), ∑ i, s i = 1 → ∑ ω, QatlibQuantumMeasurement.Papers.Fujiwara16.randTomoProb s ξ ω = 1",
+    "statement_sha256": "d124b173e545872a73f65a797cc426443b1f63ee20ae4e3a208f39b482e6007b"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.theorem2_bloch_mle_unique_global_minimizer": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Theorems 1 & 2 (Geometric `g`-orthogonal projection and unique global MLE optimality,\nSecs. I–III, Eqs. (2)–(3), (20)–(25))**:\nLet `s_hat : Fin 3 → ℝ` have strictly positive weights and `xi_hat ∈ (-1, 1)³`.\n1. (`g`-orthogonality equivalence): For `ξ* ∈ (-1, 1)³` and `λ > 0`, the KKT equations\n   `ξ* i * (1 - (ξ* i)²) = λ * s_hat i * (xi_hat i - ξ* i)` hold for all `i` if and only if the\n   `∇^{(m)}`-geodesic direction `V_i = xi_hat_i - ξ*_i` is `g̃`-orthogonal at `ξ*` to every tangent\n   vector `X` of the Bloch sphere `S` (`∑_i ξ*_i X_i = 0`) with outward scaling `1 / λ`.\n2. (Unique global optimality on the Bloch ball `B`): If `ξ* ∈ (-1, 1)³` lies on the Bloch sphere\n   (`∑ (ξ* i)² = 1`) and satisfies the KKT system for some `λ > 0`, then for EVERY `ξ ∈ (-1, 1)³`\n   in the Bloch ball (`∑ (ξ i)² ≤ 1`) with `ξ ≠ ξ*`,\n   `weightedKL s_hat xi_hat ξ* < weightedKL s_hat xi_hat ξ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem theorem2_bloch_mle_unique_global_minimizer : ∀ (s_hat xi_hat ξ_star : Fin 3 → ℝ),\n  (∀ (i : Fin 3), 0 < s_hat i) →\n    (∀ (i : Fin 3), -1 < xi_hat i ∧ xi_hat i < 1) →\n      (∀ (i : Fin 3), -1 < ξ_star i ∧ ξ_star i < 1) →\n        ∑ i, ξ_star i ^ 2 = 1 →\n          ∀ {lam : ℝ},\n            0 < lam →\n              (∀ (i : Fin 3), ξ_star i * (1 - ξ_star i ^ 2) = lam * s_hat i * (xi_hat i - ξ_star i)) →\n                (∀ (X : Fin 3 → ℝ),\n                    ∑ i, ξ_star i * X i = 0 → ∑ i, s_hat i / (1 - ξ_star i ^ 2) * (xi_hat i - ξ_star i) * X i = 0) ∧\n                  ∀ (ξ : Fin 3 → ℝ),\n                    (∀ (i : Fin 3), -1 < ξ i ∧ ξ i < 1) →\n                      ∑ i, ξ i ^ 2 ≤ 1 →\n                        ξ ≠ ξ_star →\n                          QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ_star <\n                            QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ",
+    "statement_sha256": "1288b01c826a9a269ca6c9b1b6955433c37756e7b0280245d25f3e64711422f9"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.theorem2_mle_exists_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Unconditional Existence and Uniqueness of the Qubit MLE (Theorems 1 & 2, Secs. I–IV)**:\nFor any positive weights `s_hat : Fin 3 → ℝ` and temporal estimate `xi_hat ∈ (-1, 1)³` with `‖xi_hat‖ > 1`,\nthere exists a **unique** point `ξ* ∈ (-1, 1)³` on the Bloch sphere (`∑ (ξ* i)² = 1`) that\nstrictly globally minimizes `weightedKL s_hat xi_hat ξ` over the entire Bloch ball (`∑ (ξ i)² ≤ 1`),\nand it is given explicitly by `ξ* i = cubicRoot (λ* * s_hat i) (xi_hat i)` for the unique `λ* > 0`\nof Eq. (27).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem theorem2_mle_exists_unique : ∀ (s_hat xi_hat : Fin 3 → ℝ),\n  (∀ (i : Fin 3), 0 < s_hat i) →\n    (∀ (i : Fin 3), -1 < xi_hat i ∧ xi_hat i < 1) →\n      1 < ∑ i, xi_hat i ^ 2 →\n        ∃! ξ_star,\n          (∀ (i : Fin 3), -1 < ξ_star i ∧ ξ_star i < 1) ∧\n            ∑ i, ξ_star i ^ 2 = 1 ∧\n              ∀ (ξ : Fin 3 → ℝ),\n                (∀ (i : Fin 3), -1 < ξ i ∧ ξ i < 1) →\n                  ∑ i, ξ i ^ 2 ≤ 1 →\n                    ξ ≠ ξ_star →\n                      QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ_star <\n                        QatlibQuantumMeasurement.Papers.Fujiwara16.weightedKL s_hat xi_hat ξ",
+    "statement_sha256": "151f1ce093cd0675131f19bbf020a97d8404b60c319e890ec0c90f149008f9d6"
+  },
+  "QatlibQuantumMeasurement.Papers.Fujiwara16.theorem_eq27_exists_unique_lambda": {
+    "file": "QatlibQuantumMeasurement/Papers/Fujiwara16/InformationGeometry.lean",
+    "module": "QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry",
+    "note": "**Existence and uniqueness of `λ* > 0` solving Eq. (27) (Sec. IV, p. 17)**:\nWhenever `s_hat i > 0`, `xi_hat ∈ (-1, 1)³`, and `∑ (xi_hat i)² > 1`, there exists a **unique** `λ* > 0`\nsuch that `∑_i (cubicRoot (λ* * s_hat i) (xi_hat i))² = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "Fujiwara16"
+      }
+    ],
+    "statement": "theorem theorem_eq27_exists_unique_lambda : ∀ (s_hat xi_hat : Fin 3 → ℝ),\n  (∀ (i : Fin 3), 0 < s_hat i) →\n    (∀ (i : Fin 3), -1 < xi_hat i ∧ xi_hat i < 1) →\n      1 < ∑ i, xi_hat i ^ 2 →\n        ∃! lam, 0 < lam ∧ ∑ i, QatlibQuantumMeasurement.Papers.Fujiwara16.cubicRoot (lam * s_hat i) (xi_hat i) ^ 2 = 1",
+    "statement_sha256": "cd12f3b4a34305ceb687cb044f706e7d7494ad1e4d5b2d643e0315de381e3978"
   },
   "QatlibQuantumMeasurement.Papers.GHZUnique25.dicke_orthonormal": {
     "file": "QatlibQuantumMeasurement/Papers/GHZUnique25/GHZMarginals.lean",
@@ -97597,6 +98057,38 @@
     "statement": "theorem youngLabel_card_le : ∀ (n r : ℕ), Nat.card (QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabel n r) ≤ (n + 1) ^ r",
     "statement_sha256": "6d1435865e0bcab800f0c86385c00eafa86fa3404c4ad4e9cd0da537c0577218"
   },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.carmeli_strictlyComplete_iff_kernel_inertia": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Carmeli–Baldwin–Deutsch–Kalev Kernel/Inertia Criterion (BOTH Directions, Sec. II, p. 3)**:\nFor any complex POVM `E` (empty failure set), `E` is rank-`r` strictly complete **if and only if**\nevery nonzero Hermitian matrix `X ∈ Ker(E)` has `n₊(X) ≥ r + 1` and `n₋(X) ≥ r + 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StrictBound16"
+      }
+    ],
+    "statement": "theorem carmeli_strictlyComplete_iff_kernel_inertia : ∀ {d : ℕ} {m : Type u_1} (E : QatlibQuantumMeasurement.Papers.StrictBound16.CPOVMData (Fin d) m) (r : ℕ),\n  QatlibQuantumMeasurement.Papers.StrictBound16.CIsRankRStrictlyComplete E r ↔\n    ∀ (X : Matrix (Fin d) (Fin d) ℂ) (hX : X.IsHermitian),\n      QatlibQuantumMeasurement.Papers.StrictBound16.cInKernel E X →\n        X ≠ 0 →\n          r + 1 ≤ QatlibQuantumMeasurement.Papers.StrictBound16.nPos hX ∧\n            r + 1 ≤ QatlibQuantumMeasurement.Papers.StrictBound16.nNeg hX",
+    "statement_sha256": "dcd4bb18399351ab92e92a79944444f36e42c928e5a15526bc02eb921b45c5b8"
+  },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.corollary2_repaired_robustness": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Repaired Corollary 2 & Lemma 3 (Robustness under empty failure set, Sec. III Eqs. (6)–(7), App. A)**:\nIf `E` is rank-`r` strictly complete with **empty failure set** (`CIsRankRStrictlyComplete E r`, `d ≥ 1`),\nthen there exists a POVM-only constant `C_E > 0` such that for EVERY `ε ≥ 0`, EVERY `ρ₀ ≥ 0` with\n`ρ₀.rank ≤ r`, EVERY `σ ≥ 0`, EVERY noisy vector `f` with `‖f - M_E[ρ₀]‖₂ ≤ ε` and\n`‖f - M_E[σ]‖₂ ≤ ε`, and EVERY `X̂ ≥ 0` satisfying `‖M_E[X̂] - f‖₂ ≤ ε` (which holds for every\nsolution of Eq. (6) AND every least-squares minimizer of Eq. (7) since `‖M_E[X̂] - f‖₂ ≤ ‖M_E[ρ₀] - f‖₂ ≤ ε`):\n1. `‖X̂ - ρ₀‖_F ≤ C_E * ε`, and\n2. `‖X̂ - σ‖_F ≤ 2 * C_E * ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StrictBound16"
+      }
+    ],
+    "statement": "theorem corollary2_repaired_robustness : ∀ {d : ℕ} {m : Type u_1} [inst : Fintype m],\n  1 ≤ d →\n    ∀ (E : QatlibQuantumMeasurement.Papers.StrictBound16.CPOVMData (Fin d) m) (r : ℕ),\n      QatlibQuantumMeasurement.Papers.StrictBound16.CIsRankRStrictlyComplete E r →\n        ∃ CE,\n          0 < CE ∧\n            ∀ (ε : ℝ) (ρ₀ σ Xhat : Matrix (Fin d) (Fin d) ℂ) (f : m → ℝ),\n              ρ₀.PosSemidef →\n                ρ₀.rank ≤ r →\n                  σ.PosSemidef →\n                    Xhat.PosSemidef →\n                      (QatlibQuantumMeasurement.Papers.StrictBound16.vecNorm fun μ =>\n                            f μ - QatlibQuantumMeasurement.Papers.StrictBound16.cMeasurementMap E ρ₀ μ) ≤\n                          ε →\n                        (QatlibQuantumMeasurement.Papers.StrictBound16.vecNorm fun μ =>\n                              f μ - QatlibQuantumMeasurement.Papers.StrictBound16.cMeasurementMap E σ μ) ≤\n                            ε →\n                          (QatlibQuantumMeasurement.Papers.StrictBound16.vecNorm fun μ =>\n                                QatlibQuantumMeasurement.Papers.StrictBound16.cMeasurementMap E Xhat μ - f μ) ≤\n                              ε →\n                            QatlibQuantumMeasurement.Papers.StrictBound16.cFrobNorm (Xhat - ρ₀) ≤ CE * ε ∧\n                              QatlibQuantumMeasurement.Papers.StrictBound16.cFrobNorm (Xhat - σ) ≤ 2 * CE * ε",
+    "statement_sha256": "7385b4ef93dea67807ecf4d7469ad162df952de67020111609a07aad0cb937d8"
+  },
   "QatlibQuantumMeasurement.Papers.StrictBound16.eq_of_mem_kernel_of_psd_split": {
     "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictKernel.lean",
     "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
@@ -97628,6 +98120,147 @@
     ],
     "statement": "theorem eq_of_strictlyComplete : ∀ {d : Type u_1} {m : Type u_2} [inst : Fintype d] (E : QatlibQuantumMeasurement.Papers.StrictBound16.POVMData d m)\n  (r : ℕ),\n  QatlibQuantumMeasurement.Papers.StrictBound16.IsRankRStrictlyComplete E r →\n    ∀ {ρ X : Matrix d d ℝ},\n      QatlibQuantumMeasurement.Papers.StrictBound16.IsPSD ρ →\n        QatlibQuantumMeasurement.Papers.StrictBound16.IsPSD X →\n          QatlibQuantumMeasurement.Papers.StrictBound16.matRank ρ ≤ r →\n            QatlibQuantumMeasurement.Papers.StrictBound16.measurementMap E ρ =\n                QatlibQuantumMeasurement.Papers.StrictBound16.measurementMap E X →\n              X = ρ",
     "statement_sha256": "ff9d73e3403ff8a85853fab9a5480d00a5705dd8c5426e88c8bcb3b9a8ae97bc"
+  },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.erratum_e001_corollary2_lemma3_counterexample": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Erratum `e001` (PDF p. 4 Corollary 2 & pp. 9–10 Appendix A Lemma 3)**:\nDefinition 2 permits a nonempty measure-zero failure set, and the paper applies Corollary 2 and\nLemma 3 to rank-`r` strictly-complete EP-POVMs with nonempty failure sets.\nFor the explicit `d = 3` rank-1 strictly-complete Flammia EP-POVM `E = flammia3POVM` (which IS a\nvalid POVM and IS rank-1 strictly complete for EVERY rank-1 PSD matrix outside the failure set\n`ρ_{0,0} = 0`): for EVERY purported POVM-only constant `C_E > 0`, there exist a rank-1 density\nmatrix `ρ₀` with `(ρ₀ 0 0).re > 0` (strictly OUTSIDE the failure set!), a PSD density matrix `X`,\nand `ε > 0` with `f = M_E[X]` such that `‖f - M_E[ρ₀]‖₂ ≤ ε` and `‖M_E[X] - f‖₂ = 0 ≤ ε`\n(so `X` is an exact global minimizer of Eq. (7) and feasible for Eq. (6)), YET\n`‖X - ρ₀‖_F > C_E * ε`. This refutes Lemma 3 and Corollary 2 whenever the failure set is nonempty.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StrictBound16",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_corollary2_lemma3_counterexample : ∃ E,\n  QatlibQuantumMeasurement.Papers.StrictBound16.CIsPOVM E ∧\n    (∀ (ρ X : Matrix (Fin 3) (Fin 3) ℂ),\n        ρ.PosSemidef →\n          X.PosSemidef →\n            ρ.rank ≤ 1 →\n              0 < (ρ 0 0).re →\n                QatlibQuantumMeasurement.Papers.StrictBound16.cMeasurementMap E ρ =\n                    QatlibQuantumMeasurement.Papers.StrictBound16.cMeasurementMap E X →\n                  ρ = X) ∧\n      ∀ (CE : ℝ),\n        0 < CE →\n          ∃ ρ₀ X ε,\n            ρ₀.PosSemidef ∧\n              ρ₀.trace = 1 ∧\n                ρ₀.rank ≤ 1 ∧\n                  0 < (ρ₀ 0 0).re ∧\n                    X.PosSemidef ∧\n                      X.trace = 1 ∧\n                        0 < ε ∧\n                          (QatlibQuantumMeasurement.Papers.StrictBound16.vecNorm fun μ =>\n                                QatlibQuantumMeasurement.Papers.StrictBound16.cMeasurementMap E X μ -\n                                  QatlibQuantumMeasurement.Papers.StrictBound16.cMeasurementMap E ρ₀ μ) ≤\n                              ε ∧\n                            CE * ε < QatlibQuantumMeasurement.Papers.StrictBound16.cFrobNorm (X - ρ₀)",
+    "statement_sha256": "2ebe91693d85953a65fe0c3c830be164f7ea3db78fc5c6a22a56e216d4afa248"
+  },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.erratum_e002_appendixB1_index_and_count_errors": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Erratum `e002` (PDF p. 10, Appendix B.1 Eqs. (B1) & (B3))**:\n1. Eq. (B1) sums `k = 0..r` (instead of `0..r - 1`) and `n = 1..d - 1` (instead of `k + 1..d - 1`),\n   producing `(r + 1) * (2 * d - 1) + 1` elements instead of `(2 * d - r) * r + 1` for all `1 ≤ r ≤ d`.\n2. The text preceding Eq. (B3) describes `k = 0, …, r - 1` as a \"series of `r - 1` POVMs\"\n   (whereas `Fintype.card (Fin r) = r`, giving `0` when `r = 1`), and Eq. (B3) again sums `n = 1..d - 1`,\n   giving `2 * d` elements instead of `2 * (d - k)` for every `k ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StrictBound16",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_appendixB1_index_and_count_errors : ∀ (d r k : ℕ),\n  1 ≤ r →\n    r ≤ d →\n      1 ≤ k →\n        k < d →\n          (r + 1) * (2 * d - 1) + 1 ≠ (2 * d - r) * r + 1 ∧\n            Fintype.card (Fin r) ≠ r - 1 ∧ 1 + 2 * (d - 1) + 1 ≠ 2 * (d - k)",
+    "statement_sha256": "c4af9ed6ea9c0b873bb0d05ad86a81b6a821d8f8c9ae021c7360e7f5591ae078"
+  },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.erratum_e003_appendixB2_algorithm1_errors": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Erratum `e003` (PDF pp. 11–12, Appendix B.2 Eqs. (B6)–(B8) & Algorithm 1)**:\n1. Eq. (B6) indexes `i = 0, …, d - 2` for `M_i` containing `ρ_{i+2, i+2}`, which is out of bounds\n   (`(d - 2) + 2 = d ∉ {0, …, d - 1}`), and Eq. (B7) indexes `i = 0, …, d - r - 1` for `M_i`\n   containing `ρ_{i+r+1, i+r+1}`, which is out of bounds (`(d - r - 1) + r + 1 = d`).\n2. Eq. (B8) prints `A_i` with diagonal endpoints `i + 1` and `i + r` but off-diagonal row index `i ≠ i + 1`,\n   not a principal submatrix.\n3. p. 11 claims Algorithm 1 \"produces unique bases for `r ≤ d / 2`\", which fails at `r = d / 2`\n   (for every `d = 2 ^ m`, `m ≥ 1`): at `k = d / 2`, the `k`-th diagonal and `(d - k)`-th diagonal\n   coincide (`k = d - k`), so the two half-vectors `v⃗^(1)(d/2)` and `v⃗^(2)(d/2)` contain the\n   exact same index pairs `{(j, j + d/2) : j < d/2}`, generating duplicate bases.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StrictBound16",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e003_appendixB2_algorithm1_errors : ∀ (d r m : ℕ),\n  2 ≤ d →\n    r + 1 ≤ d →\n      1 ≤ m →\n        d - 2 + 2 = d ∧\n          d - r - 1 + r + 1 = d ∧\n            (∀ (i : ℕ), i ≠ i + 1) ∧\n              have D := 2 ^ m;\n              have k := D / 2;\n              k = D - k ∧ ∀ j < k, (j + k) % D = j + k ∧ (j + k + k) % D = j",
+    "statement_sha256": "77a82568f8b91a518fdc60c01411c27727390ed82d6cbf49fa5b89ceed2fef73"
+  },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.flammia_rank_r_element_count": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Repaired Rank-`r` Flammia EP-POVM Element Counts (Appendix B.1, repaired Eqs. (B1) & (B3))**:\nFor `1 ≤ r ≤ d`:\n1. Summing over `k ∈ {0, …, r - 1}` and `n ∈ {k + 1, …, d - 1}` gives `r` diagonal elements `E_k`,\n   `2 * ∑_{k=0}^{r-1} (d - 1 - k)` off-diagonal elements `E_{k,n}^±`, and `1` normalization element\n   `E_norm`, totaling exactly `(2 * d - r) * r + 1` POVM elements.\n2. In the nested form (repaired Eq. (B3)), there are `r` POVMs (`k = 0, …, r - 1`), and the `k`-th\n   POVM has `1 + 2 * (d - 1 - k) + 1 = 2 * (d - k)` elements.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StrictBound16"
+      }
+    ],
+    "statement": "theorem flammia_rank_r_element_count : ∀ (d r : ℕ),\n  r ≤ d →\n    r + 2 * ∑ k ∈ Finset.range r, (d - 1 - k) + 1 = (2 * d - r) * r + 1 ∧ ∀ k < r, 1 + 2 * (d - 1 - k) + 1 = 2 * (d - k)",
+    "statement_sha256": "6e87ccb479c2c5c6ba094e8d8f2f06fcbfaf87e215221bc10e7216180165f06c"
+  },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.goyeneche_algorithm1_valid_pairing": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Goyeneche Algorithm 1 Alternating `2^Z` Perfect-Matching Decomposition (App. B.2, `r < d / 2`)**:\nFor any power-of-two dimension `d = 2 ^ m` (`m ≥ 2`) and any diagonal shift `1 ≤ k < d / 2`,\nlet `Z = k.factorization 2` and `ℓ = 2 ^ Z`. Then partitioning `Fin d` into\n`S₁ = {i : (i.val / ℓ) % 2 = 0}` and `S₂ = {i : (i.val / ℓ) % 2 = 1}` has the property that\nthe modular shift `i ↦ (i + k) mod d` flips the parity `(i / ℓ) % 2` on EVERY `i ∈ Fin d`!\nConsequently, the pairs `{(i, (i + k) mod d) : i ∈ S₁}` and `{(i, (i + k) mod d) : i ∈ S₂}`\neach partition `Fin d` into `d / 2` pairwise-disjoint 2-element blocks, and are strictly\ndistinct from each other (`k ≠ d - k`), yielding `4 r + 1` distinct orthonormal bases for all `r < d / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StrictBound16"
+      }
+    ],
+    "statement": "theorem goyeneche_algorithm1_valid_pairing : ∀ (m k : ℕ),\n  2 ≤ m →\n    1 ≤ k →\n      k < 2 ^ m / 2 →\n        have d := 2 ^ m;\n        have Z := k.factorization 2;\n        have ℓ := 2 ^ Z;\n        ℓ ∣ k ∧ Odd (k / ℓ) ∧ 2 * ℓ ∣ d ∧ (∀ i < d, (i + k) % d / ℓ % 2 ≠ i / ℓ % 2) ∧ k ≠ d - k",
+    "statement_sha256": "b4d69007de06ed29b7edcbcb302b8b04a69ad9171456633b5a06d158968b4738"
+  },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.goyeneche_offdiag_recovery": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Goyeneche Off-Diagonal Recovery Identity (Sec. IV.A Eq. (9) & App. B.2)**:\nFor any Hermitian matrix `ρ` and distinct basis indices `j, k`, measuring the four projectors\n`|x±⟩ = (|j⟩ ± |k⟩) / √2` and `|y±⟩ = (|j⟩ ± i |k⟩) / √2` recovers the exact complex entry\n`ρ j k = (1 / 2) * ((p⁺ - p⁻) - i (p⁺ⁱ - p⁻ⁱ))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StrictBound16"
+      }
+    ],
+    "statement": "theorem goyeneche_offdiag_recovery : ∀ {d : ℕ} {ρ : Matrix (Fin d) (Fin d) ℂ},\n  ρ.IsHermitian →\n    ∀ {j k : Fin d},\n      j ≠ k →\n        have xP := fun a => if a = j then 1 / ↑√2 else if a = k then 1 / ↑√2 else 0;\n        have xM := fun a => if a = j then 1 / ↑√2 else if a = k then -(1 / ↑√2) else 0;\n        have yP := fun a => if a = j then 1 / ↑√2 else if a = k then Complex.I / ↑√2 else 0;\n        have yM := fun a => if a = j then 1 / ↑√2 else if a = k then -(Complex.I / ↑√2) else 0;\n        have pP := star xP ⬝ᵥ ρ.mulVec xP;\n        have pM := star xM ⬝ᵥ ρ.mulVec xM;\n        have pPi := star yP ⬝ᵥ ρ.mulVec yP;\n        have pMi := star yM ⬝ᵥ ρ.mulVec yM;\n        1 / 2 * (pP - pM - Complex.I * (pPi - pMi)) = ρ j k",
+    "statement_sha256": "e039c61add634dc3560450a6ba4c3738d7643c1773a61da05e4b66abd7e240d6"
+  },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.haynsworth_congruence": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Haynsworth Block Congruence Identity (Sec. IV.A, Eqs. (10)–(12))**:\nWhen `A` is Hermitian and invertible (`IsUnit A.det`), the unit lower-triangular congruence\n`L = [[I, 0], [-B A⁻¹, I]]` block-diagonalizes `[[A, Bᴴ], [B, C]]` into `[[A, 0], [0, C - B A⁻¹ Bᴴ]]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StrictBound16"
+      }
+    ],
+    "statement": "theorem haynsworth_congruence : ∀ {r : Type u_1} {s : Type u_2} [inst : Fintype r] [inst_1 : DecidableEq r] [inst_2 : Fintype s]\n  [inst_3 : DecidableEq s] {A : Matrix r r ℂ},\n  A.IsHermitian →\n    IsUnit A.det →\n      ∀ (B : Matrix s r ℂ) (C : Matrix s s ℂ),\n        have L := Matrix.fromBlocks 1 0 (-(B * A⁻¹)) 1;\n        L * QatlibQuantumMeasurement.Papers.StrictBound16.blockMat A B C * L.conjTranspose =\n          Matrix.fromBlocks A 0 0 (QatlibQuantumMeasurement.Papers.StrictBound16.cSchurComplement A B C)",
+    "statement_sha256": "7b8ea85eb901e3bcfd65583939a929301c1dcef47a56b0d9cc6da39147a1918a"
+  },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.haynsworth_rank_additivity": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Haynsworth Rank Additivity (Eq. (13) of Sec. IV.A)**:\nFor any block matrix `M = [[A, Bᴴ], [B, C]]` with Hermitian invertible `A`,\n`Rank(M) = Rank(A) + Rank(M / A)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StrictBound16"
+      }
+    ],
+    "statement": "theorem haynsworth_rank_additivity : ∀ {r : Type u_1} {s : Type u_2} [inst : Fintype r] [inst_1 : DecidableEq r] [inst_2 : Fintype s] [DecidableEq s]\n  {A : Matrix r r ℂ},\n  A.IsHermitian →\n    IsUnit A.det →\n      ∀ (B : Matrix s r ℂ) (C : Matrix s s ℂ),\n        (QatlibQuantumMeasurement.Papers.StrictBound16.blockMat A B C).rank =\n          A.rank + (QatlibQuantumMeasurement.Papers.StrictBound16.cSchurComplement A B C).rank",
+    "statement_sha256": "64c03c1fb5d0cbe81cd1ffaccf3ad3a1a0b6d0336c4f9249463fbf48ea9aa609"
+  },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.hermitian_pos_neg_split": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Spectral positive/negative split of a complex Hermitian matrix**:\nEvery Hermitian matrix `X` splits as `X = X₊ - X₋` with `X₊ ≥ 0`, `X₋ ≥ 0`,\n`X₊.rank = nPos hX`, and `X₋.rank = nNeg hX`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StrictBound16"
+      }
+    ],
+    "statement": "theorem hermitian_pos_neg_split : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {X : Matrix d d ℂ} (hX : X.IsHermitian),\n  ∃ Xpos Xneg,\n    Xpos.PosSemidef ∧\n      Xneg.PosSemidef ∧\n        X = Xpos - Xneg ∧\n          Xpos.rank = QatlibQuantumMeasurement.Papers.StrictBound16.nPos hX ∧\n            Xneg.rank = QatlibQuantumMeasurement.Papers.StrictBound16.nNeg hX",
+    "statement_sha256": "6ed5febe4092f05b7b15b269ee0d28751c39f0d1ae543709c7bd6225ac34f72b"
   },
   "QatlibQuantumMeasurement.Papers.StrictBound16.inKernel_sub_of_measurementMap_eq": {
     "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictKernel.lean",
@@ -97677,6 +98310,22 @@
     "statement": "theorem measurementMap_sub : ∀ {d : Type u_1} {m : Type u_2} [inst : Fintype d] (E : QatlibQuantumMeasurement.Papers.StrictBound16.POVMData d m)\n  (X Y : Matrix d d ℝ),\n  QatlibQuantumMeasurement.Papers.StrictBound16.measurementMap E (X - Y) =\n    QatlibQuantumMeasurement.Papers.StrictBound16.measurementMap E X -\n      QatlibQuantumMeasurement.Papers.StrictBound16.measurementMap E Y",
     "statement_sha256": "6198daea7d13acfcc7d10d87b6289435c0f45f3e7656b946e2dad2e085726f3d"
   },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.proposition1_ep_povm_strict_completion": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Proposition 1 (Sec. IV.A, p. 7)**:\nSuppose a PSD matrix `ρ = [[A, Bᴴ], [B, C]]` has positive-definite leading `r × r` block `A`\nand vanishing Schur complement `ρ / A = C - B A⁻¹ Bᴴ = 0` (so `ρ` has rank `r`).\nIf another PSD matrix `σ = [[A, Bᴴ], [B, C + V]]` agrees with `ρ` on `A`, `B`, AND on all\ndiagonal entries (so `V.trace = 0`), then `V = 0`, hence `σ = ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StrictBound16"
+      }
+    ],
+    "statement": "theorem proposition1_ep_povm_strict_completion : ∀ {r : Type u_1} {s : Type u_2} [inst : Fintype r] [inst_1 : DecidableEq r] [inst_2 : Fintype s] [DecidableEq s]\n  {A : Matrix r r ℂ},\n  A.PosDef →\n    ∀ (B : Matrix s r ℂ) (C V : Matrix s s ℂ),\n      QatlibQuantumMeasurement.Papers.StrictBound16.cSchurComplement A B C = 0 →\n        (QatlibQuantumMeasurement.Papers.StrictBound16.blockMat A B (C + V)).PosSemidef →\n          V.trace = 0 →\n            V = 0 ∧\n              QatlibQuantumMeasurement.Papers.StrictBound16.blockMat A B (C + V) =\n                QatlibQuantumMeasurement.Papers.StrictBound16.blockMat A B C",
+    "statement_sha256": "272edc80a242222718b5572dbd092424f51617651e3348b4e9b2c9f36274ff47"
+  },
   "QatlibQuantumMeasurement.Papers.StrictBound16.quad_sub": {
     "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictKernel.lean",
     "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
@@ -97709,6 +98358,22 @@
     "statement": "theorem schurComplement_add_block : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (A B C V : Matrix d d ℝ),\n  QatlibQuantumMeasurement.Papers.StrictBound16.schurComplement A B (C + V) =\n    QatlibQuantumMeasurement.Papers.StrictBound16.schurComplement A B C + V",
     "statement_sha256": "6dc28447fee539fd76dceb168bc65b55128ecc21583a9ed561343939848890d8"
   },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.schur_posSemidef_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Schur Complement PSD Equivalence (Sec. IV.A)**:\nWhen `A` is positive definite (`A > 0`), `[[A, Bᴴ], [B, C]] ≥ 0` if and only if `C - B A⁻¹ Bᴴ ≥ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StrictBound16"
+      }
+    ],
+    "statement": "theorem schur_posSemidef_iff : ∀ {r : Type u_1} {s : Type u_2} [inst : Fintype r] [inst_1 : DecidableEq r] [Fintype s] [DecidableEq s]\n  {A : Matrix r r ℂ},\n  A.PosDef →\n    ∀ (B : Matrix s r ℂ) (C : Matrix s s ℂ),\n      (QatlibQuantumMeasurement.Papers.StrictBound16.blockMat A B C).PosSemidef ↔\n        (QatlibQuantumMeasurement.Papers.StrictBound16.cSchurComplement A B C).PosSemidef",
+    "statement_sha256": "c1996a144835bd1340cf06ddcfbc47002bb275e3e8bb31ac858caf26ec96d004"
+  },
   "QatlibQuantumMeasurement.Papers.StrictBound16.strictlyComplete_implies_complete": {
     "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictKernel.lean",
     "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel",
@@ -97724,6 +98389,22 @@
     ],
     "statement": "theorem strictlyComplete_implies_complete : ∀ {d : Type u_1} {m : Type u_2} [inst : Fintype d] (E : QatlibQuantumMeasurement.Papers.StrictBound16.POVMData d m)\n  (r : ℕ),\n  QatlibQuantumMeasurement.Papers.StrictBound16.IsRankRStrictlyComplete E r →\n    QatlibQuantumMeasurement.Papers.StrictBound16.IsRankRComplete E r",
     "statement_sha256": "3f6b865fbe4acd06b8c1d3c3d53fc43c1438358159d19a1627d4ccd7ba590445"
+  },
+  "QatlibQuantumMeasurement.Papers.StrictBound16.strictlyComplete_implies_strictKernelProperty": {
+    "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictCompleteness.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness",
+    "note": "**Real Symmetric Necessity Half (Converse of `strictlyComplete_of_strictKernelProperty`, Sec. II)**:\nIf a real POVM `E` is rank-`r` strictly complete in the sense of `StrictKernel.lean`, then every\nnonzero symmetric `X ∈ Ker(E)` has both `HasNegDefSubspace X (r + 1)` and `HasPosDefSubspace X (r + 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StrictBound16"
+      }
+    ],
+    "statement": "theorem strictlyComplete_implies_strictKernelProperty : ∀ {d : ℕ} {m : Type u_1} (E : QatlibQuantumMeasurement.Papers.StrictBound16.POVMData (Fin d) m) (r : ℕ),\n  QatlibQuantumMeasurement.Papers.StrictBound16.IsRankRStrictlyComplete E r →\n    QatlibQuantumMeasurement.Papers.StrictBound16.HasStrictKernelProperty E r",
+    "statement_sha256": "4e0e7d612d7b10cb162f8493be2ba75940f97ce9490769dc03c44b72558397d5"
   },
   "QatlibQuantumMeasurement.Papers.StrictBound16.strictlyComplete_mono": {
     "file": "QatlibQuantumMeasurement/Papers/StrictBound16/StrictKernel.lean",

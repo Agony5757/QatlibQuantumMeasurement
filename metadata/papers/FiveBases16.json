@@ -28,10 +28,18 @@
     },
     {
       "id": "c002",
-      "locator": "Theorem 1 polynomial interpolation proof (Eqs. 1–2) and explicit five-basis unitary construction",
-      "statement": "Verification that the explicit Fourier-shifted bases B_1..B_4 satisfy StatisticsSeparate via polynomial root-counting/interpolation and noise-robust reconstruction stability.",
+      "locator": "Theorem 1 polynomial interpolation proof (Eqs. 1–2), explicit Chebyshev five-basis construction, and Theorems 2–4 stability & recovery (pp. 2–3, Eqs. 3–4)",
+      "statement": "Unconditional proof of Theorem 1 via orthogonal-polynomial interpolation and backward block induction for explicit Chebyshev U_n five orthonormal bases (d ≥ 2), together with Theorem 2 perturbation stability (under the repaired compact cone K = {X ∈ H(d)₁ : λ₂(X) ≤ 0}) and Theorems 3–4 noise-robust recovery bounds ‖Y - σ‖_F ≤ (2 / c_Q) ε.",
       "aspects": [
         "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Sec. II, Theorem 1 (five orthonormal bases / 5d total POVM outcomes)",
+      "statement": "The explicit Chebyshev five-basis scheme uses exactly 5 orthonormal bases with 5d total outcomes in arbitrary dimension d ≥ 2 to determine every pure state among all states.",
+      "aspects": [
+        "resource"
       ]
     }
   ],
@@ -41,198 +49,371 @@
       "claims": [
         "c001"
       ],
-      "note": "The complex conjugate of `z`, written out entrywise. -/ public def cconj (z : ℂ) : ℂ := ⟨z.re, -z.im⟩ @[simp] private theorem cconj_re (z : ℂ) : (cconj z).re = z.re := rfl @[simp] private theorem cconj_im (z : ℂ) : (cconj z).im = -z.im := rfl @[simp] private theorem cconj_zero : cconj (0 : ℂ) = 0 := by apply Complex.ext <;> simp [cconj] @[simp] private theorem cconj_one : cconj (1 : ℂ) = 1 := by apply Complex.ext <;> simp [cconj] @[simp] private theorem cconj_cconj (z : ℂ) : cconj (cconj z) = z := by apply Complex.ext <;> simp [cconj] private theorem cconj_mul (z w : ℂ) : cconj (z * w) = cconj z * cconj w := by apply Complex.ext · simp [cconj, Complex.mul_re] · simp [cconj, Complex.mul_im]; ring private theorem cconj_sub (z w : ℂ) : cconj (z - w) = cconj z - cconj w := by apply Complex.ext · simp [cconj] · simp [cconj]; ring @[simp] private theorem csub_re (z w : ℂ) : (z - w).re = z.re - w.re := rfl /-- `re` as an additive homomorphism, used to push real parts through sums. -/ private def reHom : ℂ →+ ℝ where toFun := Complex.re map_zero' := rfl map_add' := fun _ _ => rfl /-- `im` as an additive homomorphism, used to push imaginary parts through sums. -/ private def imHom : ℂ →+ ℝ where toFun := Complex.im map_zero' := rfl map_add' := fun _ _ => rfl @[simp] private theorem sum_re {ι : Type*} [Fintype ι] (f : ι → ℂ) : (∑ i, f i).re = ∑ i, (f i).re := map_sum reHom f Finset.univ @[simp] private theorem sum_im {ι : Type*} [Fintype ι] (f : ι → ℂ) : (∑ i, f i).im = ∑ i, (f i).im := map_sum imHom f Finset.univ private theorem cconj_sum {ι : Type*} [Fintype ι] (f : ι → ℂ) : cconj (∑ i, f i) = ∑ i, cconj (f i) := by apply Complex.ext · simp [cconj] · simp [cconj, Finset.sum_neg_distrib] /-- The squared modulus of a complex number. -/ public def nsq (z : ℂ) : ℝ := z.re ^ 2 + z.im ^ 2 private theorem nsq_nonneg (z : ℂ) : 0 ≤ nsq z := by have h1 : 0 ≤ z.re ^ 2 := sq_nonneg z.re have h2 : 0 ≤ z.im ^ 2 := sq_nonneg z.im simp only [nsq] linarith private theorem mul_cconj_re (z : ℂ) : (z * cconj z).re = nsq z := by simp only [nsq, cconj, Complex.mul_re] ring private theorem mul_cconj_im (z : ℂ) : (z * cconj z).im = 0 := by simp only [cconj, Complex.mul_im] ring /-! ## Hermitian matrices, quadratic forms and states -/ /-- A matrix is Hermitian when it equals its conjugate transpose. -/ public def IsHermitian (A : Matrix (Fin d) (Fin d) ℂ) : Prop := ∀ i j : Fin d, A j i = cconj (A i j) /-- The Hermitian quadratic form `x ↦ Re(x* A x)`, written as a sum of real parts. -/ public def qform (A : Matrix (Fin d) (Fin d) ℂ) (x : Fin d → ℂ) : ℝ := ∑ i : Fin d, ∑ j : Fin d, (cconj (x i) * A i j * x j).re /-- Positive semidefiniteness: Hermitian with nonnegative quadratic form. -/ public def IsPosSemidef (A : Matrix (Fin d) (Fin d) ℂ) : Prop := IsHermitian A ∧ ∀ x : Fin d → ℂ, 0 ≤ qform A x /-- The trace of a matrix. -/ public def matTrace (A : Matrix (Fin d) (Fin d) ℂ) : ℂ := ∑ i : Fin d, A i i /-- A density matrix: positive semidefinite with unit trace. -/ public def IsDensityMatrix (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop := IsPosSemidef ρ ∧ matTrace ρ = 1 /-- A unit vector, expressed through the squared moduli of its coordinates. -/ public def IsUnitVector (ψ : Fin d → ℂ) : Prop := ∑ i : Fin d, nsq (ψ i) = 1 /-- The rank-one pure state `|ψ⟩⟨ψ|`. -/ public def pureState (ψ : Fin d → ℂ) : Matrix (Fin d) (Fin d) ℂ := fun i j => ψ i * cconj (ψ j) /-- The Hermitian inner product `⟨φ, ψ⟩` (conjugate-linear in the first entry). -/ public def vdot (φ ψ : Fin d → ℂ) : ℂ := ∑ i : Fin d, cconj (φ i) * ψ i /-- The `j`-th vector of the computational basis. -/ public def stdBasis (j : Fin d) : Fin d → ℂ := fun i => if i = j then 1 else 0 private theorem IsHermitian.sub {A B : Matrix (Fin d) (Fin d) ℂ} (hA : IsHermitian A) (hB : IsHermitian B) : IsHermitian (A - B) := by intro i j show A j i - B j i = cconj (A i j - B i j) rw [cconj_sub, hA i j, hB i j] private theorem IsHermitian.diag_im_eq_zero {A : Matrix (Fin d) (Fin d) ℂ} (hA : IsHermitian A) (k : Fin d) : (A k k).im = 0 := by have h := hA k k have h' := congrArg Complex.im h simp only [cconj_im] at h' linarith private theorem IsHermitian.ext_of_diag_re {A B : Matrix (Fin d) (Fin d) ℂ} (hA : IsHermitian A) (hB : IsHermitian B) (h : ∀ k : Fin d, (A k k).re = (B k k).re) : ∀ k : Fin d, A k k = B k k := by intro k apply Complex.ext · exact h k · rw [IsHermitian.diag_im_eq_zero hA k, IsHermitian.diag_im_eq_zero hB k] /-- The Born rule for the computational basis `B₀ = {e₀, …, e_{d−1}}`: the statistics of the `j`-th basis vector are `Re A_{jj}`, so that `B₀` recovers the diagonal entries `ρ_{kk}` (first step of the proof of Theorem 1 of 1604.02970v1)."
+      "note": "Born rule for computational basis B_0: diagonal recovery Re(A_{jj})."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.qform_pureState",
       "claims": [
         "c001"
       ],
-      "note": "Born rule for the rank-one state `|ψ⟩⟨ψ|`: the probability of the outcome `v` is `|⟨v|ψ⟩|²`, the identity `⟨v_j^ℓ|ψ⟩² = ⟨v_j^ℓ|% v_j^ℓ⟩` used throughout the proof of Theorem 1 of 1604.02970v1."
+      "note": "Born rule for rank-one pure state |ψ⟩⟨ψ|: qform(|ψ⟩⟨ψ|, v) = |⟨v|ψ⟩|²."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pureState_hermitian",
       "claims": [
         "c001"
       ],
-      "note": "`|ψ⟩⟨ψ|` is Hermitian, as required for the pure state `σ = |ψ⟩⟨ψ|` of Theorem 1 of 1604.02970v1."
+      "note": "Pure state |ψ⟩⟨ψ| is Hermitian."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pureState_posSemidef",
       "claims": [
         "c001"
       ],
-      "note": "`|ψ⟩⟨ψ|` is positive semidefinite (Theorem 1 of 1604.02970v1, where `%` is an arbitrary state and `σ = |ψ⟩⟨ψ|` is a pure state)."
+      "note": "Pure state |ψ⟩⟨ψ| is positive semidefinite."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pureState_trace",
       "claims": [
         "c001"
       ],
-      "note": "A unit vector defines a trace-one rank-one operator (in Theorem 1 of 1604.02970v1 the vector `|ψ⟩` is normalized, hence `tr |ψ⟩⟨ψ| = 1`)."
+      "note": "Normalized vector yields unit-trace pure state Tr(|ψ⟩⟨ψ|) = 1."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pureState_isDensityMatrix",
       "claims": [
         "c001"
       ],
-      "note": "Every unit vector defines a density matrix `|ψ⟩⟨ψ|` (the pure states whose tomography is studied in Theorem 1 of 1604.02970v1)."
+      "note": "Normalized vector yields a valid density matrix |ψ⟩⟨ψ|."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.qform_sub",
       "claims": [
         "c001"
       ],
-      "note": "Linearity of the quadratic form in the matrix variable; this is the algebraic content of the linearity of `X ↦ M_Q(X)` used in the proof of Proposition 1 (Supplemental Material, p. 6) of 1604.02970v1."
+      "note": "Linearity of quadratic form under matrix subtraction."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.basisStat_sub",
       "claims": [
         "c001"
       ],
-      "note": "The outcome statistics of the orthonormal basis whose `j`-th vector is the `j`-th column of `U`, measured on the matrix `ρ`. -/ public def basisStat (U : Matrix (Fin d) (Fin d) ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ) (j : Fin d) : ℝ := qform ρ (fun i => U i j) /-- Additivity of basis statistics in the state variable, used in the proof of Theorem 1 of 1604.02970v1 to compare `%` with `|ψ⟩⟨ψ|`."
+      "note": "Additivity of basis statistics under matrix subtraction."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.basisStat_of_identity",
       "claims": [
         "c001"
       ],
-      "note": "Diagonal recovery from the computational basis `B₀`: if `U` is the identity matrix, the statistics of `U` on `A` are the diagonal entries `A_{kk}` (first step of the proof of Theorem 1 of 1604.02970v1)."
+      "note": "Computational basis B_0 recovers diagonal entries of a Hermitian matrix."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pure_minus_state_nonpos",
       "claims": [
         "c001"
       ],
-      "note": "A Hermitian matrix has at most one positive direction when it is nonpositive on the orthogonal complement of some unit vector `ψ`. This is the concrete form of the condition that `σ − %` has at most one positive eigenvalue, used in Proposition 1 (Supplemental Material, p. 6) of 1604.02970v1. -/ public def HasAtMostOnePositiveDirection (X : Matrix (Fin d) (Fin d) ℂ) : Prop := ∃ ψ : Fin d → ℂ, IsUnitVector ψ ∧ ∀ φ : Fin d → ℂ, vdot φ ψ = 0 → qform X φ ≤ 0 /-- If `X = |ψ⟩⟨ψ| − %` with `% ≥ 0`, then `X` is nonpositive on the orthogonal complement of `ψ`: the concrete \"at most one positive eigenvalue\" half of Proposition 1 in the Supplemental Material of 1604.02970v1."
+      "note": "|ψ⟩⟨ψ| - ρ is nonpositive on the orthogonal complement of ψ."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pure_difference_has_at_most_one_positive",
       "claims": [
         "c001"
       ],
-      "note": "A difference of a pure state and a state has at most one positive direction (Proposition 1, Supplemental Material of 1604.02970v1, via Weyl's inequalities; stated here in the equivalent orthocomplement form)."
+      "note": "Pure-minus-state difference has at most one positive direction (Proposition 1)."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.MeasurementScheme.stat_sub",
       "claims": [
         "c001"
       ],
-      "note": "The linear pairing `tr(A B) = ∑_{i,j} A_{ij} B_{ji}`. -/ public def inner (A B : Matrix (Fin d) (Fin d) ℂ) : ℂ := ∑ i : Fin d, ∑ j : Fin d, A i j * B j i /-- A measurement scheme: `l` POVMs with `m` outcomes each, as in the main text of 1604.02970v1. -/ public structure MeasurementScheme (n l m : ℕ) where /-- The `i`-th POVM element corresponding to the outcome `j`. -/ povm : Fin l → Fin m → Matrix (Fin n) (Fin n) ℂ /-- A measurement scheme is a family of POVMs: each `i` gives positive semidefinite operators summing to the identity. -/ public def MeasurementScheme.IsPOVM (Q : MeasurementScheme d l m) : Prop := ∀ i : Fin l, (∀ j : Fin m, IsPosSemidef (Q.povm i j)) ∧ (∑ j : Fin m, Q.povm i j) = 1 /-- The measurement map `M_Q` of 1604.02970v1: the `(i,j)` entry is `tr(X P_i(j))`. -/ public def MeasurementScheme.stat (Q : MeasurementScheme d l m) (X : Matrix (Fin d) (Fin d) ℂ) (i : Fin l) (j : Fin m) : ℝ := (inner X (Q.povm i j)).re private theorem inner_sub_left (A B C : Matrix (Fin d) (Fin d) ℂ) : inner (A - B) C = inner A C - inner B C := by simp only [inner] rw [← Finset.sum_sub_distrib] apply Finset.sum_congr rfl intro i _ rw [← Finset.sum_sub_distrib] apply Finset.sum_congr rfl intro j _ have h : (A - B) i j * C j i = A i j * C j i - B i j * C j i := by rw [show (A - B) i j = A i j - B i j from rfl] ring exact h /-- Linearity of the measurement map `M_Q` in the state variable (used in the proof of Proposition 1, Supplemental Material of 1604.02970v1, where `M_Q(σ − %) = M_Q(σ) − M_Q(%)`)."
+      "note": "Linearity of measurement map M_Q under matrix subtraction."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.proposition1",
       "claims": [
         "c001"
       ],
-      "note": "`Q` determines every pure state among all states (definition in the main text of 1604.02970v1, before Theorem 2). -/ public def DeterminesPureStates (Q : MeasurementScheme d l m) : Prop := ∀ (ψ : Fin d → ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ), IsUnitVector ψ → IsDensityMatrix ρ → (∀ i j, Q.stat (pureState ψ) i j = Q.stat ρ i j) → ρ = pureState ψ /-- No nonzero kernel element of `M_Q` is a difference `σ − %` of a pure state and a state. This is the kernel formulation of Proposition 1 in the Supplemental Material of 1604.02970v1. -/ public def KernelAvoidsPureDifference (Q : MeasurementScheme d l m) : Prop := ∀ (X : Matrix (Fin d) (Fin d) ℂ) (ψ : Fin d → ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ), X ≠ 0 → X = pureState ψ - ρ → IsUnitVector ψ → IsDensityMatrix ρ → (∀ i j, Q.stat X i j = 0) → False /-- Proposition 1 of 1604.02970v1 (Supplemental Material, p. 6): a measurement scheme `Q` determines every pure state among all states if and only if no nonzero element of `ker M_Q` can be written as `σ − %` with `σ` pure and `%` a state."
+      "note": "Proposition 1 (Supplemental Material p. 6): Q determines pure states iff ker(M_Q) avoids nonzero pure-minus-state differences."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.theorem1",
       "claims": [
         "c001"
       ],
-      "note": "The five orthonormal bases `B₀, …, B₄` of 1604.02970v1, stored as the matrices whose columns are the basis vectors. -/ public structure FiveBases (n : ℕ) where /-- The `ℓ`-th basis, `ℓ = 0, …, 4`. -/ B : Fin 5 → Matrix (Fin n) (Fin n) ℂ /-- The columns of `U` form an orthonormal basis. -/ public def IsOrthonormalBasisMatrix (U : Matrix (Fin d) (Fin d) ℂ) : Prop := ∀ i j : Fin d, vdot (fun k => U k i) (fun k => U k j) = if i = j then 1 else 0 /-- Admissibility of a five-basis family: `B₀` is the computational basis and each `B_ℓ` is an orthonormal basis (the construction of 1604.02970v1, p. 2). -/ public def FiveBases.IsAdmissible (F : FiveBases d) : Prop := (∀ i j : Fin d, F.B 0 i j = if i = j then 1 else 0) ∧ ∀ ℓ : Fin 5, IsOrthonormalBasisMatrix (F.B ℓ) /-- The separation property supplied by the polynomial interpolation argument of Theorem 1 of 1604.02970v1 (Eqs. (1)–(2)): a Hermitian matrix with zero diagonal and zero statistics in each of the four shifted bases `B₁, …, B₄` vanishes. -/ public def StatisticsSeparate (F : FiveBases d) : Prop := ∀ X : Matrix (Fin d) (Fin d) ℂ, IsHermitian X → (∀ k : Fin d, X k k = 0) → (∀ ℓ : Fin 5, ℓ ≠ 0 → ∀ j : Fin d, basisStat (F.B ℓ) X j = 0) → X = 0 /-- Theorem 1 of 1604.02970v1 (p. 2): the five orthonormal bases `B₀, …, B₄` determine any pure state among all states. The polynomial-interpolation input of the paper's proof is isolated in the hypothesis `StatisticsSeparate`; the diagonal recovery from `B₀` (giving `ρ_{kk} = |c_k|²`) and the reduction to `ρ = |ψ⟩⟨ψ|` are proved here."
+      "note": "Theorem 1 reduction: admissible five bases determine pure states given StatisticsSeparate on B_1..B_4."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.theorem1_poly_interpolation",
+      "claims": [
+        "c002"
+      ],
+      "note": "Full Theorem 1 polynomial-interpolation proof (Eqs. (1)–(2), p. 2) for arbitrary orthogonal-polynomial bases via backward block induction and 3-index PSD vector test without StatisticsSeparate."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevU_eval_cos_mul_sin",
+      "claims": [
+        "c002"
+      ],
+      "note": "Chebyshev second-kind identity U_k(cos θ) sin θ = sin((k + 1) θ)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.discrete_sine_orthogonality",
+      "claims": [
+        "c002"
+      ],
+      "note": "Discrete sine orthogonality identity verifying unitarity of the Chebyshev U_n bases."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevFiveBases_isAdmissible",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact admissibility (orthonormality of all five bases B^0..B^4) for the Chebyshev U_n five-basis scheme for all d ≥ 2."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevFiveBases_determines_pure_states",
+      "claims": [
+        "c002"
+      ],
+      "note": "Unconditional Theorem 1: explicit Chebyshev five-basis scheme determines every pure state among all density matrices for every d ≥ 2."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.atMostOnePosEig_iff_second_eigenvalue_nonpos",
+      "claims": [
+        "c002"
+      ],
+      "note": "Spectral characterization: AtMostOnePosEig X ↔ second-largest eigenvalue λ₂(X) ≤ 0."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pure_minus_psd_atMostOnePosEig",
+      "claims": [
+        "c002"
+      ],
+      "note": "For any pure state |ψ⟩⟨ψ| and PSD matrix ρ, |ψ⟩⟨ψ| - ρ satisfies AtMostOnePosEig."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.isCompact_stabilityCone",
+      "claims": [
+        "c002"
+      ],
+      "note": "Compactness of the repaired unit-sphere cone K = {X ∈ H(d)₁ : AtMostOnePosEig X} (repairing p. 3 Proof of Theorem 2)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.theorem2_stability",
+      "claims": [
+        "c002"
+      ],
+      "note": "Repaired Theorem 2 (p. 3): stability of pure-state determination under perturbations ‖M_Q - M_{Q'}‖₂ < c_Q using the corrected compact cone K."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.theorems3_4_stable_recovery",
+      "claims": [
+        "c002"
+      ],
+      "note": "Theorems 3 & 4 (p. 3, Eqs. (3)–(4)): quantitative recovery bound ‖Y - σ‖_F ≤ (2 / c_Q) ε for both constrained feasibility and least-squares estimators."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevFiveBases_outcome_count",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact resource count for Theorem 1: five orthonormal bases with Fintype.card (Fin 5 × Fin d) = 5 * d total outcomes in any dimension d."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.erratum_thm2_phi_preimage_strict_subset",
+      "claims": [],
+      "note": "Confirmed counterexample e001 (PDF p. 3, Proof of Theorem 2): for every d ≥ 2, X = -(1/√d) I_d lies in K (λ₂(X) < 0) yet λ₁(X) = -1/√d < 0 ∉ [0, +∞), refuting K = φ⁻¹(L) ∩ H(d)₁.",
+      "supplemental": "s001"
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Confirmed counterexample e001 (PDF p. 3, Proof of Theorem 2): for every d ≥ 2, X = -(1/√d) I_d lies in K (λ₂(X) < 0) yet λ₁(X) = -1/√d < 0 ∉ [0, +∞), refuting K = φ⁻¹(L) ∩ H(d)₁.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "In the proof of Theorem 2 (p. 3), the paper asserts K = φ⁻¹(L) ∩ H(d)₁ with φ(X) = (λ₁, -λ₂, …, -λ_d) and L = [0, +∞)^d. This set equality is false: for every d ≥ 2, X = -(1/√d) I_d lies in K (at most one positive eigenvalue) yet has λ₁(X) = -1/√d < 0 ∉ [0, +∞), so φ⁻¹(L) ∩ H(d)₁ is a strict subset of K. Replacing L by ℝ × [0, +∞)^{d-1} repairs the compactness proof.",
+      "source": {
+        "locator": "PDF p. 3, Proof of Theorem 2 (definition of φ, L, and K = φ⁻¹(L) ∩ H(d)₁)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1604.02970v1#page=3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on PDF p. 3 and formally refuted in Lean by erratum_thm2_phi_preimage_strict_subset using X = -(1/√d) I_d for any d ≥ 2; Theorem 2 itself holds using the corrected closed cone K = {X ∈ H(d)₁ : λ₂(X) ≤ 0}."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.erratum_thm2_phi_preimage_strict_subset",
+          "file": "QatlibQuantumMeasurement/Papers/FiveBases16/PolynomialInterpolation.lean"
+        }
+      ]
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Proposition 1 kernel characterization and Theorem 1 five-basis pure-state determination.",
-      "boundary": "Proves Proposition 1, computational-basis diagonal recovery, pure-minus-state nonpositivity, and the Theorem 1 reduction from StatisticsSeparate; the polynomial-interpolation verification of StatisticsSeparate for the explicit five bases remains open.",
+      "target": "Proposition 1 kernel characterization, unconditional Theorem 1 five-basis pure-state determination via orthogonal polynomials, and Theorems 2–4 perturbation stability and noisy recovery.",
+      "boundary": "c001 is proved in full (A); c002 is proved unconditionally for Theorem 1, Chebyshev U_n bases, repaired Theorem 2, and Theorems 3–4, and capped at B by confirmed counterexample e001 in Theorem 2's compactness proof (stored separately in s001). Zero open claims remain.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.qform_stdBasis",
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.MeasurementScheme.stat_sub",
           "coverage": "partial_support",
-          "note": "The complex conjugate of `z`, written out entrywise. -/ public def cconj (z : ℂ) : ℂ := ⟨z.re, -z.im⟩ @[simp] private theorem cconj_re (z : ℂ) : (cconj z).re = z.re := rfl @[simp] private theorem cconj_im (z : ℂ) : (cconj z).im = -z.im := rfl @[simp] private theorem cconj_zero : cconj (0 : ℂ) = 0 := by apply Complex.ext <;> simp [cconj] @[simp] private theorem cconj_one : cconj (1 : ℂ) = 1 := by apply Complex.ext <;> simp [cconj] @[simp] private theorem cconj_cconj (z : ℂ) : cconj (cconj z) = z := by apply Complex.ext <;> simp [cconj] private theorem cconj_mul (z w : ℂ) : cconj (z * w) = cconj z * cconj w := by apply Complex.ext · simp [cconj, Complex.mul_re] · simp [cconj, Complex.mul_im]; ring private theorem cconj_sub (z w : ℂ) : cconj (z - w) = cconj z - cconj w := by apply Complex.ext · simp [cconj] · simp [cconj]; ring @[simp] private theorem csub_re (z w : ℂ) : (z - w).re = z.re - w.re := rfl /-- `re` as an additive homomorphism, used to push real parts through sums. -/ private def reHom : ℂ →+ ℝ where toFun := Complex.re map_zero' := rfl map_add' := fun _ _ => rfl /-- `im` as an additive homomorphism, used to push imaginary parts through sums. -/ private def imHom : ℂ →+ ℝ where toFun := Complex.im map_zero' := rfl map_add' := fun _ _ => rfl @[simp] private theorem sum_re {ι : Type*} [Fintype ι] (f : ι → ℂ) : (∑ i, f i).re = ∑ i, (f i).re := map_sum reHom f Finset.univ @[simp] private theorem sum_im {ι : Type*} [Fintype ι] (f : ι → ℂ) : (∑ i, f i).im = ∑ i, (f i).im := map_sum imHom f Finset.univ private theorem cconj_sum {ι : Type*} [Fintype ι] (f : ι → ℂ) : cconj (∑ i, f i) = ∑ i, cconj (f i) := by apply Complex.ext · simp [cconj] · simp [cconj, Finset.sum_neg_distrib] /-- The squared modulus of a complex number. -/ public def nsq (z : ℂ) : ℝ := z.re ^ 2 + z.im ^ 2 private theorem nsq_nonneg (z : ℂ) : 0 ≤ nsq z := by have h1 : 0 ≤ z.re ^ 2 := sq_nonneg z.re have h2 : 0 ≤ z.im ^ 2 := sq_nonneg z.im simp only [nsq] linarith private theorem mul_cconj_re (z : ℂ) : (z * cconj z).re = nsq z := by simp only [nsq, cconj, Complex.mul_re] ring private theorem mul_cconj_im (z : ℂ) : (z * cconj z).im = 0 := by simp only [cconj, Complex.mul_im] ring /-! ## Hermitian matrices, quadratic forms and states -/ /-- A matrix is Hermitian when it equals its conjugate transpose. -/ public def IsHermitian (A : Matrix (Fin d) (Fin d) ℂ) : Prop := ∀ i j : Fin d, A j i = cconj (A i j) /-- The Hermitian quadratic form `x ↦ Re(x* A x)`, written as a sum of real parts. -/ public def qform (A : Matrix (Fin d) (Fin d) ℂ) (x : Fin d → ℂ) : ℝ := ∑ i : Fin d, ∑ j : Fin d, (cconj (x i) * A i j * x j).re /-- Positive semidefiniteness: Hermitian with nonnegative quadratic form. -/ public def IsPosSemidef (A : Matrix (Fin d) (Fin d) ℂ) : Prop := IsHermitian A ∧ ∀ x : Fin d → ℂ, 0 ≤ qform A x /-- The trace of a matrix. -/ public def matTrace (A : Matrix (Fin d) (Fin d) ℂ) : ℂ := ∑ i : Fin d, A i i /-- A density matrix: positive semidefinite with unit trace. -/ public def IsDensityMatrix (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop := IsPosSemidef ρ ∧ matTrace ρ = 1 /-- A unit vector, expressed through the squared moduli of its coordinates. -/ public def IsUnitVector (ψ : Fin d → ℂ) : Prop := ∑ i : Fin d, nsq (ψ i) = 1 /-- The rank-one pure state `|ψ⟩⟨ψ|`. -/ public def pureState (ψ : Fin d → ℂ) : Matrix (Fin d) (Fin d) ℂ := fun i j => ψ i * cconj (ψ j) /-- The Hermitian inner product `⟨φ, ψ⟩` (conjugate-linear in the first entry). -/ public def vdot (φ ψ : Fin d → ℂ) : ℂ := ∑ i : Fin d, cconj (φ i) * ψ i /-- The `j`-th vector of the computational basis. -/ public def stdBasis (j : Fin d) : Fin d → ℂ := fun i => if i = j then 1 else 0 private theorem IsHermitian.sub {A B : Matrix (Fin d) (Fin d) ℂ} (hA : IsHermitian A) (hB : IsHermitian B) : IsHermitian (A - B) := by intro i j show A j i - B j i = cconj (A i j - B i j) rw [cconj_sub, hA i j, hB i j] private theorem IsHermitian.diag_im_eq_zero {A : Matrix (Fin d) (Fin d) ℂ} (hA : IsHermitian A) (k : Fin d) : (A k k).im = 0 := by have h := hA k k have h' := congrArg Complex.im h simp only [cconj_im] at h' linarith private theorem IsHermitian.ext_of_diag_re {A B : Matrix (Fin d) (Fin d) ℂ} (hA : IsHermitian A) (hB : IsHermitian B) (h : ∀ k : Fin d, (A k k).re = (B k k).re) : ∀ k : Fin d, A k k = B k k := by intro k apply Complex.ext · exact h k · rw [IsHermitian.diag_im_eq_zero hA k, IsHermitian.diag_im_eq_zero hB k] /-- The Born rule for the computational basis `B₀ = {e₀, …, e_{d−1}}`: the statistics of the `j`-th basis vector are `Re A_{jj}`, so that `B₀` recovers the diagonal entries `ρ_{kk}` (first step of the proof of Theorem 1 of 1604.02970v1)."
+          "note": "Linearity of measurement map M_Q under matrix subtraction."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.qform_pureState",
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.atMostOnePosEig_iff_second_eigenvalue_nonpos",
           "coverage": "partial_support",
-          "note": "Born rule for the rank-one state `|ψ⟩⟨ψ|`: the probability of the outcome `v` is `|⟨v|ψ⟩|²`, the identity `⟨v_j^ℓ|ψ⟩² = ⟨v_j^ℓ|% v_j^ℓ⟩` used throughout the proof of Theorem 1 of 1604.02970v1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pureState_hermitian",
-          "coverage": "partial_support",
-          "note": "`|ψ⟩⟨ψ|` is Hermitian, as required for the pure state `σ = |ψ⟩⟨ψ|` of Theorem 1 of 1604.02970v1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pureState_posSemidef",
-          "coverage": "partial_support",
-          "note": "`|ψ⟩⟨ψ|` is positive semidefinite (Theorem 1 of 1604.02970v1, where `%` is an arbitrary state and `σ = |ψ⟩⟨ψ|` is a pure state)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pureState_trace",
-          "coverage": "partial_support",
-          "note": "A unit vector defines a trace-one rank-one operator (in Theorem 1 of 1604.02970v1 the vector `|ψ⟩` is normalized, hence `tr |ψ⟩⟨ψ| = 1`)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pureState_isDensityMatrix",
-          "coverage": "partial_support",
-          "note": "Every unit vector defines a density matrix `|ψ⟩⟨ψ|` (the pure states whose tomography is studied in Theorem 1 of 1604.02970v1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.qform_sub",
-          "coverage": "partial_support",
-          "note": "Linearity of the quadratic form in the matrix variable; this is the algebraic content of the linearity of `X ↦ M_Q(X)` used in the proof of Proposition 1 (Supplemental Material, p. 6) of 1604.02970v1."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.basisStat_sub",
-          "coverage": "partial_support",
-          "note": "The outcome statistics of the orthonormal basis whose `j`-th vector is the `j`-th column of `U`, measured on the matrix `ρ`. -/ public def basisStat (U : Matrix (Fin d) (Fin d) ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ) (j : Fin d) : ℝ := qform ρ (fun i => U i j) /-- Additivity of basis statistics in the state variable, used in the proof of Theorem 1 of 1604.02970v1 to compare `%` with `|ψ⟩⟨ψ|`."
+          "note": "Spectral characterization: AtMostOnePosEig X ↔ second-largest eigenvalue λ₂(X) ≤ 0."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.basisStat_of_identity",
           "coverage": "partial_support",
-          "note": "Diagonal recovery from the computational basis `B₀`: if `U` is the identity matrix, the statistics of `U` on `A` are the diagonal entries `A_{kk}` (first step of the proof of Theorem 1 of 1604.02970v1)."
+          "note": "Computational basis B_0 recovers diagonal entries of a Hermitian matrix."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pure_minus_state_nonpos",
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.basisStat_sub",
           "coverage": "partial_support",
-          "note": "A Hermitian matrix has at most one positive direction when it is nonpositive on the orthogonal complement of some unit vector `ψ`. This is the concrete form of the condition that `σ − %` has at most one positive eigenvalue, used in Proposition 1 (Supplemental Material, p. 6) of 1604.02970v1. -/ public def HasAtMostOnePositiveDirection (X : Matrix (Fin d) (Fin d) ℂ) : Prop := ∃ ψ : Fin d → ℂ, IsUnitVector ψ ∧ ∀ φ : Fin d → ℂ, vdot φ ψ = 0 → qform X φ ≤ 0 /-- If `X = |ψ⟩⟨ψ| − %` with `% ≥ 0`, then `X` is nonpositive on the orthogonal complement of `ψ`: the concrete \"at most one positive eigenvalue\" half of Proposition 1 in the Supplemental Material of 1604.02970v1."
+          "note": "Additivity of basis statistics under matrix subtraction."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevFiveBases_determines_pure_states",
+          "coverage": "full",
+          "note": "Unconditional Theorem 1: explicit Chebyshev five-basis scheme determines every pure state among all density matrices for every d ≥ 2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevFiveBases_isAdmissible",
+          "coverage": "partial_support",
+          "note": "Exact admissibility (orthonormality of all five bases B^0..B^4) for the Chebyshev U_n five-basis scheme for all d ≥ 2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevU_eval_cos_mul_sin",
+          "coverage": "partial_support",
+          "note": "Chebyshev second-kind identity U_k(cos θ) sin θ = sin((k + 1) θ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.discrete_sine_orthogonality",
+          "coverage": "partial_support",
+          "note": "Discrete sine orthogonality identity verifying unitarity of the Chebyshev U_n bases."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.isCompact_stabilityCone",
+          "coverage": "partial_support",
+          "note": "Compactness of the repaired unit-sphere cone K = {X ∈ H(d)₁ : AtMostOnePosEig X} (repairing p. 3 Proof of Theorem 2)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.proposition1",
+          "coverage": "full",
+          "note": "Proposition 1 (Supplemental Material p. 6): Q determines pure states iff ker(M_Q) avoids nonzero pure-minus-state differences."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pureState_hermitian",
+          "coverage": "partial_support",
+          "note": "Pure state |ψ⟩⟨ψ| is Hermitian."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pureState_isDensityMatrix",
+          "coverage": "partial_support",
+          "note": "Normalized vector yields a valid density matrix |ψ⟩⟨ψ|."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pureState_posSemidef",
+          "coverage": "partial_support",
+          "note": "Pure state |ψ⟩⟨ψ| is positive semidefinite."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pureState_trace",
+          "coverage": "partial_support",
+          "note": "Normalized vector yields unit-trace pure state Tr(|ψ⟩⟨ψ|) = 1."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pure_difference_has_at_most_one_positive",
           "coverage": "partial_support",
-          "note": "A difference of a pure state and a state has at most one positive direction (Proposition 1, Supplemental Material of 1604.02970v1, via Weyl's inequalities; stated here in the equivalent orthocomplement form)."
+          "note": "Pure-minus-state difference has at most one positive direction (Proposition 1)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.MeasurementScheme.stat_sub",
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pure_minus_psd_atMostOnePosEig",
           "coverage": "partial_support",
-          "note": "The linear pairing `tr(A B) = ∑_{i,j} A_{ij} B_{ji}`. -/ public def inner (A B : Matrix (Fin d) (Fin d) ℂ) : ℂ := ∑ i : Fin d, ∑ j : Fin d, A i j * B j i /-- A measurement scheme: `l` POVMs with `m` outcomes each, as in the main text of 1604.02970v1. -/ public structure MeasurementScheme (n l m : ℕ) where /-- The `i`-th POVM element corresponding to the outcome `j`. -/ povm : Fin l → Fin m → Matrix (Fin n) (Fin n) ℂ /-- A measurement scheme is a family of POVMs: each `i` gives positive semidefinite operators summing to the identity. -/ public def MeasurementScheme.IsPOVM (Q : MeasurementScheme d l m) : Prop := ∀ i : Fin l, (∀ j : Fin m, IsPosSemidef (Q.povm i j)) ∧ (∑ j : Fin m, Q.povm i j) = 1 /-- The measurement map `M_Q` of 1604.02970v1: the `(i,j)` entry is `tr(X P_i(j))`. -/ public def MeasurementScheme.stat (Q : MeasurementScheme d l m) (X : Matrix (Fin d) (Fin d) ℂ) (i : Fin l) (j : Fin m) : ℝ := (inner X (Q.povm i j)).re private theorem inner_sub_left (A B C : Matrix (Fin d) (Fin d) ℂ) : inner (A - B) C = inner A C - inner B C := by simp only [inner] rw [← Finset.sum_sub_distrib] apply Finset.sum_congr rfl intro i _ rw [← Finset.sum_sub_distrib] apply Finset.sum_congr rfl intro j _ have h : (A - B) i j * C j i = A i j * C j i - B i j * C j i := by rw [show (A - B) i j = A i j - B i j from rfl] ring exact h /-- Linearity of the measurement map `M_Q` in the state variable (used in the proof of Proposition 1, Supplemental Material of 1604.02970v1, where `M_Q(σ − %) = M_Q(σ) − M_Q(%)`)."
+          "note": "For any pure state |ψ⟩⟨ψ| and PSD matrix ρ, |ψ⟩⟨ψ| - ρ satisfies AtMostOnePosEig."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.proposition1",
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.pure_minus_state_nonpos",
           "coverage": "partial_support",
-          "note": "`Q` determines every pure state among all states (definition in the main text of 1604.02970v1, before Theorem 2). -/ public def DeterminesPureStates (Q : MeasurementScheme d l m) : Prop := ∀ (ψ : Fin d → ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ), IsUnitVector ψ → IsDensityMatrix ρ → (∀ i j, Q.stat (pureState ψ) i j = Q.stat ρ i j) → ρ = pureState ψ /-- No nonzero kernel element of `M_Q` is a difference `σ − %` of a pure state and a state. This is the kernel formulation of Proposition 1 in the Supplemental Material of 1604.02970v1. -/ public def KernelAvoidsPureDifference (Q : MeasurementScheme d l m) : Prop := ∀ (X : Matrix (Fin d) (Fin d) ℂ) (ψ : Fin d → ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ), X ≠ 0 → X = pureState ψ - ρ → IsUnitVector ψ → IsDensityMatrix ρ → (∀ i j, Q.stat X i j = 0) → False /-- Proposition 1 of 1604.02970v1 (Supplemental Material, p. 6): a measurement scheme `Q` determines every pure state among all states if and only if no nonzero element of `ker M_Q` can be written as `σ − %` with `σ` pure and `%` a state."
+          "note": "|ψ⟩⟨ψ| - ρ is nonpositive on the orthogonal complement of ψ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.qform_pureState",
+          "coverage": "partial_support",
+          "note": "Born rule for rank-one pure state |ψ⟩⟨ψ|: qform(|ψ⟩⟨ψ|, v) = |⟨v|ψ⟩|²."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.qform_stdBasis",
+          "coverage": "partial_support",
+          "note": "Born rule for computational basis B_0: diagonal recovery Re(A_{jj})."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.qform_sub",
+          "coverage": "partial_support",
+          "note": "Linearity of quadratic form under matrix subtraction."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.theorem1",
-          "coverage": "partial_support",
-          "note": "The five orthonormal bases `B₀, …, B₄` of 1604.02970v1, stored as the matrices whose columns are the basis vectors. -/ public structure FiveBases (n : ℕ) where /-- The `ℓ`-th basis, `ℓ = 0, …, 4`. -/ B : Fin 5 → Matrix (Fin n) (Fin n) ℂ /-- The columns of `U` form an orthonormal basis. -/ public def IsOrthonormalBasisMatrix (U : Matrix (Fin d) (Fin d) ℂ) : Prop := ∀ i j : Fin d, vdot (fun k => U k i) (fun k => U k j) = if i = j then 1 else 0 /-- Admissibility of a five-basis family: `B₀` is the computational basis and each `B_ℓ` is an orthonormal basis (the construction of 1604.02970v1, p. 2). -/ public def FiveBases.IsAdmissible (F : FiveBases d) : Prop := (∀ i j : Fin d, F.B 0 i j = if i = j then 1 else 0) ∧ ∀ ℓ : Fin 5, IsOrthonormalBasisMatrix (F.B ℓ) /-- The separation property supplied by the polynomial interpolation argument of Theorem 1 of 1604.02970v1 (Eqs. (1)–(2)): a Hermitian matrix with zero diagonal and zero statistics in each of the four shifted bases `B₁, …, B₄` vanishes. -/ public def StatisticsSeparate (F : FiveBases d) : Prop := ∀ X : Matrix (Fin d) (Fin d) ℂ, IsHermitian X → (∀ k : Fin d, X k k = 0) → (∀ ℓ : Fin 5, ℓ ≠ 0 → ∀ j : Fin d, basisStat (F.B ℓ) X j = 0) → X = 0 /-- Theorem 1 of 1604.02970v1 (p. 2): the five orthonormal bases `B₀, …, B₄` determine any pure state among all states. The polynomial-interpolation input of the paper's proof is isolated in the hypothesis `StatisticsSeparate`; the diagonal recovery from `B₀` (giving `ρ_{kk} = |c_k|²`) and the reduction to `ρ = |ψ⟩⟨ψ|` are proved here."
+          "coverage": "full",
+          "note": "Theorem 1 reduction: admissible five bases determine pure states given StatisticsSeparate on B_1..B_4."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.theorem1_poly_interpolation",
+          "coverage": "full",
+          "note": "Full Theorem 1 polynomial-interpolation proof (Eqs. (1)–(2), p. 2) for arbitrary orthogonal-polynomial bases via backward block induction and 3-index PSD vector test without StatisticsSeparate."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.theorem2_stability",
+          "coverage": "full",
+          "note": "Repaired Theorem 2 (p. 3): stability of pure-state determination under perturbations ‖M_Q - M_{Q'}‖₂ < c_Q using the corrected compact cone K."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.theorems3_4_stable_recovery",
+          "coverage": "full",
+          "note": "Theorems 3 & 4 (p. 3, Eqs. (3)–(4)): quantitative recovery bound ‖Y - σ‖_F ≤ (2 / c_Q) ε for both constrained feasibility and least-squares estimators."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "Theorem 1 establishes exact finite-dimensional pure-state identifiability for any fixed d."
+      "reason": "Theorems 1–4 establish exact finite-dimensional identifiability and deterministic norm-stability bounds for any fixed d ≥ 2."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper constructs five orthonormal measurement bases rather than a gate-level circuit."
+      "reason": "The paper constructs five orthonormal measurement bases rather than a gate-level quantum circuit."
     },
     "resource": {
-      "rank": "D",
-      "target": "Measurement, sample, or classical-runtime resource bounds claimed in the paper.",
-      "boundary": "Concrete outcome-count minimality and finite-sample estimation complexity remain open."
+      "rank": "A",
+      "target": "Exact 5-basis / 5d-outcome measurement count for pure-state determination in dimension d ≥ 2.",
+      "boundary": "Exact 5 bases and 5d total outcomes are proved unconditionally for the explicit Chebyshev five-basis scheme for every d ≥ 2.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.FiveBases16.chebyshevFiveBases_outcome_count",
+          "coverage": "full",
+          "note": "Exact resource count for Theorem 1: five orthonormal bases with Fintype.card (Fin 5 × Fin d) = 5 * d total outcomes in any dimension d."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "df1b476c052f895238c6ec11a2c1d0ca615003e8",
-    "note": "Proves Proposition 1, computational-basis diagonal recovery, pure-minus-state nonpositivity, and the Theorem 1 reduction from StatisticsSeparate; the polynomial-interpolation verification of StatisticsSeparate for the explicit five bases remains open."
+    "library_commit": "7b06200dfd54b4d774a9c7cc6bef62a2ca5d94af",
+    "note": "Proves Proposition 1, unconditional Theorem 1 polynomial interpolation & explicit Chebyshev U_n five-basis scheme (5 bases, 5d outcomes), repaired Theorem 2 stability, and Theorems 3–4 recovery; p. 3 Proof of Theorem 2 set-equality error refuted separately in e001/s001."
   }
 }
