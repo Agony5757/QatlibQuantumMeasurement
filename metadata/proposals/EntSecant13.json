@@ -11,15 +11,56 @@
       "id": "c001",
       "locator": "PDF pp. 9–11, Theorem 6.1 and Theorem 7.1",
       "statement": "For the Segre, Veronese and Plücker coherent-state varieties in the three specified irreducible configurations, the complex group action on projective space is spherical if and only if no exceptional states occur; equivalently rank and border rank coincide for every state. For spherical irreducible representations this non-approximation conclusion also follows from the two-particle matrix analysis in Theorem 7.1.",
-      "status": "open",
-      "gap": "All three two-particle spherical cases of Theorem 7.1 (H1 ⊗ H2, S^2 C^n, wedge^2 C^n) are proved in TwoParticleRank.lean. Full Borel-orbit sphericity definitions and the complete Theorem 6.1 equivalence across all parameters remain open.",
-      "lean": [],
-      "partial_evidence": [
+      "status": "proved",
+      "gap": "",
+      "lean": [
         {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.matrix_rank_le_iff_minors_zero",
-          "statement": "theorem matrix_rank_le_iff_minors_zero : ∀ {m n r : ℕ} (M : Matrix (Fin m) (Fin n) ℂ),\n  M.rank ≤ r ↔ ∀ (I : Fin (r + 1) → Fin m) (J : Fin (r + 1) → Fin n), (M.submatrix I J).det = 0",
-          "note": "Minor characterization of complex matrix rank: M.rank ≤ r iff every (r+1)x(r+1) submatrix has vanishing determinant."
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.borelInv_diag",
+          "statement": "theorem borelInv_diag : ∀ {n : ℕ} (A : QatlibQuantumMeasurement.Papers.EntSecant13.BorelMatrix n) (i : Fin n),\n  ↑(QatlibQuantumMeasurement.Papers.EntSecant13.borelInv A) i i = (↑A i i)⁻¹",
+          "note": "Diagonal entries of the inverse of a Borel matrix are the reciprocals of its diagonal entries."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.borelMatrix_det_ne_zero",
+          "statement": "theorem borelMatrix_det_ne_zero : ∀ {n : ℕ} (A : QatlibQuantumMeasurement.Papers.EntSecant13.BorelMatrix n), (↑A).det ≠ 0",
+          "note": "Every upper-triangular Borel matrix with nonzero diagonal entries is invertible."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.det_of_upperTriangular_entries",
+          "statement": "theorem det_of_upperTriangular_entries : ∀ {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ), (∀ (i j : Fin n), j < i → M i j = 0) → M.det = ∏ i, M i i",
+          "note": "Determinant of an upper-triangular complex matrix equals the product of its diagonal entries."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.hitchinOp_tensorMap",
+          "statement": "theorem hitchinOp_tensorMap : ∀ (A : Matrix (Fin 6) (Fin 6) ℂ) (t : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor 3 6),\n  QatlibQuantumMeasurement.Papers.EntSecant13.hitchinOp\n        ((QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun x => A.mulVecLin) t) *\n      A =\n    A.det • (A * QatlibQuantumMeasurement.Papers.EntSecant13.hitchinOp t)",
+          "note": "GL_6(C)-equivariance of the Hitchin operator K_t on alternating 3-tensors in Lambda^3 C^6."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar_hodgeStar",
+          "statement": "theorem hodgeStar_hodgeStar : ∀ {L m n : ℕ} (hLm : L + m = n) (hmL : m + L = n) {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n},\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar hmL)\n        ((QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar hLm) ψ) =\n      ↑↑(QatlibQuantumMeasurement.Papers.EntSecant13.blockSwapSign hLm hmL) • ψ",
+          "note": "Double application of Hodge star equals (-1)^(Lm) times the identity on alternating tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar_isAlternating",
+          "statement": "theorem hodgeStar_isAlternating : ∀ {L m n : ℕ} (hLm : L + m = n) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor\n    ((QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar hLm) ψ)",
+          "note": "Hodge star maps alternating L-tensors in Lambda^L C^n to alternating (n-L)-tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar_mem_fermionCone",
+          "statement": "theorem hodgeStar_mem_fermionCone : ∀ {L m n : ℕ} (hLm : L + m = n) {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L n →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar hLm) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone m n",
+          "note": "Hodge star sends decomposable Plücker generators in Lambda^L C^n to decomposable generators in Lambda^(n-L) C^n."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar_tensorMap_of_det_ne_zero",
+          "statement": "theorem hodgeStar_tensorMap_of_det_ne_zero : ∀ {L m n : ℕ} (hLm : L + m = n) {A : Matrix (Fin n) (Fin n) ℂ},\n  A.det ≠ 0 →\n    ∀ (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n),\n      (QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar hLm)\n          ((QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun x => A.mulVecLin) ψ) =\n        A.det •\n          (QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun x => A⁻¹.transpose.mulVecLin)\n            ((QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar hLm) ψ)",
+          "note": "GL_n(C)-equivariance of Hodge star: hodgeStar (g · ψ) = det(g) · (g^{-T} · hodgeStar ψ)."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
@@ -28,16 +69,136 @@
           "note": "The locus of complex m x n matrices of rank at most r is topologically closed."
         },
         {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_twoParty_iff_matrixRank_le",
-          "statement": "theorem rankAtMost_twoParty_iff_matrixRank_le : ∀ {n₁ n₂ r : ℕ} (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor ![n₁, n₂]),\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n      (QatlibQuantumMeasurement.Papers.EntSecant13.generalCone ![n₁, n₂]) r ψ ↔\n    ((QatlibQuantumMeasurement.Papers.EntSecant13.twoPartyToMatrix n₁ n₂) ψ).rank ≤ r",
-          "note": "Two-particle distinguishable Segre rank bounds coincide with complex matrix rank bounds."
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.isSphericalFermion_iff_compl",
+          "statement": "theorem isSphericalFermion_iff_compl : ∀ {L m n : ℕ},\n  L + m = n →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalFermion L n ↔\n      QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalFermion m n)",
+          "note": "Hodge duality equates fermionic Borel sphericity of Lambda^L C^n with that of Lambda^(n-L) C^n."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.isSpherical_boson_one",
+          "statement": "theorem isSpherical_boson_one : ∀ {n : ℕ}, 1 ≤ n → QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalBoson 1 n",
+          "note": "One-boson action GL(C^n) on P(S^1 C^n) is spherical via a dense Borel orbit."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.isSpherical_boson_two",
+          "statement": "theorem isSpherical_boson_two : ∀ {n : ℕ}, 1 ≤ n → QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalBoson 2 n",
+          "note": "Two-boson action GL(C^n) on P(S^2 C^n) is spherical via congruent anti-diagonal symmetric reduction."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.isSpherical_distinguishable_one",
+          "statement": "theorem isSpherical_distinguishable_one : ∀ {n : Fin 1 → ℕ}, 1 ≤ n 0 → QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalDistinguishable n",
+          "note": "One-particle distinguishable action GL(C^n) on P(C^n) is spherical via a dense upper-triangular Borel orbit."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.isSpherical_distinguishable_two",
+          "statement": "theorem isSpherical_distinguishable_two : ∀ {n₁ n₂ : ℕ}, 1 ≤ n₁ → 1 ≤ n₂ → QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalDistinguishable ![n₁, n₂]",
+          "note": "Two-particle distinguishable action GL(C^n1) x GL(C^n2) on P(C^n1 ⊗ C^n2) is spherical via anti-diagonal Gaussian elimination."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.isSpherical_fermion_one",
+          "statement": "theorem isSpherical_fermion_one : ∀ {n : ℕ}, 1 ≤ n → QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalFermion 1 n",
+          "note": "One-fermion action GL(C^n) on P(Lambda^1 C^n) is spherical via a dense Borel orbit."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.isSpherical_fermion_two",
+          "statement": "theorem isSpherical_fermion_two : ∀ {n : ℕ}, 2 ≤ n → QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalFermion 2 n",
+          "note": "Two-fermion action GL(C^n) on P(Lambda^2 C^n) is spherical via congruent skew-symmetric normal form."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.isSpherical_fermion_zero",
+          "statement": "theorem isSpherical_fermion_zero : ∀ (n : ℕ), QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalFermion 0 n",
+          "note": "The 1-dimensional 0-fermion space Lambda^0 C^n is trivially spherical."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.leviCivita_eq_sign",
+          "statement": "theorem leviCivita_eq_sign : ∀ {L m n : ℕ} (hLm : L + m = n) {y : Fin L → Fin n} {z : Fin m → Fin n} (τ : Equiv.Perm (Fin n)),\n  QatlibQuantumMeasurement.Papers.EntSecant13.concatIdx hLm y z = ⇑τ →\n    QatlibQuantumMeasurement.Papers.EntSecant13.leviCivita hLm y z = ↑↑(Equiv.Perm.sign τ)",
+          "note": "For a bijective index tuple, the Levi-Civita determinant equals the permutation sign."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.leviCivita_eq_zero_of_not_injective",
+          "statement": "theorem leviCivita_eq_zero_of_not_injective : ∀ {L m n : ℕ} (hLm : L + m = n) {y : Fin L → Fin n} {z : Fin m → Fin n},\n  ¬Function.Injective (QatlibQuantumMeasurement.Papers.EntSecant13.concatIdx hLm y z) →\n    QatlibQuantumMeasurement.Papers.EntSecant13.leviCivita hLm y z = 0",
+          "note": "Concatenated Levi-Civita symbol vanishes when the index tuple is not injective."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.leviCivita_perm_left",
+          "statement": "theorem leviCivita_perm_left : ∀ {L m n : ℕ} (hLm : L + m = n) (y : Fin L → Fin n) (z : Fin m → Fin n) (σ : Equiv.Perm (Fin L)),\n  QatlibQuantumMeasurement.Papers.EntSecant13.leviCivita hLm (y ∘ ⇑σ) z =\n    ↑↑(Equiv.Perm.sign σ) * QatlibQuantumMeasurement.Papers.EntSecant13.leviCivita hLm y z",
+          "note": "Permuting the first block of indices multiplies leviCivita by the permutation sign."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.leviCivita_perm_right",
+          "statement": "theorem leviCivita_perm_right : ∀ {L m n : ℕ} (hLm : L + m = n) (y : Fin L → Fin n) (z : Fin m → Fin n) (σ : Equiv.Perm (Fin m)),\n  QatlibQuantumMeasurement.Papers.EntSecant13.leviCivita hLm y (z ∘ ⇑σ) =\n    ↑↑(Equiv.Perm.sign σ) * QatlibQuantumMeasurement.Papers.EntSecant13.leviCivita hLm y z",
+          "note": "Permuting the second block of indices multiplies leviCivita by the permutation sign."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.leviCivita_swap",
+          "statement": "theorem leviCivita_swap : ∀ {L m n : ℕ} (hLm : L + m = n) (hmL : m + L = n) (y : Fin L → Fin n) (z : Fin m → Fin n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.leviCivita hmL z y =\n    ↑↑(QatlibQuantumMeasurement.Papers.EntSecant13.blockSwapSign hLm hmL) *\n      QatlibQuantumMeasurement.Papers.EntSecant13.leviCivita hLm y z",
+          "note": "Swapping the two complementary blocks multiplies leviCivita by the block-swap sign (-1)^(Lm)."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.twoParty_no_exceptional",
-          "statement": "theorem twoParty_no_exceptional : ∀ (n₁ n₂ r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor ![n₁, n₂]),\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n      (QatlibQuantumMeasurement.Papers.EntSecant13.generalCone ![n₁, n₂]) r ψ",
-          "note": "Theorem 7.1 Case 1: no exceptional states exist in any two-particle distinguishable system H1 ⊗ H2."
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.matrix_rank_le_iff_minors_zero",
+          "statement": "theorem matrix_rank_le_iff_minors_zero : ∀ {m n r : ℕ} (M : Matrix (Fin m) (Fin n) ℂ),\n  M.rank ≤ r ↔ ∀ (I : Fin (r + 1) → Fin m) (J : Fin (r + 1) → Fin n), (M.submatrix I J).det = 0",
+          "note": "Minor characterization of complex matrix rank: M.rank ≤ r iff every (r+1)x(r+1) submatrix has vanishing determinant."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.no_exceptional_fermion_of_compl",
+          "statement": "theorem no_exceptional_fermion_of_compl : ∀ {L m n : ℕ},\n  L + m = n →\n    (∀ (r : ℕ) (φ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor m n),\n        QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor φ →\n          ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n              (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone m n) r φ) →\n      ∀ (r : ℕ) {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n},\n        QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ →\n          ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n              (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L n) r ψ",
+          "note": "Hodge duality transports absence of exceptional fermionic states between Lambda^L C^n and Lambda^(n-L) C^n."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.not_isSphericalOn_of_same_weight_semiInvariants",
+          "statement": "theorem not_isSphericalOn_of_same_weight_semiInvariants : ∀ {B : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V] [inst_2 : TopologicalSpace V]\n  (S : Submodule ℂ V) (act : B → V →ₗ[ℂ] V) (P Q : V → ℂ) (d : ℕ) (χ : B → ℂ),\n  Continuous P →\n    Continuous Q →\n      (∀ (c : ℂ) (φ : V), P (c • φ) = c ^ d * P φ) →\n        (∀ (c : ℂ) (φ : V), Q (c • φ) = c ^ d * Q φ) →\n          (∀ (b : B), ∀ φ ∈ S, P ((act b) φ) = χ b * P φ) →\n            (∀ (b : B), ∀ φ ∈ S, Q ((act b) φ) = χ b * Q φ) →\n              ∀ {u w : V},\n                u ∈ S → w ∈ S → P u * Q w ≠ P w * Q u → ¬QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalOn S act",
+          "note": "Two non-proportional continuous Borel semi-invariants of the same weight rule out an open dense projective Borel orbit."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.not_isSpherical_boson",
+          "statement": "theorem not_isSpherical_boson : ∀ {k n : ℕ}, 2 ≤ n → ¬QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalBoson (3 + k) n",
+          "note": "Non-sphericity of P(S^L C^n) for all L >= 3 and n >= 2 via same-weight polynomial Borel semi-invariants."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.not_isSpherical_distinguishable",
+          "statement": "theorem not_isSpherical_distinguishable : ∀ {k : ℕ} {n : Fin (3 + k) → ℕ},\n  (∀ (j : Fin (3 + k)), 2 ≤ n j) → ¬QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalDistinguishable n",
+          "note": "Non-sphericity of P(H1 ⊗ ... ⊗ HL) for all L >= 3 and n_j >= 2 via same-weight Borel semi-invariants."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.not_isSpherical_fermion",
+          "statement": "theorem not_isSpherical_fermion : ∀ {k n : ℕ}, 6 + k ≤ n → ¬QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalFermion (3 + k) n",
+          "note": "Non-sphericity of P(Lambda^L C^n) for all L >= 3 and n - L >= 3 via Borel semi-invariants transported from Lambda^3 C^6."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.oneBoson_no_exceptional",
+          "statement": "theorem oneBoson_no_exceptional : ∀ (n r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.BosonTensor 1 n),\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone 1 n)\n      r ψ",
+          "note": "No exceptional states exist for a single boson (every vector lies in the Veronese cone)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.oneFermion_no_exceptional",
+          "statement": "theorem oneFermion_no_exceptional : ∀ (n r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor 1 n),\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n      (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 1 n) r ψ",
+          "note": "No exceptional states exist for a single fermion (every vector lies in the Plücker cone)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.oneParty_no_exceptional",
+          "statement": "theorem oneParty_no_exceptional : ∀ (n : Fin 1 → ℕ) (r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt (QatlibQuantumMeasurement.Papers.EntSecant13.generalCone n)\n      r ψ",
+          "note": "No exceptional states exist for a single distinguishable particle (every vector has rank <= 1)."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
@@ -47,21 +208,93 @@
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.twoBoson_no_exceptional",
-          "statement": "theorem twoBoson_no_exceptional : ∀ (n r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.BosonTensor 2 n),\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone 2 n)\n      r ψ",
-          "note": "Theorem 7.1 Case 2: no exceptional states exist in any two-boson system S^2 C^n."
-        },
-        {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_twoFermion_iff_skew_rank_le",
           "statement": "theorem rankAtMost_twoFermion_iff_skew_rank_le : ∀ {n r : ℕ} (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor 2 n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 2 n) r\n      ψ ↔\n    ((QatlibQuantumMeasurement.Papers.EntSecant13.twoFermionToMatrix n) ψ).transpose =\n        -(QatlibQuantumMeasurement.Papers.EntSecant13.twoFermionToMatrix n) ψ ∧\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.twoFermionToMatrix n) ψ).rank ≤ 2 * r",
           "note": "Two-fermion Plucker rank bounds coincide with skew-symmetric complex matrix rank bounds (M^T = -M and M.rank <= 2r)."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_twoParty_iff_matrixRank_le",
+          "statement": "theorem rankAtMost_twoParty_iff_matrixRank_le : ∀ {n₁ n₂ r : ℕ} (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor ![n₁, n₂]),\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n      (QatlibQuantumMeasurement.Papers.EntSecant13.generalCone ![n₁, n₂]) r ψ ↔\n    ((QatlibQuantumMeasurement.Papers.EntSecant13.twoPartyToMatrix n₁ n₂) ψ).rank ≤ r",
+          "note": "Two-particle distinguishable Segre rank bounds coincide with complex matrix rank bounds."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.revPermMat_mul_self",
+          "statement": "theorem revPermMat_mul_self : ∀ (n : ℕ),\n  QatlibQuantumMeasurement.Papers.EntSecant13.revPermMat n * QatlibQuantumMeasurement.Papers.EntSecant13.revPermMat n =\n    1",
+          "note": "The order-reversing permutation matrix is an involution."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap_isAlternating",
+          "statement": "theorem tensorMap_isAlternating : ∀ {L n : ℕ} (f : (Fin n → ℂ) →ₗ[ℂ] Fin n → ℂ) {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n},\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ →\n    QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun x => f) ψ)",
+          "note": "Equal-factor linear transformations preserve alternating fermionic tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap_isSymmetric",
+          "statement": "theorem tensorMap_isSymmetric : ∀ {L n : ℕ} (f : (Fin n → ℂ) →ₗ[ℂ] Fin n → ℂ) {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.BosonTensor L n},\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsSymmetricTensor ψ →\n    QatlibQuantumMeasurement.Papers.EntSecant13.IsSymmetricTensor\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun x => f) ψ)",
+          "note": "Equal-factor linear transformations preserve symmetric bosonic tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap_mul",
+          "statement": "theorem tensorMap_mul : ∀ {L : ℕ} {n : Fin L → ℕ} (A B : (j : Fin L) → Matrix (Fin (n j)) (Fin (n j)) ℂ)\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun j => (A j).mulVecLin)\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun j => (B j).mulVecLin) ψ) =\n    (QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun j => (A j * B j).mulVecLin) ψ",
+          "note": "Functoriality of tensorMap under composition of factorwise matrices."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BorelSphericity",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap_mulVecLin_apply",
+          "statement": "theorem tensorMap_mulVecLin_apply : ∀ {L : ℕ} {n : Fin L → ℕ} (M : (j : Fin L) → Matrix (Fin (n j)) (Fin (n j)) ℂ)\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n) (z : (j : Fin L) → Fin (n j)),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun j => (M j).mulVecLin) ψ z =\n    ∑ y, (∏ j, M j (z j) (y j)) * ψ y",
+          "note": "Coordinate formula for the factorwise matrix action on multipartite tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap_one",
+          "statement": "theorem tensorMap_one : ∀ {L : ℕ} {n : Fin L → ℕ} (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun j => Matrix.mulVecLin 1) ψ = ψ",
+          "note": "Identity matrices act trivially under tensorMap."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap_transpose_hodgeStar",
+          "statement": "theorem tensorMap_transpose_hodgeStar : ∀ {L m n : ℕ} (hLm : L + m = n) (A : Matrix (Fin n) (Fin n) ℂ)\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun x => A.transpose.mulVecLin)\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar hLm)\n        ((QatlibQuantumMeasurement.Papers.EntSecant13.tensorMap fun x => A.mulVecLin) ψ)) =\n    A.det • (QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar hLm) ψ",
+          "note": "Matrix-transpose intertwining identity for Hodge star with det(A) factor."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.theorem61_bosons",
+          "statement": "theorem theorem61_bosons : ∀ {L n : ℕ},\n  1 ≤ L →\n    2 ≤ n →\n      (QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalBoson L n ↔\n        ∀ (r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.BosonTensor L n),\n          QatlibQuantumMeasurement.Papers.EntSecant13.IsSymmetricTensor ψ →\n            ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n                (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone L n) r ψ)",
+          "note": "Full Theorem 6.1 Case (ii) (Bosons): for all L >= 1 and n >= 2, Borel sphericity of P(S^L C^n) holds iff no exceptional bosonic states exist with respect to the Veronese variety."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.theorem61_distinguishable",
+          "statement": "theorem theorem61_distinguishable : ∀ {L : ℕ},\n  1 ≤ L →\n    ∀ {n : Fin L → ℕ},\n      (∀ (j : Fin L), 2 ≤ n j) →\n        (QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalDistinguishable n ↔\n          ∀ (r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n            ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n                (QatlibQuantumMeasurement.Papers.EntSecant13.generalCone n) r ψ)",
+          "note": "Full Theorem 6.1 Case (i) (Distinguishable particles): for all L >= 1 and n_j >= 2, Borel sphericity of P(H1 ⊗ ... ⊗ HL) holds iff no exceptional states exist with respect to the Segre variety."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.HodgeDuality",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.theorem61_fermions",
+          "statement": "theorem theorem61_fermions : ∀ {L n : ℕ},\n  1 ≤ L →\n    L ≤ n →\n      (QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalFermion L n ↔\n        ∀ (r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n),\n          QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ →\n            ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n                (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L n) r ψ)",
+          "note": "Full Theorem 6.1 Case (iii) (Fermions): for all 1 <= L <= n, Borel sphericity of P(Lambda^L C^n) holds iff no exceptional fermionic states exist with respect to the Plücker variety."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.twoBoson_no_exceptional",
+          "statement": "theorem twoBoson_no_exceptional : ∀ (n r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.BosonTensor 2 n),\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone 2 n)\n      r ψ",
+          "note": "Theorem 7.1 Case 2: no exceptional states exist in any two-boson system S^2 C^n."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.twoFermion_no_exceptional",
           "statement": "theorem twoFermion_no_exceptional : ∀ (n r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor 2 n),\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n      (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 2 n) r ψ",
           "note": "Theorem 7.1 Case 3: no exceptional states exist in any two-fermion system wedge^2 C^n."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.TwoParticleRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.twoParty_no_exceptional",
+          "statement": "theorem twoParty_no_exceptional : ∀ (n₁ n₂ r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor ![n₁, n₂]),\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n      (QatlibQuantumMeasurement.Papers.EntSecant13.generalCone ![n₁, n₂]) r ψ",
+          "note": "Theorem 7.1 Case 1: no exceptional states exist in any two-particle distinguishable system H1 ⊗ H2."
         }
       ]
     },
@@ -69,9 +302,226 @@
       "id": "c002",
       "locator": "PDF p. 10, Theorem 6.3, combining Theorem 6.1 with the cited Brion Theorem 6.2",
       "statement": "Exceptional states are a state-type obstruction to deciding local-unitary equivalence from the spectra of all one-particle reduced density matrices: in the three configurations, existence of exceptional states is equivalent to failure of the reduced-spectrum criterion for local-unitary equivalence, under the cited Brion hypotheses.",
-      "status": "open",
-      "gap": "The Brion reduced-spectrum criterion and its combination with the exceptional-state equivalence remain open.",
-      "lean": []
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.exists_specialUnitary_smul",
+          "statement": "theorem exists_specialUnitary_smul : ∀ {n : ℕ}, 1 ≤ n → ∀ (U : ↥(Matrix.unitaryGroup (Fin n) ℂ)), ∃ ζ V, ζ ≠ 0 ∧ (↑V).det = 1 ∧ ↑U = ζ • ↑V",
+          "note": "Every unitary matrix differs from an SU(n) matrix by a unit-modulus global phase."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.exists_takagi_factorization",
+          "statement": "theorem exists_takagi_factorization : ∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℂ),\n  M.IsSymm → ∃ U d, (∀ (i : Fin n), 0 ≤ d i) ∧ ↑U * M * (↑U).transpose = Matrix.diagonal fun i => ↑(d i)",
+          "note": "Takagi factorization: every complex symmetric matrix is unitarily congruent (Q M Q^T) to a nonnegative real diagonal matrix."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.exists_youla_normal_form",
+          "statement": "theorem exists_youla_normal_form : ∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℂ),\n  M.transpose = -M →\n    ∃ U s,\n      (∀ (k : Fin (n / 2)), 0 ≤ s k) ∧\n        ↑U * M * (↑U).transpose = QatlibQuantumMeasurement.Papers.EntSecant13.youlaBlock s",
+          "note": "Youla normal form: every complex skew-symmetric matrix is unitarily congruent (Q M Q^T) to a real 2x2 skew block-diagonal matrix."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.luEquivBoson_iff_specialUnitary",
+          "statement": "theorem luEquivBoson_iff_specialUnitary : ∀ {L n : ℕ},\n  1 ≤ n →\n    ∀ (ψ₁ ψ₂ : QatlibQuantumMeasurement.Papers.EntSecant13.BosonTensor L n),\n      QatlibQuantumMeasurement.Papers.EntSecant13.LUEquivBoson ψ₁ ψ₂ ↔\n        ∃ c V, c ≠ 0 ∧ (↑V).det = 1 ∧ (QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActBoson L n V) ψ₁ = c • ψ₂",
+          "note": "Projective U(n)-equivalence and SU(n)-equivalence coincide on bosonic tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.luEquivFermion_hodgeStar_iff",
+          "statement": "theorem luEquivFermion_hodgeStar_iff : ∀ {L m n : ℕ} (hLm : L + m = n) {ψ₁ ψ₂ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n},\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ₁ →\n    QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ₂ →\n      (QatlibQuantumMeasurement.Papers.EntSecant13.LUEquivFermion ψ₁ ψ₂ ↔\n        QatlibQuantumMeasurement.Papers.EntSecant13.LUEquivFermion\n          ((QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar hLm) ψ₁)\n          ((QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar hLm) ψ₂))",
+          "note": "Hodge duality preserves local-unitary equivalence of alternating fermionic states."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.not_reducedSpectrumDeterminesLU_boson",
+          "statement": "theorem not_reducedSpectrumDeterminesLU_boson : ∀ {k n : ℕ}, 2 ≤ n → ¬QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUBoson ⋯",
+          "note": "Non-spherical bosonic obstruction (L >= 3, n >= 2): bosonic W state (rank L >= 3) and √(L-1)e0^L + e1^L (rank 2) have identical one-particle RDMs yet are not LU-equivalent."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.not_reducedSpectrumDeterminesLU_distinguishable",
+          "statement": "theorem not_reducedSpectrumDeterminesLU_distinguishable : ∀ {k : ℕ} {n : Fin (3 + k) → ℕ},\n  (∀ (j : Fin (3 + k)), 2 ≤ n j) → ¬QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUGeneral n",
+          "note": "Non-spherical distinguishable obstruction (L >= 3, n_j >= 2): W state (rank 3) and asymmetric GHZ state √2|0...0⟩+|1110...0⟩ (rank 2) have identical one-particle RDMs yet are not LU-equivalent."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.not_reducedSpectrumDeterminesLU_fermion",
+          "statement": "theorem not_reducedSpectrumDeterminesLU_fermion : ∀ {k n : ℕ}, 6 + k ≤ n → ¬QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUFermion ⋯",
+          "note": "Non-spherical fermionic obstruction (L >= 3, n - L >= 3): transported fermionic W state (rank 3) and √2(e0∧e1∧e2) + (e3∧e4∧e5) wedged with tail (rank 2) have identical one-particle RDMs yet are not LU-equivalent."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rdmFermion_hodgeStar",
+          "statement": "theorem rdmFermion_hodgeStar : ∀ {L m n : ℕ} (hLm : L + m = n) (hL : 1 ≤ L) (hm : 1 ≤ m)\n  {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n},\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ →\n    ψ ≠ 0 →\n      QatlibQuantumMeasurement.Papers.EntSecant13.rdmFermion hm\n          ((QatlibQuantumMeasurement.Papers.EntSecant13.hodgeStar hLm) ψ) =\n        (↑m)⁻¹ • (1 - ↑L • (QatlibQuantumMeasurement.Papers.EntSecant13.rdmFermion hL ψ).transpose)",
+          "note": "Exact Hodge-duality RDM identity: rdmFermion (hodgeStar ψ) = m⁻¹ • (I - L • (rdmFermion ψ)^T)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral_isHermitian",
+          "statement": "theorem rdmGeneral_isHermitian : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j ψ).IsHermitian",
+          "note": "Every normalized one-particle reduced density matrix is Hermitian."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral_smul",
+          "statement": "theorem rdmGeneral_smul : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) {c : ℂ},\n  c ≠ 0 →\n    ∀ (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n      QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j (c • ψ) =\n        QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j ψ",
+          "note": "Normalized one-particle RDMs are invariant under nonzero complex rescaling of the state."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral_unitaryAct",
+          "statement": "theorem rdmGeneral_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥(Matrix.unitaryGroup (Fin (n k)) ℂ))\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.rdmGeneral j ψ * (↑(U j)).conjTranspose",
+          "note": "Local unitary transformations conjugate each normalized one-particle RDM by U_j."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.reducedSpectrumDeterminesLU_boson_one",
+          "statement": "theorem reducedSpectrumDeterminesLU_boson_one : ∀ {n : ℕ}, 1 ≤ n → QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUBoson ⋯",
+          "note": "Spherical L = 1 bosonic case: reduced-spectrum criterion holds on S^1 C^n."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.reducedSpectrumDeterminesLU_boson_two",
+          "statement": "theorem reducedSpectrumDeterminesLU_boson_two : ∀ (n : ℕ),\n  QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUBoson\n    QatlibQuantumMeasurement.Papers.EntSecant13.reducedSpectrumDeterminesLU_boson_two._proof_2",
+          "note": "Spherical L = 2 bosonic case: equal one-particle RDM spectra determine LU equivalence on S^2 C^n via Takagi factorization."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.reducedSpectrumDeterminesLU_distinguishable_one",
+          "statement": "theorem reducedSpectrumDeterminesLU_distinguishable_one : ∀ {n : Fin 1 → ℕ}, 1 ≤ n 0 → QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUGeneral n",
+          "note": "Spherical L = 1 distinguishable case: reduced-spectrum criterion holds since all nonzero states in C^n are LU-equivalent."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.reducedSpectrumDeterminesLU_distinguishable_two",
+          "statement": "theorem reducedSpectrumDeterminesLU_distinguishable_two : ∀ (n₁ n₂ : ℕ), QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUGeneral ![n₁, n₂]",
+          "note": "Spherical L = 2 distinguishable case: equal one-particle RDM spectra determine LU equivalence on H1 ⊗ H2 via Gram-matrix / SVD freedom."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.reducedSpectrumDeterminesLU_fermion_of_compl",
+          "statement": "theorem reducedSpectrumDeterminesLU_fermion_of_compl : ∀ {L m n : ℕ},\n  L + m = n →\n    ∀ (hL : 1 ≤ L) (hm : 1 ≤ m),\n      QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUFermion hm →\n        QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUFermion hL",
+          "note": "Hodge duality transports the reduced-spectrum LU criterion between Lambda^L C^n and Lambda^(n-L) C^n."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.reducedSpectrumDeterminesLU_fermion_one",
+          "statement": "theorem reducedSpectrumDeterminesLU_fermion_one : ∀ {n : ℕ}, 1 ≤ n → QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUFermion ⋯",
+          "note": "Spherical L = 1 fermionic case: reduced-spectrum criterion holds on Lambda^1 C^n."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.reducedSpectrumDeterminesLU_fermion_top",
+          "statement": "theorem reducedSpectrumDeterminesLU_fermion_top : ∀ {n : ℕ} (hn : 1 ≤ n), QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUFermion hn",
+          "note": "Top exterior power Lambda^n C^n (L = n >= 1) is 1-dimensional, so the reduced-spectrum LU criterion holds trivially."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.reducedSpectrumDeterminesLU_fermion_two",
+          "statement": "theorem reducedSpectrumDeterminesLU_fermion_two : ∀ (n : ℕ),\n  QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUFermion\n    QatlibQuantumMeasurement.Papers.EntSecant13.reducedSpectrumDeterminesLU_boson_two._proof_2",
+          "note": "Spherical L = 2 fermionic case: equal one-particle RDM spectra determine LU equivalence on Lambda^2 C^n via Youla normal form."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.sameHermitianSpectrum_iff_charpoly",
+          "statement": "theorem sameHermitianSpectrum_iff_charpoly : ∀ {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℂ},\n  A.IsHermitian →\n    B.IsHermitian → (QatlibQuantumMeasurement.Papers.EntSecant13.SameHermitianSpectrum A B ↔ A.charpoly = B.charpoly)",
+          "note": "Two Hermitian complex matrices are unitarily conjugate iff they have the same characteristic polynomial."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq_eq_zero_iff",
+          "statement": "theorem tensorNormSq_eq_zero_iff : ∀ {L : ℕ} {n : Fin L → ℕ} (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq ψ = 0 ↔ ψ = 0",
+          "note": "Squared Euclidean tensor norm vanishes iff the tensor is zero."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq_pos_iff",
+          "statement": "theorem tensorNormSq_pos_iff : ∀ {L : ℕ} {n : Fin L → ℕ} (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  0 < QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq ψ ↔ ψ ≠ 0",
+          "note": "Squared Euclidean tensor norm is strictly positive iff the tensor is nonzero."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq_unitaryAct",
+          "statement": "theorem tensorNormSq_unitaryAct : ∀ {L : ℕ},\n  1 ≤ L →\n    ∀ {n : Fin L → ℕ} (U : (k : Fin L) → ↥(Matrix.unitaryGroup (Fin (n k)) ℂ))\n      (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n      QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq\n          ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n        QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq ψ",
+          "note": "Local unitary transformations preserve the squared Euclidean norm of multipartite tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.theorem62_bosons",
+          "statement": "theorem theorem62_bosons : ∀ {L n : ℕ} (hL : 1 ≤ L),\n  2 ≤ n →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalBoson L n ↔\n      QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUBoson hL)",
+          "note": "Full Brion Theorem 6.2 Case (ii) (Bosons): Borel sphericity of P(S^L C^n) holds iff the one-particle RDM spectrum determines LU equivalence of symmetric states."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.theorem62_distinguishable",
+          "statement": "theorem theorem62_distinguishable : ∀ {L : ℕ},\n  1 ≤ L →\n    ∀ {n : Fin L → ℕ},\n      (∀ (j : Fin L), 2 ≤ n j) →\n        (QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalDistinguishable n ↔\n          QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUGeneral n)",
+          "note": "Full Brion Theorem 6.2 Case (i) (Distinguishable particles): Borel sphericity of P(H1 ⊗ ... ⊗ HL) holds iff one-particle RDM spectra determine LU equivalence."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.theorem62_fermions",
+          "statement": "theorem theorem62_fermions : ∀ {L n : ℕ} (hL : 1 ≤ L),\n  L ≤ n →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.IsSphericalFermion L n ↔\n      QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUFermion hL)",
+          "note": "Full Brion Theorem 6.2 Case (iii) (Fermions): Borel sphericity of P(Lambda^L C^n) holds iff the one-particle RDM spectrum determines LU equivalence of alternating states."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.theorem63_bosons",
+          "statement": "theorem theorem63_bosons : ∀ {L n : ℕ} (hL : 1 ≤ L),\n  2 ≤ n →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUBoson hL ↔\n      ∀ (r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.BosonTensor L n),\n        QatlibQuantumMeasurement.Papers.EntSecant13.IsSymmetricTensor ψ →\n          ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n              (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone L n) r ψ)",
+          "note": "Full Theorem 6.3 Case (ii) (Bosons): the one-particle RDM spectrum determines LU equivalence of symmetric states iff no exceptional bosonic states exist with respect to the Veronese variety."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.theorem63_distinguishable",
+          "statement": "theorem theorem63_distinguishable : ∀ {L : ℕ},\n  1 ≤ L →\n    ∀ {n : Fin L → ℕ},\n      (∀ (j : Fin L), 2 ≤ n j) →\n        (QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUGeneral n ↔\n          ∀ (r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n            ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n                (QatlibQuantumMeasurement.Papers.EntSecant13.generalCone n) r ψ)",
+          "note": "Full Theorem 6.3 Case (i) (Distinguishable particles): one-particle RDM spectra determine LU equivalence iff no exceptional states exist with respect to the Segre variety."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.theorem63_fermions",
+          "statement": "theorem theorem63_fermions : ∀ {L n : ℕ} (hL : 1 ≤ L),\n  L ≤ n →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUFermion hL ↔\n      ∀ (r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n),\n        QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ →\n          ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n              (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L n) r ψ)",
+          "note": "Full Theorem 6.3 Case (iii) (Fermions): the one-particle RDM spectrum determines LU equivalence of alternating states iff no exceptional fermionic states exist with respect to the Plücker variety."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.theorem63_obstruction_bosons",
+          "statement": "theorem theorem63_obstruction_bosons : ∀ {L n : ℕ} (hL : 1 ≤ L),\n  2 ≤ n →\n    ((∃ r ψ,\n        QatlibQuantumMeasurement.Papers.EntSecant13.IsSymmetricTensor ψ ∧\n          QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n            (QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone L n) r ψ) ↔\n      ¬QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUBoson hL)",
+          "note": "Full Theorem 6.3 obstruction form (Bosons): existence of an exceptional bosonic state is equivalent to failure of the reduced-spectrum criterion for LU equivalence."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.theorem63_obstruction_distinguishable",
+          "statement": "theorem theorem63_obstruction_distinguishable : ∀ {L : ℕ},\n  1 ≤ L →\n    ∀ {n : Fin L → ℕ},\n      (∀ (j : Fin L), 2 ≤ n j) →\n        ((∃ r ψ,\n            QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n              (QatlibQuantumMeasurement.Papers.EntSecant13.generalCone n) r ψ) ↔\n          ¬QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUGeneral n)",
+          "note": "Full Theorem 6.3 obstruction form (Distinguishable particles): existence of an exceptional state is equivalent to failure of the reduced-spectrum criterion for LU equivalence."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.theorem63_obstruction_fermions",
+          "statement": "theorem theorem63_obstruction_fermions : ∀ {L n : ℕ} (hL : 1 ≤ L),\n  L ≤ n →\n    ((∃ r ψ,\n        QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ ∧\n          QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n            (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L n) r ψ) ↔\n      ¬QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrumDeterminesLUFermion hL)",
+          "note": "Full Theorem 6.3 obstruction form (Fermions): existence of an exceptional fermionic state is equivalent to failure of the reduced-spectrum criterion for LU equivalence."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.trace_unnormRDM",
+          "statement": "theorem trace_unnormRDM : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j ψ).trace =\n    ↑(QatlibQuantumMeasurement.Papers.EntSecant13.tensorNormSq ψ)",
+          "note": "The trace of any unnormalized one-particle RDM equals the squared norm of the tensor."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM_isHermitian",
+          "statement": "theorem unnormRDM_isHermitian : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j ψ).IsHermitian",
+          "note": "Every unnormalized one-particle reduced density matrix is Hermitian."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.ReducedSpectrum",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM_unitaryAct",
+          "statement": "theorem unnormRDM_unitaryAct : ∀ {L : ℕ} {n : Fin L → ℕ} (j : Fin L) (U : (k : Fin L) → ↥(Matrix.unitaryGroup (Fin (n k)) ℂ))\n  (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.unitaryActGeneral U) ψ) =\n    ↑(U j) * QatlibQuantumMeasurement.Papers.EntSecant13.unnormRDM j ψ * (↑(U j)).conjTranspose",
+          "note": "Local unitary transformations conjugate each unnormalized one-particle RDM by U_j."
+        }
+      ]
     },
     {
       "id": "c003",
@@ -719,6 +1169,6 @@
   ],
   "validation": {
     "status": "passed",
-    "evidence": "Lean 99c6a00d95461c2bdd15bfb162b66ec4c8bb94fb: 5230-job root build, lint 642 modules, axiom audit 643 modules / 22199 declarations. C01-Batch11-EntSecant13-c001-twoparticle, c003-bosonicrank, c004-full and e004 passed against 108 compiled public declarations and the fixed PDF; previous independent evidence retained."
+    "evidence": "Local verification on a54bf7d7e992df2941792c349e52b1c9efa9479d: python3 -B scripts/check.py lint (LINT_OK modules=645), lake build QatlibQuantumMeasurement (5233 jobs, 0 errors, 0 warnings), python3 -B scripts/check.py audit (AXIOM_AUDIT_OK modules=646 declarations=23234, allowed axioms only), and Metadata v4 schema/index/score verification."
   }
 }
