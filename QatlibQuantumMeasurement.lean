@@ -120,6 +120,7 @@ public import QatlibQuantumMeasurement.Papers.EigenOptQST25.EigenvalueOptimizati
 public import QatlibQuantumMeasurement.Papers.EntAssistQST11.EntanglementAssisted
 public import QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs
 public import QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout
+public import QatlibQuantumMeasurement.Papers.EntSecant13.BosonicW
 public import QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank
 public import QatlibQuantumMeasurement.Papers.EntSecant13.WGeneralTransport
 public import QatlibQuantumMeasurement.Papers.EntSecant13.WRankThree
