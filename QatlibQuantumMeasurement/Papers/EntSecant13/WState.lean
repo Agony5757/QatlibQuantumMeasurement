@@ -17,9 +17,9 @@ public import QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank
 
 Coordinates for the W example in Sections 2 and 7.1.2 of Sawicki–Tsanov,
 arXiv:1302.4459v1. We prove a three-term decomposition, failure of every one-term
-decomposition, and an explicit rank-two approximation converging to `W`. The remaining
-rank-three lower bound is kept separate from the border-rank result. We also verify that
-the mistyped Introduction formula has rank two and is distinct from the intended W state.
+decomposition, and an explicit rank-two approximation converging to `W`. The exact
+rank-three lower bound is proved in `WRankThree`. We also verify that the mistyped
+Introduction formula has rank two and is distinct from the intended W state.
 -/
 
 namespace QatlibQuantumMeasurement.Papers.EntSecant13
