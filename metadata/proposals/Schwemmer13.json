@@ -4,16 +4,134 @@
     "url": "https://arxiv.org/abs/1310.8465v1",
     "sha256": "38b9a95d127c17d779f28447a6b5d61feb74b8895ac277d7f48155cb75922027"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
-      "locator": "PDF pp. 3–4, Proposition and proof following Eq. (1)",
-      "statement": "Under the stated overlap of the outcome supports of two distinct pure states, a reconstruction scheme that always returns a valid density matrix cannot be unbiased at both states.",
-      "status": "open",
-      "gap": "A finite endpoint statistic lemma and the PSD trace-one diagonal bound are checked. The general extremality proof for arbitrary distinct pure states and the overlap conditions of general measurements remain open.",
-      "lean": []
+      "locator": "PDF pp. 2–4 & Footnote [38], Eqs. (1)–(2), Proposition (LIN unbiasedness, bias–variance decomposition, general pure-state and disjoint-range mixed-state bias obstruction for always-physical estimators)",
+      "statement": "Every linear-inversion estimator from a dual frame is unbiased (Eq. (1)) with exact bias–variance decomposition Eq. (2); conversely, any reconstruction scheme that always returns a valid density matrix cannot be unbiased at two distinct pure states whose POVM outcome supports overlap (which holds automatically under any finite POVM for non-orthogonal pure states, and holds concretely for 1-qubit Pauli measurements), nor at two mixed states whose supports are disjoint while sharing a positive-probability outcome (Footnote [38]).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.bias_variance_decomposition_and_lin_unbiased_eq1_eq2",
+          "statement": "theorem bias_variance_decomposition_and_lin_unbiased_eq1_eq2 : ∀ {Ω : Type u_1} {A : Type u_2} {D : Type u_3} [inst : Fintype Ω] [inst_1 : Fintype A] [inst_2 : Fintype D]\n  [DecidableEq D] (p : Ω → ℝ),\n  ∑ x, p x = 1 →\n    ∀ (Fhat : Ω → ℝ) (F0 : ℝ) (freq : Ω → A → ℝ) (M Ddual : A → Matrix D D ℂ) (ρ0 : Matrix D D ℂ),\n      (∀ (a : A), ∑ x, ↑(p x) * ↑(freq x a) = (ρ0 * M a).trace) →\n        ∑ a, (ρ0 * M a).trace • Ddual a = ρ0 →\n          have meanF := ∑ x, p x * Fhat x;\n          have varF := ∑ x, p x * Fhat x ^ 2 - meanF ^ 2;\n          ∑ x, p x * (Fhat x - F0) ^ 2 = varF + (meanF - F0) ^ 2 ∧ ∑ x, ↑(p x) • ∑ a, ↑(freq x a) • Ddual a = ρ0",
+          "note": "Eqs. (1)–(2): exact bias–variance decomposition and unbiasedness of dual-frame linear inversion (LIN)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.posSemidef_quad_eq_zero_iff_mulVec_eq_zero",
+          "statement": "theorem posSemidef_quad_eq_zero_iff_mulVec_eq_zero : ∀ {D : Type u_1} [inst : Fintype D] [DecidableEq D] {A : Matrix D D ℂ},\n  A.PosSemidef → ∀ (v : D → ℂ), star v ⬝ᵥ A.mulVec v = 0 ↔ A.mulVec v = 0",
+          "note": "Kernel-quadratic characterization for PSD matrices used in the general pure/mixed-state bias Proposition."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.kernel_subset_of_psd_mixture",
+          "statement": "theorem kernel_subset_of_psd_mixture : ∀ {Ω : Type u_1} {D : Type u_2} [inst : Fintype Ω] [inst_1 : Fintype D] [DecidableEq D] (p : Ω → ℝ),\n  (∀ (f : Ω), 0 ≤ p f) →\n    ∀ (ρhat : Ω → Matrix D D ℂ),\n      (∀ (f : Ω), (ρhat f).PosSemidef) →\n        ∀ (ρ : Matrix D D ℂ),\n          ∑ f, ↑(p f) • ρhat f = ρ → ∀ (f₀ : Ω), 0 < p f₀ → ∀ (v : D → ℂ), ρ.mulVec v = 0 → (ρhat f₀).mulVec v = 0",
+          "note": "Kernel inclusion ker(ρ) ⊆ ker(ρ̂(f₀)) for every positive-probability outcome of an unbiased physical estimator."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.eq_pureProj_of_kernel_subset",
+          "statement": "theorem eq_pureProj_of_kernel_subset : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] {ψ : D → ℂ},\n  QatlibQuantumMeasurement.Papers.Schwemmer13.IsUnitKet ψ →\n    ∀ {σ : Matrix D D ℂ},\n      QatlibQuantumMeasurement.Papers.Schwemmer13.IsValidState σ →\n        (∀ (v : D → ℂ), (QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ψ).mulVec v = 0 → σ.mulVec v = 0) →\n          σ = QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ψ",
+          "note": "Pure-state extremality: ker(|ψ⟩⟨ψ|) ⊆ ker(σ) forces σ = |ψ⟩⟨ψ| for any valid density matrix σ."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.exists_povm_overlap_of_nonorthogonal",
+          "statement": "theorem exists_povm_overlap_of_nonorthogonal : ∀ {Ω : Type u_1} {D : Type u_2} [inst : Fintype Ω] [inst_1 : Fintype D] [inst_2 : DecidableEq D] (M : Ω → Matrix D D ℂ),\n  (∀ (f : Ω), (M f).PosSemidef) →\n    ∑ f, M f = 1 →\n      ∀ (ψ₁ ψ₂ : D → ℂ),\n        star ψ₁ ⬝ᵥ ψ₂ ≠ 0 → ∃ f, 0 < (star ψ₁ ⬝ᵥ (M f).mulVec ψ₁).re ∧ 0 < (star ψ₂ ⬝ᵥ (M f).mulVec ψ₂).re",
+          "note": "Automatic outcome-support overlap for any two non-orthogonal pure states under any finite POVM."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.physical_estimator_bias_proposition_and_mixed_generalization",
+          "statement": "theorem physical_estimator_bias_proposition_and_mixed_generalization : ∀ {Ω : Type u_1} {D : Type u_2} [inst : Fintype Ω] [inst_1 : Fintype D] [inst_2 : DecidableEq D]\n  (ρhat : Ω → Matrix D D ℂ),\n  (∀ (f : Ω), QatlibQuantumMeasurement.Papers.Schwemmer13.IsValidState (ρhat f)) →\n    (∀ (p₁ p₂ : Ω → ℝ),\n        (∀ (f : Ω), 0 ≤ p₁ f) →\n          (∀ (f : Ω), 0 ≤ p₂ f) →\n            ∀ (ψ₁ ψ₂ : D → ℂ),\n              QatlibQuantumMeasurement.Papers.Schwemmer13.IsUnitKet ψ₁ →\n                QatlibQuantumMeasurement.Papers.Schwemmer13.IsUnitKet ψ₂ →\n                  QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ψ₁ ≠\n                      QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ψ₂ →\n                    (∃ f', 0 < p₁ f' ∧ 0 < p₂ f') →\n                      ¬(∑ f, ↑(p₁ f) • ρhat f = QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ψ₁ ∧\n                          ∑ f, ↑(p₂ f) • ρhat f = QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ψ₂)) ∧\n      (∀ (M : Ω → Matrix D D ℂ),\n          (∀ (f : Ω), (M f).PosSemidef) →\n            ∑ f, M f = 1 →\n              ∀ (ψ₁ ψ₂ : D → ℂ),\n                QatlibQuantumMeasurement.Papers.Schwemmer13.IsUnitKet ψ₁ →\n                  QatlibQuantumMeasurement.Papers.Schwemmer13.IsUnitKet ψ₂ →\n                    QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ψ₁ ≠\n                        QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ψ₂ →\n                      star ψ₁ ⬝ᵥ ψ₂ ≠ 0 →\n                        ¬(∑ f, ↑(star ψ₁ ⬝ᵥ (M f).mulVec ψ₁).re • ρhat f =\n                              QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ψ₁ ∧\n                            ∑ f, ↑(star ψ₂ ⬝ᵥ (M f).mulVec ψ₂).re • ρhat f =\n                              QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ψ₂)) ∧\n        ∀ (p₁ p₂ : Ω → ℝ),\n          (∀ (f : Ω), 0 ≤ p₁ f) →\n            (∀ (f : Ω), 0 ≤ p₂ f) →\n              ∀ (ρ₁ ρ₂ : Matrix D D ℂ),\n                (∀ (v : D → ℂ), ∃ u₁ u₂, v = u₁ + u₂ ∧ ρ₁.mulVec u₁ = 0 ∧ ρ₂.mulVec u₂ = 0) →\n                  (∃ f', 0 < p₁ f' ∧ 0 < p₂ f') → ¬(∑ f, ↑(p₁ f) • ρhat f = ρ₁ ∧ ∑ f, ↑(p₂ f) • ρhat f = ρ₂)",
+          "note": "p. 3 Proposition & Footnote [38]: general finite-dimensional pure-state and disjoint-range mixed-state bias obstruction for always-physical estimators."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.direct_qubit_pauli_physical_bias",
+          "statement": "theorem direct_qubit_pauli_physical_bias : ∀ (ρhat : (Fin 3 → Bool) → Matrix (Fin 2) (Fin 2) ℂ),\n  (∀ (f : Fin 3 → Bool), QatlibQuantumMeasurement.Papers.Schwemmer13.IsValidState (ρhat f)) →\n    have pZero := fun f => (if f 0 = false then 1 else 0) * (1 / 2) * (1 / 2);\n    have pPlus := fun f => (1 / 2 * if f 1 = false then 1 else 0) * (1 / 2);\n    have ket0 := ![1, 0];\n    have ketPlus := ![(↑√2)⁻¹, (↑√2)⁻¹];\n    ¬(∑ f, ↑(pZero f) • ρhat f = QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ket0 ∧\n        ∑ f, ↑(pPlus f) • ρhat f = QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ketPlus)",
+          "note": "Concrete 1-qubit Pauli measurement instantiation proving simultaneous unbiasedness is impossible for any always-physical estimator."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "PDF pp. 3–4 & SM 2–3 pp. 6–7, Eqs. (3)–(4), (6)–(10) (Convex linearization of figures of merit, one-sided Hoeffding confidence regions, O(1/√N_s) convergence, copy sufficiency, and Gaussian √d overhead)",
+      "statement": "Any convex/concave figure of merit admits an affine linearization C(ρ) ≥ Tr(ρ L) + c_0 (Eqs. (3), (8)–(10)); evaluating the linear bound directly from independent bounded measurement scores across settings yields a one-sided Hoeffding confidence lower bound Ĉ = ∑_s X̄_s - √(h² |ln(1 - γ)| / (2 N_s)) (Eq. (4)) with exact finite-sample coverage ≥ γ, vanishing width O(1/√N_s) → 0, and copy sufficiency N_s ≥ h² |ln(1 - γ)| / (2 ε²), avoiding the √d dimensional radius overhead of multivariate Gaussian confidence regions (SM 3, Eqs. (6)–(7)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.convex_linearization_bloch_eq3_eq8_eq10",
+          "statement": "theorem convex_linearization_bloch_eq3_eq8_eq10 : ∀ {D : Type u_1} {K : Type u_2} [inst : Fintype D] [inst_1 : DecidableEq D] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K],\n  0 < Fintype.card D →\n    ∀ (S : K → Matrix D D ℂ),\n      (∀ (i : K), (S i).trace = 0) →\n        (∀ (i j : K), (S i * S j).trace = if i = j then 1 else 0) →\n          ∀ (g : (K → ℝ) → ℝ) (x' grad : K → ℝ),\n            (∀ (x : K → ℝ), g x' + ∑ i, grad i * (x i - x' i) ≤ g x) →\n              have l0 := g x' - ∑ i, x' i * grad i;\n              have L := ↑l0 • 1 + ∑ i, ↑(grad i) • S i;\n              have rho := fun x => ↑(1 / ↑(Fintype.card D)) • 1 + ∑ i, ↑(x i) • S i;\n              (∀ (x : K → ℝ), (rho x * L).trace.re = g x' + ∑ i, grad i * (x i - x' i)) ∧\n                ∀ (x : K → ℝ), (rho x * L).trace.re ≤ g x",
+          "note": "Eqs. (3), (8)–(10): exact convex/concave linearization for Bloch-sphere observables and quadratic purity/fidelity bounds."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.hoeffding_onesided_confidence_and_sm3_eq4_eq6_eq7",
+          "statement": "theorem hoeffding_onesided_confidence_and_sm3_eq4_eq6_eq7 : ∀ {Ω : Type u_1} {S : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : Fintype S] (μP : MeasureTheory.Measure Ω)\n  [MeasureTheory.IsProbabilityMeasure μP] (Ns : ℕ),\n  0 < Ns →\n    ∀ (X : S × Fin Ns → Ω → ℝ) (lmin lmax μ : S → ℝ),\n      ProbabilityTheory.iIndepFun X μP →\n        (∀ (sk : S × Fin Ns), AEMeasurable (X sk) μP) →\n          (∀ (s : S) (k : Fin Ns), ∀ᵐ (ω : Ω) ∂μP, X (s, k) ω ∈ Set.Icc (lmin s) (lmax s)) →\n            (∀ (s : S) (k : Fin Ns), ∫ (ω : Ω), X (s, k) ω ∂μP = μ s) →\n              ∀ (γ : ℝ),\n                0 < γ →\n                  γ < 1 →\n                    have hsq := ∑ s, (lmax s - lmin s) ^ 2;\n                    have linEst := fun ω => ∑ s, (∑ k, X (s, k) ω) / ↑Ns;\n                    have width := √(hsq * |Real.log (1 - γ)| / (2 * ↑Ns));\n                    μP {ω | linEst ω - width > ∑ s, μ s} ≤ ENNReal.ofReal (1 - γ) ∧\n                      ENNReal.ofReal γ ≤ μP {ω | linEst ω - width ≤ ∑ s, μ s} ∧\n                        Filter.Tendsto (fun n => √(hsq * |Real.log (1 - γ)| / (2 * ↑n))) Filter.atTop (nhds 0) ∧\n                          ∀ (ε : ℝ), 0 < ε → hsq * |Real.log (1 - γ)| / (2 * ε ^ 2) ≤ ↑Ns → width ≤ ε",
+          "note": "Eq. (4): measure-theoretic one-sided Hoeffding confidence lower bound with coverage ≥ γ, O(1/√N_s) vanishing width, and explicit copy sufficiency."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.sm3_gaussian_confidence_radius_overhead",
+          "statement": "theorem sm3_gaussian_confidence_radius_overhead : 3 / 2 < √(-2 * Real.log (1 - 68 / 100)) ∧ ∀ (d : ℕ) (σ N : ℝ), 0 < N → ∑ _i, σ ^ 2 / N = ↑d * (σ ^ 2 / N)",
+          "note": "SM 3 Eqs. (6)–(7): 2D 68% Gaussian radius r₂ > 3/2 > 1 and d-dimensional √d squared-norm overhead."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "PDF pp. 7–8, SM 4, Eqs. (11)–(16) (QFI spectral-vs-Lyapunov equivalence, exact Fréchet derivative of QFI, purity derivative, and von Neumann entropy derivative)",
+      "statement": "For any positive-definite diagonal density matrix ρ = diag(λ), the Lyapunov integral representation Tr[(H ρ² + ρ² H - 2 ρ H ρ) J_ρ⁻¹(H)] (Eqs. (13)–(14)) equals the spectral QFI 2 ∑_{j,k} ((λ_j - λ_k)² / (λ_j + λ_k)) H_{jk} H_{kj} (Eq. (11)), its exact matrix Fréchet derivative in direction S yields Eq. (12) identically, the purity derivative is 2 Tr(S ρ) (Eq. (15)), and for traceless S the von Neumann entropy derivative -Tr(S (log ρ ± I)) equals -Tr(S log ρ) (Eq. (16)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.sm4_qfi_purity_entropy_derivatives_eq11_eq16",
+          "statement": "theorem sm4_qfi_purity_entropy_derivatives_eq11_eq16 : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] (lam : D → ℝ),\n  (∀ (j : D), 0 < lam j) →\n    ∀ (H S : Matrix D D ℂ),\n      have ρ := Matrix.diagonal fun j => ↑(lam j);\n      have A := H * ρ * ρ + ρ * ρ * H - 2 • (ρ * H * ρ);\n      have B := QatlibQuantumMeasurement.Papers.Schwemmer13.lyapunovInvDiag lam H;\n      have dA := H * (S * ρ + ρ * S) + (S * ρ + ρ * S) * H - 2 • (S * H * ρ + ρ * H * S);\n      have dB := -QatlibQuantumMeasurement.Papers.Schwemmer13.lyapunovInvDiag lam ((1 / 2) • (S * B + B * S));\n      (A * B).trace = QatlibQuantumMeasurement.Papers.Schwemmer13.spectralQFI lam H ∧\n        (dA * B + A * dB).trace =\n            4 *\n              ∑ j,\n                ∑ k,\n                  ∑ l,\n                    ↑((lam j * lam k + lam j * lam l + lam k * lam l - 3 * lam j ^ 2) /\n                              ((lam j + lam k) * (lam j + lam l))) *\n                          H j k *\n                        S k l *\n                      H l j ∧\n          (∀ (t : ℂ),\n              ((ρ + t • S) * (ρ + t • S)).trace = (ρ * ρ).trace + t * (2 * (S * ρ).trace) + t ^ 2 * (S * S).trace) ∧\n            (S.trace = 0 →\n              ∀ (L : Matrix D D ℂ), -(S * (L - 1)).trace = -(S * (L + 1)).trace ∧ -(S * (L - 1)).trace = -(S * L).trace)",
+          "note": "SM 4 Eqs. (11)–(16): QFI spectral-vs-Lyapunov equivalence, exact Fréchet derivative Eq. (12), purity derivative Eq. (15), and traceless entropy derivative Eq. (16)."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF p. 4, Eq. (5) & tightness remark (Linear negativity witness lower bound and tightness)",
+      "statement": "For any bipartite density matrix ρ_{AB} and Hermitian operator L satisfying 0 ≤ L^{T_A} ≤ I, the negativity obeys the repaired linear lower bound N(ρ_{AB}) ≥ -Tr(ρ_{AB} L) = Tr(ρ_{AB} W) (with W = -L, -I ≤ W^{T_A} ≤ 0), which is tight at L = (P_-)^{T_A} (W = -(P_-)^{T_A}) where P_- projects onto the negative eigenspace of ρ_{AB}^{T_A}. (Printed Eq. (5) omits the minus sign and the tightness remark omits both the minus sign and the partial transpose; see confirmed counterexample e001.)",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA_involutive",
+          "statement": "theorem partialTransposeA_involutive : ∀ {A : Type u_1} {B : Type u_2} (M : Matrix (A × B) (A × B) ℂ),\n  QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA\n      (QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA M) =\n    M",
+          "note": "Involutivity (A^{T_A})^{T_A} = A of the bipartite partial transpose."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA_isHermitian",
+          "statement": "theorem partialTransposeA_isHermitian : ∀ {A : Type u_1} {B : Type u_2} {M : Matrix (A × B) (A × B) ℂ},\n  M.IsHermitian → (QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA M).IsHermitian",
+          "note": "Hermiticity preservation of bipartite partial transpose."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.trace_mul_partialTransposeA",
+          "statement": "theorem trace_mul_partialTransposeA : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] (M N : Matrix (A × B) (A × B) ℂ),\n  (M * N).trace =\n    (QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA M *\n        QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA N).trace",
+          "note": "Self-adjointness identity Tr(A B^{T_A}) = Tr(A^{T_A} B) underlying linear negativity witnesses."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+          "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.repaired_negativity_linear_lower_bound_eq5",
+          "statement": "theorem repaired_negativity_linear_lower_bound_eq5 : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A]\n  [inst_3 : DecidableEq B] (ρ : Matrix (A × B) (A × B) ℂ)\n  (hρ : QatlibQuantumMeasurement.Papers.Schwemmer13.IsValidState ρ),\n  (∀ (L : Matrix (A × B) (A × B) ℂ),\n      (QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA L).PosSemidef →\n        (1 - QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA L).PosSemidef →\n          -(ρ * L).trace.re ≤ QatlibQuantumMeasurement.Papers.Schwemmer13.negativity ρ ⋯) ∧\n    ∃ L_opt,\n      (QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA L_opt).PosSemidef ∧\n        (1 - QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA L_opt).PosSemidef ∧\n          -(ρ * L_opt).trace.re = QatlibQuantumMeasurement.Papers.Schwemmer13.negativity ρ ⋯",
+          "note": "Repaired Eq. (5): N(ρ_{AB}) ≥ -Tr(ρ_{AB} L) for 0 ≤ L^{T_A} ≤ I, tight at L = (P_-)^{T_A} (W = -(P_-)^{T_A})."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -21,8 +139,8 @@
       "id": "s001",
       "note": "Two finite laws sharing a positive-mass record cannot yield the two opposite endpoint means for the same statistic valued in the unit interval.",
       "lean": {
-        "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.noEndpointMeans",
         "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.OverlapBias",
+        "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.noEndpointMeans",
         "statement": "theorem noEndpointMeans : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p q f : Ω → ℝ),\n  (∀ (x : Ω), 0 ≤ p x) →\n    (∀ (x : Ω), 0 ≤ q x) →\n      (∀ (x : Ω), 0 ≤ f x) →\n        (∀ (x : Ω), f x ≤ 1) → ∑ x, p x = 1 → ∀ (x : Ω), 0 < p x → 0 < q x → ¬(∑ y, p y * f y = 1 ∧ ∑ y, q y * f y = 0)",
         "note": "Two finite laws sharing a positive-mass record cannot yield the two opposite endpoint means for the same statistic valued in the unit interval."
       }
@@ -31,15 +149,25 @@
       "id": "s002",
       "note": "The real part of any diagonal entry of a trace-one PSD matrix lies in the unit interval.",
       "lean": {
-        "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.realDiag_unit",
         "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.OverlapBias",
+        "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.realDiag_unit",
         "statement": "theorem realDiag_unit : ∀ {ι : Type u_1} [inst : Fintype ι] {A : Matrix ι ι ℂ},\n  A.PosSemidef → A.trace = 1 → ∀ (i : ι), 0 ≤ (A i i).re ∧ (A i i).re ≤ 1",
         "note": "The real part of any diagonal entry of a trace-one PSD matrix lies in the unit interval."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Confirmed counterexample e001 (Fixed PDF p. 4, Eq. (5) & tightness sentence): printed N(ρ_{AB}) ≥ Tr(ρ_{AB} L) for 0 ≤ L^{T_A} ≤ I is refuted by ρ_{AB} = |00⟩⟨00|, L = I (N = 0 < 1 = Tr(ρ_{AB} L)); printed tightness claim with L = P_- is refuted by Bell state |Φ⁺⟩⟨Φ⁺| where P_- = |Ψ⁻⟩⟨Ψ⁻| yields Tr(ρ_Bell P_-) = 0 ≠ 1/2 = N(ρ_Bell) and ⟨Φ⁺|P_-^{T_A}|Φ⁺⟩ = -1/2 < 0 (not PSD).",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence",
+        "fqn": "QatlibQuantumMeasurement.Papers.Schwemmer13.erratum_e001_eq5_negativity_sign_and_tightness",
+        "statement": "theorem erratum_e001_eq5_negativity_sign_and_tightness : have ρsep := QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj fun p => if p = (0, 0) then 1 else 0;\nhave L_id := 1;\nhave ketPhiP := fun p => if p = (0, 0) ∨ p = (1, 1) then (↑√2)⁻¹ else 0;\nhave ketPsiM := fun p => if p = (0, 1) then (↑√2)⁻¹ else if p = (1, 0) then -(↑√2)⁻¹ else 0;\nhave ρBell := QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ketPhiP;\nhave Pminus := QatlibQuantumMeasurement.Papers.Schwemmer13.pureProj ketPsiM;\n(∃ (hρsep : QatlibQuantumMeasurement.Papers.Schwemmer13.IsValidState ρsep),\n    (QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA L_id).PosSemidef ∧\n      (1 - QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA L_id).PosSemidef ∧\n        QatlibQuantumMeasurement.Papers.Schwemmer13.negativity ρsep ⋯ = 0 ∧\n          (ρsep * L_id).trace.re = 1 ∧\n            QatlibQuantumMeasurement.Papers.Schwemmer13.negativity ρsep ⋯ < (ρsep * L_id).trace.re) ∧\n  (QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA ρBell).mulVec ketPsiM = -(1 / 2) • ketPsiM ∧\n    (ρBell * Pminus).trace.re = 0 ∧\n      (star ketPhiP ⬝ᵥ (QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA Pminus).mulVec ketPhiP).re =\n          -(1 / 2) ∧\n        (ρBell * -QatlibQuantumMeasurement.Papers.Schwemmer13.partialTransposeA Pminus).trace.re = 1 / 2",
+        "note": "Confirmed counterexample e001 (Fixed PDF p. 4, Eq. (5) & tightness sentence): printed N(ρ_{AB}) ≥ Tr(ρ_{AB} L) for 0 ≤ L^{T_A} ≤ I is refuted by ρ_{AB} = |00⟩⟨00|, L = I (N = 0 < 1 = Tr(ρ_{AB} L)); printed tightness claim with L = P_- is refuted by Bell state |Φ⁺⟩⟨Φ⁺| where P_- = |Ψ⁻⟩⟨Ψ⁻| yields Tr(ρ_Bell P_-) = 0 ≠ 1/2 = N(ρ_Bell) and ⟨Φ⁺|P_-^{T_A}|Φ⁺⟩ = -1/2 < 0 (not PSD)."
       }
     }
   ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48778817410 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Local verification on a4732b8f370364f4f221a778e060f272d9451568: python3 -B scripts/check.py lint (LINT_OK modules=658), lake build QatlibQuantumMeasurement (5247 jobs, 0 errors, 0 warnings), python3 -B scripts/check.py audit (AXIOM_AUDIT_OK modules=659 declarations=24742, allowed axioms only), and score_paper.py whole-paper + finding verification."
   }
 }

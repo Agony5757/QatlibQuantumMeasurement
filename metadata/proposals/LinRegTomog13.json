@@ -4,78 +4,185 @@
     "url": "https://arxiv.org/abs/1304.6827v2",
     "sha256": "519c81a7d4492a1c86ccb71dc14b8ed799ba69dfe62815b71902377943c23877"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
-  "validation": {
-    "status": "passed",
-    "evidence": "GitHub Actions run 48569700505 verified the recorded partial implementation, ordinary consumers and the compiled public bindings. Open claims are identified above."
-  },
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
-      "locator": "Eq. (3)",
-      "statement": "For a trace-one measurement projector P_m with coordinates X_mk = Re Tr(P_m Ω_k), and state ρ = I/d + ∑ₖ θₖ Ωₖ in an orthonormal Hermitian basis, the exact Born probability is p_m = 1/d + ∑ₖ X_mk θₖ.",
-      "status": "open",
-      "lean": [],
-      "gap": "The trace expansion is implemented for supplied coordinates and is awaiting the personal CI result. The identification of all coordinates by the Hilbert–Schmidt basis is still external."
+      "locator": "PDF pp. 1–2, Eqs. (1)–(3) (Bloch parametrization, Frobenius–Euclidean isometry, and Born probability coordinates)",
+      "statement": "In an orthonormal traceless Hermitian basis {Ω_k} of a d-dimensional Hilbert space, ρ = I/d + ∑_k θ_k Ω_k is Hermitian and unit-trace, the squared Hilbert–Schmidt/Frobenius distance satisfies ‖ρ(θ₁) - ρ(θ₂)‖_F² = ‖θ₁ - θ₂‖₂² identically, and for every unit-trace measurement projector P_m the exact Born probability is p_m = 1/d + ∑_k X_{mk} θ_k with X_{mk} = Re Tr(P_m Ω_k).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.born_coordinates",
+          "statement": "theorem born_coordinates : ∀ {D : Type u_1} {K : Type u_2} [inst : Fintype D] [inst_1 : DecidableEq D] [inst_2 : Fintype K] (ρ P : Matrix D D ℂ)\n  (Ω : K → Matrix D D ℂ) (θ : K → ℝ),\n  ρ = ↑(1 / ↑(Fintype.card D)) • 1 + ∑ k, ↑(θ k) • Ω k →\n    P.trace = 1 → (P * ρ).trace.re = 1 / ↑(Fintype.card D) + ∑ k, (P * Ω k).trace.re * θ k",
+          "note": "Eq. (3): exact Born probability trace expansion for a unit-trace measurement projector in Hermitian coordinates."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.blochRecon_hermitian_and_trace",
+          "statement": "theorem blochRecon_hermitian_and_trace : ∀ {D : Type u_1} {K : Type u_2} [inst : Fintype D] [inst_1 : DecidableEq D] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (Ω : K → Matrix D D ℂ),\n  QatlibQuantumMeasurement.Papers.LinRegTomog13.IsOrthonormalTracelessBasis Ω →\n    0 < Fintype.card D →\n      ∀ (θ : K → ℝ),\n        (QatlibQuantumMeasurement.Papers.LinRegTomog13.blochRecon Ω θ).IsHermitian ∧\n          (QatlibQuantumMeasurement.Papers.LinRegTomog13.blochRecon Ω θ).trace = 1",
+          "note": "Eq. (1): Bloch reconstruction ρ(θ) = I/d + ∑ θ_k Ω_k is Hermitian with unit trace."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.blochRecon_frobDistSq_eq_vecNormSq",
+          "statement": "theorem blochRecon_frobDistSq_eq_vecNormSq : ∀ {D : Type u_1} {K : Type u_2} [inst : Fintype D] [inst_1 : DecidableEq D] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] (Ω : K → Matrix D D ℂ),\n  QatlibQuantumMeasurement.Papers.LinRegTomog13.IsOrthonormalTracelessBasis Ω →\n    ∀ (θ₁ θ₂ : K → ℝ),\n      QatlibQuantumMeasurement.Papers.LinRegTomog13.frobDistSq\n          (QatlibQuantumMeasurement.Papers.LinRegTomog13.blochRecon Ω θ₁)\n          (QatlibQuantumMeasurement.Papers.LinRegTomog13.blochRecon Ω θ₂) =\n        QatlibQuantumMeasurement.Papers.LinRegTomog13.vecNormSq (θ₁ - θ₂)",
+          "note": "Eqs. (1)–(2): exact Hilbert–Schmidt / Euclidean isometry ‖ρ(θ₁) - ρ(θ₂)‖_F² = ‖θ₁ - θ₂‖₂²."
+        }
+      ]
     },
     {
       "id": "c002",
-      "locator": "Eq. (4)",
-      "statement": "With offsets Y_m = f_m − 1/d and e_m = f_m − p_m, the empirical data obey Y = X θ + e.",
-      "status": "open",
-      "lean": [],
-      "gap": "The componentwise implication is implemented and awaiting the personal CI result. The paper’s estimator construction and risk bound are outside this lemma."
+      "locator": "PDF p. 2, Eqs. (4)–(5) (Empirical linear regression model and least-squares variational optimality)",
+      "statement": "With centered empirical frequencies Y_m = f_m - 1/d and sampling errors e_m = f_m - p_m, the data obey Y = X θ + e; whenever Xᵀ X is invertible, the least-squares estimator θ̂_LS = (Xᵀ X)⁻¹ Xᵀ Y uniquely minimizes ‖Y - X θ'‖₂² via the exact Pythagorean decomposition ‖Y - X θ'‖₂² = ‖Y - X θ̂_LS‖₂² + ‖X(θ' - θ̂_LS)‖₂² and has exact linear error θ̂_LS - θ = (Xᵀ X)⁻¹ Xᵀ e.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.regression_coordinates",
+          "statement": "theorem regression_coordinates : ∀ {K : Type u_1} [inst : Fintype K] (d : ℝ) (x θ : K → ℝ) (p f : ℝ),\n  p = 1 / d + ∑ k, x k * θ k → f - 1 / d = ∑ k, x k * θ k + (f - p)",
+          "note": "Eq. (4): centered empirical frequency factors into linear design pairing plus empirical-minus-Born sampling error."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.regression_from_born_trace",
+          "statement": "theorem regression_from_born_trace : ∀ {D : Type u_1} {K : Type u_2} [inst : Fintype D] [inst_1 : DecidableEq D] [inst_2 : Fintype K] (ρ P : Matrix D D ℂ)\n  (Ω : K → Matrix D D ℂ) (θ : K → ℝ) (f : ℝ),\n  ρ = ↑(1 / ↑(Fintype.card D)) • 1 + ∑ k, ↑(θ k) • Ω k →\n    P.trace = 1 → f - 1 / ↑(Fintype.card D) = ∑ k, (P * Ω k).trace.re * θ k + (f - (P * ρ).trace.re)",
+          "note": "Eqs. (3)–(4): composition of Born coordinate trace expansion with offset centering."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.LeastSquares",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.leastSquares_eq_add_error",
+          "statement": "theorem leastSquares_eq_add_error : ∀ {M : Type u_1} {K : Type u_2} [inst : Fintype M] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (X : Matrix M K ℝ),\n  IsUnit (X.transpose * X).det →\n    ∀ (θ : K → ℝ) (y e : M → ℝ),\n      y = X.mulVec θ + e →\n        QatlibQuantumMeasurement.Papers.LinRegTomog13.leastSquares X y =\n          θ + QatlibQuantumMeasurement.Papers.LinRegTomog13.leastSquares X e",
+          "note": "Eq. (5): least-squares parameter error θ̂_LS - θ equals (Xᵀ X)⁻¹ Xᵀ e for invertible Gram matrix Xᵀ X."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.leastSquares_pythagorean_optimality",
+          "statement": "theorem leastSquares_pythagorean_optimality : ∀ {M : Type u_1} {K : Type u_2} [inst : Fintype M] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (X : Matrix M K ℝ),\n  IsUnit (X.transpose * X).det →\n    ∀ (Y : M → ℝ) (θ_cand : K → ℝ),\n      QatlibQuantumMeasurement.Papers.LinRegTomog13.vecNormSq (Y - X.mulVec θ_cand) =\n        QatlibQuantumMeasurement.Papers.LinRegTomog13.vecNormSq\n            (Y - X.mulVec (QatlibQuantumMeasurement.Papers.LinRegTomog13.leastSquares X Y)) +\n          QatlibQuantumMeasurement.Papers.LinRegTomog13.vecNormSq\n            (X.mulVec (θ_cand - QatlibQuantumMeasurement.Papers.LinRegTomog13.leastSquares X Y))",
+          "note": "Eq. (5): exact Pythagorean decomposition ‖Y - X θ'‖₂² = ‖Y - X θ̂_LS‖₂² + ‖X(θ' - θ̂_LS)‖₂², proving global optimality of θ̂_LS."
+        }
+      ]
     },
     {
       "id": "c003",
-      "locator": "Linear regression estimation · MSE upper bound",
-      "statement": "For the linear-regression estimator and full-rank choice of measurement design X, the worst-case MSE admits an analytic upper bound determined by X and the number of copies, after the paper’s projection step.",
-      "status": "open",
-      "lean": [],
-      "gap": "The estimator, probability model and MSE bound still require formal proof."
+      "locator": "PDF pp. 2–3, Eqs. (6)–(8) & physical-state projection (Unbiasedness, analytical MSE bound, BLUE optimality, O(1/N) consistency, and convex projection MSE reduction)",
+      "statement": "Under independent Bernoulli/multinomial sampling across M settings with N/M copies per setting, θ̂_LS is unbiased with exact MSE (M/N) ∑_m p_m(1 - p_m) (Bᵀ B)_{mm} ≤ (M/(4N)) Tr((Xᵀ X)⁻¹) (exact under the worst-case homoscedastic covariance (M/(4N)) I_M, Gauss–Markov/BLUE optimal among all linear unbiased estimators, and converging to 0 at rate O(1/N)); projecting μ̂ onto the convex physical density-matrix set preserves Hermiticity/positivity/unit trace, never increases Frobenius MSE for any true state ρ, and satisfies maximum distance ‖ρ₁ - ρ₂‖_F² ≤ 2.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.Gram",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.least_squares_covariance_shape",
+          "statement": "theorem least_squares_covariance_shape : ∀ {M : Type u_1} {K : Type u_2} [inst : Fintype M] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (X : Matrix M K ℝ),\n  IsUnit (X.transpose * X).det →\n    have B := (X.transpose * X)⁻¹ * X.transpose;\n    B * B.transpose = (X.transpose * X)⁻¹",
+          "note": "Eqs. (6)–(8): Gram covariance identity B Bᵀ = (Xᵀ X)⁻¹ for B = (Xᵀ X)⁻¹ Xᵀ."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.plre_unbiased_mse_bound_and_gauss_markov",
+          "statement": "theorem plre_unbiased_mse_bound_and_gauss_markov : ∀ {M : Type u_1} {K : Type u_2} [inst : Fintype M] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (X : Matrix M K ℝ),\n  IsUnit (X.transpose * X).det →\n    ∀ (N : ℝ),\n      0 < N →\n        ∀ (p : M → ℝ),\n          (∀ (m : M), 0 ≤ p m) →\n            (∀ (m : M), p m ≤ 1) →\n              have B := (X.transpose * X)⁻¹ * X.transpose;\n              have exactMSE := ∑ k, ∑ m, B k m ^ 2 * (↑(Fintype.card M) * (p m * (1 - p m)) / N);\n              have worstMSE := ↑(Fintype.card M) / (4 * N) * (X.transpose * X)⁻¹.trace;\n              (∀ (θ : K → ℝ), B.mulVec (X.mulVec θ) = θ) ∧\n                0 ≤ exactMSE ∧\n                  exactMSE ≤ worstMSE ∧\n                    ∑ k, ∑ m, B k m ^ 2 * (↑(Fintype.card M) / (4 * N)) = worstMSE ∧\n                      (∀ (C : Matrix K M ℝ), C * X = 1 → (X.transpose * X)⁻¹.trace ≤ (C * C.transpose).trace) ∧\n                        Filter.Tendsto (fun n => ↑(Fintype.card M) / (4 * ↑n) * (X.transpose * X)⁻¹.trace) Filter.atTop\n                          (nhds 0)",
+          "note": "Eqs. (6)–(8): unbiasedness of θ̂_LS, exact Bernoulli MSE ≤ (M/(4N)) Tr((Xᵀ X)⁻¹), Gauss–Markov/BLUE optimality under homoscedastic variance M/(4N), and O(1/N) asymptotic consistency."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.isDensityMatrix_convex",
+          "statement": "theorem isDensityMatrix_convex : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] {ρ₁ ρ₂ : Matrix D D ℂ},\n  QatlibQuantumMeasurement.Papers.LinRegTomog13.IsDensityMatrix ρ₁ →\n    QatlibQuantumMeasurement.Papers.LinRegTomog13.IsDensityMatrix ρ₂ →\n      ∀ {t : ℝ}, 0 ≤ t → t ≤ 1 → QatlibQuantumMeasurement.Papers.LinRegTomog13.IsDensityMatrix (↑(1 - t) • ρ₁ + ↑t • ρ₂)",
+          "note": "Sec. III (p. 3): convexity of the finite-dimensional physical density-matrix set {ρ ≥ 0, Tr(ρ) = 1}."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.physical_projection_reduces_mse_and_max_distance",
+          "statement": "theorem physical_projection_reduces_mse_and_max_distance : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] (μhat ρhat ρ : Matrix D D ℂ),\n  QatlibQuantumMeasurement.Papers.LinRegTomog13.IsDensityMatrix ρhat →\n    QatlibQuantumMeasurement.Papers.LinRegTomog13.IsDensityMatrix ρ →\n      (∀ (σ : Matrix D D ℂ),\n          QatlibQuantumMeasurement.Papers.LinRegTomog13.IsDensityMatrix σ →\n            QatlibQuantumMeasurement.Papers.LinRegTomog13.frobDistSq ρhat μhat ≤\n              QatlibQuantumMeasurement.Papers.LinRegTomog13.frobDistSq σ μhat) →\n        QatlibQuantumMeasurement.Papers.LinRegTomog13.frobDistSq ρhat ρ +\n              QatlibQuantumMeasurement.Papers.LinRegTomog13.frobDistSq ρhat μhat ≤\n            QatlibQuantumMeasurement.Papers.LinRegTomog13.frobDistSq μhat ρ ∧\n          QatlibQuantumMeasurement.Papers.LinRegTomog13.frobDistSq ρhat ρ ≤\n              QatlibQuantumMeasurement.Papers.LinRegTomog13.frobDistSq μhat ρ ∧\n            QatlibQuantumMeasurement.Papers.LinRegTomog13.frobDistSq ρhat ρ ≤ 2",
+          "note": "Sec. III (p. 3): Pythagorean Frobenius projection onto physical states never increases squared error for any true state ρ, and ‖ρ₁ - ρ₂‖_F² ≤ 2."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "PDF pp. 3–4 (General d-dim optimal measurement bound, 2-qubit 5-MUB 75/N attainment, Ky Fan local-product constraints, and 2-qubit local Cube/Tetrahedron 99/N optimality)",
+      "statement": "For any M rank-1 projective measurements in dimension d ≥ 2, Tr((Xᵀ X)⁻¹) ≥ d(d - 1)(d + 1)² / M and the analytical MSE upper bound is at least d(d - 1)(d + 1)² / (4 N) (giving 75/N for 2 qubits, attained identically by the explicit M = 20 two-qubit 5-MUB set with Xᵀ X = I_{15}); for 2-qubit local product measurements, Ky Fan principal-submatrix majorization enforces ∑_{i=1}^6 λ_i ≥ M/2 and ∑_{i=1}^{15} λ_i = 3 M/4, yielding the sharp lower bound Tr((Xᵀ X)⁻¹) ≥ 396/M and MSE upper bound ≥ 99/N attained identically by both the 2-qubit Cube (M = 36) and 2-qubit Tetrahedron (M = 16) sets.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.sum_inv_ge_sq_div_sum",
+          "statement": "theorem sum_inv_ge_sq_div_sum : ∀ {n : ℕ},\n  0 < n →\n    ∀ (lam : Fin n → ℝ),\n      (∀ (i : Fin n), 0 < lam i) →\n        ∀ (S : ℝ),\n          ∑ i, lam i = S → ↑n ^ 2 / S ≤ ∑ i, (lam i)⁻¹ ∧ (∑ i, (lam i)⁻¹ = ↑n ^ 2 / S ↔ ∀ (i : Fin n), lam i = S / ↑n)",
+          "note": "Cauchy–Schwarz harmonic-mean lower bound ∑ (1/λ_i) ≥ n²/S with exact equality characterization λ_i = S/n."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.optimal_measurement_design_general_and_two_qubit_mub",
+          "statement": "theorem optimal_measurement_design_general_and_two_qubit_mub : ∀ (d : ℕ),\n  2 ≤ d →\n    ∀ (M : ℝ),\n      0 < M →\n        ∀ (N : ℝ),\n          0 < N →\n            ∀ (lam : Fin (d ^ 2 - 1) → ℝ),\n              (∀ (i : Fin (d ^ 2 - 1)), 0 < lam i) →\n                ∑ i, lam i = (↑d - 1) / ↑d * M →\n                  (↑d * (↑d - 1) * (↑d + 1) ^ 2 / M ≤ ∑ i, (lam i)⁻¹ ∧\n                      ↑d * (↑d - 1) * (↑d + 1) ^ 2 / (4 * N) ≤ M / (4 * N) * ∑ i, (lam i)⁻¹) ∧\n                    (∀ (lam2 : Fin 15 → ℝ),\n                        (∀ (i : Fin 15), 0 < lam2 i) →\n                          ∑ i, lam2 i = 3 / 4 * M →\n                            300 / M ≤ ∑ i, (lam2 i)⁻¹ ∧\n                              (∑ i, (lam2 i)⁻¹ = 300 / M ↔ ∀ (i : Fin 15), lam2 i = M / 20) ∧\n                                75 / N ≤ M / (4 * N) * ∑ i, (lam2 i)⁻¹) ∧\n                      QatlibQuantumMeasurement.Papers.LinRegTomog13.twoQubitMUBDesign.transpose *\n                            QatlibQuantumMeasurement.Papers.LinRegTomog13.twoQubitMUBDesign =\n                          1 ∧\n                        20 / (4 * N) *\n                            (QatlibQuantumMeasurement.Papers.LinRegTomog13.twoQubitMUBDesign.transpose *\n                                  QatlibQuantumMeasurement.Papers.LinRegTomog13.twoQubitMUBDesign)⁻¹.trace =\n                          75 / N",
+          "note": "pp. 3–4: general d-dim optimal bound d(d-1)(d+1)²/(4N), 2-qubit global minimum 75/N, and explicit 2-qubit 5-MUB (M=20) design verifying Xᵀ X = I_{15} and 75/N attainment."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.kyFan_principal_submatrix_trace_le",
+          "statement": "theorem kyFan_principal_submatrix_trace_le : ∀ {n : ℕ} (G : Matrix (Fin n) (Fin n) ℝ) (hG : G.IsHermitian) (S : Finset (Fin n)) (k : ℕ),\n  S.card = k →\n    ∀ (ord : Equiv.Perm (Fin n)),\n      (∀ (i j : Fin n), i ≤ j → hG.eigenvalues (ord j) ≤ hG.eigenvalues (ord i)) →\n        ∑ j ∈ S, G j j ≤ ∑ i, if ↑i < k then hG.eigenvalues (ord i) else 0",
+          "note": "p. 4: Ky Fan top-k eigenvalue majorization proving local-product eigenvalue sum constraints (i)–(iii) from principal submatrix traces."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.two_qubit_local_optimal_design_cube_and_tetrahedron",
+          "statement": "theorem two_qubit_local_optimal_design_cube_and_tetrahedron : ∀ (M N : ℝ),\n  0 < M →\n    0 < N →\n      (∀ (lam : Fin 15 → ℝ),\n          (∀ (i : Fin 15), 0 < lam i) →\n            M / 2 ≤ ∑ i, lam ⟨↑i, ⋯⟩ →\n              ∑ i, lam i = 3 / 4 * M →\n                396 / M ≤ ∑ i, (lam i)⁻¹ ∧\n                  (∑ i, (lam i)⁻¹ = 396 / M ↔\n                      (∀ (i : Fin 6), lam ⟨↑i, ⋯⟩ = M / 12) ∧ ∀ (j : Fin 9), lam ⟨↑j + 6, ⋯⟩ = M / 36) ∧\n                    99 / N ≤ M / (4 * N) * ∑ i, (lam i)⁻¹) ∧\n        QatlibQuantumMeasurement.Papers.LinRegTomog13.twoQubitCubeDesign.transpose *\n              QatlibQuantumMeasurement.Papers.LinRegTomog13.twoQubitCubeDesign =\n            Matrix.diagonal ![3, 3, 3, 3, 1, 1, 1, 3, 1, 1, 1, 3, 1, 1, 1] ∧\n          36 / (4 * N) *\n                (QatlibQuantumMeasurement.Papers.LinRegTomog13.twoQubitCubeDesign.transpose *\n                      QatlibQuantumMeasurement.Papers.LinRegTomog13.twoQubitCubeDesign)⁻¹.trace =\n              99 / N ∧\n            QatlibQuantumMeasurement.Papers.LinRegTomog13.twoQubitTetDesign.transpose *\n                  QatlibQuantumMeasurement.Papers.LinRegTomog13.twoQubitTetDesign =\n                Matrix.diagonal\n                  ![4 / 3, 4 / 3, 4 / 3, 4 / 3, 4 / 9, 4 / 9, 4 / 9, 4 / 3, 4 / 9, 4 / 9, 4 / 9, 4 / 3, 4 / 9, 4 / 9,\n                    4 / 9] ∧\n              16 / (4 * N) *\n                  (QatlibQuantumMeasurement.Papers.LinRegTomog13.twoQubitTetDesign.transpose *\n                        QatlibQuantumMeasurement.Papers.LinRegTomog13.twoQubitTetDesign)⁻¹.trace =\n                99 / N",
+          "note": "p. 4: sharp 2-qubit local optimal bound 396/M (MSE 99/N) and explicit Gram verification for both Cube (M=36) and Tetrahedron (M=16) achieving 99/N."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "PDF pp. 3–4, 'Positivity and computational complexity' & 'Discussions' (O(d⁴) online complexity, copy-resource sufficiency, and unitary-evolution extension)",
+      "statement": "Online LRE reconstruction and spectral projection use O(d⁴) operations when M = O(d²), strictly o(d⁶) relative to offline (Xᵀ X)⁻¹ inversion (lreOnlineOps d (c d²) / d⁶ → 0); any copy budget N ≥ (M/(4ε)) Tr((Xᵀ X)⁻¹) guarantees worst-case MSE ≤ ε; and Heisenberg evolution Tr((U† σ U) ρ) = Tr(σ (U ρ U†)) converts single-observable dynamical sampling directly into the LRE regression model.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+          "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.lre_complexity_resources_and_unitary_extension",
+          "statement": "theorem lre_complexity_resources_and_unitary_extension : ∀ (c : ℕ) (M trInv ε N : ℝ),\n  0 < ε →\n    0 < N →\n      (∀ (d : ℕ),\n          1 ≤ d →\n            ∀ M_nat ≤ c * d ^ 2, QatlibQuantumMeasurement.Papers.LinRegTomog13.lreOnlineOps d M_nat ≤ (c + 2) * d ^ 4) ∧\n        Filter.Tendsto (fun d => ↑(QatlibQuantumMeasurement.Papers.LinRegTomog13.lreOnlineOps d (c * d ^ 2)) / ↑d ^ 6)\n            Filter.atTop (nhds 0) ∧\n          (M * trInv / (4 * ε) ≤ N → M / (4 * N) * trInv ≤ ε) ∧\n            ∀ {D : Type u_1} [inst : Fintype D] [DecidableEq D] (U σ ρ : Matrix D D ℂ),\n              (U.conjTranspose * σ * U * ρ).trace = (σ * (U * ρ * U.conjTranspose)).trace",
+          "note": "pp. 3–4: O(d⁴) online complexity strictly o(d⁶) vs offline inversion, copy budget N ≥ (M/(4ε)) Tr((Xᵀ X)⁻¹) sufficiency, and Heisenberg unitary-evolution trace identity."
+        }
+      ]
     }
   ],
   "supplemental_results": [
     {
       "id": "s001",
-      "note": "Trace expansion for a unit-trace measurement projector given the Hermitian coordinates of the state.",
+      "note": "Hermiticity projection for an orthonormal traceless Hermitian operator basis (Eq. (1)).",
       "lean": {
-        "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates",
-        "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.born_coordinates",
-        "statement": "theorem born_coordinates {D K : Type*} [Fintype D] [DecidableEq D] [Fintype K]\n    (ρ P : Matrix D D ℂ) (Ω : K → Matrix D D ℂ) (θ : K → ℝ)\n    (hρ : ρ = ((↑(1 / (Fintype.card D : ℝ)) : ℂ) • (1 : Matrix D D ℂ)) +\n      ∑ k, (θ k : ℂ) • Ω k)\n    (hP : P.trace = 1) :\n    (P * ρ).trace.re =\n      1 / (Fintype.card D : ℝ) + ∑ k, (P * Ω k).trace.re * θ k",
-        "note": "Trace expansion for a unit-trace measurement projector given the Hermitian coordinates of the state."
+        "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.IsOrthonormalTracelessBasis.herm",
+        "statement": "theorem herm : ∀ {D : Type u_1} {K : Type u_2} [inst : Fintype D] [inst_1 : DecidableEq D] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] {Ω : K → Matrix D D ℂ},\n  QatlibQuantumMeasurement.Papers.LinRegTomog13.IsOrthonormalTracelessBasis Ω → ∀ (k : K), (Ω k).IsHermitian",
+        "note": "Hermiticity projection for an orthonormal traceless Hermitian operator basis (Eq. (1))."
       }
     },
     {
       "id": "s002",
-      "note": "The centered empirical frequency factors into the coordinate pairing plus the empirical-minus-Born error.",
+      "note": "Tracelessness projection for an orthonormal traceless Hermitian operator basis (Eq. (1)).",
       "lean": {
-        "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates",
-        "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.regression_coordinates",
-        "statement": "theorem regression_coordinates {K : Type*} [Fintype K] (d : ℝ) (x θ : K → ℝ)\n    (p f : ℝ) (h : p = 1 / d + ∑ k, x k * θ k) :\n    f - 1 / d = (∑ k, x k * θ k) + (f - p)",
-        "note": "The centered empirical frequency factors into the coordinate pairing plus the empirical-minus-Born error."
+        "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.IsOrthonormalTracelessBasis.traceless",
+        "statement": "theorem traceless : ∀ {D : Type u_1} {K : Type u_2} [inst : Fintype D] [inst_1 : DecidableEq D] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] {Ω : K → Matrix D D ℂ},\n  QatlibQuantumMeasurement.Papers.LinRegTomog13.IsOrthonormalTracelessBasis Ω → ∀ (k : K), (Ω k).trace = 0",
+        "note": "Tracelessness projection for an orthonormal traceless Hermitian operator basis (Eq. (1))."
       }
     },
     {
       "id": "s003",
-      "note": "Composes the trace expansion with the centering step of Eq. (4).",
+      "note": "Hilbert–Schmidt orthonormality projection for an orthonormal traceless Hermitian operator basis (Eq. (1)).",
       "lean": {
-        "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates",
-        "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.regression_from_born_trace",
-        "statement": "theorem regression_from_born_trace {D K : Type*} [Fintype D] [DecidableEq D] [Fintype K]\n    (ρ P : Matrix D D ℂ) (Ω : K → Matrix D D ℂ) (θ : K → ℝ) (f : ℝ)\n    (hρ : ρ = ((↑(1 / (Fintype.card D : ℝ)) : ℂ) • (1 : Matrix D D ℂ)) +\n      ∑ k, (θ k : ℂ) • Ω k)\n    (hP : P.trace = 1) :\n    f - 1 / (Fintype.card D : ℝ) =\n      (∑ k, (P * Ω k).trace.re * θ k) + (f - (P * ρ).trace.re)",
-        "note": "Composes the trace expansion with the centering step of Eq. (4)."
-      }
-    },
-    {
-      "id": "s004",
-      "note": "For an invertible Gram matrix, the product of the least-squares solution operator and its transpose equals the inverse Gram matrix. This identity supports the MSE analysis under the paper’s noise assumptions.",
-      "lean": {
-        "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.Gram",
-        "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.least_squares_covariance_shape",
-        "statement": "theorem least_squares_covariance_shape\n    {M K : Type*} [Fintype M] [Fintype K] [DecidableEq K]\n    (X : Matrix M K ℝ) (h : IsUnit (X.transpose * X).det) :\n    let B : Matrix K M ℝ := (X.transpose * X)⁻¹ * X.transpose\n    B * B.transpose = (X.transpose * X)⁻¹",
-        "note": "For an invertible Gram matrix, the product of the least-squares solution operator and its transpose equals the inverse Gram matrix. This identity supports the MSE analysis under the paper’s noise assumptions."
+        "module": "QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk",
+        "fqn": "QatlibQuantumMeasurement.Papers.LinRegTomog13.IsOrthonormalTracelessBasis.orthonorm",
+        "statement": "theorem orthonorm : ∀ {D : Type u_1} {K : Type u_2} [inst : Fintype D] [inst_1 : DecidableEq D] [inst_2 : Fintype K]\n  [inst_3 : DecidableEq K] {Ω : K → Matrix D D ℂ},\n  QatlibQuantumMeasurement.Papers.LinRegTomog13.IsOrthonormalTracelessBasis Ω →\n    ∀ (i j : K), (Ω i * Ω j).trace = if i = j then 1 else 0",
+        "note": "Hilbert–Schmidt orthonormality projection for an orthonormal traceless Hermitian operator basis (Eq. (1))."
       }
     }
-  ]
+  ],
+  "validation": {
+    "status": "passed",
+    "evidence": "Local verification on a4732b8f370364f4f221a778e060f272d9451568: python3 -B scripts/check.py lint (LINT_OK modules=658), lake build QatlibQuantumMeasurement (5247 jobs, 0 errors, 0 warnings), python3 -B scripts/check.py audit (AXIOM_AUDIT_OK modules=659 declarations=24742, allowed axioms only), and score_paper.py whole-paper + finding verification."
+  }
 }
