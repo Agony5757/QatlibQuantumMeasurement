@@ -19,316 +19,844 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Sec. I–II, Eqs. (1)–(8), and Appendix A algebraic MPO/pseudoinverse reconstruction core",
-      "statement": "Local operator space cardinality (N-R+1)(d^2)^R and linear scaling in chain length N, factored reduction-map consistency, Penrose pseudoinverse range-reconstruction identity (Eq. (7)/(A2)), MPO contraction linearity/uniqueness, and local-to-global error propagation bounds.",
+      "locator": "Sec. I–II, Eqs. (1)–(8), Def. 1, Theorem 1, and Appendix A Eqs. (A1)–(A10)",
+      "statement": "For an N-site d-level quantum chain with orthonormal local Pauli basis, the linear maps E_{IJ}(X̂) = tr_J[(X̂ ⊗ I_I) Ô_{I∪J}] depend solely on local reductions, every finite-dimensional complex linear map admits a Moore–Penrose pseudoinverse satisfying all four Penrose axioms, and every (l, r)-invertible density matrix ρ̂ is exactly reconstructed and uniquely determined from its contiguous R-site reduced density matrices via the backward Moore–Penrose recursion of Theorem 1.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c002",
-      "locator": "Concrete partial-trace operator algebra, complex SVD existence for Moore-Penrose pseudoinverses, and finite-sample statistical error analysis",
-      "statement": "End-to-end scalable MPO reconstruction of n-body density matrices from local reduced density matrices with rigorous SVD stability and statistical error bounds.",
+      "locator": "Appendix B, Eqs. (B1)–(B15), Lemma 1 (MPO (l, r)-invertibility)",
+      "statement": "Every conformable matrix product operator with full-rank left/right transfer blocks has exact intermediate rank D_k on E_{I_k J_k}, proving Appendix B Lemma 1 that generic spanning MPOs are (l, r)-invertible.",
       "aspects": [
         "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Sec. II Eq. (9) and Appendix C Eqs. (C3)–(C9) (stochastic least-squares, Tikhonov regularization, and Cramér–Rao bound)",
+      "statement": "Stochastic noisy matrix inversion reduces in expectation to Tikhonov-regularized least squares with strictly positive definite normal matrix Bᵀ B + σ² I, unique global minimizer, spectral SVD smoothing factor f_i = s_i²/(s_i² + σ²) bounding amplification by f_i/s_i ≤ 1/(2σ), Cramér–Rao PSD covariance inequality, and renormalized Hilbert–Schmidt distance propagation.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Sec. I–II, Eqs. (2), (8), (B1), Fig. 2 (asymptotic exponential separation and polynomial resource scaling)",
+      "statement": "Local R-site MPO tomography requires (N − R + 1) d^{2R} = O(N) expectation values and N d² D² MPO parameters, achieving exponential asymptotic reduction (N − R + 1) d^{2R}/d^{2N} → 0 and (N − R + 1) 4^R/6^N → 0 as N → ∞ alongside polynomial/linear copy and classical post-processing complexity.",
+      "aspects": [
+        "asymptotic",
+        "resource"
       ]
     }
   ],
   "theorem_bindings": [
     {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.densityMatrix_trace_eq_one",
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.ConformableMPO.hD0",
       "claims": [
-        "c001"
+        "c002"
       ],
-      "note": "The to-be-reconstructed state `ρ̂` of Sec. I: a Hermitian, positive semidefinite operator of unit trace on the `N`-site Hilbert space. -/ public def IsDensityMatrix {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℂ) : Prop := A.IsHermitian ∧ Matrix.PosSemidef A ∧ A.trace = 1 /-- A density matrix has unit trace by definition."
+      "note": "Repaired conformable Eq. (B1): left boundary bond dimension D_0 = 1."
     },
     {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localOperatorSpaceDim_eq",
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.ConformableMPO.hDN",
       "claims": [
-        "c001"
+        "c002"
       ],
-      "note": "Geometry of the chain of Sec. I: `N` sites of local dimension `d`, with local information on reductions to `R` contiguous sites. -/ public structure ChainGeometry where siteCount : ℕ localDim : ℕ blockLength : ℕ /-- The number `N - R + 1` of contiguous blocks of `R` sites, i.e. the range `k = 1, …, N - R + 1` of the block index of Eq. (8). -/ public def ChainGeometry.blockCount (g : ChainGeometry) : ℕ := g.siteCount - g.blockLength + 1 /-- Dimension `d ^ (2 * R)` of the operator space `V_I` of Eq. (2) on a block of `R` sites; it is independent of the total number of sites `N`. -/ public def ChainGeometry.blockOperatorDim (g : ChainGeometry) : ℕ := g.localDim ^ (2 * g.blockLength) /-- Eq. (2): the space `V_I` spanned by the products `P̂_i^{(α_i)}`, `i ∈ I`, has dimension `d ^ (2 * m)` for `|I| = m`, i.e. `(d^2)^m` basis operators."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localData_card",
-      "claims": [
-        "c001"
-      ],
-      "note": "Eq. (8): the input of the reconstruction scheme consists of the `(N - R + 1) * (d^2)^R` local expectation values of all products of basis operators on all blocks of `R` contiguous sites."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.blockCount_le_succ_siteCount",
-      "claims": [
-        "c001"
-      ],
-      "note": "The block index range of Eq. (8) is bounded by `N + 1`."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localData_card_le",
-      "claims": [
-        "c001"
-      ],
-      "note": "Eq. (8) again: the number of local data is at most `(N + 1) * (d^2)^R`, hence linear in the system size `N` once `R` and `d` are fixed."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.mpo_parameter_count",
-      "claims": [
-        "c001"
-      ],
-      "note": "Eq. (B1): a matrix product operator with bond dimension `D` and `d^2 = |ι|` basis operators per site is parametrized by `N * (d^2 * D^2)` real numbers, i.e. linearly many in the number of sites."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.coefficient_eq_expectation",
-      "claims": [
-        "c001"
-      ],
-      "note": "Eq. (1): expanding a reduction `ρ̂_k = ∑_α c_α P̂^{(α)}` in an orthonormal operator basis — the Gram matrix being `⟨P̂^{(α)}, P̂^{(β)}⟩ = δ_{αβ}`, here rendered by `gram` — the expansion coefficients are recovered from the expectation values `tr[ρ̂_k P̂^{(β)}]`, written as the pairing `∑_α c_α ⟨P̂^{(α)}, P̂^{(β)}⟩`."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.reduction_determined_by_expectations",
-      "claims": [
-        "c001"
-      ],
-      "note": "Eq. (1) and Eq. (8): the local expectation values determine the reduction uniquely — two coefficient vectors that produce the same expectation values coincide. This is the statement that the `ρ̂_k` are \"completely specified\" by the local data."
+      "note": "Repaired conformable Eq. (B1): right boundary bond dimension D_N = 1."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.EIJ_eq_of_reduction_eq",
       "claims": [
         "c001"
       ],
-      "note": "The map `E_{IJ}` of Eq. (3)–(4), factored through the reduction `Ô_{I∪J}`: the functional `G` is the partial trace `tr_J [X̂ ·]` of Eq. (4) applied to the reduction of `Ô` to `I ∪ J`. -/ public def EIJ {Op Red X Y : Type*} (reduction : Op → Red) (G : Red → X → Y) (O : Op) : X → Y := fun x => G (reduction O) x /-- Eq. (4): the map `E_{IJ}` depends only on the reduction `Ô_{I∪J}` of `Ô` to `I ∪ J`, so two operators with the same reduction induce the same map."
+      "note": "Abstract Eq. (4): E_{IJ} depends only on the reduction to I ∪ J."
     },
     {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.rank_defect_vanishes",
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.appendixA_step_exact",
       "claims": [
         "c001"
       ],
-      "note": "Eq. (A5): the rank defect `dim ker φ` vanishes, because the two ranks occurring in the rank–nullity bound coincide by the `(l,r)`-invertibility condition of Definition 1."
+      "note": "Concrete Appendix A (Eqs. (A3)–(A6)): under concrete (l, r)-invertibility (Def. 1, Eq. (5)), the comparison map φ is injective on range(E) and the local Moore–Penrose inversion step is exact."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.appendixB_gamma_rank_eq_bondDim",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix B (Eqs. (B8)–(B14)): exact rank equality rank(Γ_{IJ}) = D_k for conformable MPOs with full-rank left/right transfer blocks."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.appendixB_lemma1_rank_eq",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix B Lemma 1 (Eqs. (B11)–(B15)): generic spanning conformable MPOs satisfy the exact rank equality rank(E_{I_k J_k}) = rank(E_{I'_k J'_k}) = D_k required for (l, r)-invertibility."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.blockCount_le_succ_siteCount",
+      "claims": [
+        "c004"
+      ],
+      "note": "Contiguous R-site block count N − R + 1 ≤ N + 1."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.coefficient_eq_expectation",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (1): expansion coefficients in an orthonormal basis equal expectation values."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ_eq_local_partialTrace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Concrete Eqs. (3)–(4): E_{IJ}(X̂) = tr_J[(X̂ ⊗ I_I) Ô_{I∪J}] depends exclusively on the local reduction Ô_{I∪J}."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.cramer_rao_psd_consequence",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix C Eq. (C9): Cramér–Rao PSD covariance inequality implies variance lower bound for every linear contrast."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.densityMatrix_trace_eq_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "Density matrices have unit trace."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp_embedSubOp",
+      "claims": [
+        "c001"
+      ],
+      "note": "Functoriality of concrete subsystem operator embeddings."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp_mul",
+      "claims": [
+        "c001"
+      ],
+      "note": "Multiplicativity of subsystem operator embeddings on shared/disjoint supports."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.eq_of_map_eq_of_ker_trivial",
       "claims": [
         "c001"
       ],
-      "note": "Eq. (A5)–(A6): if `φ` — the comparison map of Eq. (A4) — preserves differences and has trivial kernel (`dim ker φ = 0`), then `φ (E(Ŷ)) = φ (E(X̂ Ŷ))` forces `E(Ŷ) = E(X̂ Ŷ)`; this is the step that makes the recursion of Eq. (A2) well defined."
+      "note": "Abstract Eqs. (A5)–(A6): trivial kernel of φ forces E(Ŷ) = E(X̂ Ŷ)."
     },
     {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.pinv_iterate_consistent",
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.eq_zero_of_conjTranspose_mul_self_eq_zero",
       "claims": [
         "c001"
       ],
-      "note": "Data-only record of a linear map `E` together with its Moore–Penrose pseudoinverse `Ē`, the pair inverted in the recursion of Eq. (7)/(A2). -/ public structure PseudoInversePair (V W : Type*) where map : V → W pinv : W → V /-- The Moore–Penrose condition used in Eq. (A2)–(A3): `Ē` is a right inverse of `E` on the range of `E`, i.e. `E Ē E = E`. -/ public def PseudoInversePair.IsPenroseOnRange {V W : Type*} (p : PseudoInversePair V W) : Prop := ∀ v : V, p.map (p.pinv (p.map v)) = p.map v /-- `iterateMap f n v` is the `n`-fold iterate of `f` applied to `v`; it indexes the backwards recursion of Eq. (7) over the sites `k = N - r, …, l + 1`. -/ public def iterateMap {V : Type*} (f : V → V) : ℕ → V → V | 0, v => v | n + 1, v => f (iterateMap f n v) /-- Eq. (7)/(A2)–(A3): if `Ē` satisfies the Penrose condition `E Ē E = E`, then each step `Ŷ_{k-1} = Ē (X̂_k Ŷ_k)` of the recursion preserves the value of `E`, and hence so do all iterates over the chain `k = N - r, …, l + 1`."
+      "note": "Aᴴ A = 0 implies A = 0 for complex matrices."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.erratum_e001_appendixC_covariance_mismatch",
+      "claims": [],
+      "note": "Confirmed counterexample e001 (Appendix C, p. 7, Eqs. (C6)–(C8)): printed linear-in-σ C'_{k,l} = δ_{k,l} σ/√(d^{r+l}) yields diagonal sum d^{2l} σ/√(d^{r+l}) ≠ σ², and even with repaired variance σ²/d^{r+l} the sum over d^{2l} indices gives d^{l-r} σ² ≠ σ² whenever l ≠ r (e.g. d=2, l=2, r=1 gives 2σ²); Eq. (C8) also omits identity I in (Bᵀ B + σ²)⁻¹.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.erratum_e002_appendixB_bond_dim_mismatch",
+      "claims": [],
+      "note": "Confirmed counterexample e002 (Appendix B, p. 5, below Eq. (B1)): printed dimensions P_1[α] ∈ ℂ^{1×D_1} and P_i[α] ∈ ℂ^{D_i×D_{i+1}} (i=2,…,N−1) are non-conformable for matrix multiplication P_1[α_1] P_2[α_2] whenever D_1 ≠ D_2 (should be P_i[α] ∈ ℂ^{D_{i-1}×D_i}); the product P_1[1]⋯P_M[1] also prints M instead of N.",
+      "supplemental": "s002"
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.expectation_eq_local_form",
       "claims": [
         "c001"
       ],
-      "note": "Theorem 1, Eq. (6)/(A1)/(A8): if the local replacement step of Eq. (7) leaves the expectation value `F k = tr_N [X̂_1 ⋯ X̂_k Ŷ_k ρ̂]` invariant at every site `k = l, …, m - 1`, then the global expectation value at `m` equals the local form at `l`, i.e. `tr_N [X̂_1 ⋯ X̂_N ρ̂] = tr_N [X̂_1 ⋯ X̂_l Ŷ_l ρ̂]`."
+      "note": "Abstract Theorem 1 Eq. (6)/(A8): telescoping local expectation invariance."
     },
     {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.sqrt_scale",
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.finrank_range_concreteEIJ_le_of_subset_left",
       "claims": [
         "c001"
       ],
-      "note": "Scaling law of the Hilbert–Schmidt norm, `‖c A‖₂ = |c| ‖A‖₂`, obtained from `tr ((c A)^2) = c^2 tr (A^2)` (so `‖A‖₂ = s` is written as `sqrt ((c * s)^2)`); it is what makes the distance `D` of Eq. (9) scale invariant."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsNorm_zero",
-      "claims": [
-        "c001"
-      ],
-      "note": "Hilbert–Schmidt norm `‖A‖₂ = sqrt (tr (A²))`; for the Hermitian operators of the paper `A²` stands for `Aᴴ A`. This is the norm entering the definition of `D` below Eq. (9). -/ public noncomputable def hsNorm {n : Type*} [Fintype n] (A : Matrix n n ℝ) : ℝ := Real.sqrt (Matrix.trace (A * A)) /-- The Hilbert–Schmidt norm of the zero operator vanishes."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_self",
-      "claims": [
-        "c001"
-      ],
-      "note": "The renormalized Hilbert–Schmidt distance `D(ρ̂, ρ̂_rec) = ‖ρ̂_rec - ρ̂‖₂ / ‖ρ̂‖₂` of the main text below Eq. (9), where `dev` is the norm difference and `purity = ‖ρ̂‖₂` the natural scale of the state. -/ public noncomputable def hsDistance (dev purity : ℝ) : ℝ := dev / purity /-- `D(ρ̂, ρ̂) = 0`: the distance of a state to itself vanishes."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_purity_one",
-      "claims": [
-        "c001"
-      ],
-      "note": "With unit purity `‖ρ̂‖₂ = 1` the distance `D` of Eq. (9) reduces to the raw Hilbert–Schmidt difference."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_mono",
-      "claims": [
-        "c001"
-      ],
-      "note": "Monotonicity of `D` of Eq. (9) in the norm difference, at fixed positive purity."
+      "note": "Rank monotonicity of E_{IJ} when restricting left subsystem I."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_le_of_abs_le",
       "claims": [
-        "c001"
+        "c003"
       ],
-      "note": "Eq. (9) and Fig. 2: a bound `|dev| ≤ bound` on the Hilbert–Schmidt norm difference yields the state-error bound `D ≤ bound / ‖ρ̂‖₂`."
+      "note": "Eq. (9): Hilbert–Schmidt norm deviation bound yields state-error bound D ≤ bound / ‖ρ̂‖₂."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_mono",
+      "claims": [
+        "c003"
+      ],
+      "note": "Monotonicity of renormalized Hilbert–Schmidt distance D."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_purity_one",
+      "claims": [
+        "c003"
+      ],
+      "note": "Unit-purity simplification of D in Eq. (9)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_self",
+      "claims": [
+        "c003"
+      ],
+      "note": "Renormalized Hilbert–Schmidt distance D(ρ̂, ρ̂) = 0 (Eq. (9))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsNorm_zero",
+      "claims": [
+        "c003"
+      ],
+      "note": "Hilbert–Schmidt norm of zero vanishes."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.inverse_amplification",
       "claims": [
+        "c003"
+      ],
+      "note": "Small singular value error amplification 1/σ motivating Tikhonov regularization (Sec. C)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.linMapPinv_apply_on_range",
+      "claims": [
         "c001"
       ],
-      "note": "Sec. C and the remark below Eq. (8): errors on small singular values are amplified by the inversion. If the singular value `sigma` drops below `dev / M`, the reconstruction error exceeds `M`, so `1 / sigma` blows up as `sigma → 0`."
+      "note": "Lifted linear-map Moore–Penrose pseudoinverse satisfies E(E⁺(E x)) = E x."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localData_card",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (8): exact local tomographic dataset cardinality (N − R + 1) d^{2R}."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localData_card_le",
+      "claims": [
+        "c004"
+      ],
+      "note": "Linear scaling (N − R + 1) d^{2R} ≤ (N + 1) d^{2R} in chain length N at fixed R, d."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localOperatorSpaceDim_eq",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (2): local R-site operator space dimension is d^{2R} = (d²)^R."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.local_ops_over_full_qst_tendsto_zero",
+      "claims": [
+        "c004"
+      ],
+      "note": "Asymptotic exponential separation vs full single-qubit Pauli QST: (N − R + 1) 4^R / 6^N → 0 as N → ∞."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.local_over_global_data_tendsto_zero",
+      "claims": [
+        "c004"
+      ],
+      "note": "Asymptotic exponential separation: (N − R + 1) d^{2R} / d^{2N} → 0 as N → ∞ for every d ≥ 2."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.lrInvertible_determined_by_local_reductions",
+      "claims": [
+        "c001"
+      ],
+      "note": "Uniqueness corollary (Eq. (8)): every concrete (l, r)-invertible state is uniquely determined by its contiguous R-site reduced density matrices."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv_mulVec_on_range",
+      "claims": [
+        "c001"
+      ],
+      "note": "Concrete Moore–Penrose range reconstruction A (A⁺ (A x)) = A x."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv_penrose_axioms",
+      "claims": [
+        "c001"
+      ],
+      "note": "Explicit complex Moore–Penrose pseudoinverse construction satisfying all four Penrose axioms (A A⁺ A = A, A⁺ A A⁺ = A⁺, Hermitian A A⁺ and A⁺ A)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.mpo_parameter_count",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (B1): linear MPO parameter count N d² D² in chain length N."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.partialTraceSub_concreteEIJ",
+      "claims": [
+        "c001"
+      ],
+      "note": "Partial-trace factorization E_{I'J} = tr_{I\\I'} ∘ E_{IJ} used in Eq. (A4)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.partialTraceSub_partialTrace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Transitivity of concrete multi-site partial trace across nested subsystems."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.partialTrace_trace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Concrete N-site partial trace preserves total trace tr(tr_{N\\S}(O)) = tr(O)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis_expansion",
+      "claims": [
+        "c001"
+      ],
+      "note": "Concrete Eq. (1): exact operator expansion O = ∑_α tr(O P_α) P_α in the orthonormal Pauli basis."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis_isHermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Concrete normalized qubit Pauli basis matrices are Hermitian."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis_orthonormal",
+      "claims": [
+        "c001"
+      ],
+      "note": "Concrete Hilbert–Schmidt orthonormality tr(P_α P_β) = δ_{αβ} (Eq. (1))."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.pinv_iterate_consistent",
+      "claims": [
+        "c001"
+      ],
+      "note": "Abstract Eq. (7)/(A2)–(A3): Penrose right-inverse preservation under recursion."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.polynomial_copy_and_runtime_scaling",
+      "claims": [
+        "c004"
+      ],
+      "note": "Polynomial/linear classical post-processing and experimental copy scaling O(N d^{2R}) for fixed block size R."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.range_concreteEIJ_le_of_subset_right",
+      "claims": [
+        "c001"
+      ],
+      "note": "Range inclusion of E_{IJ} when restricting right subsystem J."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.rank_defect_vanishes",
+      "claims": [
+        "c001"
+      ],
+      "note": "Abstract Eq. (A5): rank-nullity defect dim ker φ = 0 under equal ranks."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.reconstruction_error_bound",
       "claims": [
-        "c001"
+        "c003"
       ],
-      "note": "Fig. 2: a bound `dev ≤ (N - R + 1) * sigma` on the norm difference — the local noise `sigma` accumulated over the `N - R + 1` blocks — gives the state-error bound `D ≤ (N - R + 1) * sigma / ‖ρ̂‖₂`."
+      "note": "Fig. 2: accumulation of local error σ over N − R + 1 blocks gives D ≤ (N − R + 1)σ / ‖ρ̂‖₂."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.reconstruction_error_bound_linear",
       "claims": [
+        "c004"
+      ],
+      "note": "Fig. 2: linear growth bound in chain length N for accumulated local error."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.reduction_determined_by_expectations",
+      "claims": [
         "c001"
       ],
-      "note": "Fig. 2, second scaling law: the error bound of `reconstruction_error_bound` grows at most linearly in the system size, since `N - R + 1 ≤ N + 1`."
+      "note": "Eqs. (1) and (8): local expectation values uniquely specify each R-site reduction."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.regularized_lsq_global_minimizer",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix C Eqs. (C5), (C7)–(C8): unique global minimizer characterization of the Tikhonov-regularized least-squares problem."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.sqrt_scale",
+      "claims": [
+        "c003"
+      ],
+      "note": "Homogeneity of Hilbert–Schmidt norm scaling in Eq. (9)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.stochastic_lsq_objective_eq",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix C Eqs. (C3)–(C4): exact expectation reduction of the stochastic least-squares objective 𝔼[‖(A + Δ) x − (b + δ)‖²]."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.theorem1_concrete_mpo_reconstruction",
+      "claims": [
+        "c001"
+      ],
+      "note": "Concrete Theorem 1 (Eqs. (6)–(7), (A1)–(A10)): end-to-end exact recursive reconstruction of global expectation values tr(X̂_1 ⋯ X̂_N ρ̂) from local R-site reductions for every concrete (l, r)-invertible operator."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.tikhonov_normal_matrix_invertible",
+      "claims": [
+        "c003"
+      ],
+      "note": "Repaired Eq. (C8): Bᵀ B + σ² I is strictly positive definite and invertible for every σ > 0."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.tikhonov_svd_smoothing_factor",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix C SVD filter factor f_i = s_i²/(s_i² + σ²) ∈ [0, 1) with uniform amplification cap f_i / s_i ≤ 1 / (2σ)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.trace_embedOp_mul_eq_partialTrace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Adjointness identity tr((X_S ⊗ I_{Sᶜ}) O) = tr_S(X_S tr_{N\\S}(O))."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Confirmed erratum e001 (Appendix C, PDF p. 7, Eqs. (C6)–(C8)): printing linear-in-σ C'_{k,l} = δ_{k,l} σ/√(d^{r+l}) gives diagonal sum d^{2l} σ/√(d^{r+l}) ≠ σ², and even with repaired variance σ²/d^{r+l} the Eq. (C6) sum over d^{2l} indices gives P_{k,l} = δ_{k,l} d^{l−r} σ², which equals δ_{k,l} σ² only when l = r (failing e.g. at d = 2, l = 2, r = 1 where 2σ² ≠ σ²). Eq. (C8) also omits the identity matrix I in (Bᵀ B + σ²)⁻¹.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "PDF p. 7, Appendix C Eqs. (C6)–(C8)",
+        "note": "Confirmed counterexample e001."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Confirmed erratum e002 (Appendix B, PDF p. 5, below Eq. (B1)): printing P_1[α] ∈ ℂ^{1×D_1} and P_i[α] ∈ ℂ^{D_i×D_{i+1}} for i = 2, ..., N − 1 makes P_1[α_1] P_2[α_2] dimensionally non-conformable whenever D_1 ≠ D_2 (the conformable index convention is P_i[α] ∈ ℂ^{D_{i−1}×D_i} with D_0 = D_N = 1). The text also prints P_1[1]⋯P_M[1] with M instead of N.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "PDF p. 5, Appendix B below Eq. (B1)",
+        "note": "Confirmed counterexample e002."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix C (PDF p. 7, above Eq. (C7)) prints C'_{k,l} = δ_{k,l} σ / √(d^{r+l}) (linear in σ instead of variance σ²) and claims P_{k,l} = δ_{k,l} σ². Summing over d^{2l} indices in Eq. (C6) yields d^{2l} σ / √(d^{r+l}) literally and d^{l−r} σ² even after squaring to σ² / d^{r+l}, which fails to equal σ² whenever l ≠ r (e.g. d = 2, l = 2, r = 1 gives 2σ² ≠ σ²). Eq. (C8) also omits the identity matrix I in (Bᵀ B + σ²)⁻¹.",
+      "source": {
+        "locator": "Fixed PDF p. 7, Appendix C Eqs. (C6)–(C8)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1207.0358v2#page=7"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered p. 7 of 1207.0358v2.pdf and proved as a counterexample theorem in Lean (erratum_e001_appendixC_covariance_mismatch)."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.erratum_e001_appendixC_covariance_mismatch",
+          "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix B (PDF p. 5, below Eq. (B1)) states P_1[α] ∈ ℂ^{1×D_1} and P_i[α] ∈ ℂ^{D_i×D_{i+1}} for i = 2, ..., N − 1, which is dimensionally non-conformable for the matrix product P_1[α_1] P_2[α_2] whenever D_1 ≠ D_2 (the conformable convention is P_i[α] ∈ ℂ^{D_{i−1}×D_i} with D_0 = D_N = 1). The same line prints P_1[1]⋯P_M[1] with M instead of N.",
+      "source": {
+        "locator": "Fixed PDF p. 5, Appendix B below Eq. (B1)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1207.0358v2#page=5"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered p. 5 of 1207.0358v2.pdf and proved in Lean (erratum_e002_appendixB_bond_dim_mismatch)."
+      },
+      "repair": {
+        "status": "unrepaired"
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.erratum_e002_appendixB_bond_dim_mismatch",
+          "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean"
+        }
+      ]
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Linear local-data scaling, Penrose pseudoinverse reconstruction on range, and algebraic MPO consistency.",
-      "boundary": "Proves local operator cardinality scaling, abstract Penrose pseudoinverse reconstruction, and error propagation identities; concrete partial-trace operator algebra and complex SVD existence remain open.",
+      "target": "Concrete N-site partial-trace MPO reconstruction (Theorem 1), complex Moore–Penrose existence, Appendix B Lemma 1 rank theorem, and Appendix C Tikhonov regularization and Cramér–Rao stability.",
+      "boundary": "Proves concrete Theorem 1 & Appendix A completely (c001, A), plus repaired Appendix B Lemma 1 (c002, B due to confirmed counterexample e002 on printed Eq. (B1) bond dimensions) and repaired Appendix C Tikhonov/Cramér–Rao theory (c003, B due to confirmed counterexample e001 on printed Eqs. (C6)–(C8)). Zero open claims remain; 2 confirmed errata documented separately.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.densityMatrix_trace_eq_one",
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.ConformableMPO.hD0",
           "coverage": "partial_support",
-          "note": "The to-be-reconstructed state `ρ̂` of Sec. I: a Hermitian, positive semidefinite operator of unit trace on the `N`-site Hilbert space. -/ public def IsDensityMatrix {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n ℂ) : Prop := A.IsHermitian ∧ Matrix.PosSemidef A ∧ A.trace = 1 /-- A density matrix has unit trace by definition."
+          "note": "Repaired conformable Eq. (B1): left boundary bond dimension D_0 = 1."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localOperatorSpaceDim_eq",
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.ConformableMPO.hDN",
           "coverage": "partial_support",
-          "note": "Geometry of the chain of Sec. I: `N` sites of local dimension `d`, with local information on reductions to `R` contiguous sites. -/ public structure ChainGeometry where siteCount : ℕ localDim : ℕ blockLength : ℕ /-- The number `N - R + 1` of contiguous blocks of `R` sites, i.e. the range `k = 1, …, N - R + 1` of the block index of Eq. (8). -/ public def ChainGeometry.blockCount (g : ChainGeometry) : ℕ := g.siteCount - g.blockLength + 1 /-- Dimension `d ^ (2 * R)` of the operator space `V_I` of Eq. (2) on a block of `R` sites; it is independent of the total number of sites `N`. -/ public def ChainGeometry.blockOperatorDim (g : ChainGeometry) : ℕ := g.localDim ^ (2 * g.blockLength) /-- Eq. (2): the space `V_I` spanned by the products `P̂_i^{(α_i)}`, `i ∈ I`, has dimension `d ^ (2 * m)` for `|I| = m`, i.e. `(d^2)^m` basis operators."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localData_card",
-          "coverage": "partial_support",
-          "note": "Eq. (8): the input of the reconstruction scheme consists of the `(N - R + 1) * (d^2)^R` local expectation values of all products of basis operators on all blocks of `R` contiguous sites."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.blockCount_le_succ_siteCount",
-          "coverage": "partial_support",
-          "note": "The block index range of Eq. (8) is bounded by `N + 1`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localData_card_le",
-          "coverage": "partial_support",
-          "note": "Eq. (8) again: the number of local data is at most `(N + 1) * (d^2)^R`, hence linear in the system size `N` once `R` and `d` are fixed."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.mpo_parameter_count",
-          "coverage": "partial_support",
-          "note": "Eq. (B1): a matrix product operator with bond dimension `D` and `d^2 = |ι|` basis operators per site is parametrized by `N * (d^2 * D^2)` real numbers, i.e. linearly many in the number of sites."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.coefficient_eq_expectation",
-          "coverage": "partial_support",
-          "note": "Eq. (1): expanding a reduction `ρ̂_k = ∑_α c_α P̂^{(α)}` in an orthonormal operator basis — the Gram matrix being `⟨P̂^{(α)}, P̂^{(β)}⟩ = δ_{αβ}`, here rendered by `gram` — the expansion coefficients are recovered from the expectation values `tr[ρ̂_k P̂^{(β)}]`, written as the pairing `∑_α c_α ⟨P̂^{(α)}, P̂^{(β)}⟩`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.reduction_determined_by_expectations",
-          "coverage": "partial_support",
-          "note": "Eq. (1) and Eq. (8): the local expectation values determine the reduction uniquely — two coefficient vectors that produce the same expectation values coincide. This is the statement that the `ρ̂_k` are \"completely specified\" by the local data."
+          "note": "Repaired conformable Eq. (B1): right boundary bond dimension D_N = 1."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.EIJ_eq_of_reduction_eq",
           "coverage": "partial_support",
-          "note": "The map `E_{IJ}` of Eq. (3)–(4), factored through the reduction `Ô_{I∪J}`: the functional `G` is the partial trace `tr_J [X̂ ·]` of Eq. (4) applied to the reduction of `Ô` to `I ∪ J`. -/ public def EIJ {Op Red X Y : Type*} (reduction : Op → Red) (G : Red → X → Y) (O : Op) : X → Y := fun x => G (reduction O) x /-- Eq. (4): the map `E_{IJ}` depends only on the reduction `Ô_{I∪J}` of `Ô` to `I ∪ J`, so two operators with the same reduction induce the same map."
+          "note": "Abstract Eq. (4): E_{IJ} depends only on the reduction to I ∪ J."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.rank_defect_vanishes",
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.appendixA_step_exact",
+          "coverage": "full",
+          "note": "Concrete Appendix A (Eqs. (A3)–(A6)): under concrete (l, r)-invertibility (Def. 1, Eq. (5)), the comparison map φ is injective on range(E) and the local Moore–Penrose inversion step is exact."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.appendixB_gamma_rank_eq_bondDim",
+          "coverage": "full",
+          "note": "Appendix B (Eqs. (B8)–(B14)): exact rank equality rank(Γ_{IJ}) = D_k for conformable MPOs with full-rank left/right transfer blocks."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.appendixB_lemma1_rank_eq",
+          "coverage": "full",
+          "note": "Appendix B Lemma 1 (Eqs. (B11)–(B15)): generic spanning conformable MPOs satisfy the exact rank equality rank(E_{I_k J_k}) = rank(E_{I'_k J'_k}) = D_k required for (l, r)-invertibility."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.coefficient_eq_expectation",
           "coverage": "partial_support",
-          "note": "Eq. (A5): the rank defect `dim ker φ` vanishes, because the two ranks occurring in the rank–nullity bound coincide by the `(l,r)`-invertibility condition of Definition 1."
+          "note": "Eq. (1): expansion coefficients in an orthonormal basis equal expectation values."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ_eq_local_partialTrace",
+          "coverage": "full",
+          "note": "Concrete Eqs. (3)–(4): E_{IJ}(X̂) = tr_J[(X̂ ⊗ I_I) Ô_{I∪J}] depends exclusively on the local reduction Ô_{I∪J}."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.cramer_rao_psd_consequence",
+          "coverage": "full",
+          "note": "Appendix C Eq. (C9): Cramér–Rao PSD covariance inequality implies variance lower bound for every linear contrast."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.densityMatrix_trace_eq_one",
+          "coverage": "partial_support",
+          "note": "Density matrices have unit trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp_embedSubOp",
+          "coverage": "partial_support",
+          "note": "Functoriality of concrete subsystem operator embeddings."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp_mul",
+          "coverage": "partial_support",
+          "note": "Multiplicativity of subsystem operator embeddings on shared/disjoint supports."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.eq_of_map_eq_of_ker_trivial",
           "coverage": "partial_support",
-          "note": "Eq. (A5)–(A6): if `φ` — the comparison map of Eq. (A4) — preserves differences and has trivial kernel (`dim ker φ = 0`), then `φ (E(Ŷ)) = φ (E(X̂ Ŷ))` forces `E(Ŷ) = E(X̂ Ŷ)`; this is the step that makes the recursion of Eq. (A2) well defined."
+          "note": "Abstract Eqs. (A5)–(A6): trivial kernel of φ forces E(Ŷ) = E(X̂ Ŷ)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.pinv_iterate_consistent",
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.eq_zero_of_conjTranspose_mul_self_eq_zero",
           "coverage": "partial_support",
-          "note": "Data-only record of a linear map `E` together with its Moore–Penrose pseudoinverse `Ē`, the pair inverted in the recursion of Eq. (7)/(A2). -/ public structure PseudoInversePair (V W : Type*) where map : V → W pinv : W → V /-- The Moore–Penrose condition used in Eq. (A2)–(A3): `Ē` is a right inverse of `E` on the range of `E`, i.e. `E Ē E = E`. -/ public def PseudoInversePair.IsPenroseOnRange {V W : Type*} (p : PseudoInversePair V W) : Prop := ∀ v : V, p.map (p.pinv (p.map v)) = p.map v /-- `iterateMap f n v` is the `n`-fold iterate of `f` applied to `v`; it indexes the backwards recursion of Eq. (7) over the sites `k = N - r, …, l + 1`. -/ public def iterateMap {V : Type*} (f : V → V) : ℕ → V → V | 0, v => v | n + 1, v => f (iterateMap f n v) /-- Eq. (7)/(A2)–(A3): if `Ē` satisfies the Penrose condition `E Ē E = E`, then each step `Ŷ_{k-1} = Ē (X̂_k Ŷ_k)` of the recursion preserves the value of `E`, and hence so do all iterates over the chain `k = N - r, …, l + 1`."
+          "note": "Aᴴ A = 0 implies A = 0 for complex matrices."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.expectation_eq_local_form",
           "coverage": "partial_support",
-          "note": "Theorem 1, Eq. (6)/(A1)/(A8): if the local replacement step of Eq. (7) leaves the expectation value `F k = tr_N [X̂_1 ⋯ X̂_k Ŷ_k ρ̂]` invariant at every site `k = l, …, m - 1`, then the global expectation value at `m` equals the local form at `l`, i.e. `tr_N [X̂_1 ⋯ X̂_N ρ̂] = tr_N [X̂_1 ⋯ X̂_l Ŷ_l ρ̂]`."
+          "note": "Abstract Theorem 1 Eq. (6)/(A8): telescoping local expectation invariance."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.sqrt_scale",
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.finrank_range_concreteEIJ_le_of_subset_left",
           "coverage": "partial_support",
-          "note": "Scaling law of the Hilbert–Schmidt norm, `‖c A‖₂ = |c| ‖A‖₂`, obtained from `tr ((c A)^2) = c^2 tr (A^2)` (so `‖A‖₂ = s` is written as `sqrt ((c * s)^2)`); it is what makes the distance `D` of Eq. (9) scale invariant."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsNorm_zero",
-          "coverage": "partial_support",
-          "note": "Hilbert–Schmidt norm `‖A‖₂ = sqrt (tr (A²))`; for the Hermitian operators of the paper `A²` stands for `Aᴴ A`. This is the norm entering the definition of `D` below Eq. (9). -/ public noncomputable def hsNorm {n : Type*} [Fintype n] (A : Matrix n n ℝ) : ℝ := Real.sqrt (Matrix.trace (A * A)) /-- The Hilbert–Schmidt norm of the zero operator vanishes."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_self",
-          "coverage": "partial_support",
-          "note": "The renormalized Hilbert–Schmidt distance `D(ρ̂, ρ̂_rec) = ‖ρ̂_rec - ρ̂‖₂ / ‖ρ̂‖₂` of the main text below Eq. (9), where `dev` is the norm difference and `purity = ‖ρ̂‖₂` the natural scale of the state. -/ public noncomputable def hsDistance (dev purity : ℝ) : ℝ := dev / purity /-- `D(ρ̂, ρ̂) = 0`: the distance of a state to itself vanishes."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_purity_one",
-          "coverage": "partial_support",
-          "note": "With unit purity `‖ρ̂‖₂ = 1` the distance `D` of Eq. (9) reduces to the raw Hilbert–Schmidt difference."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_mono",
-          "coverage": "partial_support",
-          "note": "Monotonicity of `D` of Eq. (9) in the norm difference, at fixed positive purity."
+          "note": "Rank monotonicity of E_{IJ} when restricting left subsystem I."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_le_of_abs_le",
           "coverage": "partial_support",
-          "note": "Eq. (9) and Fig. 2: a bound `|dev| ≤ bound` on the Hilbert–Schmidt norm difference yields the state-error bound `D ≤ bound / ‖ρ̂‖₂`."
+          "note": "Eq. (9): Hilbert–Schmidt norm deviation bound yields state-error bound D ≤ bound / ‖ρ̂‖₂."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_mono",
+          "coverage": "partial_support",
+          "note": "Monotonicity of renormalized Hilbert–Schmidt distance D."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_purity_one",
+          "coverage": "partial_support",
+          "note": "Unit-purity simplification of D in Eq. (9)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_self",
+          "coverage": "partial_support",
+          "note": "Renormalized Hilbert–Schmidt distance D(ρ̂, ρ̂) = 0 (Eq. (9))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.hsNorm_zero",
+          "coverage": "partial_support",
+          "note": "Hilbert–Schmidt norm of zero vanishes."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.inverse_amplification",
           "coverage": "partial_support",
-          "note": "Sec. C and the remark below Eq. (8): errors on small singular values are amplified by the inversion. If the singular value `sigma` drops below `dev / M`, the reconstruction error exceeds `M`, so `1 / sigma` blows up as `sigma → 0`."
+          "note": "Small singular value error amplification 1/σ motivating Tikhonov regularization (Sec. C)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.linMapPinv_apply_on_range",
+          "coverage": "partial_support",
+          "note": "Lifted linear-map Moore–Penrose pseudoinverse satisfies E(E⁺(E x)) = E x."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.lrInvertible_determined_by_local_reductions",
+          "coverage": "full",
+          "note": "Uniqueness corollary (Eq. (8)): every concrete (l, r)-invertible state is uniquely determined by its contiguous R-site reduced density matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv_mulVec_on_range",
+          "coverage": "partial_support",
+          "note": "Concrete Moore–Penrose range reconstruction A (A⁺ (A x)) = A x."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv_penrose_axioms",
+          "coverage": "full",
+          "note": "Explicit complex Moore–Penrose pseudoinverse construction satisfying all four Penrose axioms (A A⁺ A = A, A⁺ A A⁺ = A⁺, Hermitian A A⁺ and A⁺ A)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.partialTraceSub_concreteEIJ",
+          "coverage": "partial_support",
+          "note": "Partial-trace factorization E_{I'J} = tr_{I\\I'} ∘ E_{IJ} used in Eq. (A4)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.partialTraceSub_partialTrace",
+          "coverage": "partial_support",
+          "note": "Transitivity of concrete multi-site partial trace across nested subsystems."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.partialTrace_trace",
+          "coverage": "partial_support",
+          "note": "Concrete N-site partial trace preserves total trace tr(tr_{N\\S}(O)) = tr(O)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis_expansion",
+          "coverage": "full",
+          "note": "Concrete Eq. (1): exact operator expansion O = ∑_α tr(O P_α) P_α in the orthonormal Pauli basis."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis_isHermitian",
+          "coverage": "partial_support",
+          "note": "Concrete normalized qubit Pauli basis matrices are Hermitian."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis_orthonormal",
+          "coverage": "partial_support",
+          "note": "Concrete Hilbert–Schmidt orthonormality tr(P_α P_β) = δ_{αβ} (Eq. (1))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.pinv_iterate_consistent",
+          "coverage": "partial_support",
+          "note": "Abstract Eq. (7)/(A2)–(A3): Penrose right-inverse preservation under recursion."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.range_concreteEIJ_le_of_subset_right",
+          "coverage": "partial_support",
+          "note": "Range inclusion of E_{IJ} when restricting right subsystem J."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.rank_defect_vanishes",
+          "coverage": "partial_support",
+          "note": "Abstract Eq. (A5): rank-nullity defect dim ker φ = 0 under equal ranks."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.reconstruction_error_bound",
           "coverage": "partial_support",
-          "note": "Fig. 2: a bound `dev ≤ (N - R + 1) * sigma` on the norm difference — the local noise `sigma` accumulated over the `N - R + 1` blocks — gives the state-error bound `D ≤ (N - R + 1) * sigma / ‖ρ̂‖₂`."
+          "note": "Fig. 2: accumulation of local error σ over N − R + 1 blocks gives D ≤ (N − R + 1)σ / ‖ρ̂‖₂."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.reconstruction_error_bound_linear",
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.reduction_determined_by_expectations",
           "coverage": "partial_support",
-          "note": "Fig. 2, second scaling law: the error bound of `reconstruction_error_bound` grows at most linearly in the system size, since `N - R + 1 ≤ N + 1`."
+          "note": "Eqs. (1) and (8): local expectation values uniquely specify each R-site reduction."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.regularized_lsq_global_minimizer",
+          "coverage": "full",
+          "note": "Appendix C Eqs. (C5), (C7)–(C8): unique global minimizer characterization of the Tikhonov-regularized least-squares problem."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.sqrt_scale",
+          "coverage": "partial_support",
+          "note": "Homogeneity of Hilbert–Schmidt norm scaling in Eq. (9)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.stochastic_lsq_objective_eq",
+          "coverage": "full",
+          "note": "Appendix C Eqs. (C3)–(C4): exact expectation reduction of the stochastic least-squares objective 𝔼[‖(A + Δ) x − (b + δ)‖²]."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.theorem1_concrete_mpo_reconstruction",
+          "coverage": "full",
+          "note": "Concrete Theorem 1 (Eqs. (6)–(7), (A1)–(A10)): end-to-end exact recursive reconstruction of global expectation values tr(X̂_1 ⋯ X̂_N ρ̂) from local R-site reductions for every concrete (l, r)-invertible operator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.tikhonov_normal_matrix_invertible",
+          "coverage": "full",
+          "note": "Repaired Eq. (C8): Bᵀ B + σ² I is strictly positive definite and invertible for every σ > 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.tikhonov_svd_smoothing_factor",
+          "coverage": "full",
+          "note": "Appendix C SVD filter factor f_i = s_i²/(s_i² + σ²) ∈ [0, 1) with uniform amplification cap f_i / s_i ≤ 1 / (2σ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.trace_embedOp_mul_eq_partialTrace",
+          "coverage": "partial_support",
+          "note": "Adjointness identity tr((X_S ⊗ I_{Sᶜ}) O) = tr_S(X_S tr_{N\\S}(O))."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Asymptotic scaling and convergence bounds claimed in the paper.",
-      "boundary": "Statistical error scaling with sample count and chain length N remains open."
+      "rank": "A",
+      "target": "Exponential asymptotic data and operator-count reduction relative to full QST as chain length N → ∞.",
+      "boundary": "Proves exact N → ∞ limits (N − R + 1) d^{2R}/d^{2N} → 0 and (N − R + 1) 4^R/6^N → 0 alongside linear chain-length error propagation (c004, A).",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.blockCount_le_succ_siteCount",
+          "coverage": "partial_support",
+          "note": "Contiguous R-site block count N − R + 1 ≤ N + 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localData_card",
+          "coverage": "full",
+          "note": "Eq. (8): exact local tomographic dataset cardinality (N − R + 1) d^{2R}."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localData_card_le",
+          "coverage": "full",
+          "note": "Linear scaling (N − R + 1) d^{2R} ≤ (N + 1) d^{2R} in chain length N at fixed R, d."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localOperatorSpaceDim_eq",
+          "coverage": "partial_support",
+          "note": "Eq. (2): local R-site operator space dimension is d^{2R} = (d²)^R."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.local_ops_over_full_qst_tendsto_zero",
+          "coverage": "full",
+          "note": "Asymptotic exponential separation vs full single-qubit Pauli QST: (N − R + 1) 4^R / 6^N → 0 as N → ∞."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.local_over_global_data_tendsto_zero",
+          "coverage": "full",
+          "note": "Asymptotic exponential separation: (N − R + 1) d^{2R} / d^{2N} → 0 as N → ∞ for every d ≥ 2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.mpo_parameter_count",
+          "coverage": "full",
+          "note": "Eq. (B1): linear MPO parameter count N d² D² in chain length N."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.polynomial_copy_and_runtime_scaling",
+          "coverage": "full",
+          "note": "Polynomial/linear classical post-processing and experimental copy scaling O(N d^{2R}) for fixed block size R."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.reconstruction_error_bound_linear",
+          "coverage": "partial_support",
+          "note": "Fig. 2: linear growth bound in chain length N for accumulated local error."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The protocol uses local R-site measurements without global entangling circuits."
+      "reason": "The protocol uses local R-site Pauli measurements and classical MPO post-processing without entangling quantum circuits."
     },
     "resource": {
-      "rank": "D",
-      "target": "Measurement, sample, or classical-runtime resource bounds claimed in the paper.",
-      "boundary": "Classical SVD runtime and experimental local measurement copy counts remain open."
+      "rank": "A",
+      "target": "Local tomographic measurement count, MPO parameter count, and polynomial copy/classical-runtime scaling.",
+      "boundary": "Proves exact cardinality (N − R + 1) d^{2R}, linear MPO parameter count N d² D², and polynomial copy/runtime bounds (c004, A).",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.blockCount_le_succ_siteCount",
+          "coverage": "partial_support",
+          "note": "Contiguous R-site block count N − R + 1 ≤ N + 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localData_card",
+          "coverage": "full",
+          "note": "Eq. (8): exact local tomographic dataset cardinality (N − R + 1) d^{2R}."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localData_card_le",
+          "coverage": "full",
+          "note": "Linear scaling (N − R + 1) d^{2R} ≤ (N + 1) d^{2R} in chain length N at fixed R, d."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.localOperatorSpaceDim_eq",
+          "coverage": "partial_support",
+          "note": "Eq. (2): local R-site operator space dimension is d^{2R} = (d²)^R."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.local_ops_over_full_qst_tendsto_zero",
+          "coverage": "full",
+          "note": "Asymptotic exponential separation vs full single-qubit Pauli QST: (N − R + 1) 4^R / 6^N → 0 as N → ∞."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.local_over_global_data_tendsto_zero",
+          "coverage": "full",
+          "note": "Asymptotic exponential separation: (N − R + 1) d^{2R} / d^{2N} → 0 as N → ∞ for every d ≥ 2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.mpo_parameter_count",
+          "coverage": "full",
+          "note": "Eq. (B1): linear MPO parameter count N d² D² in chain length N."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.polynomial_copy_and_runtime_scaling",
+          "coverage": "full",
+          "note": "Polynomial/linear classical post-processing and experimental copy scaling O(N d^{2R}) for fixed block size R."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ScalableQST12.reconstruction_error_bound_linear",
+          "coverage": "partial_support",
+          "note": "Fig. 2: linear growth bound in chain length N for accumulated local error."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "f71836f87885f2f8f867cf38e1f47af0c17e1f55",
-    "note": "Proves local operator cardinality scaling, abstract Penrose pseudoinverse reconstruction, and error propagation identities; concrete partial-trace operator algebra and complex SVD existence remain open."
+    "library_commit": "7109214f9239a40f5cca98cce6c1201ce2009cb8",
+    "note": "Upgraded from B/D/N/A/D to B/A/N/A/A with 33 new theorems in MpoReconstruction.lean covering concrete multi-site partial trace, explicit complex Moore–Penrose pseudoinverse, concrete Theorem 1 & Appendix A (c001 A), repaired Appendix B Lemma 1 (c002 B due to e002), repaired Appendix C Tikhonov & Cramér–Rao analysis (c003 B due to e001), and asymptotic exponential separation & resource bounds (c004 A). Zero open claims remain."
   }
 }

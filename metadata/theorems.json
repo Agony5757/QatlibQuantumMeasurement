@@ -21128,6 +21128,22 @@
     "statement": "theorem le_one : ∀ {ι : Type u_1} [inst : Fintype ι] {p : ι → ℝ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb p → ∀ (i : ι), p i ≤ 1",
     "statement_sha256": "ab3d9a12ae5643805468f84bad97b4b8d091fb1ca1daa67170ae0c333182be7c"
   },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_eq_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Step 2 (PDF p. 3): for `x, y ∈ [0, 1]`, `binaryEntropy x = binaryEntropy y` if and only if\n`x = y` or `x = 1 - y`. Hence solving `E_ρ(P_i, 1 - P_i) = H_2(x)` yields exactly `{c_i, 1 - c_i}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem binaryEntropy_eq_iff : ∀ {x y : ℝ},\n  0 ≤ x →\n    x ≤ 1 →\n      0 ≤ y →\n        y ≤ 1 →\n          (QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy x =\n              QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy y ↔\n            x = y ∨ x = 1 - y)",
+    "statement_sha256": "4a3d1105baef46385a678b1d91cebb35b12c7442ed6b7b9664a6d31dce0d8d2f"
+  },
   "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_eq_zero_iff": {
     "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
     "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
@@ -21160,6 +21176,22 @@
     "statement": "theorem binaryEntropy_nonneg : ∀ {x : ℝ}, 0 ≤ x → x ≤ 1 → 0 ≤ QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy x",
     "statement_sha256": "507af4d315aa17afa65035293b63c98fe6fd5e4eb5ee888aced899fecd91052f"
   },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_strictMonoOn": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Step 2 (PDF p. 3): `binaryEntropy` is strictly increasing on `[0, 1/2]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem binaryEntropy_strictMonoOn : StrictMonoOn QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy (Set.Icc 0 (1 / 2))",
+    "statement_sha256": "8fd44b8b45f622c33582b578613e75991df198a21707d563ec03f6403666b3e8"
+  },
   "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_symm": {
     "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
     "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
@@ -21175,6 +21207,54 @@
     ],
     "statement": "theorem binaryEntropy_symm : ∀ (x : ℝ),\n  QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy (1 - x) =\n    QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy x",
     "statement_sha256": "959f48619ca5831b4c5eee11e24dbfdc490f2f68b0b4ea810aa332ff32bcd7d9"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb_isProb": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "For any density matrix `ρ` and measurement context `P`, the Born probabilities `p_i = tr(ρ P_i)`\nform a probability distribution `IsProb`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem bornProb_isProb : ∀ {n : ℕ} {κ : Type u_1} [inst : Fintype κ] {ρ : Matrix (Fin n) (Fin n) ℂ} {P : κ → Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsDensityMatrix ρ →\n    QatlibQuantumMeasurement.Papers.ContextEnt12.IsContext P →\n      QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb fun i =>\n        QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ (P i)",
+    "statement_sha256": "fa32cbb92f13507a48215eb564f7c8c4cfbf33e04463df760f24ae8130b95f2f"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb_maximalContext_eq_doublyStochastic": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Exact Born-probability formula in any maximal context `maximalContext V` for a spectrally\ndecomposed state `ρ = U diag(lam) Uᴴ`:\n`tr(ρ |v_i⟩⟨v_i|) = ∑_j |(Vᴴ U)_{ij}|² lam_j`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem bornProb_maximalContext_eq_doublyStochastic : ∀ {n : ℕ} {U V : Matrix (Fin n) (Fin n) ℂ} (lam : Fin n → ℝ) (i : Fin n),\n  QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ((U * Matrix.diagonal fun j => ↑(lam j)) * U.conjTranspose)\n      (QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext V i) =\n    ∑ j, Complex.normSq ((V.conjTranspose * U) i j) * lam j",
+    "statement_sha256": "8e3064db6bfad9b97c3be6fb47e2b971b5404dd7271e380be28d4c360bc8cb5d"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Every Born probability `tr(ρ P)` of a density matrix `ρ` and orthogonal projector `P` is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem bornProb_nonneg : ∀ {n : ℕ} {ρ P : Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsDensityMatrix ρ →\n    QatlibQuantumMeasurement.Papers.ContextEnt12.IsProjection P →\n      0 ≤ QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ P",
+    "statement_sha256": "b7d83a135dbdad16b3e3388dc92d36ad25c1426042b464ae8b7c4c66742212cb"
   },
   "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_born": {
     "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
@@ -21224,6 +21304,22 @@
     "statement": "theorem contextualEntropy_diagonal_eq_vonNeumann : ∀ {ι : Type u_1} [inst : Fintype ι] (lam : ι → ℝ),\n  QatlibQuantumMeasurement.Papers.ContextEnt12.vonNeumannEntropy lam =\n    QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy lam",
     "statement_sha256": "0d207eb3d8719efb691c3178901cbe08b9f86c6e2cfc14d52393c42623085a22"
   },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_ge_vonNeumann": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Schur–Horn minimum contextual entropy theorem (PDF p. 2):\nfor any density matrix `ρ = U diag(lam) Uᴴ` (`U` unitary, `IsProb lam`) and ANY maximal context\n`maximalContext V` (`V` unitary), the contextual entropy is bounded below by the von Neumann\nentropy `S(ρ) = vonNeumannEntropy lam`, and attains `S(ρ)` in the eigenbasis context `maximalContext U`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem contextualEntropy_ge_vonNeumann : ∀ {n : ℕ} {U V : Matrix (Fin n) (Fin n) ℂ} {lam : Fin n → ℝ},\n  U.conjTranspose * U = 1 →\n    U * U.conjTranspose = 1 →\n      V.conjTranspose * V = 1 →\n        V * V.conjTranspose = 1 →\n          QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb lam →\n            (QatlibQuantumMeasurement.Papers.ContextEnt12.vonNeumannEntropy lam ≤\n                QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun i =>\n                  QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb\n                    ((U * Matrix.diagonal fun j => ↑(lam j)) * U.conjTranspose)\n                    (QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext V i)) ∧\n              (QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun i =>\n                  QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb\n                    ((U * Matrix.diagonal fun j => ↑(lam j)) * U.conjTranspose)\n                    (QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext U i)) =\n                QatlibQuantumMeasurement.Papers.ContextEnt12.vonNeumannEntropy lam",
+    "statement_sha256": "e6a3ed480b49b935f7b0b0ce7dcaeeb6a29de2c218eb5aeaeb939cb60fc08609"
+  },
   "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_le_log_card": {
     "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
     "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
@@ -21239,6 +21335,22 @@
     ],
     "statement": "theorem contextualEntropy_le_log_card : ∀ {κ : Type u_1} [inst : Fintype κ] [Nonempty κ] {p : κ → ℝ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb p →\n    QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy p ≤ Real.log ↑(Fintype.card κ)",
     "statement_sha256": "01bb032aae1c058800dfb636d402bfe4e2ec00ef4b2f9972b8fb9a34797baf2d"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_mono": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Monotonicity of contextual entropy (PDF p. 2): if context `P'` is coarser than `P`\n(`CoarseGrains P' P f`), then `E_ρ(P') ≤ E_ρ(P)` for every density matrix `ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem contextualEntropy_mono : ∀ {n : ℕ} {κ : Type u_1} {ι : Type u_2} [inst : Fintype κ] [inst_1 : Fintype ι] [inst_2 : DecidableEq κ]\n  {ρ : Matrix (Fin n) (Fin n) ℂ} {P' : κ → Matrix (Fin n) (Fin n) ℂ} {P : ι → Matrix (Fin n) (Fin n) ℂ} {f : ι → κ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsDensityMatrix ρ →\n    QatlibQuantumMeasurement.Papers.ContextEnt12.IsContext P →\n      QatlibQuantumMeasurement.Papers.ContextEnt12.CoarseGrains P' P f →\n        (QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun i =>\n            QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ (P' i)) ≤\n          QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun j =>\n            QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ (P j)",
+    "statement_sha256": "a99b8163d723aeb5df25fb4e37bf2269d7c06b5ada1d4d0df8a1e468e9785b35"
   },
   "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_nonneg": {
     "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
@@ -21256,10 +21368,10 @@
     "statement": "theorem contextualEntropy_nonneg : ∀ {κ : Type u_1} [inst : Fintype κ] {p : κ → ℝ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb p →\n    0 ≤ QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy p",
     "statement_sha256": "53069cc45ba95cf09d84bfca541ce829c8b6735882583223ca2d5ff841284da2"
   },
-  "QatlibQuantumMeasurement.Papers.ContextEnt12.diagonalState_unique": {
-    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
-    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
-    "note": "Reconstruction uniqueness in a maximal context: two states diagonal in the same context,\n`rho = sum_i lam_i P_i` and `sigma = sum_i mu_i P_i`, coincide when their spectra agree\n(Step 1 of the mixed-state reconstruction).",
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.densityMatrix_min_contextualEntropy": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Spectral existence bridge: every concrete density matrix `IsDensityMatrix ρ` admits a\nunitary diagonalization `ρ = U diag(lam) Uᴴ` with `IsProb lam`, hence its contextual entropy\nover ALL maximal contexts attains its global minimum `S(ρ)` in its eigenbasis.",
     "note_source": "docstring",
     "paper_links": [
       {
@@ -21269,8 +21381,184 @@
         "paper_id": "ContextEnt12"
       }
     ],
+    "statement": "theorem densityMatrix_min_contextualEntropy : ∀ {n : ℕ} {ρ : Matrix (Fin n) (Fin n) ℂ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsDensityMatrix ρ →\n    ∃ U lam,\n      U.conjTranspose * U = 1 ∧\n        U * U.conjTranspose = 1 ∧\n          QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb lam ∧\n            ρ = (U * Matrix.diagonal fun j => ↑(lam j)) * U.conjTranspose ∧\n              (∀ (V : Matrix (Fin n) (Fin n) ℂ),\n                  V.conjTranspose * V = 1 →\n                    V * V.conjTranspose = 1 →\n                      QatlibQuantumMeasurement.Papers.ContextEnt12.vonNeumannEntropy lam ≤\n                        QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun i =>\n                          QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ\n                            (QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext V i)) ∧\n                (QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun i =>\n                    QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ\n                      (QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext U i)) =\n                  QatlibQuantumMeasurement.Papers.ContextEnt12.vonNeumannEntropy lam",
+    "statement_sha256": "2d84d2ff4e208bb41e0a83d382b657e4478b72be4bc24dea66a1fee4753ab880"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.diagonalState_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
+    "note": "Reconstruction uniqueness in a maximal context: two states diagonal in the same context,\n`rho = sum_i lam_i P_i` and `sigma = sum_i mu_i P_i`, coincide when their spectra agree\n(Step 1 of the mixed-state reconstruction).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
     "statement": "theorem diagonalState_unique : ∀ {κ : Type u_1} {M : Type u_2} [inst : Fintype κ] [inst_1 : AddCommMonoid M] [inst_2 : Module ℝ M] (P : κ → M)\n  {lam mu : κ → ℝ},\n  (∀ (i : κ), lam i = mu i) →\n    QatlibQuantumMeasurement.Papers.ContextEnt12.diagonalState P lam =\n      QatlibQuantumMeasurement.Papers.ContextEnt12.diagonalState P mu",
     "statement_sha256": "e3a334d097ea98d59acf7d9e7e33c742dd5d3d6076a8c5511e2422ccb264840c"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.dim_two_contextualEntropy_ambiguous": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Dimension-2 ambiguity (PDF p. 4): on a qubit (`dim H = 2`), the two distinct states\n`ρ₁ = diag(c, 1 - c)` and `ρ₂ = diag(1 - c, c)` (`0 ≤ c < 1/2`) satisfy `ρ₁ ≠ ρ₂` yet have\nIDENTICAL contextual entropy in EVERY two-outcome projective measurement context `P : Fin 2 → M₂(ℂ)`\n(because `ρ₁ + ρ₂ = I` implies `p_a(ρ₂) = 1 - p_a(ρ₁) = p_{1-a}(ρ₁)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem dim_two_contextualEntropy_ambiguous : ∀ {c : ℝ},\n  0 ≤ c →\n    c < 1 / 2 →\n      have ρ1 := !![↑c, 0; 0, ↑(1 - c)];\n      have ρ2 := !![↑(1 - c), 0; 0, ↑c];\n      ρ1 ≠ ρ2 ∧\n        ∀ (P : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ),\n          QatlibQuantumMeasurement.Papers.ContextEnt12.IsContext P →\n            (P 0).trace = 1 →\n              (P 1).trace = 1 →\n                (QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun a =>\n                    QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ1 (P a)) =\n                  QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun a =>\n                    QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ2 (P a)",
+    "statement_sha256": "3683c8e3dd3a3c2faf943689e730ea183a7e268f04a2214730acbf1e9c09570c"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing_normSq_entries": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Squared-modulus entries of `householderFixing i` for `n ≥ 3`:\n- `(i, i)` entry has squared modulus `1`;\n- `(k, i)` and `(i, k)` entries for `k ≠ i` have squared modulus `0`;\n- every `(k, j)` with `k ≠ i, j ≠ i` has squared modulus strictly in `(0, 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem householderFixing_normSq_entries : ∀ {n : ℕ},\n  3 ≤ n →\n    ∀ (i : Fin n),\n      Complex.normSq (QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing i i i) = 1 ∧\n        (∀ (k : Fin n),\n            k ≠ i → Complex.normSq (QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing i k i) = 0) ∧\n          ∀ (k j : Fin n),\n            k ≠ i →\n              j ≠ i →\n                0 < Complex.normSq (QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing i k j) ∧\n                  Complex.normSq (QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing i k j) < 1",
+    "statement_sha256": "556264a36474e8bc3cb7ec0b51cc25b3d2c21ae51635da2e764d8318406635ca"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing_unitary": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "For every `n ≥ 3` and `i : Fin n`, `householderFixing i` is unitary: `U† U = 1` and `U U† = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem householderFixing_unitary : ∀ {n : ℕ},\n  3 ≤ n →\n    ∀ (i : Fin n),\n      (QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing i).conjTranspose *\n            QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing i =\n          1 ∧\n        QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing i *\n            (QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing i).conjTranspose =\n          1",
+    "statement_sha256": "af0596993b9ff4f42d2414c2702574b432b8d8e2066a717383480ab313482dfa"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext_isContext": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "The maximal context of any unitary matrix `V` is a valid measurement context `IsContext`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem maximalContext_isContext : ∀ {n : ℕ} {V : Matrix (Fin n) (Fin n) ℂ},\n  V.conjTranspose * V = 1 →\n    V * V.conjTranspose = 1 →\n      QatlibQuantumMeasurement.Papers.ContextEnt12.IsContext\n        (QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext V)",
+    "statement_sha256": "de711713519e4e3ff3f0796181246b68247335b72e6077e90165affa5e67adf3"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.mixed_step3b1_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Step 3(b1) (PDF p. 3): if `S = ∑ c_i < 1` and `c_j = S / 2` occurs at a unique column `j`,\nthen the spectrum `lam` is uniquely determined: `lam_j = 1 - c_j` and `lam_i = c_i` for `i ≠ j`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem mixed_step3b1_unique : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {c lam : ι → ℝ},\n  (∀ (i : ι), 0 ≤ c i) →\n    (∀ (i : ι), c i ≤ 1 / 2) →\n      ∑ i, c i < 1 →\n        (∀ (i : ι), lam i = c i ∨ lam i = 1 - c i) →\n          ∑ i, lam i = 1 →\n            ∀ {j0 : ι}, (∀ (j : ι), c j = (∑ i, c i) / 2 → j = j0) → lam = fun i => if i = j0 then 1 - c j0 else c i",
+    "statement_sha256": "502a8dfdf3d0f16e2e0441afa98c00d4a89051cebc2c9ea37f8f47d53fed8abf"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.mixed_step3b2_disambiguate": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Step 3(b2) disambiguation for `dim H = n ≥ 3` (PDF p. 4):\nfor the two ambiguous rank-2 states `ρ₁ = c P_j + (1 - c) P_k` (Eq. (1)) and\n`ρ₂ = (1 - c) P_j + c P_k` (Eq. (2)) with `0 < c < 1/2`, applying `U_j = householderFixing j`\nyields diagonal probabilities `d_m = tr(ρ (U U_j P_m U_j† U†))` such that:\n1. `d_j` preserves the `j`-th eigenvalue (`c` for Eq. (1) vs `1 - c` for Eq. (2));\n2. EVERY entry `d_m` (`m : Fin n`) is strictly positive (so `n ≥ 3` nonzero entries exist,\n   ruling out branch (b2) in the second table);\n3. the second table's binary-entropy top row `t_m = min(d_m, 1 - d_m)` uniquely determines `d`\n   via Steps 3(a) or 3(b1), and therefore uniquely distinguishes Eq. (1) from Eq. (2)!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem mixed_step3b2_disambiguate : ∀ {n : ℕ},\n  3 ≤ n →\n    ∀ {U : Matrix (Fin n) (Fin n) ℂ},\n      U.conjTranspose * U = 1 →\n        U * U.conjTranspose = 1 →\n          ∀ {j k : Fin n},\n            j ≠ k →\n              ∀ {c : ℝ},\n                0 < c →\n                  c < 1 / 2 →\n                    have lam1 := fun i => if i = j then c else if i = k then 1 - c else 0;\n                    have lam2 := fun i => if i = j then 1 - c else if i = k then c else 0;\n                    have ρ1 := (U * Matrix.diagonal fun i => ↑(lam1 i)) * U.conjTranspose;\n                    have ρ2 := (U * Matrix.diagonal fun i => ↑(lam2 i)) * U.conjTranspose;\n                    have V := U * QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing j;\n                    have d1 := fun m =>\n                      QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ1\n                        (QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext V m);\n                    have d2 := fun m =>\n                      QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ2\n                        (QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext V m);\n                    d1 j = c ∧\n                      d2 j = 1 - c ∧\n                        (∀ (m : Fin n), 0 < d1 m) ∧\n                          (∀ (m : Fin n), 0 < d2 m) ∧\n                            (∀ (d' : Fin n → ℝ),\n                                (∀ (m : Fin n),\n                                    QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy (d' m) =\n                                      QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy (d1 m)) →\n                                  QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb d' → d' = d1) ∧\n                              ∀ (d' : Fin n → ℝ),\n                                (∀ (m : Fin n),\n                                    QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy (d' m) =\n                                      QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy (d2 m)) →\n                                  QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb d' → d' = d2",
+    "statement_sha256": "f935a8d39b258d42c6ecf0d6bfb7dcf3f4a9b0ff452edf373d8fd8736ee3ec69"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.mixed_step3b2_two_candidates": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Step 3(b2) (PDF pp. 3–4): when `S = ∑ c_i < 1`, the value `c* = S / 2` can occur at most\ntwice in the top row (never three or more times when `S > 0`); if it occurs at two distinct\ncolumns `j ≠ k`, then `c_i = 0` for all `i ∉ {j, k}` and `lam` must be one of the two\nrank-2 states `c* e_j + (1 - c*) e_k` (Eq. (1)) or `(1 - c*) e_j + c* e_k` (Eq. (2)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem mixed_step3b2_two_candidates : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {c lam : ι → ℝ},\n  (∀ (i : ι), 0 ≤ c i) →\n    (∀ (i : ι), c i ≤ 1 / 2) →\n      0 < ∑ i, c i →\n        ∑ i, c i < 1 →\n          (∀ (i : ι), lam i = c i ∨ lam i = 1 - c i) →\n            ∑ i, lam i = 1 →\n              ∀ {j k : ι},\n                j ≠ k →\n                  c j = (∑ i, c i) / 2 →\n                    c k = (∑ i, c i) / 2 →\n                      (∀ (i : ι), i ≠ j → i ≠ k → c i = 0) ∧\n                        (∀ (m : ι), m ≠ j → m ≠ k → c m ≠ (∑ i, c i) / 2) ∧\n                          ((lam = fun i => if i = j then (∑ x, c x) / 2 else if i = k then 1 - (∑ x, c x) / 2 else 0) ∨\n                            lam = fun i => if i = k then (∑ x, c x) / 2 else if i = j then 1 - (∑ x, c x) / 2 else 0)",
+    "statement_sha256": "a8f757eca09598fb89a715b4936835e67857a077d028ede1cf8b3fb7041f03c4"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.mixed_step3b_unique_flip": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Step 3(b) (PDF p. 3): if `0 ≤ c_i ≤ 1/2`, the top-row sum `S = ∑ c_i < 1`, every `lam_i`\nlies in `{c_i, 1 - c_i}`, and `∑ lam_i = 1`, then there is a UNIQUE column `j` where `lam_j`\ntakes the bottom-row value `1 - c_j` (strictly `> 1/2`), every other column `i ≠ j` satisfies\n`lam_i = c_i`, and `c_j = S / 2 < 1/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem mixed_step3b_unique_flip : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {c lam : ι → ℝ},\n  (∀ (i : ι), 0 ≤ c i) →\n    (∀ (i : ι), c i ≤ 1 / 2) →\n      ∑ i, c i < 1 →\n        (∀ (i : ι), lam i = c i ∨ lam i = 1 - c i) →\n          ∑ i, lam i = 1 → ∃! j, lam j = 1 - c j ∧ c j < 1 / 2 ∧ c j = (∑ i, c i) / 2 ∧ ∀ (i : ι), i ≠ j → lam i = c i",
+    "statement_sha256": "efada0b9d28dd59b43319c02218c78dc4b79381f057555b374053eeba542867b"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.pure_state_reconstruction_algorithm": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Pure-state reconstruction algorithm for `dim H = n ≥ 3` (PDF p. 3):\ngiven a pure state `ρ = P_{i₀}` diagonal in a maximal context `maximalContext U`\n(`ρ = U diag(δ_{i₀}) Uᴴ`), consider the `n` rotated maximal contexts\n`C_i = maximalContext (U * householderFixing i)` (`i : Fin n`).\nThen `E_ρ(C_{i₀}) = 0`, whereas `E_ρ(C_i) > 0` for every `i ≠ i₀`, uniquely identifying `i₀`\nand hence `ρ = |ψ_{i₀}⟩⟨ψ_{i₀}|` using `n` contextual-entropy queries.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem pure_state_reconstruction_algorithm : ∀ {n : ℕ},\n  3 ≤ n →\n    ∀ {U : Matrix (Fin n) (Fin n) ℂ},\n      U.conjTranspose * U = 1 →\n        U * U.conjTranspose = 1 →\n          ∀ (i₀ : Fin n),\n            have lam := fun j => if j = i₀ then 1 else 0;\n            have ρ := (U * Matrix.diagonal fun j => ↑(lam j)) * U.conjTranspose;\n            (QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun k =>\n                  QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ\n                    (QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext\n                      (U * QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing i₀) k)) =\n                0 ∧\n              ∀ (i : Fin n),\n                i ≠ i₀ →\n                  0 <\n                    QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun k =>\n                      QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ\n                        (QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext\n                          (U * QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing i) k)",
+    "statement_sha256": "c239f20592f39c0b1999fa4867cd4cde05e9a1c7c6de31a1e2432f3bbf610a61"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_context_query_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Context-query complexity of the Constantin–Döring reconstruction algorithm (PDF pp. 3–4):\ngiven an eigenbasis maximal context `C_ρ` in dimension `n ≥ 3`,\n- pure-state identification uses `n` rotated maximal-context entropy queries;\n- mixed-state reconstruction uses `n` binary-context queries in Steps 3(a)/(b1) and `2n` in\n  Step 3(b2), scaling linearly `O(n)` compared to `n² - 1` real parameters of an `n × n`\n  density matrix (and strictly fewer than `n²` for all `n ≥ 3`: `2n < n²`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem reconstruction_context_query_bound : ∀ {n : ℕ}, 3 ≤ n → n < 2 * n ∧ 2 * n < n ^ 2 ∧ 2 * n ≤ n ^ 2 - 1",
+    "statement_sha256": "078901c026236a3fc2fd2970b8ae8757a5d2d03d3e5b0987104f73497c798640"
   },
   "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_from_coarse_graining": {
     "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
@@ -21280,7 +21568,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "ContextEnt12"
       }
@@ -21296,7 +21584,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c002"
         ],
         "paper_id": "ContextEnt12"
       }
@@ -21320,6 +21608,22 @@
     "statement": "theorem relativeEntropy_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] {p q : ι → ℝ},\n  (∀ (i : ι), 0 ≤ p i) →\n    (∀ (i : ι), 0 < q i) →\n      ∑ i, p i = 1 → ∑ i, q i = 1 → 0 ≤ QatlibQuantumMeasurement.Papers.ContextEnt12.relativeEntropy p q",
     "statement_sha256": "7e9502f66c2d888b1888fb41211f9d34d5044cdc6b74a8707ec470498f8d46b6"
   },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_coarseGrain_le": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Coarse-graining monotonicity of Shannon entropy (PDF p. 2):\ngrouping outcomes via any map `f : ι → κ` cannot increase Shannon entropy: `H(p) ≤ H(q)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem shannonEntropy_coarseGrain_le : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq κ] {q : ι → ℝ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb q →\n    ∀ (f : ι → κ),\n      (QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy fun i => ∑ j with f j = i, q j) ≤\n        QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy q",
+    "statement_sha256": "f8b4917235999a5d17a770a36dba1295ea6cda2627a6b965b2617c8e417f66e5"
+  },
   "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_concave": {
     "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
     "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy",
@@ -21335,6 +21639,54 @@
     ],
     "statement": "theorem shannonEntropy_concave : ∀ {ι : Type u_1} [inst : Fintype ι] {p q : ι → ℝ} {lam : ℝ},\n  (∀ (i : ι), 0 < p i) →\n    (∀ (i : ι), 0 < q i) →\n      ∑ i, p i = 1 →\n        ∑ i, q i = 1 →\n          0 ≤ lam →\n            lam ≤ 1 →\n              lam * QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy p +\n                  (1 - lam) * QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy q ≤\n                QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy fun i => lam * p i + (1 - lam) * q i",
     "statement_sha256": "c68bbe382d5b8bffaea3fd436ccd082aa89c39ff7f237a9a17609da2034db42d"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_doublyStochastic_ge": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Schur-concavity of Shannon entropy under doubly stochastic matrices (PDF p. 2):\nif `W` is doubly stochastic and `lam` is a probability vector, then `p_i = ∑_j W_{ij} lam_j`\nis a probability vector satisfying `H(lam) ≤ H(p)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem shannonEntropy_doublyStochastic_ge : ∀ {n : ℕ} {W : Matrix (Fin n) (Fin n) ℝ} {lam : Fin n → ℝ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsDoublyStochastic W →\n    QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb lam →\n      (QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb fun i => ∑ j, W i j * lam j) ∧\n        QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy lam ≤\n          QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy fun i => ∑ j, W i j * lam j",
+    "statement_sha256": "5ea577299a492580fa9b9080f251a7e47d7138ea9f796568a7940f78d965436a"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_eq_zero_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Characterization of zero Shannon entropy: a probability distribution has `H(p) = 0`\nif and only if it is deterministic (`∃ i₀, p i₀ = 1 ∧ ∀ i ≠ i₀, p i = 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem shannonEntropy_eq_zero_iff : ∀ {ι : Type u_1} [inst : Fintype ι] {p : ι → ℝ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb p →\n    (QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy p = 0 ↔ ∃ i₀, p i₀ = 1 ∧ ∀ (i : ι), i ≠ i₀ → p i = 0)",
+    "statement_sha256": "b22de532f0d7f7b5a7b682c9fc66f134db8d7f2c7f8c873f78534ea157ae9618"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_grouping": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Exact Shannon entropy grouping / recursion identity (PDF p. 2):\nfor any probability vector `q : ι → ℝ` and map `f : ι → κ` with grouped probabilities\n`p i = ∑_{f j = i} q j`,\n`H(q) = H(p) + ∑_i (-∑_{f j = i} q_j log(q_j / p_i))`,\nwhere the second term equals `∑_{i : p_i > 0} p_i H(q_{·|i}) ≥ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem shannonEntropy_grouping : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] [inst_2 : DecidableEq κ] {q : ι → ℝ},\n  QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb q →\n    ∀ (f : ι → κ),\n      have p := fun i => ∑ j with f j = i, q j;\n      QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy q =\n        QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy p +\n          ∑ i, -∑ j with f j = i, q j * Real.log (q j / p i)",
+    "statement_sha256": "cb87b63a4b95dfe720536df29c352fb3937749721629fbb5cf6ae7f42a6ff24b"
   },
   "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_le_log_card": {
     "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualEntropy.lean",
@@ -21399,6 +21751,38 @@
     ],
     "statement": "theorem shannonEntropy_uniform : ∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι],\n  (QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy fun x => 1 / ↑(Fintype.card ι)) =\n    Real.log ↑(Fintype.card ι)",
     "statement_sha256": "2c6f0e1f1906833c6a43d77b537c277ec456c2d6bf39171260b4aab40e8e05cf"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.state_reconstructed_by_contextualEntropy": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "Global state-reconstruction injectivity for `dim H = n ≥ 3` (relation to Gleason's theorem,\nPDF pp. 3–4, Eq. (3)): if two density matrices `ρ₁, ρ₂` have identical contextual entropy on\nall maximal and binary contexts (equivalently, agree on `E_ρ(C)` for all contexts `C`),\nthen `ρ₁ = ρ₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem state_reconstructed_by_contextualEntropy : ∀ {n : ℕ},\n  3 ≤ n →\n    ∀ {ρ1 ρ2 : Matrix (Fin n) (Fin n) ℂ},\n      QatlibQuantumMeasurement.Papers.ContextEnt12.IsDensityMatrix ρ1 →\n        QatlibQuantumMeasurement.Papers.ContextEnt12.IsDensityMatrix ρ2 →\n          (∀ (V : Matrix (Fin n) (Fin n) ℂ),\n              V.conjTranspose * V = 1 →\n                V * V.conjTranspose = 1 →\n                  (QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun i =>\n                      QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ1\n                        (QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext V i)) =\n                    QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy fun i =>\n                      QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ2\n                        (QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext V i)) →\n            (∀ (P : Matrix (Fin n) (Fin n) ℂ),\n                QatlibQuantumMeasurement.Papers.ContextEnt12.IsProjection P →\n                  QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy\n                      (QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ1 P) =\n                    QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy\n                      (QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb ρ2 P)) →\n              ρ1 = ρ2",
+    "statement_sha256": "b8871d006b527dfed212151d9e0667250781557549baaeb3bd30c2a5aaf35b58"
+  },
+  "QatlibQuantumMeasurement.Papers.ContextEnt12.unitary_sqNorm_isDoublyStochastic": {
+    "file": "QatlibQuantumMeasurement/Papers/ContextEnt12/ContextualReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction",
+    "note": "For any unitary matrix `U` (`Uᴴ * U = 1` and `U * Uᴴ = 1`), the entrywise squared-modulus\nmatrix `W_{ij} = |U_{ij}|²` is doubly stochastic.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ContextEnt12"
+      }
+    ],
+    "statement": "theorem unitary_sqNorm_isDoublyStochastic : ∀ {n : ℕ} {U : Matrix (Fin n) (Fin n) ℂ},\n  U.conjTranspose * U = 1 →\n    U * U.conjTranspose = 1 →\n      QatlibQuantumMeasurement.Papers.ContextEnt12.IsDoublyStochastic (Matrix.of fun i j => Complex.normSq (U i j))",
+    "statement_sha256": "4e71e7fe52abac1b083082df748495ecc0d1746536b200469fbcb46ccd87bf46"
   },
   "QatlibQuantumMeasurement.Papers.CookProj13.bloch_state_trace": {
     "file": "QatlibQuantumMeasurement/Papers/CookProj13/BlochFilter.lean",
@@ -43339,6 +43723,22 @@
     "statement": "theorem witness_trace : ∀ {n : ℕ},\n  0 < n →\n    ∀ (s : QatlibQuantumMeasurement.Papers.IncompLowRank15.Setting n) (b : Bool),\n      (QatlibQuantumMeasurement.Papers.IncompLowRank15.witness s b).trace = 1",
     "statement_sha256": "60285a821bccbaed39f74008b12222e2ada8449950aae7739dfe0c0b9673a2dd"
   },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.boundary_states_affine_span_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Orthogonal subspace decomposition & affine boundary-state bound `M_0 ≤ D_unmeas + 1`\n(Sec. 3, Eqs. (3), (5), Fig. 1):\ngiven `D_meas` trace-orthonormal measurement basis elements `Γ_meas` and `D_unmeas` trace-orthonormal\nunmeasured basis elements `Γ_unmeas` spanning `HermMat D` (so `D_meas + D_unmeas = D²`):\n1. Any two states `ρ₁, ρ₂` agreeing on all `Γ_meas` expectations differ strictly inside the\n   `D_unmeas`-dimensional unmeasured subspace;\n2. Every ℝ-linearly independent family `{ρ_bd^(1), ..., ρ_bd^(M_0)}` sharing the same measured part\n   `ρ_meas` has cardinality **`M_0 ≤ D_unmeas + 1`**;\n3. Every affine combination `∑ t_j ρ_bd^(j)` (`∑ t_j = 1`) preserves unit trace and all measured\n   expectation values!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem boundary_states_affine_span_bound : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [FiniteDimensional ℝ E] (U : Submodule ℝ E) (ρmeas : E)\n  {M₀ : ℕ} (ρbd : Fin M₀ → E),\n  (∀ (j : Fin M₀), ρbd j - ρmeas ∈ U) → LinearIndependent ℝ ρbd → M₀ ≤ Module.finrank ℝ ↥U + 1",
+    "statement_sha256": "d2ec2968c2822ab3aad8ff1e9e9b42c0494726b9252f20276e38462e8d3ee87d"
+  },
   "QatlibQuantumMeasurement.Papers.IncompVerif12.coherence_bound": {
     "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/IncompleteVerification.lean",
     "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
@@ -43403,6 +43803,68 @@
     "statement": "theorem coherence_bound_pair_normalized : ∀ {D : ℕ} (X : QatlibQuantumMeasurement.Papers.IncompVerif12.MatrixData D),\n  X.BlockPositive → ∀ (i j : Fin D), X.diag i + X.diag j ≤ 1 → Complex.normSq (X.offdiag i j) ≤ 1 / 4",
     "statement_sha256": "7f016e39528c6e82b307f2866a85f2733b535e56540f23a359787f9836d7b807"
   },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.conditional_entropy_enforces_positivity": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Conditional entropy `S_cond` positivity enforcement (Sec. 3, Eq. (7)):\nreplacing `S(ρ)` by `S_0 < 0` outside the positive-semidefinite cone guarantees that every global\nmaximizer of `S_cond` over an affine family containing at least one positive-semidefinite density\nmatrix MUST be positive semidefinite!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem conditional_entropy_enforces_positivity : ∀ {D : ℕ} {S₀ : ℝ},\n  S₀ < 0 →\n    0 < D →\n      ∀ (ρ : Matrix (Fin D) (Fin D) ℂ),\n        QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ →\n          ∀ (cand : Matrix (Fin D) (Fin D) ℂ) (Scond : Matrix (Fin D) (Fin D) ℂ → ℝ),\n            (∀ (σ : Matrix (Fin D) (Fin D) ℂ) (hσ : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix σ),\n                Scond σ = QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy σ ⋯) →\n              (∀ (σ : Matrix (Fin D) (Fin D) ℂ), ¬σ.PosSemidef → Scond σ = S₀) → Scond ρ ≤ Scond cand → cand.PosSemidef",
+    "statement_sha256": "df8c35ffcae7f60dad3ee1e09c5d6475c7e0177fefe78aa3f2ed465b104f6a5c"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.decomposable_witness_nonneg_on_separable": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "PPT criterion & decomposable entanglement witnesses (Sec. 3, PDF p. 6):\n1. Every bipartite separable state `ρ_sep` has positive semidefinite partial transpose `ρ_sep^{T_2} ≥ 0`;\n2. Every positive semidefinite operator `Q ≥ 0` defines a valid decomposable witness `W = Q^{T_2}`\n   satisfying `tr(ρ_sep W) = tr(ρ_sep^{T_2} Q) ≥ 0` for ALL separable states `ρ_sep`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem decomposable_witness_nonneg_on_separable : ∀ {d₁ d₂ : ℕ} {ρ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ},\n  QatlibQuantumMeasurement.Papers.IncompVerif12.IsBipartiteSeparable ρ →\n    ∀ {Q : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ},\n      Q.PosSemidef →\n        (QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂ ρ).PosSemidef ∧\n          0 ≤ (ρ * QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂ Q).trace.re",
+    "statement_sha256": "1ef96f2d8ec6ee2d1264f9e2b11f39de41cd6cd402b1807e7979bba57be913a4"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.erratum_e001_likelihood_not_concave": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Confirmed erratum `e001` (Sec. 2, PDF p. 3, Eq. (1)):\nthe paper prints `L({n_j}; ρ) = ∏_j p_j^{n_j}` and states *\"This set is convex since the\nlikelihood functional is concave in ρ\"*. In fact, the raw likelihood `L` is NOT concave (it is\nconvex for `n_1 = 2, n_2 = 0`: `L(p) = p²` satisfies `L(1/2) = 1/4 < 1/2 = (L(0) + L(1)) / 2`);\nit is the log-likelihood `log L` that is concave.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "IncompVerif12",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_likelihood_not_concave : have counts := ![2, 0];\nhave p := ![0, 1];\nhave q := ![1, 0];\nhave mid := fun j => 1 / 2 * p j + 1 / 2 * q j;\nQatlibQuantumMeasurement.Papers.IncompVerif12.rawLikelihood counts mid <\n  1 / 2 * QatlibQuantumMeasurement.Papers.IncompVerif12.rawLikelihood counts p +\n    1 / 2 * QatlibQuantumMeasurement.Papers.IncompVerif12.rawLikelihood counts q",
+    "statement_sha256": "ed275c62ffc7b6b3a399cbdade90d3b7e645c63952e7194211939f710c293dba"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.erratum_e002_witness_strict_pos_false": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Confirmed erratum `e002` (Sec. 3, PDF p. 6):\nthe paper asserts the STRICT inequality `tr{ρ_sep Q^{T_2}} = tr{ρ_sep^{T_2} Q} > 0` for any\npositive operator `Q` with no product kets in its range (such as the entangled pure states `Q`\nused in Fig. 1). On `ℂ² ⊗ ℂ²`, the Bell projector `Q = |Φ⁺⟩⟨Φ⁺|` is positive semidefinite of\ntrace `1` and has NO nonzero product ket `u ⊗ v` in its range, yet for the separable product state\n`ρ_sep = |01⟩⟨01|` we have `tr(ρ_sep Q^{T_2}) = 0` (NOT `> 0`; the true bound is `≥ 0`)!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "IncompVerif12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_witness_strict_pos_false : have bell := fun p => if p.1 = p.2 then (↑√2)⁻¹ else 0;\nhave Q := Matrix.of fun a b => bell a * star (bell b);\nhave ket0 := !![1, 0; 0, 0];\nhave ket1 := !![0, 0; 0, 1];\nhave ρsep := Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ket0 ket1;\nQ.PosSemidef ∧\n  Q.trace = 1 ∧\n    (∀ (u v : Fin 2 → ℂ) (c : ℂ), c ≠ 0 → (fun p => u p.1 * v p.2) ≠ fun p => c * bell p) ∧\n      QatlibQuantumMeasurement.Papers.IncompVerif12.IsBipartiteSeparable ρsep ∧\n        (ρsep * QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂ Q).trace.re = 0",
+    "statement_sha256": "57dc4944059860e6174559592aad053b51f9d802c36e63ef39e58d95f1d98026"
+  },
   "QatlibQuantumMeasurement.Papers.IncompVerif12.feasibleSet_convex": {
     "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/IncompleteVerification.lean",
     "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
@@ -43427,7 +43889,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "IncompVerif12"
       }
@@ -43443,7 +43905,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "IncompVerif12"
       }
@@ -43459,13 +43921,157 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "IncompVerif12"
       }
     ],
     "statement": "theorem fidelity_lower_bound_transfer : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (S : Set E) (fid : E →ₗ[ℝ] ℝ) (m : ℝ),\n  (∀ rho ∈ S, m ≤ fid rho) → ∀ {rhoTrue : E}, rhoTrue ∈ S → m ≤ fid rhoTrue",
     "statement_sha256": "8a7c3990a4a891c04016e75a934583ecf2316146ec8fcd231714872c538e74bf"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.fullRank_mlme_gibbs_optimal": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Full-rank MLME Gibbs optimality theorem (Sec. 3, Eq. (8)):\nfor any POM `{Π_j}` and any real Lagrange multipliers `{λ_j}`, the Gibbs state\n`ρ_G = exp(∑_j λ_j Π_j) / Z` maximizes von Neumann entropy over ALL density matrices `ρ` sharing\nthe same measured POM probabilities `tr(ρ Π_j) = tr(ρ_G Π_j)`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem fullRank_mlme_gibbs_optimal : ∀ {D : ℕ},\n  0 < D →\n    ∀ {ι : Type u_1} [inst : Fintype ι] {M : ι → Matrix (Fin D) (Fin D) ℂ} (hMH : ∀ (j : ι), (M j).IsHermitian)\n      (lam : ι → ℝ),\n      let H := ∑ j, ↑(lam j) • M j;\n      have hHH := ⋯;\n      have ρG := QatlibQuantumMeasurement.Papers.IncompVerif12.gibbsState H hHH;\n      ∃ (hGdm : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρG),\n        ∀ (ρ : Matrix (Fin D) (Fin D) ℂ) (hρ : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ),\n          (∀ (j : ι),\n              QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ (M j) =\n                QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρG (M j)) →\n            QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρ ⋯ ≤\n              QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρG ⋯",
+    "statement_sha256": "782299774f9469823a18e565018f044c50a26d33d684a55a388f234d8b1a087a"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.gamma_zero_certificate": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "The `γ = 0` optimality certificate of Sec. 3 (PDF p. 8):\nif a full-rank density matrix `ρ_SDP` satisfies `γ = √(∑_j c_j²) = 0` where\n`c_j = tr(Γ_j^unmeas log ρ_SDP)`, then every `c_j = 0`, and whenever `log ρ_SDP` therefore lies\nin the measurement subspace `span {Π_k}`, `ρ_SDP` maximizes von Neumann entropy over the ENTIRE\nML plateau!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem gamma_zero_certificate : ∀ {D : ℕ} {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] {M : ι → Matrix (Fin D) (Fin D) ℂ}\n  {ρSDP : Matrix (Fin D) (Fin D) ℂ} (hSDP : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρSDP),\n  (∀ (i : Fin D), 0 < ⋯.eigenvalues i) →\n    ∀ (c : κ → ℝ),\n      √(∑ j, c j ^ 2) = 0 →\n        (∃ lam, QatlibQuantumMeasurement.Papers.IncompVerif12.matLog ρSDP ⋯ = ∑ j, ↑(lam j) • M j) →\n          (∀ (j : κ), c j = 0) ∧\n            ∀ (ρ : Matrix (Fin D) (Fin D) ℂ) (hρ : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ),\n              (∀ (j : ι),\n                  QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ (M j) =\n                    QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρSDP (M j)) →\n                QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρ ⋯ ≤\n                  QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρSDP ⋯",
+    "statement_sha256": "a8bf86d7c900abdd3dbf3fb7d24ebabdd1604f394fd657f3c095b8e0e4a6f46d"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.gibbsState_properties": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "The Gibbs state `gibbsState H` (for `D ≥ 1`) is a full-rank density matrix whose spectral\nmatrix logarithm equals `H - (log Z) • 1`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem gibbsState_properties : ∀ {D : ℕ},\n  0 < D →\n    ∀ (H : Matrix (Fin D) (Fin D) ℂ) (hH : H.IsHermitian),\n      have Z := ∑ i, Real.exp (hH.eigenvalues i);\n      have ρG := QatlibQuantumMeasurement.Papers.IncompVerif12.gibbsState H hH;\n      0 < Z ∧\n        QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρG ∧\n          ∃ (hGH : ρG.IsHermitian),\n            (∀ (i : Fin D), 0 < hGH.eigenvalues i) ∧\n              ∀ (ρ : Matrix (Fin D) (Fin D) ℂ),\n                QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ →\n                  -(ρ * QatlibQuantumMeasurement.Papers.IncompVerif12.matLog ρG hGH).trace.re =\n                    Real.log Z - (ρ * H).trace.re",
+    "statement_sha256": "af6cf4e61d8ed9c416dd366272761a1992165370bb877ff80ea34a6266439317"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.hermMat_finrank_eq_sq": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Concrete `D²`-dimensional real vector space dimension of `HermMat D`: `finrank ℝ (HermMat D) = D²`\n(Sec. 3, PDF p. 5, establishing `D_meas + D_unmeas = D²`!).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem hermMat_finrank_eq_sq : ∀ (D : ℕ), Module.finrank ℝ ↥(QatlibQuantumMeasurement.Papers.IncompVerif12.HermMat D) = D ^ 2",
+    "statement_sha256": "0a58377137b4d84d5bcdda61dd154ab308f7fc2a90c8f038682625dbbf3b8f09"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.hermStdBasis_isHermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Every standard Hermitian basis matrix `hermStdBasis D p` is Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem hermStdBasis_isHermitian : ∀ (D : ℕ) (p : Fin D × Fin D), (QatlibQuantumMeasurement.Papers.IncompVerif12.hermStdBasis D p).IsHermitian",
+    "statement_sha256": "ea426b6eba6d6be505adf265e772526edb3f024e37aa900fa55a6d797e342eca"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.hsNormSq_nonneg_and_eq_zero_iff": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Positive definiteness of `hsNormSq`: `0 ≤ hsNormSq ρ` and `hsNormSq ρ = 0 ↔ ρ = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem hsNormSq_nonneg_and_eq_zero_iff : ∀ {D : ℕ} (ρ : Matrix (Fin D) (Fin D) ℂ),\n  0 ≤ QatlibQuantumMeasurement.Papers.IncompVerif12.hsNormSq ρ ∧\n    (QatlibQuantumMeasurement.Papers.IncompVerif12.hsNormSq ρ = 0 ↔ ρ = 0)",
+    "statement_sha256": "6053aa538c787e35567f4f0a27c3a7bf7319c40bf40ab4965fd4f2c470120c03"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.klein_inequality": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Matrix Klein inequality: for ANY density matrix `ρ` and ANY strictly positive Hermitian matrix\n`σ` (`∀ j, 0 < hσ.eigenvalues j`) of unit trace (`σ.trace = 1`),\n`S(ρ) ≤ -tr(ρ log σ)`, i.e. relative entropy `D(ρ ‖ σ) = tr(ρ log ρ) - tr(ρ log σ) ≥ 0`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem klein_inequality : ∀ {D : ℕ} {ρ σ : Matrix (Fin D) (Fin D) ℂ} (hρ : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ)\n  (hσH : σ.IsHermitian),\n  (∀ (j : Fin D), 0 < hσH.eigenvalues j) →\n    σ.trace = 1 →\n      QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρ ⋯ ≤\n        -(ρ * QatlibQuantumMeasurement.Papers.IncompVerif12.matLog σ hσH).trace.re",
+    "statement_sha256": "aa653033dcce6f9b973da65966a6cca79a5b40e37e445bcd861a2b0dd1dea596"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.kronecker_posSemidef": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Kronecker product of two positive semidefinite complex matrices is positive semidefinite.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem kronecker_posSemidef : ∀ {d₁ d₂ : ℕ} {A : Matrix (Fin d₁) (Fin d₁) ℂ} {B : Matrix (Fin d₂) (Fin d₂) ℂ},\n  A.PosSemidef → B.PosSemidef → (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B).PosSemidef",
+    "statement_sha256": "5207f0fc1b4bd72569d62caa80aac2ac34f12e78750c86f3e213a071e276ae54"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.lagrangeFunctional_asymptotics": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Exact asymptotics of the Lagrange functional `I(λ; ρ)` in BOTH regimes (Sec. 2, Eq. (2),\nPDF pp. 3–4):\n1. **Large-`λ` regime (`λ → ∞ ⇒ ρ_λ → I / D`)**: if `ρ_λ` maximizes `I(λ; ρ)` against the\n   maximally mixed state `I / D` (entropy `log D`, log-likelihood `L_0`) and `log L ≤ L_max`,\n   then `0 ≤ log D - S(ρ_λ) ≤ (L_max - L_0) / (N · λ) → 0` as `λ → ∞`;\n2. **Small-`λ` regime (`0 < λ → 0⁺ ⇒ ρ_λ → ρ_MLME`)**: if `ρ_λ` maximizes `I(λ; ρ)` against\n   an MLME state (entropy `S_MLME`, maximal log-likelihood `L_max`) with `0 ≤ S(ρ_λ) ≤ log D`,\n   then for EVERY `λ > 0`:\n   - `S_MLME ≤ S(ρ_λ)` (entropy never falls below `S_MLME`), and\n   - `0 ≤ L_max - log L(ρ_λ) ≤ N · λ · (log D - S_MLME) → 0` as `λ → 0⁺`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem lagrangeFunctional_asymptotics : ∀ {N D_log Lmax L0 S_MLME : ℝ},\n  0 < N →\n    (∀ (lam S logL : ℝ),\n        0 < lam →\n          S ≤ D_log →\n            logL ≤ Lmax →\n              QatlibQuantumMeasurement.Papers.IncompVerif12.lagrangeFunctional N lam S_MLME D_log L0 ≤\n                  QatlibQuantumMeasurement.Papers.IncompVerif12.lagrangeFunctional N lam S_MLME S logL →\n                0 ≤ D_log - S ∧ D_log - S ≤ (Lmax - L0) / (N * lam)) ∧\n      (∀ (lam S logL : ℝ),\n          0 < lam →\n            S ≤ D_log →\n              logL ≤ Lmax →\n                QatlibQuantumMeasurement.Papers.IncompVerif12.lagrangeFunctional N lam S_MLME S_MLME Lmax ≤\n                    QatlibQuantumMeasurement.Papers.IncompVerif12.lagrangeFunctional N lam S_MLME S logL →\n                  S_MLME ≤ S ∧ 0 ≤ Lmax - logL ∧ Lmax - logL ≤ N * lam * (D_log - S_MLME)) ∧\n        Filter.Tendsto (fun lam => (Lmax - L0) / (N * lam)) Filter.atTop (nhds 0) ∧\n          Filter.Tendsto (fun lam => N * lam * (D_log - S_MLME)) (nhds 0) (nhds 0)",
+    "statement_sha256": "e08a911191e779b434d2502788ecb1b6583febee6b0e36d7ec0601c8fdf18672"
   },
   "QatlibQuantumMeasurement.Papers.IncompVerif12.levelSet_convex": {
     "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/IncompleteVerification.lean",
@@ -43482,6 +44088,22 @@
     ],
     "statement": "theorem levelSet_convex : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (S : Set E),\n  QatlibQuantumMeasurement.Papers.IncompVerif12.ConvexSet S →\n    ∀ (f : E →ₗ[ℝ] ℝ) (c : ℝ), QatlibQuantumMeasurement.Papers.IncompVerif12.ConvexSet {rho | rho ∈ S ∧ f rho = c}",
     "statement_sha256": "b11f9dff2cb1ece05ec190227b2900a852d702ae31320756a1b6eb6728d392e9"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood_concave": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Concavity & strict concavity of the log-likelihood functional `log L({n_j}; p)` (Sec. 2):\nfor nonnegative counts `n_j ≥ 0`, positive probabilities `p_j, q_j > 0`, and `t ∈ [0, 1]`,\n1. `logLikelihood n (t p + (1-t) q) ≥ t logLikelihood n p + (1-t) logLikelihood n q`;\n2. If `0 < t < 1` and `p_j ≠ q_j` for some outcome with `n_j > 0`, the inequality is STRICT!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem logLikelihood_concave : ∀ {ι : Type u_1} [inst : Fintype ι] {counts p q : ι → ℝ},\n  (∀ (j : ι), 0 ≤ counts j) →\n    (∀ (j : ι), 0 < p j) →\n      (∀ (j : ι), 0 < q j) →\n        ∀ {t : ℝ},\n          0 ≤ t →\n            t ≤ 1 →\n              (t * QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts p +\n                    (1 - t) * QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts q ≤\n                  QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts fun j => t * p j + (1 - t) * q j) ∧\n                (0 < t →\n                  t < 1 →\n                    (∃ j, 0 < counts j ∧ p j ≠ q j) →\n                      t * QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts p +\n                          (1 - t) * QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts q <\n                        QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts fun j =>\n                          t * p j + (1 - t) * q j)",
+    "statement_sha256": "54689850c5788e7e29be01ede8af903bda9e5afeecd05355f72e03dcdab22bfa"
   },
   "QatlibQuantumMeasurement.Papers.IncompVerif12.matrixFeasibleSet_convex": {
     "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/IncompleteVerification.lean",
@@ -43515,6 +44137,70 @@
     "statement": "theorem maximizer_strict_convex_combination : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (S : Set E) (f : E →ₗ[ℝ] ℝ) (c : ℝ),\n  (∀ x ∈ S, f x ≤ c) →\n    ∀ {x y z : E},\n      x ∈ S → y ∈ S → z ∈ S → ∀ {a b : ℝ}, 0 < a → 0 < b → a + b = 1 → f x = c → x = a • y + b • z → f y = c ∧ f z = c",
     "statement_sha256": "f0197c139e14cec2fddd542d83a908187167ab9c87b357d77d59a95ddf15afe5"
   },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.mlPlateau_convex_and_probs_unique": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "ML plateau convexity & uniqueness of ML probabilities on observed outcomes (Sec. 2–3):\nif `ρ₁, ρ₂` are density matrices achieving the maximum log-likelihood `L_max` among positive-probability\nstates, then:\n1. Every convex combination `t • ρ₁ + (1 - t) • ρ₂` (`t ∈ [0, 1]`) is also a maximum-likelihood\n   density matrix (convexity of the ML plateau!);\n2. `ρ₁` and `ρ₂` have IDENTICAL probabilities `tr(ρ₁ Π_j) = tr(ρ₂ Π_j)` on every outcome with\n   positive count `counts j > 0`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem mlPlateau_convex_and_probs_unique : ∀ {D : ℕ} {ι : Type u_1} [inst : Fintype ι] {M : ι → Matrix (Fin D) (Fin D) ℂ} (counts : ι → ℝ),\n  (∀ (j : ι), 0 ≤ counts j) →\n    ∀ (Lmax : ℝ),\n      (∀ (ρ : Matrix (Fin D) (Fin D) ℂ),\n          QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ →\n            (∀ (j : ι), 0 < QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ (M j)) →\n              (QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts fun j =>\n                  QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ (M j)) ≤\n                Lmax) →\n        ∀ {ρ₁ ρ₂ : Matrix (Fin D) (Fin D) ℂ},\n          QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ₁ →\n            QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ₂ →\n              (∀ (j : ι), 0 < QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ₁ (M j)) →\n                (∀ (j : ι), 0 < QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ₂ (M j)) →\n                  (QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts fun j =>\n                        QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ₁ (M j)) =\n                      Lmax →\n                    (QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts fun j =>\n                          QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ₂ (M j)) =\n                        Lmax →\n                      (∀ (t : ℝ),\n                          0 ≤ t →\n                            t ≤ 1 →\n                              have ρt := ↑t • ρ₁ + ↑(1 - t) • ρ₂;\n                              QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρt ∧\n                                (QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts fun j =>\n                                    QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρt (M j)) =\n                                  Lmax) ∧\n                        ∀ (j : ι),\n                          0 < counts j →\n                            QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ₁ (M j) =\n                              QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ₂ (M j)",
+    "statement_sha256": "e42df74ce6c4c9ef14aaa069d43bbf4842273e28e86cc5724e89dc128465b11c"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.normalizedGram_posDef_iff_linearIndependent": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Gram matrix positive-definiteness & PS MLME linear-independence criterion (Sec. 4, Eq. (9)\n& footnote §): for any nonzero Hermitian estimators `{ρ_1, ..., ρ_{M_0}}`:\n1. `M_g` is symmetric positive semidefinite with unit diagonal `(M_g)_{jj} = 1`;\n2. `M_g` is strictly positive definite (`∀ c ≠ 0, 0 < c ⬝ᵥ M_g *ᵥ c`, equivalently `σ_min(M_g) > 0`)\n   **IF AND ONLY IF** `{ρ_1, ..., ρ_{M_0}}` are ℝ-linearly independent!\n3. In particular, once `{ρ_j}` contains more than `D_unmeas + 1` estimators in the ML slice,\n   `M_g` is guaranteed singular (`∃ c ≠ 0, c ⬝ᵥ M_g *ᵥ c = 0`, deterministic termination!).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem normalizedGram_posDef_iff_linearIndependent : ∀ {D M₀ : ℕ} (ρ : Fin M₀ → Matrix (Fin D) (Fin D) ℂ),\n  (∀ (j : Fin M₀), (ρ j).IsHermitian) →\n    (∀ (j : Fin M₀), ρ j ≠ 0) →\n      (QatlibQuantumMeasurement.Papers.IncompVerif12.normalizedGram ρ).transpose =\n          QatlibQuantumMeasurement.Papers.IncompVerif12.normalizedGram ρ ∧\n        (∀ (j : Fin M₀), QatlibQuantumMeasurement.Papers.IncompVerif12.normalizedGram ρ j j = 1) ∧\n          (∀ (c : Fin M₀ → ℝ), 0 ≤ c ⬝ᵥ (QatlibQuantumMeasurement.Papers.IncompVerif12.normalizedGram ρ).mulVec c) ∧\n            ((∀ (c : Fin M₀ → ℝ),\n                c ≠ 0 → 0 < c ⬝ᵥ (QatlibQuantumMeasurement.Papers.IncompVerif12.normalizedGram ρ).mulVec c) ↔\n              LinearIndependent ℝ ρ)",
+    "statement_sha256": "911dbb5d746f3dda76b2e687986edf3f605066126b71def94a1f22bc979758c6"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂_involutive": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Partial transpose `T_2` is an involution: `(M^{T_2})^{T_2} = M`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem partialTranspose₂_involutive : ∀ {d₁ d₂ : ℕ} (M : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ),\n  QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂\n      (QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂ M) =\n    M",
+    "statement_sha256": "35fa6013c7d77bd900ab20a9c6af0d0f0ccfdbca6e9c1428f30c59b04e26eee1"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb_nonneg_and_sum_one": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "POM Born probabilities are nonnegative and sum to `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem pomProb_nonneg_and_sum_one : ∀ {D : ℕ} {ι : Type u_1} [inst : Fintype ι] {ρ : Matrix (Fin D) (Fin D) ℂ},\n  QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ →\n    ∀ {M : ι → Matrix (Fin D) (Fin D) ℂ},\n      QatlibQuantumMeasurement.Papers.IncompVerif12.IsPOM M →\n        (∀ (j : ι), 0 ≤ QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ (M j)) ∧\n          ∑ j, QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ (M j) = 1",
+    "statement_sha256": "8651e952ecd528dff25e963b61fdecd7ce7aa161846c71a056c2d6715568dbc1"
+  },
   "QatlibQuantumMeasurement.Papers.IncompVerif12.qubitBlock_det_nonneg": {
     "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/IncompleteVerification.lean",
     "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
@@ -43531,10 +44217,42 @@
     "statement": "theorem qubitBlock_det_nonneg : ∀ (X : QatlibQuantumMeasurement.Papers.IncompVerif12.QubitBlock), X.Positive → 0 ≤ X.det",
     "statement_sha256": "fe70716381183634f9ed415add13ff498d37c67ab6f06149ac56f99a71764ac3"
   },
-  "QatlibQuantumMeasurement.Papers.IncompVerif12.trueState_entangled_of_witness": {
-    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/IncompleteVerification.lean",
-    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-    "note": "The true state, being consistent with the incomplete data, is certified\nentangled whenever the maximum witness expectation over the feasible set is\nnegative (Sec. 3 of 1207.5386v1).",
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.random_witness_seed_isDensityMatrix": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Random witness seed operator `Q = X†X / Tr(X†X)` (Sec. 3, Eq. (4)): for ANY nonzero complex\nmatrix `X ≠ 0`, `tr(X†X) > 0` and `Q = (X†X) / tr(X†X)` is a valid density matrix (`IsDensityMatrix Q`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem random_witness_seed_isDensityMatrix : ∀ {D : ℕ} (X : Matrix (Fin D) (Fin D) ℂ),\n  X ≠ 0 →\n    have t := (X.conjTranspose * X).trace.re;\n    0 < t ∧ QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix (↑t⁻¹ • (X.conjTranspose * X))",
+    "statement_sha256": "c2f5c85890e3894ca0fef868d704167530a3b975dc7c07f88cf3daeff145f8bc"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.trace_mul_partialTranspose₂": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Partial transpose trace-adjointness identity (Sec. 3, PDF p. 6):\n`tr(A * B^{T_2}) = tr(A^{T_2} * B)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem trace_mul_partialTranspose₂ : ∀ {d₁ d₂ : ℕ} (A B : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ),\n  (A * QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂ B).trace =\n    (QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂ A * B).trace",
+    "statement_sha256": "595d8bd75404a12ffd7cb813c0e1ff6660f5b3c95933b321f1b20d8416cfbba5"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.trace_mul_posSemidef_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Product of two positive semidefinite complex matrices has nonnegative real trace.",
     "note_source": "docstring",
     "paper_links": [
       {
@@ -43544,8 +44262,56 @@
         "paper_id": "IncompVerif12"
       }
     ],
+    "statement": "theorem trace_mul_posSemidef_nonneg : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n] {A B : Matrix n n ℂ},\n  A.PosSemidef → B.PosSemidef → 0 ≤ (A * B).trace.re",
+    "statement_sha256": "69f77f1ffb096e369f4e7e949b6f62e8091b379dfbee627c58b9b2745c6e3c68"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.trueState_entangled_of_witness": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/IncompleteVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
+    "note": "The true state, being consistent with the incomplete data, is certified\nentangled whenever the maximum witness expectation over the feasible set is\nnegative (Sec. 3 of 1207.5386v1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
     "statement": "theorem trueState_entangled_of_witness : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] {ι : Type u_2} (C : Set E) (tr : E →ₗ[ℝ] ℝ)\n  (p : ι → E →ₗ[ℝ] ℝ) (target : ι → ℝ) (sep : E → Prop) (fW : E →ₗ[ℝ] ℝ) (M : ℝ),\n  QatlibQuantumMeasurement.Papers.IncompVerif12.IsWitness sep fW →\n    QatlibQuantumMeasurement.Papers.IncompVerif12.IsMaxOver\n        (QatlibQuantumMeasurement.Papers.IncompVerif12.FeasibleSet C tr p target) fW M →\n      M < 0 →\n        ∀ {rhoTrue : E},\n          rhoTrue ∈ QatlibQuantumMeasurement.Papers.IncompVerif12.FeasibleSet C tr p target → ¬sep rhoTrue",
     "statement_sha256": "987d3669efbc26d96ea943cc9e9eaccbf3c70d5750b9072cecbee4160a946db3"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.two_qubit_eight_pom_boundary_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Concrete specialization of Eq. (5) to Fig. 1 (PDF pp. 8–9): for two qubits (`D = 4`,\n`D² = 16`) with an 8-outcome linearly independent POM (`D_meas = 8`), we have `D_unmeas = 8`,\nso at most `M_0 ≤ 9` linearly independent boundary states span the ML convex set!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem two_qubit_eight_pom_boundary_bound : ∀ (U : Submodule ℝ ↥(QatlibQuantumMeasurement.Papers.IncompVerif12.HermMat 4)),\n  Module.finrank ℝ ↥U = 8 →\n    ∀ (ρmeas : ↥(QatlibQuantumMeasurement.Papers.IncompVerif12.HermMat 4)) {M₀ : ℕ}\n      (ρbd : Fin M₀ → ↥(QatlibQuantumMeasurement.Papers.IncompVerif12.HermMat 4)),\n      (∀ (j : Fin M₀), ρbd j - ρmeas ∈ U) → LinearIndependent ℝ ρbd → M₀ ≤ 9",
+    "statement_sha256": "98891b193320a0d13642e2acc1c60d95e131745ebb5e1d91764cb1ffa1d44e7f"
+  },
+  "QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy_bounds": {
+    "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/MlmeVerification.lean",
+    "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+    "note": "Nonnegativity and MaxEnt upper bound `0 ≤ S(ρ) ≤ log D` of von Neumann entropy for any\n`D`-dimensional density matrix `ρ` (`D ≥ 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "IncompVerif12"
+      }
+    ],
+    "statement": "theorem vnEntropy_bounds : ∀ {D : ℕ},\n  0 < D →\n    ∀ {ρ : Matrix (Fin D) (Fin D) ℂ} (hρ : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ),\n      0 ≤ QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρ ⋯ ∧\n        QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρ ⋯ ≤ Real.log ↑D",
+    "statement_sha256": "54e62c5d61d5aeae7455290fa70c5f17d2546ed721050d8a024809b17161b818"
   },
   "QatlibQuantumMeasurement.Papers.IncompVerif12.witness_certifies_entanglement": {
     "file": "QatlibQuantumMeasurement/Papers/IncompVerif12/IncompleteVerification.lean",
@@ -43555,7 +44321,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "IncompVerif12"
       }
@@ -43571,7 +44337,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "IncompVerif12"
       }
@@ -79151,6 +79917,38 @@
     "statement": "theorem traceDistance_le_sqrt_two_infidelity : ∀ (delta T : ℝ), 0 ≤ delta → 0 ≤ T → T ^ 2 ≤ 1 - (1 - delta) ^ 2 → T ≤ √(2 * delta)",
     "statement_sha256": "8317e2bc1829e741fb18dd30e860f3efc380b3eb9c7c374c69784145ac1eb733"
   },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.ConformableMPO.hD0": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "theorem hD0 : ∀ {N d : ℕ} (self : QatlibQuantumMeasurement.Papers.ScalableQST12.ConformableMPO N d), self.D 0 = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem hD0 : ∀ {N d : ℕ} (self : QatlibQuantumMeasurement.Papers.ScalableQST12.ConformableMPO N d), self.D 0 = 1",
+    "statement_sha256": "e2ea64a4cdab495999d9a0edf8226656d1c0a01ff942aa081b9d847e9d4387c8"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.ConformableMPO.hDN": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "theorem hDN : ∀ {N d : ℕ} (self : QatlibQuantumMeasurement.Papers.ScalableQST12.ConformableMPO N d), self.D (Fin.last N) = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem hDN : ∀ {N d : ℕ} (self : QatlibQuantumMeasurement.Papers.ScalableQST12.ConformableMPO N d), self.D (Fin.last N) = 1",
+    "statement_sha256": "d17ed53e25d1c2dbb05e1e2cad586fa05a58aa6ae3a75d2306b3ac55267b1e00"
+  },
   "QatlibQuantumMeasurement.Papers.ScalableQST12.EIJ_eq_of_reduction_eq": {
     "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
@@ -79167,6 +79965,54 @@
     "statement": "theorem EIJ_eq_of_reduction_eq : ∀ {Op : Type u_1} {Red : Type u_2} {X : Type u_3} {Y : Type u_4} (reduction : Op → Red) (G : Red → X → Y) {O O' : Op},\n  reduction O = reduction O' →\n    QatlibQuantumMeasurement.Papers.ScalableQST12.EIJ reduction G O =\n      QatlibQuantumMeasurement.Papers.ScalableQST12.EIJ reduction G O'",
     "statement_sha256": "6d8be4b52cdf9939adf07a4b0129c1fe8846d828377e106d938407ecbf64d4cb"
   },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.appendixA_step_exact": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Appendix A Eqs. (A4)–(A6) & (A3): for an `(l, r)`-invertible operator `O` and any cut `k`\nwith `l ≤ k` and `k + r < N`:\n1. The local ranges on `[k, k + r)` and `[k, k + r + 1)` coincide:\n   `ran(E_{[k-l, k), [k, k+r)}) = ran(E_{[k-l, k), [k, k+r+1)})`;\n2. The comparison map `φ = partialTraceSub` from `ran(E_{[0, k), [k, k+r+1)})` to\n   `ran(E_{[k-l, k), [k, k+r+1)})` is injective (`ker φ = ⊥`);\n3. Defining `Y' := linMapPinv (E_{[k-l, k), [k, k+r)}) (E_{[k-l, k), [k, k+r+1)}(Z))` satisfies\n   `E_{[0, k), [k, k+r)}(Y') = E_{[0, k), [k, k+r+1)}(Z)` for EVERY `Z` on `[k, k + r + 1)`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem appendixA_step_exact : ∀ {N d l r : ℕ}\n  {O :\n    Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d)\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d) ℂ},\n  QatlibQuantumMeasurement.Papers.ScalableQST12.IsLRInvertible l r O →\n    ∀ {k : ℕ},\n      l ≤ k →\n        k + r < N →\n          ∀\n            (Z :\n              Matrix\n                (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d\n                  (QatlibQuantumMeasurement.Papers.ScalableQST12.siteRange N k (k + r + 1)))\n                (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d\n                  (QatlibQuantumMeasurement.Papers.ScalableQST12.siteRange N k (k + r + 1)))\n                ℂ),\n            have Iloc := QatlibQuantumMeasurement.Papers.ScalableQST12.siteRange N (k - l) k;\n            have Ifull := QatlibQuantumMeasurement.Papers.ScalableQST12.siteRange N 0 k;\n            have Jsmall := QatlibQuantumMeasurement.Papers.ScalableQST12.siteRange N k (k + r);\n            let Jbig := QatlibQuantumMeasurement.Papers.ScalableQST12.siteRange N k (k + r + 1);\n            have Y' :=\n              (QatlibQuantumMeasurement.Papers.ScalableQST12.linMapPinv\n                  (QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ Iloc Jsmall O))\n                ((QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ Iloc Jbig O) Z);\n            (QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ Ifull Jsmall O) Y' =\n              (QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ Ifull Jbig O) Z",
+    "statement_sha256": "cfc1f2eaa2f65d1b616daaaca448ace3b4e99b0eff6a43b48071049d1e4f824c"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.appendixB_gamma_rank_eq_bondDim": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Exact matrix-product rank bound for any factorizable bilinear contraction map\n`E(X) = ∑_α (w† A_α X v) B_α` (Appendix B Eqs. (B5)–(B15)):\nfor nonzero vectors `w ∈ ℂ^{D_L}` and `v ∈ ℂ^{D_R}`, the linear map\n`Γ : Matrix (Fin D_M) (Fin D_R) ℂ →ₗ[ℂ] (ι → ℂ)` given by `Γ(X)_α = (w† A_α X v)` satisfies:\n1. If `{A_α}` spans `Matrix (Fin D_L) (Fin D_M) ℂ` and `w ≠ 0`, then `ker Γ = {X | X *ᵥ v = 0}`\n   (Eqs. (B8)–(B9));\n2. Whenever `v ≠ 0`, `finrank (range Γ) = D_M` (Eqs. (B10)–(B14))!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem appendixB_gamma_rank_eq_bondDim : ∀ {D_L D_M D_R : ℕ} {ι : Type u_1} [Fintype ι] (w : Fin D_L → ℂ) (v : Fin D_R → ℂ),\n  w ≠ 0 →\n    v ≠ 0 →\n      ∀ (A : ι → Matrix (Fin D_L) (Fin D_M) ℂ),\n        Submodule.span ℂ (Set.range A) = ⊤ →\n          have Γ := { toFun := fun X α => w ⬝ᵥ (A α).mulVec (X.mulVec v), map_add' := ⋯, map_smul' := ⋯ };\n          have evalV := { toFun := fun X => X.mulVec v, map_add' := ⋯, map_smul' := ⋯ };\n          Γ.ker = evalV.ker ∧ Module.finrank ℂ ↥Γ.range = D_M",
+    "statement_sha256": "7ae880213f165c9bcc7aade2ef493a764dcb0e1777635fe55a97fa4d8f0ea4e4"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.appendixB_lemma1_rank_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Appendix B Lemma 1 rank-matching synthesis (Eqs. (B11)–(B15)):\nif `E_loc = Γ ∘ Ψ` with `Ψ` surjective onto `Matrix (Fin D_M) (Fin D_R) ℂ` (Eq. (B3)),\n`finrank (range Γ) = D_M` (Eq. (B14)), `range E_loc ≤ range E_glob` (via `I_loc ⊆ I_glob` and\n`J_loc ⊆ J_glob`), and `E_glob` factors through the `D_M`-dimensional bond space `Fin D_M → ℂ`\n(Eq. (B15)), then `rank E_loc = D_M = rank E_glob`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem appendixB_lemma1_rank_eq : ∀ {Vloc : Type u_1} {Vglob : Type u_2} {Wloc : Type u_3} {Wglob : Type u_4} [inst : AddCommGroup Vloc]\n  [inst_1 : Module ℂ Vloc] [FiniteDimensional ℂ Vloc] [inst_3 : AddCommGroup Vglob] [inst_4 : Module ℂ Vglob]\n  [FiniteDimensional ℂ Vglob] [inst_6 : AddCommGroup Wloc] [inst_7 : Module ℂ Wloc] [FiniteDimensional ℂ Wloc]\n  [inst_9 : AddCommGroup Wglob] [inst_10 : Module ℂ Wglob] [FiniteDimensional ℂ Wglob] {D_M D_R : ℕ}\n  (Eloc : Vloc →ₗ[ℂ] Wloc) (Eglob : Vglob →ₗ[ℂ] Wglob) (Γ : Matrix (Fin D_M) (Fin D_R) ℂ →ₗ[ℂ] Wloc)\n  (Ψ : Vloc →ₗ[ℂ] Matrix (Fin D_M) (Fin D_R) ℂ),\n  Eloc = Γ ∘ₗ Ψ →\n    Function.Surjective ⇑Ψ →\n      Module.finrank ℂ ↥Γ.range = D_M →\n        Module.finrank ℂ ↥Eloc.range ≤ Module.finrank ℂ ↥Eglob.range →\n          ∀ (L : (Fin D_M → ℂ) →ₗ[ℂ] Wglob) (R : Vglob →ₗ[ℂ] Fin D_M → ℂ),\n            Eglob = L ∘ₗ R →\n              Module.finrank ℂ ↥Eloc.range = D_M ∧\n                Module.finrank ℂ ↥Eglob.range = D_M ∧ Module.finrank ℂ ↥Eloc.range = Module.finrank ℂ ↥Eglob.range",
+    "statement_sha256": "42e6677a1f9b987ba22ebf10e74af7ad2e3951aeaa9223f5a66222d1e69a5d59"
+  },
   "QatlibQuantumMeasurement.Papers.ScalableQST12.blockCount_le_succ_siteCount": {
     "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
@@ -79175,7 +80021,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "ScalableQST12"
       }
@@ -79199,6 +80045,38 @@
     "statement": "theorem coefficient_eq_expectation : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c : ι → ℝ) (gram : ι → ι → ℝ),\n  (∀ (a b : ι), gram a b = if a = b then 1 else 0) → ∀ (b : ι), ∑ a, c a * gram a b = c b",
     "statement_sha256": "72de6143922fd61154e576c4d683633f79e1ad40b5b0bb014f0b15be29152f26"
   },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ_eq_local_partialTrace": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Concrete Eq. (4) locality theorem: `E_{IJ}(X̂) = tr_{(I∪J) \\ I}[(X̂_J ⊗ I) Ô_{I∪J}]`,\nproving that `concreteEIJ I J O` depends ONLY on the local reduction `Ô_{I∪J} = partialTrace (I ∪ J) O`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem concreteEIJ_eq_local_partialTrace : ∀ {N d : ℕ} (I J : Finset (Fin N))\n  (O :\n    Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d)\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d) ℂ)\n  (X :\n    Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d J)\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d J) ℂ),\n  (QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ I J O) X =\n    QatlibQuantumMeasurement.Papers.ScalableQST12.partialTraceSub ⋯\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.embedSubOp ⋯ X *\n        QatlibQuantumMeasurement.Papers.ScalableQST12.partialTrace (I ∪ J) O)",
+    "statement_sha256": "0c36f56512da049a9f3fed6e838bbbc132f66c7ba640807b9c62a885dd6d0cdf"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.cramer_rao_psd_consequence": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Cramér–Rao PSD inequality consequence (Appendix C Eq. (C9)): if `C - F_inv` is positive\nsemidefinite, then `xᵀ F_inv x ≤ xᵀ C x` for every vector `x` and `tr(F_inv) ≤ tr(C)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem cramer_rao_psd_consequence : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n] {C F_inv : Matrix n n ℝ},\n  (C - F_inv).PosSemidef → (∀ (x : n → ℝ), x ⬝ᵥ F_inv.mulVec x ≤ x ⬝ᵥ C.mulVec x) ∧ F_inv.trace ≤ C.trace",
+    "statement_sha256": "1ae5a63c793f389d1980986e25cc50a8876aa585d0d8d93a23ddab5dbbe82a13"
+  },
   "QatlibQuantumMeasurement.Papers.ScalableQST12.densityMatrix_trace_eq_one": {
     "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
@@ -79214,6 +80092,38 @@
     ],
     "statement": "theorem densityMatrix_trace_eq_one : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {A : Matrix n n ℂ},\n  QatlibQuantumMeasurement.Papers.ScalableQST12.IsDensityMatrix A → A.trace = 1",
     "statement_sha256": "ee97bb0db9cd399e13613fc574022b76dcb5edde38a5ab30ab2559e53fff3398"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp_embedSubOp": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Relative embedding composed with full embedding equals direct full embedding:\n`embedOp T (embedSubOp hST X) = embedOp S X`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem embedOp_embedSubOp : ∀ {N d : ℕ} {S T : Finset (Fin N)} (hST : S ⊆ T)\n  (X :\n    Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d S)\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d S) ℂ),\n  QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp T\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.embedSubOp hST X) =\n    QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp S X",
+    "statement_sha256": "2c20d5db45b98f4f5df0bb78701555400d8b1e0dd28ec462509f0385e251af6c"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp_mul": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Multiplicativity of `embedOp`: `(X ⊗ I)(Y ⊗ I) = (X Y) ⊗ I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem embedOp_mul : ∀ {N d : ℕ} (S : Finset (Fin N))\n  (X Y :\n    Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d S)\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d S) ℂ),\n  QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp S (X * Y) =\n    QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp S X *\n      QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp S Y",
+    "statement_sha256": "4861701eb56dd35e94699aa14617567a176908a4908ae6e2b8d10be7c31c42c8"
   },
   "QatlibQuantumMeasurement.Papers.ScalableQST12.eq_of_map_eq_of_ker_trivial": {
     "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
@@ -79231,6 +80141,52 @@
     "statement": "theorem eq_of_map_eq_of_ker_trivial : ∀ {V : Type u_1} {W : Type u_2} [inst : AddCommGroup V] [inst_1 : AddCommGroup W] (φ : V → W),\n  (∀ (a b : V), φ (a - b) = φ a - φ b) → (∀ (z : V), φ z = 0 → z = 0) → ∀ {a b : V}, φ a = φ b → a = b",
     "statement_sha256": "b90ea276a1419a8f08385ca7af360fbda6d932e1b3bdb01a9b3d371a1c343b17"
   },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.eq_zero_of_conjTranspose_mul_self_eq_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "For any complex matrix `M`, if `Mᴴ * M = 0` then `M = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem eq_zero_of_conjTranspose_mul_self_eq_zero : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [Fintype n] {M : Matrix m n ℂ}, M.conjTranspose * M = 0 → M = 0",
+    "statement_sha256": "271c044f633af772ad8aea341d046dd7e828b63edbffc2bd3467f9b12af9827d"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.erratum_e001_appendixC_covariance_mismatch": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Confirmed erratum `e001` (Appendix C, PDF p. 7 above Eq. (C7)):\n1. Summing Eq. (C6) over `i = 1, ..., d^{2l}` with the physically variance-correct normalized entry\n   `C'_{(i,k),(i,k)} = σ² / d^{r + l}` yields `P_{k,k} = d^{2l} · σ² / d^{r + l} = d^{l - r} σ²`,\n   which equals the claimed `σ²` ONLY when `l = r` (e.g., at `d = 2, l = 2, r = 1`, `P_{k,k} = 2 σ² ≠ σ²`).\n2. Summing Eq. (C6) with the literally printed linear-in-`σ` formula `C'_{k,l} = δ_{k,l} · σ / √(d^{r + l})`\n   yields `d^{2l} · σ / √(d^{r + l})`, which fails to equal `σ²` even when `l = r = 1`\n   (e.g., at `d = 2, l = 1, r = 1, σ = 1/2`, the sum equals `1 ≠ 1/4 = σ²`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScalableQST12",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_appendixC_covariance_mismatch : (∀ (d l r : ℕ) (σ : ℝ), 0 < d → ∑ _i, σ ^ 2 / ↑d ^ (r + l) = ↑d ^ (2 * l) / ↑d ^ (r + l) * σ ^ 2) ∧\n  (∑ _i, 1 ^ 2 / 2 ^ (1 + 2) = 2 ∧ 2 ≠ 1 ^ 2) ∧ ∑ _i, 1 / 2 / √(2 ^ (1 + 1)) = 1 ∧ 1 ≠ (1 / 2) ^ 2",
+    "statement_sha256": "ab2f478719d643c72c26434f59c3d620e1d98731f059ede17c981535b37f7bba"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.erratum_e002_appendixB_bond_dim_mismatch": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Confirmed erratum `e002` (Appendix B, PDF p. 5 below Eq. (B1)):\nthe printed matrix dimensions `P_1[α] ∈ ℂ^{1 × D_1}` and `P_i[α] ∈ ℂ^{D_i × D_{i+1}}` for\n`i = 2, ..., N - 1` make the inner dimensions of the product `P_1[α_1] P_2[α_2]` equal to\n`D_1` (columns of `P_1`) vs `D_2` (rows of `P_2`), which are non-conformable whenever `D_1 ≠ D_2`\n(e.g., `D_1 = 2, D_2 = 3`). Conformable indexing requires `P_1 ∈ ℂ^{1 × D_2}` (or `P_i ∈ ℂ^{D_{i-1} × D_i}`\nfor all `i = 1, ..., N` with `D_0 = D_N = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScalableQST12",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_appendixB_bond_dim_mismatch : ∃ D₁ D₂, D₁ ≠ D₂ ∧ (1, D₁).2 ≠ (D₂, 4).1",
+    "statement_sha256": "cbe07eef2ff1c4ffafd1b9cd1079bf5c70c027fe7de9211688d03a13822dd0a2"
+  },
   "QatlibQuantumMeasurement.Papers.ScalableQST12.expectation_eq_local_form": {
     "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
@@ -79247,6 +80203,22 @@
     "statement": "theorem expectation_eq_local_form : ∀ {F : ℕ → ℝ} {l : ℕ}, (∀ (k : ℕ), l ≤ k → F (k + 1) = F k) → ∀ {m : ℕ}, l ≤ m → F m = F l",
     "statement_sha256": "d459497316ebceebf515021e6a685402fb5c94274b98fc054bf8151dc60f3860"
   },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.finrank_range_concreteEIJ_le_of_subset_left": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Monotonicity of `finrank (range (concreteEIJ I J O))` in the left subsystem `I₁ ⊆ I₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem finrank_range_concreteEIJ_le_of_subset_left : ∀ {N d : ℕ} {I₁ I₂ J : Finset (Fin N)},\n  I₁ ⊆ I₂ →\n    ∀\n      (O :\n        Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d)\n          (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d) ℂ),\n      Module.finrank ℂ ↥(QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ I₁ J O).range ≤\n        Module.finrank ℂ ↥(QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ I₂ J O).range",
+    "statement_sha256": "6e2673fb4f25aaf961707c13f6a1b5fb9c79341a21586415ec980d2d4d4381fc"
+  },
   "QatlibQuantumMeasurement.Papers.ScalableQST12.hsDistance_le_of_abs_le": {
     "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
@@ -79255,7 +80227,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "ScalableQST12"
       }
@@ -79271,7 +80243,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "ScalableQST12"
       }
@@ -79287,7 +80259,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "ScalableQST12"
       }
@@ -79303,7 +80275,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "ScalableQST12"
       }
@@ -79319,7 +80291,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "ScalableQST12"
       }
@@ -79335,13 +80307,29 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "ScalableQST12"
       }
     ],
     "statement": "theorem inverse_amplification : ∀ (dev sigma M : ℝ), 0 < sigma → M * sigma < dev → M < dev / sigma",
     "statement_sha256": "4210cb6f0bdcef46ba39a5c73f42f9c440d9f0af41f9ff8e3cc8700be7650200"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.linMapPinv_apply_on_range": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Penrose range-reconstruction identity for `linMapPinv E`: `E (linMapPinv E (E X)) = E X`\nfor every `X`, and `E (linMapPinv E Y) = Y` for every `Y ∈ LinearMap.range E`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem linMapPinv_apply_on_range : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] [inst_2 : Fintype β]\n  [inst_3 : DecidableEq β] (E : Matrix α α ℂ →ₗ[ℂ] Matrix β β ℂ) (X : Matrix α α ℂ),\n  E ((QatlibQuantumMeasurement.Papers.ScalableQST12.linMapPinv E) (E X)) = E X",
+    "statement_sha256": "c02e9c1fb32e24e996c698068c91b3e29279704299002e0bb790b0798171646a"
   },
   "QatlibQuantumMeasurement.Papers.ScalableQST12.localData_card": {
     "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
@@ -79351,7 +80339,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "ScalableQST12"
       }
@@ -79367,7 +80355,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "ScalableQST12"
       }
@@ -79383,7 +80371,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "ScalableQST12"
       }
@@ -79391,10 +80379,42 @@
     "statement": "theorem localOperatorSpaceDim_eq : ∀ (d m : ℕ), d ^ (2 * m) = (d ^ 2) ^ m",
     "statement_sha256": "6376eabb98f1a964559caefe8fba8c2b5d0354a125ad35d051d7e23931a5e7a8"
   },
-  "QatlibQuantumMeasurement.Papers.ScalableQST12.mpo_parameter_count": {
-    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
-    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
-    "note": "Eq. (B1): a matrix product operator with bond dimension `D` and `d^2 = |ι|` basis\noperators per site is parametrized by `N * (d^2 * D^2)` real numbers, i.e. linearly\nmany in the number of sites.",
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.local_ops_over_full_qst_tendsto_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Exponential ion-trap measurement savings vs full QST `6^N` operators (Sec. II, PDF p. 4):\n`((N - R + 1) * 4^R) / 6^N → 0` as `N → ∞`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem local_ops_over_full_qst_tendsto_zero : ∀ (R : ℕ), Filter.Tendsto (fun N => ↑((N - R + 1) * 4 ^ R) / ↑(6 ^ N)) Filter.atTop (nhds 0)",
+    "statement_sha256": "8bcd740697e9ef3524de19b8e83edeee6e6315d555682ba2ae43ab4a492dedac"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.local_over_global_data_tendsto_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Exponential local-vs-global data separation (Sec. I–II, Eq. (8)): for any local dimension\n`d ≥ 2` and fixed block length `R`, the ratio of local data `(N - R + 1) · d^{2R}` to full\ntomography parameters `d^{2N}` vanishes exponentially as `N → ∞`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem local_over_global_data_tendsto_zero : ∀ {d : ℕ},\n  2 ≤ d → ∀ (R : ℕ), Filter.Tendsto (fun N => ↑((N - R + 1) * d ^ (2 * R)) / ↑(d ^ (2 * N))) Filter.atTop (nhds 0)",
+    "statement_sha256": "08655691b025c2b00a4d14eaa179b5c60c7c093591af75d31777e255d44d7bd3"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.lrInvertible_determined_by_local_reductions": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Corollary of Theorem 1 (Eq. (8)): an `(l, r)`-invertible operator `O` is UNIQUELY determined\nby its local reductions to all contiguous blocks of `R = l + r + 1` sites!",
     "note_source": "docstring",
     "paper_links": [
       {
@@ -79404,8 +80424,152 @@
         "paper_id": "ScalableQST12"
       }
     ],
+    "statement": "theorem lrInvertible_determined_by_local_reductions : ∀ {N d l r : ℕ},\n  l + r ≤ N →\n    ∀\n      {O₁ O₂ :\n        Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d)\n          (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d) ℂ},\n      QatlibQuantumMeasurement.Papers.ScalableQST12.IsLRInvertible l r O₁ →\n        QatlibQuantumMeasurement.Papers.ScalableQST12.IsLRInvertible l r O₂ →\n          (∀ (k : ℕ),\n              k + (l + r + 1) ≤ N →\n                QatlibQuantumMeasurement.Papers.ScalableQST12.partialTrace\n                    (QatlibQuantumMeasurement.Papers.ScalableQST12.siteRange N k (k + l + r + 1)) O₁ =\n                  QatlibQuantumMeasurement.Papers.ScalableQST12.partialTrace\n                    (QatlibQuantumMeasurement.Papers.ScalableQST12.siteRange N k (k + l + r + 1)) O₂) →\n            QatlibQuantumMeasurement.Papers.ScalableQST12.partialTrace\n                  (QatlibQuantumMeasurement.Papers.ScalableQST12.siteRange N 0 (l + r)) O₁ =\n                QatlibQuantumMeasurement.Papers.ScalableQST12.partialTrace\n                  (QatlibQuantumMeasurement.Papers.ScalableQST12.siteRange N 0 (l + r)) O₂ →\n              O₁ = O₂",
+    "statement_sha256": "d110bc9760abfb560e5b6f41e67347eb1d6106d9410d5e2dfb82cc16482ace0e"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv_mulVec_on_range": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Range-reconstruction property of `matrixPinv A`: for any vector `y = A *ᵥ x`,\n`A *ᵥ (matrixPinv A *ᵥ y) = y`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem matrixPinv_mulVec_on_range : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : DecidableEq m] [inst_2 : Fintype n]\n  [inst_3 : DecidableEq n] (A : Matrix m n ℂ) (x : n → ℂ),\n  A.mulVec ((QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv A).mulVec (A.mulVec x)) = A.mulVec x",
+    "statement_sha256": "c02450c8db90e0926d2efde1c4cbfa819dfe4bbead1aefb4e08181982842c6c0"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv_penrose_axioms": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "All four Moore–Penrose axioms hold for `matrixPinv A`:\n1. `A * A⁺ * A = A`,\n2. `A⁺ * A * A⁺ = A⁺`,\n3. `(A * A⁺)ᴴ = A * A⁺`,\n4. `(A⁺ * A)ᴴ = A⁺ * A`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem matrixPinv_penrose_axioms : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : DecidableEq m] [inst_2 : Fintype n]\n  [inst_3 : DecidableEq n] (A : Matrix m n ℂ),\n  A * QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv A * A = A ∧\n    QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv A * A *\n          QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv A =\n        QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv A ∧\n      (A * QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv A).conjTranspose =\n          A * QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv A ∧\n        (QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv A * A).conjTranspose =\n          QatlibQuantumMeasurement.Papers.ScalableQST12.matrixPinv A * A",
+    "statement_sha256": "5814e522931d38a612c7a83af9a5cdb9c50983b1beb815331c62fd2eef6497c0"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.mpo_parameter_count": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
+    "note": "Eq. (B1): a matrix product operator with bond dimension `D` and `d^2 = |ι|` basis\noperators per site is parametrized by `N * (d^2 * D^2)` real numbers, i.e. linearly\nmany in the number of sites.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
     "statement": "theorem mpo_parameter_count : ∀ (N D : ℕ) (ι : Type u_1) [inst : Fintype ι], ∑ _i, Fintype.card ι * D * D = N * (Fintype.card ι * D * D)",
     "statement_sha256": "a82dccdc48828ddf7e6dad5d4b364ae8fce0e8f9259c968f9913ea5872d74d39"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.partialTraceSub_concreteEIJ": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Compatibility of `concreteEIJ` with relative partial trace on the left subsystem `I₁ ⊆ I₂`:\n`partialTraceSub hI (E_{I₂, J}(X)) = E_{I₁, J}(X)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem partialTraceSub_concreteEIJ : ∀ {N d : ℕ} {I₁ I₂ J : Finset (Fin N)} (hI : I₁ ⊆ I₂)\n  (O :\n    Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d)\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d) ℂ)\n  (X :\n    Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d J)\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d J) ℂ),\n  QatlibQuantumMeasurement.Papers.ScalableQST12.partialTraceSub hI\n      ((QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ I₂ J O) X) =\n    (QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ I₁ J O) X",
+    "statement_sha256": "a06e4b1b6cf5091814be2989178eda665ad73c2df4b14ee10623ed8ad63a20ad"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.partialTraceSub_partialTrace": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Transitivity of concrete partial trace: tracing out `N \\ T` and then `T \\ S` equals\ntracing out `N \\ S` directly.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem partialTraceSub_partialTrace : ∀ {N d : ℕ} {S T : Finset (Fin N)} (hST : S ⊆ T)\n  (O :\n    Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d)\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d) ℂ),\n  QatlibQuantumMeasurement.Papers.ScalableQST12.partialTraceSub hST\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.partialTrace T O) =\n    QatlibQuantumMeasurement.Papers.ScalableQST12.partialTrace S O",
+    "statement_sha256": "af82c3670e8dfb86a7e769ab0c28c9c66e8ccb4736e59c3aba7789dcf233beb9"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.partialTrace_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Partial trace preserves the full trace: `tr_S(tr_{N \\ S}(O)) = tr_N(O)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem partialTrace_trace : ∀ {N d : ℕ} (S : Finset (Fin N))\n  (O :\n    Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d)\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d) ℂ),\n  (QatlibQuantumMeasurement.Papers.ScalableQST12.partialTrace S O).trace = O.trace",
+    "statement_sha256": "07f4d53bcf1a0b20127c94d5afa02771fdb83a9f8d25170dd491e9556e58a1fb"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis_expansion": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Concrete Eq. (1) basis expansion: any `2 × 2` operator `A` expands exactly in `pauliBasis`\nas `A = ∑_α tr(P_α A) P_α`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem pauliBasis_expansion : ∀ (A : Matrix (Fin 2) (Fin 2) ℂ),\n  A =\n    ∑ α,\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis α * A).trace •\n        QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis α",
+    "statement_sha256": "efde636eace4a501c2f397456ce9960f375666f4a1f9e43cb39762993e903592"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis_isHermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Every element of `pauliBasis` is Hermitian (`P_α† = P_α`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem pauliBasis_isHermitian : ∀ (α : Fin 4), (QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis α).IsHermitian",
+    "statement_sha256": "4a51111c906d59fffab835d600e381ae01a5d8847f76530f661c20b1ed3d0bfd"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis_orthonormal": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Exact Hilbert–Schmidt orthonormality of the Pauli basis: `tr(P_α P_β) = δ_{αβ}` (Sec. I).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem pauliBasis_orthonormal : ∀ (α β : Fin 4),\n  (QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis α *\n        QatlibQuantumMeasurement.Papers.ScalableQST12.pauliBasis β).trace =\n    if α = β then 1 else 0",
+    "statement_sha256": "d76577888dfe39c5b67e6c065c120a7c136613c1b40b57fd896983e8b27dd1ed"
   },
   "QatlibQuantumMeasurement.Papers.ScalableQST12.pinv_iterate_consistent": {
     "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
@@ -79422,6 +80586,38 @@
     ],
     "statement": "theorem pinv_iterate_consistent : ∀ {V : Type u_1} {W : Type u_2} (p : QatlibQuantumMeasurement.Papers.ScalableQST12.PseudoInversePair V W),\n  p.IsPenroseOnRange →\n    ∀ (v : V) (n : ℕ),\n      p.map (QatlibQuantumMeasurement.Papers.ScalableQST12.iterateMap (fun x => p.pinv (p.map x)) n v) = p.map v",
     "statement_sha256": "fc05ae3d980ffd762b15968559627173c730a7cc9872207da432243e8f81a1b9"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.polynomial_copy_and_runtime_scaling": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Polynomial classical post-processing and experimental copy complexity (Sec. I–II, Fig. 2):\n1. The Theorem 1 backwards recursion performs exactly `N - r - l ≤ N` pseudoinverse inversions,\n   each on matrices of fixed dimension `d^(2l) × d^(2r)` independent of `N`;\n2. Under finite-sample standard deviation `σ(M) = c / √M` per block, `σ(M) → 0` as `M → ∞`, and\n   whenever `M ≥ (C · c · (N - R + 1) / ε)²`, the linearly accumulated global error\n   `C · (N - R + 1) · σ(M)` is at most `ε` (quadratic in `N` per block, cubic total — polynomial\n   in `N` and `1 / ε`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem polynomial_copy_and_runtime_scaling : ∀ {N l r R : ℕ} {C c ε : ℝ},\n  0 < C →\n    0 < c →\n      0 < ε →\n        N - r - l ≤ N ∧\n          Filter.Tendsto (fun M => c / √↑M) Filter.atTop (nhds 0) ∧\n            ∀ (M : ℕ), (C * c * ↑(N - R + 1) / ε) ^ 2 ≤ ↑M → C * ↑(N - R + 1) * (c / √↑M) ≤ ε",
+    "statement_sha256": "5b8cfa7260d20f36713ba57d6f9095883517dd5cc03778f87de5cc49844fcf19"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.range_concreteEIJ_le_of_subset_right": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Range monotonicity in the right subsystem `J₁ ⊆ J₂`: `ran(E_{I, J₁}) ≤ ran(E_{I, J₂})`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem range_concreteEIJ_le_of_subset_right : ∀ {N d : ℕ} {I J₁ J₂ : Finset (Fin N)},\n  J₁ ⊆ J₂ →\n    ∀\n      (O :\n        Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d)\n          (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d) ℂ),\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ I J₁ O).range ≤\n        (QatlibQuantumMeasurement.Papers.ScalableQST12.concreteEIJ I J₂ O).range",
+    "statement_sha256": "8fc52536791d7418a52d9edbea2be26fa5f37108b75082f4ff23e7660fca0a81"
   },
   "QatlibQuantumMeasurement.Papers.ScalableQST12.rank_defect_vanishes": {
     "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
@@ -79447,7 +80643,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c003"
         ],
         "paper_id": "ScalableQST12"
       }
@@ -79463,7 +80659,7 @@
     "paper_links": [
       {
         "claims": [
-          "c001"
+          "c004"
         ],
         "paper_id": "ScalableQST12"
       }
@@ -79487,10 +80683,58 @@
     "statement": "theorem reduction_determined_by_expectations : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (gram : ι → ι → ℝ),\n  (∀ (a b : ι), gram a b = if a = b then 1 else 0) →\n    ∀ {c c' : ι → ℝ}, (∀ (b : ι), ∑ a, c a * gram a b = ∑ a, c' a * gram a b) → c = c'",
     "statement_sha256": "ec6e903f2763241825a5d5c3acbabaed2f8f10e7d43b3544fa954fa712091e5a"
   },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.regularized_lsq_global_minimizer": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Exact global optimality & uniqueness of the regularized least-squares / Tikhonov solution\n(Appendix C Eqs. (C5), (C7)–(C8)): if `P` is symmetric PSD (`Pᵀ = P`, `∀ z, 0 ≤ z ⬝ᵥ P *ᵥ z`)\nand `x*` solves the normal equation `(Bᵀ B + P) x* = Bᵀ e`, then `x*` globally minimizes\n`J(x) = ‖B x - e‖² + xᵀ P x`; moreover if `P` is strictly positive definite (e.g., `P = σ² I` with\n`σ > 0`, Eq. (C7)–(C8)), then `x*` is the UNIQUE global minimizer!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem regularized_lsq_global_minimizer : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] (B : Matrix m n ℝ) (P : Matrix n n ℝ),\n  P.transpose = P →\n    (∀ (z : n → ℝ), 0 ≤ z ⬝ᵥ P.mulVec z) →\n      ∀ (e : m → ℝ) (xStar : n → ℝ),\n        (B.transpose * B + P).mulVec xStar = B.transpose.mulVec e →\n          (∀ (x : n → ℝ),\n              ∑ i, (B.mulVec xStar - e) i ^ 2 + xStar ⬝ᵥ P.mulVec xStar ≤\n                ∑ i, (B.mulVec x - e) i ^ 2 + x ⬝ᵥ P.mulVec x) ∧\n            ((∀ (z : n → ℝ), z ≠ 0 → 0 < z ⬝ᵥ P.mulVec z) →\n              ∀ (x : n → ℝ),\n                x ≠ xStar →\n                  ∑ i, (B.mulVec xStar - e) i ^ 2 + xStar ⬝ᵥ P.mulVec xStar <\n                    ∑ i, (B.mulVec x - e) i ^ 2 + x ⬝ᵥ P.mulVec x)",
+    "statement_sha256": "cc731ea43d09896b10ec848ef5cb8f1c13cac8829b46d2460716d9e97b7b4daf"
+  },
   "QatlibQuantumMeasurement.Papers.ScalableQST12.sqrt_scale": {
     "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/ScalableTomography.lean",
     "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography",
     "note": "Scaling law of the Hilbert–Schmidt norm, `‖c A‖₂ = |c| ‖A‖₂`, obtained from\n`tr ((c A)^2) = c^2 tr (A^2)` (so `‖A‖₂ = s` is written as `sqrt ((c * s)^2)`); it is\nwhat makes the distance `D` of Eq. (9) scale invariant.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem sqrt_scale : ∀ (c s : ℝ), 0 ≤ s → √((c * s) ^ 2) = |c| * s",
+    "statement_sha256": "fde3fb0129a6b6d4ea609c9d9c1995b14a17564851be31d74ab4b3258ad2648d"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.stochastic_lsq_objective_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Exact quadratic objective decomposition (Appendix C Eqs. (C3)–(C4)):\nfor any finite probability distribution `w` (`∑ ω, w ω = 1`) over zero-mean noise matrices `G' ω`\n(`∑ ω, w ω • G' ω = 0`) with second-moment matrix `P = ∑ ω, w ω • ((G' ω)ᵀ * G' ω)`,\nthe expected squared residual satisfies\n`𝔼[‖(B + G') x - e‖²] = ‖B x - e‖² + xᵀ P x`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem stochastic_lsq_objective_eq : ∀ {m : Type u_1} {n : Type u_2} {Ω : Type u_3} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : Fintype Ω] (w : Ω → ℝ),\n  ∑ ω, w ω = 1 →\n    ∀ (B : Matrix m n ℝ) (G' : Ω → Matrix m n ℝ),\n      (∀ (i : m) (j : n), ∑ ω, w ω * G' ω i j = 0) →\n        ∀ (x : n → ℝ) (e : m → ℝ),\n          have P := Matrix.of fun k l => ∑ ω, w ω * ((G' ω).transpose * G' ω) k l;\n          ∑ ω, w ω * ∑ i, ((B + G' ω).mulVec x - e) i ^ 2 = ∑ i, (B.mulVec x - e) i ^ 2 + x ⬝ᵥ P.mulVec x",
+    "statement_sha256": "a5bb0c96602542927146ec4db1afbbeca9e5df271d0ee8d383cd1f6ef7f7bc09"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.theorem1_concrete_mpo_reconstruction": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Full Concrete Theorem 1 (Eqs. (6)–(7), Appendix A Eqs. (A1)–(A10)):\nfor ANY `(l, r)`-invertible operator `O` on `N` `d`-level sites (`l + r ≤ N`) and ANY single-site\nobservables `X_0, ..., X_{N-1}`, the global expectation value equals the local `(l + r)`-site\nexpectation value obtained by the concrete Moore–Penrose recursion `recursiveY`:\n`tr_N[X_0 ⋯ X_{N-1} O] = tr_N[X_0 ⋯ X_{l-1} Y_l O]`!",
     "note_source": "docstring",
     "paper_links": [
       {
@@ -79500,8 +80744,56 @@
         "paper_id": "ScalableQST12"
       }
     ],
-    "statement": "theorem sqrt_scale : ∀ (c s : ℝ), 0 ≤ s → √((c * s) ^ 2) = |c| * s",
-    "statement_sha256": "fde3fb0129a6b6d4ea609c9d9c1995b14a17564851be31d74ab4b3258ad2648d"
+    "statement": "theorem theorem1_concrete_mpo_reconstruction : ∀ {N d l r : ℕ},\n  l + r ≤ N →\n    ∀\n      {O :\n        Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d)\n          (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d) ℂ},\n      QatlibQuantumMeasurement.Papers.ScalableQST12.IsLRInvertible l r O →\n        ∀ (X : Fin N → Matrix (Fin d) (Fin d) ℂ),\n          let mMax := N - r - l;\n          have hmMax := ⋯;\n          (QatlibQuantumMeasurement.Papers.ScalableQST12.prodGlobalOp X * O).trace =\n            (QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp\n                    (QatlibQuantumMeasurement.Papers.ScalableQST12.siteRange N 0 l)\n                    (QatlibQuantumMeasurement.Papers.ScalableQST12.prodSubOp\n                      (QatlibQuantumMeasurement.Papers.ScalableQST12.siteRange N 0 l) X) *\n                  QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp\n                    (QatlibQuantumMeasurement.Papers.ScalableQST12.siteRange N (N - r - mMax) (N - r - mMax + r))\n                    (QatlibQuantumMeasurement.Papers.ScalableQST12.recursiveY l r O X mMax hmMax) *\n                O).trace",
+    "statement_sha256": "8ee2ad77ee3b479769c74a8ec513df463df847304ebfcb160548ce9511b69fc5"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.tikhonov_normal_matrix_invertible": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Concrete spectral inversion of the Tikhonov normal matrix `Bᴴ B + σ² I` for any complex matrix\n`B` and `σ > 0` (Appendix C Eq. (C8), repaired with explicit identity `σ² • 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem tikhonov_normal_matrix_invertible : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [DecidableEq m] [inst_2 : Fintype n] [inst_3 : DecidableEq n]\n  (B : Matrix m n ℂ) {σ : ℝ},\n  0 < σ → ∃ M, (B.conjTranspose * B + ↑(σ ^ 2) • 1) * M = 1 ∧ M * (B.conjTranspose * B + ↑(σ ^ 2) • 1) = 1",
+    "statement_sha256": "c363131e3499268698f777d712918e1d180e21782fbc2258ec95289a3410ebd5"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.tikhonov_svd_smoothing_factor": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Concrete Tikhonov spectral smoothing factor (Appendix C below Eq. (C8)):\nfor singular value `s ≥ 0` and regularization level `σ > 0`, the Tikhonov filter\n`f(s, σ) = s² / (s² + σ²)` lies in `[0, 1)` and suppresses small singular values uniformly:\n`f(s, σ) / s = s / (s² + σ²) ≤ 1 / (2 σ)` (eliminating `1 / s` blow-up as `s → 0`).\nMoreover, for any complex matrix `B`, the spectral decomposition of `Bᴴ B + σ² I` is invertible\nand satisfies `(Bᴴ B + σ² I) * (U diag(1/(μ_i + σ²)) Uᴴ) = 1` where `μ_i = s_i²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem tikhonov_svd_smoothing_factor : ∀ {s σ : ℝ},\n  0 ≤ s →\n    0 < σ →\n      have f := s ^ 2 / (s ^ 2 + σ ^ 2);\n      0 ≤ f ∧ f < 1 ∧ s / (s ^ 2 + σ ^ 2) ≤ 1 / (2 * σ) ∧ (0 < s → f / s = s / (s ^ 2 + σ ^ 2))",
+    "statement_sha256": "47944ce5e037b5a57635b3b23698921f76d5bb820a070b9d46b8b49479282a57"
+  },
+  "QatlibQuantumMeasurement.Papers.ScalableQST12.trace_embedOp_mul_eq_partialTrace": {
+    "file": "QatlibQuantumMeasurement/Papers/ScalableQST12/MpoReconstruction.lean",
+    "module": "QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction",
+    "note": "Partial-trace adjointness identity: `tr_N[(X_S ⊗ I_{Sᶜ}) O] = tr_S[X_S · tr_{N \\ S}(O)]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ScalableQST12"
+      }
+    ],
+    "statement": "theorem trace_embedOp_mul_eq_partialTrace : ∀ {N d : ℕ} (S : Finset (Fin N))\n  (X :\n    Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d S)\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.SubConfig N d S) ℂ)\n  (O :\n    Matrix (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d)\n      (QatlibQuantumMeasurement.Papers.ScalableQST12.Config N d) ℂ),\n  (QatlibQuantumMeasurement.Papers.ScalableQST12.embedOp S X * O).trace =\n    (X * QatlibQuantumMeasurement.Papers.ScalableQST12.partialTrace S O).trace",
+    "statement_sha256": "55d42eda39ad324f8acfdde4bd8d04c8de872ae8c9a3607ec500a992c561e0b4"
   },
   "QatlibQuantumMeasurement.Papers.SchattenConv07.example1_bound": {
     "file": "QatlibQuantumMeasurement/Papers/SchattenConv07/NonCommAndRates.lean",

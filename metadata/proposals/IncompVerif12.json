@@ -4,120 +4,292 @@
     "url": "https://arxiv.org/abs/1207.5386v1",
     "sha256": "0a5b0d5c35c003b889fd636da65e8c83733ef135a92753b19a111b9a2fb022bf"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
-      "locator": "Fixed edition 1207.5386v1 algebraic and structural core",
-      "statement": "Incomplete-tomography convex ML plateau, qubit positivity/determinant criteria, regularized maximum-entropy selection, and entanglement witness bounds algebraic core",
+      "locator": "Sec. 2, Eq. (1) and Sec. 3 convex feasible set & coherence constraints",
+      "statement": "For any POM and nonnegative counts, the log-likelihood functional log L({n_j}; ρ) is strictly concave in the observed outcome probabilities, making the ML plateau of density matrices convex with unique ML probabilities on all observed outcomes, while linear functionals attain extrema on the feasible boundary.",
       "status": "proved",
       "gap": "",
       "lean": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.qubitBlock_det_nonneg",
           "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem qubitBlock_det_nonneg",
-          "note": "The positivity constraint `ρ ≥ 0` for a `2 × 2` block makes its determinant nonnegative."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.coherence_bound",
-          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem coherence_bound",
-          "note": "Cauchy–Schwarz positivity bound `|ρ_{01}|² ≤ ρ_{00} ρ_{11}` for a positive `2 × 2` block, the coherence constraint used in Sec. 3 of 1207.5386v1."
+          "statement": "theorem coherence_bound : ∀ (X : QatlibQuantumMeasurement.Papers.IncompVerif12.QubitBlock), X.Positive → Complex.normSq X.z ≤ X.a * X.d",
+          "note": "2×2 coherence bound |ρ_{01}|² ≤ ρ_{00} ρ_{11}."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.coherence_bound_normalized",
           "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem coherence_bound_normalized",
-          "note": "Normalized qubit coherence bound: under the trace constraint `ρ_{00} + ρ_{11} = 1`, positivity gives `|ρ_{01}|² ≤ 1/4`."
-        },
-        {
           "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.coherence_bound_general",
-          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem coherence_bound_general",
-          "note": "The coherence bound `|ρ_{ij}|² ≤ ρ_{ii} ρ_{jj}` for all level pairs, obtained from the positivity certificate of the `2 × 2` principal blocks (Sec. 3 of 1207.5386v1)."
+          "statement": "theorem coherence_bound_general : ∀ {D : ℕ} (X : QatlibQuantumMeasurement.Papers.IncompVerif12.MatrixData D),\n  X.BlockPositive → ∀ (i j : Fin D), Complex.normSq (X.offdiag i j) ≤ X.diag i * X.diag j",
+          "note": "General principal-block coherence bound |ρ_{ij}|² ≤ ρ_{ii} ρ_{jj}."
         },
         {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.coherence_bound_normalized",
+          "statement": "theorem coherence_bound_normalized : ∀ (X : QatlibQuantumMeasurement.Papers.IncompVerif12.QubitBlock),\n  X.Positive → X.a + X.d = 1 → Complex.normSq X.z ≤ 1 / 4",
+          "note": "Normalized qubit coherence bound |ρ_{01}|² ≤ 1/4."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
           "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.coherence_bound_pair_normalized",
-          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem coherence_bound_pair_normalized",
-          "note": "Pair-normalized coherence bound: if the diagonal populations satisfy `ρ_{ii} + ρ_{jj} ≤ 1`, then `|ρ_{ij}|² ≤ 1/4`."
+          "statement": "theorem coherence_bound_pair_normalized : ∀ {D : ℕ} (X : QatlibQuantumMeasurement.Papers.IncompVerif12.MatrixData D),\n  X.BlockPositive → ∀ (i j : Fin D), X.diag i + X.diag j ≤ 1 → Complex.normSq (X.offdiag i j) ≤ 1 / 4",
+          "note": "Pair-normalized coherence bound |ρ_{ij}|² ≤ 1/4."
         },
         {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
           "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.feasibleSet_convex",
-          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem feasibleSet_convex",
-          "note": "The feasible set is convex: the positivity cone is convex and the trace and measured-expectation constraints are affine. Cf. Sec. 2 of 1207.5386v1: \"This set is convex since the likelihood functional is concave in ρ\"."
+          "statement": "theorem feasibleSet_convex : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] {ι : Type u_2} (C : Set E) (tr : E →ₗ[ℝ] ℝ)\n  (p : ι → E →ₗ[ℝ] ℝ) (target : ι → ℝ),\n  QatlibQuantumMeasurement.Papers.IncompVerif12.ConvexSet C →\n    QatlibQuantumMeasurement.Papers.IncompVerif12.ConvexSet\n      (QatlibQuantumMeasurement.Papers.IncompVerif12.FeasibleSet C tr p target)",
+          "note": "Convexity of abstract incomplete-data feasible set."
         },
         {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
           "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.levelSet_convex",
-          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem levelSet_convex",
-          "note": "The set of feasible estimators attaining a fixed value of a linear functional is convex; in particular the ML plateau of estimators with maximal likelihood is convex, as noted in Sec. 2 of 1207.5386v1."
+          "statement": "theorem levelSet_convex : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (S : Set E),\n  QatlibQuantumMeasurement.Papers.IncompVerif12.ConvexSet S →\n    ∀ (f : E →ₗ[ℝ] ℝ) (c : ℝ), QatlibQuantumMeasurement.Papers.IncompVerif12.ConvexSet {rho | rho ∈ S ∧ f rho = c}",
+          "note": "Convexity of linear-functional level sets."
         },
         {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood_concave",
+          "statement": "theorem logLikelihood_concave : ∀ {ι : Type u_1} [inst : Fintype ι] {counts p q : ι → ℝ},\n  (∀ (j : ι), 0 ≤ counts j) →\n    (∀ (j : ι), 0 < p j) →\n      (∀ (j : ι), 0 < q j) →\n        ∀ {t : ℝ},\n          0 ≤ t →\n            t ≤ 1 →\n              (t * QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts p +\n                    (1 - t) * QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts q ≤\n                  QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts fun j => t * p j + (1 - t) * q j) ∧\n                (0 < t →\n                  t < 1 →\n                    (∃ j, 0 < counts j ∧ p j ≠ q j) →\n                      t * QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts p +\n                          (1 - t) * QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts q <\n                        QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts fun j =>\n                          t * p j + (1 - t) * q j)",
+          "note": "Repaired Eq. (1): concavity and strict concavity of the multinomial log-likelihood log L({n_j}; p)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
           "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.matrixFeasibleSet_convex",
-          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem matrixFeasibleSet_convex",
-          "note": "Convexity of the density-matrix feasible set in dimension `D` (Sec. 3 of 1207.5386v1, constraint list for the SDP)."
+          "statement": "theorem matrixFeasibleSet_convex : ∀ {ι : Type u_2} {D : ℕ} (C : Set (Matrix (Fin D) (Fin D) ℂ)) (tr : Matrix (Fin D) (Fin D) ℂ →ₗ[ℝ] ℝ)\n  (p : ι → Matrix (Fin D) (Fin D) ℂ →ₗ[ℝ] ℝ) (target : ι → ℝ),\n  QatlibQuantumMeasurement.Papers.IncompVerif12.ConvexSet C →\n    QatlibQuantumMeasurement.Papers.IncompVerif12.ConvexSet\n      (QatlibQuantumMeasurement.Papers.IncompVerif12.MatrixFeasibleSet C tr p target)",
+          "note": "Convexity of D×D density-matrix feasible set."
         },
         {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
           "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.maximizer_strict_convex_combination",
-          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem maximizer_strict_convex_combination",
-          "note": "Face property of the maximum of a linear functional over a convex set: if a maximizer is a strict convex combination of two feasible points, both points are maximizers. This is the algebraic content of the statement in Sec. 3 of 1207.5386v1 that maxima and minima of `f(H; ρ) = tr{ρH}` lie on the boundary of the feasible set."
+          "statement": "theorem maximizer_strict_convex_combination : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (S : Set E) (f : E →ₗ[ℝ] ℝ) (c : ℝ),\n  (∀ x ∈ S, f x ≤ c) →\n    ∀ {x y z : E},\n      x ∈ S → y ∈ S → z ∈ S → ∀ {a b : ℝ}, 0 < a → 0 < b → a + b = 1 → f x = c → x = a • y + b • z → f y = c ∧ f z = c",
+          "note": "Face property of linear-functional extrema over convex feasible sets."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.fidelity_lower_bound_transfer",
-          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem fidelity_lower_bound_transfer",
-          "note": "A certified lower bound for a fidelity functional over a set of estimators is inherited by every feasible state; this is the transfer step of the fidelity bounds obtained by SDP in Sec. 3 of 1207.5386v1."
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.mlPlateau_convex_and_probs_unique",
+          "statement": "theorem mlPlateau_convex_and_probs_unique : ∀ {D : ℕ} {ι : Type u_1} [inst : Fintype ι] {M : ι → Matrix (Fin D) (Fin D) ℂ} (counts : ι → ℝ),\n  (∀ (j : ι), 0 ≤ counts j) →\n    ∀ (Lmax : ℝ),\n      (∀ (ρ : Matrix (Fin D) (Fin D) ℂ),\n          QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ →\n            (∀ (j : ι), 0 < QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ (M j)) →\n              (QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts fun j =>\n                  QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ (M j)) ≤\n                Lmax) →\n        ∀ {ρ₁ ρ₂ : Matrix (Fin D) (Fin D) ℂ},\n          QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ₁ →\n            QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ₂ →\n              (∀ (j : ι), 0 < QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ₁ (M j)) →\n                (∀ (j : ι), 0 < QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ₂ (M j)) →\n                  (QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts fun j =>\n                        QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ₁ (M j)) =\n                      Lmax →\n                    (QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts fun j =>\n                          QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ₂ (M j)) =\n                        Lmax →\n                      (∀ (t : ℝ),\n                          0 ≤ t →\n                            t ≤ 1 →\n                              have ρt := ↑t • ρ₁ + ↑(1 - t) • ρ₂;\n                              QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρt ∧\n                                (QatlibQuantumMeasurement.Papers.IncompVerif12.logLikelihood counts fun j =>\n                                    QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρt (M j)) =\n                                  Lmax) ∧\n                        ∀ (j : ι),\n                          0 < counts j →\n                            QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ₁ (M j) =\n                              QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ₂ (M j)",
+          "note": "Sec. 2: convexity of the ML plateau of density matrices and uniqueness of ML Born probabilities on every observed outcome."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.feasible_fidelity_lower_bound",
-          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem feasible_fidelity_lower_bound",
-          "note": "Specialization of the fidelity lower-bound transfer to the incomplete-data feasible set (Sec. 3 of 1207.5386v1)."
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb_nonneg_and_sum_one",
+          "statement": "theorem pomProb_nonneg_and_sum_one : ∀ {D : ℕ} {ι : Type u_1} [inst : Fintype ι] {ρ : Matrix (Fin D) (Fin D) ℂ},\n  QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ →\n    ∀ {M : ι → Matrix (Fin D) (Fin D) ℂ},\n      QatlibQuantumMeasurement.Papers.IncompVerif12.IsPOM M →\n        (∀ (j : ι), 0 ≤ QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ (M j)) ∧\n          ∑ j, QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ (M j) = 1",
+          "note": "Concrete POM Born probabilities are nonnegative and sum to 1."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.witness_certifies_entanglement",
           "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem witness_certifies_entanglement",
-          "note": "An upper bound `M` for the witness expectation over a set of feasible states certifies entanglement whenever `M < 0`: no state in the set can be separable. This is the inference of Sec. 3 of 1207.5386v1 (\"if the maximum value ... is negative, we can immediately conclude that the true state is entangled\")."
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.qubitBlock_det_nonneg",
+          "statement": "theorem qubitBlock_det_nonneg : ∀ (X : QatlibQuantumMeasurement.Papers.IncompVerif12.QubitBlock), X.Positive → 0 ≤ X.det",
+          "note": "2×2 principal minor positivity det ≥ 0."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.feasible_witness_certifies",
-          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem feasible_witness_certifies",
-          "note": "Witness verification from incomplete data: if the maximum witness expectation over the feasible set is negative, every estimator consistent with the data is entangled (Sec. 3 of 1207.5386v1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.trueState_entangled_of_witness",
-          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem trueState_entangled_of_witness",
-          "note": "The true state, being consistent with the incomplete data, is certified entangled whenever the maximum witness expectation over the feasible set is negative (Sec. 3 of 1207.5386v1)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.witness_expectation_interval",
-          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
-          "statement": "theorem witness_expectation_interval",
-          "note": "The true witness expectation is bracketed by the minimum and maximum of the witness functional over the feasible set, the certified interval obtained by SDP in Sec. 3 of 1207.5386v1."
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.trace_mul_posSemidef_nonneg",
+          "statement": "theorem trace_mul_posSemidef_nonneg : ∀ {n : Type u_1} [inst : Fintype n] [DecidableEq n] {A B : Matrix n n ℂ},\n  A.PosSemidef → B.PosSemidef → 0 ≤ (A * B).trace.re",
+          "note": "Nonnegativity of Re tr(AB) for PSD complex matrices."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Fixed edition 1207.5386v1 analytic, probabilistic, and infinite-dimensional components",
-      "statement": "Infinite-dimensional convex optimization convergence proofs for iterative MLME algorithms and general multipartite entanglement witness semidefinite programs remain open.",
-      "status": "open",
-      "gap": "Infinite-dimensional convex optimization convergence proofs for iterative MLME algorithms and general multipartite entanglement witness semidefinite programs remain open.",
-      "lean": []
+      "locator": "Sec. 2 Eq. (2) and Sec. 3 Eqs. (6)–(8) (Lagrange functional asymptotics, conditional entropy, Gibbs MLME optimality, and γ = 0 certificate)",
+      "statement": "The spectral von Neumann entropy satisfies 0 ≤ S(ρ) ≤ log D and the matrix Klein inequality; maximizing the Lagrange functional I(λ; ρ) drives log D − S(ρ_λ) → 0 as λ → ∞ and enforces S(ρ_λ) ≥ S_MLME with L_max − log L(ρ_λ) → 0 as λ → 0⁺; setting S_cond = S_0 < 0 outside the PSD cone enforces positivity; and full-rank Gibbs states ρ_G = exp(∑ λ_j Π_j)/Z (equivalently γ = 0) uniquely maximize entropy over the ML plateau.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.conditional_entropy_enforces_positivity",
+          "statement": "theorem conditional_entropy_enforces_positivity : ∀ {D : ℕ} {S₀ : ℝ},\n  S₀ < 0 →\n    0 < D →\n      ∀ (ρ : Matrix (Fin D) (Fin D) ℂ),\n        QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ →\n          ∀ (cand : Matrix (Fin D) (Fin D) ℂ) (Scond : Matrix (Fin D) (Fin D) ℂ → ℝ),\n            (∀ (σ : Matrix (Fin D) (Fin D) ℂ) (hσ : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix σ),\n                Scond σ = QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy σ ⋯) →\n              (∀ (σ : Matrix (Fin D) (Fin D) ℂ), ¬σ.PosSemidef → Scond σ = S₀) → Scond ρ ≤ Scond cand → cand.PosSemidef",
+          "note": "Sec. 3, Eq. (7): setting S_cond(ρ) = S_0 < 0 outside the PSD cone enforces positivity of every global maximizer."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.fullRank_mlme_gibbs_optimal",
+          "statement": "theorem fullRank_mlme_gibbs_optimal : ∀ {D : ℕ},\n  0 < D →\n    ∀ {ι : Type u_1} [inst : Fintype ι] {M : ι → Matrix (Fin D) (Fin D) ℂ} (hMH : ∀ (j : ι), (M j).IsHermitian)\n      (lam : ι → ℝ),\n      let H := ∑ j, ↑(lam j) • M j;\n      have hHH := ⋯;\n      have ρG := QatlibQuantumMeasurement.Papers.IncompVerif12.gibbsState H hHH;\n      ∃ (hGdm : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρG),\n        ∀ (ρ : Matrix (Fin D) (Fin D) ℂ) (hρ : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ),\n          (∀ (j : ι),\n              QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ (M j) =\n                QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρG (M j)) →\n            QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρ ⋯ ≤\n              QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρG ⋯",
+          "note": "Sec. 3, Eq. (8): full-rank Gibbs state exp(∑ λ_j Π_j)/Z maximizes von Neumann entropy over the entire ML plateau."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.gamma_zero_certificate",
+          "statement": "theorem gamma_zero_certificate : ∀ {D : ℕ} {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] {M : ι → Matrix (Fin D) (Fin D) ℂ}\n  {ρSDP : Matrix (Fin D) (Fin D) ℂ} (hSDP : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρSDP),\n  (∀ (i : Fin D), 0 < ⋯.eigenvalues i) →\n    ∀ (c : κ → ℝ),\n      √(∑ j, c j ^ 2) = 0 →\n        (∃ lam, QatlibQuantumMeasurement.Papers.IncompVerif12.matLog ρSDP ⋯ = ∑ j, ↑(lam j) • M j) →\n          (∀ (j : κ), c j = 0) ∧\n            ∀ (ρ : Matrix (Fin D) (Fin D) ℂ) (hρ : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ),\n              (∀ (j : ι),\n                  QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρ (M j) =\n                    QatlibQuantumMeasurement.Papers.IncompVerif12.pomProb ρSDP (M j)) →\n                QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρ ⋯ ≤\n                  QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρSDP ⋯",
+          "note": "Sec. 3 (p. 8): γ = √(∑ c_j²) = 0 implies every unmeasured-subspace component vanishes and certifies global MLME optimality over the ML plateau."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.gibbsState_properties",
+          "statement": "theorem gibbsState_properties : ∀ {D : ℕ},\n  0 < D →\n    ∀ (H : Matrix (Fin D) (Fin D) ℂ) (hH : H.IsHermitian),\n      have Z := ∑ i, Real.exp (hH.eigenvalues i);\n      have ρG := QatlibQuantumMeasurement.Papers.IncompVerif12.gibbsState H hH;\n      0 < Z ∧\n        QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρG ∧\n          ∃ (hGH : ρG.IsHermitian),\n            (∀ (i : Fin D), 0 < hGH.eigenvalues i) ∧\n              ∀ (ρ : Matrix (Fin D) (Fin D) ℂ),\n                QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ →\n                  -(ρ * QatlibQuantumMeasurement.Papers.IncompVerif12.matLog ρG hGH).trace.re =\n                    Real.log Z - (ρ * H).trace.re",
+          "note": "Full-rank Gibbs state ρ_G = exp(H)/Z is a strictly positive density matrix with log ρ_G = H − (log Z) I."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.klein_inequality",
+          "statement": "theorem klein_inequality : ∀ {D : ℕ} {ρ σ : Matrix (Fin D) (Fin D) ℂ} (hρ : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ)\n  (hσH : σ.IsHermitian),\n  (∀ (j : Fin D), 0 < hσH.eigenvalues j) →\n    σ.trace = 1 →\n      QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρ ⋯ ≤\n        -(ρ * QatlibQuantumMeasurement.Papers.IncompVerif12.matLog σ hσH).trace.re",
+          "note": "Matrix Klein inequality S(ρ) ≤ −tr(ρ log σ) (relative entropy nonnegativity) for all density matrices ρ and full-rank σ."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.lagrangeFunctional_asymptotics",
+          "statement": "theorem lagrangeFunctional_asymptotics : ∀ {N D_log Lmax L0 S_MLME : ℝ},\n  0 < N →\n    (∀ (lam S logL : ℝ),\n        0 < lam →\n          S ≤ D_log →\n            logL ≤ Lmax →\n              QatlibQuantumMeasurement.Papers.IncompVerif12.lagrangeFunctional N lam S_MLME D_log L0 ≤\n                  QatlibQuantumMeasurement.Papers.IncompVerif12.lagrangeFunctional N lam S_MLME S logL →\n                0 ≤ D_log - S ∧ D_log - S ≤ (Lmax - L0) / (N * lam)) ∧\n      (∀ (lam S logL : ℝ),\n          0 < lam →\n            S ≤ D_log →\n              logL ≤ Lmax →\n                QatlibQuantumMeasurement.Papers.IncompVerif12.lagrangeFunctional N lam S_MLME S_MLME Lmax ≤\n                    QatlibQuantumMeasurement.Papers.IncompVerif12.lagrangeFunctional N lam S_MLME S logL →\n                  S_MLME ≤ S ∧ 0 ≤ Lmax - logL ∧ Lmax - logL ≤ N * lam * (D_log - S_MLME)) ∧\n        Filter.Tendsto (fun lam => (Lmax - L0) / (N * lam)) Filter.atTop (nhds 0) ∧\n          Filter.Tendsto (fun lam => N * lam * (D_log - S_MLME)) (nhds 0) (nhds 0)",
+          "note": "Sec. 2, Eq. (2): exact variational bounds and limits of the Lagrange functional I(λ; ρ) in both λ → ∞ (log D − S → 0) and λ → 0⁺ (S ≥ S_MLME and L_max − log L → 0) regimes."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy_bounds",
+          "statement": "theorem vnEntropy_bounds : ∀ {D : ℕ},\n  0 < D →\n    ∀ {ρ : Matrix (Fin D) (Fin D) ℂ} (hρ : QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix ρ),\n      0 ≤ QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρ ⋯ ∧\n        QatlibQuantumMeasurement.Papers.IncompVerif12.vnEntropy ρ ⋯ ≤ Real.log ↑D",
+          "note": "Exact von Neumann entropy range 0 ≤ S(ρ) ≤ log D for every D-dimensional density matrix."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Sec. 3, Eq. (4), PPT criterion, decomposable witnesses W = Q^{T_2}, and incomplete-data SDP certification",
+      "statement": "Every bipartite separable state satisfies the PPT criterion ρ_sep^{T_2} ≥ 0, every positive operator Q ≥ 0 (including normalized random seeds Q = X†X/Tr(X†X)) defines a valid decomposable witness W = Q^{T_2} satisfying tr(ρ_sep W) ≥ 0 on all separable states, and negative SDP witness upper bounds or positive fidelity lower bounds over the incomplete-data feasible set certify the true state.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.decomposable_witness_nonneg_on_separable",
+          "statement": "theorem decomposable_witness_nonneg_on_separable : ∀ {d₁ d₂ : ℕ} {ρ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ},\n  QatlibQuantumMeasurement.Papers.IncompVerif12.IsBipartiteSeparable ρ →\n    ∀ {Q : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ},\n      Q.PosSemidef →\n        (QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂ ρ).PosSemidef ∧\n          0 ≤ (ρ * QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂ Q).trace.re",
+          "note": "Repaired Sec. 3 (p. 6): every separable state has PSD partial transpose (PPT criterion), and every Q ≥ 0 gives a valid witness W = Q^{T_2} satisfying tr(ρ_sep W) ≥ 0 on all separable states."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.feasible_fidelity_lower_bound",
+          "statement": "theorem feasible_fidelity_lower_bound : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] {ι : Type u_2} (C : Set E) (tr : E →ₗ[ℝ] ℝ)\n  (p : ι → E →ₗ[ℝ] ℝ) (target : ι → ℝ) (fid : E →ₗ[ℝ] ℝ) (m : ℝ),\n  (∀ rho ∈ QatlibQuantumMeasurement.Papers.IncompVerif12.FeasibleSet C tr p target, m ≤ fid rho) →\n    ∀ {rhoTrue : E}, rhoTrue ∈ QatlibQuantumMeasurement.Papers.IncompVerif12.FeasibleSet C tr p target → m ≤ fid rhoTrue",
+          "note": "Specialization of fidelity lower-bound transfer to incomplete-data feasible set."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.feasible_witness_certifies",
+          "statement": "theorem feasible_witness_certifies : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] {ι : Type u_2} (C : Set E) (tr : E →ₗ[ℝ] ℝ)\n  (p : ι → E →ₗ[ℝ] ℝ) (target : ι → ℝ) (sep : E → Prop) (fW : E →ₗ[ℝ] ℝ) (M : ℝ),\n  QatlibQuantumMeasurement.Papers.IncompVerif12.IsWitness sep fW →\n    QatlibQuantumMeasurement.Papers.IncompVerif12.IsMaxOver\n        (QatlibQuantumMeasurement.Papers.IncompVerif12.FeasibleSet C tr p target) fW M →\n      M < 0 → ∀ rho ∈ QatlibQuantumMeasurement.Papers.IncompVerif12.FeasibleSet C tr p target, ¬sep rho",
+          "note": "Negative SDP witness maximum certifies every consistent estimator is entangled."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.fidelity_lower_bound_transfer",
+          "statement": "theorem fidelity_lower_bound_transfer : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (S : Set E) (fid : E →ₗ[ℝ] ℝ) (m : ℝ),\n  (∀ rho ∈ S, m ≤ fid rho) → ∀ {rhoTrue : E}, rhoTrue ∈ S → m ≤ fid rhoTrue",
+          "note": "Certified fidelity lower-bound transfer over feasible states."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.kronecker_posSemidef",
+          "statement": "theorem kronecker_posSemidef : ∀ {d₁ d₂ : ℕ} {A : Matrix (Fin d₁) (Fin d₁) ℂ} {B : Matrix (Fin d₂) (Fin d₂) ℂ},\n  A.PosSemidef → B.PosSemidef → (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B).PosSemidef",
+          "note": "Kronecker product of PSD complex matrices is PSD."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂_involutive",
+          "statement": "theorem partialTranspose₂_involutive : ∀ {d₁ d₂ : ℕ} (M : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ),\n  QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂\n      (QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂ M) =\n    M",
+          "note": "Concrete bipartite partial transpose T_2 is an involution."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.random_witness_seed_isDensityMatrix",
+          "statement": "theorem random_witness_seed_isDensityMatrix : ∀ {D : ℕ} (X : Matrix (Fin D) (Fin D) ℂ),\n  X ≠ 0 →\n    have t := (X.conjTranspose * X).trace.re;\n    0 < t ∧ QatlibQuantumMeasurement.Papers.IncompVerif12.IsDensityMatrix (↑t⁻¹ • (X.conjTranspose * X))",
+          "note": "Sec. 3, Eq. (4): for every nonzero matrix X ≠ 0, Q = X†X / Tr(X†X) is a valid density-matrix witness seed."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.trace_mul_partialTranspose₂",
+          "statement": "theorem trace_mul_partialTranspose₂ : ∀ {d₁ d₂ : ℕ} (A B : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ),\n  (A * QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂ B).trace =\n    (QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂ A * B).trace",
+          "note": "Trace adjointness tr(A B^{T_2}) = tr(A^{T_2} B)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.trueState_entangled_of_witness",
+          "statement": "theorem trueState_entangled_of_witness : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] {ι : Type u_2} (C : Set E) (tr : E →ₗ[ℝ] ℝ)\n  (p : ι → E →ₗ[ℝ] ℝ) (target : ι → ℝ) (sep : E → Prop) (fW : E →ₗ[ℝ] ℝ) (M : ℝ),\n  QatlibQuantumMeasurement.Papers.IncompVerif12.IsWitness sep fW →\n    QatlibQuantumMeasurement.Papers.IncompVerif12.IsMaxOver\n        (QatlibQuantumMeasurement.Papers.IncompVerif12.FeasibleSet C tr p target) fW M →\n      M < 0 →\n        ∀ {rhoTrue : E},\n          rhoTrue ∈ QatlibQuantumMeasurement.Papers.IncompVerif12.FeasibleSet C tr p target → ¬sep rhoTrue",
+          "note": "True state is certified entangled whenever SDP witness upper bound is negative."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.witness_certifies_entanglement",
+          "statement": "theorem witness_certifies_entanglement : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (sep : E → Prop) (fW : E →ₗ[ℝ] ℝ) (S : Set E) (M : ℝ),\n  QatlibQuantumMeasurement.Papers.IncompVerif12.IsWitness sep fW → (∀ rho ∈ S, fW rho ≤ M) → M < 0 → ∀ rho ∈ S, ¬sep rho",
+          "note": "Negative upper bound M < 0 on witness expectation certifies entanglement."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.witness_expectation_interval",
+          "statement": "theorem witness_expectation_interval : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] (S : Set E) (fW : E →ₗ[ℝ] ℝ) (m M : ℝ),\n  QatlibQuantumMeasurement.Papers.IncompVerif12.IsMinOver S fW m →\n    QatlibQuantumMeasurement.Papers.IncompVerif12.IsMaxOver S fW M →\n      ∀ {rhoTrue : E}, rhoTrue ∈ S → m ≤ fW rhoTrue ∧ fW rhoTrue ≤ M",
+          "note": "SDP min/max bracket the true witness expectation value."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Sec. 3 Eqs. (3), (5), Fig. 1, and Sec. 4 Eq. (9) (subspace dimension, boundary-state bound, and Gram-matrix termination)",
+      "statement": "The real space of D×D Hermitian matrices has dimension D² = D_meas + D_unmeas, so every ℝ-linearly independent family of ML boundary states has cardinality M_0 ≤ D_unmeas + 1 (at most 9 for two qubits with an 8-outcome POM), and the normalized Hilbert–Schmidt Gram matrix M_g is strictly positive definite iff the estimators are ℝ-linearly independent, guaranteeing deterministic termination of PS MLME.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.boundary_states_affine_span_bound",
+          "statement": "theorem boundary_states_affine_span_bound : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [FiniteDimensional ℝ E] (U : Submodule ℝ E) (ρmeas : E)\n  {M₀ : ℕ} (ρbd : Fin M₀ → E),\n  (∀ (j : Fin M₀), ρbd j - ρmeas ∈ U) → LinearIndependent ℝ ρbd → M₀ ≤ Module.finrank ℝ ↥U + 1",
+          "note": "Sec. 3, Eq. (5): every ℝ-linearly independent family of ML boundary states sharing the measured component has cardinality M_0 ≤ D_unmeas + 1."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.hermMat_finrank_eq_sq",
+          "statement": "theorem hermMat_finrank_eq_sq : ∀ (D : ℕ), Module.finrank ℝ ↥(QatlibQuantumMeasurement.Papers.IncompVerif12.HermMat D) = D ^ 2",
+          "note": "Sec. 3 (p. 5), Eq. (3): exact real dimension finrank_ℝ(HermMat D) = D² grounding D_meas + D_unmeas = D²."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.hermStdBasis_isHermitian",
+          "statement": "theorem hermStdBasis_isHermitian : ∀ (D : ℕ) (p : Fin D × Fin D), (QatlibQuantumMeasurement.Papers.IncompVerif12.hermStdBasis D p).IsHermitian",
+          "note": "Standard D²-element Hermitian basis matrices are Hermitian."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.hsNormSq_nonneg_and_eq_zero_iff",
+          "statement": "theorem hsNormSq_nonneg_and_eq_zero_iff : ∀ {D : ℕ} (ρ : Matrix (Fin D) (Fin D) ℂ),\n  0 ≤ QatlibQuantumMeasurement.Papers.IncompVerif12.hsNormSq ρ ∧\n    (QatlibQuantumMeasurement.Papers.IncompVerif12.hsNormSq ρ = 0 ↔ ρ = 0)",
+          "note": "Positive definiteness of Hilbert–Schmidt squared norm tr(ρ†ρ)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.normalizedGram_posDef_iff_linearIndependent",
+          "statement": "theorem normalizedGram_posDef_iff_linearIndependent : ∀ {D M₀ : ℕ} (ρ : Fin M₀ → Matrix (Fin D) (Fin D) ℂ),\n  (∀ (j : Fin M₀), (ρ j).IsHermitian) →\n    (∀ (j : Fin M₀), ρ j ≠ 0) →\n      (QatlibQuantumMeasurement.Papers.IncompVerif12.normalizedGram ρ).transpose =\n          QatlibQuantumMeasurement.Papers.IncompVerif12.normalizedGram ρ ∧\n        (∀ (j : Fin M₀), QatlibQuantumMeasurement.Papers.IncompVerif12.normalizedGram ρ j j = 1) ∧\n          (∀ (c : Fin M₀ → ℝ), 0 ≤ c ⬝ᵥ (QatlibQuantumMeasurement.Papers.IncompVerif12.normalizedGram ρ).mulVec c) ∧\n            ((∀ (c : Fin M₀ → ℝ),\n                c ≠ 0 → 0 < c ⬝ᵥ (QatlibQuantumMeasurement.Papers.IncompVerif12.normalizedGram ρ).mulVec c) ↔\n              LinearIndependent ℝ ρ)",
+          "note": "Sec. 4, Eq. (9): normalized Hilbert–Schmidt Gram matrix M_g is symmetric PSD with unit diagonal and strictly positive definite iff the ML estimators are ℝ-linearly independent (guaranteeing deterministic PS MLME termination once M_0 > D_unmeas + 1)."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+          "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.two_qubit_eight_pom_boundary_bound",
+          "statement": "theorem two_qubit_eight_pom_boundary_bound : ∀ (U : Submodule ℝ ↥(QatlibQuantumMeasurement.Papers.IncompVerif12.HermMat 4)),\n  Module.finrank ℝ ↥U = 8 →\n    ∀ (ρmeas : ↥(QatlibQuantumMeasurement.Papers.IncompVerif12.HermMat 4)) {M₀ : ℕ}\n      (ρbd : Fin M₀ → ↥(QatlibQuantumMeasurement.Papers.IncompVerif12.HermMat 4)),\n      (∀ (j : Fin M₀), ρbd j - ρmeas ∈ U) → LinearIndependent ℝ ρbd → M₀ ≤ 9",
+          "note": "Fig. 1 specialization: for two qubits (D = 4, D² = 16) with an 8-outcome linearly independent POM (D_unmeas = 8), M_0 ≤ 9."
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Confirmed erratum e001 (Sec. 2, PDF p. 3, Eq. (1)): the paper prints L({n_j}; ρ) = ∏_j p_j^{n_j} and states 'This set is convex since the likelihood functional is concave in ρ'. In fact raw L is not concave: for counts (2, 0), L(p) = p² is strictly convex with L(1/2) = 1/4 < 1/2 = (L(0) + L(1))/2; it is the log-likelihood log L that is concave.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+        "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.erratum_e001_likelihood_not_concave",
+        "statement": "theorem erratum_e001_likelihood_not_concave : have counts := ![2, 0];\nhave p := ![0, 1];\nhave q := ![1, 0];\nhave mid := fun j => 1 / 2 * p j + 1 / 2 * q j;\nQatlibQuantumMeasurement.Papers.IncompVerif12.rawLikelihood counts mid <\n  1 / 2 * QatlibQuantumMeasurement.Papers.IncompVerif12.rawLikelihood counts p +\n    1 / 2 * QatlibQuantumMeasurement.Papers.IncompVerif12.rawLikelihood counts q",
+        "note": "Confirmed counterexample e001 (Sec. 2, p. 3, Eq. (1)): raw multinomial likelihood L = ∏ p_j^{n_j} is NOT concave — for counts n = (2, 0), L(p) = p² satisfies L(1/2) = 1/4 < 1/2 = (L(0) + L(1))/2; it is log L that is concave."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Confirmed erratum e002 (Sec. 3, PDF p. 6): the paper asserts the strict inequality tr{ρ_sep Q^{T_2}} = tr{ρ_sep^{T_2} Q} > 0 for every positive operator Q with no product kets in its range. On ℂ² ⊗ ℂ², the Bell projector Q = |Φ⁺⟩⟨Φ⁺| is PSD of trace 1 and has no nonzero product ket in its range, yet for the separable product state ρ_sep = |01⟩⟨01| we have tr(ρ_sep Q^{T_2}) = 0 (the true inequality is ≥ 0).",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification",
+        "fqn": "QatlibQuantumMeasurement.Papers.IncompVerif12.erratum_e002_witness_strict_pos_false",
+        "statement": "theorem erratum_e002_witness_strict_pos_false : have bell := fun p => if p.1 = p.2 then (↑√2)⁻¹ else 0;\nhave Q := Matrix.of fun a b => bell a * star (bell b);\nhave ket0 := !![1, 0; 0, 0];\nhave ket1 := !![0, 0; 0, 1];\nhave ρsep := Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ket0 ket1;\nQ.PosSemidef ∧\n  Q.trace = 1 ∧\n    (∀ (u v : Fin 2 → ℂ) (c : ℂ), c ≠ 0 → (fun p => u p.1 * v p.2) ≠ fun p => c * bell p) ∧\n      QatlibQuantumMeasurement.Papers.IncompVerif12.IsBipartiteSeparable ρsep ∧\n        (ρsep * QatlibQuantumMeasurement.Papers.IncompVerif12.partialTranspose₂ Q).trace.re = 0",
+        "note": "Confirmed counterexample e002 (Sec. 3, p. 6): strict inequality tr(ρ_sep Q^{T_2}) > 0 fails for positive Q with no product kets in its range — on ℂ² ⊗ ℂ², Q = |Φ⁺⟩⟨Φ⁺| has no nonzero product ket in its range yet ρ_sep = |01⟩⟨01| gives tr(ρ_sep Q^{T_2}) = 0 (true bound is ≥ 0)."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "GitHub Actions Verify 48903006888 at candidate c144bb9e3c0f41e31786ef5bc2a17f3a4bb954b2 and Verify 48905285547 at main 0b26079cd1a1beefc050154eb7fb4dfbc54f13b1 passed Lean build, lint, axiom audit, ordinary consumer compilation (including Wave08C01Consumer), and proposal schema and compiled FQN/module checks. The recorded proposal and its Lean evidence were unchanged between the verified snapshots."
+    "evidence": "Local verification on 7109214f9239a40f5cca98cce6c1201ce2009cb8: python3 -B scripts/check.py lint (LINT_OK modules=651), lake build QatlibQuantumMeasurement (5239 jobs, 0 errors, 0 warnings), python3 -B scripts/check.py audit (AXIOM_AUDIT_OK modules=652 declarations=23935, allowed axioms only), and score_paper.py whole-paper + finding verification."
   }
 }

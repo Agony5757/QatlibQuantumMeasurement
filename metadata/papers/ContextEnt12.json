@@ -17,18 +17,19 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Definitions of contextual entropy, Gibbs/MaxEnt bounds, concavity, and reconstruction uniqueness algebraic core",
-      "statement": "Shannon and contextual entropy nonnegativity, Gibbs relative-entropy inequality, MaxEnt upper bound ln(k) saturated by the uniform distribution, binary entropy symmetry and purity zero-characterization, concavity in probability distributions, and uniqueness of spectral/coarse-grained reconstruction.",
+      "locator": "PDF pp. 1–3, contextual entropy definition, coarse-graining monotonicity, Schur–Horn minimum theorem, and purity criterion",
+      "statement": "Contextual entropy E_ρ(C) = H(tr(ρ P_1), ..., tr(ρ P_k)) maps contexts to [0, ln n], is concave and order-preserving under context coarse-graining C' ≤ C via the Shannon grouping identity, satisfies the Schur–Horn lower bound E_ρ(C) ≥ S(ρ) for every maximal context with minimum S(ρ) attained on eigenbasis contexts C_ρ, and satisfies E_ρ(C_ρ) = 0 iff ρ is pure.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c002",
-      "locator": "Gleason-type state reconstruction algorithm for dim(H) >= 3 and Schur-Horn minimum contextual entropy theorem",
-      "statement": "Full operator-level reconstruction of an arbitrary density matrix in dimension >= 3 from contextual entropy values and Schur-Horn minimization attaining von Neumann entropy.",
+      "locator": "PDF pp. 3–4, Eqs. (1)–(3), pure-state Householder algorithm, mixed-state reconstruction Steps 1–3, n = 2 ambiguity, Gleason-type uniqueness for n ≥ 3, and O(n) context queries",
+      "statement": "For every Hilbert space dimension n ≥ 3, the contextual entropy map E_ρ uniquely determines an arbitrary density matrix ρ (pure states via explicit n-context Householder unitaries and mixed states via binary-entropy Steps 1–3 with n ≥ 3 third-index disambiguation using O(n) context queries once C_ρ is known), whereas for n = 2 distinct diagonal states diag(p, 1 − p) and diag(1 − p, p) have identical contextual entropy on every context.",
       "aspects": [
-        "math"
+        "math",
+        "resource"
       ]
     }
   ],
@@ -38,126 +39,294 @@
       "claims": [
         "c001"
       ],
-      "note": "A probability distribution on a finite outcome type: nonnegative weights summing to one. -/ public def IsProb {ι : Type*} [Fintype ι] (p : ι → ℝ) : Prop := (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 /-- In a distribution `P_C = (p_1, ..., p_k)` every probability is at most one, the bound used for the range `E_rho : C -> [0, ln n]` of the contextual entropy."
+      "note": "Every outcome probability in a finite distribution lies in [0, 1]."
     },
     {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_nonneg",
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_eq_iff",
       "claims": [
-        "c001"
+        "c002"
       ],
-      "note": "Shannon entropy `H(P_C) = -sum_i p_i ln p_i`, the entropy assigned to a measurement context in the definition of contextual entropy `E_rho(C) = H(P_C)`. -/ public noncomputable def shannonEntropy {ι : Type*} [Fintype ι] (p : ι → ℝ) : ℝ := -∑ i, p i * Real.log (p i) /-- A single summand `x * ln x` of the Shannon entropy is nonpositive for `0 <= x <= 1`. -/ private theorem mul_log_nonpos {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) : x * Real.log x ≤ 0 := by rcases eq_or_lt_of_le hx0 with h | h · rw [← h] simp · exact mul_nonpos_of_nonneg_of_nonpos hx0 (Real.log_nonpos (le_of_lt h) hx1) /-- Nonnegativity of the Shannon entropy, `0 <= H(P_C)` for every probability distribution: the lower bound of the contextual entropy range `E_rho : C -> [0, ln n]`."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.relativeEntropy_nonneg",
-      "claims": [
-        "c001"
-      ],
-      "note": "Relative entropy `D(p||q) = sum_i p_i ln(p_i / q_i)`. -/ public noncomputable def relativeEntropy {ι : Type*} [Fintype ι] (p q : ι → ℝ) : ℝ := ∑ i, p i * Real.log (p i / q i) /-- Gibbs' inequality `0 <= D(p||q)`: the relative entropy of probability distributions is nonnegative when `q` has full support."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_le_neg_sum_log",
-      "claims": [
-        "c001"
-      ],
-      "note": "Gibbs' inequality in entropy form: `H(p) <= -sum_i p_i ln q_i` for a full-support probability distribution `q` (the MaxEnt optimality inequality)."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_le_log_card",
-      "claims": [
-        "c001"
-      ],
-      "note": "MaxEnt upper bound of the contextual entropy range: a distribution on `k` outcomes has Shannon entropy at most `ln k` (the upper end of `E_rho : C -> [0, ln n]`)."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_uniform",
-      "claims": [
-        "c001"
-      ],
-      "note": "The uniform distribution saturates the MaxEnt bound `ln k` and hence maximises the Shannon (contextual) entropy on `k` outcomes."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_diagonal_eq_vonNeumann",
-      "claims": [
-        "c001"
-      ],
-      "note": "Von Neumann entropy `S(rho) = -sum_i lam_i ln lam_i` of a state with eigenvalue vector `lam`. -/ public noncomputable def vonNeumannEntropy {ι : Type*} [Fintype ι] (lam : ι → ℝ) : ℝ := -∑ i, lam i * Real.log (lam i) /-- Von Neumann entropy from contextual entropy: on a context in which the state is diagonal, `E_rho(C_rho) = H(lam_1, ..., lam_n) = S(rho)`."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_symm",
-      "claims": [
-        "c001"
-      ],
-      "note": "Binary entropy `-x ln x - (1-x) ln(1-x)`, the contextual entropy of the two-outcome context `(P_i, 1 - P_i)` in Step 2 of the reconstruction algorithm. -/ public noncomputable def binaryEntropy (x : ℝ) : ℝ := -(x * Real.log x + (1 - x) * Real.log (1 - x)) /-- Symmetry `H(x) = H(1-x)` of the binary entropy: solving `E_rho(C_i) = -x ln x - (1-x) ln(1-x)` in Step 2 of the reconstruction yields the two candidates `c_i` and `1 - c_i`."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_nonneg",
-      "claims": [
-        "c001"
-      ],
-      "note": "Nonnegativity of the binary entropy on `[0,1]`, the contextual entropy of the binary context `(P_i, 1 - P_i)` of Step 2."
+      "note": "Exact binary-entropy inverse: H_2(x) = H_2(y) on [0, 1] iff x = y or x = 1 − y (Step 2)."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_eq_zero_iff",
       "claims": [
         "c001"
       ],
-      "note": "The binary entropy vanishes exactly for deterministic distributions, `H(x) = 0` iff `x = 0` or `x = 1`; this is the purity criterion `E_rho(C_rho) = 0` of the section 'Pure states'."
+      "note": "Binary entropy vanishes iff x ∈ {0, 1}."
     },
     {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_concave",
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_nonneg",
       "claims": [
         "c001"
       ],
-      "note": "The weighted sum identity behind concavity: `lam * sum_i p_i ln R_i + (1-lam) * sum_i q_i ln R_i = sum_i (lam p_i + (1-lam) q_i) ln R_i` with `R_i = lam p_i + (1-lam) q_i`. -/ private theorem weighted_log_sum {ι : Type*} [Fintype ι] (p q : ι → ℝ) (lam : ℝ) : lam * (∑ i, p i * Real.log (lam * p i + (1 - lam) * q i)) + (1 - lam) * (∑ i, q i * Real.log (lam * p i + (1 - lam) * q i)) = ∑ i, (lam * p i + (1 - lam) * q i) * Real.log (lam * p i + (1 - lam) * q i) := by simp only [Finset.mul_sum, ← Finset.sum_add_distrib] exact Finset.sum_congr rfl (fun i _ => by ring) /-- Concavity of the Shannon entropy (hence of the contextual entropy as a function of the state): `H(lam p + (1-lam) q) >= lam H(p) + (1-lam) H(q)` for `lam` in `[0,1]`."
+      "note": "Nonnegativity of binary entropy on [0, 1]."
     },
     {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.diagonalState_unique",
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_strictMonoOn",
+      "claims": [
+        "c002"
+      ],
+      "note": "Strict monotonicity of binary entropy on [0, 1/2]."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_symm",
       "claims": [
         "c001"
       ],
-      "note": "A state diagonal in a context `P` with spectrum `lam`, written as `rho = sum_i lam_i P_i`. -/ public def diagonalState {κ M : Type*} [Fintype κ] [AddCommMonoid M] [Module ℝ M] (P : κ → M) (lam : κ → ℝ) : M := ∑ i, lam i • P i /-- Reconstruction uniqueness in a maximal context: two states diagonal in the same context, `rho = sum_i lam_i P_i` and `sigma = sum_i mu_i P_i`, coincide when their spectra agree (Step 1 of the mixed-state reconstruction)."
+      "note": "Symmetry H(x) = H(1 − x) of binary entropy."
     },
     {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_top_row_unique",
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb_isProb",
       "claims": [
         "c001"
       ],
-      "note": "Step 3(a) of the reconstruction algorithm: if the top-row values `c_i` with `0 <= c_i <= 1/2` already sum to one, the only spectrum `lam_i` with `lam_i = c_i` or `lam_i = 1 - c_i` and `sum_i lam_i = 1` is `lam = c`."
+      "note": "Born probabilities in any projective context form a normalized probability distribution."
     },
     {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_from_coarse_graining",
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb_maximalContext_eq_doublyStochastic",
       "claims": [
         "c001"
       ],
-      "note": "Compatible coarse-grained contexts determine the state: if two probability assignments agree on every coarse-graining `S -> sum_{i in S} p_i`, then `p = q` (uniqueness of the reconstruction from compatible context data)."
+      "note": "Born probabilities of ρ in any maximal context equal a doubly stochastic transform of its eigenvalues."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Born probability tr(ρ P) ≥ 0 for any density matrix ρ and orthogonal projection P."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_born",
       "claims": [
         "c001"
       ],
-      "note": "A density matrix: Hermitian, positive semidefinite and of unit trace (the matrix representation rho of a quantum state). -/ public def IsDensityMatrix {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop := ρᴴ = ρ ∧ Matrix.PosSemidef ρ ∧ ρ.trace = 1 /-- A projection operator: idempotent and Hermitian, `P * P = P` and `P^dagger = P`. -/ public def IsProjection {n : ℕ} (P : Matrix (Fin n) (Fin n) ℂ) : Prop := P * P = P ∧ Pᴴ = P /-- A measurement context `C = (P_1, ..., P_k)`: orthogonal projections summing to the identity, `P_i P_j = delta_ij P_i` and `sum_i P_i = 1`. -/ public def IsContext {n : ℕ} {κ : Type*} [Fintype κ] (P : κ → Matrix (Fin n) (Fin n) ℂ) : Prop := (∀ i, IsProjection (P i)) ∧ (∀ i j, i ≠ j → P i * P j = 0) ∧ (∑ i, P i) = 1 /-- Born rule: the probability of outcome `i` is `p_i = tr(rho P_i)`. -/ public def bornProb {n : ℕ} (ρ P : Matrix (Fin n) (Fin n) ℂ) : ℝ := (ρ * P).trace.re /-- Contextual entropy of a context with Born probability vector `p`, `E_rho(C) = H(P_C)`. -/ public noncomputable def contextualEntropy {κ : Type*} [Fintype κ] (p : κ → ℝ) : ℝ := shannonEntropy p /-- Definition of the contextual entropy of a state in a context: `E_rho(C) = H(tr(rho P_1), ..., tr(rho P_k))`."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_nonneg",
-      "claims": [
-        "c001"
-      ],
-      "note": "`E_rho(C) >= 0`: the lower bound of the contextual entropy range `E_rho : C -> [0, ln n]`."
-    },
-    {
-      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_le_log_card",
-      "claims": [
-        "c001"
-      ],
-      "note": "`E_rho(C) <= ln k` for a context with `k` outcomes: the upper bound of `E_rho : C -> [0, ln n]`."
+      "note": "Born-rule definition of contextual entropy E_ρ(C) = H(tr(ρ P_1), ..., tr(ρ P_k))."
     },
     {
       "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_concave",
       "claims": [
         "c001"
       ],
-      "note": "Concavity of the contextual entropy in the Born probability vector: `E(lam p + (1-lam) q) >= lam E(p) + (1-lam) E(q)` for `lam` in `[0,1]`."
+      "note": "Concavity of contextual entropy in the Born probability vector."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_diagonal_eq_vonNeumann",
+      "claims": [
+        "c001"
+      ],
+      "note": "On a context C_ρ in which ρ is diagonal, E_ρ(C_ρ) = S(ρ)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_ge_vonNeumann",
+      "claims": [
+        "c001"
+      ],
+      "note": "Schur–Horn lower bound: for every maximal context C, E_ρ(C) ≥ S(ρ)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_le_log_card",
+      "claims": [
+        "c001"
+      ],
+      "note": "Upper bound E_ρ(C) ≤ ln k of the contextual entropy range."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_mono",
+      "claims": [
+        "c001"
+      ],
+      "note": "Order-preservation / monotonicity of contextual entropy: C' ≤ C implies E_ρ(C') ≤ E_ρ(C)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Lower bound E_ρ(C) ≥ 0 of the contextual entropy range."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.densityMatrix_min_contextualEntropy",
+      "claims": [
+        "c001"
+      ],
+      "note": "Schur–Horn minimum theorem: min_C E_ρ(C) = S(ρ), attained on any eigenbasis context C_ρ."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.diagonalState_unique",
+      "claims": [
+        "c002"
+      ],
+      "note": "Two states diagonal in the same context coincide when their eigenvalues agree (Step 1)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.dim_two_contextualEntropy_ambiguous",
+      "claims": [
+        "c002"
+      ],
+      "note": "Dimension-2 obstruction (PDF p. 4): for n = 2, ρ = diag(p, 1 − p) and ρ' = diag(1 − p, p) share identical contextual entropy on EVERY projective context despite ρ ≠ ρ'."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing_normSq_entries",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact squared-modulus entries of the Householder unitary U_i for every n ≥ 3."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing_unitary",
+      "claims": [
+        "c002"
+      ],
+      "note": "Explicit complex Householder unitary U_i = I − (1 − i) u_i u_i† fixing basis vector i and mixing all others."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext_isContext",
+      "claims": [
+        "c001"
+      ],
+      "note": "Columns of any unitary matrix define a maximal rank-1 projective context."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.mixed_step3b1_unique",
+      "claims": [
+        "c002"
+      ],
+      "note": "Step 3(b1): if a unique index k satisfies c_k = ∑_{j ≠ k} c_j, the spectrum is uniquely determined."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.mixed_step3b2_disambiguate",
+      "claims": [
+        "c002"
+      ],
+      "note": "Step 3(b2) disambiguation for n ≥ 3 (Eqs. (1)–(2)): pairing a third index k₃ uniquely distinguishes the two candidates via binary contextual entropy."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.mixed_step3b2_two_candidates",
+      "claims": [
+        "c002"
+      ],
+      "note": "Step 3(b2): when two indices k₁ ≠ k₂ satisfy the flip equation, exactly two candidate spectra exist."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.mixed_step3b_unique_flip",
+      "claims": [
+        "c002"
+      ],
+      "note": "Step 3(b): when ∑ c_i < 1, at most one index can take the flipped value 1 − c_i."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.pure_state_reconstruction_algorithm",
+      "claims": [
+        "c002"
+      ],
+      "note": "Pure-state reconstruction algorithm (PDF p. 3): for n ≥ 3, E_ρ(C_{i₀}) = 0 uniquely identifies the projector P_{i₀} while E_ρ(C_i) > 0 for all i ≠ i₀."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_context_query_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Context-query bound: once an eigenbasis context C_ρ is identified, at most 2n + 1 ≤ 3n binary/disambiguating contexts uniquely reconstruct ρ in dimension n ≥ 3."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_from_coarse_graining",
+      "claims": [
+        "c002"
+      ],
+      "note": "Compatible coarse-grainings uniquely determine the probability vector."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_top_row_unique",
+      "claims": [
+        "c002"
+      ],
+      "note": "Step 3(a): if c_i ∈ [0, 1/2] already sum to 1, the unique valid assignment is λ_i = c_i."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.relativeEntropy_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Gibbs relative-entropy inequality D(p ‖ q) ≥ 0."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_coarseGrain_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "Coarse-graining monotonicity of Shannon entropy H(p) ≤ H(q)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_concave",
+      "claims": [
+        "c001"
+      ],
+      "note": "Concavity of Shannon entropy H(λp + (1 − λ)q) ≥ λH(p) + (1 − λ)H(q)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_doublyStochastic_ge",
+      "claims": [
+        "c001"
+      ],
+      "note": "Schur-concavity of Shannon entropy under doubly stochastic mixing H(M λ) ≥ H(λ)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_eq_zero_iff",
+      "claims": [
+        "c001"
+      ],
+      "note": "Purity characterization: H(p) = 0 iff p is a point mass, yielding E_ρ(C_ρ) = 0 iff ρ is pure."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_grouping",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact Shannon grouping / recursion identity H(q) = H(p) + ∑_i p_i H(q_{·|i}) underlying context monotonicity."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_le_log_card",
+      "claims": [
+        "c001"
+      ],
+      "note": "MaxEnt upper bound H(P_C) ≤ ln k for a k-outcome distribution."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_le_neg_sum_log",
+      "claims": [
+        "c001"
+      ],
+      "note": "Gibbs inequality in entropy form H(p) ≤ −∑ p_i ln q_i."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_nonneg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Nonnegativity of Shannon entropy H(P_C) ≥ 0."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_uniform",
+      "claims": [
+        "c001"
+      ],
+      "note": "Uniform distribution saturates the MaxEnt upper bound ln k."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.state_reconstructed_by_contextualEntropy",
+      "claims": [
+        "c002"
+      ],
+      "note": "Global Gleason-type state reconstruction theorem (PDF pp. 3–4, Eq. (3)): for all n ≥ 3, two density matrices ρ, σ with equal contextual entropy on all projective contexts are strictly equal (ρ = σ)."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.unitary_sqNorm_isDoublyStochastic",
+      "claims": [
+        "c001"
+      ],
+      "note": "Entrywise squared moduli |W_{ij}|² of any unitary matrix form a doubly stochastic matrix."
     }
   ],
   "supplemental_results": [],
@@ -165,120 +334,256 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Shannon/contextual entropy bounds, Gibbs inequality, concavity, binary entropy purity criterion, and coarse-grained reconstruction uniqueness.",
-      "boundary": "Proves nonnegativity, Gibbs/MaxEnt bounds, concavity, binary entropy zero characterization, and diagonal/coarse-grained reconstruction uniqueness; Schur-Horn minimization and full operator-level Gleason reconstruction remain open.",
+      "rank": "A",
+      "target": "Contextual entropy monotonicity, Schur–Horn minimum theorem attaining von Neumann entropy, pure/mixed reconstruction algorithms, n = 2 obstruction, and global Gleason-type injectivity for n ≥ 3.",
+      "boundary": "Proves both claims c001 (A) and c002 (A) completely in 42 compiled public theorems (24 new in ContextualReconstruction.lean). Zero open claims and zero source errata.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.IsProb.le_one",
           "coverage": "partial_support",
-          "note": "A probability distribution on a finite outcome type: nonnegative weights summing to one. -/ public def IsProb {ι : Type*} [Fintype ι] (p : ι → ℝ) : Prop := (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 /-- In a distribution `P_C = (p_1, ..., p_k)` every probability is at most one, the bound used for the range `E_rho : C -> [0, ln n]` of the contextual entropy."
+          "note": "Every outcome probability in a finite distribution lies in [0, 1]."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_nonneg",
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_eq_iff",
           "coverage": "partial_support",
-          "note": "Shannon entropy `H(P_C) = -sum_i p_i ln p_i`, the entropy assigned to a measurement context in the definition of contextual entropy `E_rho(C) = H(P_C)`. -/ public noncomputable def shannonEntropy {ι : Type*} [Fintype ι] (p : ι → ℝ) : ℝ := -∑ i, p i * Real.log (p i) /-- A single summand `x * ln x` of the Shannon entropy is nonpositive for `0 <= x <= 1`. -/ private theorem mul_log_nonpos {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) : x * Real.log x ≤ 0 := by rcases eq_or_lt_of_le hx0 with h | h · rw [← h] simp · exact mul_nonpos_of_nonneg_of_nonpos hx0 (Real.log_nonpos (le_of_lt h) hx1) /-- Nonnegativity of the Shannon entropy, `0 <= H(P_C)` for every probability distribution: the lower bound of the contextual entropy range `E_rho : C -> [0, ln n]`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.relativeEntropy_nonneg",
-          "coverage": "partial_support",
-          "note": "Relative entropy `D(p||q) = sum_i p_i ln(p_i / q_i)`. -/ public noncomputable def relativeEntropy {ι : Type*} [Fintype ι] (p q : ι → ℝ) : ℝ := ∑ i, p i * Real.log (p i / q i) /-- Gibbs' inequality `0 <= D(p||q)`: the relative entropy of probability distributions is nonnegative when `q` has full support."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_le_neg_sum_log",
-          "coverage": "partial_support",
-          "note": "Gibbs' inequality in entropy form: `H(p) <= -sum_i p_i ln q_i` for a full-support probability distribution `q` (the MaxEnt optimality inequality)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_le_log_card",
-          "coverage": "partial_support",
-          "note": "MaxEnt upper bound of the contextual entropy range: a distribution on `k` outcomes has Shannon entropy at most `ln k` (the upper end of `E_rho : C -> [0, ln n]`)."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_uniform",
-          "coverage": "partial_support",
-          "note": "The uniform distribution saturates the MaxEnt bound `ln k` and hence maximises the Shannon (contextual) entropy on `k` outcomes."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_diagonal_eq_vonNeumann",
-          "coverage": "partial_support",
-          "note": "Von Neumann entropy `S(rho) = -sum_i lam_i ln lam_i` of a state with eigenvalue vector `lam`. -/ public noncomputable def vonNeumannEntropy {ι : Type*} [Fintype ι] (lam : ι → ℝ) : ℝ := -∑ i, lam i * Real.log (lam i) /-- Von Neumann entropy from contextual entropy: on a context in which the state is diagonal, `E_rho(C_rho) = H(lam_1, ..., lam_n) = S(rho)`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_symm",
-          "coverage": "partial_support",
-          "note": "Binary entropy `-x ln x - (1-x) ln(1-x)`, the contextual entropy of the two-outcome context `(P_i, 1 - P_i)` in Step 2 of the reconstruction algorithm. -/ public noncomputable def binaryEntropy (x : ℝ) : ℝ := -(x * Real.log x + (1 - x) * Real.log (1 - x)) /-- Symmetry `H(x) = H(1-x)` of the binary entropy: solving `E_rho(C_i) = -x ln x - (1-x) ln(1-x)` in Step 2 of the reconstruction yields the two candidates `c_i` and `1 - c_i`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_nonneg",
-          "coverage": "partial_support",
-          "note": "Nonnegativity of the binary entropy on `[0,1]`, the contextual entropy of the binary context `(P_i, 1 - P_i)` of Step 2."
+          "note": "Exact binary-entropy inverse: H_2(x) = H_2(y) on [0, 1] iff x = y or x = 1 − y (Step 2)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_eq_zero_iff",
           "coverage": "partial_support",
-          "note": "The binary entropy vanishes exactly for deterministic distributions, `H(x) = 0` iff `x = 0` or `x = 1`; this is the purity criterion `E_rho(C_rho) = 0` of the section 'Pure states'."
+          "note": "Binary entropy vanishes iff x ∈ {0, 1}."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_concave",
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_nonneg",
           "coverage": "partial_support",
-          "note": "The weighted sum identity behind concavity: `lam * sum_i p_i ln R_i + (1-lam) * sum_i q_i ln R_i = sum_i (lam p_i + (1-lam) q_i) ln R_i` with `R_i = lam p_i + (1-lam) q_i`. -/ private theorem weighted_log_sum {ι : Type*} [Fintype ι] (p q : ι → ℝ) (lam : ℝ) : lam * (∑ i, p i * Real.log (lam * p i + (1 - lam) * q i)) + (1 - lam) * (∑ i, q i * Real.log (lam * p i + (1 - lam) * q i)) = ∑ i, (lam * p i + (1 - lam) * q i) * Real.log (lam * p i + (1 - lam) * q i) := by simp only [Finset.mul_sum, ← Finset.sum_add_distrib] exact Finset.sum_congr rfl (fun i _ => by ring) /-- Concavity of the Shannon entropy (hence of the contextual entropy as a function of the state): `H(lam p + (1-lam) q) >= lam H(p) + (1-lam) H(q)` for `lam` in `[0,1]`."
+          "note": "Nonnegativity of binary entropy on [0, 1]."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.diagonalState_unique",
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_strictMonoOn",
           "coverage": "partial_support",
-          "note": "A state diagonal in a context `P` with spectrum `lam`, written as `rho = sum_i lam_i P_i`. -/ public def diagonalState {κ M : Type*} [Fintype κ] [AddCommMonoid M] [Module ℝ M] (P : κ → M) (lam : κ → ℝ) : M := ∑ i, lam i • P i /-- Reconstruction uniqueness in a maximal context: two states diagonal in the same context, `rho = sum_i lam_i P_i` and `sigma = sum_i mu_i P_i`, coincide when their spectra agree (Step 1 of the mixed-state reconstruction)."
+          "note": "Strict monotonicity of binary entropy on [0, 1/2]."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_top_row_unique",
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.binaryEntropy_symm",
           "coverage": "partial_support",
-          "note": "Step 3(a) of the reconstruction algorithm: if the top-row values `c_i` with `0 <= c_i <= 1/2` already sum to one, the only spectrum `lam_i` with `lam_i = c_i` or `lam_i = 1 - c_i` and `sum_i lam_i = 1` is `lam = c`."
+          "note": "Symmetry H(x) = H(1 − x) of binary entropy."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_from_coarse_graining",
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb_isProb",
           "coverage": "partial_support",
-          "note": "Compatible coarse-grained contexts determine the state: if two probability assignments agree on every coarse-graining `S -> sum_{i in S} p_i`, then `p = q` (uniqueness of the reconstruction from compatible context data)."
+          "note": "Born probabilities in any projective context form a normalized probability distribution."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb_maximalContext_eq_doublyStochastic",
+          "coverage": "partial_support",
+          "note": "Born probabilities of ρ in any maximal context equal a doubly stochastic transform of its eigenvalues."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.bornProb_nonneg",
+          "coverage": "partial_support",
+          "note": "Born probability tr(ρ P) ≥ 0 for any density matrix ρ and orthogonal projection P."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_born",
           "coverage": "partial_support",
-          "note": "A density matrix: Hermitian, positive semidefinite and of unit trace (the matrix representation rho of a quantum state). -/ public def IsDensityMatrix {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop := ρᴴ = ρ ∧ Matrix.PosSemidef ρ ∧ ρ.trace = 1 /-- A projection operator: idempotent and Hermitian, `P * P = P` and `P^dagger = P`. -/ public def IsProjection {n : ℕ} (P : Matrix (Fin n) (Fin n) ℂ) : Prop := P * P = P ∧ Pᴴ = P /-- A measurement context `C = (P_1, ..., P_k)`: orthogonal projections summing to the identity, `P_i P_j = delta_ij P_i` and `sum_i P_i = 1`. -/ public def IsContext {n : ℕ} {κ : Type*} [Fintype κ] (P : κ → Matrix (Fin n) (Fin n) ℂ) : Prop := (∀ i, IsProjection (P i)) ∧ (∀ i j, i ≠ j → P i * P j = 0) ∧ (∑ i, P i) = 1 /-- Born rule: the probability of outcome `i` is `p_i = tr(rho P_i)`. -/ public def bornProb {n : ℕ} (ρ P : Matrix (Fin n) (Fin n) ℂ) : ℝ := (ρ * P).trace.re /-- Contextual entropy of a context with Born probability vector `p`, `E_rho(C) = H(P_C)`. -/ public noncomputable def contextualEntropy {κ : Type*} [Fintype κ] (p : κ → ℝ) : ℝ := shannonEntropy p /-- Definition of the contextual entropy of a state in a context: `E_rho(C) = H(tr(rho P_1), ..., tr(rho P_k))`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_nonneg",
-          "coverage": "partial_support",
-          "note": "`E_rho(C) >= 0`: the lower bound of the contextual entropy range `E_rho : C -> [0, ln n]`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_le_log_card",
-          "coverage": "partial_support",
-          "note": "`E_rho(C) <= ln k` for a context with `k` outcomes: the upper bound of `E_rho : C -> [0, ln n]`."
+          "note": "Born-rule definition of contextual entropy E_ρ(C) = H(tr(ρ P_1), ..., tr(ρ P_k))."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_concave",
           "coverage": "partial_support",
-          "note": "Concavity of the contextual entropy in the Born probability vector: `E(lam p + (1-lam) q) >= lam E(p) + (1-lam) E(q)` for `lam` in `[0,1]`."
+          "note": "Concavity of contextual entropy in the Born probability vector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_diagonal_eq_vonNeumann",
+          "coverage": "partial_support",
+          "note": "On a context C_ρ in which ρ is diagonal, E_ρ(C_ρ) = S(ρ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_ge_vonNeumann",
+          "coverage": "full",
+          "note": "Schur–Horn lower bound: for every maximal context C, E_ρ(C) ≥ S(ρ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_le_log_card",
+          "coverage": "partial_support",
+          "note": "Upper bound E_ρ(C) ≤ ln k of the contextual entropy range."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_mono",
+          "coverage": "full",
+          "note": "Order-preservation / monotonicity of contextual entropy: C' ≤ C implies E_ρ(C') ≤ E_ρ(C)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.contextualEntropy_nonneg",
+          "coverage": "partial_support",
+          "note": "Lower bound E_ρ(C) ≥ 0 of the contextual entropy range."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.densityMatrix_min_contextualEntropy",
+          "coverage": "full",
+          "note": "Schur–Horn minimum theorem: min_C E_ρ(C) = S(ρ), attained on any eigenbasis context C_ρ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.diagonalState_unique",
+          "coverage": "partial_support",
+          "note": "Two states diagonal in the same context coincide when their eigenvalues agree (Step 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.dim_two_contextualEntropy_ambiguous",
+          "coverage": "full",
+          "note": "Dimension-2 obstruction (PDF p. 4): for n = 2, ρ = diag(p, 1 − p) and ρ' = diag(1 − p, p) share identical contextual entropy on EVERY projective context despite ρ ≠ ρ'."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing_normSq_entries",
+          "coverage": "partial_support",
+          "note": "Exact squared-modulus entries of the Householder unitary U_i for every n ≥ 3."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.householderFixing_unitary",
+          "coverage": "partial_support",
+          "note": "Explicit complex Householder unitary U_i = I − (1 − i) u_i u_i† fixing basis vector i and mixing all others."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.maximalContext_isContext",
+          "coverage": "partial_support",
+          "note": "Columns of any unitary matrix define a maximal rank-1 projective context."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.mixed_step3b1_unique",
+          "coverage": "full",
+          "note": "Step 3(b1): if a unique index k satisfies c_k = ∑_{j ≠ k} c_j, the spectrum is uniquely determined."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.mixed_step3b2_disambiguate",
+          "coverage": "full",
+          "note": "Step 3(b2) disambiguation for n ≥ 3 (Eqs. (1)–(2)): pairing a third index k₃ uniquely distinguishes the two candidates via binary contextual entropy."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.mixed_step3b2_two_candidates",
+          "coverage": "partial_support",
+          "note": "Step 3(b2): when two indices k₁ ≠ k₂ satisfy the flip equation, exactly two candidate spectra exist."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.mixed_step3b_unique_flip",
+          "coverage": "partial_support",
+          "note": "Step 3(b): when ∑ c_i < 1, at most one index can take the flipped value 1 − c_i."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.pure_state_reconstruction_algorithm",
+          "coverage": "full",
+          "note": "Pure-state reconstruction algorithm (PDF p. 3): for n ≥ 3, E_ρ(C_{i₀}) = 0 uniquely identifies the projector P_{i₀} while E_ρ(C_i) > 0 for all i ≠ i₀."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_context_query_bound",
+          "coverage": "full",
+          "note": "Context-query bound: once an eigenbasis context C_ρ is identified, at most 2n + 1 ≤ 3n binary/disambiguating contexts uniquely reconstruct ρ in dimension n ≥ 3."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_from_coarse_graining",
+          "coverage": "partial_support",
+          "note": "Compatible coarse-grainings uniquely determine the probability vector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_top_row_unique",
+          "coverage": "partial_support",
+          "note": "Step 3(a): if c_i ∈ [0, 1/2] already sum to 1, the unique valid assignment is λ_i = c_i."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.relativeEntropy_nonneg",
+          "coverage": "partial_support",
+          "note": "Gibbs relative-entropy inequality D(p ‖ q) ≥ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_coarseGrain_le",
+          "coverage": "full",
+          "note": "Coarse-graining monotonicity of Shannon entropy H(p) ≤ H(q)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_concave",
+          "coverage": "partial_support",
+          "note": "Concavity of Shannon entropy H(λp + (1 − λ)q) ≥ λH(p) + (1 − λ)H(q)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_doublyStochastic_ge",
+          "coverage": "full",
+          "note": "Schur-concavity of Shannon entropy under doubly stochastic mixing H(M λ) ≥ H(λ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_eq_zero_iff",
+          "coverage": "full",
+          "note": "Purity characterization: H(p) = 0 iff p is a point mass, yielding E_ρ(C_ρ) = 0 iff ρ is pure."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_grouping",
+          "coverage": "full",
+          "note": "Exact Shannon grouping / recursion identity H(q) = H(p) + ∑_i p_i H(q_{·|i}) underlying context monotonicity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_le_log_card",
+          "coverage": "partial_support",
+          "note": "MaxEnt upper bound H(P_C) ≤ ln k for a k-outcome distribution."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_le_neg_sum_log",
+          "coverage": "partial_support",
+          "note": "Gibbs inequality in entropy form H(p) ≤ −∑ p_i ln q_i."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_nonneg",
+          "coverage": "partial_support",
+          "note": "Nonnegativity of Shannon entropy H(P_C) ≥ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.shannonEntropy_uniform",
+          "coverage": "partial_support",
+          "note": "Uniform distribution saturates the MaxEnt upper bound ln k."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.state_reconstructed_by_contextualEntropy",
+          "coverage": "full",
+          "note": "Global Gleason-type state reconstruction theorem (PDF pp. 3–4, Eq. (3)): for all n ≥ 3, two density matrices ρ, σ with equal contextual entropy on all projective contexts are strictly equal (ρ = σ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.unitary_sqNorm_isDoublyStochastic",
+          "coverage": "partial_support",
+          "note": "Entrywise squared moduli |W_{ij}|² of any unitary matrix form a doubly stochastic matrix."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Asymptotic scaling and convergence bounds claimed in the paper.",
-      "boundary": "No asymptotic sample-scaling claim beyond exact noiseless contextual entropy values."
+      "rank": "not_applicable",
+      "reason": "The paper establishes exact noiseless operator-level state reconstruction from contextual entropy values without asymptotic sample-size scaling theorems."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The paper studies abstract projective measurement contexts rather than gate circuits."
+      "reason": "The paper studies abstract projective measurement contexts rather than gate-level quantum circuits."
     },
     "resource": {
-      "rank": "D",
-      "target": "Measurement, sample, or classical-runtime resource bounds claimed in the paper.",
-      "boundary": "Context-count query complexity for full state reconstruction in dimension >= 3 remains open."
+      "rank": "A",
+      "target": "Linear O(n) context-query complexity for pure and mixed state reconstruction in dimension n ≥ 3.",
+      "boundary": "Proves explicit O(n) query upper bounds for both pure-state Householder identification (n contexts) and mixed-state reconstruction given C_ρ (≤ 2n + 1 ≤ 3n contexts) (c002, A).",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.pure_state_reconstruction_algorithm",
+          "coverage": "full",
+          "note": "At most n Householder context queries uniquely identify an unknown pure state in dimension n ≥ 3."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.reconstruction_context_query_bound",
+          "coverage": "full",
+          "note": "Exact linear context-query upper bound (≤ 2n + 1 ≤ 3n queries given C_ρ) for mixed-state reconstruction in dimension n ≥ 3."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.ContextEnt12.state_reconstructed_by_contextualEntropy",
+          "coverage": "partial_support",
+          "note": "Global reconstruction injectivity confirming sufficiency of the O(n) query protocol for n ≥ 3."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "f71836f87885f2f8f867cf38e1f47af0c17e1f55",
-    "note": "Proves nonnegativity, Gibbs/MaxEnt bounds, concavity, binary entropy zero characterization, and diagonal/coarse-grained reconstruction uniqueness; Schur-Horn minimization and full operator-level Gleason reconstruction remain open."
+    "library_commit": "7109214f9239a40f5cca98cce6c1201ce2009cb8",
+    "note": "Upgraded from B/D/N/A/D to A/N/A/N/A/A with 24 new theorems in ContextualReconstruction.lean completing coarse-graining monotonicity, Schur–Horn minimum contextual entropy, Householder pure-state and Step 1–3 mixed-state reconstruction, n = 2 ambiguity, global Gleason-type injectivity for all n ≥ 3, and O(n) context-query bounds. Zero open claims and zero confirmed source errata."
   }
 }
