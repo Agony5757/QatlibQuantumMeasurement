@@ -28,9 +28,57 @@
       "locator": "PDF pp. 11–15, Theorem 7.2 and Sections 7.1.2–7.1.4; corrected W expression from Sections 2 and 8",
       "statement": "For distinguishable particles and bosons with L ≥ 3, and fermions with L ≥ 3, n ≥ 6 and n−L ≤ 3, exceptional states already occur in the second secant variety. The explicit basic examples are the three-qubit W state (rank 3, border rank 2), the bosonic monomial v1 vn^(L−1) (rank L, border rank 2), and the stated fermionic 3-form in wedge^3 C^6 (rank 3, border rank 2), transported to the general systems.",
       "status": "open",
-      "gap": "The distinguishable-particle case and the bosonic ExceptionalAt 2 assertion are complete for every L = 3+k and every allowed dimension. The exact bosonic symmetric rank L and the fermionic basic example remain open.",
+      "gap": "Distinguishable-particle W (exact rank 3, ExceptionalAt 2), bosonic W (ExceptionalAt 2), basic fermionic 3-form in wedge^3 C^6 (exact rank 3, ExceptionalAt 2), and repaired fermionic transport (L >= 3, n - L >= 3) are proved. Printed fermionic hypothesis n - L <= 3 is refuted by counterexample e002 (at L = 5, n = 6); Section 7.1.4 prefactor/limit errors are confirmed in e003. Exact bosonic symmetric rank L remains open.",
       "lean": [],
       "partial_evidence": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor.add",
+          "statement": "theorem add : ∀ {L n : ℕ} {ψ φ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n},\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ →\n    QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor φ →\n      QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor (ψ + φ)",
+          "note": "Addition preserves alternating tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor.eq_zero_of_eq",
+          "statement": "theorem eq_zero_of_eq : ∀ {L n : ℕ} {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n},\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ →\n    ∀ {x : Fin L → Fin n} {i j : Fin L}, i ≠ j → x i = x j → ψ x = 0",
+          "note": "An alternating tensor vanishes whenever two particle indices coincide."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor.smul",
+          "statement": "theorem smul : ∀ {L n : ℕ} {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n},\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ →\n    ∀ (c : ℂ), QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor (c • ψ)",
+          "note": "Scalar multiplication preserves alternating tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor.sub",
+          "statement": "theorem sub : ∀ {L n : ℕ} {ψ φ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n},\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ →\n    QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor φ →\n      QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor (ψ - φ)",
+          "note": "Subtraction preserves alternating tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.appendLast_mem",
+          "statement": "theorem appendLast_mem : ∀ {L n : ℕ} {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L n →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.appendLast L n) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone (L + 1) (n + 1)",
+          "note": "One-step fermionic embedding preserves the affine Plucker cone."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.appendLast_wedgeProd",
+          "statement": "theorem appendLast_wedgeProd : ∀ {L n : ℕ} (v : Fin L → Fin n → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.appendLast L n)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.wedgeProd v) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.wedgeProd\n      (Fin.snoc (fun j => QatlibQuantumMeasurement.Papers.EntSecant13.liftLast (v j))\n        (QatlibQuantumMeasurement.Papers.EntSecant13.basisVectorN (Fin.last n)))",
+          "note": "Wedging on the right with a fresh basis vector preserves decomposable exterior products."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.borderRankAtMost_of_rankAtMost",
+          "statement": "theorem borderRankAtMost_of_rankAtMost : ∀ {V : Type v} [inst : AddCommMonoid V] [inst_1 : TopologicalSpace V] {X : Set V} {r : ℕ} {ψ : V},\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost X r ψ →\n    QatlibQuantumMeasurement.Papers.EntSecant13.BorderRankAtMost X r ψ",
+          "note": "Every rank-at-most-r vector belongs to the corresponding topological border-rank locus."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.borderRankAtMost_of_tendsto",
+          "statement": "theorem borderRankAtMost_of_tendsto : ∀ {V : Type v} [inst : AddCommMonoid V] [inst_1 : TopologicalSpace V] {X : Set V} {r : ℕ} {ψ : V} {s : ℕ → V},\n  (∀ (n : ℕ), QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost X r (s n)) →\n    Filter.Tendsto s Filter.atTop (nhds ψ) → QatlibQuantumMeasurement.Papers.EntSecant13.BorderRankAtMost X r ψ",
+          "note": "A convergent sequence of r-term decompositions proves a topological border-rank bound."
+        },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicW",
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.bosonApprox_rankAtMost_two",
@@ -80,40 +128,28 @@
           "note": "The one-excitation W sum is invariant under every party permutation."
         },
         {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicW",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.hasDerivAt_bosonPower",
-          "statement": "theorem hasDerivAt_bosonPower : ∀ {k n : ℕ} (hn : 2 ≤ n),\n  HasDerivAt\n    (fun ε =>\n      QatlibQuantumMeasurement.Papers.EntSecant13.bosonPower fun z =>\n        QatlibQuantumMeasurement.Papers.EntSecant13.basisVectorN (Fin.castLE hn 0) z +\n          ε * QatlibQuantumMeasurement.Papers.EntSecant13.basisVectorN (Fin.castLE hn 1) z)\n    (QatlibQuantumMeasurement.Papers.EntSecant13.bosonW hn) 0",
-          "note": "The derivative of equal-factor powers in the W direction is exactly the bosonic W monomial."
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.contractLast_appendLast",
+          "statement": "theorem contractLast_appendLast : ∀ {L n : ℕ} (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.contractLast L n)\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.appendLast L n) ψ) =\n    ψ",
+          "note": "One-step contraction is left inverse to one-step fermionic embedding."
         },
         {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicW",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectBoson_bosonW",
-          "statement": "theorem projectBoson_bosonW : ∀ {k n : ℕ} (hn : 2 ≤ n),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.projectBoson hn)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.bosonW hn) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.wState",
-          "note": "Evaluating every remaining factor at the ground-state basis vector maps the bosonic W monomial exactly to the three-qubit W vector."
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.contractLast_mem",
+          "statement": "theorem contractLast_mem : ∀ {L n : ℕ} {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor (L + 1) (n + 1)},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone (L + 1) (n + 1) →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.contractLast L n) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L n",
+          "note": "One-step contraction preserves the affine Plucker cone."
         },
         {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicW",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectBoson_mem",
-          "statement": "theorem projectBoson_mem : ∀ {k n : ℕ} (hn : 2 ≤ n) {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.BosonTensor (3 + k) n},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone (3 + k) n →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.projectBoson hn) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.separableCone",
-          "note": "The boson-to-three-qubit projection maps every scaled Veronese generator into the separable cone."
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.contractLast_wedgeProd_mem",
+          "statement": "theorem contractLast_wedgeProd_mem : ∀ {L n : ℕ} (v : Fin (L + 1) → Fin (n + 1) → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.contractLast L n)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.wedgeProd v) ∈\n    QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L n",
+          "note": "Contracting a decomposable (L+1)-form along the last basis vector yields a decomposable L-form."
         },
         {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicW",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tendsto_bosonApprox",
-          "statement": "theorem tendsto_bosonApprox : ∀ {k n : ℕ} (hn : 2 ≤ n),\n  Filter.Tendsto (QatlibQuantumMeasurement.Papers.EntSecant13.bosonApprox hn) (nhdsWithin 0 {0}ᶜ)\n    (nhds (QatlibQuantumMeasurement.Papers.EntSecant13.bosonW hn))",
-          "note": "Newton quotients of equal-factor powers converge to the bosonic W monomial punctured at zero."
-        },
-        {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.borderRankAtMost_of_rankAtMost",
-          "statement": "theorem borderRankAtMost_of_rankAtMost : ∀ {V : Type v} [inst : AddCommMonoid V] [inst_1 : TopologicalSpace V] {X : Set V} {r : ℕ} {ψ : V},\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost X r ψ →\n    QatlibQuantumMeasurement.Papers.EntSecant13.BorderRankAtMost X r ψ",
-          "note": "Every rank-at-most-r vector belongs to the corresponding topological border-rank locus."
-        },
-        {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.borderRankAtMost_of_tendsto",
-          "statement": "theorem borderRankAtMost_of_tendsto : ∀ {V : Type v} [inst : AddCommMonoid V] [inst_1 : TopologicalSpace V] {X : Set V} {r : ℕ} {ψ : V} {s : ℕ → V},\n  (∀ (n : ℕ), QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost X r (s n)) →\n    Filter.Tendsto s Filter.atTop (nhds ψ) → QatlibQuantumMeasurement.Papers.EntSecant13.BorderRankAtMost X r ψ",
-          "note": "A convergent sequence of r-term decompositions proves a topological border-rank bound."
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.embedFermionStep_mem",
+          "statement": "theorem embedFermionStep_mem : ∀ (k : ℕ) {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor 3 6},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 3 6 →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.embedFermionStep k) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone (3 + k) (6 + k)",
+          "note": "Iterated embedding from wedge^3 C^6 to wedge^(3+k) C^(6+k) preserves the affine Plucker cone."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
@@ -140,6 +176,84 @@
           "note": "Every 3+k-qubit extension of W has exact rank three."
         },
         {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.fermionApprox_rankAtMost_two",
+          "statement": "theorem fermionApprox_rankAtMost_two : ∀ (ε : ℂ),\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 3 6) 2\n    (QatlibQuantumMeasurement.Papers.EntSecant13.fermionApprox ε)",
+          "note": "Every Newton quotient along the fermionic W curve is a sum of two scaled Plucker generators."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.fermionW_alternating",
+          "statement": "theorem fermionW_alternating : QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor QatlibQuantumMeasurement.Papers.EntSecant13.fermionW",
+          "note": "The basic fermionic 3-form phi in wedge^3 C^6 is alternating."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.fermionW_borderRankAtMost_two",
+          "statement": "theorem fermionW_borderRankAtMost_two : QatlibQuantumMeasurement.Papers.EntSecant13.BorderRankAtMost\n  (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 3 6) 2 QatlibQuantumMeasurement.Papers.EntSecant13.fermionW",
+          "note": "The basic fermionic 3-form phi has topological border rank at most two in wedge^3 C^6."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.fermionW_exceptionalAt_two",
+          "statement": "theorem fermionW_exceptionalAt_two : QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 3 6)\n  2 QatlibQuantumMeasurement.Papers.EntSecant13.fermionW",
+          "note": "The basic fermionic 3-form phi in wedge^3 C^6 is exceptional at border rank two."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.fermionW_ne_zero",
+          "statement": "theorem fermionW_ne_zero : QatlibQuantumMeasurement.Papers.EntSecant13.fermionW ≠ 0",
+          "note": "The basic fermionic 3-form phi is nonzero and represents a projective state."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.fermionW_not_rankAtMost_two",
+          "statement": "theorem fermionW_not_rankAtMost_two : ¬QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 3 6) 2\n    QatlibQuantumMeasurement.Papers.EntSecant13.fermionW",
+          "note": "The Hitchin bilinear operator excludes every two-term Plucker decomposition of phi in wedge^3 C^6."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.fermionW_rankAtMost_three",
+          "statement": "theorem fermionW_rankAtMost_three : QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 3 6) 3\n  QatlibQuantumMeasurement.Papers.EntSecant13.fermionW",
+          "note": "The basic fermionic 3-form phi has an explicit three-term Plucker decomposition."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.fermionW_rank_three",
+          "statement": "theorem fermionW_rank_three : QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 3 6) 3\n    QatlibQuantumMeasurement.Papers.EntSecant13.fermionW ∧\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 3 6)\n      2 QatlibQuantumMeasurement.Papers.EntSecant13.fermionW",
+          "note": "The basic fermionic 3-form phi in wedge^3 C^6 has exact Plucker rank three."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.generalFermionW_alternating",
+          "statement": "theorem generalFermionW_alternating : ∀ {k n : ℕ} (hn : 6 + k ≤ n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor\n    (QatlibQuantumMeasurement.Papers.EntSecant13.generalFermionW hn)",
+          "note": "Every transported fermionic W state in wedge^(3+k) C^n (n >= 6+k) is alternating."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.generalFermionW_borderRankAtMost_two",
+          "statement": "theorem generalFermionW_borderRankAtMost_two : ∀ {k n : ℕ} (hn : 6 + k ≤ n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.BorderRankAtMost\n    (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone (3 + k) n) 2\n    (QatlibQuantumMeasurement.Papers.EntSecant13.generalFermionW hn)",
+          "note": "For every L = 3+k and n >= 6+k (repaired n - L >= 3), the transported fermionic W state has border rank at most two."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.generalFermionW_exceptionalAt_two",
+          "statement": "theorem generalFermionW_exceptionalAt_two : ∀ {k n : ℕ} (hn : 6 + k ≤ n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n    (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone (3 + k) n) 2\n    (QatlibQuantumMeasurement.Papers.EntSecant13.generalFermionW hn)",
+          "note": "Completes the repaired fermionic case of Theorem 7.2 (L >= 3, n - L >= 3): every transported fermionic W state is exceptional at border rank two."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.generalFermionW_ne_zero",
+          "statement": "theorem generalFermionW_ne_zero : ∀ {k n : ℕ} (hn : 6 + k ≤ n), QatlibQuantumMeasurement.Papers.EntSecant13.generalFermionW hn ≠ 0",
+          "note": "Every transported fermionic W state in wedge^(3+k) C^n (n >= 6+k) is nonzero."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.generalFermionW_rank_three",
+          "statement": "theorem generalFermionW_rank_three : ∀ {k n : ℕ} (hn : 6 + k ≤ n),\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n      (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone (3 + k) n) 3\n      (QatlibQuantumMeasurement.Papers.EntSecant13.generalFermionW hn) ∧\n    ¬QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost\n        (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone (3 + k) n) 2\n        (QatlibQuantumMeasurement.Papers.EntSecant13.generalFermionW hn)",
+          "note": "For every L = 3+k and n >= 6+k (repaired n - L >= 3), the transported fermionic W state has exact Plucker rank three."
+        },
+        {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WGeneralTransport",
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.generalW_borderRankAtMost_two",
           "statement": "theorem generalW_borderRankAtMost_two : ∀ {k : ℕ} {n : Fin (3 + k) → ℕ} (hn : ∀ (j : Fin (3 + k)), 2 ≤ n j),\n  QatlibQuantumMeasurement.Papers.EntSecant13.BorderRankAtMost\n    (QatlibQuantumMeasurement.Papers.EntSecant13.generalCone n) 2\n    (QatlibQuantumMeasurement.Papers.EntSecant13.generalW hn)",
@@ -164,10 +278,58 @@
           "note": "The W vector has exact rank three in every distinguishable-particle system with at least three parties and local dimensions at least two."
         },
         {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.hasDerivAt_bosonPower",
+          "statement": "theorem hasDerivAt_bosonPower : ∀ {k n : ℕ} (hn : 2 ≤ n),\n  HasDerivAt\n    (fun ε =>\n      QatlibQuantumMeasurement.Papers.EntSecant13.bosonPower fun z =>\n        QatlibQuantumMeasurement.Papers.EntSecant13.basisVectorN (Fin.castLE hn 0) z +\n          ε * QatlibQuantumMeasurement.Papers.EntSecant13.basisVectorN (Fin.castLE hn 1) z)\n    (QatlibQuantumMeasurement.Papers.EntSecant13.bosonW hn) 0",
+          "note": "The derivative of equal-factor powers in the W direction is exactly the bosonic W monomial."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectBoson_bosonW",
+          "statement": "theorem projectBoson_bosonW : ∀ {k n : ℕ} (hn : 2 ≤ n),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.projectBoson hn)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.bosonW hn) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.wState",
+          "note": "Evaluating every remaining factor at the ground-state basis vector maps the bosonic W monomial exactly to the three-qubit W vector."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectBoson_mem",
+          "statement": "theorem projectBoson_mem : ∀ {k n : ℕ} (hn : 2 ≤ n) {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.BosonTensor (3 + k) n},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.bosonCone (3 + k) n →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.projectBoson hn) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.separableCone",
+          "note": "The boson-to-three-qubit projection maps every scaled Veronese generator into the separable cone."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectFermionStep_embedFermionStep",
+          "statement": "theorem projectFermionStep_embedFermionStep : ∀ (k : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor 3 6),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.projectFermionStep k)\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.embedFermionStep k) ψ) =\n    ψ",
+          "note": "Iterated contraction from wedge^(3+k) C^(6+k) to wedge^3 C^6 is left inverse to iterated embedding."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectFermionStep_mem",
+          "statement": "theorem projectFermionStep_mem : ∀ (k : ℕ) {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor (3 + k) (6 + k)},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone (3 + k) (6 + k) →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.projectFermionStep k) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 3 6",
+          "note": "Iterated contraction from wedge^(3+k) C^(6+k) to wedge^3 C^6 preserves the affine Plucker cone."
+        },
+        {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank",
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.rankAtMost_zero_iff",
           "statement": "theorem rankAtMost_zero_iff : ∀ {V : Type v} [inst : AddCommMonoid V] (X : Set V) (ψ : V),\n  QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost X 0 ψ ↔ ψ = 0",
           "note": "The zero-term rank locus contains exactly the zero vector, separating the projective-state boundary."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.smul_wedgeProd_eq_wedgeProd",
+          "statement": "theorem smul_wedgeProd_eq_wedgeProd : ∀ {L n : ℕ} (c : ℂ) (v : Fin (L + 1) → Fin n → ℂ),\n  c • QatlibQuantumMeasurement.Papers.EntSecant13.wedgeProd v =\n    QatlibQuantumMeasurement.Papers.EntSecant13.wedgeProd (Function.update v 0 (c • v 0))",
+          "note": "For at least one fermion, any scalar multiple of an exterior product is an exterior product with scaled first factor."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.BosonicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tendsto_bosonApprox",
+          "statement": "theorem tendsto_bosonApprox : ∀ {k n : ℕ} (hn : 2 ≤ n),\n  Filter.Tendsto (QatlibQuantumMeasurement.Papers.EntSecant13.bosonApprox hn) (nhdsWithin 0 {0}ᶜ)\n    (nhds (QatlibQuantumMeasurement.Papers.EntSecant13.bosonW hn))",
+          "note": "Newton quotients of equal-factor powers converge to the bosonic W monomial punctured at zero."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.tendsto_fermionApprox",
+          "statement": "theorem tendsto_fermionApprox : Filter.Tendsto QatlibQuantumMeasurement.Papers.EntSecant13.fermionApprox (nhdsWithin 0 {0}ᶜ)\n  (nhds QatlibQuantumMeasurement.Papers.EntSecant13.fermionW)",
+          "note": "The explicit Newton quotients converge to phi on the punctured neighborhood of zero."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WState",
@@ -228,6 +390,18 @@
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.wState_rank_three",
           "statement": "theorem wState_rank_three : QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost QatlibQuantumMeasurement.Papers.EntSecant13.separableCone 3\n    QatlibQuantumMeasurement.Papers.EntSecant13.wState ∧\n  ¬QatlibQuantumMeasurement.Papers.EntSecant13.RankAtMost QatlibQuantumMeasurement.Papers.EntSecant13.separableCone 2\n      QatlibQuantumMeasurement.Papers.EntSecant13.wState",
           "note": "Exact W secant rank three: a three-term decomposition and exclusion of every two-term decomposition."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.wedgeProd_alternating",
+          "statement": "theorem wedgeProd_alternating : ∀ {L n : ℕ} (v : Fin L → Fin n → ℂ),\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor\n    (QatlibQuantumMeasurement.Papers.EntSecant13.wedgeProd v)",
+          "note": "Every exterior product defined as a Slater determinant is an alternating tensor."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.zero_mem_fermionCone",
+          "statement": "theorem zero_mem_fermionCone : ∀ (L n : ℕ), 0 ∈ QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L n",
+          "note": "Zero belongs to every affine Plucker cone."
         }
       ]
     },
@@ -236,39 +410,9 @@
       "locator": "PDF pp. 12–13, Section 7.1.1 and Lemma 7.3",
       "statement": "For a tensor-product subsystem of distinguishable particles, a symmetric-power subsystem of bosons, or an exterior-power subsystem of fermions, a state in the subsystem has the same rank relative to the ambient coherent-state variety as relative to the subsystem coherent-state variety.",
       "status": "open",
-      "gap": "The arbitrary-local-dimension Segre embedding/projection is proved. The Veronese and Plücker instances remain open.",
+      "gap": "Arbitrary-local-dimension Segre and coordinate-subspace Plucker embeddings/projections are proved. General subspace Segre, Veronese and Plucker instances of Lemma 7.3 remain open.",
       "lean": [],
       "partial_evidence": [
-        {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.embedW_mem",
-          "statement": "theorem embedW_mem : ∀ {k : ℕ} {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.QubitTensor3},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.separableCone →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.embedW k) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitCone k",
-          "note": "The W-subspace embedding preserves decomposable tensors."
-        },
-        {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.embedW_product3",
-          "statement": "theorem embedW_product3 : ∀ (k : ℕ) (a b c : Fin 2 → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.embedW k) (QatlibQuantumMeasurement.Papers.EntSecant13.product3 a b c) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitProduct\n      (Fin.append ![a, b, c] fun x => QatlibQuantumMeasurement.Papers.EntSecant13.basisVector 0)",
-          "note": "Embedding a three-factor product creates a multi-qubit product whose remaining factors are zero-index basis vectors."
-        },
-        {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectW_embedW",
-          "statement": "theorem projectW_embedW : ∀ {k : ℕ} (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.QubitTensor3),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.projectW k) ((QatlibQuantumMeasurement.Papers.EntSecant13.embedW k) ψ) =\n    ψ",
-          "note": "Projection to the first three qubits is left inverse to the W-subspace embedding."
-        },
-        {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectW_mem",
-          "statement": "theorem projectW_mem : ∀ {k : ℕ} {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.MultiQubitTensor k},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitCone k →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.projectW k) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.separableCone",
-          "note": "Projection to the first three qubits preserves decomposable tensors."
-        },
-        {
-          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
-          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectW_multiQubitProduct",
-          "statement": "theorem projectW_multiQubitProduct : ∀ {k : ℕ} (a : Fin (3 + k) → Fin 2 → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.projectW k)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitProduct a) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.product3 ((∏ r, a (Fin.natAdd 3 r) 0) • a (Fin.castAdd k 0))\n      (a (Fin.castAdd k 1)) (a (Fin.castAdd k 2))",
-          "note": "Projection to the first three qubits maps every multi-qubit product to a three-factor product with an explicit scalar from the remaining factors."
-        },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WGeneralTransport",
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.embedDims_mem",
@@ -280,6 +424,30 @@
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.embedDims_multiQubitProduct",
           "statement": "theorem embedDims_multiQubitProduct : ∀ {k : ℕ} {n : Fin (3 + k) → ℕ} (a : Fin (3 + k) → Fin 2 → ℂ),\n  QatlibQuantumMeasurement.Papers.EntSecant13.embedDims\n      (QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitProduct a) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.generalProduct fun j =>\n      QatlibQuantumMeasurement.Papers.EntSecant13.liftQubit (a j)",
           "note": "A product of qubit vectors lifts to the product of their arbitrary-dimension extensions, with zero amplitude outside the first two levels."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.embedFermionDims_mem",
+          "statement": "theorem embedFermionDims_mem : ∀ {L m n : ℕ} (hmn : m ≤ n) {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L m},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L m →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.embedFermionDims hmn) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L n",
+          "note": "Coordinate-subspace embedding preserves the affine Plucker cone."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.embedFermionDims_wedgeProd",
+          "statement": "theorem embedFermionDims_wedgeProd : ∀ {L m n : ℕ} (hmn : m ≤ n) (v : Fin L → Fin m → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.embedFermionDims hmn)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.wedgeProd v) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.wedgeProd fun j =>\n      QatlibQuantumMeasurement.Papers.EntSecant13.liftDim (v j)",
+          "note": "Dimension embedding sends a decomposable L-form to the exterior product of zero-padded single-particle vectors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.embedW_mem",
+          "statement": "theorem embedW_mem : ∀ {k : ℕ} {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.QubitTensor3},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.separableCone →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.embedW k) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitCone k",
+          "note": "The W-subspace embedding preserves decomposable tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.embedW_product3",
+          "statement": "theorem embedW_product3 : ∀ (k : ℕ) (a b c : Fin 2 → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.embedW k) (QatlibQuantumMeasurement.Papers.EntSecant13.product3 a b c) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitProduct\n      (Fin.append ![a, b, c] fun x => QatlibQuantumMeasurement.Papers.EntSecant13.basisVector 0)",
+          "note": "Embedding a three-factor product creates a multi-qubit product whose remaining factors are zero-index basis vectors."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WGeneralTransport",
@@ -298,6 +466,42 @@
           "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectDims_mem",
           "statement": "theorem projectDims_mem : ∀ {k : ℕ} {n : Fin (3 + k) → ℕ} (hn : ∀ (j : Fin (3 + k)), 2 ≤ n j)\n  {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.GeneralTensor n},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.generalCone n →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.projectDims hn) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitCone k",
           "note": "Projection to the first two levels in every factor preserves decomposable tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectFermionDims_embedFermionDims",
+          "statement": "theorem projectFermionDims_embedFermionDims : ∀ {L m n : ℕ} (hmn : m ≤ n) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L m),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.projectFermionDims hmn)\n      ((QatlibQuantumMeasurement.Papers.EntSecant13.embedFermionDims hmn) ψ) =\n    ψ",
+          "note": "Dimension projection is left inverse to the fermionic coordinate-subspace embedding."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectFermionDims_mem",
+          "statement": "theorem projectFermionDims_mem : ∀ {L m n : ℕ} (hmn : m ≤ n) {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor L n},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L n →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.projectFermionDims hmn) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone L m",
+          "note": "Coordinate-subspace projection preserves the affine Plucker cone."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectFermionDims_wedgeProd",
+          "statement": "theorem projectFermionDims_wedgeProd : ∀ {L m n : ℕ} (hmn : m ≤ n) (v : Fin L → Fin n → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.projectFermionDims hmn)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.wedgeProd v) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.wedgeProd fun j z => v j (Fin.castLE hmn z)",
+          "note": "Dimension projection sends a decomposable L-form to the exterior product of restricted single-particle vectors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectW_embedW",
+          "statement": "theorem projectW_embedW : ∀ {k : ℕ} (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.QubitTensor3),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.projectW k) ((QatlibQuantumMeasurement.Papers.EntSecant13.embedW k) ψ) =\n    ψ",
+          "note": "Projection to the first three qubits is left inverse to the W-subspace embedding."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectW_mem",
+          "statement": "theorem projectW_mem : ∀ {k : ℕ} {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.MultiQubitTensor k},\n  ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitCone k →\n    (QatlibQuantumMeasurement.Papers.EntSecant13.projectW k) ψ ∈\n      QatlibQuantumMeasurement.Papers.EntSecant13.separableCone",
+          "note": "Projection to the first three qubits preserves decomposable tensors."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.WTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.projectW_multiQubitProduct",
+          "statement": "theorem projectW_multiQubitProduct : ∀ {k : ℕ} (a : Fin (3 + k) → Fin 2 → ℂ),\n  (QatlibQuantumMeasurement.Papers.EntSecant13.projectW k)\n      (QatlibQuantumMeasurement.Papers.EntSecant13.multiQubitProduct a) =\n    QatlibQuantumMeasurement.Papers.EntSecant13.product3 ((∏ r, a (Fin.natAdd 3 r) 0) • a (Fin.castAdd k 0))\n      (a (Fin.castAdd k 1)) (a (Fin.castAdd k 2))",
+          "note": "Projection to the first three qubits maps every multi-qubit product to a three-factor product with an explicit scalar from the remaining factors."
         },
         {
           "module": "QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank",
@@ -356,10 +560,52 @@
           "note": "The repeated-|001⟩ expression has an explicit two-term product decomposition."
         }
       ]
+    },
+    {
+      "id": "s002",
+      "note": "Every alternating (m+1)-tensor in ℂ^(m+2) is a single decomposable Plücker generator (rank at most one), so no alternating state in Λ^(m+1) ℂ^(m+2) is exceptional at any border rank. In particular, L = 5, n = 6 satisfies every printed hypothesis of Theorem 7.2(iii) and Remark 7.1 (L ≥ 3, n ≥ 6, n − L ≤ 3) while admitting no exceptional states, confirming counterexample e002. Under the repaired condition n − L ≥ 3 used in the proof (dim U = L + 3 ≤ n), the transported fermionic W state is exceptional at border rank two.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+        "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.erratum_e002_theorem72_fermion_n_sub_L_le_3_counterexample",
+        "statement": "theorem erratum_e002_theorem72_fermion_n_sub_L_le_3_counterexample : (3 ≤ 5 ∧ 6 ≤ 6 ∧ 6 - 5 ≤ 3) ∧\n  ∀ (r : ℕ) (ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor 5 6),\n    QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ →\n      ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n          (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone 5 6) r ψ",
+        "note": "Confirmed counterexample to the printed n - L <= 3 condition in Theorem 7.2(iii) and Remark 7.1: at L = 5, n = 6, no alternating state is exceptional at any border rank."
+      },
+      "additional_lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.alternating_codimOne_mem_fermionCone",
+          "statement": "theorem alternating_codimOne_mem_fermionCone : ∀ {m : ℕ} {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor (m + 1) (m + 2)},\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ →\n    ψ ∈ QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone (m + 1) (m + 2)",
+          "note": "Every alternating (m+1)-tensor in C^(m+2) is a single decomposable Plucker generator."
+        },
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicTransport",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.alternating_codimOne_not_exceptional",
+          "statement": "theorem alternating_codimOne_not_exceptional : ∀ {m r : ℕ} {ψ : QatlibQuantumMeasurement.Papers.EntSecant13.FermionTensor (m + 1) (m + 2)},\n  QatlibQuantumMeasurement.Papers.EntSecant13.IsAlternatingTensor ψ →\n    ¬QatlibQuantumMeasurement.Papers.EntSecant13.ExceptionalAt\n        (QatlibQuantumMeasurement.Papers.EntSecant13.fermionCone (m + 1) (m + 2)) r ψ",
+          "note": "No alternating (m+1)-tensor in C^(m+2) is exceptional at any border rank."
+        }
+      ]
+    },
+    {
+      "id": "s003",
+      "note": "In Section 7.1.4 (PDF p. 14), the displayed matrix g₀ = (1/√8) M satisfies g₀ᵀ g₀ = (1/4) I ≠ I (not unitary / not in SU(6)) and the displayed A(a) with prefactor 1/8 satisfies A(1) = (1/4) I ≠ I (not a one-parameter subgroup). Even after replacing these prefactors with 1/√2 and 1/2, the orbit vector A₁(a) g₀⁻¹(v₁ ∧ v₂ ∧ v₃ + v₄ ∧ v₅ ∧ v₆) equals (2/√2)(a⁻³ v₄ ∧ v₅ ∧ v₆ − a φ) / √2, whose projective limit as a → 0 is the rank-one state g₀[v₄ ∧ v₅ ∧ v₆] rather than g₀[φ]; g₀[φ] is obtained as a → ∞.",
+      "lean": {
+        "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+        "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.sec714_printed_normalization_defect",
+        "statement": "theorem sec714_printed_normalization_defect : QatlibQuantumMeasurement.Papers.EntSecant13.sec714PrintedG0.transpose *\n      QatlibQuantumMeasurement.Papers.EntSecant13.sec714PrintedG0 =\n    4⁻¹ • 1 ∧\n  QatlibQuantumMeasurement.Papers.EntSecant13.sec714PrintedA 1 = 4⁻¹ • 1 ∧\n    QatlibQuantumMeasurement.Papers.EntSecant13.sec714G0Int.transpose *\n        QatlibQuantumMeasurement.Papers.EntSecant13.sec714G0Int =\n      2 • 1",
+        "note": "Section 7.1.4 prints g0 with 1/sqrt(8) and A(a) with 1/8, giving g0^T g0 = (1/4)I and A(1) = (1/4)I instead of unitary 1/sqrt(2) and subgroup 1/2."
+      },
+      "additional_lean": [
+        {
+          "module": "QatlibQuantumMeasurement.Papers.EntSecant13.FermionicW",
+          "fqn": "QatlibQuantumMeasurement.Papers.EntSecant13.sec714_orbitVector_exact",
+          "statement": "theorem sec714_orbitVector_exact : ∀ {a : ℂ},\n  a ≠ 0 →\n    QatlibQuantumMeasurement.Papers.EntSecant13.sec714OrbitVector a =\n      (2 * a⁻¹ ^ 3) • QatlibQuantumMeasurement.Papers.EntSecant13.fermionBasis3 3 4 5 -\n        (2 * a) • QatlibQuantumMeasurement.Papers.EntSecant13.fermionW",
+          "note": "Even with corrected prefactors 1/sqrt(2) and 1/2, A1(a) g0^-1 (v1^v2^v3 + v4^v5^v6) = 2 a^-3 (v4^v5^v6) - 2 a phi, so the a -> 0 projective limit is the rank-1 state v4^v5^v6 rather than phi."
+        }
+      ]
     }
   ],
   "validation": {
     "status": "passed",
-    "evidence": "Lean dcfd563ba370f238f82c82427f28e8b87516e939: 5224-job root build, lint 637 modules, axiom audit 638 modules / 21927 declarations. C01-Batch11-EntSecant13-c003-bosonic and c004-bosonic passed against 51 compiled public declarations and the fixed PDF; previous independent evidence retained."
+    "evidence": "Lean e3e80afa9f3c17ad08e7322a7e6a2b27e91f2abf: 5227-job root build, lint 639 modules, axiom audit 640 modules / 22087 declarations. C01-Batch11-EntSecant13-c003-fermionic, c004-fermionic, e002 and e003 passed against 90 compiled public declarations and the fixed PDF; previous independent evidence retained."
   }
 }
