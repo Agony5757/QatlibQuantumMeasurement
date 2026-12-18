@@ -27,6 +27,7 @@ public import QatlibQuantumMeasurement.Papers.AdaptiveDim20.PairFisher
 public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.AdaptiveInfidelity
 public import QatlibQuantumMeasurement.Papers.AdaptiveQubit13.BinomialVariance
 public import QatlibQuantumMeasurement.Papers.AdjointMLE15.BackwardFilter
+public import QatlibQuantumMeasurement.Papers.AmpPhaseMM96.MultimodeAmpPhase
 public import QatlibQuantumMeasurement.Papers.AmplifiedPos18.MeasuredVariance
 public import QatlibQuantumMeasurement.Papers.AmplifiedPos18.ParametricGain
 public import QatlibQuantumMeasurement.Papers.ApproxRecov17.ApproximateRecovery
@@ -78,6 +79,7 @@ public import QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruct
 public import QatlibQuantumMeasurement.Papers.CookProj13.BlochFilter
 public import QatlibQuantumMeasurement.Papers.CookProj13.ProductInnovation
 public import QatlibQuantumMeasurement.Papers.CouplingQST20.ProductSettings
+public import QatlibQuantumMeasurement.Papers.CovariantML04.CovariantMaxLik
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.EnergyCertificate
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.FidelityWitness
 public import QatlibQuantumMeasurement.Papers.CramerMPS10.LocalWitness
@@ -306,6 +308,7 @@ public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TotalRisk
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.TraceDeriv
 public import QatlibQuantumMeasurement.Papers.LocalSICTomo24.WeightedFisher
 public import QatlibQuantumMeasurement.Papers.LowRankAlg26.LocalSubspace
+public import QatlibQuantumMeasurement.Papers.LvovskyMLE03.IterativeHomodyneMLE
 public import QatlibQuantumMeasurement.Papers.MSEAdaptPure20.AdaptiveMeanSquareError
 public import QatlibQuantumMeasurement.Papers.MarginalFix22.Imposition
 public import QatlibQuantumMeasurement.Papers.MaxEntVar13.EigenbasisVQT
