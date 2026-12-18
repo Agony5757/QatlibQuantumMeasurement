@@ -237,6 +237,7 @@ public import QatlibQuantumMeasurement.Papers.Li23.Purification
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Coordinates
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.Gram
 public import QatlibQuantumMeasurement.Papers.LinRegTomog13.LeastSquares
+public import QatlibQuantumMeasurement.Papers.LinRegTomog13.RegressionRisk
 public import QatlibQuantumMeasurement.Papers.LinearPhoton18.TwoModePhases
 public import QatlibQuantumMeasurement.Papers.LinearPhoton18.VacuumInterferometer
 public import QatlibQuantumMeasurement.Papers.Ling08.CountLikelihood
@@ -494,6 +495,7 @@ public import QatlibQuantumMeasurement.Papers.RankModel12.RankModelSelection
 public import QatlibQuantumMeasurement.Papers.ReadoutModel20.ParityTail.SampleConcentration
 public import QatlibQuantumMeasurement.Papers.ReapedQST22.ExactReadout
 public import QatlibQuantumMeasurement.Papers.ReducedTomo16.MarginalAmbiguity
+public import QatlibQuantumMeasurement.Papers.Rehacek13.MubFisherAnalysis
 public import QatlibQuantumMeasurement.Papers.Rehacek13.SimplexInverse
 public import QatlibQuantumMeasurement.Papers.RehacekInv01.MUBInvariance
 public import QatlibQuantumMeasurement.Papers.RehacekMin04.TetrahedralPOVM
@@ -513,6 +515,7 @@ public import QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography
 public import QatlibQuantumMeasurement.Papers.SchattenConv07.NonCommAndRates
 public import QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates
 public import QatlibQuantumMeasurement.Papers.Schwemmer13.OverlapBias
+public import QatlibQuantumMeasurement.Papers.Schwemmer13.PhysicalBiasAndConfidence
 public import QatlibQuantumMeasurement.Papers.SelEffQST25.EntryClasses
 public import QatlibQuantumMeasurement.Papers.SelectQST19.SelectiveTomography
 public import QatlibQuantumMeasurement.Papers.SelectiveQST12.SelectiveCircuitAnd2Design
