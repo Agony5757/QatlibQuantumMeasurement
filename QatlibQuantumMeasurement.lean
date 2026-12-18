@@ -166,6 +166,7 @@ public import QatlibQuantumMeasurement.Papers.FinitePureEst05.FiniteQuadrature
 public import QatlibQuantumMeasurement.Papers.FirstOrder10.FirstOrderAsymptotic
 public import QatlibQuantumMeasurement.Papers.FirstOrder10.LocalUnbiasedBounds
 public import QatlibQuantumMeasurement.Papers.FiveBases16.FiveBases
+public import QatlibQuantumMeasurement.Papers.FiveBases16.PolynomialInterpolation
 public import QatlibQuantumMeasurement.Papers.FiveBasesPure14.PureStateBases
 public import QatlibQuantumMeasurement.Papers.FourDMin3P19.BandedTomography
 public import QatlibQuantumMeasurement.Papers.FourierPure20.FourierTomography
@@ -173,6 +174,7 @@ public import QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity
 public import QatlibQuantumMeasurement.Papers.FrameLip21.SecantSpectrum
 public import QatlibQuantumMeasurement.Papers.FreeFermion24.FreeFermionBounds
 public import QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction
+public import QatlibQuantumMeasurement.Papers.Fujiwara16.InformationGeometry
 public import QatlibQuantumMeasurement.Papers.Fujiwara16.Logit
 public import QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals
 public import QatlibQuantumMeasurement.Papers.GHZUnique25.RankReduction
@@ -587,6 +589,7 @@ public import QatlibQuantumMeasurement.Papers.StreamTomog24.RankMoment
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.SchurProbabilities
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.TraceAccuracy
 public import QatlibQuantumMeasurement.Papers.StreamTomog24.YoungLabels
+public import QatlibQuantumMeasurement.Papers.StrictBound16.StrictCompleteness
 public import QatlibQuantumMeasurement.Papers.StrictBound16.StrictKernel
 public import QatlibQuantumMeasurement.Papers.StructShadow25.StructuredShadows
 public import QatlibQuantumMeasurement.Papers.Su11CatStats23.Interferometer
