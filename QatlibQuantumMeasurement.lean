@@ -74,6 +74,7 @@ public import QatlibQuantumMeasurement.Papers.ConfRegion23.BernsteinRadius
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.Estimator
 public import QatlibQuantumMeasurement.Papers.ConfRegion23.ProjectedResidual
 public import QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualEntropy
+public import QatlibQuantumMeasurement.Papers.ContextEnt12.ContextualReconstruction
 public import QatlibQuantumMeasurement.Papers.CookProj13.BlochFilter
 public import QatlibQuantumMeasurement.Papers.CookProj13.ProductInnovation
 public import QatlibQuantumMeasurement.Papers.CouplingQST20.ProductSettings
@@ -210,6 +211,7 @@ public import QatlibQuantumMeasurement.Papers.HolevoQubit15.HolevoBound
 public import QatlibQuantumMeasurement.Papers.HomRecursion21.PatternScaling
 public import QatlibQuantumMeasurement.Papers.IncompLowRank15.PauliSettingKernel
 public import QatlibQuantumMeasurement.Papers.IncompVerif12.IncompleteVerification
+public import QatlibQuantumMeasurement.Papers.IncompVerif12.MlmeVerification
 public import QatlibQuantumMeasurement.Papers.InlinePhoton18.CouplerCounts
 public import QatlibQuantumMeasurement.Papers.InlinePhoton18.DetectorBound
 public import QatlibQuantumMeasurement.Papers.InlinePhoton18.FourDetectorLayout
@@ -504,6 +506,7 @@ public import QatlibQuantumMeasurement.Papers.RuleOfThree20.RuleOfThreeRisk
 public import QatlibQuantumMeasurement.Papers.SDistRecon09.SDistReconstruction
 public import QatlibQuantumMeasurement.Papers.Saini25.Tangent
 public import QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal
+public import QatlibQuantumMeasurement.Papers.ScalableQST12.MpoReconstruction
 public import QatlibQuantumMeasurement.Papers.ScalableQST12.ScalableTomography
 public import QatlibQuantumMeasurement.Papers.SchattenConv07.NonCommAndRates
 public import QatlibQuantumMeasurement.Papers.SchattenConv07.SchattenRates
