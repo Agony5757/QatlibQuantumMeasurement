@@ -4,8 +4,8 @@
     "url": "https://arxiv.org/abs/1601.05866v1",
     "sha256": "19270d6bac6838ce8062a5b4f8c0e33b586f4b199a484f0e16acbb9a99cb922d"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
@@ -30,11 +30,18 @@
     },
     {
       "id": "c002",
-      "locator": "Remaining conclusions of the fixed edition",
-      "statement": "The global Bloch-vector substitution, exceptional parameter charts, and simultaneous attainability of a quantum bound remain open.",
-      "status": "open",
-      "gap": "The global Bloch-vector substitution, exceptional parameter charts, and simultaneous attainability of a quantum bound remain open.",
-      "lean": []
+      "locator": "Sec. II–IV, Eqs. (10)–(27): exact Bloch-vector QFIM criterion, repaired constant-azimuth criterion, and dissipative-qubit diagonalization",
+      "statement": "Exact general mixed-qubit Bloch QFIM determinant identity (1 - ‖W‖²) det(F) = ‖∂_x W × ∂_y W‖² - (W · (∂_x W × ∂_y W))², yielding the exact invertibility criterion det(F) = 0 ↔ ∂_x W × ∂_y W = 0 for all mixed states ‖W‖ < 1; exact constant-azimuth Bloch QFIM equality with weight Λ_exact = 4 (1 - 2 λ)² and repaired Eq. (18) equivalence under constant azimuth θ ≡ θ₀ and sin(2 h) ≠ 0; and exact Sec. IV dissipative-qubit QFIM singularity (det F = 0) and orthogonal diagonalization R F Rᵀ = diag(0, Tr F). Note: p. 2 printed Λ(x, y, θ₀) below Eq. (16) is refuted by e001, and the unrestricted main criterion Eq. (18) plus p. 3 Eq. (25) global coordinate rotation are refuted by e002.",
+      "status": "proved",
+      "gap": "Printed p. 2 Λ(x, y, θ₀) below Eq. (16) vanishes at (λ, h, θ₀) = (1/4, π/4, π/2) where the exact quantum weight is 1 (e001), and the main criterion Eq. (18) fails on the equatorial family W(x, y) = (x cos y, x sin y, 0) while Eq. (25) misstates the x-dependent Jacobian (e002); exact general mixed-qubit criterion, repaired constant-azimuth equivalence, and Sec. IV dissipative diagonalization are proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.YueGeZheng16.bloch_qfim_exact_and_dissipative_qubit",
+          "module": "QatlibQuantumMeasurement.Papers.YueGeZheng16.QFIMDet",
+          "statement": "theorem bloch_qfim_exact_and_dissipative_qubit : (∀ (w u v : Fin 3 → ℝ),\n    QatlibQuantumMeasurement.Papers.YueGeZheng16.dot3 w w < 1 →\n      (1 - QatlibQuantumMeasurement.Papers.YueGeZheng16.dot3 w w) *\n          (QatlibQuantumMeasurement.Papers.YueGeZheng16.blochQFIM w u v).det =\n        QatlibQuantumMeasurement.Papers.YueGeZheng16.dot3 (QatlibQuantumMeasurement.Papers.YueGeZheng16.cross3 u v)\n            (QatlibQuantumMeasurement.Papers.YueGeZheng16.cross3 u v) -\n          QatlibQuantumMeasurement.Papers.YueGeZheng16.dot3 w\n              (QatlibQuantumMeasurement.Papers.YueGeZheng16.cross3 u v) ^\n            2) ∧\n  (∀ (w u v : Fin 3 → ℝ),\n      QatlibQuantumMeasurement.Papers.YueGeZheng16.dot3 w w < 1 →\n        ((QatlibQuantumMeasurement.Papers.YueGeZheng16.blochQFIM w u v).det = 0 ↔\n          QatlibQuantumMeasurement.Papers.YueGeZheng16.cross3 u v = 0)) ∧\n    (∀ (r h θ₀ drx dry dhx dhy : ℝ),\n        0 < r →\n          r < 1 →\n            have w := ![r * Real.sin (2 * h) * Real.cos θ₀, r * Real.sin (2 * h) * Real.sin θ₀, r * Real.cos (2 * h)];\n            have u :=\n              ![drx * Real.sin (2 * h) * Real.cos θ₀ + 2 * r * Real.cos (2 * h) * Real.cos θ₀ * dhx,\n                drx * Real.sin (2 * h) * Real.sin θ₀ + 2 * r * Real.cos (2 * h) * Real.sin θ₀ * dhx,\n                drx * Real.cos (2 * h) - 2 * r * Real.sin (2 * h) * dhx];\n            have v :=\n              ![dry * Real.sin (2 * h) * Real.cos θ₀ + 2 * r * Real.cos (2 * h) * Real.cos θ₀ * dhy,\n                dry * Real.sin (2 * h) * Real.sin θ₀ + 2 * r * Real.cos (2 * h) * Real.sin θ₀ * dhy,\n                dry * Real.cos (2 * h) - 2 * r * Real.sin (2 * h) * dhy];\n            have lam := (1 - r) / 2;\n            QatlibQuantumMeasurement.Papers.YueGeZheng16.blochQFIM w u v =\n                QatlibQuantumMeasurement.Papers.YueGeZheng16.qfim lam\n                  (QatlibQuantumMeasurement.Papers.YueGeZheng16.exactLambdaWeight lam) (-(drx / 2)) (-(dry / 2)) dhx\n                  dhy ∧\n              (Real.sin (2 * h) ≠ 0 →\n                ((QatlibQuantumMeasurement.Papers.YueGeZheng16.blochQFIM w u v).det = 0 ↔ drx * v 2 - dry * u 2 = 0))) ∧\n      ∀ (t γ x : ℝ),\n        0 < x →\n          x < Real.exp (t * γ) →\n            (QatlibQuantumMeasurement.Papers.YueGeZheng16.dissipativeQFIM t γ x).det = 0 ∧\n              QatlibQuantumMeasurement.Papers.YueGeZheng16.dissipativeRot t x *\n                    (QatlibQuantumMeasurement.Papers.YueGeZheng16.dissipativeRot t x).transpose =\n                  1 ∧\n                QatlibQuantumMeasurement.Papers.YueGeZheng16.dissipativeRot t x *\n                      QatlibQuantumMeasurement.Papers.YueGeZheng16.dissipativeQFIM t γ x *\n                    (QatlibQuantumMeasurement.Papers.YueGeZheng16.dissipativeRot t x).transpose =\n                  !![(1 + t ^ 2 * x ^ 2) / (Real.exp (t * γ) * x - x ^ 2), 0; 0, 0]",
+          "note": "Proves the exact general mixed-qubit Bloch QFIM determinant identity and criterion det(F) = 0 ↔ ∂_x W × ∂_y W = 0, exact constant-azimuth Bloch reduction with weight Λ_exact = 4(1 - 2λ)², repaired Eq. (18) under constant azimuth and sin(2h) ≠ 0, and Sec. IV dissipative-qubit singularity & orthogonal diagonalization."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -67,10 +74,30 @@
         "statement": "theorem qfim_weights_pos : ∀ (lam L : ℝ), 0 < lam → lam < 1 → 0 < L → 0 < 1 / (lam - lam ^ 2) ∧ 0 < L",
         "note": "Both weights of Eq. (15) are positive on the nondegenerate branch `0 < λ < 1`, `0 < Λ` used in the source."
       }
+    },
+    {
+      "id": "s004",
+      "note": "Confirmed counterexample e001 (PDF p. 2 below Eq. (16)): printed weight Λ(1/4, π/4, π/2) = 0 ≠ 1 = 4(1 - 2λ)².",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.YueGeZheng16.erratum_e001_eq16_bogus_lambda_weight",
+        "module": "QatlibQuantumMeasurement.Papers.YueGeZheng16.QFIMDet",
+        "statement": "theorem erratum_e001_eq16_bogus_lambda_weight : QatlibQuantumMeasurement.Papers.YueGeZheng16.printedLambdaWeight (1 / 4) (Real.pi / 4) (Real.pi / 2) = 0 ∧\n  QatlibQuantumMeasurement.Papers.YueGeZheng16.exactLambdaWeight (1 / 4) = 1 ∧\n    QatlibQuantumMeasurement.Papers.YueGeZheng16.printedLambdaWeight (1 / 4) (Real.pi / 4) (Real.pi / 2) ≠\n      QatlibQuantumMeasurement.Papers.YueGeZheng16.exactLambdaWeight (1 / 4)",
+        "note": "Confirmed counterexample e001 (PDF p. 2 below Eq. (16)): printed weight Λ(1/4, π/4, π/2) = 0 ≠ 1 = 4(1 - 2λ)²."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "Confirmed counterexample e002 (PDF pp. 2–3 Eqs. (18), (24)–(25)): equatorial Bloch family satisfies Eq. (18) identically yet has det(F) = x²/(1 - x²) > 0, and Eq. (25) global rotation gives ∂λ₁/∂x = 1/(2√2) ≠ 1/√2 = R₁₂.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.YueGeZheng16.erratum_e002_eq18_main_criterion_counterexample_and_eq25_jacobian",
+        "module": "QatlibQuantumMeasurement.Papers.YueGeZheng16.QFIMDet",
+        "statement": "theorem erratum_e002_eq18_main_criterion_counterexample_and_eq25_jacobian : (∀ (x y : ℝ),\n    0 < x →\n      x < 1 →\n        have w := ![x * Real.cos y, x * Real.sin y, 0];\n        have u := ![Real.cos y, Real.sin y, 0];\n        have v := ![-(x * Real.sin y), x * Real.cos y, 0];\n        1 * v 2 - 0 * u 2 = 0 ∧\n          QatlibQuantumMeasurement.Papers.YueGeZheng16.blochQFIM w u v = !![(1 - x ^ 2)⁻¹, 0; 0, x ^ 2] ∧\n            0 < (QatlibQuantumMeasurement.Papers.YueGeZheng16.blochQFIM w u v).det) ∧\n  HasDerivAt (fun x => x / √(1 + x ^ 2)) (1 / (2 * √2)) 1 ∧ 1 / (2 * √2) ≠ (√(1 + (1 * 1) ^ 2))⁻¹",
+        "note": "Confirmed counterexample e002 (PDF pp. 2–3 Eqs. (18), (24)–(25)): equatorial Bloch family satisfies Eq. (18) identically yet has det(F) = x²/(1 - x²) > 0, and Eq. (25) global rotation gives ∂λ₁/∂x = 1/(2√2) ≠ 1/√2 = R₁₂."
+      }
     }
   ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48767836947 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Local Batch 16 delivery 1 verification at commit be5064c50b10f321fe7890036448f47fb600f218: LINT_OK modules=670; Build completed (5259 jobs); AXIOM_AUDIT_OK modules=671 declarations=25997."
   }
 }

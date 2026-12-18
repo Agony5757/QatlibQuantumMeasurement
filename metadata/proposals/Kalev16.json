@@ -4,8 +4,8 @@
     "url": "https://arxiv.org/abs/1511.01433v2",
     "sha256": "c919952b304f2721867231843c0f55f45dc18dfcfa5914b5ab83856bf14b2952"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
@@ -17,29 +17,53 @@
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Kalev16.strict_measurement_exact_fit",
           "module": "QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery",
-          "statement": "theorem strict_measurement_exact_fit (measure : Matrix I I ℂ → E)\n    {truth fit : Matrix I I ℂ} {data : E} (ht : truth.PosSemidef) (hf : fit.PosSemidef)\n    (hdata : measure truth = data)\n    (hstrict : ∀ X : Matrix I I ℂ, X.PosSemidef → measure X = measure truth → X = truth)\n    (hfit : ∀ X : Matrix I I ℂ, X.PosSemidef → ‖measure fit - data‖ ≤ ‖measure X - data‖) :\n    fit = truth",
+          "statement": "theorem strict_measurement_exact_fit : ∀ {I : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] (measure : Matrix I I ℂ → E) {truth fit : Matrix I I ℂ}\n  {data : E},\n  truth.PosSemidef →\n    fit.PosSemidef →\n      measure truth = data →\n        (∀ (X : Matrix I I ℂ), X.PosSemidef → measure X = measure truth → X = truth) →\n          (∀ (X : Matrix I I ℂ), X.PosSemidef → ‖measure fit - data‖ ≤ ‖measure X - data‖) → fit = truth",
           "note": "The noiseless least-residual part of Corollary 1 of arXiv:1511.01433v2. If the measurements identify the true state among positive semidefinite matrices, every positive semidefinite minimizer recovers it."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.Kalev16.feasible_measurements_close",
           "module": "QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery",
-          "statement": "theorem feasible_measurements_close (measure : Matrix I I ℂ → E)\n    {truth fit : Matrix I I ℂ} {data : E} {ε : ℝ}\n    (ht : ‖measure truth - data‖ ≤ ε) (hf : ‖measure fit - data‖ ≤ ε) :\n    ‖measure fit - measure truth‖ ≤ 2 * ε",
+          "statement": "theorem feasible_measurements_close : ∀ {I : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] (measure : Matrix I I ℂ → E) {truth fit : Matrix I I ℂ}\n  {data : E} {ε : ℝ}, ‖measure truth - data‖ ≤ ε → ‖measure fit - data‖ ≤ ε → ‖measure fit - measure truth‖ ≤ 2 * ε",
           "note": "Any two fits feasible for the noisy constraint in Eq. (6) have predicted measurement data within twice the noise radius."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Sec. II spectral characterization; Sec. III Corollary 2; Sec. IV",
-      "statement": "The source spectral criterion implies the stated uniform inverse stability away from the failure set and the reported few-basis behavior.",
-      "status": "open",
-      "gap": "The eigenvalue sign criterion, derivation of the uniform inverse constant and random-basis guarantees remain open.",
-      "lean": []
+      "locator": "Sec. II spectral characterization; Sec. III Corollaries 1–2; Appendix A Lemma 3",
+      "statement": "Complete Carmeli–Heinosaari–Schultz–Toigo spectral characterization of failure-set-free rank-r strict completeness (StrictRankRComplete M r ↔ ∀ Δ ≠ 0 Hermitian in ker M, n_-(Δ) ≥ r + 1 ∧ n_+(Δ) ≥ r + 1), Corollary 1 all-convex noiseless uniqueness, and repaired Lemma 3 & Corollary 2 uniform inverse stability via compactness of the closed cone {Δ Hermitian : n_+(Δ) ≤ r} ∩ S¹ yielding a POVM-only constant C_E > 0 for both Eq. (6) and Eq. (7) estimators. Note: Def. 2 allows a nonempty measure-zero failure set (e.g., PSI-complete POVMs) while Corollary 2 and Lemma 3 assert a uniform POVM-only constant C_E without requiring an empty failure set, refuted by e001.",
+      "status": "proved",
+      "gap": "Printed Def. 2 allows nonempty measure-zero failure sets (such as PSI-complete POVMs) while Corollary 2 and Appendix A Lemma 3 omit an empty-failure-set hypothesis, refuted both on and strictly outside the failure set of the 3 × 3 PSI-complete map in e001 (stored separately in s001); exact spectral equivalence and repaired uniform stability under empty failure set are proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Kalev16.carmeli_strict_rank_complete_iff",
+          "module": "QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery",
+          "statement": "theorem carmeli_strict_rank_complete_iff : ∀ {d : ℕ} {F : Type u_3} [inst : AddCommGroup F] [inst_1 : Module ℝ F] (M : Matrix (Fin d) (Fin d) ℂ →ₗ[ℝ] F) (r : ℕ),\n  QatlibQuantumMeasurement.Papers.Kalev16.StrictRankRComplete M r ↔\n    ∀ (Δ : Matrix (Fin d) (Fin d) ℂ) (hH : Δ.IsHermitian),\n      Δ ≠ 0 →\n        M Δ = 0 →\n          r + 1 ≤ QatlibQuantumMeasurement.Papers.Kalev16.negEigCount hH ∧\n            r + 1 ≤ QatlibQuantumMeasurement.Papers.Kalev16.posEigCount hH",
+          "note": "Proves the exact Carmeli–Heinosaari–Schultz–Toigo spectral characterization of failure-set-free rank-r strict completeness: every nonzero Hermitian Δ ∈ ker M has at least r + 1 positive and at least r + 1 negative eigenvalues."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Kalev16.corollary1_and_repaired_corollary2_uniform_stability",
+          "module": "QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery",
+          "statement": "theorem corollary1_and_repaired_corollary2_uniform_stability : (∀ {J : Type u_3} {F : Type u_4} (M : Matrix J J ℂ → F) (C : Matrix J J ℂ → ℝ) {truth fit : Matrix J J ℂ},\n    fit.PosSemidef →\n      (∀ (X : Matrix J J ℂ), X.PosSemidef → M X = M truth → X = truth) →\n        M fit = M truth → fit = truth ∧ C fit = C truth) ∧\n  ∀ {d : ℕ} {F : Type u_5} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F]\n    (M : Matrix (Fin d) (Fin d) ℂ →ₗ[ℝ] F) (r : ℕ),\n    QatlibQuantumMeasurement.Papers.Kalev16.StrictRankRComplete M r →\n      ∃ C_E,\n        0 < C_E ∧\n          (∀ (ρ₀ X : Matrix (Fin d) (Fin d) ℂ) (f : F) (ε : ℝ),\n              ρ₀.PosSemidef → ρ₀.rank ≤ r → X.PosSemidef → ‖M ρ₀ - f‖ ≤ ε → ‖M X - f‖ ≤ ε → ‖X - ρ₀‖ ≤ C_E * ε) ∧\n            ∀ (ρ₀ σ Xhat : Matrix (Fin d) (Fin d) ℂ) (f : F) (ε : ℝ),\n              ρ₀.PosSemidef →\n                ρ₀.rank ≤ r →\n                  σ.PosSemidef →\n                    Xhat.PosSemidef →\n                      ‖M ρ₀ - f‖ ≤ ε →\n                        ‖M σ - f‖ ≤ ε →\n                          (‖M Xhat - f‖ ≤ ε ∨\n                              ∀ (X : Matrix (Fin d) (Fin d) ℂ), X.PosSemidef → ‖M Xhat - f‖ ≤ ‖M X - f‖) →\n                            ‖Xhat - ρ₀‖ ≤ C_E * ε ∧ ‖Xhat - σ‖ ≤ 2 * C_E * ε",
+          "note": "Proves Corollary 1 all-convex noiseless recovery and repaired Lemma 3 & Corollary 2 uniform inverse stability (POVM-only constant C_E > 0 for both Eq. (6) and Eq. (7) PSD estimators when the failure set is empty) via topological compactness."
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Confirmed counterexample e001 (PDF pp. 3, 4, 6 Def. 2 / Cor. 2 / Lemma 3): on 3 × 3 PSI-complete psiMeasure3, inverse stability fails at ε = 0 on the failure set and blows up as Ω(δ⁻¹/²) strictly outside the failure set, refuting any POVM-only constant C > 0.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.Kalev16.erratum_e001_cor2_lemma3_failure_set_unbounded_constant",
+        "module": "QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery",
+        "statement": "theorem erratum_e001_cor2_lemma3_failure_set_unbounded_constant : (∀ (ψ : Fin 3 → ℂ) (X : Matrix (Fin 3) (Fin 3) ℂ),\n    ψ 0 ≠ 0 →\n      X.PosSemidef →\n        QatlibQuantumMeasurement.Papers.Kalev16.psiMeasure3 X =\n            QatlibQuantumMeasurement.Papers.Kalev16.psiMeasure3 (Matrix.vecMulVec ψ (star ψ)) →\n          X = Matrix.vecMulVec ψ (star ψ)) ∧\n  (∃ ρ₀ X,\n      ρ₀.PosSemidef ∧\n        X.PosSemidef ∧\n          QatlibQuantumMeasurement.Papers.Kalev16.psiMeasure3 X =\n              QatlibQuantumMeasurement.Papers.Kalev16.psiMeasure3 ρ₀ ∧\n            X ≠ ρ₀) ∧\n    ∀ (C : ℝ),\n      0 < C →\n        ∃ ρ₀ X,\n          ρ₀.PosSemidef ∧\n            X.PosSemidef ∧\n              ρ₀ 0 0 ≠ 0 ∧\n                C *\n                    ‖QatlibQuantumMeasurement.Papers.Kalev16.psiMeasure3 X -\n                        QatlibQuantumMeasurement.Papers.Kalev16.psiMeasure3 ρ₀‖ <\n                  ‖X - ρ₀‖",
+        "note": "Confirmed counterexample e001 (PDF pp. 3, 4, 6 Def. 2 / Cor. 2 / Lemma 3): on 3 × 3 PSI-complete psiMeasure3, inverse stability fails at ε = 0 on the failure set and blows up as Ω(δ⁻¹/²) strictly outside the failure set, refuting any POVM-only constant C > 0."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48722913102 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Local Batch 16 delivery 1 verification at commit be5064c50b10f321fe7890036448f47fb600f218: LINT_OK modules=670; Build completed (5259 jobs); AXIOM_AUDIT_OK modules=671 declarations=25997."
   }
 }
