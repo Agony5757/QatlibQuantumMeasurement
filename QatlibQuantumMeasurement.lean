@@ -1,6 +1,5 @@
 module
 
-
 public import QatlibQuantumMeasurement.Concepts.DualFrameTomography
 public import QatlibQuantumMeasurement.Concepts.FiniteEvent
 public import QatlibQuantumMeasurement.Concepts.MoorePenrose
@@ -167,6 +166,7 @@ public import QatlibQuantumMeasurement.Papers.FourDMin3P19.BandedTomography
 public import QatlibQuantumMeasurement.Papers.FourierPure20.FourierTomography
 public import QatlibQuantumMeasurement.Papers.FourierPurity21.FourierPurity
 public import QatlibQuantumMeasurement.Papers.FrameLip21.SecantSpectrum
+public import QatlibQuantumMeasurement.Papers.FreeFermion24.FreeFermionBounds
 public import QatlibQuantumMeasurement.Papers.FrioFixed12.FrioReduction
 public import QatlibQuantumMeasurement.Papers.Fujiwara16.Logit
 public import QatlibQuantumMeasurement.Papers.GHZUnique25.GHZMarginals
@@ -228,6 +228,7 @@ public import QatlibQuantumMeasurement.Papers.JointMeas18.JointEstimation
 public import QatlibQuantumMeasurement.Papers.JointSIC11.AnisotropyAndMultipartite
 public import QatlibQuantumMeasurement.Papers.JointSIC11.JointProductSIC
 public import QatlibQuantumMeasurement.Papers.Kalev16.StrictRecovery
+public import QatlibQuantumMeasurement.Papers.KernelCV25.KernelStateEstimation
 public import QatlibQuantumMeasurement.Papers.KerrProbe22.Reflection
 public import QatlibQuantumMeasurement.Papers.LanyonMPS16.QuenchCertificate
 public import QatlibQuantumMeasurement.Papers.LaplaceQST16.LinearBoundary
