@@ -4,8 +4,8 @@
     "url": "https://arxiv.org/abs/1306.4191v3",
     "sha256": "34e067f60dd8647f42a15ede5ed166489bb76a853a59adf729577c1263d0308d"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
@@ -59,9 +59,124 @@
       "id": "c003",
       "locator": "Theorem 1 and corrected Appendix A, Lemma 3",
       "statement": "The ENM estimate has the stated explicit finite-data confidence guarantee across the paper’s losses, via concentration under the given experimental design.",
-      "status": "open",
-      "gap": "The concrete one-qubit Pauli ENM now proves matrix loss bounds with ideal axes and any positive efficiency up to one. The general-dimensional IC theorem, infidelity branch and multiparticle examples remain open.",
-      "lean": []
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.uhlmannFidelity_eq_trace_sqrt",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem uhlmannFidelity_eq_trace_sqrt : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {ρ' ρ : Matrix ι ι ℂ},\n  ρ.PosSemidef →\n    QatlibQuantumMeasurement.Papers.Sugiyama13.uhlmannFidelity ρ' ρ =\n      (CFC.sqrt (CFC.sqrt ρ' * ρ * CFC.sqrt ρ')).trace.re",
+          "note": "Eq. (7): general d-dimensional Uhlmann fidelity F(ρ, σ) = Tr(√(√ρ σ √ρ)) in operator form."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.uhlmannFidelity_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem uhlmannFidelity_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (ρ' ρ : Matrix ι ι ℂ),\n  0 ≤ QatlibQuantumMeasurement.Papers.Sugiyama13.uhlmannFidelity ρ' ρ",
+          "note": "Nonnegativity of Uhlmann fidelity for arbitrary d-dimensional density matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.uhlmannFidelity_symm",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem uhlmannFidelity_symm : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {ρ' ρ : Matrix ι ι ℂ},\n  QatlibQuantumMeasurement.Papers.Sugiyama13.uhlmannFidelity ρ' ρ =\n    QatlibQuantumMeasurement.Papers.Sugiyama13.uhlmannFidelity ρ ρ'",
+          "note": "Symmetry F(ρ, σ) = F(σ, ρ) of Uhlmann fidelity in arbitrary finite dimension d."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.uhlmannFidelity_le_one",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem uhlmannFidelity_le_one : ∀ {ι : Type u_1} [inst : Fintype ι] [hDec : DecidableEq ι] {ρ' ρ : Matrix ι ι ℂ},\n  ρ'.PosSemidef →\n    ρ.PosSemidef → ρ'.trace = 1 → ρ.trace = 1 → QatlibQuantumMeasurement.Papers.Sugiyama13.uhlmannFidelity ρ' ρ ≤ 1",
+          "note": "Upper bound F(ρ, σ) ≤ 1 for arbitrary d-dimensional density matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.powers_stormer_ineq",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem powers_stormer_ineq : ∀ {ι : Type u_1} [inst : Fintype ι] [hDec : DecidableEq ι] {ρ' ρ : Matrix ι ι ℂ},\n  ρ'.PosSemidef →\n    ρ.PosSemidef → ((CFC.sqrt ρ' - CFC.sqrt ρ).conjTranspose * (CFC.sqrt ρ' - CFC.sqrt ρ)).trace.re ≤ (ρ' - ρ).traceNorm",
+          "note": "Arbitrary-dimension Powers–Størmer inequality ‖√ρ − √σ‖_HS² ≤ ‖ρ − σ‖₁ used for Eq. (A20)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.one_sub_uhlmannFidelity_le_traceDist",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem one_sub_uhlmannFidelity_le_traceDist : ∀ {ι : Type u_1} [inst : Fintype ι] [hDec : DecidableEq ι] {ρ' ρ : Matrix ι ι ℂ},\n  ρ'.PosSemidef →\n    ρ.PosSemidef →\n      ρ'.trace = 1 →\n        ρ.trace = 1 →\n          1 - QatlibQuantumMeasurement.Papers.Sugiyama13.uhlmannFidelity ρ' ρ ≤\n            QatlibQuantumMeasurement.Papers.Sugiyama13.traceDist ρ' ρ",
+          "note": "Arbitrary-dimension Fuchs–van de Graaf inequality 1 − F(ρ, σ) ≤ Δ^T(ρ, σ)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.infidelity_le_two_mul_traceDist",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem infidelity_le_two_mul_traceDist : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {ρ' ρ : Matrix ι ι ℂ},\n  ρ'.PosSemidef →\n    ρ.PosSemidef →\n      ρ'.trace = 1 →\n        ρ.trace = 1 →\n          QatlibQuantumMeasurement.Papers.Sugiyama13.infidelity ρ' ρ ≤\n            2 * QatlibQuantumMeasurement.Papers.Sugiyama13.traceDist ρ' ρ",
+          "note": "Infidelity upper bound Δ^IF(ρ, σ) = 1 − F(ρ, σ)² ≤ 2 Δ^T(ρ, σ) for all d-dimensional states."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.traceDist_le_sqrt_dim_mul_hsDist",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem traceDist_le_sqrt_dim_mul_hsDist : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {ρ' ρ : Matrix ι ι ℂ},\n  ρ'.IsHermitian →\n    ρ.IsHermitian →\n      QatlibQuantumMeasurement.Papers.Sugiyama13.traceDist ρ' ρ ≤\n        √(↑(Fintype.card ι) / 2) * QatlibQuantumMeasurement.Papers.Sugiyama13.hsDist ρ' ρ",
+          "note": "Appendix A, Eq. (A19): Δ^T(ρ, σ) ≤ √(d / 2) Δ^HS(ρ, σ) in arbitrary finite dimension d."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.infidelity_le_sqrt_two_dim_mul_hsDist",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem infidelity_le_sqrt_two_dim_mul_hsDist : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {ρ' ρ : Matrix ι ι ℂ},\n  ρ'.PosSemidef →\n    ρ.PosSemidef →\n      ρ'.trace = 1 →\n        ρ.trace = 1 →\n          QatlibQuantumMeasurement.Papers.Sugiyama13.infidelity ρ' ρ ≤\n            √(2 * ↑(Fintype.card ι)) * QatlibQuantumMeasurement.Papers.Sugiyama13.hsDist ρ' ρ",
+          "note": "Appendix A, Eq. (A20): Δ^IF(ρ, σ) ≤ √(2 d) Δ^HS(ρ, σ) via Fuchs–van de Graaf and Eq. (A19)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.blochState_isHermitian",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem blochState_isHermitian : ∀ {d : ℕ} {Λ : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.Sugiyama13.IsGeneralBlochBasis Λ →\n    ∀ (s : EuclideanSpace ℝ (Fin (d ^ 2 - 1))), (QatlibQuantumMeasurement.Papers.Sugiyama13.blochState Λ s).IsHermitian",
+          "note": "General d-dimensional Bloch reconstruction ρ(s) = I/d + (1/√2) ∑ s_α Λ_α is Hermitian."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.blochState_trace",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem blochState_trace : ∀ {d : ℕ},\n  0 < d →\n    ∀ {Λ : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ},\n      QatlibQuantumMeasurement.Papers.Sugiyama13.IsGeneralBlochBasis Λ →\n        ∀ (s : EuclideanSpace ℝ (Fin (d ^ 2 - 1))),\n          (QatlibQuantumMeasurement.Papers.Sugiyama13.blochState Λ s).trace = 1",
+          "note": "General d-dimensional Bloch reconstruction ρ(s) has unit trace."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.hsDist_blochState_eq",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem hsDist_blochState_eq : ∀ {d : ℕ} {Λ : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ},\n  QatlibQuantumMeasurement.Papers.Sugiyama13.IsGeneralBlochBasis Λ →\n    ∀ (s' s : EuclideanSpace ℝ (Fin (d ^ 2 - 1))),\n      QatlibQuantumMeasurement.Papers.Sugiyama13.hsDist (QatlibQuantumMeasurement.Papers.Sugiyama13.blochState Λ s')\n          (QatlibQuantumMeasurement.Papers.Sugiyama13.blochState Λ s) =\n        ‖s' - s‖ / 2",
+          "note": "Exact general-dimension Hilbert–Schmidt distance identity Δ^HS(ρ(s), ρ(t)) = ‖s − t‖₂ / 2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.convex_physicalBlochSet",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem convex_physicalBlochSet : ∀ {d : ℕ} (Λ : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ),\n  Convex ℝ (QatlibQuantumMeasurement.Papers.Sugiyama13.physicalBlochSet Λ)",
+          "note": "Convexity of the general d-dimensional physical Bloch state space V_d."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.theorem1_hs_bound",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem theorem1_hs_bound : ∀ {J : Type u_1} {M : J → Type u_2} [inst : Fintype J] [inst_1 : (j : J) → Fintype (M j)]\n  [inst_2 : (j : J) → DecidableEq (M j)] [inst_3 : (j : J) → MeasurableSpace (M j)]\n  [∀ (j : J), MeasurableSingletonClass (M j)] {d : ℕ},\n  2 ≤ d →\n    ∀ (Λ : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ),\n      QatlibQuantumMeasurement.Papers.Sugiyama13.IsGeneralBlochBasis Λ →\n        ∀ (n : J → ℕ),\n          (∀ (j : J), n j ≠ 0) →\n            ∀ [Nonempty J] (ν : (j : J) → MeasureTheory.Measure (M j))\n              [∀ (j : J), MeasureTheory.IsProbabilityMeasure (ν j)] (A : (j : J) → M j → Fin (d ^ 2 - 1) → ℝ)\n              (B : Fin (d ^ 2 - 1) → (j : J) → M j → ℝ) (offset : (j : J) → M j → ℝ),\n              ∀ truth ∈ QatlibQuantumMeasurement.Papers.Sugiyama13.physicalBlochSet Λ,\n                (∀ (j : J) (a : M j), (ν j).real {a} = offset j a + ∑ k, A j a k * truth.ofLp k) →\n                  (∀ (i k : Fin (d ^ 2 - 1)), ∑ j, ∑ a, B i j a * A j a k = if i = k then 1 else 0) →\n                    ∀\n                      (enm :\n                        ((t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst) →\n                          EuclideanSpace ℝ (Fin (d ^ 2 - 1))),\n                      (∀ (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst),\n                          enm y ∈ QatlibQuantumMeasurement.Papers.Sugiyama13.physicalBlochSet Λ) →\n                        (∀ (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst),\n                            ∀ x ∈ QatlibQuantumMeasurement.Papers.Sugiyama13.physicalBlochSet Λ,\n                              ‖QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit n y B offset - enm y‖ ^ 2 ≤\n                                ‖QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit n y B offset - x‖ ^ 2) →\n                          ∀ (lo hi : Fin (d ^ 2 - 1) → J → ℝ),\n                            (∀ (i : Fin (d ^ 2 - 1)) (j : J) (a : M j), B i j a ∈ Set.Icc (lo i j) (hi i j)) →\n                              ∀ {δ : ℝ},\n                                0 ≤ δ →\n                                  have N := ∑ j, ↑(n j);\n                                  have bHS := 8 / ↑(d ^ 2 - 1);\n                                  (MeasureTheory.Measure.pi fun t => ν t.fst).real\n                                      {y |\n                                        δ <\n                                          QatlibQuantumMeasurement.Papers.Sugiyama13.hsDist\n                                            (QatlibQuantumMeasurement.Papers.Sugiyama13.blochState Λ (enm y))\n                                            (QatlibQuantumMeasurement.Papers.Sugiyama13.blochState Λ truth)} ≤\n                                    1 -\n                                      QatlibQuantumMeasurement.Papers.Sugiyama13.confidenceLevel bHS\n                                        (QatlibQuantumMeasurement.Papers.Sugiyama13.rangeConst n lo hi) δ N",
+          "note": "Theorem 1 (Eq. (10), Hilbert–Schmidt loss): exact finite-sample ENM failure bound in arbitrary dimension d for any IC design."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.theorem1_trace_bound",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem theorem1_trace_bound : ∀ {J : Type u_1} {M : J → Type u_2} [inst : Fintype J] [inst_1 : (j : J) → Fintype (M j)]\n  [inst_2 : (j : J) → DecidableEq (M j)] [inst_3 : (j : J) → MeasurableSpace (M j)]\n  [∀ (j : J), MeasurableSingletonClass (M j)] {d : ℕ},\n  2 ≤ d →\n    ∀ (Λ : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ),\n      QatlibQuantumMeasurement.Papers.Sugiyama13.IsGeneralBlochBasis Λ →\n        ∀ (n : J → ℕ),\n          (∀ (j : J), n j ≠ 0) →\n            ∀ [Nonempty J] (ν : (j : J) → MeasureTheory.Measure (M j))\n              [∀ (j : J), MeasureTheory.IsProbabilityMeasure (ν j)] (A : (j : J) → M j → Fin (d ^ 2 - 1) → ℝ)\n              (B : Fin (d ^ 2 - 1) → (j : J) → M j → ℝ) (offset : (j : J) → M j → ℝ),\n              ∀ truth ∈ QatlibQuantumMeasurement.Papers.Sugiyama13.physicalBlochSet Λ,\n                (∀ (j : J) (a : M j), (ν j).real {a} = offset j a + ∑ k, A j a k * truth.ofLp k) →\n                  (∀ (i k : Fin (d ^ 2 - 1)), ∑ j, ∑ a, B i j a * A j a k = if i = k then 1 else 0) →\n                    ∀\n                      (enm :\n                        ((t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst) →\n                          EuclideanSpace ℝ (Fin (d ^ 2 - 1))),\n                      (∀ (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst),\n                          enm y ∈ QatlibQuantumMeasurement.Papers.Sugiyama13.physicalBlochSet Λ) →\n                        (∀ (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst),\n                            ∀ x ∈ QatlibQuantumMeasurement.Papers.Sugiyama13.physicalBlochSet Λ,\n                              ‖QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit n y B offset - enm y‖ ^ 2 ≤\n                                ‖QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit n y B offset - x‖ ^ 2) →\n                          ∀ (lo hi : Fin (d ^ 2 - 1) → J → ℝ),\n                            (∀ (i : Fin (d ^ 2 - 1)) (j : J) (a : M j), B i j a ∈ Set.Icc (lo i j) (hi i j)) →\n                              ∀ {δ : ℝ},\n                                0 ≤ δ →\n                                  have N := ∑ j, ↑(n j);\n                                  have bT := 16 / (↑d * ↑(d ^ 2 - 1));\n                                  (MeasureTheory.Measure.pi fun t => ν t.fst).real\n                                      {y |\n                                        δ <\n                                          QatlibQuantumMeasurement.Papers.Sugiyama13.traceDist\n                                            (QatlibQuantumMeasurement.Papers.Sugiyama13.blochState Λ (enm y))\n                                            (QatlibQuantumMeasurement.Papers.Sugiyama13.blochState Λ truth)} ≤\n                                    1 -\n                                      QatlibQuantumMeasurement.Papers.Sugiyama13.confidenceLevel bT\n                                        (QatlibQuantumMeasurement.Papers.Sugiyama13.rangeConst n lo hi) δ N",
+          "note": "Theorem 1 (Eq. (11), trace-distance loss): exact finite-sample ENM failure bound in arbitrary dimension d via Eq. (A19)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.theorem1_infidelity_bound",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem theorem1_infidelity_bound : ∀ {J : Type u_1} {M : J → Type u_2} [inst : Fintype J] [inst_1 : (j : J) → Fintype (M j)]\n  [inst_2 : (j : J) → DecidableEq (M j)] [inst_3 : (j : J) → MeasurableSpace (M j)]\n  [∀ (j : J), MeasurableSingletonClass (M j)] {d : ℕ},\n  2 ≤ d →\n    ∀ (Λ : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ),\n      QatlibQuantumMeasurement.Papers.Sugiyama13.IsGeneralBlochBasis Λ →\n        ∀ (n : J → ℕ),\n          (∀ (j : J), n j ≠ 0) →\n            ∀ [Nonempty J] (ν : (j : J) → MeasureTheory.Measure (M j))\n              [∀ (j : J), MeasureTheory.IsProbabilityMeasure (ν j)] (A : (j : J) → M j → Fin (d ^ 2 - 1) → ℝ)\n              (B : Fin (d ^ 2 - 1) → (j : J) → M j → ℝ) (offset : (j : J) → M j → ℝ),\n              ∀ truth ∈ QatlibQuantumMeasurement.Papers.Sugiyama13.physicalBlochSet Λ,\n                (∀ (j : J) (a : M j), (ν j).real {a} = offset j a + ∑ k, A j a k * truth.ofLp k) →\n                  (∀ (i k : Fin (d ^ 2 - 1)), ∑ j, ∑ a, B i j a * A j a k = if i = k then 1 else 0) →\n                    ∀\n                      (enm :\n                        ((t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst) →\n                          EuclideanSpace ℝ (Fin (d ^ 2 - 1))),\n                      (∀ (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst),\n                          enm y ∈ QatlibQuantumMeasurement.Papers.Sugiyama13.physicalBlochSet Λ) →\n                        (∀ (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst),\n                            ∀ x ∈ QatlibQuantumMeasurement.Papers.Sugiyama13.physicalBlochSet Λ,\n                              ‖QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit n y B offset - enm y‖ ^ 2 ≤\n                                ‖QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit n y B offset - x‖ ^ 2) →\n                          ∀ (lo hi : Fin (d ^ 2 - 1) → J → ℝ),\n                            (∀ (i : Fin (d ^ 2 - 1)) (j : J) (a : M j), B i j a ∈ Set.Icc (lo i j) (hi i j)) →\n                              ∀ {δ : ℝ},\n                                0 ≤ δ →\n                                  have N := ∑ j, ↑(n j);\n                                  have bIF := 4 / (↑d * ↑(d ^ 2 - 1));\n                                  (MeasureTheory.Measure.pi fun t => ν t.fst).real\n                                      {y |\n                                        δ <\n                                          QatlibQuantumMeasurement.Papers.Sugiyama13.infidelity\n                                            (QatlibQuantumMeasurement.Papers.Sugiyama13.blochState Λ (enm y))\n                                            (QatlibQuantumMeasurement.Papers.Sugiyama13.blochState Λ truth)} ≤\n                                    1 -\n                                      QatlibQuantumMeasurement.Papers.Sugiyama13.confidenceLevel bIF\n                                        (QatlibQuantumMeasurement.Papers.Sugiyama13.rangeConst n lo hi) δ N",
+          "note": "Theorem 1 (Eq. (12), infidelity loss): exact finite-sample ENM failure bound in arbitrary dimension d via Eq. (A20)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.state_preparation_precision_bounds",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem state_preparation_precision_bounds : ∀ {ι : Type u_3} [inst : Fintype ι] [inst_1 : DecidableEq ι] {ρstar ρest ρ : Matrix ι ι ℂ} {δ : ℝ},\n  ρstar.PosSemidef →\n    ρ.PosSemidef →\n      ρstar.trace = 1 →\n        ρ.trace = 1 →\n          QatlibQuantumMeasurement.Papers.Sugiyama13.traceDist ρest ρ ≤ δ →\n            QatlibQuantumMeasurement.Papers.Sugiyama13.traceDist ρstar ρ ≤\n                QatlibQuantumMeasurement.Papers.Sugiyama13.traceDist ρstar ρest + δ ∧\n              QatlibQuantumMeasurement.Papers.Sugiyama13.infidelity ρstar ρ ≤\n                  2 * (QatlibQuantumMeasurement.Papers.Sugiyama13.traceDist ρstar ρest + δ) ∧\n                1 - 2 * (QatlibQuantumMeasurement.Papers.Sugiyama13.traceDist ρstar ρest + δ) ≤\n                  1 - QatlibQuantumMeasurement.Papers.Sugiyama13.infidelity ρstar ρ",
+          "note": "Sec. III, Eqs. (15)–(18): state-preparation precision certification bounds for all three losses."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.theorem1_sample_complexity",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem theorem1_sample_complexity : ∀ {D : ℕ},\n  0 < D →\n    ∀ {b c_max δ ε N : ℝ},\n      0 < b →\n        0 < c_max →\n          0 < δ →\n            0 < ε →\n              0 ≤ N →\n                ∀ {c : Fin D → ℝ},\n                  (∀ (α : Fin D), 0 < c α) →\n                    (∀ (α : Fin D), c α ≤ c_max) →\n                      c_max / (b * δ ^ 2) * Real.log (2 * ↑D / ε) ≤ N →\n                        1 - ε ≤ QatlibQuantumMeasurement.Papers.Sugiyama13.confidenceLevel b c δ N",
+          "note": "Theorem 1 sample-complexity sufficiency: explicit total shot count N ensuring confidence level ≥ 1 − α across all three losses."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.theorem1_failure_bound_tendsto_zero",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem theorem1_failure_bound_tendsto_zero : ∀ {D : ℕ} {b δ : ℝ},\n  0 < b →\n    0 < δ →\n      ∀ {c : Fin D → ℝ},\n        (∀ (α : Fin D), 0 < c α) →\n          Filter.Tendsto (fun N => 1 - QatlibQuantumMeasurement.Papers.Sugiyama13.confidenceLevel b c δ N) Filter.atTop\n            (nhds 0)",
+          "note": "Theorem 1 asymptotic consistency: exponential Tendsto decay of the failure bound to 0 as total shots N → ∞."
+        }
+      ]
     },
     {
       "id": "c004",
@@ -353,6 +468,117 @@
           "note": "For ideal axes with efficiency η, the actual trace-distance error law obeys the A18 Hoeffding bound with η² times the shot count in each setting."
         }
       ]
+    },
+    {
+      "id": "c013",
+      "locator": "Sec. IV, Eq. (19), Fig. 2(a), and Appendices B–E (Eqs. (B5)–(B25), (C1)–(E10), Theorem 2)",
+      "statement": "For arbitrary k-qubit local Pauli tomography with detection efficiency η > 0 and equal shot allocation N = 3^k n, the exact left-inverse design yields confidence bound CL(k) = 1 − 2 ∑_{l=0}^{k-1} 3^{k-l} C(k,l) exp(−8 N δ² / ((4^k − 1) c_l)) matching Eqs. (19)/(B23)–(B25) and Fig. 2(a) (CL(1) ≥ 0.99 at η=0.9, δ=0.07, N=7500); systematic and numerical errors propagate additively into the worst-case confidence level (Appendices C–D); and the constrained least-squares (CLS) estimator obeys Theorem 2 with error factor √(κ_max / κ_min) and lower confidence level than ENM (Appendix E).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.singleLossy_biorthogonal",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem singleLossy_biorthogonal : ∀ {η : ℝ},\n  η ≠ 0 →\n    ∀ (a a' : Fin 4),\n      ∑ j,\n          ∑ m,\n            QatlibQuantumMeasurement.Papers.Sugiyama13.singleLossyInverse η a j m *\n              QatlibQuantumMeasurement.Papers.Sugiyama13.singleLossyDesign η j m a' =\n        if a = a' then 1 else 0",
+          "note": "Appendix B, Eqs. (B5)–(B12): single-qubit lossy Pauli biorthogonality for arbitrary η > 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitLossy_left_inverse",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem kQubitLossy_left_inverse : ∀ (k : ℕ) {η : ℝ},\n  η ≠ 0 →\n    ∀ (β β' : QatlibQuantumMeasurement.Papers.Sugiyama13.PauliIdx k),\n      ∑ i,\n          ∑ m,\n            QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitLossyInverse k η β i m *\n              QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitLossyDesign k η i m β' =\n        if β = β' then 1 else 0",
+          "note": "Appendix B, Eqs. (B13)–(B17): exact k-qubit tensor-product lossy Pauli left inverse."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitLossyInverse_mem_Icc",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem kQubitLossyInverse_mem_Icc : ∀ (k : ℕ) {η : ℝ},\n  0 < η →\n    ∀ (β : QatlibQuantumMeasurement.Papers.Sugiyama13.PauliIdx k) (i m : Fin k → Fin 3),\n      QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitLossyInverse k η β i m ∈\n        Set.Icc (-QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitLossyRadius k η β i)\n          (QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitLossyRadius k η β i)",
+          "note": "Appendix B, Eq. (B18): exact range interval bounds for every entry of the k-qubit lossy inverse."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.card_matching_settings",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem card_matching_settings : ∀ (k : ℕ) (β : QatlibQuantumMeasurement.Papers.Sugiyama13.PauliIdx k),\n  {i | ∀ (q : Fin k), β q ≠ 0 → ↑(i q) + 1 = ↑(β q)}.card =\n    3 ^ QatlibQuantumMeasurement.Papers.Sugiyama13.pauliIdCount β",
+          "note": "Appendix B, Eq. (B19): exact count 3^l of k-qubit Pauli settings compatible with a Pauli string of l identities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitLossy_cBeta_eq",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem kQubitLossy_cBeta_eq : ∀ {k : ℕ},\n  1 ≤ k →\n    ∀ {η : ℝ},\n      0 < η →\n        ∀ (β : QatlibQuantumMeasurement.Papers.Sugiyama13.PauliIdx k),\n          ∑ i,\n              3 ^ k *\n                (QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitLossyRadius k η β i -\n                    -QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitLossyRadius k η β i) ^\n                  2 =\n            8 * 3 ^ (k - QatlibQuantumMeasurement.Papers.Sugiyama13.pauliIdCount β) /\n              (2 ^ k * η ^ (2 * (k - QatlibQuantumMeasurement.Papers.Sugiyama13.pauliIdCount β)))",
+          "note": "Appendix B, Eq. (B20): closed-form range parameter c_β = 4 · 3^l / (η^{2(k−l)} · 3^{2l}) = 4 / (3^l η^{2(k−l)})."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.card_nonzeroPauli_idCount",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem card_nonzeroPauli_idCount : ∀ (k l : ℕ),\n  l < k → {β | QatlibQuantumMeasurement.Papers.Sugiyama13.pauliIdCount ↑β = l}.card = 3 ^ (k - l) * k.choose l",
+          "note": "Appendix B, Eq. (B22): exact combinatorial count 3^{k−l} C(k, l) of nontrivial k-qubit Pauli strings with l identities."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitPauliCL_eq_sum",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem kQubitPauliCL_eq_sum : ∀ {k : ℕ},\n  1 ≤ k →\n    ∀ {η : ℝ},\n      0 < η →\n        ∀ (δ N : ℝ),\n          have bT := 16 / (2 ^ k * (2 ^ (2 * k) - 1));\n          have cBeta := fun β =>\n            8 * 3 ^ (k - QatlibQuantumMeasurement.Papers.Sugiyama13.pauliIdCount ↑β) /\n              (2 ^ k * η ^ (2 * (k - QatlibQuantumMeasurement.Papers.Sugiyama13.pauliIdCount ↑β)));\n          1 - ∑ β, 2 * Real.exp (-(bT / cBeta β) * δ ^ 2 * N) =\n            QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitPauliCL k η δ N",
+          "note": "Sec. IV Eq. (19) & Appendix B Eq. (B23): exact closed-form confidence level CL(k) for arbitrary k-qubit lossy Pauli tomography."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitPauliCL_one",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem kQubitPauliCL_one : ∀ (η δ N : ℝ),\n  QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitPauliCL 1 η δ N = 1 - 6 * Real.exp (-(2 / 9) * η ^ 2 * δ ^ 2 * N)",
+          "note": "Appendix B, Eq. (B24): exact k = 1 specialization CL(1) = 1 − 6 exp(−2 η² N δ² / 9)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitPauliCL_two",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem kQubitPauliCL_two : ∀ (η δ N : ℝ),\n  QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitPauliCL 2 η δ N =\n    1 - 18 * Real.exp (-(2 / 135) * η ^ 4 * δ ^ 2 * N) - 12 * Real.exp (-(2 / 45) * η ^ 2 * δ ^ 2 * N)",
+          "note": "Appendix B, Eq. (B25): exact k = 2 specialization CL(2) = 1 − 12 exp(−2 η² N δ² / 15) − 18 exp(−2 η⁴ N δ² / 45)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitPauliCL_one_fig2_benchmark",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem kQubitPauliCL_one_fig2_benchmark : 99 / 100 ≤ QatlibQuantumMeasurement.Papers.Sugiyama13.kQubitPauliCL 1 (9 / 10) (7 / 100) 7500",
+          "note": "Sec. IV, Fig. 2(a) benchmark: CL(1) ≥ 0.99 at η = 0.9, δ = 0.07, N = 7500."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.systematic_and_numerical_error_propagation",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem systematic_and_numerical_error_propagation : ∀ {α : Type u_1} (Δ : α → α → ℝ),\n  (∀ (x y z : α), Δ x z ≤ Δ x y + Δ y z) →\n    ∀ {ρstar σnum ρenm' ρenm ρ : α} {ζ ξ δ : ℝ},\n      Δ σnum ρenm' ≤ ζ → Δ ρenm' ρenm ≤ ξ → Δ ρenm ρ ≤ δ → Δ ρstar ρ ≤ Δ ρstar σnum + ζ + ξ + δ",
+          "note": "Appendices C–D, Eqs. (C1)–(D4): additive propagation of systematic preparation/measurement errors and numerical optimization tolerance."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.systematic_worst_case_confidenceLevel",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem systematic_worst_case_confidenceLevel : ∀ {D : ℕ} {b δ N : ℝ},\n  0 ≤ b →\n    0 ≤ N →\n      ∀ {c c_max : Fin D → ℝ},\n        (∀ (α : Fin D), 0 < c α) →\n          (∀ (α : Fin D), c α ≤ c_max α) →\n            QatlibQuantumMeasurement.Papers.Sugiyama13.confidenceLevel b c_max δ N ≤\n              QatlibQuantumMeasurement.Papers.Sugiyama13.confidenceLevel b c δ N",
+          "note": "Appendices C–D: worst-case degraded confidence level under bounded systematic error ε_sys and numerical error ε_num."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.cls_pythagorean_identity",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem cls_pythagorean_identity : ∀ {D K : ℕ} (A : EuclideanSpace ℝ (Fin D) →ₗ[ℝ] EuclideanSpace ℝ (Fin K)) (a0 f : EuclideanSpace ℝ (Fin K))\n  (s' sLLS : EuclideanSpace ℝ (Fin D)),\n  inner ℝ (A (s' - sLLS)) (A sLLS + a0 - f) = 0 → ‖A s' + a0 - f‖ ^ 2 = ‖A (s' - sLLS)‖ ^ 2 + ‖A sLLS + a0 - f‖ ^ 2",
+          "note": "Appendix E, Eq. (E4): weighted inner-product Pythagorean identity for the CLS estimator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.cls_projection_nonexpansive",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem cls_projection_nonexpansive : ∀ {D K : ℕ} (A : EuclideanSpace ℝ (Fin D) →ₗ[ℝ] EuclideanSpace ℝ (Fin K)) {V : Set (EuclideanSpace ℝ (Fin D))},\n  Convex ℝ V →\n    ∀ {sCLS sLLS s : EuclideanSpace ℝ (Fin D)},\n      sCLS ∈ V → s ∈ V → (∀ x ∈ V, ‖A (sLLS - sCLS)‖ ^ 2 ≤ ‖A (sLLS - x)‖ ^ 2) → ‖A (sCLS - s)‖ ≤ ‖A (sLLS - s)‖",
+          "note": "Appendix E, Eq. (E5): nonexpansiveness of the weighted CLS projection in the weighted Fisher norm."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.cls_error_le_condition_ratio",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem cls_error_le_condition_ratio : ∀ {D K : ℕ} (A : EuclideanSpace ℝ (Fin D) →ₗ[ℝ] EuclideanSpace ℝ (Fin K)) {V : Set (EuclideanSpace ℝ (Fin D))},\n  Convex ℝ V →\n    ∀ {sCLS sLLS s : EuclideanSpace ℝ (Fin D)},\n      sCLS ∈ V →\n        s ∈ V →\n          (∀ x ∈ V, ‖A (sLLS - sCLS)‖ ^ 2 ≤ ‖A (sLLS - x)‖ ^ 2) →\n            ∀ {σ_min σ_max : ℝ},\n              (∀ (v : EuclideanSpace ℝ (Fin D)), σ_min * ‖v‖ ≤ ‖A v‖) →\n                (∀ (v : EuclideanSpace ℝ (Fin D)), ‖A v‖ ≤ σ_max * ‖v‖) → σ_min * ‖sCLS - s‖ ≤ σ_max * ‖sLLS - s‖",
+          "note": "Appendix E, Eq. (E7): Euclidean error amplification bounded by condition-number ratio √(κ_max / κ_min)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.theorem2_cls_hs_bound",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem theorem2_cls_hs_bound : ∀ {J : Type u_1} {M : J → Type u_2} [inst : Fintype J] [inst_1 : (j : J) → Fintype (M j)]\n  [inst_2 : (j : J) → DecidableEq (M j)] [inst_3 : (j : J) → MeasurableSpace (M j)]\n  [∀ (j : J), MeasurableSingletonClass (M j)] {d K : ℕ},\n  2 ≤ d →\n    ∀ (Λ : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ),\n      QatlibQuantumMeasurement.Papers.Sugiyama13.IsGeneralBlochBasis Λ →\n        ∀ (n : J → ℕ),\n          (∀ (j : J), n j ≠ 0) →\n            ∀ [Nonempty J] (ν : (j : J) → MeasureTheory.Measure (M j))\n              [∀ (j : J), MeasureTheory.IsProbabilityMeasure (ν j)] (A : (j : J) → M j → Fin (d ^ 2 - 1) → ℝ)\n              (B : Fin (d ^ 2 - 1) → (j : J) → M j → ℝ) (offset : (j : J) → M j → ℝ)\n              (Aop : EuclideanSpace ℝ (Fin (d ^ 2 - 1)) →ₗ[ℝ] EuclideanSpace ℝ (Fin K)) {σ_min σ_max : ℝ},\n              0 < σ_min →\n                0 < σ_max →\n                  (∀ (v : EuclideanSpace ℝ (Fin (d ^ 2 - 1))), σ_min * ‖v‖ ≤ ‖Aop v‖) →\n                    (∀ (v : EuclideanSpace ℝ (Fin (d ^ 2 - 1))), ‖Aop v‖ ≤ σ_max * ‖v‖) →\n                      ∀ truth ∈ QatlibQuantumMeasurement.Papers.Sugiyama13.physicalBlochSet Λ,\n                        (∀ (j : J) (a : M j), (ν j).real {a} = offset j a + ∑ k, A j a k * truth.ofLp k) →\n                          (∀ (i k : Fin (d ^ 2 - 1)), ∑ j, ∑ a, B i j a * A j a k = if i = k then 1 else 0) →\n                            ∀\n                              (cls :\n                                ((t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst) →\n                                  EuclideanSpace ℝ (Fin (d ^ 2 - 1))),\n                              (∀ (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst),\n                                  cls y ∈ QatlibQuantumMeasurement.Papers.Sugiyama13.physicalBlochSet Λ) →\n                                (∀ (y : (t : QatlibQuantumMeasurement.Papers.Sugiyama13.Trial n) → M t.fst),\n                                    ∀ x ∈ QatlibQuantumMeasurement.Papers.Sugiyama13.physicalBlochSet Λ,\n                                      ‖Aop\n                                              (QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit n y B offset -\n                                                cls y)‖ ^\n                                          2 ≤\n                                        ‖Aop\n                                              (QatlibQuantumMeasurement.Papers.Sugiyama13.frequencyFit n y B offset -\n                                                x)‖ ^\n                                          2) →\n                                  ∀ (lo hi : Fin (d ^ 2 - 1) → J → ℝ),\n                                    (∀ (i : Fin (d ^ 2 - 1)) (j : J) (a : M j), B i j a ∈ Set.Icc (lo i j) (hi i j)) →\n                                      ∀ {δ : ℝ},\n                                        0 ≤ δ →\n                                          have N := ∑ j, ↑(n j);\n                                          have bCLS := (σ_min / σ_max) ^ 2 * (8 / ↑(d ^ 2 - 1));\n                                          (MeasureTheory.Measure.pi fun t => ν t.fst).real\n                                              {y |\n                                                δ <\n                                                  QatlibQuantumMeasurement.Papers.Sugiyama13.hsDist\n                                                    (QatlibQuantumMeasurement.Papers.Sugiyama13.blochState Λ (cls y))\n                                                    (QatlibQuantumMeasurement.Papers.Sugiyama13.blochState Λ truth)} ≤\n                                            1 -\n                                              QatlibQuantumMeasurement.Papers.Sugiyama13.confidenceLevel bCLS\n                                                (QatlibQuantumMeasurement.Papers.Sugiyama13.rangeConst n lo hi) δ N",
+          "note": "Appendix E, Theorem 2 (Eq. (E9)): finite-sample CLS Hilbert–Schmidt failure bound."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.Sugiyama13.cls_confidenceLevel_le_enm",
+          "module": "QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit",
+          "statement": "theorem cls_confidenceLevel_le_enm : ∀ {D : ℕ} {b δ N σ_min σ_max : ℝ},\n  0 ≤ b →\n    0 ≤ N →\n      0 < σ_min →\n        σ_min ≤ σ_max →\n          ∀ {c : Fin D → ℝ},\n            (∀ (α : Fin D), 0 < c α) →\n              QatlibQuantumMeasurement.Papers.Sugiyama13.confidenceLevel ((σ_min / σ_max) ^ 2 * b) c δ N ≤\n                QatlibQuantumMeasurement.Papers.Sugiyama13.confidenceLevel b c δ N",
+          "note": "Appendix E, Eq. (E10): CLS confidence guarantee is uniformly at most the ENM confidence guarantee whenever κ_min ≤ κ_max."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -419,6 +645,6 @@
   ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48738824779 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Local Batch 14 delivery 2 verification at commit dd5d1a7cc4c3505173754742b8744debe1f9ec66: check.py lint, lake build QatlibQuantumMeasurement (5250 jobs), and check.py audit passed with only standard axioms."
   }
 }

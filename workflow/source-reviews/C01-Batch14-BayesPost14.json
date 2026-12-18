@@ -1,0 +1,320 @@
+{
+  "paper_id": "BayesPost14",
+  "source_sha256": "b4791e0e829e20602f776d761e2d28b8bdd8ac65600c366d03f4e363833fd044",
+  "library_commit": "dd5d1a7cc4c3505173754742b8744debe1f9ec66",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "PDF pp. 2–6 & Appendix A (Eqs. (3)–(15), (A.1)–(A.3)): Pure-state multinomial likelihood, symmetric projector S_N, permanent posterior Eq. (9), pure Laplace expansion Eq. (11), unit trace Eq. (12), and Dirichlet/von Neumann Laplace rule Eq. (15)": [
+        "c001"
+      ],
+      "PDF pp. 7–9 (Eqs. (20)–(24), (27)): Hilbert–Schmidt purification ancilla cycle counting Eq. (20), α-permanent identities including per_{-1} = (−1)^N det, exact mixed posterior Eq. (24) validity, and mixed von Neumann Laplace rule Eq. (27)": [
+        "c002"
+      ],
+      "PDF pp. 8–9 & Appendix B (Eqs. (25)–(26), (B.4)): Mixed-state Laplace minor expansion and orthogonal block α-permanent recurrence (refuted by e001–e003 and repaired via cycle-glued minors and rising factorial)": [
+        "c003"
+      ],
+      "PDF p. 10 (Sec. 5): Large-sample O(1/N) convergence of von Neumann posterior weights to empirical frequencies": [
+        "c004"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Proved full pure-state symmetric projector, permanent posterior, pure Laplace expansion, unit trace, and Dirichlet/Laplace rules. Zero errata.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Proved ancilla cycle counting Eq. (20), α-permanent properties, exact mixed posterior Eq. (24) Hermiticity/PSD/unit-trace/rescaling invariance, and mixed von Neumann rule Eq. (27). Zero errata.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Confirmed three counterexamples (e001: exponent typo in Eq. (25); e002: standard-minor failure of Eq. (B.4)/(25) for d_A ≥ 2, N ≥ 3; e003: rising-factorial failure of Eq. (26) for n_k ≥ 2, d_A ≥ 2) and proved exact repaired cycle-glued expansion and rising factorial.",
+        "errata": [
+          "e001",
+          "e002",
+          "e003"
+        ]
+      },
+      "c004": {
+        "test": "Proved exact O(1/N) asymptotic convergence bound and Laplace regularization floor for mixed and pure von Neumann posteriors. Zero errata.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Pure-state permanent posterior (Secs. 2–3), Hilbert–Schmidt α-permanent mixed posterior (Sec. 4 Eq. (24) & Eq. (27)), and mixed Laplace expansion / block recurrence (Eqs. (25)–(26), (B.4)).",
+      "boundary": "Proves c001 (A) and c002 (A) completely, and proves the repaired cycle-glued expansion and rising factorial for c003 (B due to confirmed counterexamples e001–e003 on printed Eqs. (25), (B.4), and (26)). Zero open claims remain; e001–e003 witnessed separately in s001–s003.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BayesPost14.likelihood_nonneg": {
+              "coverage": "full",
+              "note": "The multinomial likelihood kernel `∏ k, p k ^ n k` of Eq. (3) of 1403.5158v1, where `p k = |⟨φ_k|ψ⟩|²` is the Born probability of the outcome `k` and `n k` is the observed frequency of that outcome. The multinomial combinatorial prefactor is dropped, since it cancels in the normalised posterior (footnote k of the paper). -/ public def likelihood (p : ι → ℝ) (n : ι → ℕ) : ℝ := ∏ i ∈ Finset.univ, p i ^ n i /-- Eq. (3) of 1403.5158v1: the multinomial likelihood of the observed frequencies is nonnegative whenever all Born probabilities are nonnegative."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.likelihood_pos": {
+              "coverage": "full",
+              "note": "Eq. (3) of 1403.5158v1: the multinomial likelihood is strictly positive whenever every outcome has strictly positive Born probability, so that the Bayesian posterior of Eq. (4) is well defined."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.sum_add_priorTotal": {
+              "coverage": "full",
+              "note": "The total number of measurements `N = ∑ k, n k` of Sec. 2 of 1403.5158v1, as a real number. -/ public def totalCount (n : ι → ℕ) : ℝ := ∑ i ∈ Finset.univ, (n i : ℝ) /-- The total prior weight `∑ k, α k`, i.e. the parameter `∑ α_j` of the Beta/Dirichlet posterior mean. -/ public def priorTotal (α : ι → ℝ) : ℝ := ∑ i ∈ Finset.univ, α i /-- The normalising denominator `N + ∑ α_j` of the Dirichlet posterior mean, i.e. the total probability of Eq. (5) of 1403.5158v1 in the commuting case (up to the outcome-independent prefactor). -/ public def posteriorDenom (n : ι → ℕ) (α : ι → ℝ) : ℝ := totalCount n + priorTotal α /-- The Beta/Dirichlet posterior mean weight `(n_i + α_i)/(N + ∑ α_j)` of the closed-form shrinkage estimator for commuting POVM counts (the `α ≡ 1` case is Eq. (15) of 1403.5158v1). -/ public noncomputable def posteriorWeight (n : ι → ℕ) (α : ι → ℝ) (i : ι) : ℝ := ((n i : ℝ) + α i) / posteriorDenom n α /-- The Laplace-rule weights `(n_k + 1)/(N + d)` of Eq. (15) of 1403.5158v1, i.e. the posterior mean weights under the uniform (von Neumann POVM) case. -/ public noncomputable def laplaceWeight (n : ι → ℕ) (i : ι) : ℝ := ((n i : ℝ) + 1) / (totalCount n + (Fintype.card ι : ℝ)) /-- The posterior mean of a real-valued observable `o` for the finite posterior weight ensemble of Eq. (4) of 1403.5158v1. -/ public noncomputable def posteriorMean (n : ι → ℕ) (α : ι → ℝ) (o : ι → ℝ) : ℝ := ∑ i ∈ Finset.univ, posteriorWeight n α i * o i /-! ## Diagonal density matrices (Eq. (15)) -/ /-- A diagonal (commuting) density matrix over a finite outcome index set, given by its diagonal entries. This is the form taken by the posterior mean in the von Neumann POVM case of Eq. (15) of 1403.5158v1. -/ public structure DiagState (α : Type*) where /-- The diagonal entries of the state. -/ entry : α → ℝ /-- Predicate: the diagonal state `s` is a density matrix, i.e. has nonnegative entries (positivity) and unit trace (trace preservation). -/ public def IsDiagDensity (s : DiagState ι) : Prop := (∀ i, 0 ≤ s.entry i) ∧ ∑ i ∈ Finset.univ, s.entry i = 1 /-- The Laplace posterior mean of Eq. (15) of 1403.5158v1 as a diagonal state, with entries `(n_k + 1)/(N + d)`. -/ public noncomputable def laplaceState (n : ι → ℕ) : DiagState ι := ⟨laplaceWeight n⟩ /-! ## Finite weighted-ensemble form (Eq. (4)) -/ /-- Finite weighted-ensemble form of the Bayesian posterior mean of Eq. (4) of 1403.5158v1: the normalised posterior average `∑ i, c i • ρ i` of the states `ρ i` with posterior weights `c i` (in Eq. (4) the weights are `p(D|ψ)/P(D)`). -/ public def weightedEnsemble {V : Type*} [AddCommMonoid V] [Module ℝ V] (c : ι → ℝ) (ρ : ι → V) : V := ∑ i ∈ Finset.univ, c i • ρ i /-! ## Proved statements -/ /-- Eq. (12) of 1403.5158v1 (denominator expansion): the numerator weights of the posterior mean add up to the normalising denominator `N + ∑ α_j`."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.sum_posteriorWeight": {
+              "coverage": "full",
+              "note": "Eq. (15) of 1403.5158v1 (normalisation): the Dirichlet posterior mean weights sum to one, `∑ i, (n_i + α_i)/(N + ∑ α_j) = 1`."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.posteriorWeight_nonneg": {
+              "coverage": "full",
+              "note": "Eq. (15) of 1403.5158v1 (positivity): the Dirichlet posterior mean weights are nonnegative for nonnegative prior parameters `α`, so the estimator is a positive operator in the commuting case."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.add_div_shrinkage": {
+              "coverage": "full",
+              "note": "Eq. (15) of 1403.5158v1 (Beta/Dirichlet shrinkage, scalar form): for nonzero totals `T`, `A` the normalised weight `(x + y)/(T + A)` is the convex combination of the observed frequency `x/T` and the prior mean `y/A` with weights `T/(T+A)` and `A/(T+A)`."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.posteriorWeight_shrinkage": {
+              "coverage": "full",
+              "note": "Eq. (15) of 1403.5158v1: the Dirichlet posterior mean weight `(n_i + α_i)/ (N + ∑ α_j)` is a convex combination (shrinkage) of the observed frequency `n_i/N` and the prior mean `α_i/∑ α_j`."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.priorTotal_one": {
+              "coverage": "full",
+              "note": "Eq. (15) of 1403.5158v1 (uniform case): for `α ≡ 1` the total prior weight is the dimension `d` of the outcome space, `∑ k, 1 = d`."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.posteriorWeight_one_eq_laplaceWeight": {
+              "coverage": "full",
+              "note": "Eq. (15) of 1403.5158v1: with `α ≡ 1` the Dirichlet posterior mean weight reduces to the Laplace weight `(n_k + 1)/(N + d)` of the von Neumann POVM posterior mean."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.sum_laplaceWeight": {
+              "coverage": "full",
+              "note": "Eq. (15) of 1403.5158v1 (trace preservation): the Laplace weights sum to one, `∑ k, (n_k + 1)/(N + d) = 1`, i.e. the von Neumann POVM posterior mean has unit trace."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.laplaceWeight_nonneg": {
+              "coverage": "full",
+              "note": "Eq. (15) of 1403.5158v1 (positivity): the Laplace weights `(n_k + 1)/(N + d)` are nonnegative."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.one_div_le_laplaceWeight": {
+              "coverage": "full",
+              "note": "Eq. (15) of 1403.5158v1 (Laplace's rule of succession): every outcome keeps probability at least `1/(N + d)` under the posterior mean."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.isDiagDensity_laplaceState": {
+              "coverage": "full",
+              "note": "Eq. (15) of 1403.5158v1: the von Neumann POVM posterior mean with diagonal entries `(n_k + 1)/(N + d)` is a density matrix, i.e. positive with unit trace."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.posteriorMean_mem_Icc": {
+              "coverage": "full",
+              "note": "Eq. (4) of 1403.5158v1 (convexity): the posterior mean of any real observable whose values lie in `[a, b]` again lies in `[a, b]`, i.e. the posterior mean estimator is a convex combination of the point values."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.trace_weightedEnsemble": {
+              "coverage": "full",
+              "note": "Eq. (4) of 1403.5158v1 in finite weighted-ensemble form (trace preservation): a linear trace functional that is normalised on every state of the ensemble is normalised on the posterior mean."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent_submatrix_equiv": {
+              "coverage": "full",
+              "note": "Sec. 3 (p. 5): invariance of the ordinary permanent under independent row and column permutations."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.permOp_mul": {
+              "coverage": "full",
+              "note": "Sec. 2 (Eq. (6)): multiplicativity P_σ P_τ = P_{τ σ} of tensor-factor permutation operators."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.permOp_conjTranspose": {
+              "coverage": "full",
+              "note": "Sec. 2 (Eq. (6)): adjoint P_σ† = P_{σ⁻¹} of permutation operators."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.symProjector_isHermitian": {
+              "coverage": "full",
+              "note": "Eq. (6): Hermiticity S_N† = S_N of the symmetric subspace projector."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.symProjector_comm_permOp": {
+              "coverage": "full",
+              "note": "Eq. (6): symmetric projector S_N commutes with every permutation operator P_τ."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.symProjector_idempotent": {
+              "coverage": "full",
+              "note": "Eq. (6): idempotence S_N² = S_N of the symmetric subspace projector."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.symProjector_posSemidef": {
+              "coverage": "full",
+              "note": "Eq. (6): positive semidefiniteness of the symmetric subspace projector S_N."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.trace_symProjector": {
+              "coverage": "full",
+              "note": "Eq. (6) (p. 5): exact symmetric subspace dimension Tr(S_N) = C(d + N − 1, N)."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.symProjector_bilinear_eq_permanent": {
+              "coverage": "full",
+              "note": "Eq. (7): bilinear matrix element ⟨x₁...x_N|S_N|y₁...y_N⟩ = (1/N!) per(⟨x_α|y_β⟩)."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent_gram_nonneg": {
+              "coverage": "full",
+              "note": "Sec. 3: nonnegativity per(A) ≥ 0 of the permanent of any Gram matrix A_{α,β} = ⟨φ_α|φ_β⟩."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent_gluedMinor_eq_deleteRowCol": {
+              "coverage": "full",
+              "note": "Sec. 3 & App. A: at α = 1, cycle-glued minor permanent coincides with standard row/column deletion minor."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.purePosterior_laplace_expansion": {
+              "coverage": "full",
+              "note": "Eq. (11) & Appendix A Eqs. (A.1)–(A.3): exact pure-state posterior Laplace expansion."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.purePosterior_trace": {
+              "coverage": "full",
+              "note": "Eqs. (9) & (12): unit trace Tr(ρ) = 1 of the exact pure-state Bayesian posterior."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_one": {
+              "coverage": "full",
+              "note": "Eq. (22): specialization per₁(A) = per(A) connecting mixed and pure posteriors."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_one": {
+              "coverage": "full",
+              "note": "Cycle count of the identity permutation equals Fintype.card α."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_conj_equiv": {
+              "coverage": "full",
+              "note": "Invariance of permutation cycle count under reindexing equivalences."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_conj": {
+              "coverage": "full",
+              "note": "Conjugation invariance cyc(τ σ τ⁻¹) = cyc(σ) of permutation cycle count."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_inv": {
+              "coverage": "full",
+              "note": "Inversion invariance cyc(σ⁻¹) = cyc(σ) of permutation cycle count."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_eq_cycleType_add_fixed": {
+              "coverage": "full",
+              "note": "Decomposition of permCycleCount into nontrivial cycles plus fixed points."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_neg_one_eq_det": {
+              "coverage": "full",
+              "note": "Sec. 5 (p. 9): exact determinant identity per_{-1}(A) = (−1)^N det(A)."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_submatrix_equiv": {
+              "coverage": "full",
+              "note": "Sec. 4 (p. 8): simultaneous row/column permutation invariance of the α-permanent."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_scale_rows_cols": {
+              "coverage": "full",
+              "note": "Sec. 3–4: diagonal row/column rescaling identity per_a(diag(r) A diag(c)) = (∏ r_i c_i) per_a(A)."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_transpose": {
+              "coverage": "full",
+              "note": "Transpose invariance per_a(Aᵀ) = per_a(A) of the α-permanent."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.ancilla_cycle_count_sum": {
+              "coverage": "full",
+              "note": "Eq. (20): exact ancilla cycle-counting identity ∑_j ∏_α δ_{j_α, j_{σ(α)}} = d_A^{cyc(σ)}."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_gram_eq_sum_ancilla": {
+              "coverage": "full",
+              "note": "Eqs. (20)–(21): Hilbert–Schmidt purification expansion of per_{d_A}(Gram) over ancilla index sequences."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_gram_nonneg": {
+              "coverage": "full",
+              "note": "Sec. 4: nonnegativity per_{d_A}(A) ≥ 0 for every integer ancilla dimension d_A and outcome family φ."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_one_eq_purePosterior": {
+              "coverage": "full",
+              "note": "Eq. (24) reduces identically to pure-state posterior Eq. (9) at d_A = 1."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_trace": {
+              "coverage": "full",
+              "note": "Eq. (24): exact unit trace Tr(ρ^{(S)}) = 1 of the mixed-state Bayesian posterior for all N, d_S, d_A."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_isHermitian": {
+              "coverage": "full",
+              "note": "Eq. (24): Hermiticity (ρ^{(S)})† = ρ^{(S)} of the mixed-state Bayesian posterior."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_posSemidef": {
+              "coverage": "full",
+              "note": "Eq. (24): positive semidefiniteness of the exact mixed-state Bayesian posterior for all N, d_S, d_A."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_rescale": {
+              "coverage": "full",
+              "note": "Sec. 3–4: invariance of mixedPosterior under nonzero scalar rescalings of outcome vectors."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_blockDiag": {
+              "coverage": "full",
+              "note": "Multiplicativity of per_a on block-diagonal matrices for orthogonal POVM groups."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_vonNeumann_basis": {
+              "coverage": "full",
+              "note": "Eq. (27): exact mixed-state von Neumann Laplace rule (ρ^{(S)})_{i,j} = δ_{i,j} (n_i + d_A)/(N + d_S d_A)."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_fin_two": {
+              "coverage": "full",
+              "note": "Closed-form 2×2 α-permanent formula per_a(A) = a² A₀₀ A₁₁ + a A₀₁ A₁₀."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_fin_three": {
+              "coverage": "full",
+              "note": "Closed-form 3×3 α-permanent formula in powers of a."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_removeFixed": {
+              "coverage": "full",
+              "note": "Cycle count decreases by 1 upon removing a fixed point (fixed-point branch of repaired Laplace expansion)."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_shorten": {
+              "coverage": "full",
+              "note": "Cycle count is preserved under gluing τ⁻¹(p) ↦ τ(p) at a non-fixed point (off-diagonal branch of repaired Laplace expansion)."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_row_expansion": {
+              "coverage": "full",
+              "note": "Exact row-glued α-permanent expansion per_a(A) = a A_{r,r} per_a(A(r|r)) + ∑_{c≠r} A_{r,c} per_a(gluedMinor A r c)."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_bordered_expansion": {
+              "coverage": "full",
+              "note": "Repaired Appendix B Eq. (B.4): exact cycle-glued bordered α-permanent expansion."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_repaired_laplace_expansion": {
+              "coverage": "full",
+              "note": "Repaired Sec. 4 Eq. (25): exact cycle-glued Laplace expansion of the mixed-state posterior Eq. (24)."
+            },
+            "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_ones": {
+              "coverage": "full",
+              "note": "Repaired Sec. 4 Eq. (26): exact rising factorial per_a(J_n) = ∏_{r < n} (a + r) (yielding (n_k + d_A − 1) rather than n_k d_A)."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "O(1/N) large-sample convergence of the von Neumann Bayesian posterior to empirical frequencies (Sec. 5).",
+      "boundary": "Proves exact O(1/N) error bound |(n_k + d_A)/(N + d_S d_A) − n_k/N| ≤ (d_S d_A + d_A)/N and Laplace floor (c004 A).",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.BayesPost14.vonNeumann_posterior_asymptotic_bound": {
+              "coverage": "full",
+              "note": "Exact O(1/N) convergence rate and Laplace floor for mixed/pure von Neumann Bayesian posteriors."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The paper derives algebraic Bayesian posterior formulas and does not specify quantum circuits.",
+      "claims": {}
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The paper provides exact permanent/α-permanent posterior estimators without sample-complexity or circuit-resource bounds.",
+      "claims": {}
+    }
+  }
+}

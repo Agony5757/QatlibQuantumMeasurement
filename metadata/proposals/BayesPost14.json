@@ -4,13 +4,13 @@
     "url": "https://arxiv.org/abs/1403.5158v1",
     "sha256": "b4791e0e829e20602f776d761e2d28b8bdd8ac65600c366d03f4e363833fd044"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
-      "locator": "Secs. 2–3, Eqs. (3), (4), (12), and (15)",
-      "statement": "Multinomial likelihood positivity Eq. (3), denominator normalization Eq. (12), Dirichlet/Beta shrinkage posterior mean weights (n_i + α_i)/(N + ∑ α_j), uniform von Neumann POVM Laplace rule (n_k + 1)/(N + d) Eq. (15) yielding a valid diagonal density matrix with ≥ 1/(N+d) floor, observable interval convexity, and trace preservation of finite weighted ensembles Eq. (4).",
+      "locator": "Secs. 2–3 & Appendix A, Eqs. (3)–(15), (A.1)–(A.3)",
+      "statement": "Pure-state multinomial likelihood Eq. (3), weighted-ensemble convexity Eq. (4), symmetric subspace projector S_N = (1/N!) ∑_σ P_σ properties and dimension Tr(S_N) = C(N+d−1, N) Eq. (6), bilinear permanent identity Eq. (7), exact pure posterior ρ_{i,j} = per(B^{(i,j)}) / ((N+d) per(A)) Eq. (9)–(10) with unit trace Eq. (12) and Laplace expansion Eq. (11) & App. A, and Dirichlet/von Neumann pure Laplace rule (n_k + 1)/(N + d) Eq. (15).",
       "status": "proved",
       "gap": "",
       "lean": [
@@ -103,21 +103,323 @@
           "module": "QatlibQuantumMeasurement.Papers.BayesPost14.DirichletMean",
           "statement": "theorem trace_weightedEnsemble : ∀ {ι : Type u_1} [inst : Fintype ι] {V : Type u_2} [inst_1 : AddCommMonoid V] [inst_2 : Module ℝ V] (τ : V →ₗ[ℝ] ℝ)\n  {c : ι → ℝ} {ρ : ι → V},\n  (∀ (i : ι), τ (ρ i) = 1) → ∑ i, c i = 1 → τ (QatlibQuantumMeasurement.Papers.BayesPost14.weightedEnsemble c ρ) = 1",
           "note": "Eq. (4) of 1403.5158v1 in finite weighted-ensemble form (trace preservation): a linear trace functional that is normalised on every state of the ensemble is normalised on the posterior mean."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent_submatrix_equiv",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem matrixPermanent_submatrix_equiv : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]\n  [inst_3 : DecidableEq β] {R : Type u_3} [inst_4 : CommRing R] (A : Matrix β β R) (e₁ e₂ : α ≃ β),\n  QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent (A.submatrix ⇑e₁ ⇑e₂) =\n    QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent A",
+          "note": "Sec. 3 (p. 5): invariance of the ordinary permanent under independent row and column permutations."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.permOp_mul",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem permOp_mul : ∀ (d N : ℕ) (σ τ : Equiv.Perm (Fin N)),\n  QatlibQuantumMeasurement.Papers.BayesPost14.permOp d N σ * QatlibQuantumMeasurement.Papers.BayesPost14.permOp d N τ =\n    QatlibQuantumMeasurement.Papers.BayesPost14.permOp d N (τ * σ)",
+          "note": "Sec. 2 (Eq. (6)): multiplicativity P_σ P_τ = P_{τ σ} of tensor-factor permutation operators."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.permOp_conjTranspose",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem permOp_conjTranspose : ∀ (d N : ℕ) (σ : Equiv.Perm (Fin N)),\n  (QatlibQuantumMeasurement.Papers.BayesPost14.permOp d N σ).conjTranspose =\n    QatlibQuantumMeasurement.Papers.BayesPost14.permOp d N σ⁻¹",
+          "note": "Sec. 2 (Eq. (6)): adjoint P_σ† = P_{σ⁻¹} of permutation operators."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.symProjector_isHermitian",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem symProjector_isHermitian : ∀ (d N : ℕ), (QatlibQuantumMeasurement.Papers.BayesPost14.symProjector d N).IsHermitian",
+          "note": "Eq. (6): Hermiticity S_N† = S_N of the symmetric subspace projector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.symProjector_comm_permOp",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem symProjector_comm_permOp : ∀ (d N : ℕ) (τ : Equiv.Perm (Fin N)),\n  QatlibQuantumMeasurement.Papers.BayesPost14.symProjector d N *\n      QatlibQuantumMeasurement.Papers.BayesPost14.permOp d N τ =\n    QatlibQuantumMeasurement.Papers.BayesPost14.permOp d N τ *\n      QatlibQuantumMeasurement.Papers.BayesPost14.symProjector d N",
+          "note": "Eq. (6): symmetric projector S_N commutes with every permutation operator P_τ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.symProjector_idempotent",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem symProjector_idempotent : ∀ (d N : ℕ),\n  QatlibQuantumMeasurement.Papers.BayesPost14.symProjector d N *\n      QatlibQuantumMeasurement.Papers.BayesPost14.symProjector d N =\n    QatlibQuantumMeasurement.Papers.BayesPost14.symProjector d N",
+          "note": "Eq. (6): idempotence S_N² = S_N of the symmetric subspace projector."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.symProjector_posSemidef",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem symProjector_posSemidef : ∀ (d N : ℕ), (QatlibQuantumMeasurement.Papers.BayesPost14.symProjector d N).PosSemidef",
+          "note": "Eq. (6): positive semidefiniteness of the symmetric subspace projector S_N."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.trace_symProjector",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem trace_symProjector : ∀ (d N : ℕ), (QatlibQuantumMeasurement.Papers.BayesPost14.symProjector d N).trace = ↑((d + N - 1).choose N)",
+          "note": "Eq. (6) (p. 5): exact symmetric subspace dimension Tr(S_N) = C(d + N − 1, N)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.symProjector_bilinear_eq_permanent",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem symProjector_bilinear_eq_permanent : ∀ {d N : ℕ} (x y : Fin N → Fin d → ℂ),\n  star (QatlibQuantumMeasurement.Papers.BayesPost14.tensorVec x) ⬝ᵥ\n      (QatlibQuantumMeasurement.Papers.BayesPost14.symProjector d N).mulVec\n        (QatlibQuantumMeasurement.Papers.BayesPost14.tensorVec y) =\n    (↑N.factorial)⁻¹ *\n      QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent\n        (QatlibQuantumMeasurement.Papers.BayesPost14.crossGram x y)",
+          "note": "Eq. (7): bilinear matrix element ⟨x₁...x_N|S_N|y₁...y_N⟩ = (1/N!) per(⟨x_α|y_β⟩)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent_gram_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem matrixPermanent_gram_nonneg : ∀ {d N : ℕ} (φ : Fin N → Fin d → ℂ),\n  0 ≤\n    QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ)",
+          "note": "Sec. 3: nonnegativity per(A) ≥ 0 of the permanent of any Gram matrix A_{α,β} = ⟨φ_α|φ_β⟩."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent_gluedMinor_eq_deleteRowCol",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem matrixPermanent_gluedMinor_eq_deleteRowCol : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {R : Type u_2} [inst_2 : CommRing R] (A : Matrix ι ι R)\n  {r c : ι},\n  r ≠ c →\n    QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent\n        (QatlibQuantumMeasurement.Papers.BayesPost14.gluedMinor A r c) =\n      ∑ σ, ∏ i, A ↑i ↑(σ i)",
+          "note": "Sec. 3 & App. A: at α = 1, cycle-glued minor permanent coincides with standard row/column deletion minor."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.purePosterior_laplace_expansion",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem purePosterior_laplace_expansion : ∀ {d N : ℕ} (φ : Fin N → Fin d → ℂ) (i j : Fin d),\n  QatlibQuantumMeasurement.Papers.BayesPost14.purePosterior φ i j =\n    ((if i = j then 1 else 0) *\n          QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent\n            (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ) +\n        ∑ r, ∑ c, star (φ r j) * φ c i * ∑ σ, ∏ a, QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ ↑a ↑(σ a)) /\n      (↑(N + d) *\n        QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent\n          (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ))",
+          "note": "Eq. (11) & Appendix A Eqs. (A.1)–(A.3): exact pure-state posterior Laplace expansion."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.purePosterior_trace",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem purePosterior_trace : ∀ {d N : ℕ} (φ : Fin N → Fin d → ℂ),\n  N + d ≠ 0 →\n    QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent\n          (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ) ≠\n        0 →\n      (QatlibQuantumMeasurement.Papers.BayesPost14.purePosterior φ).trace = 1",
+          "note": "Eqs. (9) & (12): unit trace Tr(ρ) = 1 of the exact pure-state Bayesian posterior."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Secs. 2–4, Hilbert–Schmidt prior integration for general non-commuting POVMs and mixed states",
-      "statement": "Exact Haar/Hilbert–Schmidt multidimensional integral representation of the posterior mean for general non-commuting rank-1 POVMs and mixed states.",
-      "status": "open",
-      "gap": "Non-commuting Haar/Hilbert–Schmidt integral evaluation and general mixed-state posterior matrix formulas remain open.",
-      "lean": []
+      "locator": "Sec. 4 & Sec. 5, Eqs. (20)–(24), (27)",
+      "statement": "Hilbert–Schmidt mixed-state purification via ancilla cycle counting ∑_j ∏ δ_{j_α, j_{σ(α)}} = d_A^{cyc(σ)} Eq. (20), α-permanent algebraic properties (per₁ = per, per_{-1} = (−1)^N det, simultaneous conjugation/rescaling invariance, block multiplicativity), total probability Eq. (21), exact mixed posterior ρ^{(S)}_{i,j} = per_{d_A}(B^{(i,j)}) / ((N + d_S d_A) per_{d_A}(A)) Eq. (24) Hermiticity, positive semidefiniteness, unit trace, and rescaling invariance, and exact mixed von Neumann Laplace rule (n_k + d_A)/(N + d_S d_A) Eq. (27).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_one",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem alphaPermanent_one : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {R : Type u_2} [inst_2 : CommRing R] (A : Matrix ι ι R),\n  QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent 1 A =\n    QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent A",
+          "note": "Eq. (22): specialization per₁(A) = per(A) connecting mixed and pure posteriors."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_one",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem permCycleCount_one : ∀ {α : Type u_1} [inst : Fintype α], QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount 1 = Fintype.card α",
+          "note": "Cycle count of the identity permutation equals Fintype.card α."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_conj_equiv",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem permCycleCount_conj_equiv : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (e : α ≃ β) (σ : Equiv.Perm α),\n  QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount (e.permCongr σ) =\n    QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount σ",
+          "note": "Invariance of permutation cycle count under reindexing equivalences."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_conj",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem permCycleCount_conj : ∀ {α : Type u_1} [inst : Fintype α] (τ σ : Equiv.Perm α),\n  QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount (τ * σ * τ⁻¹) =\n    QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount σ",
+          "note": "Conjugation invariance cyc(τ σ τ⁻¹) = cyc(σ) of permutation cycle count."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_inv",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem permCycleCount_inv : ∀ {α : Type u_1} [inst : Fintype α] (σ : Equiv.Perm α),\n  QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount σ⁻¹ =\n    QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount σ",
+          "note": "Inversion invariance cyc(σ⁻¹) = cyc(σ) of permutation cycle count."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_eq_cycleType_add_fixed",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem permCycleCount_eq_cycleType_add_fixed : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (σ : Equiv.Perm α),\n  QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount σ = σ.cycleType.card + (Fintype.card α - σ.cycleType.sum)",
+          "note": "Decomposition of permCycleCount into nontrivial cycles plus fixed points."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_neg_one_eq_det",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem alphaPermanent_neg_one_eq_det : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {R : Type u_2} [inst_2 : CommRing R] (A : Matrix ι ι R),\n  QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent (-1) A = (-1) ^ Fintype.card ι * A.det",
+          "note": "Sec. 5 (p. 9): exact determinant identity per_{-1}(A) = (−1)^N det(A)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_submatrix_equiv",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem alphaPermanent_submatrix_equiv : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]\n  [inst_3 : DecidableEq β] {R : Type u_3} [inst_4 : CommRing R] (a : R) (A : Matrix β β R) (e : α ≃ β),\n  QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a (A.submatrix ⇑e ⇑e) =\n    QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a A",
+          "note": "Sec. 4 (p. 8): simultaneous row/column permutation invariance of the α-permanent."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_scale_rows_cols",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem alphaPermanent_scale_rows_cols : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {R : Type u_2} [inst_2 : CommRing R] (a : R) (r c : ι → R)\n  (A : Matrix ι ι R),\n  QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a (Matrix.of fun i j => r i * c j * A i j) =\n    (∏ i, r i * c i) * QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a A",
+          "note": "Sec. 3–4: diagonal row/column rescaling identity per_a(diag(r) A diag(c)) = (∏ r_i c_i) per_a(A)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_transpose",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem alphaPermanent_transpose : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {R : Type u_2} [inst_2 : CommRing R] (a : R)\n  (A : Matrix ι ι R),\n  QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a A.transpose =\n    QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a A",
+          "note": "Transpose invariance per_a(Aᵀ) = per_a(A) of the α-permanent."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.ancilla_cycle_count_sum",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem ancilla_cycle_count_sum : ∀ (N dA : ℕ) (σ : Equiv.Perm (Fin N)),\n  (∑ j, ∏ i, if j i = j (σ i) then 1 else 0) = ↑dA ^ QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount σ",
+          "note": "Eq. (20): exact ancilla cycle-counting identity ∑_j ∏_α δ_{j_α, j_{σ(α)}} = d_A^{cyc(σ)}."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_gram_eq_sum_ancilla",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem alphaPermanent_gram_eq_sum_ancilla : ∀ {dS N : ℕ} (dA : ℕ) (φ : Fin N → Fin dS → ℂ),\n  QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent (↑dA)\n      (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ) =\n    ∑ j,\n      QatlibQuantumMeasurement.Papers.BayesPost14.matrixPermanent\n        (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat fun α p => if p.2 = j α then φ α p.1 else 0)",
+          "note": "Eqs. (20)–(21): Hilbert–Schmidt purification expansion of per_{d_A}(Gram) over ancilla index sequences."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_gram_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem alphaPermanent_gram_nonneg : ∀ {dS N : ℕ} (dA : ℕ) (φ : Fin N → Fin dS → ℂ),\n  0 ≤\n    QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent (↑dA)\n      (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ)",
+          "note": "Sec. 4: nonnegativity per_{d_A}(A) ≥ 0 for every integer ancilla dimension d_A and outcome family φ."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_one_eq_purePosterior",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem mixedPosterior_one_eq_purePosterior : ∀ {d N : ℕ} (φ : Fin N → Fin d → ℂ),\n  QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior 1 φ =\n    QatlibQuantumMeasurement.Papers.BayesPost14.purePosterior φ",
+          "note": "Eq. (24) reduces identically to pure-state posterior Eq. (9) at d_A = 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_trace",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem mixedPosterior_trace : ∀ {dS N : ℕ} (dA : ℕ) (φ : Fin N → Fin dS → ℂ),\n  N + dS * dA ≠ 0 →\n    QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent (↑dA)\n          (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ) ≠\n        0 →\n      (QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior dA φ).trace = 1",
+          "note": "Eq. (24): exact unit trace Tr(ρ^{(S)}) = 1 of the mixed-state Bayesian posterior for all N, d_S, d_A."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_isHermitian",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem mixedPosterior_isHermitian : ∀ {dS N : ℕ} (dA : ℕ) (φ : Fin N → Fin dS → ℂ),\n  (QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior dA φ).IsHermitian",
+          "note": "Eq. (24): Hermiticity (ρ^{(S)})† = ρ^{(S)} of the mixed-state Bayesian posterior."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_posSemidef",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem mixedPosterior_posSemidef : ∀ {dS N : ℕ} (dA : ℕ) (φ : Fin N → Fin dS → ℂ),\n  0 < N + dS * dA →\n    0 <\n        (QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent (↑dA)\n            (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ)).re →\n      (QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior dA φ).PosSemidef",
+          "note": "Eq. (24): positive semidefiniteness of the exact mixed-state Bayesian posterior for all N, d_S, d_A."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_rescale",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem mixedPosterior_rescale : ∀ {dS N : ℕ} (dA : ℕ) (φ : Fin N → Fin dS → ℂ) (lam : Fin N → ℂ),\n  (∀ (α : Fin N), lam α ≠ 0) →\n    (QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior dA fun α a => lam α * φ α a) =\n      QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior dA φ",
+          "note": "Sec. 3–4: invariance of mixedPosterior under nonzero scalar rescalings of outcome vectors."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_blockDiag",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem alphaPermanent_blockDiag : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype κ]\n  [inst_3 : DecidableEq κ] {R : Type u_3} [inst_4 : CommRing R] (a : R) (g : ι → κ) (A : Matrix ι ι R),\n  (∀ (i j : ι), g i ≠ g j → A i j = 0) →\n    QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a A =\n      ∏ k, QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a (Matrix.of fun i j => A ↑i ↑j)",
+          "note": "Multiplicativity of per_a on block-diagonal matrices for orthogonal POVM groups."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_vonNeumann_basis",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem mixedPosterior_vonNeumann_basis : ∀ {dS N : ℕ} (dA : ℕ),\n  0 < dA →\n    ∀ (outcome : Fin N → Fin dS) (i j : Fin dS),\n      have φ := fun α a => if a = outcome α then 1 else 0;\n      have count := fun k => {α | outcome α = k}.card;\n      QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior dA φ i j =\n        if i = j then ↑(count i + dA) / ↑(N + dS * dA) else 0",
+          "note": "Eq. (27): exact mixed-state von Neumann Laplace rule (ρ^{(S)})_{i,j} = δ_{i,j} (n_i + d_A)/(N + d_S d_A)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_fin_two",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem alphaPermanent_fin_two : ∀ {R : Type u_1} [inst : CommRing R] (a : R) (A : Matrix (Fin 2) (Fin 2) R),\n  QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a A = a ^ 2 * (A 0 0 * A 1 1) + a * (A 0 1 * A 1 0)",
+          "note": "Closed-form 2×2 α-permanent formula per_a(A) = a² A₀₀ A₁₁ + a A₀₁ A₁₀."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_fin_three",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem alphaPermanent_fin_three : ∀ {R : Type u_1} [inst : CommRing R] (a : R) (A : Matrix (Fin 3) (Fin 3) R),\n  QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a A =\n    a ^ 3 * (A 0 0 * A 1 1 * A 2 2) + a ^ 2 * (A 0 0 * A 1 2 * A 2 1 + A 1 1 * A 0 2 * A 2 0 + A 2 2 * A 0 1 * A 1 0) +\n      a * (A 0 1 * A 1 2 * A 2 0 + A 0 2 * A 1 0 * A 2 1)",
+          "note": "Closed-form 3×3 α-permanent formula in powers of a."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Sec. 4, Eqs. (25)–(26) & Appendix B, Eq. (B.4)",
+      "statement": "Explicit Laplace minor expansion of the mixed-state α-permanent posterior (Eq. (25) & Appendix B Eq. (B.4)) and the orthogonal von Neumann α-permanent recurrence (Eq. (26)). Note: the printed forms in Eqs. (25), (B.4), and (26) are refuted by confirmed counterexamples e001–e003 and repaired via the exact cycle-glued minor expansion and rising factorial per_{d_A}(J_n) = ∏_{r < n} (d_A + r).",
+      "status": "proved",
+      "gap": "Printed Eqs. (25), (B.4), and (26) are refuted by confirmed counterexamples e001–e003 (stored separately in supplemental_results s001–s003); repaired cycle-glued expansion and rising factorial are proved in Lean.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_removeFixed",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem permCycleCount_removeFixed : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (p : α) (τ : Equiv.Perm α) (hfix : τ p = p),\n  have σ := { toFun := fun x => ⟨τ ↑x, ⋯⟩, invFun := fun x => ⟨τ⁻¹ ↑x, ⋯⟩, left_inv := ⋯, right_inv := ⋯ };\n  QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount τ =\n    QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount σ + 1",
+          "note": "Cycle count decreases by 1 upon removing a fixed point (fixed-point branch of repaired Laplace expansion)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount_shorten",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem permCycleCount_shorten : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (p : α) (τ : Equiv.Perm α) (hmove : τ p ≠ p),\n  have σ :=\n    { toFun := fun x => if h : τ ↑x = p then ⟨τ p, hmove⟩ else ⟨τ ↑x, h⟩,\n      invFun := fun y => if h : τ⁻¹ ↑y = p then ⟨τ⁻¹ p, ⋯⟩ else ⟨τ⁻¹ ↑y, h⟩, left_inv := ⋯, right_inv := ⋯ };\n  QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount τ =\n    QatlibQuantumMeasurement.Papers.BayesPost14.permCycleCount σ",
+          "note": "Cycle count is preserved under gluing τ⁻¹(p) ↦ τ(p) at a non-fixed point (off-diagonal branch of repaired Laplace expansion)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_row_expansion",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem alphaPermanent_row_expansion : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {R : Type u_2} [inst_2 : CommRing R] (a : R)\n  (A : Matrix ι ι R) (r : ι),\n  QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a A =\n    a * A r r *\n        QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a\n          (QatlibQuantumMeasurement.Papers.BayesPost14.deleteRowCol A r r) +\n      ∑ c,\n        if c ≠ r then\n          A r c *\n            QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a\n              (QatlibQuantumMeasurement.Papers.BayesPost14.gluedMinor A r c)\n        else 0",
+          "note": "Exact row-glued α-permanent expansion per_a(A) = a A_{r,r} per_a(A(r|r)) + ∑_{c≠r} A_{r,c} per_a(gluedMinor A r c)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_bordered_expansion",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem alphaPermanent_bordered_expansion : ∀ {N : ℕ} {R : Type u_1} [inst : CommRing R] (a : R) (B : Matrix (Fin (N + 1)) (Fin (N + 1)) R),\n  have A := Matrix.of fun i j => B i.castSucc j.castSucc;\n  QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a B =\n    a * B (Fin.last N) (Fin.last N) * QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a A +\n        ∑ r,\n          a * B r.castSucc (Fin.last N) * B (Fin.last N) r.castSucc *\n            QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a\n              (QatlibQuantumMeasurement.Papers.BayesPost14.deleteRowCol A r r) +\n      ∑ r,\n        ∑ c,\n          if r ≠ c then\n            B r.castSucc (Fin.last N) * B (Fin.last N) c.castSucc *\n              QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a\n                (QatlibQuantumMeasurement.Papers.BayesPost14.gluedMinor A r c)\n          else 0",
+          "note": "Repaired Appendix B Eq. (B.4): exact cycle-glued bordered α-permanent expansion."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior_repaired_laplace_expansion",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem mixedPosterior_repaired_laplace_expansion : ∀ {dS N : ℕ} (dA : ℕ) (φ : Fin N → Fin dS → ℂ) (i j : Fin dS),\n  QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior dA φ i j =\n    ((↑dA * if i = j then 1 else 0) *\n            QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent (↑dA)\n              (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ) +\n          ∑ r,\n            ↑dA * star (φ r j) * φ r i *\n              QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent (↑dA)\n                (QatlibQuantumMeasurement.Papers.BayesPost14.deleteRowCol\n                  (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ) r r) +\n        ∑ r,\n          ∑ c,\n            if r ≠ c then\n              star (φ r j) * φ c i *\n                QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent (↑dA)\n                  (QatlibQuantumMeasurement.Papers.BayesPost14.gluedMinor\n                    (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ) r c)\n            else 0) /\n      (↑(N + dS * dA) *\n        QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent (↑dA)\n          (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ))",
+          "note": "Repaired Sec. 4 Eq. (25): exact cycle-glued Laplace expansion of the mixed-state posterior Eq. (24)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent_ones",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem alphaPermanent_ones : ∀ {R : Type u_1} [inst : CommRing R] (a : R) (n : ℕ),\n  QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent a (QatlibQuantumMeasurement.Papers.BayesPost14.onesMat n) =\n    ∏ r ∈ Finset.range n, (a + ↑r)",
+          "note": "Repaired Sec. 4 Eq. (26): exact rising factorial per_a(J_n) = ∏_{r < n} (a + r) (yielding (n_k + d_A − 1) rather than n_k d_A)."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Sec. 5, p. 10",
+      "statement": "Large-sample O(1/N) asymptotic convergence of the mixed/pure von Neumann Bayesian posterior weights (n_k + d_A)/(N + d_S d_A) to the empirical frequencies n_k / N with Laplace regularization floor d_A / (N + d_S d_A).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.vonNeumann_posterior_asymptotic_bound",
+          "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+          "statement": "theorem vonNeumann_posterior_asymptotic_bound : ∀ {dS dA N nk : ℕ},\n  0 < N →\n    nk ≤ N →\n      ↑dA / ↑(N + dS * dA) ≤ ↑(nk + dA) / ↑(N + dS * dA) ∧\n        |↑(nk + dA) / ↑(N + dS * dA) - ↑nk / ↑N| ≤ ↑(dS * dA + dA) / ↑N",
+          "note": "Sec. 5 (p. 10): exact O(1/N) convergence |(n_k + d_A)/(N + d_S d_A) − n_k/N| ≤ (d_S d_A + d_A)/N and Laplace floor d_A/(N + d_S d_A)."
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Confirmed counterexample e001 (PDF p. 8, Eq. (25)): printed factor [d_A − 1]^{δ_{k,l}} evaluates to 1 for k ≠ l instead of 0, producing Tr(printedEq25) = 62/59 ≠ 1 = Tr(mixedPosterior) at N = 2, d_S = 2, d_A = 2.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.erratum_e001_eq25_exponent_counterexample",
+        "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+        "statement": "theorem erratum_e001_eq25_exponent_counterexample : have φ := ![![1, 0], ![3 / 5, 4 / 5]];\n(QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior 2 φ).trace = 1 ∧\n  (QatlibQuantumMeasurement.Papers.BayesPost14.printedEq25Distinct 2 φ).trace ≠ 1 ∧\n    QatlibQuantumMeasurement.Papers.BayesPost14.printedEq25Distinct 2 φ ≠\n      QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior 2 φ",
+        "note": "Confirmed counterexample e001 (PDF p. 8, Eq. (25)): printed factor [d_A − 1]^{δ_{k,l}} evaluates to 1 for k ≠ l instead of 0, producing Tr(printedEq25) = 62/59 ≠ 1 = Tr(mixedPosterior) at N = 2, d_S = 2, d_A = 2."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Confirmed counterexample e002 (PDF p. 8 Eq. (25) & p. 12 Eq. (B.4)): even after fixing the exponent typo to (d_A − 1) δ_{k,l}, standard row/column minor deletion A(l, k) destroys cycle gluing for d_A ≥ 2, N ≥ 3: at N = 3, d_S = 2, d_A = 2, per₂(A(2|0)) = 8/5 ≠ 16/5 = per₂(gluedMinor A 2 0) and Tr(fixedCoeffStandardMinorEq25) = 509/525 ≠ 1.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.erratum_e002_eqB4_and_eq25_minor_counterexample",
+        "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+        "statement": "theorem erratum_e002_eqB4_and_eq25_minor_counterexample : have φ := ![![1, 0], ![3 / 5, 4 / 5], ![4 / 5, -(3 / 5)]];\nQatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent 2\n      ((QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ).submatrix (Fin.succAbove 2) (Fin.succAbove 0)) ≠\n    QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent 2\n      (QatlibQuantumMeasurement.Papers.BayesPost14.gluedMinor (QatlibQuantumMeasurement.Papers.BayesPost14.gramMat φ) 2\n        0) ∧\n  (QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior 2 φ).trace = 1 ∧\n    (QatlibQuantumMeasurement.Papers.BayesPost14.fixedCoeffStandardMinorEq25 2 φ).trace ≠ 1 ∧\n      QatlibQuantumMeasurement.Papers.BayesPost14.fixedCoeffStandardMinorEq25 2 φ ≠\n        QatlibQuantumMeasurement.Papers.BayesPost14.mixedPosterior 2 φ",
+        "note": "Confirmed counterexample e002 (PDF p. 8 Eq. (25) & p. 12 Eq. (B.4)): even after fixing the exponent typo to (d_A − 1) δ_{k,l}, standard row/column minor deletion A(l, k) destroys cycle gluing for d_A ≥ 2, N ≥ 3: at N = 3, d_S = 2, d_A = 2, per₂(A(2|0)) = 8/5 ≠ 16/5 = per₂(gluedMinor A 2 0) and Tr(fixedCoeffStandardMinorEq25) = 509/525 ≠ 1."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Confirmed counterexample e003 (PDF p. 9, Eq. (26)): printed recurrence per_{d_A}(A) = n_k d_A per_{d_A}(A(k, k)) fails for all n_k ≥ 2, d_A ≥ 2 since per_{d_A}(J_n) = (n + d_A − 1) per_{d_A}(J_{n−1}); at n = 2, d_A = 2, per₂(J₂) = 6 ≠ 8 = 2 · 2 · per₂(J₁).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.BayesPost14.erratum_e003_eq26_rising_factorial_counterexample",
+        "module": "QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior",
+        "statement": "theorem erratum_e003_eq26_rising_factorial_counterexample : QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent 2 (QatlibQuantumMeasurement.Papers.BayesPost14.onesMat 2) =\n    6 ∧\n  QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent 2 (QatlibQuantumMeasurement.Papers.BayesPost14.onesMat 1) =\n      2 ∧\n    QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent 2\n          (QatlibQuantumMeasurement.Papers.BayesPost14.onesMat 2) ≠\n        2 * 2 *\n          QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent 2\n            (QatlibQuantumMeasurement.Papers.BayesPost14.onesMat 1) ∧\n      ∀ (n dA : ℕ),\n        2 ≤ n →\n          2 ≤ dA →\n            QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent (↑dA)\n                (QatlibQuantumMeasurement.Papers.BayesPost14.onesMat n) ≠\n              ↑n * ↑dA *\n                QatlibQuantumMeasurement.Papers.BayesPost14.alphaPermanent (↑dA)\n                  (QatlibQuantumMeasurement.Papers.BayesPost14.onesMat (n - 1))",
+        "note": "Confirmed counterexample e003 (PDF p. 9, Eq. (26)): printed recurrence per_{d_A}(A) = n_k d_A per_{d_A}(A(k, k)) fails for all n_k ≥ 2, d_A ≥ 2 since per_{d_A}(J_n) = (n + d_A − 1) per_{d_A}(J_{n−1}); at n = 2, d_A = 2, per₂(J₂) = 6 ≠ 8 = 2 · 2 · per₂(J₁)."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "https://github.com/Agony5757/QatlibQuantumMeasurement/actions/runs/48884673369"
+    "evidence": "Local Batch 14 delivery 2 verification at commit dd5d1a7cc4c3505173754742b8744debe1f9ec66: check.py lint, lake build QatlibQuantumMeasurement (5250 jobs), and check.py audit passed with only standard axioms."
   }
 }

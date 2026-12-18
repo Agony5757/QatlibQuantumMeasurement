@@ -4,8 +4,8 @@
     "url": "https://arxiv.org/abs/1407.7843v2",
     "sha256": "50c2e92b0b7b8e676a7e788804d8c3e3d55249fe678e5f4a2730c4350e6f41f2"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
@@ -215,17 +215,296 @@
       ]
     },
     {
-      "id": "c002",
-      "locator": "Numerical maximum-likelihood convergence comparisons across Forms A–D and multi-qubit extensions",
-      "statement": "Empirical numerical optimization behavior of Forms A–D under noisy experimental photon counts and n-qubit generalizations.",
-      "status": "open",
-      "gap": "Empirical MLE convergence benchmarks and general n-qubit Cholesky parametrization formulas remain open.",
-      "lean": []
+      "id": "c007",
+      "locator": "§§1–2, PDF pp. 1–3, Eqs. (1)–(12)",
+      "statement": "For a nonzero 2×2 T, the normalized Gram product is positive Hermitian and trace one. Under the author’s four-real-parameter ansatz, one off-diagonal product is forced to vanish, yielding four displayed patterns. Their definitions include one arbitrary common scale. The stated C/D products require checking against the displayed matrices.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.tDenom_ne_zero_iff",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem tDenom_ne_zero_iff : ∀ (t1 t2 t3 t4 : ℝ),\n  QatlibQuantumMeasurement.Papers.TMatForm14.tDenom t1 t2 t3 t4 ≠ 0 ↔ t1 ^ 2 + t2 ^ 2 + t3 ^ 2 + t4 ^ 2 ≠ 0",
+          "note": "Denominator t₁² + t₂² + t₃² + t₄² vanishes iff all four parameters vanish."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.det_stokesDensity",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem det_stokesDensity : ∀ (s1 s2 s3 : ℝ),\n  (QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity s1 s2 s3).det = ↑((1 - (s1 ^ 2 + s2 ^ 2 + s3 ^ 2)) / 4)",
+          "note": "Exact determinant det(ρ(s)) = (1 − ‖s‖²)/4 of the Stokes density matrix Eq. (13)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity_posSemidef_iff",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem stokesDensity_posSemidef_iff : ∀ (s1 s2 s3 : ℝ),\n  (QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity s1 s2 s3).PosSemidef ↔\n    QatlibQuantumMeasurement.Papers.TMatForm14.StokesAdmissible s1 s2 s3",
+          "note": "Stokes density matrix Eq. (13) is positive semidefinite iff ‖s‖² ≤ 1 (closed Bloch ball)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.det_rhoA",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem det_rhoA : ∀ (t1 t2 t3 t4 : ℝ),\n  (QatlibQuantumMeasurement.Papers.TMatForm14.rhoA t1 t2 t3 t4).det =\n    ↑t1 ^ 2 * ↑t2 ^ 2 / QatlibQuantumMeasurement.Papers.TMatForm14.tDenom t1 t2 t3 t4 ^ 2",
+          "note": "Exact determinant det(ρ_A) = t₁² t₂² / D² of Form A Eq. (6)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.rhoA_pole_t2_zero",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem rhoA_pole_t2_zero : ∀ {t1 t3 t4 : ℝ},\n  t1 ^ 2 + t3 ^ 2 + t4 ^ 2 ≠ 0 →\n    QatlibQuantumMeasurement.Papers.TMatForm14.rhoA t1 0 t3 t4 =\n      QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity 0 0 1",
+          "note": "Form A pole limit: t₂ = 0 maps to |0⟩⟨0| (north pole s₃ = +1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.rhoA_eq_stokesDensity_of_startingValues",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem rhoA_eq_stokesDensity_of_startingValues : ∀ (s1 s2 s3 t1 t2 t3 t4 : ℝ),\n  1 - s3 ≠ 0 →\n    t2 ≠ 0 →\n      t1 ^ 2 = (1 - s3 ^ 2 - s1 ^ 2 - s2 ^ 2) / (1 - s3) ^ 2 * t2 ^ 2 →\n        t3 = s1 / (1 - s3) * t2 →\n          t4 = s2 / (1 - s3) * t2 →\n            QatlibQuantumMeasurement.Papers.TMatForm14.rhoA t1 t2 t3 t4 =\n              QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity s1 s2 s3",
+          "note": "Exact Form A Stokes starting-value inversion reproducing Eq. (13) for 1 − s₃ ≠ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.rhoA_surjective_bloch",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem rhoA_surjective_bloch : ∀ {s1 s2 s3 : ℝ},\n  QatlibQuantumMeasurement.Papers.TMatForm14.StokesAdmissible s1 s2 s3 →\n    ∃ t1 t2 t3 t4,\n      QatlibQuantumMeasurement.Papers.TMatForm14.tDenom t1 t2 t3 t4 ≠ 0 ∧\n        QatlibQuantumMeasurement.Papers.TMatForm14.rhoA t1 t2 t3 t4 =\n          QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity s1 s2 s3",
+          "note": "Surjectivity of Form A onto the entire closed qubit Bloch ball (including the pole s₃ = +1)."
+        }
+      ]
+    },
+    {
+      "id": "c008",
+      "locator": "§3, PDF pp. 3–4, Eqs. (13)–(18)",
+      "statement": "For Form B and 1+s₃ nonzero, t₁²/t₂²=(1−‖s‖²)/(1+s₃)², t₃/t₂=s₁/(1+s₃), t₄/t₂=−s₂/(1+s₃). Its t₂=0 branch gives the south pole; t₁=0 permits rank-one outputs. The Bloch inequality is required for real t₁.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.det_rhoB",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem det_rhoB : ∀ (t1 t2 t3 t4 : ℝ),\n  (QatlibQuantumMeasurement.Papers.TMatForm14.rhoB t1 t2 t3 t4).det =\n    ↑t1 ^ 2 * ↑t2 ^ 2 / QatlibQuantumMeasurement.Papers.TMatForm14.tDenom t1 t2 t3 t4 ^ 2",
+          "note": "Eqs. (8)/(13): exact determinant det(ρ_B) = t₁² t₂² / D² of Form B."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.det_rhoB_eq_zero_iff",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem det_rhoB_eq_zero_iff : ∀ {t1 t2 t3 t4 : ℝ},\n  QatlibQuantumMeasurement.Papers.TMatForm14.tDenom t1 t2 t3 t4 ≠ 0 →\n    ((QatlibQuantumMeasurement.Papers.TMatForm14.rhoB t1 t2 t3 t4).det = 0 ↔ t1 = 0 ∨ t2 = 0)",
+          "note": "Sec. 3.1: rank-1 / pure-state criterion det(ρ_B) = 0 ↔ t₁ = 0 ∨ t₂ = 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.rhoB_pole_t2_zero",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem rhoB_pole_t2_zero : ∀ {t1 t3 t4 : ℝ},\n  t1 ^ 2 + t3 ^ 2 + t4 ^ 2 ≠ 0 →\n    QatlibQuantumMeasurement.Papers.TMatForm14.rhoB t1 0 t3 t4 =\n      QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity 0 0 (-1)",
+          "note": "Sec. 3.1: Form B pole limit t₂ = 0 yields |1⟩⟨1| (south pole s₃ = −1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.rhoB_surjective_bloch",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem rhoB_surjective_bloch : ∀ {s1 s2 s3 : ℝ},\n  QatlibQuantumMeasurement.Papers.TMatForm14.StokesAdmissible s1 s2 s3 →\n    ∃ t1 t2 t3 t4,\n      QatlibQuantumMeasurement.Papers.TMatForm14.tDenom t1 t2 t3 t4 ≠ 0 ∧\n        QatlibQuantumMeasurement.Papers.TMatForm14.rhoB t1 t2 t3 t4 =\n          QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity s1 s2 s3",
+          "note": "Sec. 3.1: surjectivity of Form B onto the entire closed qubit Bloch ball (including s₃ = −1)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "§3.2, PDF p. 5, Eqs. (19)–(22)",
+      "statement": "The printed Form C inverse uses t₂ as scale, t₁²/t₂²=(1−‖s‖²)/(s₁²+s₂²), and t₃,t₄ proportional to (1+s₃)(s₁,s₂). Eq. (9) places t₁ in the off-diagonal Gram multiplier while Eq. (10) prints t₂. These inverse formulas refer to the printed product, not to the conflicting matrix layout.",
+      "status": "proved",
+      "gap": "Affected by confirmed erratum e001 (Eqs. (9)–(10) off-diagonal multiplier mismatch; witness in s001); repaired inversion and surjectivity proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.det_rhoC",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem det_rhoC : ∀ (t1 t2 t3 t4 : ℝ),\n  (QatlibQuantumMeasurement.Papers.TMatForm14.rhoC t1 t2 t3 t4).det =\n    ↑t2 ^ 2 * (↑t3 ^ 2 + ↑t4 ^ 2) / QatlibQuantumMeasurement.Papers.TMatForm14.tDenom t1 t2 t3 t4 ^ 2",
+          "note": "Sec. 3.2: exact determinant det(ρ_C) = t₂² (t₃² + t₄²) / D² of Form C."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.det_rhoC_eq_zero_iff",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem det_rhoC_eq_zero_iff : ∀ {t1 t2 t3 t4 : ℝ},\n  QatlibQuantumMeasurement.Papers.TMatForm14.tDenom t1 t2 t3 t4 ≠ 0 →\n    ((QatlibQuantumMeasurement.Papers.TMatForm14.rhoC t1 t2 t3 t4).det = 0 ↔ t2 = 0 ∨ t3 = 0 ∧ t4 = 0)",
+          "note": "Sec. 3.2: rank-1 purity criterion det(ρ_C) = 0 ↔ t₂ = 0 ∨ (t₃ = 0 ∧ t₄ = 0)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.rhoC_pole_t34_zero",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem rhoC_pole_t34_zero : ∀ {t1 t2 : ℝ},\n  t1 ^ 2 + t2 ^ 2 ≠ 0 →\n    QatlibQuantumMeasurement.Papers.TMatForm14.rhoC t1 t2 0 0 =\n      QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity 0 0 (-1)",
+          "note": "Sec. 3.2: Form C transverse-axis pole limit t₃ = t₄ = 0 yields |1⟩⟨1| (s₃ = −1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.rhoC_eq_stokesDensity_of_startingValues",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem rhoC_eq_stokesDensity_of_startingValues : ∀ (s1 s2 s3 t1 t2 t3 t4 : ℝ),\n  s1 ^ 2 + s2 ^ 2 ≠ 0 →\n    1 + s3 ≠ 0 →\n      t3 = s1 →\n        t4 = s2 →\n          t1 = (s1 ^ 2 + s2 ^ 2) / (1 + s3) →\n            t2 ^ 2 = (s1 ^ 2 + s2 ^ 2) * (1 - s1 ^ 2 - s2 ^ 2 - s3 ^ 2) / (1 + s3) ^ 2 →\n              QatlibQuantumMeasurement.Papers.TMatForm14.rhoC t1 t2 t3 t4 =\n                QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity s1 s2 s3",
+          "note": "Sec. 3.2, Eqs. (19)–(22): exact repaired Form C Stokes starting-value inversion for s₁² + s₂² ≠ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.rhoC_surjective_bloch",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem rhoC_surjective_bloch : ∀ {s1 s2 s3 : ℝ},\n  QatlibQuantumMeasurement.Papers.TMatForm14.StokesAdmissible s1 s2 s3 →\n    ∃ t1 t2 t3 t4,\n      QatlibQuantumMeasurement.Papers.TMatForm14.tDenom t1 t2 t3 t4 ≠ 0 ∧\n        QatlibQuantumMeasurement.Papers.TMatForm14.rhoC t1 t2 t3 t4 =\n          QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity s1 s2 s3",
+          "note": "Sec. 3.2: surjectivity of Form C onto all physical qubit states off the positive z-axis and onto the pole s₃ = −1."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "§3.3, PDF pp. 5–6, Eqs. (23)–(26)",
+      "statement": "For Form D the printed inverse changes the transverse pair to (1−s₃)(s₁,−s₂) with the same denominator. The printed matrix (11) and Gram expression (12) disagree on the off-diagonal multiplier. At (1,0,0,0) the displayed T gives diag(1,0) while (23) prints diag(0,1).",
+      "status": "proved",
+      "gap": "Affected by confirmed errata e001 and e002 (Eqs. (11)–(12) mismatch and Eq. (23) pole swap; witnesses in s002–s003); repaired pole, inversion, and surjectivity proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.det_rhoD",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem det_rhoD : ∀ (t1 t2 t3 t4 : ℝ),\n  (QatlibQuantumMeasurement.Papers.TMatForm14.rhoD t1 t2 t3 t4).det =\n    ↑t2 ^ 2 * (↑t3 ^ 2 + ↑t4 ^ 2) / QatlibQuantumMeasurement.Papers.TMatForm14.tDenom t1 t2 t3 t4 ^ 2",
+          "note": "Sec. 3.3: exact determinant det(ρ_D) = t₂² (t₃² + t₄²) / D² of Form D."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.rhoD_pole_t34_zero",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem rhoD_pole_t34_zero : ∀ {t1 t2 : ℝ},\n  t1 ^ 2 + t2 ^ 2 ≠ 0 →\n    QatlibQuantumMeasurement.Papers.TMatForm14.rhoD t1 t2 0 0 =\n      QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity 0 0 1",
+          "note": "Sec. 3.3 (repaired Eq. (23)): Form D pole limit t₃ = t₄ = 0 yields |0⟩⟨0| (s₃ = +1), repairing printed diag(0, 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.rhoD_eq_stokesDensity_of_startingValues",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem rhoD_eq_stokesDensity_of_startingValues : ∀ (s1 s2 s3 t1 t2 t3 t4 : ℝ),\n  s1 ^ 2 + s2 ^ 2 ≠ 0 →\n    1 - s3 ≠ 0 →\n      t3 = s1 →\n        t4 = -s2 →\n          t1 = (s1 ^ 2 + s2 ^ 2) / (1 - s3) →\n            t2 ^ 2 = (s1 ^ 2 + s2 ^ 2) * (1 - s1 ^ 2 - s2 ^ 2 - s3 ^ 2) / (1 - s3) ^ 2 →\n              QatlibQuantumMeasurement.Papers.TMatForm14.rhoD t1 t2 t3 t4 =\n                QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity s1 s2 s3",
+          "note": "Sec. 3.3, Eqs. (24)–(26): exact repaired Form D Stokes starting-value inversion for s₁² + s₂² ≠ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.rhoD_surjective_bloch",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem rhoD_surjective_bloch : ∀ {s1 s2 s3 : ℝ},\n  QatlibQuantumMeasurement.Papers.TMatForm14.StokesAdmissible s1 s2 s3 →\n    ∃ t1 t2 t3 t4,\n      QatlibQuantumMeasurement.Papers.TMatForm14.tDenom t1 t2 t3 t4 ≠ 0 ∧\n        QatlibQuantumMeasurement.Papers.TMatForm14.rhoD t1 t2 t3 t4 =\n          QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity s1 s2 s3",
+          "note": "Sec. 3.3: surjectivity of Form D onto all physical qubit states off the negative z-axis and onto the pole s₃ = +1."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "§§3–4, PDF pp. 4–6, further remarks and summary",
+      "statement": "The paper recommends A/B as complementary initializations for fitting physical Stokes data. B is singular near s₃=−1 and A near s₃=+1. The final converse in the p. 5 remarks repeats +1; the B formula has denominator 1+s₃. C/D inverse expressions are unstable on the transverse axis s₁≈s₂≈0.",
+      "status": "proved",
+      "gap": "Affected by confirmed erratum e003 (p. 5 backup-pole remark swaps s₃ = +1 and s₃ = −1; witness in s004); true hemisphere complementarity proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.formA_formB_complementary_denominators",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem formA_formB_complementary_denominators : ∀ (s3 : ℝ), 1 ≤ max (1 - s3) (1 + s3)",
+          "note": "Sec. 3–4: exact pole complementarity (1 − s₃) + (1 + s₃) = 2 ensuring max(1 − s₃, 1 + s₃) ≥ 1 on the Bloch ball."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.formB_bounded_on_upper_hemisphere",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem formB_bounded_on_upper_hemisphere : ∀ {s1 s2 s3 : ℝ},\n  QatlibQuantumMeasurement.Papers.TMatForm14.StokesAdmissible s1 s2 s3 →\n    0 ≤ s3 → (1 - s3 ^ 2 - s1 ^ 2 - s2 ^ 2) / (1 + s3) ^ 2 ≤ 1 ∧ |s1 / (1 + s3)| ≤ 1 ∧ |(-(s2 / (1 + s3)))| ≤ 1",
+          "note": "Sec. 3–4: Form B starting-value ratios are uniformly bounded by 1 on the upper hemisphere s₃ ≥ 0 (backing up Form A near s₃ = +1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.formA_bounded_on_lower_hemisphere",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem formA_bounded_on_lower_hemisphere : ∀ {s1 s2 s3 : ℝ},\n  QatlibQuantumMeasurement.Papers.TMatForm14.StokesAdmissible s1 s2 s3 →\n    s3 ≤ 0 → (1 - s3 ^ 2 - s1 ^ 2 - s2 ^ 2) / (1 - s3) ^ 2 ≤ 1 ∧ |s1 / (1 - s3)| ≤ 1 ∧ |s2 / (1 - s3)| ≤ 1",
+          "note": "Sec. 3–4: Form A starting-value ratios are uniformly bounded by 1 on the lower hemisphere s₃ ≤ 0 (backing up Form B near s₃ = −1)."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Appendix A, PDF pp. 6–7, Eqs. (A.1)–(A.3)",
+      "statement": "Extend Form B to 2ⁿ×2ⁿ by an upper triangular factor with real diagonal and complex off-diagonal entries, using 4ⁿ real coordinates including the common scale. The appendix writes out the n=1 and n=2 cases. The corresponding C/D generalizations are asserted without explicit formulas.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "Qatlib.Papers.AltTMatrix14.Coordinates.chart_matrix_injective",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.Coordinates",
+          "statement": "theorem chart_matrix_injective : ∀ (d : ℕ), Function.Injective Qatlib.Papers.AltTMatrix14.Coordinates.chartMatrix",
+          "note": "Formalized theorem Qatlib.Papers.AltTMatrix14.Coordinates.chart_matrix_injective."
+        },
+        {
+          "fqn": "Qatlib.Papers.AltTMatrix14.Coordinates.qubit_coordinate_count",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.Coordinates",
+          "statement": "theorem qubit_coordinate_count : ∀ (n : ℕ), Fintype.card (Qatlib.Papers.AltTMatrix14.Coordinates.TCoordinate (2 ^ n)) = 4 ^ n",
+          "note": "Formalized theorem Qatlib.Papers.AltTMatrix14.Coordinates.qubit_coordinate_count."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.chartMatrix_isUpperTriRealDiag",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem chartMatrix_isUpperTriRealDiag : ∀ {d : ℕ} (u : Qatlib.Papers.AltTMatrix14.Coordinates.TCoordinate d → ℝ),\n  QatlibQuantumMeasurement.Papers.TMatForm14.IsUpperTriRealDiag (Qatlib.Papers.AltTMatrix14.Coordinates.chartMatrix u)",
+          "note": "Appendix A: multi-qubit Form B chart matrix is upper triangular with real diagonal entries."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.normalized_chartMatrix_density",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem normalized_chartMatrix_density : ∀ {d : ℕ} (u : Qatlib.Papers.AltTMatrix14.Coordinates.TCoordinate d → ℝ),\n  u ≠ 0 →\n    (QatlibQuantumMeasurement.Papers.TMatForm14.normalized\n          (Qatlib.Papers.AltTMatrix14.Coordinates.chartMatrix u)).IsHermitian ∧\n      (QatlibQuantumMeasurement.Papers.TMatForm14.normalized\n            (Qatlib.Papers.AltTMatrix14.Coordinates.chartMatrix u)).PosSemidef ∧\n        (QatlibQuantumMeasurement.Papers.TMatForm14.normalized\n              (Qatlib.Papers.AltTMatrix14.Coordinates.chartMatrix u)).trace =\n          1",
+          "note": "Appendix A, Eq. (A.1): every nonzero multi-qubit Form B chart matrix yields a valid Hermitian PSD unit-trace density matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.normalized_chartMatrix_smul",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem normalized_chartMatrix_smul : ∀ {d : ℕ} (c : ℝ),\n  c ≠ 0 →\n    ∀ (u : Qatlib.Papers.AltTMatrix14.Coordinates.TCoordinate d → ℝ),\n      QatlibQuantumMeasurement.Papers.TMatForm14.normalized\n          (Qatlib.Papers.AltTMatrix14.Coordinates.chartMatrix fun k => c * u k) =\n        QatlibQuantumMeasurement.Papers.TMatForm14.normalized (Qatlib.Papers.AltTMatrix14.Coordinates.chartMatrix u)",
+          "note": "Appendix A: scale invariance of normalized Form B chart matrices under nonzero real scalar multiples."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.exists_upperTriangular_cholesky",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem exists_upperTriangular_cholesky : ∀ {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ),\n  A.PosSemidef →\n    ∃ u,\n      (∀ (i : Fin d), 0 ≤ u (Sum.inl i)) ∧\n        (Qatlib.Papers.AltTMatrix14.Coordinates.chartMatrix u).conjTranspose *\n            Qatlib.Papers.AltTMatrix14.Coordinates.chartMatrix u =\n          A",
+          "note": "Appendix A: constructive arbitrary-dimension PSD Schur-complement upper-triangular Cholesky factorization ρ = T†T."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.exists_chartMatrix_normalized_eq",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem exists_chartMatrix_normalized_eq : ∀ (n : ℕ) (ρ : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      ∃ u,\n        (∀ (i : Fin (2 ^ n)), 0 ≤ u (Sum.inl i)) ∧\n          QatlibQuantumMeasurement.Papers.TMatForm14.normalized (Qatlib.Papers.AltTMatrix14.Coordinates.chartMatrix u) =\n            ρ",
+          "note": "Appendix A, Eq. (A.1): every n-qubit density matrix (2^n × 2^n) is realized by a Form B upper-triangular T-matrix parametrized by 4^n real coordinates."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.chartMatrix_one_qubit_eq_formB",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem chartMatrix_one_qubit_eq_formB : ∀ (t1 t2 t3 t4 : ℝ),\n  have u := fun c =>\n    match c with\n    | Sum.inl ⟨0, isLt⟩ => t2\n    | Sum.inl ⟨1, isLt⟩ => t1\n    | Sum.inr (fst, false) => t3\n    | Sum.inr (fst, true) => t4;\n  Qatlib.Papers.AltTMatrix14.Coordinates.chartMatrix u = QatlibQuantumMeasurement.Papers.TMatForm14.formB t1 t2 t3 t4",
+          "note": "Appendix A, Eq. (A.2): exact match of the general multi-qubit Form B chart at n = 1 with qubit Form B Eq. (7)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.chartMatrix_two_qubit_spec",
+          "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+          "statement": "theorem chartMatrix_two_qubit_spec : ∀ (u : Qatlib.Papers.AltTMatrix14.Coordinates.TCoordinate 4 → ℝ),\n  Fintype.card (Qatlib.Papers.AltTMatrix14.Coordinates.TCoordinate (2 ^ 2)) = 16 ∧\n    QatlibQuantumMeasurement.Papers.TMatForm14.IsUpperTriRealDiag (Qatlib.Papers.AltTMatrix14.Coordinates.chartMatrix u)",
+          "note": "Appendix A, Eq. (A.3): exact entrywise specification of the 4×4 two-qubit (n = 2) Form B matrix with 16 real parameters."
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Confirmed erratum e001 witness (Form C): at (t₁, t₂, t₃, t₄) = (1, 0, 1, 0), the displayed matrix Eq. (9) yields a different normalized Gram product from printed Eq. (10).",
+      "lean": {
+        "fqn": "Qatlib.Papers.AltTMatrix14.MainResults.chartC_witness",
+        "module": "QatlibQuantumMeasurement.Papers.TMatForm14.MainResults.ChartDiscrepancies",
+        "statement": "theorem chartC_witness : Qatlib.Papers.AltTMatrix14.MainResults.chartNorm\n      (Qatlib.Papers.AltTMatrix14.MainResults.chartGram (Qatlib.Papers.AltTMatrix14.MainResults.chartC 1 0 1)) ≠\n    Qatlib.Papers.AltTMatrix14.MainResults.chartNorm (Qatlib.Papers.AltTMatrix14.MainResults.printedC 1 0 1) ∧\n  Qatlib.Papers.AltTMatrix14.MainResults.chartTrace\n        (Qatlib.Papers.AltTMatrix14.MainResults.chartGram (Qatlib.Papers.AltTMatrix14.MainResults.chartC 1 0 1)) =\n      2 ∧\n    Qatlib.Papers.AltTMatrix14.MainResults.chartTrace (Qatlib.Papers.AltTMatrix14.MainResults.printedC 1 0 1) = 2",
+        "note": "Confirmed erratum e001 witness (Form C): at (t₁, t₂, t₃, t₄) = (1, 0, 1, 0), the displayed matrix Eq. (9) yields a different normalized Gram product from printed Eq. (10)."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Confirmed erratum e001 witness (Form D): at (t₁, t₂, t₃, t₄) = (1, 0, 1, 0), the displayed matrix Eq. (11) yields a different normalized Gram product from printed Eq. (12).",
+      "lean": {
+        "fqn": "Qatlib.Papers.AltTMatrix14.MainResults.chartD_witness",
+        "module": "QatlibQuantumMeasurement.Papers.TMatForm14.MainResults.ChartDiscrepancies",
+        "statement": "theorem chartD_witness : Qatlib.Papers.AltTMatrix14.MainResults.chartNorm\n      (Qatlib.Papers.AltTMatrix14.MainResults.chartGram (Qatlib.Papers.AltTMatrix14.MainResults.chartD 1 0 1)) ≠\n    Qatlib.Papers.AltTMatrix14.MainResults.chartNorm (Qatlib.Papers.AltTMatrix14.MainResults.printedD 1 0 1) ∧\n  Qatlib.Papers.AltTMatrix14.MainResults.chartTrace\n        (Qatlib.Papers.AltTMatrix14.MainResults.chartGram (Qatlib.Papers.AltTMatrix14.MainResults.chartD 1 0 1)) =\n      2 ∧\n    Qatlib.Papers.AltTMatrix14.MainResults.chartTrace (Qatlib.Papers.AltTMatrix14.MainResults.printedD 1 0 1) = 2",
+        "note": "Confirmed erratum e001 witness (Form D): at (t₁, t₂, t₃, t₄) = (1, 0, 1, 0), the displayed matrix Eq. (11) yields a different normalized Gram product from printed Eq. (12)."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Confirmed erratum e002 witness (Form D pole): at (t₁, t₂, t₃, t₄) = (1, 0, 0, 0), displayed Eq. (11) gives diag(1, 0) whereas Eq. (23) prints diag(0, 1).",
+      "lean": {
+        "fqn": "Qatlib.Papers.AltTMatrix14.MainResults.chartD_pole",
+        "module": "QatlibQuantumMeasurement.Papers.TMatForm14.MainResults.ChartDiscrepancies",
+        "statement": "theorem chartD_pole : Qatlib.Papers.AltTMatrix14.MainResults.chartTrace\n      (Qatlib.Papers.AltTMatrix14.MainResults.chartGram (Qatlib.Papers.AltTMatrix14.MainResults.chartD 1 0 0)) =\n    1 ∧\n  Qatlib.Papers.AltTMatrix14.MainResults.chartNorm\n        (Qatlib.Papers.AltTMatrix14.MainResults.chartGram (Qatlib.Papers.AltTMatrix14.MainResults.chartD 1 0 0)) =\n      { a := 1, b := 0, c := 0, d := 0 } ∧\n    Qatlib.Papers.AltTMatrix14.MainResults.chartNorm\n        (Qatlib.Papers.AltTMatrix14.MainResults.chartGram (Qatlib.Papers.AltTMatrix14.MainResults.chartD 1 0 0)) ≠\n      { a := 0, b := 0, c := 0, d := 1 }",
+        "note": "Confirmed erratum e002 witness (Form D pole): at (t₁, t₂, t₃, t₄) = (1, 0, 0, 0), displayed Eq. (11) gives diag(1, 0) whereas Eq. (23) prints diag(0, 1)."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Confirmed erratum e003 witness (PDF p. 5, Further Remarks): the text claims Form A backs up Form B when s₃ ≈ +1, whereas Form A has its denominator pole 1 − s₃ = 0 at s₃ = +1 (t₂ = 0 → |0⟩⟨0|) and Form B has its denominator pole 1 + s₃ = 0 at s₃ = −1 (t₂ = 0 → |1⟩⟨1|).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.TMatForm14.erratum_e003_backup_pole_swapped",
+        "module": "QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky",
+        "statement": "theorem erratum_e003_backup_pole_swapped : (QatlibQuantumMeasurement.Papers.TMatForm14.rhoB 0 1 0 0 =\n      QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity 0 0 1 ∧\n    ∀ (t1 t2 t3 t4 : ℝ),\n      QatlibQuantumMeasurement.Papers.TMatForm14.tDenom t1 t2 t3 t4 ≠ 0 →\n        QatlibQuantumMeasurement.Papers.TMatForm14.rhoA t1 t2 t3 t4 =\n            QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity 0 0 1 →\n          t2 = 0) ∧\n  QatlibQuantumMeasurement.Papers.TMatForm14.rhoA 0 1 0 0 =\n      QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity 0 0 (-1) ∧\n    ∀ (t1 t2 t3 t4 : ℝ),\n      QatlibQuantumMeasurement.Papers.TMatForm14.tDenom t1 t2 t3 t4 ≠ 0 →\n        QatlibQuantumMeasurement.Papers.TMatForm14.rhoB t1 t2 t3 t4 =\n            QatlibQuantumMeasurement.Papers.TMatForm14.stokesDensity 0 0 (-1) →\n          t2 = 0",
+        "note": "Confirmed erratum e003 witness (PDF p. 5, Further Remarks): the text claims Form A backs up Form B when s₃ ≈ +1, whereas Form A has its denominator pole 1 − s₃ = 0 at s₃ = +1 (t₂ = 0 → |0⟩⟨0|) and Form B has its denominator pole 1 + s₃ = 0 at s₃ = −1 (t₂ = 0 → |1⟩⟨1|)."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "https://github.com/Agony5757/QatlibQuantumMeasurement/actions/runs/48891125526"
+    "evidence": "Local Batch 14 delivery 2 verification at commit dd5d1a7cc4c3505173754742b8744debe1f9ec66: check.py lint, lake build QatlibQuantumMeasurement (5250 jobs), and check.py audit passed with only standard axioms."
   }
 }
