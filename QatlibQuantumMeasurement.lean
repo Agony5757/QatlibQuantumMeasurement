@@ -373,6 +373,7 @@ public import QatlibQuantumMeasurement.Papers.NoisyChanQST17.NoisyChannels
 public import QatlibQuantumMeasurement.Papers.NoisyFour21.LocalRotation
 public import QatlibQuantumMeasurement.Papers.NoisyFour21.MUBReadout
 public import QatlibQuantumMeasurement.Papers.NonConvexQST17.FactoredGradientDescent
+public import QatlibQuantumMeasurement.Papers.NonGaussEnt24.NonGaussianEntanglement
 public import QatlibQuantumMeasurement.Papers.NonRwaDisc23.MainResults.ConditionalFailure
 public import QatlibQuantumMeasurement.Papers.Norkin24.QuadraticError
 public import QatlibQuantumMeasurement.Papers.Nunn09.DesignFisher
@@ -405,6 +406,7 @@ public import QatlibQuantumMeasurement.Papers.OptSeqWeak18.SequentialWeakMeasure
 public import QatlibQuantumMeasurement.Papers.OptTwoQubit14.ConditionNumbers
 public import QatlibQuantumMeasurement.Papers.OptWeakPure17.WeakMeasurement
 public import QatlibQuantumMeasurement.Papers.Optomech14.PulsedReadout
+public import QatlibQuantumMeasurement.Papers.OrensBoson24.ExcitationCounting
 public import QatlibQuantumMeasurement.Papers.OscMarkov11.OscillatorMarkov
 public import QatlibQuantumMeasurement.Papers.OscNetQST11.OscillatorNetworkQST
 public import QatlibQuantumMeasurement.Papers.OverlapTomo17.CoherentProbe
@@ -618,6 +620,7 @@ public import QatlibQuantumMeasurement.Papers.TemplMatch01.MainResults.Semiclass
 public import QatlibQuantumMeasurement.Papers.TemplMatch01.MainResults.Semiclassical.StateEstimationScore
 public import QatlibQuantumMeasurement.Papers.TightICPOVM.Reconstruction
 public import QatlibQuantumMeasurement.Papers.TimeBin20.PointwiseDensity
+public import QatlibQuantumMeasurement.Papers.TimeCorrTomo25.CorrelationTomography
 public import QatlibQuantumMeasurement.Papers.TimeDomain20.TimeDomainQST
 public import QatlibQuantumMeasurement.Papers.TomoPicture10.TomographicPicture
 public import QatlibQuantumMeasurement.Papers.TopoTherm23.MainResults.FisherOptimum
