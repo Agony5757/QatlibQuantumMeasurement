@@ -27700,6 +27700,36 @@
     "statement": "theorem empirical_isProb : ∀ {d n : ℕ} (lam : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d),\n  ↑n ≠ 0 →\n    (∀ (i : Fin d), 0 ≤ lam i) → ∑ i, lam i = ↑n → QatlibQuantumMeasurement.Papers.EffQST15.IsProb fun i => lam i / ↑n",
     "statement_sha256": "ae5041dc6a70886dd74bf445b1d7e3417f01862aac21cc86445ad2cae0e55cda"
   },
+  "QatlibQuantumMeasurement.Papers.EffQST15.erratum_e001_p19_p20_rem7_11_rem7_18_prefix_suffix_swap": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Witness for confirmed source erratum `e001` on pp. 19–20 of `1508.01907v2` (Remark 7.11 and\nRemark 7.18, which both swap prefix-LIS-domination and suffix-LIS-domination):\nTake length-3 binary strings `w' = [1, 2, 1]` and `w = [2, 1, 1]`.\n- Their RSK recording tableaux first rows are `Q'₁ = [1, 2]` and `Q₁ = [1, 3]`, satisfying\n  `Q'₁[j] ≤ Q₁[j]` for every `j`;\n- Their corresponding Dyck paths are `W' = UUD` (step heights `[1, 2, 1]`) and `W = UDU`\n  (step heights `[1, 0, 1]`), satisfying `ht(W')[t] ≥ ht(W)[t]` at every step `t`;\n- Yet on the suffix starting at position 2, `LIS([2, 1]) = 1 < 2 = LIS([1, 1])`, so `w'` does\n  NOT suffix-LIS-dominate `w` (refuting both Remark 7.11 and Remark 7.18; the condition\n  characterizes prefix-LIS-domination instead).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EffQST15",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_p19_p20_rem7_11_rem7_18_prefix_suffix_swap : have Q'row1 := ![1, 2];\nhave Qrow1 := ![1, 3];\nhave htW' := ![1, 2, 1];\nhave htW := ![1, 0, 1];\n(∀ (j : Fin 2), Q'row1 j ≤ Qrow1 j) ∧\n  (∀ (t : Fin 3), htW t ≤ htW' t) ∧\n    QatlibQuantumMeasurement.Papers.EffQST15.lisLen [2, 1] < QatlibQuantumMeasurement.Papers.EffQST15.lisLen [1, 1]",
+    "statement_sha256": "73820eab135ce93301254b961605e7b52ae38237855981cec41e212c3406c79f"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.erratum_e002_p22_cor7_24_empty_syt_at_zero": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Witness for confirmed source erratum `e002` on p. 22 of `1508.01907v2` (Corollary 7.24):\nCorollary 7.24 states the coupling between `SYT_n(= λ₂)` and `SYT_n(≤ λ₂ - 1)` for\n`0 ≤ λ₂ ≤ ⌊n / 2⌋` (whereas Theorem 7.20 on p. 20 requires `1 ≤ λ₂ ≤ ⌊n / 2⌋`). At `λ₂ = 0`,\nno 2-row standard Young tableau has at most `-1` boxes in its second row (`SYT_n(≤ -1) = ∅`),\nso no probability distribution or coupling exists on `SYT_n(≤ -1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EffQST15",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_p22_cor7_24_empty_syt_at_zero : (∀ (n : ℕ), 2 ≤ n → 0 ≤ n / 2) ∧ ∀ (k : ℕ), ¬↑k ≤ 0 - 1",
+    "statement_sha256": "f52d08346e40148da5d991c87ee9509a21e253ba585797bd3d8aa32a47bbab32"
+  },
   "QatlibQuantumMeasurement.Papers.EffQST15.frobSq_diagonal": {
     "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
     "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
@@ -27812,6 +27842,54 @@
     "statement": "theorem l2Sq_nonneg : ∀ {d : ℕ} (x : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d), 0 ≤ QatlibQuantumMeasurement.Papers.EffQST15.l2Sq x",
     "statement_sha256": "03d50c61616faecfa2f91abfc0cf9d0b431998e51ecbd0113da185a6abc2513f"
   },
+  "QatlibQuantumMeasurement.Papers.EffQST15.lemma3_1_odd_weight_sum_le": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Sec. 3, Lemma 3.1 (majorization odd-weight step): for any nonincreasing spectrum vector\n`λ : Spectrum d` with `∑_i λ_i = n` (`d ≥ 1`), the odd-weighted sum (corresponding to\n`∑_{i=1}^d (2 i - 1) λ_i` in 1-based indexing) is bounded above by `d · n`, via Chebyshev's\nopposite-monotonicity sum inequality.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem lemma3_1_odd_weight_sum_le : ∀ {d : ℕ},\n  0 < d →\n    ∀ {lam : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d} {n : ℝ},\n      QatlibQuantumMeasurement.Papers.EffQST15.SortedDesc lam → ∑ i, lam i = n → ∑ i, (2 * ↑↑i + 1) * lam i ≤ ↑d * n",
+    "statement_sha256": "b09973e4f588c599bf2289568b5672b2396e6a75615d5eb0e34d4eb1a5e2a812"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.lemma3_1_shifted_power_identity": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Sec. 3, shifted-power polynomial identity in the proof of Lemma 3.1 (`1508.01907v2`, p. 7):\nfor every `λ : Spectrum d`,\n`∑_i ((λ_i - (i + 1) + 1/2)² - (-(i + 1) + 1/2)²) + ∑_i (2 i + 1) λ_i = ∑_i λ_i²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem lemma3_1_shifted_power_identity : ∀ {d : ℕ} (lam : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d),\n  ∑ i, ((lam i - (↑↑i + 1) + 1 / 2) ^ 2 - (-(↑↑i + 1) + 1 / 2) ^ 2) + ∑ i, (2 * ↑↑i + 1) * lam i =\n    QatlibQuantumMeasurement.Papers.EffQST15.l2Sq lam",
+    "statement_sha256": "6721ed42a994902b6ec5acd6d2dabff7e8a0cd4e450475c49e0704ad4397891a"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.lemma4_6_weyl_ratio_and_convex_weights": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Sec. 4.1, Lemma 4.6 (`1508.01907v2`, p. 10, Eq. (16)): for a partition `λ` (`λ_i ≥ λ_m` for\n`i < m`), the Weyl dimension ratio `1 + 1 / ((λ_i - λ_m) + (m - i))` is at least `1`, and\nwhenever `∑_{i=1}^m p_i = ∑_{i=1}^{m-1} q_i = 1` with `q_m = 0` and `m p_i ≥ (m - 1) q_i`,\nthe coefficients `r_i = m p_i - (m - 1) q_i` form a valid convex combination (`r_i ≥ 0`,\n`∑ r_i = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem lemma4_6_weyl_ratio_and_convex_weights : ∀ {m : ℕ} (p q : Fin m → ℝ) {li lm : ℝ} {i_idx m_idx : ℕ},\n  lm ≤ li →\n    i_idx < m_idx →\n      ∑ k, p k = 1 →\n        ∑ k, q k = 1 →\n          (∀ (k : Fin m), (↑m - 1) * q k ≤ ↑m * p k) →\n            1 ≤ 1 + 1 / (li - lm + (↑m_idx - ↑i_idx)) ∧\n              (∀ (k : Fin m), 0 ≤ ↑m * p k - (↑m - 1) * q k) ∧ ∑ k, (↑m * p k - (↑m - 1) * q k) = 1",
+    "statement_sha256": "a82af1f94004106ea8b33c35798fab9f82489535427c93a72c7b1c930aa6138e"
+  },
   "QatlibQuantumMeasurement.Papers.EffQST15.majorizes_of_le": {
     "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
     "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
@@ -27907,6 +27985,86 @@
     ],
     "statement": "theorem sumsToOne_empirical : ∀ {d n : ℕ} (lam : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d),\n  ↑n ≠ 0 → ∑ i, lam i = ↑n → QatlibQuantumMeasurement.Papers.EffQST15.SumsToOne fun i => lam i / ↑n",
     "statement_sha256": "a5fd28ca5a4ebe761c3688696676d4d8682090d776f576e615b4cdc30b6a4b6e"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.theorem1_1_eyd_risk_derivation": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Sec. 3, Lemma 3.1 + Theorem 1.1 (`1508.01907v2`, p. 7):\n(1) shifted-power identity `∑_i λ_i² = p*_2(λ) + ∑_i (2 i + 1) λ_i`, where\n`p*_2(λ) = ∑_i ((λ_i - i - 1/2)² - (-i - 1/2)²)`;\n(2) combining `E[p*_2(λ)] = n(n - 1) ∑_i α_i²`, Lemma 3.1 `E[∑_i (2 i + 1) λ_i] ≤ d n`, and\nLemma 3.2 majorization `∑_i α_i E[λ_i] ≥ n ∑_i α_i²` yields Theorem 1.1:\n`n² · E[‖λ/n - α‖₂²] ≤ d · n`, i.e., `E[‖λ/n - α‖₂²] ≤ d / n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem theorem1_1_eyd_risk_derivation : ∀ {d : ℕ} (alpha Elam : QatlibQuantumMeasurement.Papers.EffQST15.Spectrum d) {n Ep2 EsumSq Eodd : ℝ},\n  0 < n →\n    Ep2 = n * (n - 1) * QatlibQuantumMeasurement.Papers.EffQST15.l2Sq alpha →\n      EsumSq = Ep2 + Eodd →\n        Eodd ≤ ↑d * n →\n          n * QatlibQuantumMeasurement.Papers.EffQST15.l2Sq alpha ≤ ∑ i, alpha i * Elam i →\n            EsumSq + n ^ 2 * QatlibQuantumMeasurement.Papers.EffQST15.l2Sq alpha - 2 * n * ∑ i, alpha i * Elam i ≤\n                ↑d * n ∧\n              (EsumSq + n ^ 2 * QatlibQuantumMeasurement.Papers.EffQST15.l2Sq alpha - 2 * n * ∑ i, alpha i * Elam i) /\n                  n ^ 2 ≤\n                ↑d / n",
+    "statement_sha256": "15ec4742e84f48ff151721386cebff9b0e77db29727dac7288f14000874b0144"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.theorem1_2_keyl_frobenius_chain": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Sec. 4.2, Theorem 1.2 (`1508.01907v2`, pp. 10–11, Eqs. (17)–(20)):\n(1) elementary reciprocal bound `2 - 1 / r ≤ r` (equivalently `1 / r ≥ 2 - r`) for all `r > 0`\n    used in Eq. (18);\n(2) exact weight sum `∑_{i=0}^{d-1} (d + i - 1) = d (3 d - 3) / 2` used in Eq. (20);\n(3) full Eq. (17)–(20) assembly yielding `n² · E[‖U diag(λ̄) U† - ρ‖_F²] ≤ (4 d - 3) n`, i.e.\n    `E[‖U diag(λ̄) U† - ρ‖_F²] ≤ (4 d - 3) / n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem theorem1_2_keyl_frobenius_chain : ∀ {d : ℕ},\n  0 < d →\n    ∀ {n r term1 term2 risk : ℝ},\n      0 < n →\n        0 < r →\n          ∀ {s2 : ℝ},\n            risk ≤ ↑d * n + 2 * n ^ 2 * s2 - 2 * n * (term1 - term2) →\n              2 * n * s2 ≤ term1 →\n                term2 ≤ n * s2 + 3 / 2 * ↑d - 3 / 2 →\n                  2 - r ≤ 1 / r ∧\n                    ∑ i, (↑d + ↑↑i - 1) = ↑d * (3 * ↑d - 3) / 2 ∧\n                      risk ≤ (4 * ↑d - 3) * n ∧ risk / n ^ 2 ≤ (4 * ↑d - 3) / n",
+    "statement_sha256": "9ec3e86faa3489183fbec3d15af743a88a81557496203cfa73151e38c5a2e055"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.theorem1_5_eq32_min_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Sec. 6, Proof of Theorem 1.5 (Eq. (32) of `1508.01907v2`): for every `r ≥ 0`,\n`min 2 (√(32 r) + r) ≤ 6 √r`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem theorem1_5_eq32_min_bound : ∀ {r : ℝ}, 0 ≤ r → min 2 (√(32 * r) + r) ≤ 6 * √r",
+    "statement_sha256": "688541c65102b6c54bbe6641bdcaf7163116fa097792239f65f1ff3cbf74d7ef"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.theorem5_2_vershik_kerov_induction": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Sec. 5.1.1, Proof of Theorem 5.2 (`1508.01907v2`, p. 12, Eqs. (23)–(24)):\n(1) Harmonic square-root sum bound `∑_{i=1}^m 1 / √i ≤ 2 √m` for all `m : ℕ`;\n(2) Complete Vershik–Kerov inductive bound: if `d ≥ 1` and a sequence `δ : ℕ → ℝ` satisfies\n    `δ 1 ≤ 1` and the recurrence `δ m ≤ (1 / √(d m)) √(d + ∑_{i=1}^m δ i)` (Eq. (23)) for\n    every `m ≥ 1`, then `δ m ≤ 1 / d + 1 / √m` for all `m ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem theorem5_2_vershik_kerov_induction : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (δ : ℕ → ℝ),\n      δ 1 ≤ 1 →\n        (∀ (m : ℕ), 1 ≤ m → δ m ≤ 1 / √(↑d * ↑m) * √(↑d + ∑ i ∈ Finset.Icc 1 m, δ i)) →\n          (∀ (m : ℕ), ∑ i ∈ Finset.Icc 1 m, 1 / √↑i ≤ 2 * √↑m) ∧ ∀ (m : ℕ), 1 ≤ m → δ m ≤ 1 / ↑d + 1 / √↑m",
+    "statement_sha256": "deabdb030967e930abf2c8c9a50666f9e9f3399a9f70b983a14a2e0042cc0dc6"
+  },
+  "QatlibQuantumMeasurement.Papers.EffQST15.theorem7_1_deriv_L_nonpos": {
+    "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
+    "module": "QatlibQuantumMeasurement.Papers.EffQST15.EfficientSpectrum",
+    "note": "Sec. 7.3, Proof of Theorem 7.1 (`1508.01907v2`, p. 23): for `0 < r ≤ 1/2` and `2 ℓ < n`,\nthe derivative sign factor of `L_r(ℓ)` is nonpositive:\n`-r ^ ℓ · (1 - r) ^ (n - 1 - ℓ) + r ^ (n - 1 - ℓ) · (1 - r) ^ ℓ ≤ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EffQST15"
+      }
+    ],
+    "statement": "theorem theorem7_1_deriv_L_nonpos : ∀ {r : ℝ} {n l : ℕ},\n  0 < r → r ≤ 1 / 2 → 2 * l < n → -(r ^ l * (1 - r) ^ (n - 1 - l)) + r ^ (n - 1 - l) * (1 - r) ^ l ≤ 0",
+    "statement_sha256": "85b410593d47b634038977cb27987a6493fec208a73890367dff74d9577a41ea"
   },
   "QatlibQuantumMeasurement.Papers.EffQST15.topk_risk_constant": {
     "file": "QatlibQuantumMeasurement/Papers/EffQST15/EfficientSpectrum.lean",
@@ -83278,6 +83436,52 @@
     "statement": "theorem copies_trace_from_infidelity : ∀ (d r : ℕ) (eps delta n : ℝ),\n  0 < d →\n    0 < r →\n      0 < eps →\n        0 < delta →\n          delta ≤ eps ^ 2 / 2 →\n            QatlibQuantumMeasurement.Papers.SampleOpt15.infidelityCopies d r delta ≤ n →\n              2 * QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d r eps ≤ n",
     "statement_sha256": "494a84a6dfa802dd207276f70d7f051e84747c7c7639bf298fb42bd7024f2a17"
   },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.erratum_e001_p9_eq27_and_p10_eq31_matrix_derivations": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Witness for confirmed source erratum `e001` on pp. 9–10 of `1508.01797v2`:\n(1) p. 9 Eq. (27) derivation prints `(2,2)` block `(γ A A† - I) E` instead of `γ(A A† - I) E`;\nat `A = 1, t = 1/2, r = 1` (`γ = 1/4`), the true factor is `0` while the printed factor is `-3/4 ≠ 0`;\n(2) p. 10 Eq. (31) derivation prints reversed signs `+(d - r) β - r α` instead of `+ r α - (d - r) β`,\nwhich at `U = I` (`trCC = 0, trAA = r, trDD = d - r, trBB = 0`) equals `-2 t < 0` instead of `0`\nfor every `t > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SampleOpt15",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_p9_eq27_and_p10_eq31_matrix_derivations : (have γ := (1 / 2) ^ 2 / 1;\n  γ * (1 - 1) = 0 ∧ γ * 1 - 1 = -3 / 4 ∧ γ * 1 - 1 ≠ γ * (1 - 1)) ∧\n  ∀ (d r t : ℝ),\n    r ≠ 0 →\n      d - r ≠ 0 →\n        0 < t →\n          have α := (1 + t) / (2 * r);\n          have β := (1 - t) / (2 * (d - r));\n          α * (0 - r) + β * (d - r - 0) + (d - r) * β - r * α = -2 * t ∧\n            α * (0 - r) + β * (d - r - 0) + (d - r) * β - r * α < 0",
+    "statement_sha256": "c67c102a0d31d4202c100df231d1f6111afe5613821dd65c1876955ecb067351"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.erratum_e002_p12_jacobian_and_p14_lemma6_lemma13_domain": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Witness for confirmed source erratum `e002` on pp. 12 and 14 of `1508.01797v2`:\n(1) p. 12 below Eq. (40) writes `dθ = u^{-1/2}(1 - u)^{-1/2} du` for `u = cos² θ`, omitting\nthe factor `1/2`: at `u = 1/2`, the true Jacobian `1 / (2 √(u(1 - u)))` equals `1` whereas the\nprinted `1 / √(u(1 - u))` equals `2 ≠ 1`;\n(2) p. 14 Proof of Lemma 6 asserts `Pr[Z ≥ 1 + z] ≤ e^{-ξ(1 + z)} (1 - ξ/(pq))^{-pq}` \"For any\n`ξ > 0` and `z > 0`\", which for `p = q = 1, ξ = 2 > 0, z = 1 > 0` evaluates to `-e^{-4} < 0`\n(strictly negative, impossible as a probability upper bound), and Lemma 13 asserts the Gaussian\nMGF inequality \"For any real number `ξ`\" even though `1 - ξ ≤ 0` for all `ξ ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SampleOpt15",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_p12_jacobian_and_p14_lemma6_lemma13_domain : (have u := 1 / 2;\n  1 / (2 * √(u * (1 - u))) = 1 ∧ 1 / √(u * (1 - u)) = 2 ∧ 1 / (2 * √(u * (1 - u))) ≠ 1 / √(u * (1 - u))) ∧\n  (have ξ := 2;\n    have p := 1;\n    have q := 1;\n    have z := 1;\n    0 < ξ ∧ 0 < z ∧ Real.exp (-ξ * (1 + z)) * (1 - ξ / (p * q))⁻¹ < 0) ∧\n    ∀ (ξ : ℝ), 1 ≤ ξ → 1 - ξ ≤ 0",
+    "statement_sha256": "cc61a87f582920626e682ac878d56328b4ced64038e0a5ee0a96541673d6b6d3"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.fano_holevo_copy_lower_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Assembly of Theorems 2 & 4 (Fano + Holevo copy-complexity lower bounds of `1508.01797v2`):\nfor a packing net of size `N` (`ln N ≥ L`) and `n`-copy Holevo capacity bounded by `n * χ₀`,\nif Fano's inequality gives `n * χ₀ ≥ c * L`, then `n ≥ c * L / χ₀`. Specializing to Packing\nNets I, II, and independent-measurement Lemma 11 yields `Ω(d r / (ε² ln(d/(r ε))))`,\n`Ω(d² / ε²)`, and `Ω(d r² / (ε² ln(1 / ε)))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem fano_holevo_copy_lower_bound : ∀ {n χ₀ L c : ℝ}, 0 < χ₀ → c * L ≤ n * χ₀ → c * L / χ₀ ≤ n",
+    "statement_sha256": "eb5e248f4611f34d3b45ebf8455da70d8786eb1c2fcec6bc61964f7b3ec32715"
+  },
   "QatlibQuantumMeasurement.Papers.SampleOpt15.fano_mutualInfo_lower_bound": {
     "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
     "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
@@ -83358,6 +83562,118 @@
     "statement": "theorem infidelityCopies_pos : ∀ (d r : ℕ) (delta : ℝ),\n  0 < d → 0 < r → 0 < delta → 0 < QatlibQuantumMeasurement.Papers.SampleOpt15.infidelityCopies d r delta",
     "statement_sha256": "e961303bee5e0084ee1f12421813cf46af157e2c1a567152be49090f55017e33"
   },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.klDiv_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Gibbs' inequality (Sec. IV Eq. (8) of `1508.01797v2`): the KL divergence `D(p ‖ q)` of\nnonnegative probability distributions `p, q` (`∑ p_i = ∑ q_i`, with `q_i > 0` whenever `p_i > 0`)\nis nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem klDiv_nonneg : ∀ {d : ℕ} {p q : Fin d → ℝ},\n  (∀ (i : Fin d), 0 ≤ p i) →\n    (∀ (i : Fin d), 0 ≤ q i) →\n      (∀ (i : Fin d), 0 < p i → 0 < q i) →\n        ∑ i, p i = ∑ i, q i → 0 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.klDiv p q",
+    "statement_sha256": "d0dab81c40c5f86dc4efa59b4090a3bc7b18edf86bf235e998de51f4898c3512"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.lemma11_holevo_inequalities": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Lemma 11 (p. 12 of `1508.01797v2`): key algebraic and logarithmic inequalities for the\nindependent-measurement Holevo upper bound `4 (n t² / r) ln(2 / t)` when `0 < t < 1 / 3` and\n`d ≥ 3`:\n(1) for `1 ≤ r ≤ d - 1` and `0 ≤ v ≤ d`,\n    `((d - r - 1)/(r d (d - 1))) · (d - v)² / (t d + (d - t d - 1) v) ≤ (1 / r) / (t + v / 3)`;\n(2) `3 ln(1 + 1 / t) + 1 < 4 ln(2 / t)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem lemma11_holevo_inequalities : ∀ {t d r v : ℝ},\n  0 < t →\n    t < 1 / 3 →\n      3 ≤ d →\n        1 ≤ r →\n          r ≤ d - 1 →\n            0 ≤ v →\n              v ≤ d →\n                (d - r - 1) / (r * d * (d - 1)) * ((d - v) ^ 2 / (t * d + (d - t * d - 1) * v)) ≤\n                    1 / r * (1 / (t + v / 3)) ∧\n                  3 * Real.log (1 + 1 / t) + 1 < 4 * Real.log (2 / t)",
+    "statement_sha256": "adbaf530bd7d7cc7d419475103eba6d77d0b99f660f6af6917a087661f81f52b"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.lemma6_rateFn_ge_half": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Lemma 6 (first branch, p. 9 of `1508.01797v2`): for all `z ≥ 5`,\n`f(z) = z - ln(1 + z) ≥ (1 + z) / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem lemma6_rateFn_ge_half : ∀ {z : ℝ}, 5 ≤ z → (1 + z) / 2 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.rateFn z",
+    "statement_sha256": "e19974e68e9c82ca34af0681fb667407e901e0bdea9df14aca7e834f933f9914"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.lemma6_rateFn_ge_one_sub_log2_sq": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Lemma 6 (second branch, p. 9 & Appendix A p. 14 of `1508.01797v2`): for all `z ∈ (-1, 1]`,\n`f(z) = z - ln(1 + z) ≥ (1 - ln 2) z²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem lemma6_rateFn_ge_one_sub_log2_sq : ∀ {z : ℝ}, -1 < z → z ≤ 1 → (1 - Real.log 2) * z ^ 2 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.rateFn z",
+    "statement_sha256": "6d61e186b981cd18aec2b4a8b21818947624832615268d46e883d8d4f74403a0"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.lemma6_rateFn_ge_sq_div_two": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Lemma 6 (third branch, p. 9 of `1508.01797v2`): for all `z ∈ (-1, 0]`,\n`f(z) = z - ln(1 + z) ≥ z² / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem lemma6_rateFn_ge_sq_div_two : ∀ {z : ℝ}, -1 < z → z ≤ 0 → z ^ 2 / 2 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.rateFn z",
+    "statement_sha256": "17596712a13a7554d70ae502d5d824ff7cd22b6fd66fd2c92a90a815b0f23673"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.lemma7_holevo_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Lemma 7 (p. 10 of `1508.01797v2`): binary entropy satisfies `H(z) ≤ z ln(e / z)` for\n`z ∈ (0, 1)`, yielding the Packing Net I Holevo upper bound\n`χ₀ ≤ H(t²) + t² ln((d - r) / r) ≤ t² ln(e d / (t² r))` for `0 < t < 1` and `0 < r < d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem lemma7_holevo_bound : ∀ {t d r : ℝ},\n  0 < t →\n    t < 1 →\n      0 < r →\n        r < d →\n          QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy (t ^ 2) ≤ t ^ 2 * Real.log (Real.exp 1 / t ^ 2) ∧\n            QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy (t ^ 2) + t ^ 2 * Real.log ((d - r) / r) ≤\n              t ^ 2 * Real.log (Real.exp 1 * d / (t ^ 2 * r))",
+    "statement_sha256": "3ee4b972c8ed6f1901699ca587492fe727ba800ea1ff20debc271663ded0a2fd"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.lemma8_holevo_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Lemma 8 (p. 10 of `1508.01797v2`): for every `t ∈ [0, 1)`, the Packing Net II Holevo\ninformation per copy satisfies `ln 2 - H((1 + t) / 2) ≤ t²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem lemma8_holevo_bound : ∀ {t : ℝ}, 0 ≤ t → t < 1 → Real.log 2 - QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy ((1 + t) / 2) ≤ t ^ 2",
+    "statement_sha256": "107acfea0e6bdd4c3caa22639bd5af9cfba20825874224673dfc255b02b77446"
+  },
   "QatlibQuantumMeasurement.Papers.SampleOpt15.loggedTraceCopies_nonneg": {
     "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
     "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
@@ -83389,6 +83705,70 @@
     ],
     "statement": "theorem logged_rank_copies_le_general : ∀ (d r : ℕ) (delta : ℝ),\n  r ≤ d →\n    0 < delta →\n      0 ≤ Real.log (↑d / delta) →\n        QatlibQuantumMeasurement.Papers.SampleOpt15.loggedInfidelityCopies d r delta ≤\n          QatlibQuantumMeasurement.Papers.SampleOpt15.loggedInfidelityCopies d d delta",
     "statement_sha256": "0d7d57c69748baf5b7f458ab8a53589ac9b35a870af7946c26cf9840b7737725"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.monomial_eq_entropy_kl_and_bound_eq8": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Sec. IV, Eq. (8) of `1508.01797v2`: exact decomposition of the leading Schur-polynomial\nmonomial `∏_i x_i^{k λ_i}` into Shannon entropy, KL divergence, and trace power:\n`∏_i x_i^{k λ_i} = exp(-n k H(λ̄)) · exp(-n k D(λ̄ ‖ x̄)) · (∑_i x_i)^{k n}`,\nand consequently (by Gibbs' inequality `D(λ̄ ‖ x̄) ≥ 0`) the Lemma 2 Eq. (6) upper bound\n`∏_i x_i^{k λ_i} ≤ exp(-n k H(λ̄)) · (∑_i x_i)^{k n}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem monomial_eq_entropy_kl_and_bound_eq8 : ∀ {d : ℕ} {x lam : Fin d → ℝ} {n k : ℝ},\n  0 < n →\n    0 ≤ k →\n      (∀ (i : Fin d), 0 < x i) →\n        (∀ (i : Fin d), 0 ≤ lam i) →\n          ∑ i, lam i = n →\n            0 < ∑ i, x i →\n              have S := ∑ i, x i;\n              have lamBar := fun i => lam i / n;\n              have xBar := fun i => x i / S;\n              ∏ i, x i ^ (k * lam i) =\n                  Real.exp (-(n * k * QatlibQuantumMeasurement.Papers.SampleOpt15.shannonEntropy lamBar)) *\n                      Real.exp (-(n * k * QatlibQuantumMeasurement.Papers.SampleOpt15.klDiv lamBar xBar)) *\n                    S ^ (k * n) ∧\n                ∏ i, x i ^ (k * lam i) ≤\n                  Real.exp (-(n * k * QatlibQuantumMeasurement.Papers.SampleOpt15.shannonEntropy lamBar)) * S ^ (k * n)",
+    "statement_sha256": "63509f9cee9fcdb6e0cf7a5e53d1152c09092b066a46c18d0c69d3da75964f88"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.monomial_le_of_majorizes": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Sec. IV, Proof of Lemma 2 (majorization of monomials): for sorted positive weights\n`x₀ ≥ x₁ ≥ ⋯ ≥ x_{d-1} > 0` and real exponent vectors `λ, ν` with equal total sum and\n`∀ m, ∑_{i < m} ν_i ≤ ∑_{i < m} λ_i` (`λ ≻ ν`), we have `∏_i x_i^{ν_i} ≤ ∏_i x_i^{λ_i}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem monomial_le_of_majorizes : ∀ {d : ℕ} {x lam nu : Fin d → ℝ},\n  (∀ (i : Fin d), 0 < x i) →\n    (∀ (i j : Fin d), i ≤ j → x j ≤ x i) →\n      ∑ i, lam i = ∑ i, nu i →\n        (∀ (m : ℕ), ∑ i with ↑i < m, nu i ≤ ∑ i with ↑i < m, lam i) → ∏ i, x i ^ nu i ≤ ∏ i, x i ^ lam i",
+    "statement_sha256": "e51ad4f594f03567aaf150a82a7d7d069b91190e324dd1852abce83f4a86818a"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.multinomial_term_le_one_eq13": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Sec. IV, Eq. (13) of `1508.01797v2`: for any nonnegative probability distribution `p` on\n`Fin d` (`∑ p_i = 1`) and any count vector `lam : Fin d → ℕ` with `∑ lam_i = n`, the\nmultinomial term satisfies `(n! / ∏_i lam_i!) ∏_i p_i^{lam_i} ≤ 1`; specializing to\n`p_i = lam_i / n` yields `(n! / ∏_i lam_i!) ∏_i (lam_i / n)^{lam_i} ≤ 1` (Eq. (13)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem multinomial_term_le_one_eq13 : ∀ (d n : ℕ) (p : Fin d → ℝ) (lam : Fin d → ℕ),\n  (∀ (i : Fin d), 0 ≤ p i) →\n    ∑ i, p i = 1 → ∑ i, lam i = n → (↑n.factorial / ∏ i, ↑(lam i).factorial) * ∏ i, p i ^ lam i ≤ 1",
+    "statement_sha256": "b661883e26d21183638de7afcd3b33a5e6942e5043accfcc012d940c4c688b96"
+  },
+  "QatlibQuantumMeasurement.Papers.SampleOpt15.repaired_eq31_trace_distance_lower": {
+    "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",
+    "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+    "note": "Repaired p. 10 Eq. (31) of `1508.01797v2` (Packing Nets II & III): from Eq. (30)\n(`trAA + trCC = r`, `trBB + trDD = d - r`, `trCC + trDD = d - r`) and\n`α = (1 + t)/(2 r)`, `β = (1 - t)/(2(d - r))`, the trace inner product with `diag(-I_r, I_{d-r})`\nwith corrected signs `+ r α - (d - r) β` equals\n`2 (α - β) trCC = ((1 + t)/r - (1 - t)/(d - r)) trCC`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SampleOpt15"
+      }
+    ],
+    "statement": "theorem repaired_eq31_trace_distance_lower : ∀ {d r t trAA trBB trCC trDD : ℝ},\n  r ≠ 0 →\n    d - r ≠ 0 →\n      trAA + trCC = r →\n        trBB + trDD = d - r →\n          trCC + trDD = d - r →\n            have α := (1 + t) / (2 * r);\n            have β := (1 - t) / (2 * (d - r));\n            α * (trCC - trAA) + β * (trDD - trBB) + r * α - (d - r) * β = 2 * (α - β) * trCC ∧\n              2 * (α - β) * trCC = ((1 + t) / r - (1 - t) / (d - r)) * trCC",
+    "statement_sha256": "0e77b4315e5a1ae599bc2c05b4b0a1fe5b447ec2fa3c8b2eeab83bf359823e24"
   },
   "QatlibQuantumMeasurement.Papers.SampleOpt15.sampleOptimal_beats_previous": {
     "file": "QatlibQuantumMeasurement/Papers/SampleOpt15/SampleOptimal.lean",

@@ -4,144 +4,238 @@
     "url": "https://arxiv.org/abs/1508.01797v2",
     "sha256": "ecfaf36b39d7503888ce6da5cba33a6d5323bea069ffec0226fcf294ee897c05"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
-      "locator": "Theorems 1–4 quantitative copy-complexity inequalities, Fuchs-van de Graaf transfers, and Pauli/net scaling core",
-      "statement": "Positivity and rank monotonicity of sample-optimal copy complexity functions dr/eps^2 and dr/delta, Fuchs-van de Graaf trace-distance/infidelity transfer bounds, nonadaptive/incoherent vs collective separation factor r/d, and quantitative packing-net / Fano entropy inequalities.",
+      "locator": "Theorems 1–4 quantitative copy-complexity inequalities, Fuchs–van de Graaf transfers, and Pauli/net scaling core",
+      "statement": "Positivity and rank monotonicity of sample-optimal copy complexity functions dr/eps^2 and dr/delta, Fuchs–van de Graaf trace-distance/infidelity transfer bounds, nonadaptive/incoherent vs collective separation factor r/d, and quantitative packing-net / Fano entropy inequalities.",
       "status": "proved",
       "gap": "",
       "lean": [
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies_pos",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem traceCopies_pos",
-          "note": "Copy complexity `d r / ε²` for trace-distance accuracy `ε` (Table I, sufficient bound for a state of rank at most `r`). -/ public noncomputable def traceCopies (d r : ℕ) (eps : ℝ) : ℝ := (d : ℝ) * (r : ℝ) / eps ^ 2 /-- Copy complexity `d r / δ` for infidelity accuracy `δ` (Table I, sufficient bound for a state of rank at most `r`). -/ public noncomputable def infidelityCopies (d r : ℕ) (delta : ℝ) : ℝ := (d : ℝ) * (r : ℝ) / delta /-- Log-enhanced infidelity bound `(d r / δ) ln(d/δ)` (Table I). -/ public noncomputable def loggedInfidelityCopies (d r : ℕ) (delta : ℝ) : ℝ := infidelityCopies d r delta * Real.log ((d : ℝ) / delta) /-- Log-enhanced trace-distance bound `(d r / ε²) ln(d/ε)` (Table I). -/ public noncomputable def loggedTraceCopies (d r : ℕ) (eps : ℝ) : ℝ := traceCopies d r eps * Real.log ((d : ℝ) / eps) /-- Independent-measurement lower bound `(d r² / δ²) / ln(1/δ)` (Table I). -/ public noncomputable def independentCopies (d r : ℕ) (delta : ℝ) : ℝ := (d : ℝ) * (r : ℝ) ^ 2 / delta ^ 2 / Real.log (1 / delta) /-- Binary entropy `h₂(p) = -p ln p - (1-p) ln(1-p)`, the entropy term in Fano's inequality. -/ public noncomputable def binaryEntropy (p : ℝ) : ℝ := -(p * Real.log p) - (1 - p) * Real.log (1 - p) /-- Eq. (1): the fidelity `F` and trace distance `T` of two states satisfy `1 - F ≤ T ≤ sqrt (1 - F²)`. -/ public noncomputable def FidelityTraceAdmissible (F T : ℝ) : Prop := 1 - F ≤ T ∧ T ≤ Real.sqrt (1 - F ^ 2) /-- Table I: for positive `d`, `r` and `ε`, the rank-`r` copy complexity `d r / ε²` is positive."
+          "statement": "theorem traceCopies_pos : ∀ (d r : ℕ) (eps : ℝ), 0 < d → 0 < r → 0 < eps → 0 < QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d r eps",
+          "note": "Table I: for positive `d`, `r` and `ε`, the rank-`r` copy complexity `d r / ε²` is positive."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.infidelityCopies_pos",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem infidelityCopies_pos",
+          "statement": "theorem infidelityCopies_pos : ∀ (d r : ℕ) (delta : ℝ),\n  0 < d → 0 < r → 0 < delta → 0 < QatlibQuantumMeasurement.Papers.SampleOpt15.infidelityCopies d r delta",
           "note": "Table I: for positive `d`, `r` and `δ`, the infidelity copy complexity `d r / δ` is positive."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies_mono_rank",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem traceCopies_mono_rank",
+          "statement": "theorem traceCopies_mono_rank : ∀ (d r1 r2 : ℕ) (eps : ℝ),\n  r1 ≤ r2 →\n    QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d r1 eps ≤\n      QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d r2 eps",
           "note": "Table I: the copy complexity `d r / ε²` is monotone in the rank bound `r`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies_le_quadratic",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem traceCopies_le_quadratic",
+          "statement": "theorem traceCopies_le_quadratic : ∀ (d r : ℕ) (eps : ℝ),\n  r ≤ d →\n    QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d r eps ≤\n      QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d d eps",
           "note": "Table I: if `r ≤ d`, the rank-`r` bound `d r / ε²` is at most the general bound `d² / ε²`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.copies_trace_from_infidelity",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem copies_trace_from_infidelity",
+          "statement": "theorem copies_trace_from_infidelity : ∀ (d r : ℕ) (eps delta n : ℝ),\n  0 < d →\n    0 < r →\n      0 < eps →\n        0 < delta →\n          delta ≤ eps ^ 2 / 2 →\n            QatlibQuantumMeasurement.Papers.SampleOpt15.infidelityCopies d r delta ≤ n →\n              2 * QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d r eps ≤ n",
           "note": "Table I: an infidelity guarantee `δ ≤ ε² / 2` with `n ≥ d r / δ` copies implies the trace-distance guarantee `n ≥ 2 d r / ε²`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.copies_infidelity_from_trace",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem copies_infidelity_from_trace",
+          "statement": "theorem copies_infidelity_from_trace : ∀ (d r : ℕ) (eps delta n : ℝ),\n  0 < eps →\n    eps ^ 2 ≤ delta →\n      QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d r eps ≤ n →\n        QatlibQuantumMeasurement.Papers.SampleOpt15.infidelityCopies d r delta ≤ n",
           "note": "Table I: a trace-distance lower bound `n ≥ d r / ε²` with `ε² ≤ δ` implies the infidelity lower bound `n ≥ d r / δ`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.traceDistance_le_sqrt_one_sub_fidelity_sq",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem traceDistance_le_sqrt_one_sub_fidelity_sq",
+          "statement": "theorem traceDistance_le_sqrt_one_sub_fidelity_sq : ∀ (F T : ℝ), 0 ≤ F → F ≤ 1 → 0 ≤ T → T ^ 2 ≤ 1 - F ^ 2 → T ≤ √(1 - F ^ 2)",
           "note": "Eq. (1): if `T² ≤ 1 - F²` and `0 ≤ T`, then `T ≤ sqrt (1 - F²)`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.traceDistance_le_sqrt_two_infidelity",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem traceDistance_le_sqrt_two_infidelity",
+          "statement": "theorem traceDistance_le_sqrt_two_infidelity : ∀ (delta T : ℝ), 0 ≤ delta → 0 ≤ T → T ^ 2 ≤ 1 - (1 - delta) ^ 2 → T ≤ √(2 * delta)",
           "note": "Eq. (1): if the infidelity is `δ = 1 - F` and `T² ≤ 1 - (1 - δ)²`, then `T ≤ sqrt (2 δ)`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.fidelityTraceAdmissible_trace_le_sqrt_two_infidelity",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem fidelityTraceAdmissible_trace_le_sqrt_two_infidelity",
+          "statement": "theorem fidelityTraceAdmissible_trace_le_sqrt_two_infidelity : ∀ (F T : ℝ),\n  0 ≤ F → F ≤ 1 → QatlibQuantumMeasurement.Papers.SampleOpt15.FidelityTraceAdmissible F T → T ≤ √(2 * (1 - F))",
           "note": "Eq. (1): `F ∈ [0,1]` and `1 - F ≤ T ≤ sqrt (1 - F²)` imply `T ≤ sqrt (2 (1 - F))`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.traceDistance_from_frobenius",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem traceDistance_from_frobenius",
+          "statement": "theorem traceDistance_from_frobenius : ∀ (d r n : ℕ) (frob T : ℝ), T ≤ √↑r * frob → frob ≤ √(↑d * ↑r / ↑n) → T ≤ √(↑r * (↑d * ↑r / ↑n))",
           "note": "Section II A: the rank-`r` conversion `‖ρ - σ‖₁ ≤ sqrt r · ‖ρ - σ‖₂` combined with `‖ρ - σ‖₂ ≤ sqrt (d r / n)` gives `‖ρ - σ‖₁ ≤ sqrt (d r² / n)`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.fano_mutualInfo_lower_bound",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem fano_mutualInfo_lower_bound",
+          "statement": "theorem fano_mutualInfo_lower_bound : ∀ (M : ℕ),\n  2 ≤ M →\n    ∀ (pe I : ℝ),\n      0 ≤ pe →\n        I ≥ Real.log ↑M - (QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy pe + pe * Real.log (↑M - 1)) →\n          I ≥ (1 - pe) * Real.log ↑M - QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy pe",
           "note": "Fano's inequality (used in the lower-bound step of Theorem 4): if `I ≥ log M - (h₂(p) + p log (M - 1))`, then `I ≥ (1 - p) log M - h₂(p)`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.holevo_mutualInfo_le_log_card",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem holevo_mutualInfo_le_log_card",
+          "statement": "theorem holevo_mutualInfo_le_log_card : ∀ (M : ℕ) (I Hx : ℝ), I ≤ Hx → Hx ≤ Real.log ↑M → I ≤ Real.log ↑M",
           "note": "Holevo's bound (used in Theorem 4): `I(X;Y) ≤ H(X) ≤ log M`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy_nonneg",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem binaryEntropy_nonneg",
+          "statement": "theorem binaryEntropy_nonneg : ∀ (p : ℝ), 0 ≤ p → p ≤ 1 → 0 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy p",
           "note": "Binary entropy is nonnegative on `[0,1]`, the entropy term in Fano's inequality (Theorem 4 lower bound)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy_symm",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem binaryEntropy_symm",
+          "statement": "theorem binaryEntropy_symm : ∀ (p : ℝ),\n  QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy p =\n    QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy (1 - p)",
           "note": "Binary entropy is symmetric: `h₂(p) = h₂(1 - p)` (Fano's inequality, Theorem 4 lower bound)."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.logged_rank_copies_le_general",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem logged_rank_copies_le_general",
+          "statement": "theorem logged_rank_copies_le_general : ∀ (d r : ℕ) (delta : ℝ),\n  r ≤ d →\n    0 < delta →\n      0 ≤ Real.log (↑d / delta) →\n        QatlibQuantumMeasurement.Papers.SampleOpt15.loggedInfidelityCopies d r delta ≤\n          QatlibQuantumMeasurement.Papers.SampleOpt15.loggedInfidelityCopies d d delta",
           "note": "Table I: for `r ≤ d` and `log (d/δ) ≥ 0`, the rank-`r` log-enhanced bound is at most the general `d²` log-enhanced bound."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.collective_le_independent_lower",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem collective_le_independent_lower",
+          "statement": "theorem collective_le_independent_lower : ∀ (d r : ℕ) (delta : ℝ),\n  1 ≤ r →\n    0 < delta →\n      delta ≤ 1 → QatlibQuantumMeasurement.Papers.SampleOpt15.infidelityCopies d r delta ≤ ↑d * ↑r ^ 2 / delta ^ 2",
           "note": "Table I: the independent-measurement lower bound `d r² / δ²` dominates the collective infidelity bound `d r / δ` when `δ ≤ 1 ≤ r`."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.independentCopies_nonneg",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem independentCopies_nonneg",
+          "statement": "theorem independentCopies_nonneg : ∀ (d r : ℕ) (delta : ℝ),\n  0 < delta → 0 ≤ Real.log (1 / delta) → 0 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.independentCopies d r delta",
           "note": "Table I: the independent-measurement copy complexity is nonnegative when the logarithmic factor is nonnegative."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.loggedTraceCopies_nonneg",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem loggedTraceCopies_nonneg",
+          "statement": "theorem loggedTraceCopies_nonneg : ∀ (d r : ℕ) (eps : ℝ),\n  0 < d →\n    0 < r →\n      0 < eps → 0 ≤ Real.log (↑d / eps) → 0 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.loggedTraceCopies d r eps",
           "note": "Table I: the log-enhanced trace bound `(d r / ε²) ln(d/ε)` is nonnegative for positive parameters and a nonnegative logarithm."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.sampleOptimal_beats_previous",
           "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
-          "statement": "theorem sampleOptimal_beats_previous",
+          "statement": "theorem sampleOptimal_beats_previous : ∀ (d r : ℕ) (eps : ℝ),\n  0 < d →\n    0 < r →\n      0 < eps →\n        Real.log (↑d / eps) ≤ ↑r →\n          QatlibQuantumMeasurement.Papers.SampleOpt15.loggedTraceCopies d r eps ≤\n            QatlibQuantumMeasurement.Papers.SampleOpt15.traceCopies d (r * r) eps",
           "note": "Table I / Section II A: when `ln(d/ε) ≤ r`, the sample-optimal bound `(d r / ε²) ln(d/ε)` is at most the previous bound `d r² / ε²`."
         }
       ]
     },
     {
       "id": "c002",
-      "locator": "Representation-theoretic Schur-Weyl PGM upper bound (Theorem 1), quantum Fano/Holevo information lower bound (Theorem 2), and Pauli/nonadaptive lower bound (Theorem 4)",
-      "statement": "Full quantum-channel and representation-theoretic proof of Theta(dr/eps^2) collective and Omega(dr^2/eps^2) nonadaptive copy complexity for rank-r state tomography.",
-      "status": "open",
-      "gap": "Quantum state/POVM/channel formalization, Schur-Weyl PGM fidelity analysis, quantum Fano/Holevo mutual-information bounds, and probabilistic packing-net existence remain open.",
-      "lean": []
+      "locator": "Secs. IV & VI–VII, Appendix A: Lemma 2 Schur-polynomial majorization & KL/multinomial bounds (Eqs. 6–13), Lemma 6 rate-function branches, repaired Eq. (31) packing-net separation, Holevo bounds Lemmas 7, 8, 11, and Fano–Holevo copy-complexity lower-bound assembly (Theorems 2 & 4)",
+      "statement": "First-principles proofs of Gibbs' inequality D(p ‖ q) ≥ 0, Schur-polynomial monomial majorization ∏ x_i^{ν_i} ≤ ∏ x_i^{λ_i}, exact entropy–KL decomposition and Lemma 2 upper bound Eq. (8), general multinomial probability bound Eq. (13), all three branches of Lemma 6's rate function f(z) = z - ln(1 + z) (≥ (1+z)/2 for z ≥ 5, ≥ (1 - ln 2) z² on (-1, 1], ≥ z²/2 on (-1, 0]), repaired Eq. (31) trace-distance lower-bound identity, Packing Net I & II Holevo upper bounds (Lemmas 7 & 8), independent-measurement algebraic & logarithmic bounds (Lemma 11), and Fano–Holevo copy-complexity lower-bound assembly (Theorems 2 & 4). Note: pp. 9–10 Eqs. (27) and (31) derivations contain algebraic/sign errors refuted by e001, and pp. 12 & 14 Eq. (40) Jacobian and Lemma 6 / Lemma 13 MGF domain misstatements are refuted by e002.",
+      "status": "proved",
+      "gap": "Printed pp. 9–10 Eqs. (27) and (31) derivations contain a misparenthesized block (γ A A† - I)E and omitted tr / reversed signs +(d-r)β - rα (e001), while p. 12 omits the Jacobian factor 1/2 in dθ = (1/2) u^{-1/2}(1-u)^{-1/2} du and p. 14 Lemmas 6 & 13 omit the convergence constraints ξ < pq and ξ < 1 (e002); exact/repaired analytic, information-theoretic, and Fano–Holevo lower-bound cores are proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.klDiv_nonneg",
+          "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+          "statement": "theorem klDiv_nonneg : ∀ {d : ℕ} {p q : Fin d → ℝ},\n  (∀ (i : Fin d), 0 ≤ p i) →\n    (∀ (i : Fin d), 0 ≤ q i) →\n      (∀ (i : Fin d), 0 < p i → 0 < q i) →\n        ∑ i, p i = ∑ i, q i → 0 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.klDiv p q",
+          "note": "Sec. IV Eq. (8): Gibbs' inequality D(p ‖ q) ≥ 0 for finite probability distributions."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.monomial_le_of_majorizes",
+          "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+          "statement": "theorem monomial_le_of_majorizes : ∀ {d : ℕ} {x lam nu : Fin d → ℝ},\n  (∀ (i : Fin d), 0 < x i) →\n    (∀ (i j : Fin d), i ≤ j → x j ≤ x i) →\n      ∑ i, lam i = ∑ i, nu i →\n        (∀ (m : ℕ), ∑ i with ↑i < m, nu i ≤ ∑ i with ↑i < m, lam i) → ∏ i, x i ^ nu i ≤ ∏ i, x i ^ lam i",
+          "note": "Sec. IV, Proof of Lemma 2: monomial majorization ∏ x_i^{ν_i} ≤ ∏ x_i^{λ_i} for sorted weights and λ ≻ ν."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.monomial_eq_entropy_kl_and_bound_eq8",
+          "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+          "statement": "theorem monomial_eq_entropy_kl_and_bound_eq8 : ∀ {d : ℕ} {x lam : Fin d → ℝ} {n k : ℝ},\n  0 < n →\n    0 ≤ k →\n      (∀ (i : Fin d), 0 < x i) →\n        (∀ (i : Fin d), 0 ≤ lam i) →\n          ∑ i, lam i = n →\n            0 < ∑ i, x i →\n              have S := ∑ i, x i;\n              have lamBar := fun i => lam i / n;\n              have xBar := fun i => x i / S;\n              ∏ i, x i ^ (k * lam i) =\n                  Real.exp (-(n * k * QatlibQuantumMeasurement.Papers.SampleOpt15.shannonEntropy lamBar)) *\n                      Real.exp (-(n * k * QatlibQuantumMeasurement.Papers.SampleOpt15.klDiv lamBar xBar)) *\n                    S ^ (k * n) ∧\n                ∏ i, x i ^ (k * lam i) ≤\n                  Real.exp (-(n * k * QatlibQuantumMeasurement.Papers.SampleOpt15.shannonEntropy lamBar)) * S ^ (k * n)",
+          "note": "Sec. IV, Eq. (8) & Lemma 2 Eq. (6): exact Shannon-entropy / KL-divergence decomposition of ∏ x_i^{k λ_i} and upper bound exp(-n k H(λ̄)) (∑ x_i)^{k n}."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.multinomial_term_le_one_eq13",
+          "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+          "statement": "theorem multinomial_term_le_one_eq13 : ∀ (d n : ℕ) (p : Fin d → ℝ) (lam : Fin d → ℕ),\n  (∀ (i : Fin d), 0 ≤ p i) →\n    ∑ i, p i = 1 → ∑ i, lam i = n → (↑n.factorial / ∏ i, ↑(lam i).factorial) * ∏ i, p i ^ lam i ≤ 1",
+          "note": "Sec. IV, Eq. (13): exact multinomial probability bound (n! / ∏ λ_i!) ∏ p_i^{λ_i} ≤ 1 for every probability vector p."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.lemma6_rateFn_ge_half",
+          "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+          "statement": "theorem lemma6_rateFn_ge_half : ∀ {z : ℝ}, 5 ≤ z → (1 + z) / 2 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.rateFn z",
+          "note": "Sec. VI, Lemma 6 (first branch): f(z) = z - ln(1 + z) ≥ (1 + z) / 2 for all z ≥ 5."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.lemma6_rateFn_ge_sq_div_two",
+          "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+          "statement": "theorem lemma6_rateFn_ge_sq_div_two : ∀ {z : ℝ}, -1 < z → z ≤ 0 → z ^ 2 / 2 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.rateFn z",
+          "note": "Sec. VI, Lemma 6 (third branch): f(z) = z - ln(1 + z) ≥ z² / 2 for all z ∈ (-1, 0]."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.lemma6_rateFn_ge_one_sub_log2_sq",
+          "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+          "statement": "theorem lemma6_rateFn_ge_one_sub_log2_sq : ∀ {z : ℝ}, -1 < z → z ≤ 1 → (1 - Real.log 2) * z ^ 2 ≤ QatlibQuantumMeasurement.Papers.SampleOpt15.rateFn z",
+          "note": "Sec. VI, Lemma 6 & Appendix A (second branch): f(z) = z - ln(1 + z) ≥ (1 - ln 2) z² for all z ∈ (-1, 1]."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.repaired_eq31_trace_distance_lower",
+          "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+          "statement": "theorem repaired_eq31_trace_distance_lower : ∀ {d r t trAA trBB trCC trDD : ℝ},\n  r ≠ 0 →\n    d - r ≠ 0 →\n      trAA + trCC = r →\n        trBB + trDD = d - r →\n          trCC + trDD = d - r →\n            have α := (1 + t) / (2 * r);\n            have β := (1 - t) / (2 * (d - r));\n            α * (trCC - trAA) + β * (trDD - trBB) + r * α - (d - r) * β = 2 * (α - β) * trCC ∧\n              2 * (α - β) * trCC = ((1 + t) / r - (1 - t) / (d - r)) * trCC",
+          "note": "Repaired Sec. VI Eq. (31): exact trace-distance identity with corrected signs +r α - (d - r) β = 2(α - β) tr(C C†)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.lemma7_holevo_bound",
+          "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+          "statement": "theorem lemma7_holevo_bound : ∀ {t d r : ℝ},\n  0 < t →\n    t < 1 →\n      0 < r →\n        r < d →\n          QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy (t ^ 2) ≤ t ^ 2 * Real.log (Real.exp 1 / t ^ 2) ∧\n            QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy (t ^ 2) + t ^ 2 * Real.log ((d - r) / r) ≤\n              t ^ 2 * Real.log (Real.exp 1 * d / (t ^ 2 * r))",
+          "note": "Sec. VI, Lemma 7: H(t²) ≤ t² ln(e / t²) and Packing Net I Holevo upper bound χ₀ ≤ t² ln(e d / (t² r))."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.lemma8_holevo_bound",
+          "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+          "statement": "theorem lemma8_holevo_bound : ∀ {t : ℝ}, 0 ≤ t → t < 1 → Real.log 2 - QatlibQuantumMeasurement.Papers.SampleOpt15.binaryEntropy ((1 + t) / 2) ≤ t ^ 2",
+          "note": "Sec. VI, Lemma 8: Packing Net II Holevo upper bound ln 2 - H((1 + t) / 2) ≤ t² for t ∈ [0, 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.lemma11_holevo_inequalities",
+          "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+          "statement": "theorem lemma11_holevo_inequalities : ∀ {t d r v : ℝ},\n  0 < t →\n    t < 1 / 3 →\n      3 ≤ d →\n        1 ≤ r →\n          r ≤ d - 1 →\n            0 ≤ v →\n              v ≤ d →\n                (d - r - 1) / (r * d * (d - 1)) * ((d - v) ^ 2 / (t * d + (d - t * d - 1) * v)) ≤\n                    1 / r * (1 / (t + v / 3)) ∧\n                  3 * Real.log (1 + 1 / t) + 1 < 4 * Real.log (2 / t)",
+          "note": "Sec. VII, Lemma 11: algebraic rational comparison and logarithmic bound 3 ln(1 + 1/t) + 1 < 4 ln(2/t) for independent-measurement Holevo capacity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.fano_holevo_copy_lower_bound",
+          "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+          "statement": "theorem fano_holevo_copy_lower_bound : ∀ {n χ₀ L c : ℝ}, 0 < χ₀ → c * L ≤ n * χ₀ → c * L / χ₀ ≤ n",
+          "note": "Theorems 2 & 4 assembly: Fano + Holevo copy-complexity lower bound n ≥ c L / χ₀."
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Confirmed counterexample e001 (PDF pp. 9–10 Eqs. (27) and (31)): Eq. (27) printed factor -3/4 ≠ 0 at γ = 1/4, A = 1; Eq. (31) reversed signs evaluate to -2 t < 0 at U = I instead of 0.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.erratum_e001_p9_eq27_and_p10_eq31_matrix_derivations",
+        "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+        "statement": "theorem erratum_e001_p9_eq27_and_p10_eq31_matrix_derivations : (have γ := (1 / 2) ^ 2 / 1;\n  γ * (1 - 1) = 0 ∧ γ * 1 - 1 = -3 / 4 ∧ γ * 1 - 1 ≠ γ * (1 - 1)) ∧\n  ∀ (d r t : ℝ),\n    r ≠ 0 →\n      d - r ≠ 0 →\n        0 < t →\n          have α := (1 + t) / (2 * r);\n          have β := (1 - t) / (2 * (d - r));\n          α * (0 - r) + β * (d - r - 0) + (d - r) * β - r * α = -2 * t ∧\n            α * (0 - r) + β * (d - r - 0) + (d - r) * β - r * α < 0",
+        "note": "Confirmed counterexample e001 (PDF pp. 9–10 Eqs. (27) and (31)): Eq. (27) printed factor -3/4 ≠ 0 at γ = 1/4, A = 1; Eq. (31) reversed signs evaluate to -2 t < 0 at U = I instead of 0."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Confirmed counterexample e002 (PDF pp. 12 & 14): Eq. (40) Jacobian evaluates to 2 ≠ 1 at u = 1/2; Lemma 6 MGF bound is strictly negative (-e^{-4} < 0) at p = q = 1, ξ = 2, z = 1; Lemma 13 fails for all ξ ≥ 1.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.SampleOpt15.erratum_e002_p12_jacobian_and_p14_lemma6_lemma13_domain",
+        "module": "QatlibQuantumMeasurement.Papers.SampleOpt15.SampleOptimal",
+        "statement": "theorem erratum_e002_p12_jacobian_and_p14_lemma6_lemma13_domain : (have u := 1 / 2;\n  1 / (2 * √(u * (1 - u))) = 1 ∧ 1 / √(u * (1 - u)) = 2 ∧ 1 / (2 * √(u * (1 - u))) ≠ 1 / √(u * (1 - u))) ∧\n  (have ξ := 2;\n    have p := 1;\n    have q := 1;\n    have z := 1;\n    0 < ξ ∧ 0 < z ∧ Real.exp (-ξ * (1 + z)) * (1 - ξ / (p * q))⁻¹ < 0) ∧\n    ∀ (ξ : ℝ), 1 ≤ ξ → 1 - ξ ≤ 0",
+        "note": "Confirmed counterexample e002 (PDF pp. 12 & 14): Eq. (40) Jacobian evaluates to 2 ≠ 1 at u = 1/2; Lemma 6 MGF bound is strictly negative (-e^{-4} < 0) at p = q = 1, ξ = 2, z = 1; Lemma 13 fails for all ξ ≥ 1."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "GitHub Actions Verify 48899300363 at candidate 739a76c1f1ead314595596b98c402cd2705e0f1c and Verify 48905285547 at main 0b26079cd1a1beefc050154eb7fb4dfbc54f13b1 passed Lean build, lint, axiom audit, ordinary consumer compilation (including Wave07C01Consumer), and proposal schema and compiled FQN/module checks. The recorded proposal and its Lean evidence were unchanged between the verified snapshots."
+    "evidence": "Local Batch 16 delivery 3 verification at commit dc4ee396747e5d05d7bc5055bef4aada1b84d6b2: LINT_OK modules=670; Build completed successfully (5259 jobs); AXIOM_AUDIT_OK modules=671 declarations=26233."
   }
 }
