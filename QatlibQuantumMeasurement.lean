@@ -39,6 +39,7 @@ public import QatlibQuantumMeasurement.Papers.BaganPure04.BestGuess
 public import QatlibQuantumMeasurement.Papers.BathPositive18.FiniteFrame
 public import QatlibQuantumMeasurement.Papers.BayesCredCert19.CredibleRegions
 public import QatlibQuantumMeasurement.Papers.BayesHom22.Homodyne
+public import QatlibQuantumMeasurement.Papers.BayesPost14.AlphaPermanentPosterior
 public import QatlibQuantumMeasurement.Papers.BayesPost14.DirichletMean
 public import QatlibQuantumMeasurement.Papers.BehavMLE16.MaximumLikelihood
 public import QatlibQuantumMeasurement.Papers.BiasedTomog06.BiasedLikelihood
@@ -587,6 +588,7 @@ public import QatlibQuantumMeasurement.Papers.Sugiyama13.CountConcentration
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.CountModel
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.Counts
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.ErrorEvents
+public import QatlibQuantumMeasurement.Papers.Sugiyama13.GeneralTheoremAndMultiQubit
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.HilbertSchmidtTail
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.LossyENM
 public import QatlibQuantumMeasurement.Papers.Sugiyama13.LossyEffects
@@ -597,6 +599,7 @@ public import QatlibQuantumMeasurement.Papers.Sugiyama13.Projection
 public import QatlibQuantumMeasurement.Papers.SwapNPA14.MomentBound
 public import QatlibQuantumMeasurement.Papers.SymMaxEnt21.Auxiliary
 public import QatlibQuantumMeasurement.Papers.SymmProj03.WeylProjectors
+public import QatlibQuantumMeasurement.Papers.TMatForm14.CompleteAnalysisAndCholesky
 public import QatlibQuantumMeasurement.Papers.TMatForm14.Coordinates
 public import QatlibQuantumMeasurement.Papers.TMatForm14.MainResults.ChartDiscrepancies
 public import QatlibQuantumMeasurement.Papers.TMatForm14.TMatrixForms
