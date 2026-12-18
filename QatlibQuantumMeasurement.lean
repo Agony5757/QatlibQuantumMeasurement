@@ -121,6 +121,7 @@ public import QatlibQuantumMeasurement.Papers.EntAssistQST11.EntanglementAssiste
 public import QatlibQuantumMeasurement.Papers.EntHamTom20.DiagonalGibbs
 public import QatlibQuantumMeasurement.Papers.EntHamTom20.LocalReadout
 public import QatlibQuantumMeasurement.Papers.EntSecant13.SecantRank
+public import QatlibQuantumMeasurement.Papers.EntSecant13.WGeneralTransport
 public import QatlibQuantumMeasurement.Papers.EntSecant13.WRankThree
 public import QatlibQuantumMeasurement.Papers.EntSecant13.WState
 public import QatlibQuantumMeasurement.Papers.EntSecant13.WTransport
