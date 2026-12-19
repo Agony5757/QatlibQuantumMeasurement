@@ -1,0 +1,122 @@
+{
+  "paper_id": "OnlineQST18",
+  "source_sha256": "7ed1feaf685857a873454ec761662d3a17885c1dba9fa2c47182662c022347eb",
+  "library_commit": "7c1f7f25676ceba6d052b53d1ff47813a660abad",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Secs. 2–3, Eqs. (4)–(10): squared and matrix losses, gradients, Born variance, Bregman identities and the scalar exponentiated-gradient update": [
+        "c001"
+      ],
+      "Sec. 4 Eqs. (11)–(17): MEG update, Lemma 1 Eq. (15), Lemma 2 Eq. (16), Corollary 1; Theorems 1–2: convergence in probability and sample complexity T₀; App. B Lemmas 10–12": [
+        "c002"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified the 28 MatrixExponentiatedGrad.lean theorems against Eqs. (4)–(10); no source defects.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Re-read the fixed edition (full text search): it contains no regret bound and no adaptive-streaming theorem; the earlier extraction ('Golden–Thompson + O(√(T log d)) cumulative regret + adaptive streaming') was a mis-extraction of the claim, corrected here to the actual statements Lemma 1 Eq. (15), Lemma 2 Eq. (16), Corollary 1 and Theorems 1–2. Proved Golden–Thompson (Lemma 10), the contraction chord estimate (Lemma 11 in Loewner form), Lemma 1 for −I ≤ X ≤ I, validity of the normalized update, the exact relative-entropy potential drop and Lemma 2. No source defect found in these statements. Not formalized: Corollary 1 as a separate statement, the telescoping and martingale steps (Lemma 12), Theorems 1–2 and the O(d³) per-update cost remark.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Scalar and matrix loss/gradient algebra and Bregman identities; Golden–Thompson, Lemma 1 normalization bound, validity of the normalized MEG update, the exact potential drop and Lemma 2 for −I ≤ X ≤ I and 0 < η < 1/2.",
+      "boundary": "c001 is proved in full (A). c002 is proved for Golden–Thompson, the contraction chord estimate, Lemma 1, the normalized update, the exact potential drop and Lemma 2 (B). Open: Corollary 1 as a separate statement and the derivation of Theorems 1–2 from Lemma 2 (telescoping and Lemma 12).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_grad_identity": {
+              "coverage": "full",
+              "note": "Eq. (7): squared-loss gradient identity."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.regret_bound_of_bounded_grad": {
+              "coverage": "full",
+              "note": "Scalar cumulative regret bound 2ηR_n ≤ (ρ̂_0 − ρ)² + 16η²n of Sec. 3."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.bregman_three_point": {
+              "coverage": "full",
+              "note": "Three-point Bregman identity behind Eq. (9)."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.relEntropyPrefix_nonneg": {
+              "coverage": "full",
+              "note": "Gibbs' inequality for diagonal states."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.matGrad_eq_smul": {
+              "coverage": "full",
+              "note": "Eq. (7): matrix gradient is the scalar gradient times the observable."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.bornVariance_identity": {
+              "coverage": "full",
+              "note": "Eq. (5): 4p(1 − p) = 1 − y²."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.golden_thompson_trace": {
+              "coverage": "full",
+              "note": "App. B Lemma 10: Re tr e^{A+B} ≤ Re tr(e^A e^B) for Hermitian A, B."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.contraction_exp_chord": {
+              "coverage": "full",
+              "note": "App. B Lemma 11: e^{pA} ≤ I + (e^p − 1)A for 0 ≤ A ≤ I."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_normalization_log_bound": {
+              "coverage": "full",
+              "note": "Lemma 1 Eq. (15): log Z ≤ δ²/2 + δ tr(ρX) for −I ≤ X ≤ I."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.megState_density": {
+              "coverage": "full",
+              "note": "Eqs. (12)–(13): the normalized MEG update is a state."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential_drop": {
+              "coverage": "full",
+              "note": "Exact potential drop D(σ‖ρ) − D(σ‖ρ_new) = δ tr(σX) − log Z."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_step_loss_bound": {
+              "coverage": "full",
+              "note": "Lemma 2 Eq. (16) for −I ≤ X ≤ I and 0 < η < 1/2."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Theorem 1 (convergence in probability of the MEG estimate) and Theorem 2 (sample complexity T₀ = ((d² − 1)/(ηd log d + 2/3))^{1−α}).",
+      "boundary": "Only the per-step ingredients are proved: the Lemma 1 normalization bound and the Lemma 2 potential inequality. The telescoping argument, the martingale lemma (Lemma 12), Theorem 1 and Theorem 2 are open.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_step_loss_bound": {
+              "coverage": "partial_support",
+              "note": "Per-step potential inequality that seeds the convergence proof."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_normalization_log_bound": {
+              "coverage": "partial_support",
+              "note": "Normalization bound used to control each step."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The method processes classical measurement outcomes with matrix exponentials; no gate-level circuit or depth bound is claimed."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The paper's O(d³) per-update cost (abstract and Sec. 5) is an implementation remark on dense matrix arithmetic citing [PC99, DDH07], with no cost model or proof in the fixed edition; no formal resource target is claimed."
+    }
+  }
+}

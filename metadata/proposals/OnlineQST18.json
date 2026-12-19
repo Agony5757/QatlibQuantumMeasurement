@@ -4,7 +4,7 @@
     "url": "https://arxiv.org/abs/1807.01852v2",
     "sha256": "7ed1feaf685857a873454ec761662d3a17885c1dba9fa2c47182662c022347eb"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
   "state": "partial",
   "claims": [
     {
@@ -186,16 +186,54 @@
     },
     {
       "id": "c002",
-      "locator": "Full non-commutative matrix-exponential Golden–Thompson trace inequality and O(√T log d) cumulative regret theorem",
-      "statement": "Non-commutative matrix-exponentiated gradient regret bound using the Golden–Thompson inequality and adaptive streaming simulations.",
+      "locator": "Sec. 4 Eqs. (11)–(17), Lemma 1 Eq. (15), Lemma 2 Eq. (16), Corollary 1, Theorems 1–2, and App. B Lemmas 10–12",
+      "statement": "Non-commutative matrix-exponentiated-gradient analysis: validity of the normalized update, Lemma 1 normalization bound log Z_t ≤ δ_t²/2 + δ_t tr(ρ̂_t X_t), Lemma 2 per-step loss bound η L_t(ρ̂_t) − η L_t(σ)/(1 − 2η) ≤ D(σ‖ρ̂_t) − D(σ‖ρ̂_{t+1}) for −I ≤ X_t ≤ I and 0 < η < 1/2, Corollary 1, convergence in probability (Theorem 1), and the sample complexity T₀ (Theorem 2).",
       "status": "open",
-      "gap": "Non-commutative Golden–Thompson trace inequality and full matrix-MEG cumulative regret theorem remain open.",
-      "lean": []
+      "gap": "Golden-Thompson (Lemma 10), the contraction chord estimate (Lemma 11), Lemma 1 for -I <= X <= I, validity of the normalized MEG update, the exact relative-entropy potential drop and Lemma 2 Eq. (16) are proved as supporting lemmas (math=B); Corollary 1 as a separate statement, the telescoping and martingale steps (Lemma 12), Theorem 1 (convergence in probability) and Theorem 2 (sample complexity T0) remain open, so the claim stays restricted (C).",
+      "lean": [],
+      "partial_evidence": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.golden_thompson_trace",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+          "statement": "theorem golden_thompson_trace : ∀ {D : ℕ} (A B : Matrix (Fin D) (Fin D) ℂ),\n  A.IsHermitian → B.IsHermitian → (NormedSpace.exp (A + B)).trace.re ≤ (NormedSpace.exp A * NormedSpace.exp B).trace.re",
+          "note": "App. B Lemma 10 (Golden–Thompson): for Hermitian `A, B`, `Re tr e^{A+B} ≤ Re tr(e^A e^B)`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.contraction_exp_chord",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+          "statement": "theorem contraction_exp_chord : ∀ {D : ℕ} (A : Matrix (Fin D) (Fin D) ℂ) (p : ℝ),\n  A.IsHermitian → 0 ≤ A → A ≤ 1 → NormedSpace.exp (p • A) ≤ 1 + (Real.exp p - 1) • A",
+          "note": "App. B Lemma 11 (Jensen-type estimate) in Loewner form: for Hermitian `A` with `0 ≤ A ≤ I` and real `p`, `e^{pA} ≤ I + (e^p − 1) A`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_normalization_log_bound",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+          "statement": "theorem meg_normalization_log_bound : ∀ {D : ℕ},\n  0 < D →\n    ∀ (G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ),\n      G.IsHermitian →\n        X.IsHermitian →\n          -1 ≤ X →\n            X ≤ 1 →\n              (NormedSpace.exp G).trace = 1 →\n                Real.log (QatlibQuantumMeasurement.Papers.OnlineQST18.normalizationTrace G X δ) ≤\n                  δ ^ 2 / 2 + δ * (NormedSpace.exp G * X).trace.re",
+          "note": "Lemma 1 Eq. (15): for Hermitian `G` with `tr e^G = 1`, Hermitian `X` with `−I ≤ X ≤ I` and any real `δ`, `log Z ≤ δ²/2 + δ tr(ρ X)` with `ρ = e^G`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.megState_density",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+          "statement": "theorem megState_density : ∀ {D : ℕ},\n  0 < D →\n    ∀ (G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ),\n      G.IsHermitian →\n        X.IsHermitian →\n          (QatlibQuantumMeasurement.Papers.OnlineQST18.megState G X δ).PosSemidef ∧\n            (QatlibQuantumMeasurement.Papers.OnlineQST18.megState G X δ).trace = 1",
+          "note": "Eqs. (12)–(13): for Hermitian `G, X` in positive dimension the normalized MEG update is positive semidefinite and has unit trace, so the estimate stays a state for every real step size."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential_drop",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+          "statement": "theorem umegakiPotential_drop : ∀ {D : ℕ} (σ G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ) (hσ : σ.IsHermitian),\n  σ.trace = 1 →\n    QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential σ G hσ -\n        QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential σ\n          (QatlibQuantumMeasurement.Papers.OnlineQST18.megLogUpdate G X δ) hσ =\n      δ * (σ * X).trace.re - Real.log (QatlibQuantumMeasurement.Papers.OnlineQST18.normalizationTrace G X δ)",
+          "note": "Exact potential drop along one normalized MEG step: `D(σ‖ρ̂_t) − D(σ‖ρ̂_{t+1}) = δ_t tr(σ X_t) − log Z_t` for every Hermitian `σ` of unit trace, the identity from which Lemma 2 is derived in App. B."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_step_loss_bound",
+          "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+          "statement": "theorem meg_step_loss_bound : ∀ {D : ℕ},\n  0 < D →\n    ∀ (G X σ : Matrix (Fin D) (Fin D) ℂ) (y eta δ : ℝ),\n      G.IsHermitian →\n        X.IsHermitian →\n          -1 ≤ X →\n            X ≤ 1 →\n              ∀ (hσ : σ.IsHermitian),\n                σ.trace = 1 →\n                  (NormedSpace.exp G).trace = 1 →\n                    0 < eta →\n                      eta < 1 / 2 →\n                        δ = -2 * eta * ((NormedSpace.exp G * X).trace.re - y) →\n                          eta * ((NormedSpace.exp G * X).trace.re - y) ^ 2 -\n                              eta / (1 - 2 * eta) * ((σ * X).trace.re - y) ^ 2 ≤\n                            QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential σ G hσ -\n                              QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential σ\n                                (QatlibQuantumMeasurement.Papers.OnlineQST18.megLogUpdate G X δ) hσ",
+          "note": "Lemma 2 Eq. (16): with `δ = −2η (tr(ρ X) − y)`, `0 < η < 1/2`, Hermitian `−I ≤ X ≤ I` and any comparison state `σ`, `η L(ρ) − η L(σ)/(1 − 2η) ≤ D(σ‖ρ) − D(σ‖ρ_new)` for the squared loss `L(τ) = (tr(τ X) − y)²`."
+        }
+      ]
     }
   ],
   "supplemental_results": [],
   "validation": {
     "status": "passed",
-    "evidence": "Verified in GitHub Actions Verify run 48895806805: https://github.com/Agony5757/QatlibQuantumMeasurement/actions/runs/48895806805"
+    "evidence": "Local Batch 18 Delivery 3 gate passed on 7c1f7f25676ceba6d052b53d1ff47813a660abad: scripts/check.py lint (685 modules), lake build QatlibQuantumMeasurement (5274 jobs), scripts/check.py audit (686 modules, 27507 declarations), score_paper.py with the pinned Metadata tools, and Metadata v4 verification."
   }
 }

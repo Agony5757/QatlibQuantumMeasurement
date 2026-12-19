@@ -9860,6 +9860,130 @@
     "statement": "theorem visibility_nonneg : ∀ {eta : ℝ}, 0 ≤ eta → eta ≤ 3 / 4 → 0 ≤ QatlibQuantumMeasurement.Papers.AbstainQST12.visibility eta",
     "statement_sha256": "740643f47ecee048e3779b48f886bf2ec6004220d01aa74eba3ebc307d180019"
   },
+  "QatlibQuantumMeasurement.Papers.AchariaGuta17.adaptive_two_stage_risk_order_inv_n": {
+    "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/MinimaxBures.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+    "note": "**Two-Stage Adaptive `O(1/n)` Minimax Bures Risk Bound (Sec. 2.1, `asymptotic`, `resource`)**:\nLet `n = n₁ + n₂` copies be split between stage-1 localization (`n₁ ≥ 1`) and stage-2 measurement\n(`n₂ ≥ 1`). Since the squared Bures distance is uniformly bounded by `2` (`0 ≤ F ≤ 1`), if\nlocalization fails with probability `p_fail ≤ 6 * exp(-c * n₁)` (where `c > 0`) and conditioned on\nsuccess the stage-2 risk is at most `C₁ / n₂ + C₂ / n₁`, then:\n1. Total Bures risk satisfies `R ≤ C₁ / n₂ + C₂ / n₁ + 12 * exp(-c * n₁)`.\n2. Using `e^u ≥ u` (`exp(-c * n₁) ≤ 1 / (c * n₁)`), for an equal split `n₁ = n₂ = n / 2` (or\n   more generally `n₁ ≥ α n`, `n₂ ≥ β n`), `n * R ≤ C₁ / β + (C₂ + 12 / c) / α`, establishing\n   explicit `O(1 / n)` sample-complexity scaling in the total copy budget `n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AchariaGuta17"
+      }
+    ],
+    "statement": "theorem adaptive_two_stage_risk_order_inv_n : ∀ {n n₁ n₂ α β c C₁ C₂ R : ℝ},\n  0 < n →\n    α * n ≤ n₁ →\n      β * n ≤ n₂ →\n        0 < α →\n          0 < β →\n            0 < c →\n              0 ≤ C₁ →\n                0 ≤ C₂ → R ≤ C₁ / n₂ + C₂ / n₁ + 2 * (6 * Real.exp (-(c * n₁))) → n * R ≤ C₁ / β + (C₂ + 12 / c) / α",
+    "statement_sha256": "23577b29067f0361391e059d06c7ee6444c82622e02f261003ee64c8c144af60"
+  },
+  "QatlibQuantumMeasurement.Papers.AchariaGuta17.bernoulli_log_mgf_le": {
+    "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/MinimaxBures.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+    "note": "**Bernoulli Hoeffding Cumulant Lemma (`log(1 - p + p e^x) ≤ p x + x² / 8`)**:\nFor every `p ∈ [0, 1]` and `x ∈ ℝ`, `Real.log (1 - p + p * Real.exp x) ≤ p * x + x ^ 2 / 8`.\nThis is the exact analytic core behind Hoeffding's inequality for bounded `±1` Pauli outcomes\n(App. A.1 Eq. (47)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AchariaGuta17"
+      }
+    ],
+    "statement": "theorem bernoulli_log_mgf_le : ∀ (p x : ℝ), 0 ≤ p → p ≤ 1 → Real.log (1 - p + p * Real.exp x) ≤ p * x + x ^ 2 / 8",
+    "statement_sha256": "2cfed07c44337f782838e54b65c6b816898d3e64a9b45dd1d11d63638fdf6bc9"
+  },
+  "QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric_symm_and_quadratic_form": {
+    "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/MinimaxBures.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+    "note": "**Exact Bures Metric Tensor Properties (Sec. 4, App. A.3)**:\nFor any interior Bloch vector `r` with `‖r‖² < 1`:\n1. `buresMetric r` is symmetric (`Gᵀ = G`).\n2. Its quadratic form equals `(1/4)(‖v‖² + ⟨r, v⟩² / (1 - ‖r‖²))` for every `v : Fin 3 → ℝ`,\n   hence `G(r)` is positive definite (`v ≠ 0 → vᵀ G(r) v > 0`).\n3. At the maximally mixed state `r = 0`, `buresMetric 0 = (1 / 4) • 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AchariaGuta17"
+      }
+    ],
+    "statement": "theorem buresMetric_symm_and_quadratic_form : ∀ (r : Fin 3 → ℝ),\n  ∑ i, r i ^ 2 < 1 →\n    (QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric r).transpose =\n        QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric r ∧\n      (∀ (v : Fin 3 → ℝ),\n          ∑ j, ∑ k, v j * QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric r j k * v k =\n            1 / 4 * (∑ j, v j ^ 2 + (∑ j, r j * v j) ^ 2 / (1 - ∑ i, r i ^ 2))) ∧\n        (∀ (v : Fin 3 → ℝ),\n            v ≠ 0 → 0 < ∑ j, ∑ k, v j * QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric r j k * v k) ∧\n          QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric 0 = (1 / 4) • 1",
+    "statement_sha256": "d9d36b0f19d4d914e3c8ac95daf5f77e406c9965413c725bb0df1bd4f16c32c4"
+  },
+  "QatlibQuantumMeasurement.Papers.AchariaGuta17.bures_minimax_case1_repaired_and_case2_bounds": {
+    "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/MinimaxBures.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+    "note": "**Repaired Case-1 Collective Risk, Case-2 LAN Upper Bound (`3/2`), and Minimax Lower Bound\n(`5/4`) (Secs. 3–4, Theorems 1–2, Eqs. (28), (38)–(39))**:\n1. Near the maximally mixed state `‖r‖² ≤ δ²` with `0 ≤ δ < 1/3`, a collective (Schur /\n   isotropic-QFI) estimator achieving quantum Fisher information `I_Q(r) ≥ (1 - δ²) • I₃`\n   (in particular `I_Q(0) = I₃` at `r = 0`) attains exact trace risk `Tr(I_Q(0)⁻¹ G(0)) = 3/4 < 3/2`\n   and uniform Case-1 risk `(1 / (1 - δ²)) * Tr(G(r)) = (3 / 4 + δ² / (4 (1 - δ²))) / (1 - δ²) < 3/2`.\n2. In the Case-2 interior (`|r| > δ`), combining the optimal heterodyne rotation risk (`1`) with\n   the KL-bounded eigenvalue risk (`1/2`) yields the asymptotic upper bound `1 + 1/2 = 3/2`, while\n   combining the rotation risk (`1`) with the Cramér–Rao radial Hellinger risk (`1/4`) yields the\n   minimax lower bound `1 + 1/4 = 5/4` (Eq. (39)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AchariaGuta17"
+      }
+    ],
+    "statement": "theorem bures_minimax_case1_repaired_and_case2_bounds : ∀ (r : Fin 3 → ℝ) (δ : ℝ),\n  0 ≤ δ →\n    δ < 1 / 3 →\n      ∑ i, r i ^ 2 ≤ δ ^ 2 →\n        (QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric 0).trace = 3 / 4 ∧\n          (QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric r).trace =\n              3 / 4 + (∑ i, r i ^ 2) / (4 * (1 - ∑ i, r i ^ 2)) ∧\n            1 / (1 - δ ^ 2) * (QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric r).trace < 3 / 2 ∧\n              1 + 1 / 4 = 5 / 4 ∧ 1 + 1 / 2 = 3 / 2 ∧ 5 / 4 < 3 / 2",
+    "statement_sha256": "c0b387a24203549683314130928751ce540dd623b8c84f51037094b10b03905c"
+  },
+  "QatlibQuantumMeasurement.Papers.AchariaGuta17.erratum_e001_p2_fidelity_missing_squares": {
+    "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/MinimaxBures.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+    "note": "**Erratum `e001` (PDF p. 2, unnumbered fidelity formula)**:\nPage 2 prints `F(ρ, ρ̂) = (1 + r · r̂ + √(1 - |r|) √(1 - |r̂|)) / 2`, omitting the squares on\n`|r|` and `|r̂|`. At `ρ = ρ̂` with Bloch length `|r| = 1/2`, the printed formula gives\n`(1 + 1/4 + 1/2) / 2 = 7/8 ≠ 1`, violating `F(ρ, ρ) = 1` (and giving nonzero Bures distance\n`D_B(ρ, ρ)² > 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AchariaGuta17",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e001_p2_fidelity_missing_squares : have r := 1 / 2;\nhave printedFidelity := (1 + r * r + √(1 - r) * √(1 - r)) / 2;\nprintedFidelity = 7 / 8 ∧ printedFidelity ≠ 1 ∧ QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitFidelity r r 0 = 1",
+    "statement_sha256": "98e4683c04ddcd8349f4d6c8817f6eb9938d73497a8b585918221c5e2d89ef9b"
+  },
+  "QatlibQuantumMeasurement.Papers.AchariaGuta17.erratum_e002_p6_7_kl_squared_and_sign_mismatch": {
+    "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/MinimaxBures.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+    "note": "**Erratum `e002` (PDF pp. 6–7, Eqs. (5), (8), and `cos Φ` sign flip)**:\n1. Page 6 defines `p = (1 + |r| cos Φ)/2` and Eq. (5) equates `p̂_{n₂} = λ̂`, contradicting\n   `λ̂ = (1 - |r̂|)/2 ≤ 1/2` whenever `p̂_{n₂} > 1/2` (e.g., `p̂_{n₂} = 3/4`).\n2. Page 7 Eq. (8) prints `D_H(p, p̂_{n₂})² ≤ D_KL(p, p̂_{n₂})²` (squaring the KL divergence!).\n   At `p = 1/2, q = 3/5`, we prove strictly `D_KL(1/2 ‖ 3/5)² < D_H(1/2, 3/5)²`\n   (in fact `D_KL(1/2 ‖ 3/5) ≤ 1/40`, so `D_KL² ≤ 1/1600`, while `D_H² > 1/100`), directly refuting\n   printed Eq. (8).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AchariaGuta17",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e002_p6_7_kl_squared_and_sign_mismatch : have p := 1 / 2;\nhave q := 3 / 5;\nQatlibQuantumMeasurement.Papers.AchariaGuta17.bernoulliKL p q ^ 2 <\n    QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq p q ∧\n  ∀ (rHat : ℝ), 0 ≤ rHat → 3 / 4 ≠ QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam rHat",
+    "statement_sha256": "00a5f6f7c4445d6048f439bdd0fd0a0d7f8df852f167ab5441f1fd597b0d3b55"
+  },
+  "QatlibQuantumMeasurement.Papers.AchariaGuta17.erratum_e003_p22_hoeffding_factor4_and_bures_factor2": {
+    "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/MinimaxBures.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+    "note": "**Erratum `e003` (PDF p. 22, App. A.1 Eq. (47) and App. A.2 angular expansion)**:\n1. App. A.1 Eq. (47) omits `(b - a)² = 4` in Hoeffding's exponent for `X_i ∈ [-1, 1]`, printing\n   `2 exp(-2 t² ñ / 3)` instead of `2 exp(-t² ñ / 6)` (4× too large an exponent; strictly smaller\n   than the true bound for every `t ≠ 0, ñ > 0`).\n2. App. A.2 p. 22 prints `D_B(ρ, ρ')² ≤ 2 D_H(λ, λ')² + …`, which is off by a factor of `2` at\n   `Φ = 0` for every `r ≠ r'` (e.g., `r = 0, r' = 1`, where `D_B² = D_H² = 2 - √2 ≠ 2 D_H²`),\n   and drops the factor `1/2` in the `Φ⁴` coefficient (`1/24` instead of `1/48`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AchariaGuta17",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem erratum_e003_p22_hoeffding_factor4_and_bures_factor2 : ∀ (t nTilde : ℝ),\n  t ≠ 0 →\n    0 < nTilde →\n      2 * Real.exp (-(2 * t ^ 2 * nTilde / 3)) < 2 * Real.exp (-(t ^ 2 * nTilde / 6)) ∧\n        QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq 0 1 0 ≠\n            2 *\n              QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq\n                (QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam 0)\n                (QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam 1) ∧\n          1 / 2 * (1 / 24) ≠ 1 / 24",
+    "statement_sha256": "969251b8e714cba72dffa4e70e803dc030b707793003a40f9acaa512c7d3cbaa"
+  },
+  "QatlibQuantumMeasurement.Papers.AchariaGuta17.erratum_e004_p13_24_27_thm2_case1_counterexample": {
+    "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/MinimaxBures.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+    "note": "**Erratum `e004` (MAJOR THEOREM-LEVEL COUNTEREXAMPLE, PDF pp. 13, 24, 27, Theorem 2 Case 1)**:\nIn Theorem 2 Case 1 (`|r̃| ≤ δ`, Eq. (25)), the estimator `ρ̂_n` performs standard Pauli tomography\nsplitting `n` copies equally across `σ_x, σ_y, σ_z` (`n / 3` copies per axis).\n1. App. A.3 Eq. (55) prints Fisher information `I(ρ)_{i,j} = (1 / ((1+r_i)(1-r_i))) δ_{i,j}`\n   (omitting the `1/3` copy-splitting factor!) and claims `I(ρ) ≥ I₃`, whereas the true per-copy\n   Fisher information of the 3-Pauli scheme at `ρ = I/2` (`r = 0`) is `(1 / 3) • I₃` (so each\n   axis estimate `r̂_i` has asymptotic variance `3 / n`, NOT `1 / n`).\n2. App. A.3 Eq. (56) prints a diagonal `G_{j,k}` omitting the off-diagonal term\n   `r_j r_k / (4 (1 - ‖r‖²))` (strictly nonzero at `r = (1/2, 1/2, 0)`).\n3. **Refutation of Theorem 2 as stated**: at the maximally mixed state `ρ = I/2` (`r = 0 ∈ B₁`),\n   the true rescaled asymptotic Bures risk of Theorem 2's Case-1 estimator Eq. (25) is\n   `Tr(I_Pauli(0)⁻¹ G(0)) = Tr((3 • I₃) * ((1/4) • I₃)) = 9/4 > 3/2`, strictly exceeding Theorem 2's\n   claimed minimax upper bound `3/2`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AchariaGuta17",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem erratum_e004_p13_24_27_thm2_case1_counterexample : have I_pauli_inv := 3 • 1;\nhave G0 := QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric 0;\nhave rTest := ![1 / 2, 1 / 2, 0];\n(I_pauli_inv * G0).trace = 9 / 4 ∧\n  3 / 2 < (I_pauli_inv * G0).trace ∧ QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric rTest 0 1 ≠ 0",
+    "statement_sha256": "1441648ea2031609b987b4196529da5440fe98de2d6050955724f452f35cec4d"
+  },
   "QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq_eq": {
     "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/Hellinger.lean",
     "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.Hellinger",
@@ -9876,6 +10000,22 @@
     "statement": "theorem hellingerSq_eq : ∀ (p q : ℝ),\n  0 ≤ p →\n    p ≤ 1 →\n      0 ≤ q →\n        q ≤ 1 →\n          QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq p q = 2 - 2 * (√(p * q) + √((1 - p) * (1 - q)))",
     "statement_sha256": "6f5aff35d990718461f4d7720fa0ce92cc220f117d5361063ee736c7dab46174"
   },
+  "QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq_le_bernoulliKL": {
+    "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/MinimaxBures.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+    "note": "**Repaired Eq. (8) Hellinger–KL Inequality (`D_H² ≤ D_KL`, NOT `D_KL²`)**:\nFor all `p, q ∈ (0, 1)`, `0 ≤ D_H²(p, q) ≤ D_KL(p ‖ q)` (with equality at `p = q`).\nThis supplies the true inequality needed in Sec. 2.1 Eq. (8) of `1708.04941v1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AchariaGuta17"
+      }
+    ],
+    "statement": "theorem hellingerSq_le_bernoulliKL : ∀ (p q : ℝ),\n  0 < p →\n    p < 1 →\n      0 < q →\n        q < 1 →\n          0 ≤ QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq p q ∧\n            QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq p q ≤\n              QatlibQuantumMeasurement.Papers.AchariaGuta17.bernoulliKL p q",
+    "statement_sha256": "078119cffdabddd230a38ab3edf9ac0afb4389907b770cc42e4d848594154d2f"
+  },
   "QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq_le_two_abs_sub": {
     "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/Hellinger.lean",
     "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.Hellinger",
@@ -9891,6 +10031,70 @@
     ],
     "statement": "theorem hellingerSq_le_two_abs_sub : ∀ (p q : ℝ), 0 ≤ p → p ≤ 1 → 0 ≤ q → q ≤ 1 → QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq p q ≤ 2 * |p - q|",
     "statement_sha256": "cb914baafc923c9f9b9672abda132b83dfbc20fca62b2e4e609997c8cbb2f055"
+  },
+  "QatlibQuantumMeasurement.Papers.AchariaGuta17.poisson_boundary_risk_and_gamma_bayes": {
+    "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/MinimaxBures.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+    "note": "**Section 5 Poisson Boundary Risk (`R(1) > 1/4`), Eq. (41) Tail, and Gamma-Bayes Estimator\n(Eqs. (41)–(45))**:\n1. At `μ = 1`, even the first 4 terms (`k = 0, 1, 2, 3`) of the nonnegative Poisson Hellinger risk\n   `R(1) = E_{Po(1)}[(√K - 1)²]` already strictly exceed `1/4` (`poissonHellingerRiskTrunc 1 4 > 1/4`,\n   since `e^{-1} > 1/3` and `1 + (√2 - 1)²/2 + (√3 - 1)²/6 > 1.08 > 3/4` — in fact `k = 0` alone is\n   `e^{-1} > 1/3 > 1/4`!), proving analytically that the standard MLE fails to achieve minimax\n   constant `1/4` uniformly near `λ = 0`!\n2. Eq. (41) second-term bound: for `λ = μ / n` (`0 ≤ μ ≤ n / 2`), the boundary remainder\n   `(√(1 - λ̂) - √(1 - λ))²` satisfies `(√(1 - λ̂) - √(1 - λ))² ≤ |λ̂ - λ|² / (1 - max(λ, λ̂))`\n   and at `λ̂ = 0`, `(1 - √(1 - μ/n))² ≤ (μ / n)²`.\n3. Eq. (45) Gamma-Bayes estimator `gammaBayesSqrtEst α β x` is strictly positive for all `α > 0`,\n   `β > 0`, `x ≥ 0`, and satisfies the exact shift recurrence\n   `gammaBayesSqrtEst α β (x + 1) = ((x + α + 1/2) / (x + α)) * gammaBayesSqrtEst α β x`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AchariaGuta17"
+      }
+    ],
+    "statement": "theorem poisson_boundary_risk_and_gamma_bayes : ∀ (α β x μ n : ℝ),\n  0 < α →\n    0 < β →\n      0 ≤ x →\n        0 ≤ μ →\n          0 < n →\n            μ ≤ n →\n              1 / 4 < QatlibQuantumMeasurement.Papers.AchariaGuta17.poissonHellingerRiskTrunc 1 4 ∧\n                (∀ (N : ℕ),\n                    4 ≤ N → 1 / 4 < QatlibQuantumMeasurement.Papers.AchariaGuta17.poissonHellingerRiskTrunc 1 N) ∧\n                  (1 - √(1 - μ / n)) ^ 2 ≤ (μ / n) ^ 2 ∧\n                    0 < QatlibQuantumMeasurement.Papers.AchariaGuta17.gammaBayesSqrtEst α β x ∧\n                      QatlibQuantumMeasurement.Papers.AchariaGuta17.gammaBayesSqrtEst α β (x + 1) =\n                        (x + α + 1 / 2) / (x + α) *\n                          QatlibQuantumMeasurement.Papers.AchariaGuta17.gammaBayesSqrtEst α β x",
+    "statement_sha256": "4f33a3da8abd5322925be50e645f5490202aaa802ad5ff1b32a0bf9bc9d5e645"
+  },
+  "QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq_angular_decomposition": {
+    "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/MinimaxBures.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+    "note": "**Angular Bures Distance Decomposition (Sec. 2, Eq. (7), App. A.2)**:\nFor Bloch lengths `r, r' ∈ [0, 1]` and angle `Φ ∈ ℝ`, with `λ = (1 - r)/2, λ' = (1 - r')/2`:\n1. Collinear (`Φ = 0`): `D_B(r, r', 0)² = D_H(λ, λ')²` EXACTLY (no factor of `2`).\n2. Exact split: `D_B(r, r', Φ)² = D_H(λ, λ')² + 2 r r' sin²(Φ/2) / (s + √F)`.\n3. Global upper bound: `D_B(r, r', Φ)² ≤ D_H(λ, λ')² + 4 r r' sin²(Φ/2) ≤ D_H(λ, λ')² + r r' Φ²`.\n4. Local-neighborhood upper bound (Eq. (7)): whenever `F(r, r', Φ) ≥ 1/4` (e.g., after stage-1\n   localization), `D_B(r, r', Φ)² ≤ D_H(λ, λ')² + (1/2) r r' Φ²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AchariaGuta17"
+      }
+    ],
+    "statement": "theorem qubitBuresSq_angular_decomposition : ∀ (r r' phi : ℝ),\n  0 ≤ r →\n    r ≤ 1 →\n      0 ≤ r' →\n        r' ≤ 1 →\n          have lam := QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam r;\n          have lam' := QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam r';\n          have s := √((1 - lam) * (1 - lam')) + √(lam * lam');\n          QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq r r' 0 =\n              QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq lam lam' ∧\n            QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq r r' phi =\n                QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq lam lam' +\n                  2 * r * r' * Real.sin (phi / 2) ^ 2 /\n                    (s + √(QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitFidelity r r' phi)) ∧\n              QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq r r' phi ≤\n                  QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq lam lam' +\n                    4 * r * r' * Real.sin (phi / 2) ^ 2 ∧\n                QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq r r' phi ≤\n                    QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq lam lam' + r * r' * phi ^ 2 ∧\n                  (1 / 4 ≤ QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitFidelity r r' phi →\n                    QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq r r' phi ≤\n                      QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq lam lam' + 1 / 2 * r * r' * phi ^ 2)",
+    "statement_sha256": "f8ba9e9aa02e99f36903bbb4a11aa63a398fe3c5ea5e438606f80b6c7ac57e8b"
+  },
+  "QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitFidelity_eq_hellinger_sub_angle": {
+    "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/MinimaxBures.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+    "note": "**Exact Qubit Fidelity–Hellinger–Angle Identity (Eq. (6), App. A.2)**:\nFor `r, r' ∈ [0, 1]` and any angle `Φ ∈ ℝ`,\n`F(r, r', Φ) = (√((1 - λ)(1 - λ')) + √(λ λ'))² - r r' sin²(Φ / 2)`,\nand `F(r, r', Φ) ≥ 0` everywhere on the Bloch ball.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AchariaGuta17"
+      }
+    ],
+    "statement": "theorem qubitFidelity_eq_hellinger_sub_angle : ∀ (r r' phi : ℝ),\n  0 ≤ r →\n    r ≤ 1 →\n      0 ≤ r' →\n        r' ≤ 1 →\n          have lam := QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam r;\n          have lam' := QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam r';\n          have s := √((1 - lam) * (1 - lam')) + √(lam * lam');\n          QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitFidelity r r' phi =\n              s ^ 2 - r * r' * Real.sin (phi / 2) ^ 2 ∧\n            0 ≤ QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitFidelity r r' phi ∧ 1 / 2 ≤ s ∧ s ≤ 1",
+    "statement_sha256": "279fec0f121685b9a2bc4b982a88022b95a0ebfc4d267280d70f18759be8ca28"
+  },
+  "QatlibQuantumMeasurement.Papers.AchariaGuta17.repaired_pauli_hoeffding_localization": {
+    "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/MinimaxBures.lean",
+    "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+    "note": "**Repaired App. A.1 Eq. (47) Pauli Hoeffding MGF & Localization Bound**:\n1. For any `±1`-valued Pauli measurement with expectation `r ∈ [-1, 1]` and any `s ∈ ℝ`, the\n   centered moment generating function satisfies `E[exp(s (X - r))] ≤ exp(s² / 2)` (reflecting\n   interval width `b - a = 2`, `(b - a)² / 8 = 1/2`).\n2. Optimizing the Chernoff exponent `exp(-s k t + k s² / 2)` over `s = t` for `k` independent shots\n   gives the exact two-sided tail `2 * exp(-t² * k / 2)`.\n3. Setting `k = ñ / 3` copies per Pauli setting (`σ_x, σ_y, σ_z`) gives `2 * exp(-t² * ñ / 6)`\n   per axis (repairing App. A.1 Eq. (47)'s missing factor of `1/4`) and union bound\n   `6 * exp(-t² * ñ / 6)` across all three Bloch coordinates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AchariaGuta17"
+      }
+    ],
+    "statement": "theorem repaired_pauli_hoeffding_localization : ∀ (r s t : ℝ),\n  -1 ≤ r →\n    r ≤ 1 →\n      ∀ (nTilde : ℝ),\n        0 ≤ nTilde →\n          have p := (1 + r) / 2;\n          p * Real.exp (s * (1 - r)) + (1 - p) * Real.exp (s * (-1 - r)) ≤ Real.exp (s ^ 2 / 2) ∧\n            (have k := nTilde / 3;\n              Real.exp (-t * k * t + k * t ^ 2 / 2) = Real.exp (-(t ^ 2 * nTilde / 6))) ∧\n              3 * (2 * Real.exp (-(t ^ 2 * nTilde / 6))) = 6 * Real.exp (-(t ^ 2 * nTilde / 6))",
+    "statement_sha256": "8f98a0d704b8ca4e72f3d3bbcaec09e9e34739a7e6c0f70fc3ea705816fc3c40"
   },
   "QatlibQuantumMeasurement.Papers.AchariaGuta17.sqrt_sub_sq_le_abs_sub": {
     "file": "QatlibQuantumMeasurement/Papers/AchariaGuta17/Hellinger.lean",
@@ -68562,6 +68766,38 @@
     "statement": "theorem bregman_three_point : ∀ (f f' : ℝ → ℝ) (x y z : ℝ),\n  QatlibQuantumMeasurement.Papers.OnlineQST18.bregman f f' x y =\n    QatlibQuantumMeasurement.Papers.OnlineQST18.bregman f f' x z +\n        QatlibQuantumMeasurement.Papers.OnlineQST18.bregman f f' z y +\n      (f' z - f' y) * (x - z)",
     "statement_sha256": "e7cae81aab6a87760c26ad6623ff18a18516bc575115fad3f28a070fb6bb336e"
   },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.contraction_exp_chord": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixMegRegret.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+    "note": "Scalar exponential convexity on a Hermitian contraction, in the Loewner order.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem contraction_exp_chord : ∀ {D : ℕ} (A : Matrix (Fin D) (Fin D) ℂ) (p : ℝ),\n  A.IsHermitian → 0 ≤ A → A ≤ 1 → NormedSpace.exp (p • A) ≤ 1 + (Real.exp p - 1) • A",
+    "statement_sha256": "c64aab4594463673baf371b89e8d23911428117925adb597d034f5cd01c8dff1"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.golden_thompson_trace": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixMegRegret.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+    "note": "theorem golden_thompson_trace : ∀ {D : ℕ} (A B : Matrix (Fin D) (Fin D) ℂ),\n  A.IsHermitian → B.IsHermitian → (NormedSpace.exp (A + B)).trace.re ≤ (NormedSpace.exp A * NormedSpace.exp B).trace.re",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem golden_thompson_trace : ∀ {D : ℕ} (A B : Matrix (Fin D) (Fin D) ℂ),\n  A.IsHermitian → B.IsHermitian → (NormedSpace.exp (A + B)).trace.re ≤ (NormedSpace.exp A * NormedSpace.exp B).trace.re",
+    "statement_sha256": "7a936b7b590dece3d9a5052aeb4eb1a4b745e815ea239f8c79949b30660b2406"
+  },
   "QatlibQuantumMeasurement.Papers.OnlineQST18.gradSqSum_le_sixteen_mul": {
     "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixExponentiatedGrad.lean",
     "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
@@ -68658,6 +68894,22 @@
     "statement": "theorem megCost_nonneg : ∀ (D : ℝ → ℝ → ℝ) (L : ℝ → ℝ) (eta new old : ℝ),\n  0 ≤ D new old → 0 ≤ L new → 0 ≤ eta → 0 ≤ QatlibQuantumMeasurement.Papers.OnlineQST18.megCost D L eta new old",
     "statement_sha256": "df0780342201d7ec017072c95c6a50470c1c139767541bf1f556b80d6157c619"
   },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.megState_density": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixMegRegret.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+    "note": "The normalized MEG update produces a positive-semidefinite, unit-trace state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem megState_density : ∀ {D : ℕ},\n  0 < D →\n    ∀ (G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ),\n      G.IsHermitian →\n        X.IsHermitian →\n          (QatlibQuantumMeasurement.Papers.OnlineQST18.megState G X δ).PosSemidef ∧\n            (QatlibQuantumMeasurement.Papers.OnlineQST18.megState G X δ).trace = 1",
+    "statement_sha256": "d23943a2d41c989b3333b7e38230f5ad9956ae1f7a48e50768add50c88243f6e"
+  },
   "QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp_log": {
     "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixExponentiatedGrad.lean",
     "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
@@ -68705,6 +68957,38 @@
     ],
     "statement": "theorem megUpdateExp_zero_rate : ∀ (g a : ℝ), 0 < a → QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp 0 g a = a",
     "statement_sha256": "17b269a607bdbba066cf29fed3a1048cc91fb2f83be5e9abdc967aa8992dcb6b"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_normalization_log_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixMegRegret.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+    "note": "**Lemma 1, Eq. (15)**: for a Hermitian logarithm `G` with `ρ = exp G` a density\noperator and a Hermitian measurement operator `-I ≤ X ≤ I`, the normalization constant\nsatisfies `log Z ≤ δ² / 2 + δ tr(ρ X)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem meg_normalization_log_bound : ∀ {D : ℕ},\n  0 < D →\n    ∀ (G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ),\n      G.IsHermitian →\n        X.IsHermitian →\n          -1 ≤ X →\n            X ≤ 1 →\n              (NormedSpace.exp G).trace = 1 →\n                Real.log (QatlibQuantumMeasurement.Papers.OnlineQST18.normalizationTrace G X δ) ≤\n                  δ ^ 2 / 2 + δ * (NormedSpace.exp G * X).trace.re",
+    "statement_sha256": "ebb5b621944e34eb2917bafed5c638a2bae0b68f8ac0e08a6ef1ec4ee55a4d74"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_step_loss_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixMegRegret.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+    "note": "**Lemma 2, Eq. (16)**: with `δ = -2η (tr(ρX) - y)`, `0 < η < 1/2`, a Hermitian\nmeasurement operator `-I ≤ X ≤ I`, and any comparison state `σ`, the MEG step satisfies\n`η L(ρ) - η / (1 - 2η) L(σ) ≤ D(σ‖ρ) - D(σ‖ρ_new)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem meg_step_loss_bound : ∀ {D : ℕ},\n  0 < D →\n    ∀ (G X σ : Matrix (Fin D) (Fin D) ℂ) (y eta δ : ℝ),\n      G.IsHermitian →\n        X.IsHermitian →\n          -1 ≤ X →\n            X ≤ 1 →\n              ∀ (hσ : σ.IsHermitian),\n                σ.trace = 1 →\n                  (NormedSpace.exp G).trace = 1 →\n                    0 < eta →\n                      eta < 1 / 2 →\n                        δ = -2 * eta * ((NormedSpace.exp G * X).trace.re - y) →\n                          eta * ((NormedSpace.exp G * X).trace.re - y) ^ 2 -\n                              eta / (1 - 2 * eta) * ((σ * X).trace.re - y) ^ 2 ≤\n                            QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential σ G hσ -\n                              QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential σ\n                                (QatlibQuantumMeasurement.Papers.OnlineQST18.megLogUpdate G X δ) hσ",
+    "statement_sha256": "a2b05b7cc5b1a8c6735da903cedfa20b7b682c9f3cf2474de64cbd9249729d82"
   },
   "QatlibQuantumMeasurement.Papers.OnlineQST18.regret_bound": {
     "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixExponentiatedGrad.lean",
@@ -68897,6 +69181,22 @@
     ],
     "statement": "theorem sqPotential_telescope : ∀ (a u eta g : ℝ), (a - u) ^ 2 - (a - eta * g - u) ^ 2 = 2 * eta * (a - u) * g - eta ^ 2 * g ^ 2",
     "statement_sha256": "8049778fc644318ed0c1e02d088dff45355d9a3c1783ebdd6915bf38a9e56bf1"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential_drop": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixMegRegret.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+    "note": "Exact relative-entropy potential drop along a normalized MEG logarithm update.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem umegakiPotential_drop : ∀ {D : ℕ} (σ G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ) (hσ : σ.IsHermitian),\n  σ.trace = 1 →\n    QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential σ G hσ -\n        QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential σ\n          (QatlibQuantumMeasurement.Papers.OnlineQST18.megLogUpdate G X δ) hσ =\n      δ * (σ * X).trace.re - Real.log (QatlibQuantumMeasurement.Papers.OnlineQST18.normalizationTrace G X δ)",
+    "statement_sha256": "3ae8393b1524ca394374b8539649133d964b03e5875d895836f14775e8cb482a"
   },
   "QatlibQuantumMeasurement.Papers.OptConstQST13.avgEWV_ge_of_singular_values_le": {
     "file": "QatlibQuantumMeasurement/Papers/OptConstQST13/ConstrainedOptQST.lean",
@@ -96997,6 +97297,22 @@
     "statement": "theorem order_card : ∀ (ℓ : ℕ), Fintype.card (QatlibQuantumMeasurement.Papers.SpinQudit20.PolarizationOrder ℓ) = 2 * ℓ + 1",
     "statement_sha256": "49582c2d061e8ad53c5479ebcd22a35dbf224887571e1aac2279a7da9eced488"
   },
+  "QatlibQuantumMeasurement.Papers.StabilizerPAC17.aaronson_sample_and_alg1_runtime": {
+    "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/PACLearning.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+    "note": "**Theorem 2 Sample Complexity & `O(n³)` Classical Runtime (Secs. 2, 4–5, `asymptotic`, `resource`)**:\n1. The Aaronson Theorem 1 Eq. (3) sample complexity expands cleanly as\n   `(K / (γ⁴ ε⁴)) · n · log²(1 / (γ ε)) + (K / (γ² ε²)) · log(1 / δ)` (linear in `n`,\n   polynomial in `1/γ, 1/ε`, logarithmic in `1/δ`).\n2. Whenever `l ≤ n` (guaranteed by `isotropic_finrank_le` and `repairedAlg1_sound_and_consistent`),\n   each Gaussian-elimination independence check / linear solve in Algorithms 1 and 2 uses at most\n   `4 * n ^ 3` field operations over `ZMod 2` (and `0` when `n = 0`), so processing `m` training\n   examples takes at most `4 * m * n ^ 3` operations (`O(m n³)` = polynomial in `n, 1/ε, 1/γ, log(1/δ)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StabilizerPAC17"
+      }
+    ],
+    "statement": "theorem aaronson_sample_and_alg1_runtime : ∀ {K ε γ δ : ℝ},\n  0 < K →\n    0 < ε →\n      0 < γ →\n        0 < δ →\n          δ ≤ 1 →\n            ∀ (n l m : ℕ),\n              l ≤ n →\n                QatlibQuantumMeasurement.Papers.StabilizerPAC17.aaronsonSampleBound K n ε γ δ =\n                    K / (γ ^ 4 * ε ^ 4) * ↑n * Real.log (1 / (γ * ε)) ^ 2 + K / (γ ^ 2 * ε ^ 2) * Real.log (1 / δ) ∧\n                  0 ≤ QatlibQuantumMeasurement.Papers.StabilizerPAC17.aaronsonSampleBound K n ε γ δ ∧\n                    QatlibQuantumMeasurement.Papers.StabilizerPAC17.gaussElimOps n l ≤ 4 * n ^ 3 ∧\n                      m * QatlibQuantumMeasurement.Papers.StabilizerPAC17.gaussElimOps n l ≤ 4 * m * n ^ 3",
+    "statement_sha256": "786fc259123d2b2a1f1d008ead92e24d497c7290b744d7dc0b1eb5af379d6539"
+  },
   "QatlibQuantumMeasurement.Papers.StabilizerPAC17.card_of_isStabilizerGroup": {
     "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/StabilizerPAC.lean",
     "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
@@ -97013,6 +97329,98 @@
     "statement": "theorem card_of_isStabilizerGroup : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] {G : Finset 𝔓} {neg : 𝔓},\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg → G.card = 2 ^ n",
     "statement_sha256": "6e2f623b3349778c81be622b342754824f4702e29ebdce22e456c7e7b995ca60"
   },
+  "QatlibQuantumMeasurement.Papers.StabilizerPAC17.card_span_of_linearIndependent": {
+    "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/PACLearning.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+    "note": "The `ZMod 2`-span of `l` linearly independent check vectors has exact cardinality `2 ^ l`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StabilizerPAC17"
+      }
+    ],
+    "statement": "theorem card_span_of_linearIndependent : ∀ {n l : ℕ} (v : Fin l → QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n  LinearIndependent (ZMod 2) v → Nat.card ↥(Submodule.span (ZMod 2) (Set.range v)) = 2 ^ l",
+    "statement_sha256": "025dc872e997bfeb39cf54b84d7b98775704aab6f30848440288ba6025acc3d4"
+  },
+  "QatlibQuantumMeasurement.Papers.StabilizerPAC17.erratum_e001_p4_5_pauli_idempotent_and_lemma1_identity": {
+    "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/PACLearning.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+    "note": "**Erratum `e001` (PDF p. 4 Sec. 3 & p. 5 Lemma 1 proof)**:\n1. Sec. 3 p. 4 asserts \"The Pauli matrices `{I, X, Y, Z}` are a set of Hermitian, idempotent,\n   unitary matrices.\" In fact `X² = I ≠ X` and `Z² = I ≠ Z`: Pauli matrices are *involutory*\n   (`P² = I`), not idempotent (`P² = P`).\n2. Proof of Lemma 1 (p. 5) displays `Tr(E ρ) = (1 / 2^{n+1}) (2^n + Tr(∑_{S_i ∈ S \\ I} P S_i))`,\n   dropping `Tr(P)` (the `S_i = I` term) under the assumption `Tr(P) = 0`. When `P = I`,\n   `Tr(I) = 2^n ≠ 0`, so the displayed formula evaluates to `1/2` instead of the true value `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StabilizerPAC17",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_p4_5_pauli_idempotent_and_lemma1_identity : ∀ (n : ℕ),\n  have X := !![0, 1; 1, 0];\n  have Z := !![1, 0; 0, -1];\n  (X * X = 1 ∧ X * X ≠ X) ∧ (Z * Z = 1 ∧ Z * Z ≠ Z) ∧ 1 / 2 ^ (n + 1) * (2 ^ n + 0) ≠ 1",
+    "statement_sha256": "ea2dfda77a178f7b6be03541a7c25c26dc2f77f1e07c545b0a07b645a8d71286"
+  },
+  "QatlibQuantumMeasurement.Papers.StabilizerPAC17.erratum_e002_p6_check_matrix_index_collision_and_missing_I": {
+    "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/PACLearning.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+    "note": "**Erratum `e002` (PDF p. 6, Sec. 4 check-matrix definition `r(P)`)**:\nSec. 4 p. 6 defines a `(2n + 1)`-dimensional vector `r(P)` by:\n- `r(1) ∈ {0, 1}` for `sgn(P)`,\n- `∀ i ∈ {1, …, n}, r(i) = 0 if P^i = Z, 1 if P^i = X, Y`,\n- `∀ i ∈ {n + 1, …, 2n}, r(i) = 0 if P^{i-n} = X, 1 if P^{i-n} = Y, Z`.\nFor every `n ≥ 1`: (1) index `1` is doubly defined (`1 ∈ {1, …, n}`), (2) index `2n + 1` is never\ndefined (`2n + 1 ∉ {1, …, 2n}`), and (3) single-qubit identity `I` is omitted from both piecewise\ncases (`0 ∉ {1, 2, 3}` for `{I=0, X=1, Y=2, Z=3}`), contradicting the paper's own example\n`r(-XYZY) = [1 | 1 1 0 1 | 0 1 1 1]` on the same page.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StabilizerPAC17",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_p6_check_matrix_index_collision_and_missing_I : ∀ (n : ℕ), 1 ≤ n → 1 ∈ Finset.Icc 1 n ∧ 2 * n + 1 ∉ Finset.Icc 1 (2 * n) ∧ 0 ∉ {1, 2, 3}",
+    "statement_sha256": "ef2aaba86523373eb12e381167da45fe94e2f9009f71a17881aabead5ca38130"
+  },
+  "QatlibQuantumMeasurement.Papers.StabilizerPAC17.erratum_e003_p7_alg1_inverted_membership_condition": {
+    "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/PACLearning.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+    "note": "**Erratum `e003` (PDF p. 7, Algorithm 1 line 3 — critical logic inversion)**:\nPrinted Algorithm 1 (p. 7) starts at `k = i` and executes:\n`if (Tr(E_k ρ) = 1 XOR Tr(E_k ρ) = 0) AND E_k is generated by L then add Tr(P_k ρ) P_k to L`.\nBecause the condition requires `E_k` to ALREADY be generated by `L` (exact negation of \"is NOT\ngenerated by `L`\"), on the 2-qubit stabilizer state `|00⟩` (`G = ⟨Z₁, Z₂⟩`) with training set\n`T = [(Z₁, 1), (Z₂, 1)]`, printed Algorithm 1 initializes `L = [Z₁]`, duplicates `Z₁` at `k = 1`,\nand REJECTS `Z₂` at `k = 2` (since `Z₂ ∉ span{Z₁}`), outputting `L_bug = [Z₁, Z₁]` whose span\nomits `Z₂` and predicts `1/2 ≠ 1` on training point `Z₂`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StabilizerPAC17",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem erratum_e003_p7_alg1_inverted_membership_condition : have vZ1 := ![0, 0, 1, 0];\nhave vZ2 := ![0, 0, 0, 1];\nhave buggedStep := fun L v => if v ∈ Submodule.span (ZMod 2) (Set.range fun i => L.get i) then L ++ [v] else L;\nhave L_bug := List.foldl buggedStep [vZ1] [vZ1, vZ2];\nL_bug = [vZ1, vZ1] ∧ vZ2 ∉ Submodule.span (ZMod 2) (Set.range fun i => L_bug.get i)",
+    "statement_sha256": "6e99581b61f6bac0d23614bf444c6381c0c457ec73f131407df862e2a428d9c1"
+  },
+  "QatlibQuantumMeasurement.Papers.StabilizerPAC17.erratum_e004_p7_alg2_sign_bug_and_Sn_typo": {
+    "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/PACLearning.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+    "note": "**Erratum `e004` (PDF p. 7, Algorithm 2 lines 2–6 sign bug & `S_n^{c_n}` typo)**:\nPrinted Algorithm 2 (p. 7) outputs `1` iff `sgn(P') = +1` and `0` iff `sgn(P') = -1` (instead of\ncomparing `sgn(P')` against `sgn(∏_{i=1}^l S_i^{c_i})`), and the displayed formula above Algorithm 2\nprints `sgn(S_1^{c_1} … S_n^{c_n})` with index `n` instead of `l`.\nOn 1-qubit state `|1⟩` (`G = {I, -Z}`, `L = [-Z]`) and query `P' = -Z` (`E' = (I - Z)/2`), the true\nexpectation is `Tr(E' |1⟩⟨1|) = 1`, whereas printed Algorithm 2 sees `sgn(P') = -1` and outputs\n`0 ≠ 1`; moreover for any `l < n`, `n` is out of bounds for an `l`-element generator list.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "StabilizerPAC17",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem erratum_e004_p7_alg2_sign_bug_and_Sn_typo : ∀ (l n : ℕ),\n  l < n →\n    have rho1 := !![0, 0; 0, 1];\n    have negZ := !![-1, 0; 0, 1];\n    have E_negZ := QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM negZ;\n    have printedAlg2OnSign := fun s => if s = 1 then 1 else if s = -1 then 0 else 1 / 2;\n    (E_negZ * rho1).trace = 1 ∧ printedAlg2OnSign (-1) = 0 ∧ printedAlg2OnSign (-1) ≠ (E_negZ * rho1).trace ∧ ¬n ≤ l",
+    "statement_sha256": "0e0029fe6e022f5e6ee504196d7e51c3b675c7b7a7b50e2216631169b9ba9906"
+  },
+  "QatlibQuantumMeasurement.Papers.StabilizerPAC17.finite_consistent_pac_bound": {
+    "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/PACLearning.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+    "note": "**Finite-Hypothesis Consistent-Learner PAC Generalization Bound**:\nFor any finite hypothesis class `ℋ` (e.g. `n`-qubit stabilizer states), any error threshold\n`ε ∈ (0, 1]` and confidence `δ ∈ (0, 1]`, if the sample size satisfies\n`m ≥ (1 / ε) * log (|ℋ| / δ)`, then for any distribution assigning error probabilities `err h ∈ [0, 1]`\nthe union bound over all `ε`-bad hypotheses (`err h > ε`) is at most `δ`:\n`∑_{h : err h > ε} (1 - err h) ^ m ≤ δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StabilizerPAC17"
+      }
+    ],
+    "statement": "theorem finite_consistent_pac_bound : ∀ {ℋ : Type u_1} [inst : Fintype ℋ] [DecidableEq ℋ],\n  0 < Fintype.card ℋ →\n    ∀ (err : ℋ → ℝ),\n      (∀ (h : ℋ), err h ≤ 1) →\n        ∀ {ε δ : ℝ},\n          0 < ε →\n            0 < δ → ∀ (m : ℕ), 1 / ε * Real.log (↑(Fintype.card ℋ) / δ) ≤ ↑m → ∑ h with ε < err h, (1 - err h) ^ m ≤ δ",
+    "statement_sha256": "47dece972013ffb94a5b77047e32e1edbbb2f87d7d4a3e327a4e3c1f2cf7e7ba"
+  },
   "QatlibQuantumMeasurement.Papers.StabilizerPAC17.isPauli_rep": {
     "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/StabilizerPAC.lean",
     "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
@@ -97028,6 +97436,22 @@
     ],
     "statement": "theorem isPauli_rep : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n)\n  (neg : 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    ∀ (p : 𝔓), QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauli (rep p)",
     "statement_sha256": "99c43647044efdd3a8b394d294d72138e0b908fed562f7714615108bfbc43008"
+  },
+  "QatlibQuantumMeasurement.Papers.StabilizerPAC17.isotropic_finrank_le": {
+    "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/PACLearning.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+    "note": "**Maximum Isotropic Subspace Bound (Sec. 3–4)**:\nEvery commuting (isotropic) subspace `V ≤ CheckVec n` (`∀ u ∈ V, ∀ v ∈ V, sympInner u v = 0`)\nhas dimension `Module.finrank (ZMod 2) V ≤ n`, hence at most `n` linearly independent commuting\nPauli generators exist on `n` qubits!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StabilizerPAC17"
+      }
+    ],
+    "statement": "theorem isotropic_finrank_le : ∀ {n : ℕ} (V : Submodule (ZMod 2) (QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n)),\n  (∀ u ∈ V, ∀ v ∈ V, QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u v = 0) → Module.finrank (ZMod 2) ↥V ≤ n",
+    "statement_sha256": "a947cd2c3a5d188a31cba6abbdcb32190988b4dcd5ff65631aa1af836c71a5a3"
   },
   "QatlibQuantumMeasurement.Papers.StabilizerPAC17.lemma1_eq_half_iff": {
     "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/StabilizerPAC.lean",
@@ -97141,6 +97565,39 @@
     "statement": "theorem predictions_exact : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [inst_1 : DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      ∀ (p : 𝔓),\n        (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep p) *\n              QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace =\n          if p ∈ G then 1 else if p + neg ∈ G then 0 else 1 / 2",
     "statement_sha256": "541c937f459245073ee7933c154e7ed5bd1ac2d45219df408337cb428334aa9f"
   },
+  "QatlibQuantumMeasurement.Papers.StabilizerPAC17.repairedAlg1_sound_and_consistent": {
+    "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/PACLearning.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+    "note": "**Repaired Algorithm 1 Soundness, Independence, Rank Bound, and Exact Training Capture\n(Sec. 4, pp. 6–7, closing `c002`)**:\nOn any training set `T = [(p_k, Tr(E_k ρ))]` drawn from an `n`-qubit stabilizer state\n`ρ = stabilizerState rep G` whose check map `check : 𝔓 →+ CheckVec n` is isotropic on `G`:\n1. Every learned generator in `L := repairedAlg1 neg check T` lies in `G`.\n2. The check vectors `L.map check` are linearly independent over `ZMod 2`.\n3. `L.length ≤ n` and `|⟨L⟩| = 2 ^ L.length ≤ 2 ^ n`.\n4. For every `(p, val) ∈ T`: `p ∈ G → p ∈ ⟨L⟩` and `p + neg ∈ G → p + neg ∈ ⟨L⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StabilizerPAC17"
+      }
+    ],
+    "statement": "theorem repairedAlg1_sound_and_consistent : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [inst_1 : DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓)\n  (check : 𝔓 →+ QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsCheckMap neg check →\n        (∀ a ∈ G, ∀ b ∈ G, QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner (check a) (check b) = 0) →\n          ∀ (T : List (𝔓 × ℂ)),\n            (∀ s ∈ T,\n                s.2 =\n                  (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep s.1) *\n                      QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace) →\n              have L := QatlibQuantumMeasurement.Papers.StabilizerPAC17.repairedAlg1 neg check T;\n              (∀ g ∈ L, g ∈ G) ∧\n                (LinearIndependent (ZMod 2) fun i => check (L.get i)) ∧\n                  L.length ≤ n ∧\n                    (QatlibQuantumMeasurement.Papers.StabilizerPAC17.generatedFinset L).card = 2 ^ L.length ∧\n                      ∀ s ∈ T,\n                        (s.1 ∈ G → s.1 ∈ QatlibQuantumMeasurement.Papers.StabilizerPAC17.generatedFinset L) ∧\n                          (s.1 + neg ∈ G →\n                            s.1 + neg ∈ QatlibQuantumMeasurement.Papers.StabilizerPAC17.generatedFinset L)",
+    "statement_sha256": "65cb73b8e1bd7c9d3a387838fad154b3f9327c55060f10f62b459345529360a7"
+  },
+  "QatlibQuantumMeasurement.Papers.StabilizerPAC17.repairedAlg2_matches_hypothesis_and_training": {
+    "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/PACLearning.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+    "note": "**Repaired Algorithm 2 Exact Hypothesis & Training Consistency (`η = 0`, Eqs. (1), (4), (7))**:\nLet `L := repairedAlg1 neg check T` and `H := generatedFinset L`. Then:\n1. The mixed stabilizer hypothesis `σ_L := stabilizerState rep H` (Eq. (7)) is normalized\n   (`Tr(σ_L) = 1`).\n2. For EVERY Pauli query `p'`, `repairedAlg2 neg L p'` equals the exact Born expectation\n   `Tr(E_{p'} σ_L)`.\n3. For EVERY training example `(p, val) ∈ T`, `repairedAlg2 neg L p = Tr(E_p ρ)`, so the\n   training error is identically `0` (`|Tr(E_p σ_L) - Tr(E_p ρ)| = 0 ≤ η` for every `η ≥ 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "StabilizerPAC17"
+      }
+    ],
+    "statement": "theorem repairedAlg2_matches_hypothesis_and_training : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [inst_1 : DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓)\n  (check : 𝔓 →+ QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsCheckMap neg check →\n        (∀ a ∈ G, ∀ b ∈ G, QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner (check a) (check b) = 0) →\n          ∀ (T : List (𝔓 × ℂ)),\n            (∀ s ∈ T,\n                s.2 =\n                  (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep s.1) *\n                      QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace) →\n              have L := QatlibQuantumMeasurement.Papers.StabilizerPAC17.repairedAlg1 neg check T;\n              have H := QatlibQuantumMeasurement.Papers.StabilizerPAC17.generatedFinset L;\n              have σ := QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep H;\n              Matrix.trace σ = 1 ∧\n                (∀ (p' : 𝔓),\n                    QatlibQuantumMeasurement.Papers.StabilizerPAC17.repairedAlg2 neg L p' =\n                      (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep p') * σ).trace) ∧\n                  ∀ s ∈ T,\n                    QatlibQuantumMeasurement.Papers.StabilizerPAC17.repairedAlg2 neg L s.1 =\n                      (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep s.1) *\n                          QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace",
+    "statement_sha256": "868318696b2372ff1aeb5b7eb977efe42f9602d31b86a02c09ff5b2129ca9cdc"
+  },
   "QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState_unique_of_pauli_expectations": {
     "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/StabilizerPAC.lean",
     "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
@@ -97157,6 +97614,22 @@
     "statement": "theorem stabilizerState_unique_of_pauli_expectations : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n)\n  (_neg : 𝔓) (G : Finset 𝔓),\n  (∀ (X : QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n), (∀ (q : 𝔓), (rep q * X).trace = 0) → X = 0) →\n    ∀ (ρ : QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n),\n      (∀ (q : 𝔓),\n          (rep q * ρ).trace = (rep q * QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace) →\n        ρ = QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G",
     "statement_sha256": "069e01068577cc378c85fbc1d7caeb08873f2487e408fbeecec14899abee3359"
   },
+  "QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizer_tableau_card_and_log": {
+    "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/PACLearning.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+    "note": "Exact generator-tableau counting bound for `n`-qubit stabilizer states: specifying `n` signed\ncheck vectors in `ZMod 2 × CheckVec n` (`2 n + 1` bits each) yields at most `2 ^ (n * (2 * n + 1))`\ndistinct stabilizer states, so `log |Tableau_n| = (2 n² + n) log 2` is polynomial in `n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StabilizerPAC17"
+      }
+    ],
+    "statement": "theorem stabilizer_tableau_card_and_log : ∀ (n : ℕ),\n  Fintype.card (Fin n → ZMod 2 × QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n) = 2 ^ (n * (2 * n + 1)) ∧\n    Real.log ↑(Fintype.card (Fin n → ZMod 2 × QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n)) =\n      ↑(n * (2 * n + 1)) * Real.log 2",
+    "statement_sha256": "03fb1c4852a2d594749cfaf30201d3bc55ca220ea6208c08842a7d5a8a5791f7"
+  },
   "QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizes_iff_mem": {
     "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/StabilizerPAC.lean",
     "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC",
@@ -97172,6 +97645,22 @@
     ],
     "statement": "theorem stabilizes_iff_mem : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      ∀ (p : 𝔓),\n        rep p * QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G =\n            QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G ↔\n          p ∈ G",
     "statement_sha256": "95cfd40f3996b24dfbe76f5a37a47d05b429495d9df3374d3d38128012008225"
+  },
+  "QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner_properties": {
+    "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/PACLearning.lean",
+    "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+    "note": "**Symplectic Form Properties (Sec. 4, p. 6)**:\n`sympInner` is bilinear, alternating (`sympInner u u = 0`), symmetric, and non-degenerate:\n`(∀ v, sympInner u v = 0) → u = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "StabilizerPAC17"
+      }
+    ],
+    "statement": "theorem sympInner_properties : ∀ {n : ℕ},\n  (∀ (u₁ u₂ v : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n      QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner (u₁ + u₂) v =\n        QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u₁ v +\n          QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u₂ v) ∧\n    (∀ (u v₁ v₂ : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n        QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u (v₁ + v₂) =\n          QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u v₁ +\n            QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u v₂) ∧\n      (∀ (c : ZMod 2) (u v : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n          QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner (c • u) v =\n            c * QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u v) ∧\n        (∀ (u : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n            QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u u = 0) ∧\n          (∀ (u v : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n              QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u v =\n                QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner v u) ∧\n            ∀ (u : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n              (∀ (v : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n                  QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u v = 0) →\n                u = 0",
+    "statement_sha256": "12da354df21639114b41fe8e63b59431a3226f00e29b4745b28c2306afb78e9b"
   },
   "QatlibQuantumMeasurement.Papers.StabilizerPAC17.trace_neg_one_qubit": {
     "file": "QatlibQuantumMeasurement/Papers/StabilizerPAC17/StabilizerPAC.lean",

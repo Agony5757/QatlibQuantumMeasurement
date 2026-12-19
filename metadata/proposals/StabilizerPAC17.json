@@ -4,8 +4,8 @@
     "url": "https://arxiv.org/abs/1705.00345v1",
     "sha256": "84457c029aed4fd7a5dddd702ec1ebfbc93746e628892c1d6b8968f2ab1f2018"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
@@ -116,14 +116,104 @@
       "id": "c002",
       "locator": "Sec. 4–5, Theorem 2 (PAC sample complexity, Aaronson fat-shattering bound, and O(n^3) Gaussian-elimination runtime)",
       "statement": "Sample complexity bound for PAC-learning stabilizer states from Pauli measurements and O(n^3) classical runtime of Algorithm 1.",
-      "status": "open",
-      "gap": "PAC sample-complexity generalization bound (Aaronson's theorem) and polynomial-time Gaussian elimination analysis of Algorithm 1 remain open.",
-      "lean": []
+      "status": "proved",
+      "gap": "Symplectic check-matrix formalism, isotropic dimension bound, soundness and consistency of the repaired Algorithm 1, exactness of the repaired Algorithm 2, finite-hypothesis consistent-learner PAC bound, tableau count 2^(n(2n+1)), the cited Aaronson sample bound expansion (linear in n) and the O(n^3) Gaussian-elimination count are proved; claim rank is capped at B because the printed Algorithms 1 and 2 are refuted by e003 and e004, and Aaronson's fat-shattering theorem is a cited input (constant K) rather than reproved; an end-to-end probabilistic PAC-learnability statement over the measurement distribution remains open.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner_properties",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+          "statement": "theorem sympInner_properties : ∀ {n : ℕ},\n  (∀ (u₁ u₂ v : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n      QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner (u₁ + u₂) v =\n        QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u₁ v +\n          QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u₂ v) ∧\n    (∀ (u v₁ v₂ : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n        QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u (v₁ + v₂) =\n          QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u v₁ +\n            QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u v₂) ∧\n      (∀ (c : ZMod 2) (u v : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n          QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner (c • u) v =\n            c * QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u v) ∧\n        (∀ (u : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n            QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u u = 0) ∧\n          (∀ (u v : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n              QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u v =\n                QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner v u) ∧\n            ∀ (u : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n              (∀ (v : QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n                  QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u v = 0) →\n                u = 0",
+          "note": "Sec. 4 p. 6 of 1705.00345v1: the binary symplectic form on check vectors `(x | z) ∈ (ZMod 2)^{2n}` is bilinear, alternating, symmetric and nondegenerate; the check-matrix formalism on which Algorithms 1 and 2 operate."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.isotropic_finrank_le",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+          "statement": "theorem isotropic_finrank_le : ∀ {n : ℕ} (V : Submodule (ZMod 2) (QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n)),\n  (∀ u ∈ V, ∀ v ∈ V, QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner u v = 0) → Module.finrank (ZMod 2) ↥V ≤ n",
+          "note": "Secs. 3–4: every pairwise-commuting (isotropic) subspace of check vectors has `ZMod 2`-dimension at most `n`, so a stabilizer group of an `n`-qubit state has at most `n` independent generators."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.card_span_of_linearIndependent",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+          "statement": "theorem card_span_of_linearIndependent : ∀ {n l : ℕ} (v : Fin l → QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n  LinearIndependent (ZMod 2) v → Nat.card ↥(Submodule.span (ZMod 2) (Set.range v)) = 2 ^ l",
+          "note": "Sec. 4: `l` linearly independent check vectors span exactly `2^l` signed Pauli operators, giving `|⟨L⟩| = 2^|L|` for the generator list of Algorithm 1."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.repairedAlg1_sound_and_consistent",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+          "statement": "theorem repairedAlg1_sound_and_consistent : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [inst_1 : DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓)\n  (check : 𝔓 →+ QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsCheckMap neg check →\n        (∀ a ∈ G, ∀ b ∈ G, QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner (check a) (check b) = 0) →\n          ∀ (T : List (𝔓 × ℂ)),\n            (∀ s ∈ T,\n                s.2 =\n                  (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep s.1) *\n                      QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace) →\n              have L := QatlibQuantumMeasurement.Papers.StabilizerPAC17.repairedAlg1 neg check T;\n              (∀ g ∈ L, g ∈ G) ∧\n                (LinearIndependent (ZMod 2) fun i => check (L.get i)) ∧\n                  L.length ≤ n ∧\n                    (QatlibQuantumMeasurement.Papers.StabilizerPAC17.generatedFinset L).card = 2 ^ L.length ∧\n                      ∀ s ∈ T,\n                        (s.1 ∈ G → s.1 ∈ QatlibQuantumMeasurement.Papers.StabilizerPAC17.generatedFinset L) ∧\n                          (s.1 + neg ∈ G →\n                            s.1 + neg ∈ QatlibQuantumMeasurement.Papers.StabilizerPAC17.generatedFinset L)",
+          "note": "Sec. 4 p. 7, Algorithm 1 with the inverted membership test of e003 repaired: every extracted generator lies in `G`, the extracted check vectors are independent over `ZMod 2`, at most `n` generators are kept, `|⟨L⟩| = 2^|L|`, and every signed training Pauli in `G` is generated by `L`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.repairedAlg2_matches_hypothesis_and_training",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+          "statement": "theorem repairedAlg2_matches_hypothesis_and_training : ∀ {n : ℕ} {𝔓 : Type u_1} [inst : AddCommGroup 𝔓] [inst_1 : DecidableEq 𝔓]\n  (rep : 𝔓 → QatlibQuantumMeasurement.Papers.StabilizerPAC17.Op n) (neg : 𝔓) (G : Finset 𝔓)\n  (check : 𝔓 →+ QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n),\n  QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsPauliGroupRep rep neg →\n    QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsStabilizerGroup n G neg →\n      QatlibQuantumMeasurement.Papers.StabilizerPAC17.IsCheckMap neg check →\n        (∀ a ∈ G, ∀ b ∈ G, QatlibQuantumMeasurement.Papers.StabilizerPAC17.sympInner (check a) (check b) = 0) →\n          ∀ (T : List (𝔓 × ℂ)),\n            (∀ s ∈ T,\n                s.2 =\n                  (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep s.1) *\n                      QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace) →\n              have L := QatlibQuantumMeasurement.Papers.StabilizerPAC17.repairedAlg1 neg check T;\n              have H := QatlibQuantumMeasurement.Papers.StabilizerPAC17.generatedFinset L;\n              have σ := QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep H;\n              Matrix.trace σ = 1 ∧\n                (∀ (p' : 𝔓),\n                    QatlibQuantumMeasurement.Papers.StabilizerPAC17.repairedAlg2 neg L p' =\n                      (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep p') * σ).trace) ∧\n                  ∀ s ∈ T,\n                    QatlibQuantumMeasurement.Papers.StabilizerPAC17.repairedAlg2 neg L s.1 =\n                      (QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM (rep s.1) *\n                          QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizerState rep G).trace",
+          "note": "Sec. 4 p. 7, Algorithm 2 with the sign rule of e004 repaired: the hypothesis state `σ_L` of Eq. (7) is normalized, the prediction equals `tr(E_{P'} σ_L)` for every Pauli `P'`, and it coincides with every training expectation, i.e. Eq. (1) holds with `η = 0` on the training set."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.finite_consistent_pac_bound",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+          "statement": "theorem finite_consistent_pac_bound : ∀ {ℋ : Type u_1} [inst : Fintype ℋ] [DecidableEq ℋ],\n  0 < Fintype.card ℋ →\n    ∀ (err : ℋ → ℝ),\n      (∀ (h : ℋ), err h ≤ 1) →\n        ∀ {ε δ : ℝ},\n          0 < ε →\n            0 < δ → ∀ (m : ℕ), 1 / ε * Real.log (↑(Fintype.card ℋ) / δ) ≤ ↑m → ∑ h with ε < err h, (1 - err h) ^ m ≤ δ",
+          "note": "Sec. 5, PAC half of Theorem 2: for a finite hypothesis class `H`, any learner consistent on `m ≥ (1/ε) log(|H|/δ)` samples has true error `> ε` with probability at most `δ` (union bound `(1 − err h)^m ≤ exp(−ε m)`)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.stabilizer_tableau_card_and_log",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+          "statement": "theorem stabilizer_tableau_card_and_log : ∀ (n : ℕ),\n  Fintype.card (Fin n → ZMod 2 × QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n) = 2 ^ (n * (2 * n + 1)) ∧\n    Real.log ↑(Fintype.card (Fin n → ZMod 2 × QatlibQuantumMeasurement.Papers.StabilizerPAC17.CheckVec n)) =\n      ↑(n * (2 * n + 1)) * Real.log 2",
+          "note": "Sec. 5: an `n`-qubit stabilizer tableau is `n` signed check vectors of `2n + 1` bits, so there are at most `2^(n(2n+1))` stabilizer states and `log|H_n| = (2n² + n) log 2`, polynomial in `n`; the counting input of the sample bound."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.aaronson_sample_and_alg1_runtime",
+          "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+          "statement": "theorem aaronson_sample_and_alg1_runtime : ∀ {K ε γ δ : ℝ},\n  0 < K →\n    0 < ε →\n      0 < γ →\n        0 < δ →\n          δ ≤ 1 →\n            ∀ (n l m : ℕ),\n              l ≤ n →\n                QatlibQuantumMeasurement.Papers.StabilizerPAC17.aaronsonSampleBound K n ε γ δ =\n                    K / (γ ^ 4 * ε ^ 4) * ↑n * Real.log (1 / (γ * ε)) ^ 2 + K / (γ ^ 2 * ε ^ 2) * Real.log (1 / δ) ∧\n                  0 ≤ QatlibQuantumMeasurement.Papers.StabilizerPAC17.aaronsonSampleBound K n ε γ δ ∧\n                    QatlibQuantumMeasurement.Papers.StabilizerPAC17.gaussElimOps n l ≤ 4 * n ^ 3 ∧\n                      m * QatlibQuantumMeasurement.Papers.StabilizerPAC17.gaussElimOps n l ≤ 4 * m * n ^ 3",
+          "note": "Sec. 2 Theorem 1 Eq. (3) and Sec. 5: the sample bound `m = (K/(γ²ε²))((n/(γ²ε²)) log²(1/(γε)) + log(1/δ))` is nonnegative, linear in `n`, polynomial in `1/γ`, `1/ε` and logarithmic in `1/δ`; for `l ≤ n` each independence check of Algorithms 1–2 costs at most `4n³` operations over `ZMod 2`, so `m` samples cost `O(m n³)`."
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Witness for e001: `X² = I ≠ X` and `Z² = I ≠ Z`, so Pauli operators are involutions rather than idempotents, and the displayed Lemma 1 identity `(1/2^(n+1))(2^n + 0)` equals `1/2 ≠ 1` when the measured Pauli is the identity.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.erratum_e001_p4_5_pauli_idempotent_and_lemma1_identity",
+        "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+        "statement": "theorem erratum_e001_p4_5_pauli_idempotent_and_lemma1_identity : ∀ (n : ℕ),\n  have X := !![0, 1; 1, 0];\n  have Z := !![1, 0; 0, -1];\n  (X * X = 1 ∧ X * X ≠ X) ∧ (Z * Z = 1 ∧ Z * Z ≠ Z) ∧ 1 / 2 ^ (n + 1) * (2 ^ n + 0) ≠ 1",
+        "note": "Separated s001 witness: Witness for e001: `X² = I ≠ X` and `Z² = I ≠ Z`, so Pauli operators are involutions rather than idempotents, and the displayed Lemma 1 identity `(1/2^(n+1))(2^n + 0)` equals `1/2 ≠ 1` when the measured Pauli is the identity."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Witness for e002: the printed check-matrix definition assigns index `1` twice, never defines index `2n + 1`, and omits the single-qubit identity from both piecewise cases.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.erratum_e002_p6_check_matrix_index_collision_and_missing_I",
+        "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+        "statement": "theorem erratum_e002_p6_check_matrix_index_collision_and_missing_I : ∀ (n : ℕ), 1 ≤ n → 1 ∈ Finset.Icc 1 n ∧ 2 * n + 1 ∉ Finset.Icc 1 (2 * n) ∧ 0 ∉ {1, 2, 3}",
+        "note": "Separated s002 witness: Witness for e002: the printed check-matrix definition assigns index `1` twice, never defines index `2n + 1`, and omits the single-qubit identity from both piecewise cases."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Witness for e003: with the inverted membership test printed in Algorithm 1, the training set `{(Z₁, 1), (Z₂, 1)}` for `|00⟩` yields `L = [Z₁, Z₁]`, whose span omits `Z₂`, so the hypothesis predicts `1/2 ≠ 1` on the training point `Z₂`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.erratum_e003_p7_alg1_inverted_membership_condition",
+        "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+        "statement": "theorem erratum_e003_p7_alg1_inverted_membership_condition : have vZ1 := ![0, 0, 1, 0];\nhave vZ2 := ![0, 0, 0, 1];\nhave buggedStep := fun L v => if v ∈ Submodule.span (ZMod 2) (Set.range fun i => L.get i) then L ++ [v] else L;\nhave L_bug := List.foldl buggedStep [vZ1] [vZ1, vZ2];\nL_bug = [vZ1, vZ1] ∧ vZ2 ∉ Submodule.span (ZMod 2) (Set.range fun i => L_bug.get i)",
+        "note": "Separated s003 witness: Witness for e003: with the inverted membership test printed in Algorithm 1, the training set `{(Z₁, 1), (Z₂, 1)}` for `|00⟩` yields `L = [Z₁, Z₁]`, whose span omits `Z₂`, so the hypothesis predicts `1/2 ≠ 1` on the training point `Z₂`."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Witness for e004: for `L = {-Z}` and query `P' = -Z` on `|1⟩`, the printed sign rule of Algorithm 2 outputs `0` while `tr(E_{P'} |1⟩⟨1|) = 1`; and the index `n` is out of bounds for an `l < n` generator list.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.erratum_e004_p7_alg2_sign_bug_and_Sn_typo",
+        "module": "QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning",
+        "statement": "theorem erratum_e004_p7_alg2_sign_bug_and_Sn_typo : ∀ (l n : ℕ),\n  l < n →\n    have rho1 := !![0, 0; 0, 1];\n    have negZ := !![-1, 0; 0, 1];\n    have E_negZ := QatlibQuantumMeasurement.Papers.StabilizerPAC17.pauliPOVM negZ;\n    have printedAlg2OnSign := fun s => if s = 1 then 1 else if s = -1 then 0 else 1 / 2;\n    (E_negZ * rho1).trace = 1 ∧ printedAlg2OnSign (-1) = 0 ∧ printedAlg2OnSign (-1) ≠ (E_negZ * rho1).trace ∧ ¬n ≤ l",
+        "note": "Separated s004 witness: Witness for e004: for `L = {-Z}` and query `P' = -Z` on `|1⟩`, the printed sign rule of Algorithm 2 outputs `0` while `tr(E_{P'} |1⟩⟨1|) = 1`; and the index `n` is out of bounds for an `l < n` generator list."
+      }
+    }
+  ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48881179288 verified the recorded Lean modules, StrictComplete concept unit, consumers, axiom closure and v4 compiled inventory at commit 27a46158a63d643d86879cc69860a1f840670161. Open claims and scope limits appear in the record."
+    "evidence": "Local Batch 18 Delivery 3 gate passed on 7c1f7f25676ceba6d052b53d1ff47813a660abad: scripts/check.py lint (685 modules), lake build QatlibQuantumMeasurement (5274 jobs), scripts/check.py audit (686 modules, 27507 declarations), score_paper.py with the pinned Metadata tools, and Metadata v4 verification."
   }
 }

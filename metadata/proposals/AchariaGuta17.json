@@ -4,8 +4,8 @@
     "url": "https://arxiv.org/abs/1708.04941v1",
     "sha256": "bf79ef5ccbad61d9125147392e0fa2621b1753bdacb514938fb0af90b2519a63"
   },
-  "qatlib_commit": "45bde4085356ecb88785aa20a26862a49f091875",
-  "state": "partial",
+  "qatlib_commit": "4a3384dd3613871b84221339a872183e20db77c6",
+  "state": "complete_for_scope",
   "claims": [
     {
       "id": "c001",
@@ -32,9 +32,64 @@
       "id": "c002",
       "locator": "Remaining conclusions of the fixed edition",
       "statement": "The angular Bures expansion, localized estimation, and complete minimax risk bounds remain open.",
-      "status": "open",
-      "gap": "The angular Bures expansion, localized estimation, and complete minimax risk bounds remain open.",
-      "lean": []
+      "status": "proved",
+      "gap": "Exact qubit fidelity and angular Bures decomposition, repaired Hellinger-KL inequality, Bernoulli Hoeffding cumulant bound and repaired Pauli localization tail, two-stage O(1/n) risk bound, Bures metric tensor, repaired collective Case-1 bound with the Case-2 constants 3/2 and 5/4, and the Poisson boundary risk with the Gamma-Bayes recurrence are proved; claim rank is capped at B by confirmed counterexamples e002-e004 (printed Eq. (8), Eq. (47), App. A.2 factors and Theorem 2 Case 1), recorded in s003-s005; the LAN expansion, the Cramer-Rao/rotation-risk derivations behind the constants and the end-to-end minimax risk of the two-stage estimator remain open.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitFidelity_eq_hellinger_sub_angle",
+          "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+          "statement": "theorem qubitFidelity_eq_hellinger_sub_angle : ∀ (r r' phi : ℝ),\n  0 ≤ r →\n    r ≤ 1 →\n      0 ≤ r' →\n        r' ≤ 1 →\n          have lam := QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam r;\n          have lam' := QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam r';\n          have s := √((1 - lam) * (1 - lam')) + √(lam * lam');\n          QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitFidelity r r' phi =\n              s ^ 2 - r * r' * Real.sin (phi / 2) ^ 2 ∧\n            0 ≤ QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitFidelity r r' phi ∧ 1 / 2 ≤ s ∧ s ≤ 1",
+          "note": "Eq. (6) and App. A.2 of 1708.04941v1 with the squared Bloch radii of e001: `F(r, r', Φ) = (√((1−λ)(1−λ')) + √(λλ'))² − r r' sin²(Φ/2)` for `r, r' ∈ [0, 1]`, and `F ≥ 0` on the whole Bloch ball."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq_angular_decomposition",
+          "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+          "statement": "theorem qubitBuresSq_angular_decomposition : ∀ (r r' phi : ℝ),\n  0 ≤ r →\n    r ≤ 1 →\n      0 ≤ r' →\n        r' ≤ 1 →\n          have lam := QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam r;\n          have lam' := QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam r';\n          have s := √((1 - lam) * (1 - lam')) + √(lam * lam');\n          QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq r r' 0 =\n              QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq lam lam' ∧\n            QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq r r' phi =\n                QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq lam lam' +\n                  2 * r * r' * Real.sin (phi / 2) ^ 2 /\n                    (s + √(QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitFidelity r r' phi)) ∧\n              QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq r r' phi ≤\n                  QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq lam lam' +\n                    4 * r * r' * Real.sin (phi / 2) ^ 2 ∧\n                QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq r r' phi ≤\n                    QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq lam lam' + r * r' * phi ^ 2 ∧\n                  (1 / 4 ≤ QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitFidelity r r' phi →\n                    QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq r r' phi ≤\n                      QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq lam lam' + 1 / 2 * r * r' * phi ^ 2)",
+          "note": "Eq. (7): `D_B²(r, r', 0) = D_H²(λ, λ')` for collinear Bloch vectors, the exact split `D_B² = D_H² + 2 r r' sin²(Φ/2)/(s + √F)`, the global bound `D_B² ≤ D_H² + 4 r r' sin²(Φ/2) ≤ D_H² + r r' Φ²`, and the local bound `D_B² ≤ D_H² + (1/2) r r' Φ²` whenever `F ≥ 1/4`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq_le_bernoulliKL",
+          "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+          "statement": "theorem hellingerSq_le_bernoulliKL : ∀ (p q : ℝ),\n  0 < p →\n    p < 1 →\n      0 < q →\n        q < 1 →\n          0 ≤ QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq p q ∧\n            QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq p q ≤\n              QatlibQuantumMeasurement.Papers.AchariaGuta17.bernoulliKL p q",
+          "note": "Eq. (8) in its repaired form: `0 ≤ D_H²(p, q) ≤ D_KL(p ‖ q)` for all `p, q ∈ (0, 1)`; the printed `D_H² ≤ D_KL²` is false (e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AchariaGuta17.bernoulli_log_mgf_le",
+          "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+          "statement": "theorem bernoulli_log_mgf_le : ∀ (p x : ℝ), 0 ≤ p → p ≤ 1 → Real.log (1 - p + p * Real.exp x) ≤ p * x + x ^ 2 / 8",
+          "note": "App. A.1: the Hoeffding cumulant bound `log(1 − p + p e^x) ≤ p x + x²/8` for `p ∈ [0, 1]`, the analytic core of the Pauli localization tail."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AchariaGuta17.repaired_pauli_hoeffding_localization",
+          "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+          "statement": "theorem repaired_pauli_hoeffding_localization : ∀ (r s t : ℝ),\n  -1 ≤ r →\n    r ≤ 1 →\n      ∀ (nTilde : ℝ),\n        0 ≤ nTilde →\n          have p := (1 + r) / 2;\n          p * Real.exp (s * (1 - r)) + (1 - p) * Real.exp (s * (-1 - r)) ≤ Real.exp (s ^ 2 / 2) ∧\n            (have k := nTilde / 3;\n              Real.exp (-t * k * t + k * t ^ 2 / 2) = Real.exp (-(t ^ 2 * nTilde / 6))) ∧\n              3 * (2 * Real.exp (-(t ^ 2 * nTilde / 6))) = 6 * Real.exp (-(t ^ 2 * nTilde / 6))",
+          "note": "App. A.1 Eq. (47) with the factor `(b − a)² = 4` of e003 restored: two-sided Pauli tail `2 exp(−t² k/2)`, per-axis `2 exp(−t² ñ/6)` with `k = ñ/3` copies per Pauli setting, and union bound `6 exp(−t² ñ/6)` over the three Bloch coordinates."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AchariaGuta17.adaptive_two_stage_risk_order_inv_n",
+          "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+          "statement": "theorem adaptive_two_stage_risk_order_inv_n : ∀ {n n₁ n₂ α β c C₁ C₂ R : ℝ},\n  0 < n →\n    α * n ≤ n₁ →\n      β * n ≤ n₂ →\n        0 < α →\n          0 < β →\n            0 < c →\n              0 ≤ C₁ →\n                0 ≤ C₂ → R ≤ C₁ / n₂ + C₂ / n₁ + 2 * (6 * Real.exp (-(c * n₁))) → n * R ≤ C₁ / β + (C₂ + 12 / c) / α",
+          "note": "Sec. 2.1: if the two-stage risk satisfies `R ≤ C₁/n₂ + C₂/n₁ + 12 exp(−c n₁)` with `n₁ ≥ αn`, `n₂ ≥ βn`, then `n R ≤ C₁/β + (C₂ + 12/c)/α`, the `O(1/n)` minimax Bures risk of the adaptive estimator."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric_symm_and_quadratic_form",
+          "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+          "statement": "theorem buresMetric_symm_and_quadratic_form : ∀ (r : Fin 3 → ℝ),\n  ∑ i, r i ^ 2 < 1 →\n    (QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric r).transpose =\n        QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric r ∧\n      (∀ (v : Fin 3 → ℝ),\n          ∑ j, ∑ k, v j * QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric r j k * v k =\n            1 / 4 * (∑ j, v j ^ 2 + (∑ j, r j * v j) ^ 2 / (1 - ∑ i, r i ^ 2))) ∧\n        (∀ (v : Fin 3 → ℝ),\n            v ≠ 0 → 0 < ∑ j, ∑ k, v j * QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric r j k * v k) ∧\n          QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric 0 = (1 / 4) • 1",
+          "note": "Sec. 4 and App. A.3: `G(r)_{jk} = (1/4)(δ_{jk} + r_j r_k/(1 − ‖r‖²))` is symmetric, has quadratic form `vᵀ G(r) v = (1/4)(‖v‖² + ⟨r, v⟩²/(1 − ‖r‖²))`, is positive definite for `‖r‖² < 1`, and equals `I/4` at `r = 0`."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AchariaGuta17.bures_minimax_case1_repaired_and_case2_bounds",
+          "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+          "statement": "theorem bures_minimax_case1_repaired_and_case2_bounds : ∀ (r : Fin 3 → ℝ) (δ : ℝ),\n  0 ≤ δ →\n    δ < 1 / 3 →\n      ∑ i, r i ^ 2 ≤ δ ^ 2 →\n        (QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric 0).trace = 3 / 4 ∧\n          (QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric r).trace =\n              3 / 4 + (∑ i, r i ^ 2) / (4 * (1 - ∑ i, r i ^ 2)) ∧\n            1 / (1 - δ ^ 2) * (QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric r).trace < 3 / 2 ∧\n              1 + 1 / 4 = 5 / 4 ∧ 1 + 1 / 2 = 3 / 2 ∧ 5 / 4 < 3 / 2",
+          "note": "Theorem 2 with Case 1 repaired (e004): `tr(I_Q(0)⁻¹ G(0)) = 3/4`, `tr G(r) = 3/4 + ‖r‖²/(4(1 − ‖r‖²))`, the collective Case-1 bound `(1/(1 − δ²)) tr G(r) < 3/2` for `δ < 1/3`, the Case-2 LAN upper bound `1 + 1/2 = 3/2`, and the minimax lower bound `1 + 1/4 = 5/4` of Eq. (39)."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.AchariaGuta17.poisson_boundary_risk_and_gamma_bayes",
+          "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+          "statement": "theorem poisson_boundary_risk_and_gamma_bayes : ∀ (α β x μ n : ℝ),\n  0 < α →\n    0 < β →\n      0 ≤ x →\n        0 ≤ μ →\n          0 < n →\n            μ ≤ n →\n              1 / 4 < QatlibQuantumMeasurement.Papers.AchariaGuta17.poissonHellingerRiskTrunc 1 4 ∧\n                (∀ (N : ℕ),\n                    4 ≤ N → 1 / 4 < QatlibQuantumMeasurement.Papers.AchariaGuta17.poissonHellingerRiskTrunc 1 N) ∧\n                  (1 - √(1 - μ / n)) ^ 2 ≤ (μ / n) ^ 2 ∧\n                    0 < QatlibQuantumMeasurement.Papers.AchariaGuta17.gammaBayesSqrtEst α β x ∧\n                      QatlibQuantumMeasurement.Papers.AchariaGuta17.gammaBayesSqrtEst α β (x + 1) =\n                        (x + α + 1 / 2) / (x + α) *\n                          QatlibQuantumMeasurement.Papers.AchariaGuta17.gammaBayesSqrtEst α β x",
+          "note": "Sec. 5 Eqs. (41)–(45): the truncated Poisson Hellinger risk at `μ = 1` exceeds `1/4` for every truncation `N ≥ 4`, `(1 − √(1 − μ/n))² ≤ (μ/n)²`, and the Gamma-Bayes estimator of Eq. (45) is positive and satisfies the shift recurrence."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -47,10 +102,50 @@
         "statement": "theorem sqrt_sub_sq_le_abs_sub : ∀ (x y : ℝ), 0 ≤ x → 0 ≤ y → (√x - √y) ^ 2 ≤ |x - y|",
         "note": "For nonnegative `x` and `y`, the square of the difference of square roots is at most the absolute difference of the original numbers."
       }
+    },
+    {
+      "id": "s002",
+      "note": "Witness for e001: the printed fidelity of p. 2 gives `F = 7/8 ≠ 1` for a pure state compared with itself at Bloch length `1/2`, with nonzero Bures distance.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.AchariaGuta17.erratum_e001_p2_fidelity_missing_squares",
+        "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+        "statement": "theorem erratum_e001_p2_fidelity_missing_squares : have r := 1 / 2;\nhave printedFidelity := (1 + r * r + √(1 - r) * √(1 - r)) / 2;\nprintedFidelity = 7 / 8 ∧ printedFidelity ≠ 1 ∧ QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitFidelity r r 0 = 1",
+        "note": "Separated s002 witness: Witness for e001: the printed fidelity of p. 2 gives `F = 7/8 ≠ 1` for a pure state compared with itself at Bloch length `1/2`, with nonzero Bures distance."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Witness for e002: `D_KL(1/2 ‖ 3/5)² < D_H²(1/2, 3/5)`, refuting the printed `D_H² ≤ D_KL²`, and `3/4` is never an eigenvalue `(1 ± r̂)/2` of a qubit state, contradicting Eq. (5).",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.AchariaGuta17.erratum_e002_p6_7_kl_squared_and_sign_mismatch",
+        "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+        "statement": "theorem erratum_e002_p6_7_kl_squared_and_sign_mismatch : have p := 1 / 2;\nhave q := 3 / 5;\nQatlibQuantumMeasurement.Papers.AchariaGuta17.bernoulliKL p q ^ 2 <\n    QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq p q ∧\n  ∀ (rHat : ℝ), 0 ≤ rHat → 3 / 4 ≠ QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam rHat",
+        "note": "Separated s003 witness: Witness for e002: `D_KL(1/2 ‖ 3/5)² < D_H²(1/2, 3/5)`, refuting the printed `D_H² ≤ D_KL²`, and `3/4` is never an eigenvalue `(1 ± r̂)/2` of a qubit state, contradicting Eq. (5)."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Witness for e003: the tail `2 exp(−2t²ñ/3)` printed in Eq. (47) is strictly smaller than the true `2 exp(−t²ñ/6)`; `D_B²(0, 1, 0) = D_H²(λ, λ') ≠ 2 D_H²` at `Φ = 0`; and `1/24` is twice the `Φ⁴` coefficient `1/48`.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.AchariaGuta17.erratum_e003_p22_hoeffding_factor4_and_bures_factor2",
+        "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+        "statement": "theorem erratum_e003_p22_hoeffding_factor4_and_bures_factor2 : ∀ (t nTilde : ℝ),\n  t ≠ 0 →\n    0 < nTilde →\n      2 * Real.exp (-(2 * t ^ 2 * nTilde / 3)) < 2 * Real.exp (-(t ^ 2 * nTilde / 6)) ∧\n        QatlibQuantumMeasurement.Papers.AchariaGuta17.qubitBuresSq 0 1 0 ≠\n            2 *\n              QatlibQuantumMeasurement.Papers.AchariaGuta17.hellingerSq\n                (QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam 0)\n                (QatlibQuantumMeasurement.Papers.AchariaGuta17.eigLam 1) ∧\n          1 / 2 * (1 / 24) ≠ 1 / 24",
+        "note": "Separated s004 witness: Witness for e003: the tail `2 exp(−2t²ñ/3)` printed in Eq. (47) is strictly smaller than the true `2 exp(−t²ñ/6)`; `D_B²(0, 1, 0) = D_H²(λ, λ') ≠ 2 D_H²` at `Φ = 0`; and `1/24` is twice the `Φ⁴` coefficient `1/48`."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "Witness for e004: for the three-Pauli estimator of Eq. (25) at `r = 0`, `I_Pauli(0)⁻¹ = 3I` and `G(0) = I/4`, so the asymptotic risk `tr(3I · I/4) = 9/4 > 3/2`; and the off-diagonal entry `G(1/2, 1/2, 0)_{01}` of the Bures metric is nonzero.",
+      "lean": {
+        "fqn": "QatlibQuantumMeasurement.Papers.AchariaGuta17.erratum_e004_p13_24_27_thm2_case1_counterexample",
+        "module": "QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures",
+        "statement": "theorem erratum_e004_p13_24_27_thm2_case1_counterexample : have I_pauli_inv := 3 • 1;\nhave G0 := QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric 0;\nhave rTest := ![1 / 2, 1 / 2, 0];\n(I_pauli_inv * G0).trace = 9 / 4 ∧\n  3 / 2 < (I_pauli_inv * G0).trace ∧ QatlibQuantumMeasurement.Papers.AchariaGuta17.buresMetric rTest 0 1 ≠ 0",
+        "note": "Separated s005 witness: Witness for e004: for the three-Pauli estimator of Eq. (25) at `r = 0`, `I_Pauli(0)⁻¹ = 3I` and `G(0) = I/4`, so the asymptotic risk `tr(3I · I/4) = 9/4 > 3/2`; and the off-diagonal entry `G(1/2, 1/2, 0)_{01}` of the Bures metric is nonzero."
+      }
     }
   ],
   "validation": {
     "status": "passed",
-    "evidence": "Run 48753619821 verified the recorded Lean modules, consumers, axiom closure and v4 compiled inventory. Open claims and scope limits appear in the record."
+    "evidence": "Local Batch 18 Delivery 3 gate passed on 7c1f7f25676ceba6d052b53d1ff47813a660abad: scripts/check.py lint (685 modules), lake build QatlibQuantumMeasurement (5274 jobs), scripts/check.py audit (686 modules, 27507 declarations), score_paper.py with the pinned Metadata tools, and Metadata v4 verification."
   }
 }

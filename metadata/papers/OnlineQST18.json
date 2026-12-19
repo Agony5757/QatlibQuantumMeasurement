@@ -26,10 +26,11 @@
     },
     {
       "id": "c002",
-      "locator": "Full non-commutative matrix-exponential Golden–Thompson trace inequality and O(√T log d) cumulative regret theorem",
-      "statement": "Non-commutative matrix-exponentiated gradient regret bound using the Golden–Thompson inequality and adaptive streaming simulations.",
+      "locator": "Sec. 4 Eqs. (11)–(17), Lemma 1 Eq. (15), Lemma 2 Eq. (16), Corollary 1, Theorems 1–2, and App. B Lemmas 10–12",
+      "statement": "Non-commutative matrix-exponentiated-gradient analysis: validity of the normalized update, Lemma 1 normalization bound log Z_t ≤ δ_t²/2 + δ_t tr(ρ̂_t X_t), Lemma 2 per-step loss bound η L_t(ρ̂_t) − η L_t(σ)/(1 − 2η) ≤ D(σ‖ρ̂_t) − D(σ‖ρ̂_{t+1}) for −I ≤ X_t ≤ I and 0 < η < 1/2, Corollary 1, convergence in probability (Theorem 1), and the sample complexity T₀ (Theorem 2).",
       "aspects": [
-        "math"
+        "math",
+        "asymptotic"
       ]
     }
   ],
@@ -229,6 +230,48 @@
         "c001"
       ],
       "note": "Log-loss gradient bound: for `0 ≤ y ≤ 1` and `p > 0` the log-loss gradient is bounded by `1/p`, the log-loss analogue of the squared-loss gradient bound (7) of 1807.01852v2."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.golden_thompson_trace",
+      "claims": [
+        "c002"
+      ],
+      "note": "App. B Lemma 10 (Golden–Thompson): for Hermitian `A, B`, `Re tr e^{A+B} ≤ Re tr(e^A e^B)`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.contraction_exp_chord",
+      "claims": [
+        "c002"
+      ],
+      "note": "App. B Lemma 11 (Jensen-type estimate) in Loewner form: for Hermitian `A` with `0 ≤ A ≤ I` and real `p`, `e^{pA} ≤ I + (e^p − 1) A`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_normalization_log_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Lemma 1 Eq. (15): for Hermitian `G` with `tr e^G = 1`, Hermitian `X` with `−I ≤ X ≤ I` and any real `δ`, `log Z ≤ δ²/2 + δ tr(ρ X)` with `ρ = e^G`."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.megState_density",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eqs. (12)–(13): for Hermitian `G, X` in positive dimension the normalized MEG update is positive semidefinite and has unit trace, so the estimate stays a state for every real step size."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential_drop",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact potential drop along one normalized MEG step: `D(σ‖ρ̂_t) − D(σ‖ρ̂_{t+1}) = δ_t tr(σ X_t) − log Z_t` for every Hermitian `σ` of unit trace, the identity from which Lemma 2 is derived in App. B."
+    },
+    {
+      "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_step_loss_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Lemma 2 Eq. (16): with `δ = −2η (tr(ρ X) − y)`, `0 < η < 1/2`, Hermitian `−I ≤ X ≤ I` and any comparison state `σ`, `η L(ρ) − η L(σ)/(1 − 2η) ≤ D(σ‖ρ) − D(σ‖ρ_new)` for the squared loss `L(τ) = (tr(τ X) − y)²`."
     }
   ],
   "supplemental_results": [],
@@ -237,169 +280,100 @@
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Squared/matrix loss and gradients Eqs. (6)–(7), Born variance Eq. (5), Bregman divergence three-point and MEG update identities Eq. (8), and log-loss gradient bound.",
-      "boundary": "Proves loss/gradient algebra, Born variance identity, scalar Bregman divergence nonnegativity/three-point/MEG-update identities, and log-loss gradient bound; non-commutative Golden–Thompson matrix regret remains open.",
+      "target": "Scalar and matrix loss/gradient algebra and Bregman identities; Golden–Thompson, Lemma 1 normalization bound, validity of the normalized MEG update, the exact potential drop and Lemma 2 for −I ≤ X ≤ I and 0 < η < 1/2.",
+      "boundary": "c001 is proved in full (A). c002 is proved for Golden–Thompson, the contraction chord estimate, Lemma 1, the normalized update, the exact potential drop and Lemma 2 (B). Open: Corollary 1 as a separate statement and the derivation of Theorems 1–2 from Lemma 2 (telescoping and Lemma 12).",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_nonneg",
-          "coverage": "partial_support",
-          "note": "Eq. (6) of 1807.01852v2: the squared loss is nonnegative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_self",
-          "coverage": "partial_support",
-          "note": "Eq. (6) of 1807.01852v2: the squared loss vanishes on its own outcome."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_grad_identity",
-          "coverage": "partial_support",
-          "note": "Eq. (7) of 1807.01852v2: the gradient identity behind one MEG step, `L_t(σ) − L_t(σ') = ∇L_t(σ)(σ − σ') − (σ − σ')²` in the scalar case."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_grad_abs_le_four",
-          "coverage": "partial_support",
-          "note": "Eq. (7) of 1807.01852v2: for a state (`0 ≤ a ≤ 1`) and a Pauli outcome (`−1 ≤ y ≤ 1`) the squared-loss gradient `2 (tr(σ X_t) − ŷ_t)` is bounded by `4` in absolute value."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_grad_sq_le_sixteen",
-          "coverage": "partial_support",
-          "note": "Eq. (7) of 1807.01852v2: the squared-loss gradient is bounded by `16` in square, the form in which the gradient bound enters the cumulative regret inequality."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqPotential_telescope",
-          "coverage": "partial_support",
-          "note": "Section IV A of 1807.01852v2: telescoping identity for the squared-distance potential, `(a − u)² − ((a − ηg) − u)² = 2 η (a − u) g − η² g²`, for one gradient step."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_step_regret_bound",
-          "coverage": "partial_support",
-          "note": "Section IV A of 1807.01852v2: one-step regret inequality for the squared loss, `2 η (L_t(ρ̂_t) − L_t(ρ)) ≤ (ρ̂_t − ρ)² − (ρ̂_{t+1} − ρ)² + η² ‖∇L_t‖²`, obtained from the gradient identity (7) and the telescoping potential."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.regret_telescope_bound",
-          "coverage": "partial_support",
-          "note": "Section IV A of 1807.01852v2: the squared-distance potential telescopes along the MEG trajectory, giving `2 η R_n ≤ (ρ̂_0 − ρ)² − (ρ̂_n − ρ)² + η² ∑_{t<n} ‖∇L_t‖²`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.regret_bound",
-          "coverage": "partial_support",
-          "note": "Section IV A of 1807.01852v2: dropping the final squared-distance term gives the cumulative regret bound `2 η R_n ≤ (ρ̂_0 − ρ)² + η² ∑_{t<n} ‖∇L_t‖²`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.gradSqSum_le_sixteen_mul",
-          "coverage": "partial_support",
-          "note": "Section IV A of 1807.01852v2: for states and Pauli outcomes the accumulated squared gradients grow at most linearly, `∑_{t<n} ‖∇L_t‖² ≤ 16 n`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.regret_bound_of_bounded_grad",
-          "coverage": "partial_support",
-          "note": "Section IV A of 1807.01852v2: cumulative regret bound with bounded gradients, `2 η R_n ≤ (ρ̂_0 − ρ)² + 16 η² n`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bregman_self",
-          "coverage": "partial_support",
-          "note": "Eq. (8) of 1807.01852v2: the Bregman divergence of a point with itself vanishes."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bregman_nonneg",
-          "coverage": "partial_support",
-          "note": "Eq. (8) of 1807.01852v2: nonnegativity of the Bregman divergence, equivalently of the Umegaki relative entropy `D(ρ‖σ) ≥ 0`, follows from the supporting-hyperplane inequality for the generating convex function."
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bornVariance_identity",
+          "coverage": "full",
+          "note": "Eq. (5): 4p(1 − p) = 1 − y²."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bregman_three_point",
-          "coverage": "partial_support",
-          "note": "The three-point identity behind Eq. (9) of 1807.01852v2 (cf. Appendix A of [TRW05]): `D_f(x, y) = D_f(x, z) + D_f(z, y) + (f'(z) − f'(y))(x − z)`."
+          "coverage": "full",
+          "note": "Three-point Bregman identity behind Eq. (9)."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bregman_negEntropy_eq",
-          "coverage": "partial_support",
-          "note": "Eq. (8) of 1807.01852v2: the Bregman divergence of the negative entropy is `p log(p/q) − (p − q)`, the commuting-case Umegaki relative entropy `D(p‖q)`."
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.contraction_exp_chord",
+          "coverage": "full",
+          "note": "App. B Lemma 11: e^{pA} ≤ I + (e^p − 1)A for 0 ≤ A ≤ I."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.relEntropyDiag_sub_self_nonneg",
-          "coverage": "partial_support",
-          "note": "Eq. (8) of 1807.01852v2 (Gibbs' inequality): the relative entropy dominates the `L¹` distance, `D(p‖q) ≥ p − q`, hence is nonnegative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.relEntropyPrefix_nonneg",
-          "coverage": "partial_support",
-          "note": "Eq. (8) of 1807.01852v2 (Gibbs' inequality for diagonal states): if two diagonal distributions have equal total mass on every prefix, then `∑_{i<n} p i (log p i − log q i) ≥ 0`, the commuting-case form of `D(ρ‖σ) ≥ 0`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.megCost_nonneg",
-          "coverage": "partial_support",
-          "note": "Eq. (8) of 1807.01852v2: the MEG cost is nonnegative whenever the divergence and the loss are nonnegative and the learning rate is nonnegative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp_pos",
-          "coverage": "partial_support",
-          "note": "Eq. (10) of 1807.01852v2: the exponentiated update is strictly positive, so a positive definite estimate stays positive definite."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp_log",
-          "coverage": "partial_support",
-          "note": "Eq. (9) of 1807.01852v2: the exponentiated update reproduces the stationarity condition `log ρ̂_{t+1} = log ρ̂_t − η ∇L_t(ρ̂_t)` for the negative entropy, whose gradient is `log`."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp_zero_rate",
-          "coverage": "partial_support",
-          "note": "Eq. (10) of 1807.01852v2: a vanishing learning rate leaves the estimate fixed."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bregman_megUpdateExp_eq",
-          "coverage": "partial_support",
-          "note": "Eq. (8) of 1807.01852v2: along the exponentiated update the relative-entropy term of the cost is `D(ρ̂_{t+1}‖ρ̂_t) = −η g ρ̂_{t+1} − (ρ̂_{t+1} − ρ̂_t)`, the value used to bound the per-step cost."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.matLoss_nonneg",
-          "coverage": "partial_support",
-          "note": "Eq. (6) of 1807.01852v2: the matrix squared loss is nonnegative."
-        },
-        {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.matLoss_eq_zero_iff",
-          "coverage": "partial_support",
-          "note": "Eq. (6) of 1807.01852v2: the matrix loss vanishes exactly when the Born-rule prediction `tr(σ X_t)` matches the outcome `ŷ_t`."
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.golden_thompson_trace",
+          "coverage": "full",
+          "note": "App. B Lemma 10: Re tr e^{A+B} ≤ Re tr(e^A e^B) for Hermitian A, B."
         },
         {
           "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.matGrad_eq_smul",
-          "coverage": "partial_support",
-          "note": "Eq. (7) of 1807.01852v2: the matrix gradient is the squared-loss gradient `2 (tr(σ X_t) − ŷ_t)` times the observable `X_t`."
+          "coverage": "full",
+          "note": "Eq. (7): matrix gradient is the scalar gradient times the observable."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bornVariance_identity",
-          "coverage": "partial_support",
-          "note": "Eq. (5) of 1807.01852v2: with `p = (1 + y)/2` the binary variance satisfies `4 p (1 − p) = 1 − y²`."
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.megState_density",
+          "coverage": "full",
+          "note": "Eqs. (12)–(13): the normalized MEG update is a state."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.bornVariance_div",
-          "coverage": "partial_support",
-          "note": "Eq. (5) of 1807.01852v2: the variance of the average outcome over `N` shots is `4 p (1 − p)/N = (1 − y²)/N`."
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_normalization_log_bound",
+          "coverage": "full",
+          "note": "Lemma 1 Eq. (15): log Z ≤ δ²/2 + δ tr(ρX) for −I ≤ X ≤ I."
         },
         {
-          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.logLoss_grad_abs_le",
-          "coverage": "partial_support",
-          "note": "Log-loss gradient bound: for `0 ≤ y ≤ 1` and `p > 0` the log-loss gradient is bounded by `1/p`, the log-loss analogue of the squared-loss gradient bound (7) of 1807.01852v2."
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_step_loss_bound",
+          "coverage": "full",
+          "note": "Lemma 2 Eq. (16) for −I ≤ X ≤ I and 0 < η < 1/2."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.regret_bound_of_bounded_grad",
+          "coverage": "full",
+          "note": "Scalar cumulative regret bound 2ηR_n ≤ (ρ̂_0 − ρ)² + 16η²n of Sec. 3."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.relEntropyPrefix_nonneg",
+          "coverage": "full",
+          "note": "Gibbs' inequality for diagonal states."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.sqLoss_grad_identity",
+          "coverage": "full",
+          "note": "Eq. (7): squared-loss gradient identity."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential_drop",
+          "coverage": "full",
+          "note": "Exact potential drop D(σ‖ρ) − D(σ‖ρ_new) = δ tr(σX) − log Z."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
-      "target": "Asymptotic scaling and convergence bounds claimed in the paper.",
-      "boundary": "O(√T log d) online cumulative regret scaling remains open."
+      "rank": "C",
+      "target": "Theorem 1 (convergence in probability of the MEG estimate) and Theorem 2 (sample complexity T₀ = ((d² − 1)/(ηd log d + 2/3))^{1−α}).",
+      "boundary": "Only the per-step ingredients are proved: the Lemma 1 normalization bound and the Lemma 2 potential inequality. The telescoping argument, the martingale lemma (Lemma 12), Theorem 1 and Theorem 2 are open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_normalization_log_bound",
+          "coverage": "partial_support",
+          "note": "Normalization bound used to control each step."
+        },
+        {
+          "fqn": "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_step_loss_bound",
+          "coverage": "partial_support",
+          "note": "Per-step potential inequality that seeds the convergence proof."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The method processes online measurement outcomes classically without circuit-depth bounds."
+      "reason": "The method processes classical measurement outcomes with matrix exponentials; no gate-level circuit or depth bound is claimed."
     },
     "resource": {
-      "rank": "D",
-      "target": "Measurement, sample, or classical-runtime resource bounds claimed in the paper.",
-      "boundary": "Per-round matrix-exponential computational cost and sample budgets remain open."
+      "rank": "not_applicable",
+      "reason": "The paper's O(d³) per-update cost (abstract and Sec. 5) is an implementation remark on dense matrix arithmetic citing [PC99, DDH07], with no cost model or proof in the fixed edition; no formal resource target is claimed."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "0faa68fe77b2c11ca8d2a19b7f518d5cd7fc0420",
-    "note": "Proves loss/gradient algebra, Born variance identity, scalar Bregman divergence nonnegativity/three-point/MEG-update identities, and log-loss gradient bound; non-commutative Golden–Thompson matrix regret remains open."
+    "library_commit": "7c1f7f25676ceba6d052b53d1ff47813a660abad",
+    "note": "Batch 18 Delivery 3 review against fixed PDF 1807.01852v2.pdf at Lean commit 7c1f7f25676ceba6d052b53d1ff47813a660abad: c001=A, c002=C (math=B, asymptotic=C, circuit/resource=not_applicable); c002 was re-extracted from a regret bound that the fixed edition does not contain to Lemma 1 Eq. (15), Lemma 2 Eq. (16), Corollary 1 and Theorems 1-2 (metadata correction, no source erratum)."
   }
 }
