@@ -413,6 +413,7 @@ public import QatlibQuantumMeasurement.Papers.ObsWeakQST10.ObserverWeakQST
 public import QatlibQuantumMeasurement.Papers.OneObs23.FisherAverage
 public import QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad
 public import QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret
+public import QatlibQuantumMeasurement.Papers.OnlineQST18.MegTrajectory
 public import QatlibQuantumMeasurement.Papers.OptConstQST13.ConstrainedOptQST
 public import QatlibQuantumMeasurement.Papers.OptGauss26.SampleOptimalGaussian
 public import QatlibQuantumMeasurement.Papers.OptOscNet16.ModeReconstruction

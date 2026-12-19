@@ -10,6 +10,8 @@ public import Mathlib.Tactic.Ring
 public import Qatlib.Concepts.Optimization.Semidefinite.MatrixWeights.WeightsCore
 public import QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad
 
+@[expose] public section
+
 /-!
 # Youssry, Ferrie & Tomamichel (2018), arXiv:1807.01852v2:
 # Golden–Thompson, MEG normalization, and the per-step loss theorem
@@ -167,6 +169,10 @@ public noncomputable def normalizationTrace {D : ℕ} (G X : Matrix (Fin D) (Fin
     (δ : ℝ) : ℝ :=
   (Matrix.trace (NormedSpace.exp (G + δ • X))).re
 
+/-- Unfolding lemma for `normalizationTrace` (the definition is opaque outside its module). -/
+public theorem normalizationTrace_eq {D : ℕ} (G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ) :
+    normalizationTrace G X δ = (Matrix.trace (NormedSpace.exp (G + δ • X))).re := rfl
+
 /-- **Lemma 1, Eq. (15)**: for a Hermitian logarithm `G` with `ρ = exp G` a density
 operator and a Hermitian measurement operator `-I ≤ X ≤ I`, the normalization constant
 satisfies `log Z ≤ δ² / 2 + δ tr(ρ X)`. -/
@@ -260,10 +266,19 @@ public noncomputable def megLogUpdate {D : ℕ} (G X : Matrix (Fin D) (Fin D) �
     (δ : ℝ) : Matrix (Fin D) (Fin D) ℂ :=
   G + δ • X - Real.log (normalizationTrace G X δ) • (1 : Matrix (Fin D) (Fin D) ℂ)
 
+/-- Unfolding lemma for `megLogUpdate`. -/
+public theorem megLogUpdate_eq {D : ℕ} (G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ) :
+    megLogUpdate G X δ = G + δ • X -
+      Real.log (normalizationTrace G X δ) • (1 : Matrix (Fin D) (Fin D) ℂ) := rfl
+
 /-- The normalized MEG state `exp (megLogUpdate G X δ)`. -/
 public noncomputable def megState {D : ℕ} (G X : Matrix (Fin D) (Fin D) ℂ)
     (δ : ℝ) : Matrix (Fin D) (Fin D) ℂ :=
   NormedSpace.exp (megLogUpdate G X δ)
+
+/-- Unfolding lemma for `megState`. -/
+public theorem megState_eq_exp {D : ℕ} (G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ) :
+    megState G X δ = NormedSpace.exp (megLogUpdate G X δ) := rfl
 
 /-- The normalized MEG update produces a positive-semidefinite, unit-trace state. -/
 public theorem megState_density {D : ℕ} (hD : 0 < D)
@@ -294,6 +309,12 @@ operator. For `G = log ρ` this is `D(σ ‖ ρ)`. -/
 public noncomputable def umegakiPotential {D : ℕ} (σ G : Matrix (Fin D) (Fin D) ℂ)
     (hσ : σ.IsHermitian) : ℝ :=
   (Matrix.trace (σ * (HermitianMat.log ⟨σ, hσ⟩).mat)).re - (Matrix.trace (σ * G)).re
+
+/-- Unfolding lemma for `umegakiPotential`. -/
+public theorem umegakiPotential_eq {D : ℕ} (σ G : Matrix (Fin D) (Fin D) ℂ)
+    (hσ : σ.IsHermitian) :
+    umegakiPotential σ G hσ = (Matrix.trace (σ * (HermitianMat.log ⟨σ, hσ⟩).mat)).re -
+      (Matrix.trace (σ * G)).re := rfl
 
 /-- Exact relative-entropy potential drop along a normalized MEG logarithm update. -/
 public theorem umegakiPotential_drop {D : ℕ} (σ G X : Matrix (Fin D) (Fin D) ℂ)
