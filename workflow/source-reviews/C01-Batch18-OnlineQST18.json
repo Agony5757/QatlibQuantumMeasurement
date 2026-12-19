@@ -1,7 +1,7 @@
 {
   "paper_id": "OnlineQST18",
   "source_sha256": "7ed1feaf685857a873454ec761662d3a17885c1dba9fa2c47182662c022347eb",
-  "library_commit": "7c1f7f25676ceba6d052b53d1ff47813a660abad",
+  "library_commit": "8e4868a8f3f28bf8bfc18a5f71f0ef2fb4416d53",
   "extraction": {
     "kind": "original_theory",
     "contributions": {
@@ -9,6 +9,9 @@
         "c001"
       ],
       "Sec. 4 Eqs. (11)–(17): MEG update, Lemma 1 Eq. (15), Lemma 2 Eq. (16), Corollary 1; Theorems 1–2: convergence in probability and sample complexity T₀; App. B Lemmas 10–12": [
+        "c002"
+      ],
+      "Sec. 4.1, proof of Theorem 1 (PDF p. 17): Corollary 1, the telescoped cumulative-loss bound and D(ρ‖I/d) ≤ log d": [
         "c002"
       ]
     },
@@ -18,7 +21,7 @@
         "errata": []
       },
       "c002": {
-        "test": "Re-read the fixed edition (full text search): it contains no regret bound and no adaptive-streaming theorem; the earlier extraction ('Golden–Thompson + O(√(T log d)) cumulative regret + adaptive streaming') was a mis-extraction of the claim, corrected here to the actual statements Lemma 1 Eq. (15), Lemma 2 Eq. (16), Corollary 1 and Theorems 1–2. Proved Golden–Thompson (Lemma 10), the contraction chord estimate (Lemma 11 in Loewner form), Lemma 1 for −I ≤ X ≤ I, validity of the normalized update, the exact relative-entropy potential drop and Lemma 2. No source defect found in these statements. Not formalized: Corollary 1 as a separate statement, the telescoping and martingale steps (Lemma 12), Theorems 1–2 and the O(d³) per-update cost remark.",
+        "test": "Re-read the fixed edition (full text search): it contains no regret bound and no adaptive-streaming theorem; the earlier extraction ('Golden–Thompson + O(√(T log d)) cumulative regret + adaptive streaming') was a mis-extraction of the claim, corrected to Lemma 1 Eq. (15), Lemma 2 Eq. (16), Corollary 1 and Theorems 1–2. Proved Golden–Thompson (Lemma 10), the contraction chord estimate (Lemma 11 in Loewner form), Lemma 1 for −I ≤ X ≤ I, validity of the normalized update, the exact relative-entropy potential drop, Lemma 2, Corollary 1, the state property of every MEG iterate, Klein nonnegativity, D(ρ‖I/d) ≤ log d, and the telescoped cumulative-loss bound η∑_{t<T} L_t(ρ̂_t) ≤ D(ρ‖ρ̂_1) − D(ρ‖ρ̂_{T+1}) ≤ log d (the first display of the proof of Theorem 1). No source defect found in these statements. Not formalized: the noise model linking the expected noisy loss to the squared Frobenius distance, Lemma 12, the passage to convergence in probability (Theorem 1), the sample complexity T₀ (Theorem 2) and the informal O(d³) per-update cost remark.",
         "errata": []
       }
     }
@@ -26,7 +29,7 @@
   "dimensions": {
     "math": {
       "target": "Scalar and matrix loss/gradient algebra and Bregman identities; Golden–Thompson, Lemma 1 normalization bound, validity of the normalized MEG update, the exact potential drop and Lemma 2 for −I ≤ X ≤ I and 0 < η < 1/2.",
-      "boundary": "c001 is proved in full (A). c002 is proved for Golden–Thompson, the contraction chord estimate, Lemma 1, the normalized update, the exact potential drop and Lemma 2 (B). Open: Corollary 1 as a separate statement and the derivation of Theorems 1–2 from Lemma 2 (telescoping and Lemma 12).",
+      "boundary": "c001 is proved in full (A). c002 is proved for Golden–Thompson, the contraction chord estimate, Lemma 1, the normalized update and the state property of every iterate, the exact potential drop, Lemma 2, Corollary 1, Klein nonnegativity and the telescoped cumulative-loss bound (B). Open: the derivation of Theorems 1–2 (noise model and Lemma 12).",
       "claims": {
         "c001": {
           "core": true,
@@ -85,6 +88,22 @@
             "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_step_loss_bound": {
               "coverage": "full",
               "note": "Lemma 2 Eq. (16) for −I ≤ X ≤ I and 0 < η < 1/2."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.megCorollary1": {
+              "coverage": "full",
+              "note": "Corollary 1: η L_t(ρ̂_t) ≤ D(ρ‖ρ̂_t) − D(ρ‖ρ̂_{t+1}) in the noiseless case."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory_cumulative_loss_le": {
+              "coverage": "full",
+              "note": "Telescoped cumulative-loss bound over any horizon."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential_nonneg": {
+              "coverage": "full",
+              "note": "Klein nonnegativity of the Umegaki relative entropy for states."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory_density": {
+              "coverage": "full",
+              "note": "Every MEG iterate is a state."
             }
           }
         }
@@ -92,19 +111,31 @@
     },
     "asymptotic": {
       "target": "Theorem 1 (convergence in probability of the MEG estimate) and Theorem 2 (sample complexity T₀ = ((d² − 1)/(ηd log d + 2/3))^{1−α}).",
-      "boundary": "Only the per-step ingredients are proved: the Lemma 1 normalization bound and the Lemma 2 potential inequality. The telescoping argument, the martingale lemma (Lemma 12), Theorem 1 and Theorem 2 are open.",
+      "boundary": "Proved: the cumulative-loss bound of the proof of Theorem 1, η ∑_{t<T} L_t(ρ̂_t) ≤ D(ρ‖ρ̂_1) − D(ρ‖ρ̂_{T+1}) ≤ log d for the noiseless loss from ρ̂_1 = I/d, together with Corollary 1, the state property of every iterate and Klein nonnegativity. Open: the noise model linking the expected noisy loss to ‖ρ̂_t − ρ‖²_F, Lemma 12, the passage to convergence in probability (Theorem 1) and the sample complexity T₀ (Theorem 2).",
       "claims": {
         "c002": {
           "core": true,
-          "extent": "restricted",
+          "extent": "substantial",
           "evidence": {
-            "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_step_loss_bound": {
-              "coverage": "partial_support",
-              "note": "Per-step potential inequality that seeds the convergence proof."
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory_cumulative_loss_le_log_dim": {
+              "coverage": "full",
+              "note": "η ∑_{t<T} L_t(ρ̂_t) ≤ log d from ρ̂_1 = I/d: the first display of the proof of Theorem 1."
             },
-            "QatlibQuantumMeasurement.Papers.OnlineQST18.meg_normalization_log_bound": {
-              "coverage": "partial_support",
-              "note": "Normalization bound used to control each step."
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory_cumulative_loss_le": {
+              "coverage": "full",
+              "note": "Telescoped bound with the final potential term retained."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.megCorollary1": {
+              "coverage": "full",
+              "note": "Per-step potential inequality in the noiseless case."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential_le_log_dim": {
+              "coverage": "full",
+              "note": "Initial potential D(ρ‖I/d) ≤ log d."
+            },
+            "QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential_nonneg": {
+              "coverage": "full",
+              "note": "Dropping the final potential term via Klein's inequality."
             }
           }
         }

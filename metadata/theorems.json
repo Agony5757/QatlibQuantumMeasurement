@@ -68782,6 +68782,22 @@
     "statement": "theorem contraction_exp_chord : ∀ {D : ℕ} (A : Matrix (Fin D) (Fin D) ℂ) (p : ℝ),\n  A.IsHermitian → 0 ≤ A → A ≤ 1 → NormedSpace.exp (p • A) ≤ 1 + (Real.exp p - 1) • A",
     "statement_sha256": "c64aab4594463673baf371b89e8d23911428117925adb597d034f5cd01c8dff1"
   },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.exp_neg_log_smul_one": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MegTrajectory.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MegTrajectory",
+    "note": "For `c = −log d` the exponential `exp (c • I)` is the maximally mixed state `I/d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem exp_neg_log_smul_one : ∀ {D : ℕ}, 0 < D → (NormedSpace.exp (-Real.log ↑D • 1)).trace = 1",
+    "statement_sha256": "1d29891297564b85f201e1b0cf5c55e0703d7bca6870929c0528eea35269fe3a"
+  },
   "QatlibQuantumMeasurement.Papers.OnlineQST18.golden_thompson_trace": {
     "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixMegRegret.lean",
     "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
@@ -68813,6 +68829,22 @@
     ],
     "statement": "theorem gradSqSum_le_sixteen_mul : ∀ (y w : ℕ → ℝ),\n  (∀ (t : ℕ), 0 ≤ w t) →\n    (∀ (t : ℕ), w t ≤ 1) →\n      (∀ (t : ℕ), -1 ≤ y t) →\n        (∀ (t : ℕ), y t ≤ 1) →\n          ∀ (n : ℕ),\n            QatlibQuantumMeasurement.Papers.OnlineQST18.gradSqSum\n                (fun t => QatlibQuantumMeasurement.Papers.OnlineQST18.sqLossGrad (y t) (w t)) n ≤\n              16 * ↑n",
     "statement_sha256": "eec0aa6666de7402819e56d9aa9764d5df5c0ff5993ff3cb28f5b2c16a9e41dc"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.hermitianMat_log_exp": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MegTrajectory.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MegTrajectory",
+    "note": "`log (exp H) = H` for Hermitian `H`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem hermitianMat_log_exp : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (H : HermitianMat d ℂ), H.exp.log = H",
+    "statement_sha256": "2a4a42f545340746bacfa2aca41467199ad21269f13797f627e36200c3d9a678"
   },
   "QatlibQuantumMeasurement.Papers.OnlineQST18.logLoss_grad_abs_le": {
     "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixExponentiatedGrad.lean",
@@ -68878,6 +68910,22 @@
     "statement": "theorem matLoss_nonneg : ∀ {d : ℕ} (X : Matrix (Fin d) (Fin d) ℝ) (y : ℝ) (sigma : Matrix (Fin d) (Fin d) ℝ),\n  0 ≤ QatlibQuantumMeasurement.Papers.OnlineQST18.matLoss X y sigma",
     "statement_sha256": "0e0a72cfcc264330877c9690dd56314a42f4d76e65983d945062abe31d9e76f5"
   },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.megCorollary1": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MegTrajectory.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MegTrajectory",
+    "note": "**Corollary 1**: in the noiseless case `y_t = tr(ρ X_t)` the per-step bound of Lemma 2\nreduces to `η L_t(ρ̂_t) ≤ D(ρ‖ρ̂_t) − D(ρ‖ρ̂_{t+1})`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem megCorollary1 : ∀ {D : ℕ},\n  0 < D →\n    ∀ (ρ X G : Matrix (Fin D) (Fin D) ℂ) (y eta : ℝ),\n      G.IsHermitian →\n        X.IsHermitian →\n          -1 ≤ X →\n            X ≤ 1 →\n              ∀ (hρ : ρ.IsHermitian),\n                ρ.trace = 1 →\n                  (NormedSpace.exp G).trace = 1 →\n                    0 < eta →\n                      eta < 1 / 2 →\n                        y = (ρ * X).trace.re →\n                          eta * ((NormedSpace.exp G * X).trace.re - y) ^ 2 ≤\n                            QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential ρ G hρ -\n                              QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential ρ\n                                (QatlibQuantumMeasurement.Papers.OnlineQST18.megStep G X y eta) hρ",
+    "statement_sha256": "9ab22dee19aeddef1d042230ba44f02d34497166c6eac176c439cea694c59cc0"
+  },
   "QatlibQuantumMeasurement.Papers.OnlineQST18.megCost_nonneg": {
     "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixExponentiatedGrad.lean",
     "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad",
@@ -68894,6 +68942,38 @@
     "statement": "theorem megCost_nonneg : ∀ (D : ℝ → ℝ → ℝ) (L : ℝ → ℝ) (eta new old : ℝ),\n  0 ≤ D new old → 0 ≤ L new → 0 ≤ eta → 0 ≤ QatlibQuantumMeasurement.Papers.OnlineQST18.megCost D L eta new old",
     "statement_sha256": "df0780342201d7ec017072c95c6a50470c1c139767541bf1f556b80d6157c619"
   },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.megLogUpdate_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixMegRegret.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+    "note": "Unfolding lemma for `megLogUpdate`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem megLogUpdate_eq : ∀ {D : ℕ} (G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ),\n  QatlibQuantumMeasurement.Papers.OnlineQST18.megLogUpdate G X δ =\n    G + δ • X - Real.log (QatlibQuantumMeasurement.Papers.OnlineQST18.normalizationTrace G X δ) • 1",
+    "statement_sha256": "e090602bb6f2b931a4d68e2a46aea8e7983f813b5d68a05bf1492f2ba14efaae"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.megLogUpdate_hermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MegTrajectory.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MegTrajectory",
+    "note": "The MEG logarithm update is Hermitian for Hermitian inputs.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem megLogUpdate_hermitian : ∀ {D : ℕ} (G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ),\n  G.IsHermitian → X.IsHermitian → (QatlibQuantumMeasurement.Papers.OnlineQST18.megLogUpdate G X δ).IsHermitian",
+    "statement_sha256": "44e5bcd96c3903f69525f2a90c43ce876ea8fe383e9859695c5983c67a6b04ca"
+  },
   "QatlibQuantumMeasurement.Papers.OnlineQST18.megState_density": {
     "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixMegRegret.lean",
     "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
@@ -68909,6 +68989,86 @@
     ],
     "statement": "theorem megState_density : ∀ {D : ℕ},\n  0 < D →\n    ∀ (G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ),\n      G.IsHermitian →\n        X.IsHermitian →\n          (QatlibQuantumMeasurement.Papers.OnlineQST18.megState G X δ).PosSemidef ∧\n            (QatlibQuantumMeasurement.Papers.OnlineQST18.megState G X δ).trace = 1",
     "statement_sha256": "d23943a2d41c989b3333b7e38230f5ad9956ae1f7a48e50768add50c88243f6e"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.megState_eq_exp": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixMegRegret.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+    "note": "Unfolding lemma for `megState`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem megState_eq_exp : ∀ {D : ℕ} (G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ),\n  QatlibQuantumMeasurement.Papers.OnlineQST18.megState G X δ =\n    NormedSpace.exp (QatlibQuantumMeasurement.Papers.OnlineQST18.megLogUpdate G X δ)",
+    "statement_sha256": "6cbe7490e1c90ba41d3c00fca9c80b713e420740078fefd12adfa3a9e480f9ff"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory_cumulative_loss_le": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MegTrajectory.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MegTrajectory",
+    "note": "**Telescoped cumulative loss (first display of the proof of Theorem 1, PDF p. 17)**:\nin the noiseless case the per-step bounds of Corollary 1 sum to\n`η ∑_{t<T} L_t(ρ̂_t) ≤ D(ρ‖ρ̂_1) − D(ρ‖ρ̂_{T+1})`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem megTrajectory_cumulative_loss_le : ∀ {D : ℕ},\n  0 < D →\n    ∀ (ρ : Matrix (Fin D) (Fin D) ℂ) {G₀ : Matrix (Fin D) (Fin D) ℂ} {X : ℕ → Matrix (Fin D) (Fin D) ℂ} {y : ℕ → ℝ}\n      {eta : ℝ},\n      G₀.IsHermitian →\n        (∀ (t : ℕ), (X t).IsHermitian) →\n          (∀ (t : ℕ), -1 ≤ X t) →\n            (∀ (t : ℕ), X t ≤ 1) →\n              (NormedSpace.exp G₀).trace = 1 →\n                ∀ (hρ : ρ.IsHermitian),\n                  ρ.trace = 1 →\n                    0 < eta →\n                      eta < 1 / 2 →\n                        (∀ (t : ℕ), y t = (ρ * X t).trace.re) →\n                          ∀ (T : ℕ),\n                            eta *\n                                ∑ t ∈ Finset.range T,\n                                  ((NormedSpace.exp\n                                              (QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory G₀ X y eta t) *\n                                            X t).trace.re -\n                                      y t) ^\n                                    2 ≤\n                              QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential ρ\n                                  (QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory G₀ X y eta 0) hρ -\n                                QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential ρ\n                                  (QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory G₀ X y eta T) hρ",
+    "statement_sha256": "4808fa64693f411cbdbde756c2f4294dd32e720a06e3a4908fbbf829efd7f2d5"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory_cumulative_loss_le_log_dim": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MegTrajectory.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MegTrajectory",
+    "note": "**Cumulative-loss bound for the maximally mixed initial estimate**: starting from\n`ρ̂_1 = I/d`, the noiseless MEG trajectory satisfies `η ∑_{t<T} L_t(ρ̂_t) ≤ log d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem megTrajectory_cumulative_loss_le_log_dim : ∀ {D : ℕ},\n  0 < D →\n    ∀ (ρ : Matrix (Fin D) (Fin D) ℂ) {X : ℕ → Matrix (Fin D) (Fin D) ℂ} {y : ℕ → ℝ} {eta : ℝ},\n      (∀ (t : ℕ), (X t).IsHermitian) →\n        (∀ (t : ℕ), -1 ≤ X t) →\n          (∀ (t : ℕ), X t ≤ 1) →\n            ρ.IsHermitian →\n              ρ.PosSemidef →\n                ρ.trace = 1 →\n                  0 < eta →\n                    eta < 1 / 2 →\n                      (∀ (t : ℕ), y t = (ρ * X t).trace.re) →\n                        ∀ (T : ℕ),\n                          eta *\n                              ∑ t ∈ Finset.range T,\n                                ((NormedSpace.exp\n                                            (QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory\n                                              (-Real.log ↑D • 1) X y eta t) *\n                                          X t).trace.re -\n                                    y t) ^\n                                  2 ≤\n                            Real.log ↑D",
+    "statement_sha256": "ec55b81ff9c37ac9e5528e7e394935b205701d306bef8b3f9eb1ff7c9536a3c8"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory_density": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MegTrajectory.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MegTrajectory",
+    "note": "The MEG iterates `ρ̂_t = exp G_t` are positive-semidefinite unit-trace states.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem megTrajectory_density : ∀ {D : ℕ},\n  0 < D →\n    ∀ {G₀ : Matrix (Fin D) (Fin D) ℂ} {X : ℕ → Matrix (Fin D) (Fin D) ℂ} {y : ℕ → ℝ} {eta : ℝ},\n      G₀.IsHermitian →\n        (∀ (t : ℕ), (X t).IsHermitian) →\n          (NormedSpace.exp G₀).trace = 1 →\n            ∀ (t : ℕ),\n              (NormedSpace.exp (QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory G₀ X y eta t)).PosSemidef ∧\n                (NormedSpace.exp (QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory G₀ X y eta t)).trace = 1",
+    "statement_sha256": "1137b68680e95ffe1610e493ac922498490c052187c791e42333399d429e1c4a"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory_hermitian": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MegTrajectory.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MegTrajectory",
+    "note": "Every logarithm along the MEG trajectory is Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem megTrajectory_hermitian : ∀ {D : ℕ} {G₀ : Matrix (Fin D) (Fin D) ℂ} {X : ℕ → Matrix (Fin D) (Fin D) ℂ} {y : ℕ → ℝ} {eta : ℝ},\n  G₀.IsHermitian →\n    (∀ (t : ℕ), (X t).IsHermitian) →\n      ∀ (t : ℕ), (QatlibQuantumMeasurement.Papers.OnlineQST18.megTrajectory G₀ X y eta t).IsHermitian",
+    "statement_sha256": "5b3ad82f76d60bf9d84af2709f5f015a1b3890bcb6cf945f99185e79faaf8988"
   },
   "QatlibQuantumMeasurement.Papers.OnlineQST18.megUpdateExp_log": {
     "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixExponentiatedGrad.lean",
@@ -68989,6 +69149,22 @@
     ],
     "statement": "theorem meg_step_loss_bound : ∀ {D : ℕ},\n  0 < D →\n    ∀ (G X σ : Matrix (Fin D) (Fin D) ℂ) (y eta δ : ℝ),\n      G.IsHermitian →\n        X.IsHermitian →\n          -1 ≤ X →\n            X ≤ 1 →\n              ∀ (hσ : σ.IsHermitian),\n                σ.trace = 1 →\n                  (NormedSpace.exp G).trace = 1 →\n                    0 < eta →\n                      eta < 1 / 2 →\n                        δ = -2 * eta * ((NormedSpace.exp G * X).trace.re - y) →\n                          eta * ((NormedSpace.exp G * X).trace.re - y) ^ 2 -\n                              eta / (1 - 2 * eta) * ((σ * X).trace.re - y) ^ 2 ≤\n                            QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential σ G hσ -\n                              QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential σ\n                                (QatlibQuantumMeasurement.Papers.OnlineQST18.megLogUpdate G X δ) hσ",
     "statement_sha256": "a2b05b7cc5b1a8c6735da903cedfa20b7b682c9f3cf2474de64cbd9249729d82"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.normalizationTrace_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixMegRegret.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+    "note": "Unfolding lemma for `normalizationTrace` (the definition is opaque outside its module).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem normalizationTrace_eq : ∀ {D : ℕ} (G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ),\n  QatlibQuantumMeasurement.Papers.OnlineQST18.normalizationTrace G X δ = (NormedSpace.exp (G + δ • X)).trace.re",
+    "statement_sha256": "56ff1a0d2630ab4e9d9a4acd146a2c03e14c74a6efbf052d4318619e152f94a8"
   },
   "QatlibQuantumMeasurement.Papers.OnlineQST18.regret_bound": {
     "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixExponentiatedGrad.lean",
@@ -69197,6 +69373,70 @@
     ],
     "statement": "theorem umegakiPotential_drop : ∀ {D : ℕ} (σ G X : Matrix (Fin D) (Fin D) ℂ) (δ : ℝ) (hσ : σ.IsHermitian),\n  σ.trace = 1 →\n    QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential σ G hσ -\n        QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential σ\n          (QatlibQuantumMeasurement.Papers.OnlineQST18.megLogUpdate G X δ) hσ =\n      δ * (σ * X).trace.re - Real.log (QatlibQuantumMeasurement.Papers.OnlineQST18.normalizationTrace G X δ)",
     "statement_sha256": "3ae8393b1524ca394374b8539649133d964b03e5875d895836f14775e8cb482a"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential_eq": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MatrixMegRegret.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret",
+    "note": "Unfolding lemma for `umegakiPotential`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem umegakiPotential_eq : ∀ {D : ℕ} (σ G : Matrix (Fin D) (Fin D) ℂ) (hσ : σ.IsHermitian),\n  QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential σ G hσ =\n    (σ * ↑(HermitianMat.log ⟨σ, hσ⟩)).trace.re - (σ * G).trace.re",
+    "statement_sha256": "7ca9015f89f07c057d7daf3aacdb621d8e393259fc24933d3f089db33daebbbc"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential_le_log_dim": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MegTrajectory.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MegTrajectory",
+    "note": "**`D(ρ‖ρ̂_1) ≤ log d` for `ρ̂_1 = I/d`**: the von Neumann entropy of a state is\nnonnegative, so the initial potential of the maximally mixed estimate is `log d − S(ρ) ≤ log d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem umegakiPotential_le_log_dim : ∀ {D : ℕ} (ρ : Matrix (Fin D) (Fin D) ℂ) (hρ : ρ.IsHermitian),\n  ρ.PosSemidef →\n    ρ.trace = 1 → QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential ρ (-Real.log ↑D • 1) hρ ≤ Real.log ↑D",
+    "statement_sha256": "020779261925f71ad9c91616b7c007e2cf130438861e016fa1e56f319e3b0ca2"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential_nonneg": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MegTrajectory.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MegTrajectory",
+    "note": "**Umegaki relative entropy is nonnegative (Klein)** in the form used here: for a state `ρ`\nand a Hermitian logarithm `G` of a state `exp G`, `0 ≤ D(ρ‖e^G) = umegakiPotential ρ G hρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem umegakiPotential_nonneg : ∀ {D : ℕ} (ρ G : Matrix (Fin D) (Fin D) ℂ) (hρ : ρ.IsHermitian),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      G.IsHermitian →\n        (NormedSpace.exp G).trace = 1 → 0 ≤ QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential ρ G hρ",
+    "statement_sha256": "1c87fbd42ed9c021db99aef7dcd0ad87eaf5d7f0c3f6cb77da05be6ea55a84bc"
+  },
+  "QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential_scalar": {
+    "file": "QatlibQuantumMeasurement/Papers/OnlineQST18/MegTrajectory.lean",
+    "module": "QatlibQuantumMeasurement.Papers.OnlineQST18.MegTrajectory",
+    "note": "The potential against a scalar multiple of the identity is `tr(ρ log ρ) − c`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "OnlineQST18"
+      }
+    ],
+    "statement": "theorem umegakiPotential_scalar : ∀ {D : ℕ} (ρ : Matrix (Fin D) (Fin D) ℂ) (hρ : ρ.IsHermitian),\n  ρ.trace = 1 →\n    ∀ (c : ℝ),\n      QatlibQuantumMeasurement.Papers.OnlineQST18.umegakiPotential ρ (c • 1) hρ =\n        (ρ * ↑(HermitianMat.log ⟨ρ, hρ⟩)).trace.re - c",
+    "statement_sha256": "b9f3424f382d7aa92cf601a04eb336101e9077615d1ae41abd7ceedcca475328"
   },
   "QatlibQuantumMeasurement.Papers.OptConstQST13.avgEWV_ge_of_singular_values_le": {
     "file": "QatlibQuantumMeasurement/Papers/OptConstQST13/ConstrainedOptQST.lean",
