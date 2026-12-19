@@ -17,6 +17,7 @@ public import QatlibQuantumMeasurement.Papers.AbstainQST12.AsymptoticAbstention
 public import QatlibQuantumMeasurement.Papers.AbstainQST12.ExactSU2Abstention
 public import QatlibQuantumMeasurement.Papers.AbstainQST12.ScalingRegimeAndErratum
 public import QatlibQuantumMeasurement.Papers.AchariaGuta17.Hellinger
+public import QatlibQuantumMeasurement.Papers.AchariaGuta17.MinimaxBures
 public import QatlibQuantumMeasurement.Papers.Acharya25.MICTrace
 public import QatlibQuantumMeasurement.Papers.AdaptCompQST18.AdaptiveCompressedTomography
 public import QatlibQuantumMeasurement.Papers.AdaptHelp22.AdaptiveLearning
@@ -411,6 +412,7 @@ public import QatlibQuantumMeasurement.Papers.NussCher09.TensorPower
 public import QatlibQuantumMeasurement.Papers.ObsWeakQST10.ObserverWeakQST
 public import QatlibQuantumMeasurement.Papers.OneObs23.FisherAverage
 public import QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixExponentiatedGrad
+public import QatlibQuantumMeasurement.Papers.OnlineQST18.MatrixMegRegret
 public import QatlibQuantumMeasurement.Papers.OptConstQST13.ConstrainedOptQST
 public import QatlibQuantumMeasurement.Papers.OptGauss26.SampleOptimalGaussian
 public import QatlibQuantumMeasurement.Papers.OptOscNet16.ModeReconstruction
@@ -576,6 +578,7 @@ public import QatlibQuantumMeasurement.Papers.SparseCircuit24.SparseEntryTomogra
 public import QatlibQuantumMeasurement.Papers.SparseState26.LinearPhaseHash
 public import QatlibQuantumMeasurement.Papers.SpectralTomo13.StationaryMoments
 public import QatlibQuantumMeasurement.Papers.SpinQudit20.AxisLowerBound
+public import QatlibQuantumMeasurement.Papers.StabilizerPAC17.PACLearning
 public import QatlibQuantumMeasurement.Papers.StabilizerPAC17.StabilizerPAC
 public import QatlibQuantumMeasurement.Papers.SteinStrong99.MainResults.ZeroTolerance
 public import QatlibQuantumMeasurement.Papers.SternGerlach99.CoherentGrid
